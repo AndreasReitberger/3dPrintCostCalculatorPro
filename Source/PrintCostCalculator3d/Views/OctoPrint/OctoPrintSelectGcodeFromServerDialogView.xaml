@@ -1,0 +1,618 @@
+﻿<UserControl x:Class="PrintCostCalculator3d.Views.OctoPrintSelectGcodeFromServerDialogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PrintCostCalculator3d.Views"
+             
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
+             xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+             xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+             dialogs:DialogParticipation.Register="{Binding}"
+             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
+             xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
+             xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
+             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             
+             MinWidth="840"
+             mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:OctoPrintSelectGcodeFromServerDialogViewModel}"
+             d:DesignHeight="600" d:DesignWidth="800">
+    <UserControl.Resources>
+        <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="13*"/>
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="180"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- At least one server found -->
+        <Grid>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Servers.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <!-- Server selection -->
+            <DockPanel 
+                IsEnabled="{Binding IsConnecting, Converter={StaticResource BooleanReverseConverter}}">
+                <!-- Back Button -->
+                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
+                                            Command="{Binding GoBackFolderCommand}" 
+                                            HorizontalAlignment="Right" DockPanel.Dock="Right"
+                                        >
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FolderUpload}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button.Content>
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
+                            <Setter Property="IsEnabled" Value="True" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding  CurrentPath}" Value="" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <!-- Refresh files Button -->
+                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
+                                        Style="{StaticResource ImageButton}" Command="{Binding RefreshModelListCommand}"
+                                        >
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+
+                <DockPanel DockPanel.Dock="Top" Margin="5">
+                    <ComboBox 
+                            Style="{StaticResource DefaultComboBox}" 
+                            ItemsSource="{Binding Servers}" 
+                            SelectedItem="{Binding SelectedServer, Mode=TwoWay}" 
+                            Margin="10,2,5,2"
+                            MinWidth="140"
+                            >
+                        <behaviors:Interaction.Triggers>
+                            <behaviors:EventTrigger EventName="SelectionChanged" >
+                                <behaviors:InvokeCommandAction 
+                                        Command="{Binding SelectedServerChangedCommand}" 
+                                        PassEventArgsToCommand="False" />
+                            </behaviors:EventTrigger>
+                        </behaviors:Interaction.Triggers>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <Rectangle Margin="8,4" Height="16" Width="16">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Server}" />
+                                        </Rectangle.OpacityMask>
+                                        <Rectangle.Style>
+                                            <Style TargetType="{x:Type Rectangle}">
+                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                <!--
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ComboBoxItem}}}" Value="True" >
+                                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray10}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                                -->
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                    <TextBlock Text="{Binding }" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </DockPanel>
+            </DockPanel>
+
+            <!-- If Online -->
+            <DockPanel 
+                Grid.Row="1"
+                >
+                <DockPanel.Style>
+                    <Style TargetType="DockPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsOnline}" Value="True"/>
+                                    <Condition Binding="{Binding IsConnecting}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </MultiDataTrigger>
+                            
+                        </Style.Triggers>
+                    </Style>
+                </DockPanel.Style>
+                <DockPanel DockPanel.Dock="Bottom">
+                    <DockPanel DockPanel.Dock="Bottom" Margin="5">
+                        <ComboBox 
+                            Style="{StaticResource DefaultComboBox}" 
+                            ItemsSource="{Binding Locations}" 
+                            SelectedItem="{Binding Location, Mode=TwoWay}" 
+                            Margin="10,2,5,2"
+                            MinWidth="140"
+                            >
+                            <behaviors:Interaction.Triggers>
+                                <behaviors:EventTrigger EventName="SelectionChanged" >
+                                    <behaviors:InvokeCommandAction 
+                                        Command="{Binding SelectedLocationChangedCommand}" 
+                                        PassEventArgsToCommand="False" />
+                                </behaviors:EventTrigger>
+                            </behaviors:Interaction.Triggers>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    
+                                    <DockPanel>
+                                        <!--
+                                        <Rectangle Margin="8,4" Height="16" Width="16">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{Binding Icon}" />
+                                            </Rectangle.OpacityMask>
+                                            <Rectangle.Style>
+                                                <Style TargetType="{x:Type Rectangle}">
+                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}" />
+
+                                                </Style>
+                                            </Rectangle.Style>
+                                        </Rectangle>
+                                        -->
+                                        <TextBlock Text="{Binding Location}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </DataTemplate>
+
+                            </ComboBox.ItemTemplate>
+                            <!-- -->
+                        </ComboBox>
+                        <TextBlock Style="{StaticResource AccentTextBlock}" Text="{x:Static localization:Strings.LabelCurrentPath}" Margin="10,2" VerticalAlignment="Center"/>
+                        <!-- Current file path -->
+                        <TextBox Style="{StaticResource TextBlockAsTextBox}" Text="{Binding CurrentPath}" IsReadOnly="True" DockPanel.Dock="Top" Margin="10,2,5,2"/>
+                    </DockPanel>
+                </DockPanel>
+                
+                <ScrollViewer DockPanel.Dock="Top">
+                    <Grid>
+                        <!-- If ready -->
+                        <Grid Visibility="{Binding IsLoadingFiles, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}">
+                            <CustomControls:MultiSelectListBox 
+                                x:Name="lbModels" Margin="4" Grid.Row="1" 
+                                ItemsSource="{Binding ModelViews}" 
+                                SelectedItem="{Binding SelectedModelView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectedItemsList="{Binding SelectedModelsView,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectionMode="Multiple">
+                                <!-- Mahapps 2.x 
+                                <behaviors:Interaction.Triggers>
+                                    <behaviors:EventTrigger EventName="SelectionChanged" >
+                                        <behaviors:InvokeCommandAction 
+                                            Command="{Binding SelectedFileChangedCommand}" 
+                                            PassEventArgsToCommand="True" />
+                                    </behaviors:EventTrigger>
+                                </behaviors:Interaction.Triggers>-->
+                                <CustomControls:MultiSelectListBox.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.ContainerStyle>
+                                            <Style TargetType="{x:Type GroupItem}">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate>
+                                                            <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
+                                                                <Expander.Header>
+                                                                    <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                                                </Expander.Header>
+                                                                <ItemsPresenter />
+                                                            </Expander>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </GroupStyle.ContainerStyle>
+                                    </GroupStyle>
+                                </CustomControls:MultiSelectListBox.GroupStyle>
+                                <CustomControls:MultiSelectListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <templates:OctoPrintModelViewTemplate>
+                                            <templates:OctoPrintModelViewTemplate.InputBindings>
+                                                <MouseBinding MouseAction="LeftDoubleClick"
+                                                                                Command="{Binding DataContext.EnterOctoPrintFolderCommand, RelativeSource={RelativeSource AncestorType={x:Type CustomControls:MultiSelectListBox}}}"
+                                                                                CommandParameter="{Binding }" />
+                                            </templates:OctoPrintModelViewTemplate.InputBindings>
+                                        </templates:OctoPrintModelViewTemplate>
+                                    </DataTemplate>
+                                </CustomControls:MultiSelectListBox.ItemTemplate>
+                                <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                        <Setter Property="IsSelected" Value="{Binding Selected}"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                    <Border Background="Transparent" BorderThickness="0">
+                                                        <Grid MinHeight="30">
+                                                            <ContentPresenter />
+                                                        </Grid>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                                <CustomControls:MultiSelectListBox.Template>
+                                    <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                        <Border>
+                                            <ItemsPresenter />
+                                        </Border>
+                                    </ControlTemplate>
+                                </CustomControls:MultiSelectListBox.Template>
+                                <CustomControls:MultiSelectListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel />
+                                    </ItemsPanelTemplate>
+                                </CustomControls:MultiSelectListBox.ItemsPanel>
+                            </CustomControls:MultiSelectListBox>
+                            <!-- Emtpy folder -->
+                            <Grid Grid.Row="1" Visibility="{Binding CurrentPathIsEmpty, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"             
+                                    >
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Rectangle Width="24" Height="24">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FolderAlertOutline}" />
+                                        </Rectangle.OpacityMask>
+                                        <Rectangle.Style>
+                                            <Style TargetType="{x:Type Rectangle}">
+                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                    <TextBlock Grid.Row="1" Style="{StaticResource HeaderTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Text="{x:Static localization:Strings.NoFilesOrFolderInThisDirectoryFound}" Margin="10" TextWrapping="Wrap" TextAlignment="Center" />
+                                    <!-- -->
+                                    <DockPanel Grid.Row="2">
+                                        <!-- Go back -->
+                                        <Button Margin="20" VerticalAlignment="Top" DockPanel.Dock="Left"
+                                                            Command="{Binding GoBackFolderCommand}" HorizontalAlignment="Center"
+                                                            >
+                                            <Button.Content>
+                                                <Grid Margin="5,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BackspaceOutline}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.GoOneDirectoryBack}" TextAlignment="Center" Margin="10,5" />
+                                                </Grid>
+                                            </Button.Content>
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
+                                                    <Setter Property="IsEnabled" Value="True" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding  CurrentPath}" Value="" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="IsEnabled" Value="False" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DockPanel>
+                                    <!-- -->
+                                </Grid>
+                            </Grid>
+                    
+                        </Grid>
+
+                        <!-- If loading files -->
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="350">
+                            <Grid.Style>
+                                <Style TargetType="Grid">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsLoadingFiles}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Style>
+                            <DockPanel>
+                                <Controls:ProgressRing 
+                                    Height="{Binding ElementName=tbLoading, Path=ActualHeight}" 
+                                    Width="{Binding ElementName=tbLoading, Path=ActualHeight}" 
+                                    HorizontalAlignment="Left" IsActive="True"/>
+
+                                <TextBlock 
+                                    x:Name="tbLoading"
+                                    DockPanel.Dock="Left"
+                                    Style="{StaticResource HeaderTextBlock}" 
+                                    Foreground="{DynamicResource MahApps.Brushes.Gray3}" 
+                                    Text="{x:Static localization:Strings.IsLoadingFilesDots}" 
+                                    Margin="10" TextWrapping="Wrap" TextAlignment="Center" />
+                            </DockPanel>
+                        </Grid>
+
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- If Not Online or connecting -->
+            <Grid
+                Grid.Row="1">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsOnline}" Value="False">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsConnecting}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                
+                <!-- If Offline -->
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="350">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsConnecting}" Value="False"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </MultiDataTrigger>
+
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Button Grid.Row="0" Style="{StaticResource CleanButton}" Margin="0,0,0,10">
+                        <Rectangle Width="24" Height="24">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=LanDisconnect}" />
+                            </Rectangle.OpacityMask>
+                            <Rectangle.Style>
+                                <Style TargetType="{x:Type Rectangle}">
+                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                    </Button>
+                    <TextBlock 
+                        Grid.Row="1" 
+                        Style="{StaticResource HeaderTextBlock}" 
+                        Foreground="{DynamicResource MahApps.Brushes.Gray3}" 
+                        Text="{x:Static localization:Strings.OctoPrintServerOfflineWithoutReconnect}" 
+                        Margin="10" 
+                        TextWrapping="Wrap" 
+                        TextAlignment="Center" />
+                </Grid>
+                
+                <!-- If connecting -->
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="350">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsConnecting}" Value="True"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </MultiDataTrigger>
+
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <DockPanel>
+                        <Controls:ProgressRing 
+                            Height="{Binding ElementName=tbConnecting, Path=ActualHeight}" 
+                            Width="{Binding ElementName=tbConnecting, Path=ActualHeight}" 
+                            HorizontalAlignment="Left" IsActive="True"/>
+                        
+                        <TextBlock 
+                            x:Name="tbConnecting"
+                            DockPanel.Dock="Left"
+                            Style="{StaticResource HeaderTextBlock}" 
+                            Foreground="{DynamicResource MahApps.Brushes.Gray3}" 
+                            Text="{x:Static localization:Strings.ServerIsConnectingDots}" 
+                            Margin="10" TextWrapping="Wrap" TextAlignment="Center" />
+                    </DockPanel>
+                    
+                </Grid>
+            </Grid>
+        </Grid>
+        <!-- No servers in the list -->
+        <Grid>
+            <Grid.Style>
+            <Style TargetType="Grid">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Servers.Count}" Value="0">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Button Grid.Row="0" Style="{StaticResource CleanButton}" Margin="0,0,0,10">
+                    <Rectangle Width="24" Height="24">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=SettingsHelper}" />
+                        </Rectangle.OpacityMask>
+                        <Rectangle.Style>
+                            <Style TargetType="{x:Type Rectangle}">
+                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                </Button>
+                <TextBlock Grid.Row="1" Style="{StaticResource HeaderTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray3}" 
+                               Text="{x:Static localization:Strings.NoServersCreatedInSettingsYetDots}" Margin="10" TextWrapping="Wrap" TextAlignment="Center" />
+
+                <Button 
+                    x:Name="btnConfigure" 
+                    Margin="20" VerticalAlignment="Top"
+                    Command="{Binding OpenSettingsCommand}" 
+                    Grid.Row="2" 
+                    Grid.ColumnSpan="2" 
+                    HorizontalAlignment="Center"
+                    >
+                    <Button.Content>
+                        <Grid Margin="5,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Cog}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.GoToSettings}" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button.Content>
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
+                            <Setter Property="IsEnabled" Value="True" />
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Grid>
+        
+        <!-- Confirm Button -->
+        <DockPanel Grid.Row="1">
+            <Button x:Name="btnSave" Margin="5" VerticalAlignment="Top" Height="42"
+                Command="{Binding SaveCommand}"
+                >
+                <Button.Content>
+                    <Grid Margin="5,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=File}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.UseSelectedGcode}" TextAlignment="Center" Margin="10,5" />
+                    </Grid>
+                </Button.Content>
+                <Button.Style>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
+                        <Setter Property="IsEnabled" Value="True" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding SelectedModelsView.Count}" Value="0" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="IsEnabled" Value="False" />
+                            </MultiDataTrigger>
+                            <!--
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding SelectedModelView.Model.IsFolder}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="IsEnabled" Value="False" />
+                            </MultiDataTrigger>
+                            -->
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </DockPanel>
+
+        <!-- Cancel Button -->
+        <Button x:Name="btnCancel" Content="{x:Static localization:Strings.Close}" Margin="5" VerticalAlignment="Top" Height="42"
+                Command="{Binding CancelCommand}" Grid.ColumnSpan="2" Grid.Column="1" Grid.Row="1"
+                >
+            <Button.Style>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
+                    <Setter Property="IsEnabled" Value="True" />
+                    
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsConnecting}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="IsEnabled" Value="False" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        <TextBlock Grid.Column="1" HorizontalAlignment="Center" Margin="5,15,5,5" TextWrapping="Wrap" Text="{x:Static localization:Strings.MarkedFiledsMandatory}" VerticalAlignment="Top"/>
+    </Grid>
+</UserControl>
