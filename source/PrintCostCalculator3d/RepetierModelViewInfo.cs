@@ -1,0 +1,59 @@
+﻿using AndreasReitberger.Models;
+using System;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace PrintCostCalculator3d
+{
+    public class RepetierModelViewInfo
+    {
+        public String Name { get; set; }
+        public string TranslatedName { get; set; }
+        public Canvas Icon { get; set; }
+        public RepetierModelViewManager.Group Group { get; set; }
+        public string GroupName { get; set; }
+        public string TranslatedGroup { get; set; }
+        public bool IsVisible { get; set; }
+        public bool Selected
+        { get; set; }
+        public RepetierModel Model
+        { get; set; }
+
+        public RepetierModelViewInfo()
+        {
+
+        }
+
+        public RepetierModelViewInfo(String name, Canvas icon, RepetierModelViewManager.Group group)
+        {
+            Name = TranslatedName = name;
+            Icon = icon;
+            Group = group;
+            TranslatedGroup = RepetierModelViewManager.TranslateGroup(group);
+        }
+        public RepetierModelViewInfo(String name, Canvas icon, string group)
+        {
+            Name = TranslatedName = name;
+            Icon = icon;
+            GroupName = group;
+        }
+
+        public RepetierModelViewInfo(String name, UIElement uiElement, RepetierModelViewManager.Group group)
+        {
+            Name = TranslatedName = name;
+            var canvas = new Canvas();
+            canvas.Children.Add(uiElement);
+            Icon = canvas;
+            Group = group;
+            TranslatedGroup = RepetierModelViewManager.TranslateGroup(group);
+        }
+        public RepetierModelViewInfo(String name, UIElement uiElement, string group)
+        {
+            Name = TranslatedName = name;
+            var canvas = new Canvas();
+            canvas.Children.Add(uiElement);
+            Icon = canvas;
+            GroupName = group;
+        }
+    }
+}
