@@ -34,7 +34,7 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
 
-        public static List<LocalizationInfo> List => new List<LocalizationInfo>
+        public static List<LocalizationInfo> List => new()
         {
             //https://www.fincher.org/Utilities/CountryLanguageList.shtml
             new LocalizationInfo("English", "English", GetImageUri("en-US"), "Andreas", "en-US",100, true),
@@ -50,9 +50,10 @@ namespace PrintCostCalculator3d.Models.Settings
             new LocalizationInfo("Japanese", "日本人", GetImageUri("ja-JP"), "", "ja-JP", 0, false),
             new LocalizationInfo("Norwegian", "BokmÃ¥l", GetImageUri("nb-NO"), "Allram", "nb-NO", 90, false),
             new LocalizationInfo("Norwegian", "Nynorsk", GetImageUri("nb-NO"), "Allram", "nn-NO", 90, false),
-            new LocalizationInfo("Italian", "Italiano", GetImageUri("it-IT"), "Filippo", "it-IT", 95, false),
+            new LocalizationInfo("Italian", "Italiano", GetImageUri("it-IT"), "Filippo", "it-IT", 100, false),
             new LocalizationInfo("Afrikaans", "Afrikaans", GetImageUri("af-ZA"), "", "af-ZA", 0, false),
             new LocalizationInfo("Hungarian", "Magyar", GetImageUri("hu-HU"), "", "hu-HU", 0, false),
+            new LocalizationInfo("Brazilian", "Brasileira", GetImageUri("pt-BR"), "Raphael", "pt-BR", 100, false),
    
         };
 

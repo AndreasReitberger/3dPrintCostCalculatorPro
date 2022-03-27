@@ -70,11 +70,11 @@ namespace PrintCostCalculator3d.Models.Documentation
                     return DocumentationIdentifier.OctoPrintDashboard;
                 //case ApplicationName._3dPrintingCalcualtion:
                 //    return DocumentationIdentifier._3dPrintCostCalculation;
-                case ApplicationName._3dPrintingPrinter:
+                case ApplicationName.Printers:
                     return DocumentationIdentifier._3dPrinters;
-                case ApplicationName._3dPrintingMaterial:
+                case ApplicationName.Materials:
                     return DocumentationIdentifier._3dMaterials;
-                case ApplicationName._3dPrintingWorkstep:
+                case ApplicationName.Worksteps:
                     return DocumentationIdentifier.AdditionalWorkSteps;
                 default:
                     return DocumentationIdentifier.Default;

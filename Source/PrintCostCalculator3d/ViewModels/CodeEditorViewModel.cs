@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        List<GcodeCommandLine> _selectedLine = new List<GcodeCommandLine>();
+        List<GcodeCommandLine> _selectedLine = new();
         public List<GcodeCommandLine> SelectedLine
         {
             get => _selectedLine;
@@ -98,22 +98,16 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(FileName));
                 OnPropertyChanged(nameof(Title));
-                readFile(FilePath);
+                ReadFile(FilePath);
             }
         }
 
-        string _fileName = string.Empty;
-        public string FileName
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(FilePath))
-                    return string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty);
-                return string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
-            }
-        }
+        //string _fileName = string.Empty;
+        public string FileName => string.IsNullOrEmpty(FilePath)
+                    ? string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty)
+                    : string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
 
-        TextDocument _document = new TextDocument();
+        TextDocument _document = new();
         public TextDocument Document
         {
             get => _document;
@@ -226,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions = new ICSharpCode.AvalonEdit.TextEditorOptions()
+        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
@@ -262,39 +256,37 @@ namespace PrintCostCalculator3d.ViewModels
             this.Gcode = file;
             if(Gcode != null)
             {
-                readFile(Gcode.FilePath);
+                ReadFile(Gcode.FilePath);
             }
         }
         #endregion
 
         #region Methods
 
-        void readFile(string filePath)
+        void ReadFile(string filePath)
         {
             if (File.Exists(filePath))
             {
-                var ext = Path.GetExtension(filePath);
-                this.Document = new TextDocument();
-                this.HighlightDef = HighlightingManager.Instance.GetDefinitionByExtension(ext);
-                this.IsDirty = false;
-                this.IsReadOnly = false;
-                this.ShowLineNumbers = false;
-                this.WordWrap = false;
+                string ext = Path.GetExtension(filePath);
+                Document = new TextDocument();
+                HighlightDef = HighlightingManager.Instance.GetDefinitionByExtension(ext);
+                IsDirty = false;
+                IsReadOnly = false;
+                ShowLineNumbers = false;
+                WordWrap = false;
 
                 // Check file attributes and set to read-only if file attributes indicate that
                 if ((File.GetAttributes(filePath) & FileAttributes.ReadOnly) != 0)
                 {
-                    this.IsReadOnly = true;
-                    this.IsReadOnlyReason = "This file cannot be edit because another process is currently writting to it.\n" +
+                    IsReadOnly = true;
+                    IsReadOnlyReason = "This file cannot be edit because another process is currently writting to it.\n" +
                                             "Change the file access permissions or save the file in a different location if you want to edit it.";
                 }
 
-                using (FileStream fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                using (FileStream fs = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
-                    using (StreamReader reader = FileReader.OpenStream(fs, Encoding.UTF8))
-                    {
-                        this._document = new TextDocument(reader.ReadToEnd());
-                    }
+                    using StreamReader reader = FileReader.OpenStream(fs, Encoding.UTF8);
+                    _document = new TextDocument(reader.ReadToEnd());
                 }
 
                 ContentId = _filePath;

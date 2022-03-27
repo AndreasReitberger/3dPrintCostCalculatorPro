@@ -55,25 +55,13 @@ namespace PrintCostCalculator3d.ViewModels
         #region Constructor
         public LogWatcherViewModel(IDialogCoordinator dialog)
         {
-            this._dialogCoordinator = dialog;
-            Events.CollectionChanged += Events_CollectionChanged;
-
+            _dialogCoordinator = dialog;
         }
-
-        void Events_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-
-        }
-
         #endregion
 
         #region ICommand & Actions
 
-        public ICommand ClearFormCommand
-        {
-            get => new RelayCommand(p => ClearFormAction());
-
-        }
+        public ICommand ClearFormCommand => new RelayCommand(p => ClearFormAction());
         void ClearFormAction()
         {
             try
@@ -87,12 +75,8 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
-        public ICommand CopyToClipboardCommand
-        {
-            get => new RelayCommand(p => CopyToClipboardAction());
 
-        }
+        public ICommand CopyToClipboardCommand => new RelayCommand(p => CopyToClipboardAction());
         void CopyToClipboardAction()
         {
             try
@@ -109,10 +93,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-
         #endregion
 
-        #region Methods
+        #region LifeCycle
 
         public void OnViewVisible()
         {
@@ -121,6 +104,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public void OnViewHide()
         {
+
         }
         #endregion
     }

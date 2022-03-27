@@ -1,5 +1,8 @@
-﻿namespace PrintCostCalculator3d.Models.Slicer
+﻿using System;
+
+namespace PrintCostCalculator3d.Models.Slicer
 {
+    [Obsolete]
     public class SlicerCommand
     {
         #region Properties

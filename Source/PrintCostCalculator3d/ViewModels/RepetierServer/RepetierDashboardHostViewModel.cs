@@ -5,6 +5,9 @@ using GalaSoft.MvvmLight.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Controls;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
@@ -47,31 +50,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region ModulState
-        bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (_isLocked == value)
-                    return;
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set
-            {
-                if (_isBeta == value)
-                    return;
-                _isBeta = value;
-                OnPropertyChanged();
-            }
-        }
 
         bool _isFirstStart = true;
         public bool IsFirstStart
@@ -82,7 +60,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_isFirstStart == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_FirstStart = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
+                }
                 _isFirstStart = value;
                 OnPropertyChanged();
             }
@@ -100,17 +80,36 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        bool _ShowNote = true;
+        bool _showNote = true;
         public bool ShowNote
         {
-            get => _ShowNote;
+            get => _showNote;
             set
             {
-                if (_ShowNote == value)
+                if (_showNote == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_ShowNote = value;
-                _ShowNote = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
+                }
+                _showNote = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _enableLogging = true;
+        public bool EnableLogging
+        {
+            get => _enableLogging;
+            set
+            {
+                if (_enableLogging == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableLogging, value);
+                }
+                _enableLogging = value;
                 OnPropertyChanged();
             }
         }
@@ -124,7 +123,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_ShowCurrentConnectionInfos == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_ShowCurrentConnectionInfos = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, value);
+                }
                 _ShowCurrentConnectionInfos = value;
                 OnPropertyChanged();
             }
@@ -138,7 +139,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_isConnecting == value)
                     return;
-
                 _isConnecting = value;
                 OnPropertyChanged();
             }
@@ -152,7 +152,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_isOnline == value)
                     return;
-
                 _isOnline = value;
                 OnPropertyChanged();
             }
@@ -167,30 +166,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_sessionId == value) return;
-                /*
-                if ((_sessionId == null && value != null) || (_sessionId != null && value != null && _sessionId.Session != value.Session))
-                    MessagingCenter.Send(value, Messages.OnSessionIdChanged.ToString());
-                */
                 _sessionId = value;
                 OnPropertyChanged();
             }
         }
-
-        /* Moved to Library
-        WebSocket _ws;
-        public WebSocket WebSocket
-        {
-            get => _ws;
-            set
-            {
-                if (_ws != value)
-                {
-                    _ws = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        */
 
         int _websocketInterval;
         public int WebSocketInterval
@@ -202,11 +181,14 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_Interval = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_UpdateInterval, value);
+                }
                 _websocketInterval = value;
                 if(_dispatcherTimer != null)
+                {
                     _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, _websocketInterval);
+                }
                 OnPropertyChanged();
             }
         }
@@ -239,7 +221,43 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Server
-        int _updateInterval = 2;
+        string _server;
+        public string Server
+        {
+            get => _server;
+            set
+            {
+                if (_server == value) return;
+                _server = value;
+                OnPropertyChanged();
+            }
+        }
+
+        ObservableCollection<RepetierServerPro> _servers = new();
+        public ObservableCollection<RepetierServerPro> Servers
+        {
+            get => _servers;
+            set
+            {
+                if (_servers == value) return;
+                _servers = value;
+                OnPropertyChanged();
+            }
+        }
+
+        RepetierServerPro _instance = RepetierServerPro.Instance;
+        public RepetierServerPro Instance
+        {
+            get => _instance;
+            set
+            {
+                if (_instance == value) return;
+                _instance = value;
+                OnPropertyChanged();
+            }
+        }
+
+        int _updateInterval = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
         public int UpdateInterval
         {
             get => _updateInterval;
@@ -251,6 +269,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        /*
         string _address;
         public string Address
         {
@@ -263,7 +282,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        int _port;
+        int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
         public int Port
         {
             get => _port;
@@ -310,38 +329,10 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-
-        RepetierServerPro _server = RepetierServerPro.Instance;
-        public RepetierServerPro Server
-        {
-            get => _server;
-            set
-            {
-                if (_server == value) return;
-                _server = value;
-                OnPropertyChanged();
-            }
-        }
+        */
         #endregion
 
         #region Properties
-
-        #region ConnectionSettings
-
-        object _connectionSettings;
-        public object ConnectionSettings
-        {
-            get => _connectionSettings;
-            set
-            {
-                if (_connectionSettings == value) return;
-                _connectionSettings = value;
-                Messenger.Default.Send(value, Messages.OnConnectionSettingsChanged.ToString());
-                OnPropertyChanged();
-            }
-        }
-
-        #endregion
 
         #region PrintServerSettings
         RepetierPrinterConfig _serverSettings;
@@ -488,10 +479,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _defaultPrinter)
                     return;
-
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_LastPrinterSlug = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug, value);
+                }
                 _defaultPrinter = value;
                 OnPropertyChanged();
             }
@@ -514,7 +505,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Tabs
         public IInterTabClient InterTabClient { get; }
-        public ObservableCollection<DragablzTabItem> TabItems { get; }
+        public ObservableCollection<DragablzTabItem> TabItems { get; private set; }
 
         int _tabId;
 
@@ -528,7 +519,6 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _selectedTabIndex = value;
-                //Gcode = Gcodes[SelectedTabIndex];
                 OnPropertyChanged();
             }
         }
@@ -545,14 +535,12 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Repetier_ExpandView = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ExpandView, value);
+                }
                 _expandProfileView = value;
-
-                
                 if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                
+                    ResizeProfile(false);               
                 OnPropertyChanged();
             }
         }
@@ -570,10 +558,10 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.Repetier_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                    SettingsManager.Current.Repetier_ProfileWidth = value.Value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ProfileWidth, value.Value);
+                }
                 _profileWidth = value;
-                
                 if (_canProfileWidthChange)
                     ResizeProfile(true);
                     
@@ -586,36 +574,21 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor, LoadSettings
-        public RepetierDashboardHostViewModel(IDialogCoordinator dialogCoordinator)
+        public RepetierDashboardHostViewModel(IDialogCoordinator dialogCoordinator, string server)
         {
             try
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
+                _dialogCoordinator = dialogCoordinator;
+                Server = server;
 
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-                Server = new RepetierServerPro(Address, API, Port, SSL);
-                RepetierServerPro.Instance = Server;
-                Server.Error += Server_Error;
-                Server.WebSocketDataReceived += Server_WebSocketDataReceived;
+                InitServer();
 
-                _dispatcherTimer.Tick += _dispatcherTimer_Tick;
-                _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, WebSocketInterval);
-
-                _dialogCoordinator = dialogCoordinator;
                 InterTabClient = new DragablzInterTabClient(ApplicationName.RepetierServerProDashboard);
+                InitTabs();
 
-                TabItems = new ObservableCollection<DragablzTabItem>();
-                if(TabItems.Count >0)
-                {
-                    if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
-                    {
-                        _ = Task.Run(async () => await initView.OnViewVisibleAsync());
-                    }
-                }
                 RegisterMessages();
             }
             catch (Exception exc)
@@ -624,27 +597,56 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void LoadSettings()
+        void InitTabs()
         {
-            UpdateInterval = SettingsManager.Current.RepetierServerPro_Interval;
-            Address = SettingsManager.Current.RepetierServerPro_Ip;
-            LastPrinterSlug = SettingsManager.Current.RepetierServerPro_LastPrinterSlug;
-            Port = SettingsManager.Current.RepetierServerPro_Port;
-            API = SettingsManager.Current.RepetierServerPro_API;
-            SSL = SettingsManager.Current.RepetierServerPro_EnableSecureConnection;
-
-            ShowNote = SettingsManager.Current.RepetierServerPro_ShowNote;
-            ShowCurrentConnectionInfos = SettingsManager.Current.RepetierServerPro_ShowCurrentConnectionInfos;
-            IsFirstStart = SettingsManager.Current.RepetierServerPro_FirstStart;
-            DefaultPrinter = SettingsManager.Current.RepetierServerPro_LastPrinterSlug;
-
-            ProfileWidth = ExpandProfileView ? new GridLength(SettingsManager.Current.Repetier_ProfileWidth) : new GridLength(GlobalStaticConfiguration.Repetier_WidthCollapsed);
-            _tempProfileWidth = SettingsManager.Current.Repetier_ProfileWidth;
-            ExpandProfileView = SettingsManager.Current.Repetier_ExpandView;
-
-            WebSocketInterval = SettingsManager.Current.RepetierServerPro_Interval;
+            try
+            {
+                TabItems = new ObservableCollection<DragablzTabItem>();
+                if (TabItems.Count > 0)
+                {
+                    if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
+                    {
+                        _ = Task.Run(async () => await initView.OnViewVisibleAsync());
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
-        
+
+        void InitServer()
+        {
+            try
+            {
+
+                RepetierServerPro server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
+                if (server != null)
+                {
+                    Instance = server;
+                    Instance.Error += Server_Error;
+                    Instance.WebSocketDataReceived += Server_WebSocketDataReceived;
+
+                    _dispatcherTimer.Tick += DispatcherTimer_Tick;
+                    _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, WebSocketInterval);
+                }
+                /*
+                Instance = new RepetierServerPro(Address, API, Port, SSL);
+                RepetierServerPro.Instance = Instance;
+                Instance.Error += Server_Error;
+                Instance.WebSocketDataReceived += Server_WebSocketDataReceived;
+
+                _dispatcherTimer.Tick += DispatcherTimer_Tick;
+                _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, WebSocketInterval);
+                */
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+       
         void RegisterMessages()
         {
             #region Timer
@@ -724,13 +726,13 @@ namespace PrintCostCalculator3d.ViewModels
         void Server_MessagesChanged(object sender, RepetierMessagesChangedEventArgs e)
         {
             // Update messages
-            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Server, e.Printer), Messages.OnRefreshMessages.ToString());
+            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
 
         void Server_JobsChanged(object sender, RepetierJobsChangedEventArgs e)
         {
             // Update jobstates
-            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Server, e.Printer), Messages.OnRefreshMessages.ToString());
+            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
         void Server_JobFinished(object sender, RepetierJobFinishedEventArgs e)
         {
@@ -746,8 +748,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsListeningToWebsocket = Server.IsListeningToWebsocket;
-                PingCounter = Server.PingCounter;
+                IsListeningToWebsocket = Instance.IsListeningToWebsocket;
+                PingCounter = Instance.PingCounter;
                 if (e.Message == null)
                     return;
                 string message = e.Message;
@@ -755,12 +757,10 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     SessionId = JsonConvert.DeserializeObject<EventSession>(message);
                 }
-
-                if (SettingsManager.Current.RepetierServerPro_EnableLogging)
+                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true));
                 {
                     logger.DebugFormat(Strings.EventWebSocketMessageReceivedFormated, message);
                 }
-
                 Debug.WriteLine(string.Format("WebSocket: {0}", e.Message));
             }
             catch (Exception exc)
@@ -769,6 +769,40 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                if (EnableLogging)
+                {
+                    logger.WarnFormat(Strings.EventWebSocketClosedFormated, PingCounter);
+                }
+                await Task.Run(async () =>
+                {
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
+                    {
+                        FetchPrinterDataViaTimer = true;
+                        List<Task> tasks = new();
+
+                        foreach (DragablzTabItem tab in TabItems)
+                        {
+                            tasks.Add(OnRefreshPrinterState(new Tuple<RepetierServerPro, string>(Instance, tab.Header)));
+                            tasks.Add(OnRefreshCurrentJobInfo(new Tuple<RepetierServerPro, string>(Instance, tab.Header)));
+                        }
+                        await Task.WhenAll(tasks);
+                    }
+                    else
+                    {
+                        _dispatcherTimer.Stop();
+                    }
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
         #endregion
 
         #region Messages
@@ -778,7 +812,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 _ = instance;
                 cancellationTimer = new CancellationTokenSource();
-                Server.CancelCurrentRequests();
+                Instance.CancelCurrentRequests();
                 StopTimer();
                 FetchPrinterDataViaTimer = false;
                 // Make sure the timer stops
@@ -789,7 +823,7 @@ namespace PrintCostCalculator3d.ViewModels
                     FetchPrinterDataViaTimer = true;
                     await Task.Delay(150);
                     //StartTimer(UpdateInterval);
-                    Messenger.Default.Send(Server, Messages.OnTimerStarted.ToString());
+                    Messenger.Default.Send(Instance, Messages.OnTimerStarted.ToString());
                 }
 
                 /*
@@ -816,10 +850,10 @@ namespace PrintCostCalculator3d.ViewModels
                 Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnTimerStopped)));
 
                 //TimerActive = false;
-                Server.CancelCurrentRequests();
-                Server.DisconnectWebSocket();
+                Instance.CancelCurrentRequests();
+                Instance.DisconnectWebSocket();
 
-                Messenger.Default.Send(Server, Messages.OnCheckServerConnection.ToString());
+                Messenger.Default.Send(Instance, Messages.OnCheckServerConnection.ToString());
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnTimerStopped)));
             }
             catch (Exception exc)
@@ -834,7 +868,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnCheckServerConnection)));
 
-                await Server.CheckOnlineAsync();
+                await Instance.CheckOnlineAsync();
                 //await CheckConnectionAction();
                 
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnCheckServerConnection)));
@@ -866,22 +900,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnSettingsChanged)));
 
-                //Reload settings
-                LoadSettings();
-
-                var tempServer = new RepetierServerPro(
-                    Address, API, Port, SSL);
-
-                if (Server.CheckIfConfigurationHasChanged(tempServer))
-                {
-                    Server = tempServer; //RepetierServerPro.Instance = RepetierServerPro.Instance = tempServer;
-                    // Update instance
-                    RepetierServerPro.Instance = Server;
-                    Messenger.Default.Send(tempServer, Messages.OnServerSettingsChanged.ToString());
-                }
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnSettingsChanged)));
             }
             catch (Exception exc)
             {
@@ -893,11 +912,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshData)));
-
-                await RefreshDashboardAction();
-                
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshData)));
+                await RefreshAction();
             }
             catch (Exception exc)
             {
@@ -909,10 +924,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshSettings)));
-                //Reload settings
-                LoadSettings();
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshSettings)));
+
             }
             catch (Exception exc)
             {
@@ -924,19 +936,16 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshFiles)));
                 string PrinterName = instance.Item2;
-                if (Server.IsReady)
+                if (Instance.IsReady)
                 {
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
                     {
-                        Files = await Server.GetModelsAsync();
-                        ModelGroups = await Server.GetModelGroupsAsync();
+                        Files = await Instance.GetModelsAsync();
+                        ModelGroups = await Instance.GetModelGroupsAsync();
                     }
                 }
-                
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshFiles)));
             }
             catch (Exception exc)
             {
@@ -948,23 +957,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshFiles)));
-
-                if (Server.IsReady)
+                if (Instance.IsReady)
                 {
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
                     {
-                        ExternalCommands = await Server.GetExternalCommandsAsync();
-                        /*
-                        var cmds = await Server.GetExternalCommandListAsync();
-                        if (cmds != null)
-                            ExternalCommands = new ObservableCollection<ExternalCommand>(cmds);
-                        */
+                        ExternalCommands = await Instance.GetExternalCommandsAsync();
                     }
                 }
-
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshFiles)));
             }
             catch (Exception exc)
             {
@@ -976,19 +976,16 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshPrintServerSettings)));
                 string PrinterName = instance.Item2;
-                await Server.SetPrinterActiveAsync(PrinterName);
-                if (Server.IsReady)
+                await Instance.SetPrinterActiveAsync(PrinterName);
+                if (Instance.IsReady)
                 {
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
                     {
-                        ServerSettings = await Server.GetPrinterConfigAsync();
+                        ServerSettings = await Instance.GetPrinterConfigAsync();
                     }
                 }
- 
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshPrintServerSettings)));
             }
             catch (Exception exc)
             {
@@ -1000,18 +997,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshConnectionSettings)));
-
-                if (Server.IsReady)
+                if (Instance.IsReady)
                 {
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
                     {
                         //ConnectionSettings = await Server.retrieveConnectionSettings();
                     }
                 }
-
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshConnectionSettings)));
             }
             catch (Exception exc)
             {
@@ -1022,13 +1015,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshMessages)));
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
 
-                RepetierMessages = await Server.GetMessagesAsync();
-
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshMessages)));
+                RepetierMessages = await Instance.GetMessagesAsync();
             }
             catch (Exception exc)
             {
@@ -1040,11 +1030,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshWebCalls)));
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
-                WebCalls = await Server.GetWebCallActionsAsync();
-                Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshWebCalls)));
+                WebCalls = await Instance.GetWebCallActionsAsync();
             }
             catch (Exception exc)
             {
@@ -1056,14 +1044,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                //Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnRefreshPrinterState)));
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
-                var state = await Server.GetStateObjectAsync();
+                var state = await Instance.GetStateObjectAsync();
                 if(state != null)
                     CurrentPrinterState = state.Printer;
-
-                //Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnRefreshPrinterState)));
             }
             catch (Exception exc)
             {
@@ -1081,8 +1066,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 }
                 string PrinterName = instance.Item2;
-
-                CurrentJobInfo = await Server.GetCurrentPrintInfoAsync();
+                CurrentJobInfo = await Instance.GetCurrentPrintInfoAsync();
             }
             catch (Exception exc)
             {
@@ -1097,7 +1081,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 _ = instance;
-                Server.ConnectWebSocket();
+                Instance.ConnectWebSocket();
             }
             catch (Exception exc)
             {
@@ -1107,69 +1091,98 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        #region Events
-        async void _dispatcherTimer_Tick(object sender, EventArgs e)
+        #region Commands
+
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
             try
             {
-                if (SettingsManager.Current.RepetierServerPro_EnableLogging)
-                {
-                    logger.WarnFormat(Strings.EventWebSocketClosedFormated, PingCounter);
-                }
-
+                IsBusy = true;
                 await Task.Run(async () =>
                 {
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
-                        FetchPrinterDataViaTimer = true;
-                        List<Task> tasks = new();
+                        ApplicationSettingsKey.RepetierServerPro_Servers,
 
-                        foreach(DragablzTabItem tab in TabItems)
-                        {
-                            tasks.Add(OnRefreshPrinterState(new Tuple<RepetierServerPro, string>(Server, tab.Header)));
-                            tasks.Add(OnRefreshCurrentJobInfo(new Tuple<RepetierServerPro, string>(Server, tab.Header)));
-                        }
-                        await Task.WhenAll(tasks);
-                    }
-                    else
+                        ApplicationSettingsKey.RepetierServerPro_ShowNote,
+                        ApplicationSettingsKey.RepetierServerPro_FirstStart,
+
+                        ApplicationSettingsKey.RepetierServerPro_ExpandView,
+                        ApplicationSettingsKey.RepetierServerPro_ProfileWidth,
+
+                        ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug,
+                        ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos,
+
+                        ApplicationSettingsKey.RepetierServerPro_UpdateInterval,
+
+                    });
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        _dispatcherTimer.Stop();
-                    }
+                        try
+                        {
+                            IsLoading = true;
+
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+
+                            ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
+                            IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
+
+                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.RepetierServerPro_ProfileWidth);
+                            ProfileWidth = ExpandProfileView ?
+                                new GridLength(_tempProfileWidth) :
+                                new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
+
+                            DefaultPrinter = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug);
+                            ShowCurrentConnectionInfos = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, true);
+
+                            UpdateInterval = WebSocketInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.RepetierServerPro_UpdateInterval, GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
                 });
 
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
             }
+            IsBusy = false;
         }
-
         #endregion
 
-        #region Commands
-        public ICommand RefreshDashboardCommand
-        {
-            get { return new RelayCommand(async (p) => await RefreshDashboardAction(), (p) => RefreshDashboardCommand_CanExecute()); }
-        }
-        bool RefreshDashboardCommand_CanExecute()
+        public ICommand RefreshDashboardCommand => new RelayCommand(async(p) => await Task.Run(async() => await RefreshAction()), (p) => RefreshCommand_CanExecute());
+        bool RefreshCommand_CanExecute()
         {
             // Do nothing if no Pro license was found
             return IsLicenseValid;
         }
-        async Task RefreshDashboardAction()
+        async Task RefreshAction()
         {
             //IsRefreshing = true;
             IsConnecting = true;
+            IsBusy = true;
             try
             {
-                if (!Server.IsReady) return;
-                await Server.CheckOnlineAsync();
-                IsOnline = Server.IsOnline;
+                if (!Instance.IsReady) return;
+                await Instance.CheckOnlineAsync();
+                IsOnline = Instance.IsOnline;
                 if (IsOnline)
                 {
-                    Printers = await Server.GetPrintersAsync();
-                    ExternalCommands = await Server.GetExternalCommandsAsync();
+                    Printers = await Instance.GetPrintersAsync();
+                    ExternalCommands = await Instance.GetExternalCommandsAsync();
 
                     // Load last used printer as default
                     if (!string.IsNullOrEmpty(DefaultPrinter))
@@ -1177,37 +1190,163 @@ namespace PrintCostCalculator3d.ViewModels
                         RepetierPrinter defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
                         if (defaultPrinter != null)
                         {
-                            DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == defaultPrinter.Name);
-                            if (item == null)
+                            await Application.Current.Dispatcher.InvokeAsync(async() =>
                             {
-                                TabItems.Add(new DragablzTabItem(defaultPrinter.Name, new RepetierServerProControlPanelView(defaultPrinter.Slug), _tabId));
-                                if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
+                                DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == defaultPrinter.Name);
+                                if (item == null)
                                 {
-                                    await initView.OnViewVisibleAsync();
+                                    TabItems.Add(new DragablzTabItem(defaultPrinter.Name, new RepetierServerProControlPanelView(defaultPrinter.Slug, Instance), _tabId));
+                                    if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
+                                    {
+                                        await initView.OnViewVisibleAsync();
+                                    }
+                                    SelectedTabIndex = TabItems.Count - 1;                             
+                                    }
+                                else
+                                {
+                                    SelectedTabIndex = TabItems.IndexOf(item);
                                 }
-
-                                SelectedTabIndex = TabItems.Count - 1;
-                            }
-                            else
-                            {
-                                SelectedTabIndex = TabItems.IndexOf(item);
-                            }
+                            });
                         }
                     }
                     /* Causes slow loading */
-                    if (!Server.IsListeningToWebsocket)
+                    if (!Instance.IsListeningToWebsocket)
                     {
-                        Server.ConnectWebSocket();
+                        Instance.ConnectWebSocket();
                     }
                 }
-
             }
             catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
             IsConnecting = false;
+            IsBusy = false;
         }
+
+        #region Pro Version
+        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
+        async Task GoProAction()
+        {
+            try
+            {
+                string uri = GlobalStaticConfiguration.goProUri;
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+        #endregion
+
+        #region GoToSettings
+        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
+
+        static void OpenSettingsAction()
+        {
+            EventSystem.RedirectToSettings(SettingsViewName.Repetier);
+        }
+        #endregion
+
+        public ICommand ConnectCommand => new RelayCommand(async (p) => await Task.Run(async () => await ConnectAction()));
+        async Task ConnectAction()
+        {
+            try
+            {
+                IsBusy = true;
+                if (Instance.IsReady)
+                {
+                    await Instance.CheckOnlineAsync();
+                    if (Instance.IsOnline)
+                    {
+                        await OnViewVisibleAsync();
+                    }
+                    else
+                    {
+                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                            Strings.DialogRepetierServerProOfflineHeadline,
+                            Strings.DialogRepetierServerProOfflineContent
+                            );
+                    }
+                }
+                else
+                {
+                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogRepetierServerProNotConfiguredHeadline,
+                        Strings.DialogRepetierServerProNotConfiguredContent
+                        );
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+            IsBusy = false;
+        }
+
+
+        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
+
+        async Task AddTabAction()
+        {
+            try
+            {
+                _tabId++;
+
+                CustomDialog _dialog = new() { Title = Strings.Printers };
+                RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);
+                    if (item == null)
+                    {
+                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Name, new RepetierServerProControlPanelView(instance.SelectedPrinter.Slug, Instance), _tabId));
+                        if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
+                        {
+                            await Task.Run(async () => await initView.OnViewVisibleAsync());
+                        }
+                        SelectedTabIndex = TabItems.Count - 1;
+                    }
+                    else
+                    {
+                        SelectedTabIndex = TabItems.IndexOf(item);
+                    }
+                }, instance =>
+                {
+                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                }
+                , Instance
+                , _dialogCoordinator
+                );
+
+                _dialog.Content = new ChooseRepetierPrinterDialogView()
+                {
+                    DataContext = chooseRepetierPrinterViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+
+        public ItemActionCallback CloseItemCommand => CloseItemAction;
+        static void CloseItemAction(ItemActionCallbackArgs<TabablzControl> args)
+        {
+            try
+            {
+                ((args.DragablzItem.Content as DragablzTabItem)?.View as RepetierServerProControlPanelView)?.CloseTab();
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+        public ICommand SaveCommand { get; }
+
+        public ICommand CancelCommand { get; }
         #endregion
 
         #region Methods
@@ -1241,7 +1380,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region RepetierServer
         void InitRepetierServerPro(string Printer = "")
         {
-            Server = RepetierServerPro.Instance;
+            Instance = RepetierServerPro.Instance;
         }
         #endregion
 
@@ -1263,51 +1402,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public async Task OnViewVisible()
-        {
-            try
-            {
-                if (Server.CheckIfConfigurationHasChanged(RepetierServerPro.Instance))
-                {
-                    Server = RepetierServerPro.Instance;
-                    Server.Error += Server_Error;
-                    Server.WebSocketDataReceived += Server_WebSocketDataReceived;
-                }
-                
-                OnPropertyChanged(nameof(IsLicenseValid));
-                if (IsLicenseValid)
-                    await RefreshDashboardAction();
-                    //Messenger.Default.Send(this, Messages.OnRefreshData.ToString());
-                //RefreshDashboardAction();
-                
-            }
-            catch(Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
-        }
-
-        public void OnViewHide()
-        {
-            try
-            {
-                if (!CloseWebSocketWhenLeaving)
-                    return;
-                _dispatcherTimer.Stop();
-                /*
-                if (WebSocket != null)
-                {
-                    if (WebSocket.ReadyState == WebSocketState.Open)
-                        WebSocket.CloseAsync();
-                }
-                */
-            }
-            catch(Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
-        }
-        public async void AddTab(string host = null)
+        public async Task AddTab(string host = null)
         {
             try
             {
@@ -1315,13 +1410,13 @@ namespace PrintCostCalculator3d.ViewModels
                 _ = host;
 
                 CustomDialog _dialog = new() { Title = Strings.Printers };
-                ChooseRepetierPrinterViewModel chooseRepetierPrinterViewModel = new(async instance =>
+                RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);
                     if (item == null)
                     {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Name, new RepetierServerProControlPanelView(instance.SelectedPrinter.Slug), _tabId));
+                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Name, new RepetierServerProControlPanelView(instance.SelectedPrinter.Slug, Instance), _tabId));
                         if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
                         {
                             await initView.OnViewVisibleAsync();
@@ -1336,7 +1431,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , Server
+                , Instance
                 , _dialogCoordinator
                 );
 
@@ -1353,80 +1448,25 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region iCommands & Actions
-
-        public ICommand GoProCommand
-        {
-            get => new RelayCommand(p => GoProAction());
-        }
-        async void GoProAction()
+        #region LifeCycle
+        /*
+        public async Task OnViewVisibleAsync()
         {
             try
             {
-                string uri = GlobalStaticConfiguration.goProUri;
-                if (!string.IsNullOrEmpty(uri))
+                if (Instance.CheckIfConfigurationHasChanged(RepetierServerPro.Instance))
                 {
-                    var res = await this._dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogGoProHeadline,
-                        Strings.DialogGoProContent,
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
+                    Instance = RepetierServerPro.Instance;
+                    Instance.Error += Server_Error;
+                    Instance.WebSocketDataReceived += Server_WebSocketDataReceived;
                 }
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
 
-        #region GoToSettings
-        public ICommand OpenSettingsCommand
-        {
-            get { return new RelayCommand(p => OpenSettingsAction()); }
-        }
+                OnPropertyChanged(nameof(IsLicenseValid));
+                if (IsLicenseValid)
+                    await RefreshAction();
+                //Messenger.Default.Send(this, Messages.OnRefreshData.ToString());
+                //RefreshDashboardAction();
 
-        static void OpenSettingsAction()
-        {
-            EventSystem.RedirectToSettings(SettingsViewName.Repetier);
-        }
-        #endregion
-
-        public ICommand ConnectCommand
-        {
-            get { return new RelayCommand(async(p) => await ConnectAction()); }
-        }
-        async Task ConnectAction()
-        {
-            try
-            {
-                if (Server.IsReady)
-                {
-
-                    await Server.CheckOnlineAsync();
-                    if (Server.IsOnline)
-                    {
-                        await OnViewVisible();
-                    }
-                    else
-                    {
-                        await this._dialogCoordinator.ShowMessageAsync(this,
-                            Strings.DialogRepetierServerProOfflineHeadline,
-                            Strings.DialogRepetierServerProOfflineContent
-                            );
-                    }
-                }
-                else
-                {
-                    await this._dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogRepetierServerProNotConfiguredHeadline,
-                        Strings.DialogRepetierServerProNotConfiguredContent
-                        );
-                }
             }
             catch (Exception exc)
             {
@@ -1434,73 +1474,31 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-
-        public ICommand AddTabCommand
+       */
+        public async Task OnViewVisibleAsync()
         {
-            get { return new RelayCommand(p => AddTabAction()); }
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    InitServer();
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+                await RefreshAction();
+            });
         }
-
-        async void AddTabAction()
+        public void OnClose()
         {
-            try
-            {
-                _tabId++;
-
-                CustomDialog _dialog = new() { Title = Strings.Printers };
-                ChooseRepetierPrinterViewModel chooseRepetierPrinterViewModel = new(async instance =>
-                {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);
-                    if (item == null)
-                    {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Name, new RepetierServerProControlPanelView(instance.SelectedPrinter.Slug), _tabId));
-                        if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
-                        {
-                            await initView.OnViewVisibleAsync();
-                        }
-
-                        SelectedTabIndex = TabItems.Count - 1;
-                    }
-                    else
-                    {
-                        SelectedTabIndex = TabItems.IndexOf(item);
-                    }
-                }, instance =>
-                {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                }
-                , Server
-                , _dialogCoordinator
-                );
-
-                _dialog.Content = new ChooseRepetierPrinterDialogView()
-                {
-                    DataContext = chooseRepetierPrinterViewModel
-                };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
+            _dispatcherTimer?.Stop();
         }
-
-        public ItemActionCallback CloseItemCommand => CloseItemAction;
-
-        static void CloseItemAction(ItemActionCallbackArgs<TabablzControl> args)
+        public void OnViewHide()
         {
-            try
-            {
-                ((args.DragablzItem.Content as DragablzTabItem)?.View as RepetierServerProControlPanelView)?.CloseTab();
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
+            if (!CloseWebSocketWhenLeaving)
+                return;
+            _dispatcherTimer?.Stop();
         }
-        public ICommand SaveCommand { get; }
-
-        public ICommand CancelCommand { get; }
+        
         #endregion
     }
 }

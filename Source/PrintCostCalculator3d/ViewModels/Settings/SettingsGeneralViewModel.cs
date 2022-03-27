@@ -1,18 +1,20 @@
-﻿using PrintCostCalculator3d.Models;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Applications;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using MahApps.Metro.Controls.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
-using PrintCostCalculator3d.Models.Applications;
-using System.Globalization;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -20,12 +22,41 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        //readonly bool _isLoading;
         #endregion
 
         #region Properties
-        //public ObservableCollection<ApplicationViewInfo> ApplicationViewCollection { get; set; }
+        ObservableCollection<ApplicationViewInfo> _availableApplications = new();
+        public ObservableCollection<ApplicationViewInfo> AvailableApplications
+        {
+            get => _availableApplications;
+            set
+            {
+                if (value == _availableApplications)
+                    return;
+                _availableApplications = value;
+                OnPropertyChanged();
+            }
+        }
+
         public ICollectionView Applications { get; set; }
+
+        ApplicationName _defaultApplicationSelectedName;
+        public ApplicationName DefaultApplicationSelectedName
+        {
+            get => _defaultApplicationSelectedName;
+            set
+            {
+                if (value == _defaultApplicationSelectedName)
+                    return;
+
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_DefaultApplicationViewName, value);
+                }
+                _defaultApplicationSelectedName = value;
+                OnPropertyChanged();
+            }
+        }
 
         ApplicationViewInfo _defaultApplicationSelectedItem;
         public ApplicationViewInfo DefaultApplicationSelectedItem
@@ -37,8 +68,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (value != null && !IsLoading)
-                    SettingsManager.Current.General_DefaultApplicationViewName = value.Name;
-
+                {
+                    DefaultApplicationSelectedName = value.Name;
+                }
                 _defaultApplicationSelectedItem = value;
                 OnPropertyChanged();
             }
@@ -56,9 +88,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _visibleApplicationSelectedItem = value;
-
                 ValidateHideVisibleApplications();
-
                 OnPropertyChanged();
             }
         }
@@ -71,7 +101,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _isVisibleToHideApplicationEnabled)
                     return;
-
                 _isVisibleToHideApplicationEnabled = value;
                 OnPropertyChanged();
             }
@@ -89,9 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _hiddenApplicationSelectedItem = value;
-
                 ValidateHideVisibleApplications();
-
                 OnPropertyChanged();
             }
         }
@@ -120,8 +147,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.General_BackgroundJobInterval = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
+                }
                 _backgroundJobInterval = value;
                 OnPropertyChanged();
             }
@@ -137,8 +165,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.General_HistoryListEntries = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_HistoryListEntries, value);
+                }
                 _historyListEntries = value;
                 OnPropertyChanged();
             }
@@ -155,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (!IsLoading)
                 {
-                    SettingsManager.Current.General_OverwriteCurrencySymbol = value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCurrencySymbol, value);
                     RestartRequired = (value != _overwriteCurrencySymbol);
                 }
 
@@ -175,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (!IsLoading)
                 {
-                    SettingsManager.Current.General_OverwriteNumberFormats = value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteNumberFormats, value);
                     RestartRequired = (value != _overwriteNumberFormats);
                 }
                 _overwriteNumberFormats = value;
@@ -193,8 +222,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.General_CurrencySymbol = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_CurrencySymbol, value);
+                }
                 _CurrencySymbol = value;
                 OnPropertyChanged();
             }
@@ -211,7 +241,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (!IsLoading)
                 {
-                    SettingsManager.Current.General_OverwriteCultureCode = value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCultureCode, value);
                     RestartRequired = (value != _OverwriteCultureCode);
                 }
                 _OverwriteCultureCode = value;
@@ -227,7 +257,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _restartRequired)
                     return;
-
                 _restartRequired = value;
                 OnPropertyChanged();
             }
@@ -296,7 +325,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region Culture
-        ObservableCollection<CultureInfo> _cultures = new ObservableCollection<CultureInfo>();
+        ObservableCollection<CultureInfo> _cultures = new();
         public ObservableCollection<CultureInfo> Cultures
         {
             get => _cultures;
@@ -318,8 +347,9 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_defaultPrintServer == value) return;
                 if (!IsLoading)
-                    SettingsManager.Current.General_PrintServer = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_PrintServer, value);
+                }
                 _defaultPrintServer = value;
                 OnPropertyChanged();
             }
@@ -329,138 +359,181 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor, LoadSettings
-        public SettingsGeneralViewModel()
-        {
-            Cultures = new ObservableCollection<CultureInfo>(CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture).ToList());
-            IsLoading = true;           
-            LoadSettings();
-            IsLoading = false;
-
-            SettingsManager.Current.General_ApplicationList.CollectionChanged += General_ApplicationList_CollectionChanged;
-
-            
-        }
         public SettingsGeneralViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            SettingsManager.Current.General_ApplicationList.CollectionChanged += General_ApplicationList_CollectionChanged;
-
-            
+            Cultures = new ObservableCollection<CultureInfo>(CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture).ToList());
         }
         void General_ApplicationList_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             ApplicationsVisible.Refresh();
             ApplicationsHidden.Refresh();
         }
-
-        void LoadSettings()
+        void InitApplicationList()
         {
-            //ApplicationViewCollection = new ObservableCollection<ApplicationViewInfo>(SettingsManager.Current.General_ApplicationList);
-            Applications = new CollectionViewSource { Source = SettingsManager.Current.General_ApplicationList }.View;
+            Applications = new CollectionViewSource { Source = AvailableApplications }.View;
 
-            ApplicationsVisible = new CollectionViewSource { Source = SettingsManager.Current.General_ApplicationList }.View;
+            ApplicationsVisible = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsVisible.Filter = o =>
             {
-                if (!(o is ApplicationViewInfo info))
+                if (o is not ApplicationViewInfo info)
                     return false;
 
                 return info.IsVisible;
             };
 
-            ApplicationsHidden = new CollectionViewSource { Source = SettingsManager.Current.General_ApplicationList }.View;
+            ApplicationsHidden = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsHidden.Filter = o =>
             {
-                if (!(o is ApplicationViewInfo info))
+                if (o is not ApplicationViewInfo info)
                     return false;
 
                 return !info.IsVisible;
             };
-
+            
             ValidateHideVisibleApplications();
-
-            DefaultApplicationSelectedItem = Applications.Cast<ApplicationViewInfo>().FirstOrDefault(x => x.Name == SettingsManager.Current.General_DefaultApplicationViewName);
-            BackgroundJobInterval = SettingsManager.Current.General_BackgroundJobInterval;
-            HistoryListEntries = SettingsManager.Current.General_HistoryListEntries;
-
-            DefaultPrinterServer = SettingsManager.Current.General_PrintServer;
-
-            OverwriteCurrencySymbol = SettingsManager.Current.General_OverwriteCurrencySymbol;
-            CurrencySymbol = SettingsManager.Current.General_CurrencySymbol;
-
-            OverwriteCultureCode = SettingsManager.Current.General_OverwriteCultureCode;
-            OverwriteNumberFormats = SettingsManager.Current.General_OverwriteNumberFormats;
-
-            if (!string.IsNullOrEmpty(OverwriteCultureCode))
-                SelectedCulture = Cultures.FirstOrDefault(ci => ci.Name == OverwriteCultureCode);
         }
         #endregion
 
         #region ICommands & Actions
-        public ICommand VisibleToHideApplicationCommand
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(p => VisibleToHideApplicationAction()); }
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.General_ApplicationList,
+                        ApplicationSettingsKey.General_DefaultApplicationViewName,
+                        ApplicationSettingsKey.General_BackgroundJobInterval,
+                        ApplicationSettingsKey.General_HistoryListEntries,
+                        ApplicationSettingsKey.General_PrintServer,
+
+                        ApplicationSettingsKey.General_OverwriteCurrencySymbol,
+                        ApplicationSettingsKey.General_CurrencySymbol,
+
+                        ApplicationSettingsKey.General_OverwriteCultureCode,
+                        ApplicationSettingsKey.General_OverwriteNumberFormats,
+
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(settings, ApplicationSettingsKey.General_ApplicationList, new(ApplicationViewManager.GetList()));
+                            InitApplicationList();
+                            AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
+
+                            DefaultApplicationSelectedName = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard);
+                            DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);
+
+                            BackgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_BackgroundJobInterval);
+                            HistoryListEntries = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_HistoryListEntries);
+                            DefaultPrinterServer = DatabaseHandler.Instance.GetSettingsObject<PrintServer>(settings, ApplicationSettingsKey.General_PrintServer);
+
+                            OverwriteCurrencySymbol = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+                            CurrencySymbol = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_CurrencySymbol);
+
+                            OverwriteNumberFormats = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteNumberFormats, false);
+                            OverwriteCultureCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_OverwriteCultureCode, string.Empty);
+
+                            if (!string.IsNullOrEmpty(OverwriteCultureCode))
+                            {
+                                SelectedCulture = Cultures.FirstOrDefault(ci => ci.Name == OverwriteCultureCode);
+                            }
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
 
+        #endregion
+
+        public ICommand VisibleToHideApplicationCommand => new RelayCommand(p => VisibleToHideApplicationAction());
         void VisibleToHideApplicationAction()
         {
-            var index = 0;
+            int index = 0;
+            bool newDefaultApplication = DefaultApplicationSelectedItem.Name == VisibleApplicationSelectedItem.Name;
 
-            var newDefaultApplication = DefaultApplicationSelectedItem.Name == VisibleApplicationSelectedItem.Name;
-
-            for (var i = 0; i < SettingsManager.Current.General_ApplicationList.Count; i++)
+            /*
+            AvailableApplications = DatabaseHandler.Instance.
+                GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
+            AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
+            */
+            for (int i = 0; i < AvailableApplications.Count; i++)
             {
-                if (SettingsManager.Current.General_ApplicationList[i].Name != VisibleApplicationSelectedItem.Name)
+                if (AvailableApplications[i].Name != VisibleApplicationSelectedItem.Name)
+                {
                     continue;
-
+                }
                 index = i;
-
                 break;
             }
 
             // Remove and add will fire a collection changed event --> detected in MainWindow
-            var info = SettingsManager.Current.General_ApplicationList[index];
-
+            ApplicationViewInfo info = AvailableApplications[index];
             info.IsVisible = false;
 
-            SettingsManager.Current.General_ApplicationList.RemoveAt(index);
-            SettingsManager.Current.General_ApplicationList.Insert(index, info);
+            AvailableApplications.RemoveAt(index);
+            AvailableApplications.Insert(index, info);
+
+            //DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
+            /*
+            AvailableApplications = DatabaseHandler.Instance.
+                GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
+            */
+            //ApplicationsVisible?.Refresh();
+            //ApplicationsHidden?.Refresh();
 
             if (newDefaultApplication)
+            {
                 DefaultApplicationSelectedItem = ApplicationsVisible.Cast<ApplicationViewInfo>().FirstOrDefault();
-
+            }
             ValidateHideVisibleApplications();
         }
 
-        public ICommand HideToVisibleApplicationCommand
-        {
-            get { return new RelayCommand(p => HideToVisibleApplicationAction()); }
-        }
-
+        public ICommand HideToVisibleApplicationCommand => new RelayCommand(p => HideToVisibleApplicationAction());
         void HideToVisibleApplicationAction()
         {
-            var index = 0;
-
-            for (var i = 0; i < SettingsManager.Current.General_ApplicationList.Count; i++)
+            int index = 0;
+            for (int i = 0; i < AvailableApplications?.Count; i++)
             {
-                if (SettingsManager.Current.General_ApplicationList[i].Name == HiddenApplicationSelectedItem.Name)
+                if (AvailableApplications[i].Name == HiddenApplicationSelectedItem.Name)
                 {
                     index = i;
                     break;
                 }
             }
 
-            // Remove and add will fire a collection changed event --> detected in MainWindow
-            var info = SettingsManager.Current.General_ApplicationList[index];
+            ApplicationViewInfo info = AvailableApplications[index];
 
             info.IsVisible = true;
 
-            SettingsManager.Current.General_ApplicationList.RemoveAt(index);
-            SettingsManager.Current.General_ApplicationList.Insert(index, info);
+            AvailableApplications.RemoveAt(index);
+            AvailableApplications.Insert(index, info);
 
             ValidateHideVisibleApplications();
         }
@@ -471,10 +544,23 @@ namespace PrintCostCalculator3d.ViewModels
         {
             IsVisibleToHideApplicationEnabled = ApplicationsVisible.Cast<ApplicationViewInfo>().Count() > 1 && VisibleApplicationSelectedItem != null;
             IsHideToVisibleApplicationEnabled = ApplicationsHidden.Cast<ApplicationViewInfo>().Any() && HiddenApplicationSelectedItem != null;
-        }
-        public void OnViewVisible()
-        {
 
+            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
+        }
+        #endregion
+
+
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()
@@ -483,6 +569,4 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
     }
-
-
 }

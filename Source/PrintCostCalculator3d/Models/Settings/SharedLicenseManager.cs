@@ -1,26 +1,28 @@
 ﻿// Contains code from: https://stackoverflow.com/questions/10168240/encrypting-decrypting-a-string-in-c-sharp 
 
+using AndreasReitberger.Core.Utilities;
+using log4net;
+using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Events;
+using PrintCostCalculator3d.Models.WooCommerce;
+using PrintCostCalculator3d.Resources.Localization;
 using System;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using System.Management;
+using System.Net;
+using System.Runtime.Serialization.Json;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
-using System.Xml.Serialization;
-using System.Net;
-using System.Web;
-using System.Runtime.Serialization.Json;
-using System.Management;
 using System.Text.RegularExpressions;
-using log4net;
-using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Models.Events;
-using System.Collections.Specialized;
-using AndreasReitberger.Utilities;
-using PrintCostCalculator3d.Models.WooCommerce;
+using System.Threading;
+using System.Web;
+using System.Windows;
+using System.Xml.Serialization;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -30,15 +32,15 @@ namespace PrintCostCalculator3d.Models.Settings
         public const string LicensesFileName = "Licenes";
         public const string LicensesExtension = "xml";
 
-        public Regex FormatCheck = new Regex("^AR-((\\w{8})-){2}(\\w{8})$");
-        public Regex FormatCheckEnvato = new Regex("^(\\w{8})-((\\w{4})-){3}(\\w{12})$", RegexOptions.IgnoreCase);
+        public Regex FormatCheck = new("^AR-((\\w{8})-){2}(\\w{8})$");
+        public Regex FormatCheckEnvato = new("^(\\w{8})-((\\w{4})-){3}(\\w{12})$", RegexOptions.IgnoreCase);
 
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
 
         #region Properties
         // Collection with ID, Name, Username, Password
-        ObservableCollection<LicenseInfo> _licenses = new ObservableCollection<LicenseInfo>();
+        ObservableCollection<LicenseInfo> _licenses = new();
         public ObservableCollection<LicenseInfo> Licenses
         {
             get => _licenses;
@@ -136,14 +138,15 @@ namespace PrintCostCalculator3d.Models.Settings
         void Licenses_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             LicensesChanged = true;
-            var col = sender as ObservableCollection<LicenseInfo>;
-            if (col == null || col.Count == 0)
+            if (sender is not ObservableCollection<LicenseInfo> col || col.Count == 0)
+            {
                 LicensesIsValid = IsLicenseValid(null);
+            }
             else
             {
                 // Check next license if available
                 LicensesIsValid = IsLicenseValid(col[0]);
-           }
+            }
             //OnPropertyChanged(nameof(hasValidLicense));
         }
         #endregion
@@ -159,27 +162,18 @@ namespace PrintCostCalculator3d.Models.Settings
             return Licenses.FirstOrDefault(x => x.ID == id);
         }
 
-        public bool hasValidLicense
-        {
-            get
-            {
-                if (!IsLoaded || Licenses.Count == 0)
-                    return false;
-                else if (Licenses.Count == 1 && Licenses[0].isValid)
-                    return true;
-                else
-                    return false;
-            }
-        }
+        public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].isValid;
 
         public bool IsOnline { get => LicenseServerIsAvailable(); }
         bool LicenseServerIsAvailable()
         {
             try
             {
-                using (var client = new WebClient())
+                using (WebClient client = new())
                 using (client.OpenRead(GlobalStaticConfiguration.licenseUri))
+                {
                     return true;
+                }
             }
             catch
             {
@@ -189,10 +183,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         SecureString _masterPassword;
 
-        public bool VerifyMasterPasword(SecureString license)
-        {
-            return SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
-        }
+        public bool VerifyMasterPasword(SecureString license) => SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
 
         public string GetLicensesFileName()
         {
@@ -250,13 +241,11 @@ namespace PrintCostCalculator3d.Models.Settings
 
         void DeserializeFromByteArray(byte[] xml)
         {
-            var xmlSerializer = new XmlSerializer(typeof(List<LicenseInfoSerializable>));
+            XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
 
-            using (var memoryStream = new MemoryStream(xml))
-            {
-                ((List<LicenseInfoSerializable>)(xmlSerializer.Deserialize(memoryStream))).ForEach(license => 
+            using MemoryStream memoryStream = new(xml);
+            ((List<LicenseInfoSerializable>)xmlSerializer.Deserialize(memoryStream)).ForEach(license =>
                 AddLicense(new LicenseInfo(license.ID, SecureStringHelper.ConvertToSecureString(license.License), license.isValid, license.LastLicenseCheck)));
-            }
         }
 
         public void Save()
@@ -264,7 +253,7 @@ namespace PrintCostCalculator3d.Models.Settings
             try
             {
                 // Create the directory if it does not exist
-                Directory.CreateDirectory(SettingsManager.GetSettingsLocation());
+                _ = Directory.CreateDirectory(SettingsManager.GetSettingsLocation());
                 // Serialize as xml (utf-8)
                 byte[] credentials = SerializeToByteArray();
 
@@ -287,23 +276,18 @@ namespace PrintCostCalculator3d.Models.Settings
         byte[] SerializeToByteArray()
         {
             // Convert CredentialInfo to CredentialInfoSerializable
-            var list = new List<LicenseInfoSerializable>();
+            List<LicenseInfoSerializable> list = new();
 
-            foreach (var info in Licenses)
+            foreach (LicenseInfo info in Licenses)
             {
                 list.Add(new LicenseInfoSerializable(info.ID, SecureStringHelper.ConvertToString(info.License), info.isValid, info.LastLicenseCheck));
             }
 
-            var xmlSerializer = new XmlSerializer(typeof(List<LicenseInfoSerializable>));
-
-            using (var memoryStream = new MemoryStream())
-            {
-                using (var streamWriter = new StreamWriter(memoryStream, Encoding.UTF8))
-                {
-                    xmlSerializer.Serialize(streamWriter, list);
-                    return memoryStream.ToArray();
-                }
-            }
+            XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
+            using MemoryStream memoryStream = new();
+            using StreamWriter streamWriter = new(memoryStream, Encoding.UTF8);
+            xmlSerializer.Serialize(streamWriter, list);
+            return memoryStream.ToArray();
         }
 
         public void SetMasterPassword(SecureString masterPasword)
@@ -315,9 +299,12 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             try
             {
-                Licenses.Add(license);
-                Save();
-                logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
+                DispatchManager.UpdateUIThreadSave(() =>
+                {
+                    Licenses.Add(license);
+                    Save();
+                    logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
+                });
             }
             catch (Exception exc)
             {
@@ -329,9 +316,12 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             try
             {
-                Licenses.Remove(license);
-                Save();
-                logger.InfoFormat(Strings.EventLicenseRemovedFormated, license.ToString());
+                DispatchManager.UpdateUIThreadSave(() =>
+                {
+                    Licenses.Remove(license);
+                    Save();
+                    logger.InfoFormat(Strings.EventLicenseRemovedFormated, license.ToString());
+                });
             }
             catch (Exception exc)
             {
@@ -340,88 +330,68 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         #region Encryption / Decryption
-        const int KeySize = 256;
-        const int Iterations = 100000;
+        const int keySize = 256;
+        const int iterations = 100000;
 
         static byte[] Encrypt(byte[] text, string password)
         {
-            var salt = Generate256BitsOfRandomEntropy();
-            var iv = Generate256BitsOfRandomEntropy();
+            byte[] salt = Generate256BitsOfRandomEntropy();
+            byte[] iv = Generate256BitsOfRandomEntropy();
 
-            using (var rfc2898DeriveBytes = new Rfc2898DeriveBytes(password, salt, Iterations))
-            {
-                var key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-                using (var rijndaelManaged = new RijndaelManaged())
-                {
-                    rijndaelManaged.BlockSize = 256;
-                    rijndaelManaged.Mode = CipherMode.CBC;
-                    rijndaelManaged.Padding = PaddingMode.PKCS7;
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
 
-                    using (var encryptor = rijndaelManaged.CreateEncryptor(key, iv))
-                    {
-                        using (var memoryStream = new MemoryStream())
-                        {
-                            using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
-                            {
-                                cryptoStream.Write(text, 0, text.Length);
-                                cryptoStream.FlushFinalBlock();
+            using ICryptoTransform encryptor = rijndaelManaged.CreateEncryptor(key, iv);
+            using MemoryStream memoryStream = new();
+            using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
+            cryptoStream.Write(text, 0, text.Length);
+            cryptoStream.FlushFinalBlock();
 
-                                var cipher = salt;
-                                cipher = cipher.Concat(iv).ToArray();
-                                cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+            byte[] cipher = salt;
+            cipher = cipher.Concat(iv).ToArray();
+            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
 
-                                memoryStream.Close();
-                                cryptoStream.Close();
+            memoryStream.Close();
+            cryptoStream.Close();
 
-                                return cipher;
-                            }
-                        }
-                    }
-                }
-            }
+            return cipher;
         }
 
         static byte[] Decrypt(byte[] cipherWithSaltAndIv, string password)
         {
-            var salt = cipherWithSaltAndIv.Take(KeySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
-            var iv = cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
-            var cipher = cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+            byte[] salt = cipherWithSaltAndIv.Take(keySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
+            byte[] iv = cipherWithSaltAndIv.Skip(keySize / 8).Take(keySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((keySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
 
-            using (var rfc2898DeriveBytes = new Rfc2898DeriveBytes(password, salt, Iterations))
-            {
-                var key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-                using (var rijndaelManaged = new RijndaelManaged())
-                {
-                    rijndaelManaged.BlockSize = 256;
-                    rijndaelManaged.Mode = CipherMode.CBC;
-                    rijndaelManaged.Padding = PaddingMode.PKCS7;
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
 
-                    using (var decryptor = rijndaelManaged.CreateDecryptor(key, iv))
-                    {
-                        using (var memoryStream = new MemoryStream(cipher))
-                        {
-                            using (var cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
-                            {
-                                var text = new byte[cipher.Length];
-                                cryptoStream.Read(text, 0, text.Length);
+            using ICryptoTransform decryptor = rijndaelManaged.CreateDecryptor(key, iv);
+            using MemoryStream memoryStream = new(cipher);
+            using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
+            byte[] text = new byte[cipher.Length];
+            cryptoStream.Read(text, 0, text.Length);
 
-                                memoryStream.Close();
-                                cryptoStream.Close();
+            memoryStream.Close();
+            cryptoStream.Close();
 
-                                return text;
-                            }
-                        }
-                    }
-                }
-            }
+            return text;
         }
         static byte[] Generate256BitsOfRandomEntropy()
         {
-            var randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
+            byte[] randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
 
-            using (var rngCryptoServiceProvider = new RNGCryptoServiceProvider())
+            using (RNGCryptoServiceProvider rngCryptoServiceProvider = new())
             {
                 rngCryptoServiceProvider.GetBytes(randomBytes);
             }
@@ -433,15 +403,13 @@ namespace PrintCostCalculator3d.Models.Settings
         #region Verify / Check
         public bool VerifyLicenseFormat(string PurchaseCode)
         {
-            if (PurchaseCode.Length == 0)
-                return false;
-            return Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
+            return PurchaseCode.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
         }
 
-         bool StatusLicenseEnvato(out string resultMessage, LicenseInfo License)
+        bool StatusLicenseEnvato(out string resultMessage, LicenseInfo License)
         {
-            var builder = new UriBuilder(GlobalStaticConfiguration.author_sales_enpoint_uri);          
-            var syncClient = new WebClient();
+            UriBuilder builder = new(GlobalStaticConfiguration.author_sales_enpoint_uri);
+            WebClient syncClient = new();
             syncClient.Headers.Add("Authorization", $"Bearer {GlobalStaticConfiguration.accesstoken}");
             syncClient.Headers.Add("User-Agent", "A software tool to calculate prices for 3D Prints.");
 
@@ -451,10 +419,10 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 //GET DATA FROM PURCHASE CODE
                 string data = QueryString(builder, SecureStringHelper.ConvertToString(License.License));
-                var responseStream = syncClient.DownloadString(data);
+                string responseStream = syncClient.DownloadString(data);
 
-                DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(VerifyPurchaseCodeRespone));
-                var ms = new MemoryStream(System.Text.ASCIIEncoding.ASCII.GetBytes(responseStream));
+                DataContractJsonSerializer js = new(typeof(VerifyPurchaseCodeRespone));
+                MemoryStream ms = new(Encoding.ASCII.GetBytes(responseStream));
 
                 VerifyPurchaseCodeRespone ar = (VerifyPurchaseCodeRespone)js.ReadObject(ms);
                 //CHECK IF TE ITEM ID IS THE SAME AS SET FOR THIS TOOL
@@ -462,14 +430,14 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     License.isValid = true;
                     resultMessage = "License is valid!";
-                        return true;
-                    }
-                    else
-                    {
-                    resultMessage = "License is valid, but for a diffrent item";
-                        return false;
-                    }
+                    return true;
                 }
+                else
+                {
+                resultMessage = "License is valid, but for a diffrent item";
+                    return false;
+                }
+            }
             catch (Exception exc)
             {
                 resultMessage = "The purchase code you've provided is not valid for this application";
@@ -572,7 +540,7 @@ namespace PrintCostCalculator3d.Models.Settings
                         return false;
                     }
                 }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
+                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205" || ar[0].ErrorCode == "s215"))
                 {
                     //var curLic = GetLicenseByID(lic.ID).LastLicenseCheck = DateTime.Now;
                     //Save();
@@ -781,26 +749,24 @@ namespace PrintCostCalculator3d.Models.Settings
         static string QueryString(UriBuilder builder, string PurchaseCode)
         {
             //build the query string.
-            var query = HttpUtility.ParseQueryString(builder.Query);
+            NameValueCollection query = HttpUtility.ParseQueryString(builder.Query);
             query["code"] = PurchaseCode;
             builder.Query = query.ToString();
             return builder.ToString();
         }
         static ActivationResponseWooSl[] ResponseWooSl(WooCommerceSoftwareLicenseAction action, LicenseInfo lic)
         {
-            var builder = new UriBuilder(GlobalStaticConfiguration.licenseUri);
-            var syncClient = new WebClient();
+            UriBuilder builder = new(GlobalStaticConfiguration.licenseUri);
+            WebClient syncClient = new();
             ServicePointManager.Expect100Continue = true;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             string query;
             try
             {
                 string responseStream = syncClient.DownloadString(query = QueryStringWooCommerceSl(builder, action, lic));
-                using (var ms = new MemoryStream(Encoding.Unicode.GetBytes(responseStream)))
-                {
-                    DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(ActivationResponseWooSl[]));
-                    return (ActivationResponseWooSl[])js.ReadObject(ms);
-                }
+                using MemoryStream ms = new(Encoding.Unicode.GetBytes(responseStream));
+                DataContractJsonSerializer js = new(typeof(ActivationResponseWooSl[]));
+                return (ActivationResponseWooSl[])js.ReadObject(ms);
             }
             catch (Exception exc)
             {
@@ -815,19 +781,17 @@ namespace PrintCostCalculator3d.Models.Settings
         /// <returns></returns>
         static CodeVersionResponseWooSl[] CodeVersionWooSl(WooCommerceSoftwareLicenseAction action, LicenseInfo lic = null)
         {
-            var builder = new UriBuilder(GlobalStaticConfiguration.licenseUri);
-            var syncClient = new WebClient();
+            UriBuilder builder = new(GlobalStaticConfiguration.licenseUri);
+            WebClient syncClient = new();
             ServicePointManager.Expect100Continue = true;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             try
             {
                 string query;
                 string responseStream = syncClient.DownloadString(query = QueryStringWooCommerceSl(builder, action, lic));
-                using (var ms = new MemoryStream(Encoding.Unicode.GetBytes(responseStream)))
-                {
-                    DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(CodeVersionResponseWooSl[]));
-                    return (CodeVersionResponseWooSl[])js.ReadObject(ms);
-                }
+                using MemoryStream ms = new(Encoding.Unicode.GetBytes(responseStream));
+                DataContractJsonSerializer js = new(typeof(CodeVersionResponseWooSl[]));
+                return (CodeVersionResponseWooSl[])js.ReadObject(ms);
             }
             catch (Exception exc)
             {
@@ -840,7 +804,7 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             Guid uuid = Guid.NewGuid();
 
-            ManagementClass mc = new ManagementClass("Win32_ComputerSystemProduct");
+            ManagementClass mc = new("Win32_ComputerSystemProduct");
             ManagementObjectCollection moc = mc.GetInstances();
 
             foreach (ManagementObject mo in moc)
@@ -869,8 +833,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     // If not, do the check
                     else
                     {
-                        string mes;
-                        License.isValid = StatusLicenseWooSl(out mes, License);
+                        License.isValid = StatusLicenseWooSl(out string mes, License);
                         logger.Info(string.Format(Strings.EventLicenseCheckMessageFormated, mes));
                         License.LastLicenseCheck = DateTime.Now;
                         return License.isValid;
@@ -879,8 +842,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 // Envato license
                 else if (FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(License.License)))
                 {
-                    string mes;
-                    License.isValid = StatusLicenseEnvato(out mes, License);
+                    License.isValid = StatusLicenseEnvato(out string mes, License);
                     License.LastLicenseCheck = DateTime.Now;
                     return License.isValid;
                 }

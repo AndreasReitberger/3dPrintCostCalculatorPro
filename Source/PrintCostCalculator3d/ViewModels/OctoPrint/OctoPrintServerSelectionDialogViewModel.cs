@@ -1,9 +1,9 @@
 ﻿using AndreasReitberger;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintServer> _servers = new ObservableCollection<OctoPrintServer>();
+        ObservableCollection<OctoPrintServer> _servers = new();
         public ObservableCollection<OctoPrintServer> Servers
         {
             get => _servers;
@@ -60,39 +60,24 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public OctoPrintServerSelectionDialogViewModel(
-            Action<OctoPrintServerSelectionDialogViewModel> saveCommand, 
-            Action<OctoPrintServerSelectionDialogViewModel> cancelHandler, 
-            ObservableCollection<OctoPrintServer> ServerList)
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            IsLicenseValid = LicenseManager.LicensesIsValid;
-            LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            Servers = ServerList;
-            if (Servers.Count > 0)
-                SelectedServer = Servers[0];
-        }
         public OctoPrintServerSelectionDialogViewModel(
             Action<OctoPrintServerSelectionDialogViewModel> saveCommand,
             Action<OctoPrintServerSelectionDialogViewModel> cancelHandler,
-            ObservableCollection<OctoPrintServer> ServerList, IDialogCoordinator dialogCoordinator)
+            ObservableCollection<OctoPrintServer> ServerList,
+            IDialogCoordinator dialogCoordinator
+            )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
+
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             Servers = ServerList;
-            if (Servers.Count > 0)
-                SelectedServer = Servers[0];
-            this._dialogCoordinator = dialogCoordinator;
-        }
-        void LoadSettings()
-        {
+            SelectedServer = Servers?.FirstOrDefault();            
         }
         #endregion
 
@@ -104,14 +89,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region iCommands & Actions
-        public ICommand SelectedServerChangedCommand
-        {
-            get => new RelayCommand(p => SelectedServerChangedAction(p));
-        }
+        #region Commands & Actions
+        public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
         void SelectedServerChangedAction(object p)
         {
-            OctoPrintServer server = p as OctoPrintServer;
+            if(p is OctoPrintServer server)
+            {
+
+            }
         }
 
         public ICommand SaveCommand { get; }

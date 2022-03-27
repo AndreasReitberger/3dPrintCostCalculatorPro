@@ -1,19 +1,7 @@
-﻿using PrintCostCalculator3d.ViewModels;
-using MahApps.Metro.Controls.Dialogs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.ViewModels;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PrintCostCalculator3d.Views
 {
@@ -22,7 +10,7 @@ namespace PrintCostCalculator3d.Views
     /// </summary>
     public partial class SettingsRepetierServerView : UserControl
     {
-        readonly SettingsRepetierServerViewModel _viewModel = new SettingsRepetierServerViewModel(DialogCoordinator.Instance);
+        readonly SettingsRepetierServerViewModel _viewModel = new(DialogCoordinator.Instance);
 
         public SettingsRepetierServerView()
         {
@@ -30,5 +18,14 @@ namespace PrintCostCalculator3d.Views
             DataContext = _viewModel;
         }
 
+        public void OnViewHide()
+        {
+            _viewModel?.OnViewHide();
+        }
+
+        public async Task OnViewVisibleAsync()
+        {
+            await _viewModel?.OnViewVisibleAsync();
+        }
     }
 }

@@ -24,12 +24,8 @@
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
     </UserControl.Resources>
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="auto"/>
-        </Grid.RowDefinitions>
         <ScrollViewer Style="{StaticResource DefaultScrollViewer}">
-            <DockPanel Grid.Row="0">
+            <DockPanel>
                 <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.GcodeParser}" DockPanel.Dock="Top"/>
                 <DockPanel DockPanel.Dock="Top">
                     <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.GcodeParserKnownSlicersNote}" 
@@ -51,10 +47,10 @@
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
                     <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.Note_SlicerPrinterConfiguration}" 
                                             Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                            <Rectangle.Resources>
-                                <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
-                            </Rectangle.Resources>
-                        </Rectangle>
+                        <Rectangle.Resources>
+                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                        </Rectangle.Resources>
+                    </Rectangle>
 
                     <Button 
                             DockPanel.Dock="Right"
@@ -64,13 +60,13 @@
                             >
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource DefaultButton}">
-                            <Setter Property="IsEnabled" Value="True"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding PrinterConfig}" Value="{x:Null}">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
+                                <Setter Property="IsEnabled" Value="True"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding PrinterConfig}" Value="{x:Null}">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
                         </Button.Style>
                     </Button>
                     <ComboBox 
@@ -79,16 +75,16 @@
                         DisplayMemberPath="PrinterName"
                         SelectedValuePath="PrinterName"
                         Height="42">
-                    <ComboBox.Style>
-                        <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBox}">
-                            <Setter Property="IsEnabled" Value="True"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding PrinterConfigs.Count}" Value="0">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ComboBox.Style>
+                        <ComboBox.Style>
+                            <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBox}">
+                                <Setter Property="IsEnabled" Value="True"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding PrinterConfigs.Count}" Value="0">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ComboBox.Style>
                         <!-- Mahapps 2.x -->
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
@@ -107,7 +103,7 @@
                     </GroupBox.Style>
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=RenameBox}" />
                                 </Rectangle.OpacityMask>
@@ -131,7 +127,7 @@
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -159,7 +155,7 @@
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -188,7 +184,7 @@
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -218,7 +214,7 @@
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -247,7 +243,7 @@
 
                         </DockPanel>
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -278,7 +274,7 @@
                         </DockPanel>
                         <!-- Correction factor -->
                         <DockPanel DockPanel.Dock="Top">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Speedometer}" />
                                 </Rectangle.OpacityMask>
@@ -339,10 +335,9 @@
                 <!-- Known Slicer -->
                 <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.KnownSlicersForCommentRead}" DockPanel.Dock="Top"/>
                 <ListBox ItemsSource="{Binding KnownSlicers, Mode=OneWay}" DockPanel.Dock="Top" Margin="5">
-                    
+
                 </ListBox>
             </DockPanel>
         </ScrollViewer>
-
     </Grid>
 </UserControl>

@@ -20,15 +20,15 @@
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
+            <RowDefinition />
         </Grid.RowDefinitions>
         <!-- If File -->
         <Grid Visibility="{Binding Model.Type, Converter={StaticResource OctoPrintModelTypeToVisibilityCollapsedReverseConverter}}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50" />
                 <ColumnDefinition Width="50" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition  />
+                <ColumnDefinition  />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
@@ -56,19 +56,19 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-            
+
             <CheckBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="4" Content="{x:Static localization:Strings.Info}"
                  Style="{StaticResource ExpanderDownHeader}" IsChecked="{Binding IsExpanded}" HorizontalAlignment="Left" Margin="10,5"/>
-            
+
             <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4"
                 Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition />
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition  />
+                    <ColumnDefinition  />
                 </Grid.ColumnDefinitions>
                 <!-- Details -->
                 <DockPanel Grid.Column="0" Grid.ColumnSpan="1" Margin="5" Grid.RowSpan="1">
@@ -129,119 +129,146 @@
                     </DockPanel>
                     <Label />
                 </DockPanel>
-                <Button Margin="5,10" VerticalAlignment="Top" Grid.Row="1" Grid.ColumnSpan="2"
-                        Command="{Binding DataContext.DownloadGcodeFileFromTemplateCommand, 
-                                            RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                        CommandParameter="{Binding .}" 
-                        HorizontalAlignment="Left"
-                        >
+                <Button
+                    Margin="5,10"
+                    VerticalAlignment="Top"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Command="{Binding DataContext.DownloadGcodeFileFromTemplateCommand, 
+                                        RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                    CommandParameter="{Binding .}" 
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource ImageWithTextButton}"
+                    >
                     <Button.Content>
                         <Grid Margin="5,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition  />
                             </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                            <Rectangle
+                                Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                >
                                 <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Download}" />
+                                    <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:MaterialLight Kind=Download}"
+                                        />
                                 </Rectangle.OpacityMask>
                             </Rectangle>
-                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Download}" TextAlignment="Center" Margin="10,5" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="{x:Static localization:Strings.Download}"
+                                TextAlignment="Center"
+                                Margin="10,5" 
+                                />
                         </Grid>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-                        </Style>
-                    </Button.Style>
                 </Button>
             </Grid>
-            
+
             <!-- Buttons -->
-            <DockPanel Grid.Row="0" Grid.Column="3">
+            <DockPanel 
+                Grid.Column="3"
+                >
                 <!-- Delete Button -->
-                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                        Command="{Binding DataContext.DeleteModelFromTemplateCommand, 
-                                            RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                        CommandParameter="{Binding }" 
-                        >
+                <Button
+                    Margin="5"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Right"
+                    Command="{Binding DataContext.DeleteModelFromTemplateCommand, 
+                                        RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                    CommandParameter="{Binding }" 
+                    Style="{StaticResource ImageButton}"
+                    >
                     <Button.Content>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </Grid>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                    />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-               
-                        </Style>
-                    </Button.Style>
                 </Button>
 
                 <!-- Print Button -->
-                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                        Command="{Binding DataContext.PrintModelFromTemplateCommand, 
-                                            RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                        CommandParameter="{Binding }" 
-                        >   
+                <Button
+                    Margin="5"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Right"
+                    Command="{Binding DataContext.PrintModelFromTemplateCommand, 
+                                        RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                    CommandParameter="{Binding }"
+                    Style="{StaticResource ImageButton}"
+                    >
                     <Button.Content>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Printer3d}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </Grid>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:Material Kind=Printer3d}"
+                                    />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-               
-                        </Style>
-                    </Button.Style>
                 </Button>
 
-                <Label DockPanel.Dock="Left"/>
+                <Separator
+                    Style="{StaticResource DefaultSeparator}"
+                    />
             </DockPanel>
         </Grid>
         <!-- If Folder -->
-        <Grid Visibility="{Binding Model.Type, Converter={StaticResource OctoPrintModelTypeToVisibilityCollapsedConverter}}">
+        <Grid
+            Visibility="{Binding Model.Type, Converter={StaticResource OctoPrintModelTypeToVisibilityCollapsedConverter}}"
+            >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50" />
                 <ColumnDefinition Width="50" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition  />
+                <ColumnDefinition  />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
                 <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition />
             </Grid.RowDefinitions>
             <!-- Checkbox -->
-            <CheckBox Grid.Column="0" Grid.Row="0" Content="" IsEnabled="False"
-                IsChecked="{Binding Selected}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <CheckBox 
+                Content=""
+                IsEnabled="False"
+                IsChecked="{Binding Selected}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                />
             <!-- Icon -->
-            <Rectangle Grid.Column="1" Margin="10" Style="{StaticResource RectangleItemTemplate}">
+            <Rectangle
+                Grid.Column="1"
+                Margin="10"
+                Style="{StaticResource RectangleItemTemplate}"
+                >
                 <Rectangle.OpacityMask>
-                    <!-- ReSharper disable once Xaml.BindingWithContextNotResolved, can not bind to (networkManager:SettingsViewInfo.Icon) -->
-                    <VisualBrush Stretch="Uniform" Visual="{Binding Icon}" />
+                    <VisualBrush
+                        Stretch="Uniform"
+                        Visual="{Binding Icon}"
+                        />
                 </Rectangle.OpacityMask>
             </Rectangle>
 
             <!-- Model Name -->
-            <TextBlock Grid.Column="2" Text="{Binding Name}" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Left">
+            <TextBlock
+                Grid.Column="2"
+                Text="{Binding Name}"
+                Margin="5"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"
+                >
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockItemTemplate}">
                         <Setter Property="Margin" Value="0,0,10,0" />
@@ -252,63 +279,61 @@
             </TextBlock>
 
             <!-- Buttons -->
-            <DockPanel Grid.Row="0" Grid.Column="4">
+            <DockPanel 
+                Grid.Column="4"
+                >
                 <!-- Delete Button -->
-                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
+                <Button
+                    Margin="5"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Right"
                     Command="{Binding DataContext.DeleteModelFromTemplateCommand, 
                     RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                    CommandParameter="{Binding }" 
-                >
+                    CommandParameter="{Binding }"
+                    Style="{StaticResource ImageButton}"
+                    >
                     <Button.Content>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </Grid>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                    />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-                            
-                        </Style>
-                    </Button.Style>
                 </Button>
 
                 <!-- Open folder Button -->
-                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                        Command="{Binding DataContext.EnterOctoPrintFolderFromTemplateCommand, 
-                                            RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                        CommandParameter="{Binding }" 
-                >
+                <Button
+                    Margin="5"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Right"
+                    Command="{Binding DataContext.EnterOctoPrintFolderFromTemplateCommand, 
+                                        RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                    CommandParameter="{Binding }"
+                    Style="{StaticResource ImageButton}"
+                    >
                     <Button.Content>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FolderOpen}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </Grid>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:Material Kind=FolderOpenOutline}"
+                                    />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-                        </Style>
-                    </Button.Style>
                 </Button>
 
-                <Label DockPanel.Dock="Left"/>
+                <Separator
+                    Style="{StaticResource DefaultSeparator}"
+                    />
             </DockPanel>
         </Grid>
     </Grid>
-
 </UserControl>

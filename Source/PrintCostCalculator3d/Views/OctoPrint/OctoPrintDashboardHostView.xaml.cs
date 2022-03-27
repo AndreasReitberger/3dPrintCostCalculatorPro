@@ -12,10 +12,10 @@ namespace PrintCostCalculator3d.Views
     public partial class OctoPrintDashboardHostView : UserControl
     {
         readonly OctoPrintDashboardHostViewModel _viewModel;
-        public OctoPrintDashboardHostView(string Server)
+        public OctoPrintDashboardHostView(string server)
         {
             InitializeComponent(); 
-            _viewModel = new OctoPrintDashboardHostViewModel(DialogCoordinator.Instance, Server);
+            _viewModel = new OctoPrintDashboardHostViewModel(DialogCoordinator.Instance, server);
             DataContext = _viewModel;
 
             InterTabController.Partition = ApplicationName.OctoPrintDashboard.ToString();
@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Views
 
         public async Task OnViewVisibleAsync()
         {
-            await _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
     }
 }

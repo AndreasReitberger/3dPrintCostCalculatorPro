@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
@@ -42,6 +41,18 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        string _serverName;
+        public string ServerName
+        {
+            get => _serverName;
+            set
+            {
+                if (_serverName == value) return;
+                _serverName = value;
+                OnPropertyChanged();
+            }
+        }
+
         string _address;
         public string Address
         {
@@ -55,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        int _port = 80;
+        int _port = GlobalStaticConfiguration.OctoPrint_DefaultPort;
         public int Port
         {
             get => _port;
@@ -108,14 +119,17 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public OctoPrintNewServerDialogViewModel(Action<OctoPrintNewServerDialogViewModel> saveCommand, Action<OctoPrintNewServerDialogViewModel> cancelHandler, OctoPrintServer server = null)
+
+        public OctoPrintNewServerDialogViewModel(
+            Action<OctoPrintNewServerDialogViewModel> saveCommand, 
+            Action<OctoPrintNewServerDialogViewModel> cancelHandler,
+            IDialogCoordinator dialogCoordinator,
+            OctoPrintServer server = null
+            )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -123,42 +137,13 @@ namespace PrintCostCalculator3d.ViewModels
             IsEdit = server != null;
             try
             {
-                LoadItem(server ?? new OctoPrintServer());
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LoadItem(server ?? new OctoPrintServer() { Port = GlobalStaticConfiguration.OctoPrint_DefaultPort });
+                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-        }
-
-        public OctoPrintNewServerDialogViewModel(
-            Action<OctoPrintNewServerDialogViewModel> saveCommand, 
-            Action<OctoPrintNewServerDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, OctoPrintServer server = null)
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
-            this._dialogCoordinator = dialogCoordinator;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            IsEdit = server != null;
-            try
-            {
-                LoadItem(server ?? new OctoPrintServer());
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
-
-        void LoadSettings()
-        {
-
         }
         #endregion
 
@@ -175,8 +160,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             // Load Id if material is not null
             if (server != null && server.Id != Guid.Empty)
+            {
                 Id = server.Id;
+            }
 
+            ServerName = server.ServerName;
             Address = server.ServerAddress;
             API = server.API;
             SSL = server.IsSecure;
@@ -185,10 +173,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region iCommands & Actions
-        public ICommand CheckServerIsOnlineCommand
-        {
-            get => new RelayCommand((p) => CheckServerIsOnlineAction());
-        }
+        public ICommand CheckServerIsOnlineCommand => new RelayCommand((p) => CheckServerIsOnlineAction());
         void CheckServerIsOnlineAction()
         {
             try

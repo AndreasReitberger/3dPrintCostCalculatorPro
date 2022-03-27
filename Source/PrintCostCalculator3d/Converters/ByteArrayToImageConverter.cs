@@ -10,12 +10,25 @@ namespace PrintCostCalculator3d.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            byte[] imageAsBytes = value as byte[];
-            if (imageAsBytes == null)
+            /*
+            if (value is not byte[] imageAsBytes)
+            {
+
+                return null;
+            }
+            var image = Image.FromStream(new MemoryStream(imageAsBytes));
+            return image;
+            */
+
+            if (value is not byte[] imageAsBytes)
+            {
+                return null;
+            }
+            else if (imageAsBytes.Length == 0)
                 return null;
 
-            BitmapImage image = new BitmapImage();
-            using (MemoryStream memStream = new MemoryStream(imageAsBytes))
+            BitmapImage image = new();
+            using (MemoryStream memStream = new(imageAsBytes))
             {
                 image.BeginInit();
                 image.CacheOption = BitmapCacheOption.OnLoad;

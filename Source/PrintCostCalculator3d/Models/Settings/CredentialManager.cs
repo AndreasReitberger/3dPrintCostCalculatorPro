@@ -1,7 +1,7 @@
 ﻿// Contains code from: https://stackoverflow.com/questions/10168240/encrypting-decrypting-a-string-in-c-sharp 
 
+using AndreasReitberger.Core.Utilities;
 using System;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -10,7 +10,6 @@ using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml.Serialization;
-using AndreasReitberger.Utilities;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -20,13 +19,10 @@ namespace PrintCostCalculator3d.Models.Settings
         public const string CredentialsExtension = "xml";
 
         // Collection with ID, Name, Username, Password
-        public static ObservableCollection<CredentialInfo> Credentials = new ObservableCollection<CredentialInfo>();
+        public static ObservableCollection<CredentialInfo> Credentials = new();
 
         // List with ID and Name
-        public static IEnumerable<CredentialInfo> CredentialInfoList
-        {
-            get { return Credentials.Select(x => new CredentialInfo(x.ID, x.Name)); }
-        }
+        public static IEnumerable<CredentialInfo> CredentialInfoList => Credentials.Select(x => new CredentialInfo(x.ID, x.Name));
 
         public static CredentialInfo GetCredentialByID(Guid id)
         {
@@ -89,12 +85,9 @@ namespace PrintCostCalculator3d.Models.Settings
 
         static void DeserializeFromByteArray(byte[] xml)
         {
-            var xmlSerializer = new XmlSerializer(typeof(List<CredentialInfoSerializable>));
-
-            using (var memoryStream = new MemoryStream(xml))
-            {
-                ((List<CredentialInfoSerializable>)(xmlSerializer.Deserialize(memoryStream))).ForEach(credential => AddCredential(new CredentialInfo(credential.ID, credential.Name, credential.Username, SecureStringHelper.ConvertToSecureString(credential.Password))));
-            }
+            XmlSerializer xmlSerializer = new(typeof(List<CredentialInfoSerializable>));
+            using MemoryStream memoryStream = new(xml);
+            ((List<CredentialInfoSerializable>)xmlSerializer.Deserialize(memoryStream)).ForEach(credential => AddCredential(new CredentialInfo(credential.ID, credential.Name, credential.Username, SecureStringHelper.ConvertToSecureString(credential.Password))));
         }
 
         public static void Save()
@@ -114,23 +107,18 @@ namespace PrintCostCalculator3d.Models.Settings
         static byte[] SerializeToByteArray()
         {
             // Convert CredentialInfo to CredentialInfoSerializable
-            var list = new List<CredentialInfoSerializable>();
+            List<CredentialInfoSerializable> list = new();
 
-            foreach (var info in Credentials)
+            foreach (CredentialInfo info in Credentials)
             {
                 list.Add(new CredentialInfoSerializable(info.ID, info.Name, info.Username, SecureStringHelper.ConvertToString(info.Password)));
             }
 
-            var xmlSerializer = new XmlSerializer(typeof(List<CredentialInfoSerializable>));
-
-            using (var memoryStream = new MemoryStream())
-            {
-                using (var streamWriter = new StreamWriter(memoryStream, Encoding.UTF8))
-                {
-                    xmlSerializer.Serialize(streamWriter, list);
-                    return memoryStream.ToArray();
-                }
-            }
+            XmlSerializer xmlSerializer = new(typeof(List<CredentialInfoSerializable>));
+            using MemoryStream memoryStream = new();
+            using StreamWriter streamWriter = new(memoryStream, Encoding.UTF8);
+            xmlSerializer.Serialize(streamWriter, list);
+            return memoryStream.ToArray();
         }
 
         static void Credentials_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -159,84 +147,63 @@ namespace PrintCostCalculator3d.Models.Settings
 
         static byte[] Encrypt(byte[] text, string password)
         {
-            var salt = Generate256BitsOfRandomEntropy();
-            var iv = Generate256BitsOfRandomEntropy();
+            byte[] salt = Generate256BitsOfRandomEntropy();
+            byte[] iv = Generate256BitsOfRandomEntropy();
 
-            using (var rfc2898DeriveBytes = new Rfc2898DeriveBytes(password, salt, Iterations))
-            {
-                var key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, Iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-                using (var rijndaelManaged = new RijndaelManaged())
-                {
-                    rijndaelManaged.BlockSize = 256;
-                    rijndaelManaged.Mode = CipherMode.CBC;
-                    rijndaelManaged.Padding = PaddingMode.PKCS7;
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
 
-                    using (var encryptor = rijndaelManaged.CreateEncryptor(key, iv))
-                    {
-                        using (var memoryStream = new MemoryStream())
-                        {
-                            using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
-                            {
-                                cryptoStream.Write(text, 0, text.Length);
-                                cryptoStream.FlushFinalBlock();
+            using ICryptoTransform encryptor = rijndaelManaged.CreateEncryptor(key, iv);
+            using MemoryStream memoryStream = new();
+            using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
+            cryptoStream.Write(text, 0, text.Length);
+            cryptoStream.FlushFinalBlock();
 
-                                var cipher = salt;
-                                cipher = cipher.Concat(iv).ToArray();
-                                cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+            byte[] cipher = salt;
+            cipher = cipher.Concat(iv).ToArray();
+            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
 
-                                memoryStream.Close();
-                                cryptoStream.Close();
+            memoryStream.Close();
+            cryptoStream.Close();
 
-                                return cipher;
-                            }
-                        }
-                    }
-                }
-            }
+            return cipher;
         }
 
         static byte[] Decrypt(byte[] cipherWithSaltAndIv, string password)
         {
-            var salt = cipherWithSaltAndIv.Take(KeySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
-            var iv = cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
-            var cipher = cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+            byte[] salt = cipherWithSaltAndIv.Take(KeySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
+            byte[] iv = cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
 
-            using (var rfc2898DeriveBytes = new Rfc2898DeriveBytes(password, salt, Iterations))
-            {
-                var key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, Iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-                using (var rijndaelManaged = new RijndaelManaged())
-                {
-                    rijndaelManaged.BlockSize = 256;
-                    rijndaelManaged.Mode = CipherMode.CBC;
-                    rijndaelManaged.Padding = PaddingMode.PKCS7;
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
 
-                    using (var decryptor = rijndaelManaged.CreateDecryptor(key, iv))
-                    {
-                        using (var memoryStream = new MemoryStream(cipher))
-                        {
-                            using (var cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
-                            {
-                                var text = new byte[cipher.Length];
-                                cryptoStream.Read(text, 0, text.Length);
+            using ICryptoTransform decryptor = rijndaelManaged.CreateDecryptor(key, iv);
+            using MemoryStream memoryStream = new(cipher);
+            using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
+            byte[] text = new byte[cipher.Length];
+            _ = cryptoStream.Read(text, 0, text.Length);
 
-                                memoryStream.Close();
-                                cryptoStream.Close();
+            memoryStream.Close();
+            cryptoStream.Close();
 
-                                return text;
-                            }
-                        }
-                    }
-                }
-            }
+            return text;
         }
 
         static byte[] Generate256BitsOfRandomEntropy()
         {
-            var randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
-
-            using (var rngCryptoServiceProvider = new RNGCryptoServiceProvider())
+            byte[] randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
+            using (RNGCryptoServiceProvider rngCryptoServiceProvider = new())
             {
                 rngCryptoServiceProvider.GetBytes(randomBytes);
             }

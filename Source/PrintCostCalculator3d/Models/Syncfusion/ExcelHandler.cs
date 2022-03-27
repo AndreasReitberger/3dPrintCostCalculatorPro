@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
+using AndreasReitberger.Models.CustomerAdditions;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
@@ -18,7 +19,7 @@ using System.Text.RegularExpressions;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
 {
-    class ExcelHandler
+    public class ExcelHandler
     {
         #region Variables
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
@@ -28,7 +29,12 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
         #endregion
 
-        public static bool ExportCaclulations(ObservableCollection<Calculation3d> calcs, string path, CultureInfo cultureInfo, bool asPdf = false)
+        public static bool ExportCaclulations(
+            ObservableCollection<Calculation3d> calcs, 
+            string path, 
+            CultureInfo cultureInfo, 
+            bool asPdf = false
+            )
         {
             try
             {
@@ -87,58 +93,66 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 int currentRow = 2;
                 for (int i = 0; i < calcs.Count; i++)
                 {
-                    foreach (Printer3d printer in calcs[i].Printers)
+                    Calculation3d currentCalculation = calcs[i];
+                    if (!currentCalculation.IsCalculated)
                     {
-                        foreach (Material3d material in calcs[i].Materials)
+                        // Ensure that the 
+                        currentCalculation.Calculate();
+                    }
+                    foreach (Printer3d printer in currentCalculation.Printers)
+                    {
+                        foreach (Material3d material in currentCalculation.Materials)
                         {
                             // do not export not matching material families
                             if (printer.MaterialType != material.MaterialFamily)
                                 continue;
-
                             //Printer Name
                             worksheet.Range[string.Format("A{0}", currentRow)].Text = printer.Name;
                             //Material name
                             worksheet.Range[string.Format("B{0}", currentRow)].Text = material.Name;
                             //Name
-                            worksheet.Range[string.Format("C{0}", currentRow)].Text = calcs[i].Name;
+                            worksheet.Range[string.Format("C{0}", currentRow)].Text = currentCalculation.Name;
                             //Volume
-                            worksheet.Range[string.Format("D{0}", currentRow)].Number = Convert.ToDouble(calcs[i].TotalVolume);
+                            worksheet.Range[string.Format("D{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalVolume);
                             worksheet.Range[string.Format("D{0}", currentRow)].NumberFormat = "0.00";
                             //Quantity
-                            worksheet.Range[string.Format("E{0}", currentRow)].Number = Convert.ToDouble(calcs[i].Quantity);
+                            worksheet.Range[string.Format("E{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalQuantity);
                             worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0";
                             //Print time
-                            worksheet.Range[string.Format("F{0}", currentRow)].Number = Convert.ToDouble(calcs[i].TotalPrintTime);
+                            worksheet.Range[string.Format("F{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalPrintTime);
                             worksheet.Range[string.Format("F{0}", currentRow)].NumberFormat = "0.000";
                             //Print Costs
-                            calcs[i].Material = material;
-                            calcs[i].Printer = printer;
-                            var printCosts = calcs[i].MachineCosts;
+                            currentCalculation.Material = material;
+                            currentCalculation.Printer = printer;
+                            // Needed if material or printer is switched
+                            currentCalculation.Calculate();
+
+                            var printCosts = currentCalculation.MachineCosts;
                             worksheet.Range[string.Format("G{0}", currentRow)].Number = Convert.ToDouble(printCosts);
                             worksheet.Range[string.Format("G{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             //Material costs
-                            var materialCosts = calcs[i].MaterialCosts;
+                            var materialCosts = currentCalculation.MaterialCosts;
                             worksheet.Range[string.Format("H{0}", currentRow)].Number = Convert.ToDouble(materialCosts);
                             worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             //Energy costs
-                            var energyCosts = calcs[i].EnergyCosts;
+                            var energyCosts = currentCalculation.EnergyCosts;
                             worksheet.Range[string.Format("I{0}", currentRow)].Number = Convert.ToDouble(energyCosts);
                             worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             // Worksteps
-                            var workstepCosts = calcs[i].WorkstepCosts;
+                            var workstepCosts = currentCalculation.WorkstepCosts;
                             worksheet.Range[string.Format("J{0}", currentRow)].Number = Convert.ToDouble(workstepCosts);
                             worksheet.Range[string.Format("J{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             // Handling fee
-                            worksheet.Range[string.Format("K{0}", currentRow)].Number = Convert.ToDouble(calcs[i].getTotalCosts(CalculationAttributeType.FixCost));
+                            worksheet.Range[string.Format("K{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.GetTotalCosts(CalculationAttributeType.FixCost));
                             worksheet.Range[string.Format("K{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             // Margin
-                            worksheet.Range[string.Format("L{0}", currentRow)].Number = Convert.ToDouble(calcs[i].CalculatedMargin);
+                            worksheet.Range[string.Format("L{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.CalculatedMargin);
                             worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             //Tax
-                            worksheet.Range[string.Format("M{0}", currentRow)].Number = Convert.ToDouble(calcs[i].CalculatedTax);
+                            worksheet.Range[string.Format("M{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.CalculatedTax);
                             worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             //Total
-                            worksheet.Range[string.Format("N{0}", currentRow)].Number = Convert.ToDouble(calcs[i].TotalCosts);
+                            worksheet.Range[string.Format("N{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalCosts);
                             worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
 
                             currentRow++;
@@ -173,6 +187,118 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 return false;
             }
         }
+        
+        public static bool ExportCustomers(
+            ObservableCollection<Customer3d> customers, 
+            string path, 
+            CultureInfo cultureInfo, 
+            bool asPdf = false)
+        {
+            try
+            {
+                using ExcelEngine excelEngine = new();
+                IApplication application = excelEngine.Excel;
+
+                application.DefaultVersion = ExcelVersion.Excel2013;
+
+                //Create a workbook
+                IWorkbook workbook = application.Workbooks.Create(1);
+                IWorksheet worksheet = workbook.Worksheets[0];
+
+                worksheet.PageSetup.Orientation = ExcelPageOrientation.Landscape;
+                worksheet.UsedRange.AutofitColumns();
+                
+                // Create Header
+
+                worksheet.Range["A1"].Text = Strings.Customer;
+                worksheet.Range["A1"].ColumnWidth = 50;
+                worksheet.Range["B1"].Text = Strings.Street;
+                worksheet.Range["B1"].ColumnWidth = 40;
+                worksheet.Range["C1"].Text = Strings.Supplement;
+                worksheet.Range["C1"].ColumnWidth = 40;
+                worksheet.Range["D1"].Text = Strings.ZipCode;
+                worksheet.Range["D1"].ColumnWidth = 20;
+                worksheet.Range["E1"].Text = Strings.City;
+                worksheet.Range["E1"].ColumnWidth = 20;
+                worksheet.Range["F1"].Text = Strings.VATId;
+                worksheet.Range["F1"].ColumnWidth = 30;
+                worksheet.Range["G1"].Text = Strings.EmailAddress;
+                worksheet.Range["G1"].ColumnWidth = 40;
+                worksheet.Range["H1"].Text = Strings.PhoneNumber;
+                worksheet.Range["H1"].ColumnWidth = 40;
+
+                worksheet.Range["A1:H1"].CellStyle.Color = Color.LightGray;
+                worksheet.Range["A1:H1"].CellStyle.Font.Color = ExcelKnownColors.White;
+                worksheet.Range["A1:H1"].RowHeight = 25;
+                worksheet.Range["A1:H1"].CellStyle.Font.Bold = true;
+                //worksheet.Range["A1:H1"].AutofitColumns();
+
+                //string currencySymbol = CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol;
+                string currencySymbol = cultureInfo.NumberFormat.CurrencySymbol;
+                //Go to list
+                int currentRow = 2;
+                for (int i = 0; i < customers.Count; i++)
+                {
+                    Customer3d currentCustomer = customers[i];
+                    bool isCompany = currentCustomer.IsCompany;
+                    //Customer Name
+                    worksheet.Range[string.Format("A{0}", currentRow)].Text = 
+                        isCompany ? currentCustomer.Name : $"{currentCustomer.LastName}, {currentCustomer.Name}";
+
+                    Address mainAddress = currentCustomer.Addresses?.FirstOrDefault();
+                    if (mainAddress != null)
+                    {
+                        worksheet.Range[string.Format("B{0}", currentRow)].Text = mainAddress.Street;
+                        worksheet.Range[string.Format("C{0}", currentRow)].Text = mainAddress.Supplement;
+                        worksheet.Range[string.Format("D{0}", currentRow)].Text = mainAddress.Zip;
+                        worksheet.Range[string.Format("E{0}", currentRow)].Text = mainAddress.City;
+                    }
+                    worksheet.Range[string.Format("F{0}", currentRow)].Text = currentCustomer.VAT;
+
+                    Email emailAddress = currentCustomer.EmailAddresses?.FirstOrDefault();
+                    if(emailAddress != null)
+                    {
+                        worksheet.Range[string.Format("G{0}", currentRow)].Text = emailAddress.EmailAddress;
+                    }
+
+                    PhoneNumber phoneNumber = currentCustomer.PhoneNumbers?.FirstOrDefault();
+                    if(phoneNumber != null)
+                    {
+                        worksheet.Range[string.Format("H{0}", currentRow)].Text = phoneNumber.Phone;
+                    }
+                    currentRow++;
+                }
+
+                //worksheet.UsedRange.AutofitColumns();
+                if (asPdf)
+                {
+                    //Open the Excel document to Convert
+                    ExcelToPdfConverter converter = new(workbook);
+                    ExcelToPdfConverterSettings settings = new();
+                    settings.LayoutOptions = LayoutOptions.Automatic;
+
+                    //Initialize PDF document
+                    PdfDocument pdfDocument = new();
+
+                    //Convert Excel document into PDF document
+                    pdfDocument = converter.Convert(settings);
+
+                    //Save the PDF file
+                    pdfDocument.Save(path);
+                }
+                else
+                    workbook.SaveAs(path);
+
+                workbook.Close();
+                return true;
+            }
+            catch(Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                return false;
+            }
+        }
+        
         public static bool WriteCalculationsToTemplate(ObservableCollection<Calculation3d> calcs, 
             string template, string path, ExcelWriteTemplateSettings Settings, CultureInfo cultureInfo, bool asPdf = false
             )
@@ -220,12 +346,12 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                     // Quantity
                     Col = GetNextColumn(Col, 1);
-                    worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = Convert.ToDouble(calcs[i].Quantity);
+                    worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = Convert.ToDouble(calcs[i].TotalQuantity);
                     worksheet.Range[string.Format("{0}{1}", Col, Row)].NumberFormat = "0";
 
                     // Single
                     Col = GetNextColumn(Col, 1);
-                    worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = (Convert.ToDouble(calcs[i].TotalCosts) / (Convert.ToDouble(calcs[i].Quantity)));
+                    worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = (Convert.ToDouble(calcs[i].TotalCosts) / (Convert.ToDouble(calcs[i].TotalQuantity)));
                     worksheet.Range[string.Format("{0}{1}", Col, Row)].NumberFormat = currencySymbol + "#,##0.00";
 
                     // Total
@@ -336,12 +462,12 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                                         // Quantity
                                         Col = GetNextColumn(Col, 1);
-                                        worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = Convert.ToDouble(calcs[i].Quantity);
+                                        worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = Convert.ToDouble(calcs[i].TotalQuantity);
                                         worksheet.Range[string.Format("{0}{1}", Col, Row)].NumberFormat = "0";
 
                                         // Single
                                         Col = GetNextColumn(Col, 1);
-                                        worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = (Convert.ToDouble(calcs[i].TotalCosts) / (Convert.ToDouble(calcs[i].Quantity)));
+                                        worksheet.Range[string.Format("{0}{1}", Col, Row)].Number = (Convert.ToDouble(calcs[i].TotalCosts) / (Convert.ToDouble(calcs[i].TotalQuantity)));
                                         worksheet.Range[string.Format("{0}{1}", Col, Row)].NumberFormat = currencySymbol + "#,##0.00";
 
                                         // Total
@@ -461,7 +587,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                                 case ExporterProperty.CalculationPriceHandling:
                                     worksheet.Range[string.Format("{0}{1}", setting.Coordinates.Column, setting.Coordinates.Row)].Number
-                                        = Convert.ToDouble(calculation.getTotalCosts(CalculationAttributeType.FixCost));
+                                        = Convert.ToDouble(calculation.GetTotalCosts(CalculationAttributeType.FixCost));
                                     worksheet.Range[string.Format("{0}{1}", setting.Coordinates.Column, setting.Coordinates.Row)].NumberFormat = currencySymbol + "#,##0.00";
                                     break;
 
@@ -520,7 +646,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                                 case ExporterProperty.CalculationQuantity:
                                     worksheet.Range[string.Format("{0}{1}", setting.Coordinates.Column, setting.Coordinates.Row)].Number
-                                        = Convert.ToDouble(calculation.Quantity);
+                                        = Convert.ToDouble(calculation.TotalQuantity);
                                     worksheet.Range[string.Format("{0}{1}", setting.Coordinates.Column, setting.Coordinates.Row)].NumberFormat = "0";
                                     break;
                                     #endregion

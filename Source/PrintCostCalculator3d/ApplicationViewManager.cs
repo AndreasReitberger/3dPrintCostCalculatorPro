@@ -1,8 +1,7 @@
-﻿using System;
+﻿using MahApps.Metro.IconPacks;
+using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Windows.Controls;
-using MahApps.Metro.IconPacks;
 
 namespace PrintCostCalculator3d
 {
@@ -11,42 +10,33 @@ namespace PrintCostCalculator3d
         // List of all applications
         public static List<ApplicationViewInfo> GetList()
         {
-            var list = new List<ApplicationViewInfo>();
-
+            List<ApplicationViewInfo> list = new();
             foreach (ApplicationName name in Enum.GetValues(typeof(ApplicationName)))
             {
-                if (name != ApplicationName.None && name != ApplicationName._3dPrintingCalcualtion)
+                if (name != ApplicationName.None)
+                {
                     list.Add(new ApplicationViewInfo(name));
+                }
             }
-
             return list;
         }
 
         public static string GetTranslatedNameByName(ApplicationName name)
         {
-            switch (name)
+            return name switch
             {
-                case ApplicationName.Dashboard:
-                    return Resources.Localization.Strings.AppNameDashboard;
-                case ApplicationName._3dPrintingMaterial:
-                    return Resources.Localization.Strings.AppName3dPrinterMaterialOverview;
-                case ApplicationName._3dPrintingPrinter:
-                    return Resources.Localization.Strings.AppName3dPrinterOverview;
-                case ApplicationName._3dPrintingCalcualtion:
-                    return Resources.Localization.Strings.AppName3dPrintCostCalculator;
-                case ApplicationName._3dPrintingWorkstep:
-                    return Resources.Localization.Strings.AppName3dPrinterWorkstep;
-                case ApplicationName.MachineHourRateCalc:
-                    return Resources.Localization.Strings.AppNameMachineHourRateCalculator;
-                case ApplicationName.RepetierServerProDashboard:
-                    return Resources.Localization.Strings.AppNameRepetierServerProDashboard;
-                case ApplicationName.OctoPrintDashboard:
-                    return Resources.Localization.Strings.AppNameOctoPrintDashboard;
-                case ApplicationName.EventLog:
-                    return Resources.Localization.Strings.AppNameEventLog;
-                default:
-                    return Resources.Localization.Strings.AppNameNotFound;
-            }
+                ApplicationName.Dashboard => Resources.Localization.Strings.AppNameDashboard,
+                ApplicationName.Materials => Resources.Localization.Strings.AppName3dPrinterMaterialOverview,
+                ApplicationName.Printers => Resources.Localization.Strings.AppName3dPrinterOverview,
+                ApplicationName.Customers => Resources.Localization.Strings.AppNameCustomers,
+                ApplicationName.Calcualtions => Resources.Localization.Strings.AppNameCalculations,
+                ApplicationName.Worksteps => Resources.Localization.Strings.AppName3dPrinterWorkstep,
+                ApplicationName.MachineHourRateCalc => Resources.Localization.Strings.AppNameMachineHourRateCalculator,
+                ApplicationName.RepetierServerProDashboard => Resources.Localization.Strings.AppNameRepetierServerProDashboard,
+                ApplicationName.OctoPrintDashboard => Resources.Localization.Strings.AppNameOctoPrintDashboard,
+                ApplicationName.EventLog => Resources.Localization.Strings.AppNameEventLog,
+                _ => Resources.Localization.Strings.AppNameNotFound,
+            };
         }
 
         public static Canvas GetIconByName(ApplicationName name)
@@ -58,34 +48,35 @@ namespace PrintCostCalculator3d
                 case ApplicationName.Dashboard:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.ViewDashboardOutline });
                     break;
-                case ApplicationName._3dPrintingMaterial:
-                    canvas.Children.Add(new PackIconModern { Kind = PackIconModernKind.Box });
+                case ApplicationName.Customers:
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AccountHeartOutline });
                     break;
-                case ApplicationName._3dPrintingPrinter:
+                case ApplicationName.Materials:
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.CubeOutline });
+                    break;
+                case ApplicationName.Printers:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Printer3dNozzleOutline });
                     break;
-                /**/
-                case ApplicationName._3dPrintingCalcualtion:
-                    canvas.Children.Add(new PackIconModern { Kind = PackIconModernKind.Calculator });
-                    break;
-                
-                case ApplicationName._3dPrintingWorkstep:
-                    canvas.Children.Add(new PackIconUnicons { Kind = PackIconUniconsKind.Constructor });
+                case ApplicationName.Calcualtions:
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
+                    break;               
+                case ApplicationName.Worksteps:
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AccountHardHat});
                     break;
                 case ApplicationName.MachineHourRateCalc:
-                    canvas.Children.Add(new PackIconModern { Kind = PackIconModernKind.Calculator });
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.ProgressWrench });
                     break;
                 case ApplicationName.RepetierServerProDashboard:
-                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Speedometer });
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.RemoteDesktop });
                     break;
                 case ApplicationName.OctoPrintDashboard:
                     canvas.Children.Add(new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.OctopusDeploy });
                     break;
                 case ApplicationName.EventLog:
-                    canvas.Children.Add(new PackIconModern { Kind = PackIconModernKind.DebugStepInto });
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.DebugStepInto });
                     break;
                 default:
-                    canvas.Children.Add(new PackIconModern { Kind = PackIconModernKind.SmileyFrown });
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AlertCircleOutline });
                     break;
             }
 
@@ -93,8 +84,6 @@ namespace PrintCostCalculator3d
         }
 
         //Application Names
-        
-
         public static void InvalidateByName(ApplicationName ApplicationName)
         {
             ApplicationViewInfo app = GetList().Find(x => x.Name == ApplicationName);

@@ -2,15 +2,19 @@
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -29,18 +33,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        ObservableCollection<HourlyMachineRate> _calculations = new ObservableCollection<HourlyMachineRate>();
-        public ObservableCollection<HourlyMachineRate> Calculations
+        ObservableCollection<HourlyMachineRate> _hourlyMachineRates = new();
+        public ObservableCollection<HourlyMachineRate> HourlyMachineRates
         {
-            get => _calculations;
+            get => _hourlyMachineRates;
             set
             {
-                if (_calculations == value) return;
-                if(!IsLoading)
-                    SettingsManager.Current.HourlyMachineRates = value;
-                _calculations = value;
-                OnPropertyChanged();
-                
+                if (_hourlyMachineRates == value) return;
+                _hourlyMachineRates = value;
+                OnPropertyChanged();                
             }
         }
 
@@ -121,18 +122,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        ObservableCollection<Printer3d> _printers = new ObservableCollection<Printer3d>();
+        ObservableCollection<Printer3d> _printers = new();
         public ObservableCollection<Printer3d> Printers
         {
             get => _printers;
             set
             { 
                 if (_printers == value) return;
-                if(!IsLoading)
-                    SettingsManager.Current.Printers = value;
                 _printers = value;
-                OnPropertyChanged();
-                
+                OnPropertyChanged();               
             }
         }
 
@@ -151,7 +149,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        HourlyMachineRate _machine = new HourlyMachineRate();
+        HourlyMachineRate _machine = new();
         public HourlyMachineRate Machine
         {
             get => _machine;
@@ -167,6 +165,25 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
+        #region Settings
+        bool _listViewItemTemplate = true;
+        public bool ListViewItemTemplate
+        {
+            get => _listViewItemTemplate;
+            set
+            {
+                if (_listViewItemTemplate == value) return;
+
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
+                }
+                _listViewItemTemplate = value;
+                OnPropertyChanged();
+            }
+        }
+        #endregion
+
         #region Constructor, LoadSettings
         public CalculateMachineHourRateViewModel(IDialogCoordinator instance)
         {
@@ -175,24 +192,8 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            Calculations.CollectionChanged += Calculations_CollectionChanged;
-            CreateMachineHourRateViewInfos();
+            CreateViewInfos();
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
-        }
-
-        void LoadSettings()
-        {
-            Calculations = SettingsManager.Current.HourlyMachineRates;
-        }
-
-        void Calculations_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            CreateMachineHourRateViewInfos();
-            SettingsManager.Save();
         }
         #endregion
 
@@ -205,89 +206,200 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Private_Methods
-        void CreateMachineHourRateViewInfos()
+        void CreateViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                Canvas c = new Canvas();
-                c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.CalculatorVariant });
+                Canvas c = new();
+                _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.CalculatorVariant });
                 MachineHourRateViews = new CollectionViewSource
                 {
-                    Source = (Calculations.Select(mhr => new MachineHourRateViewInfo()
+                    Source = HourlyMachineRates.Select(mhr => new MachineHourRateViewInfo()
                     {
                         Name = mhr.Name,
                         MachineHourRate = mhr,
                         Icon = c,
                         Group = MachineHourRateViewManager.Group.MISC,
-                    })).ToList()
+                    }).ToList()
                 }.View;
                 MachineHourRateViews.SortDescriptions.Add(new SortDescription(nameof(MachineHourRateViewManager.Group), ListSortDirection.Ascending));
                 MachineHourRateViews.GroupDescriptions.Add(new PropertyGroupDescription(nameof(MachineHourRateViewManager.Group)));
             });
         }
-       
+
         #endregion
 
         #region ICommand & Actions
 
-        public ICommand GoProCommand
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get => new RelayCommand(async(p) => await GoProAction());
+            try
+            {
+                IsBusy = true;
+                List<Task> tasks = new()
+                {
+                    LoadPrintersAction(),
+                    LoadHourlyMachineRatesAction(),
+                };
+                await Task.WhenAll(tasks);
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Calculation_ListViewItemTemplate,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+
+                            IsLoading = false;
+
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        async Task LoadPrintersAction()
+        {
+            try
+            {
+                IsBusy = true;
+                if (IsLoadingPrinters)
+                    return;
+
+                await Task.Run(async () =>
+                {
+                    IsLoadingPrinters = true;
+                    List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
+                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        //CreateViewInfos();
+                    });
+                    IsLoadingPrinters = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+
+        public ICommand LoadHourlyMachineRatesCommand => new RelayCommand(async (p) => await LoadHourlyMachineRatesAction());
+        async Task LoadHourlyMachineRatesAction()
+        {
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? new();
+                        CreateViewInfos();
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+        #endregion
+
+        #region Pro Version
+        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
         async Task GoProAction()
         {
             try
             {
                 string uri = GlobalStaticConfiguration.goProUri;
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
+                /*
                 if (!string.IsNullOrEmpty(uri))
                 {
-                    var res = await this._dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogGoProHeadline,
                         Strings.DialogGoProContent,
                         MessageDialogStyle.AffirmativeAndNegative
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        Process.Start(uri);
+                        _ = Process.Start(uri);
                         logger.Info(string.Format(Strings.EventOpenUri, uri));
                     }
                 }
+                */
             }
             catch(Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
-        public ICommand SaveCalculateCommand
-        {
-            get { return new RelayCommand(async(p) => await SaveCalculateAction()); }
-        }
+        #endregion
+
+        public ICommand SaveCalculateCommand => new RelayCommand(async (p) => await SaveCalculateAction());
 
         async Task SaveCalculateAction()
         {
             try
             {
-                Calculations.Add(Machine);
+                HourlyMachineRates.Add(Machine);
                 if (Printer != null)
                 {
-                    var res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogSaveMachineHourRateHeadline,
                     Strings.DialogSaveMachineHourRateContent,
                     MessageDialogStyle.AffirmativeAndNegative
                     );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        var printers = Printers.Where(p => p.Equals(Printer));
+                        IEnumerable<Printer3d> printers = Printers.Where(p => p.Equals(Printer));
                         foreach (Printer3d printer in printers)
                         {
                             printer.HourlyMachineRate = Machine;
+                            await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                         }
                     }
                 }
                 SettingsManager.Save();
                 logger.Info(string.Format(Strings.EventAddedItemFormated, Machine.Name));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogMHRSavedSuccessfullyHeadline,
                     Strings.DialogMHRSavedSuccessfullyContent
                     );
@@ -299,21 +411,23 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region Add, Edit, Delete
-        public ICommand AddNewMachineHourRateCommand
-        {
-            get { return new RelayCommand(async(p) => await AddNewMachineHourRateAction()); }
-        }
+        public ICommand AddNewMachineHourRateCommand => new RelayCommand(async (p) => await AddNewMachineHourRateAction());
         async Task AddNewMachineHourRateAction()
         {
             try
             {
-                var _dialog = new CustomDialog() { Title = Strings.NewMachineHourRate };
-                var newViewModel = new NewMachineHourRatingViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.NewMachineHourRate };
+                NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Calculations.Add(getMachineHourRateFromInstance(instance));
+                    
+                    HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, hourlyMachineRate?.Name));
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Calculations[Calculations.Count - 1].Name));
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
+
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -321,7 +435,7 @@ namespace PrintCostCalculator3d.ViewModels
                 _dialogCoordinator
                 );
 
-                _dialog.Content = new Views.NewMachineHourRateDialogView()
+                _dialog.Content = new NewHourlyMachineRateDialogView()
                 {
                     DataContext = newViewModel
                 };
@@ -330,17 +444,14 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
         }
 
-        public ICommand AddNewMachineHourRateChildWindowCommand
-        {
-            get { return new RelayCommand(async(p) => await AddNewMachineHourRateChildWindowAction()); }
-        }
+        public ICommand AddNewMachineHourRateChildWindowCommand => new RelayCommand(async (p) => await AddNewMachineHourRateChildWindowAction());
         async Task AddNewMachineHourRateChildWindowAction()
         {
             try
@@ -355,12 +466,16 @@ namespace PrintCostCalculator3d.ViewModels
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
-                NewMachineHourRatingViewModel newViewModel = new(instance =>
+                NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     _ = _childWindow.Close();
-                    Calculations.Add(getMachineHourRateFromInstance(instance));
-                    
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Calculations[Calculations.Count - 1].Name));
+
+                    HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, hourlyMachineRate?.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -368,7 +483,7 @@ namespace PrintCostCalculator3d.ViewModels
                     _dialogCoordinator
                 );
 
-                _childWindow.Content = new Views.NewMachineHourRateDialogView()
+                _childWindow.Content = new NewHourlyMachineRateDialogView()
                 {
                     DataContext = newViewModel
                 };
@@ -384,15 +499,17 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedMachineHourRatesCommand
+        public ICommand DeleteSelectedMachineHourRatesCommand => 
+            new RelayCommand(async (p) => await DeleteSelectedMachineHourRatesAction(), p => DeleteSelectedMachineHourRatesCommand_CanExcecute());
+        bool DeleteSelectedMachineHourRatesCommand_CanExcecute()
         {
-            get => new RelayCommand(async(p) => await DeleteSelectedMachineHourRatesAction());
+            return SelectedMachineHourRatesView?.Count > 0;
         }
         async Task DeleteSelectedMachineHourRatesAction()
         {
             try
             {
-                var res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                        Strings.DialogDeleteSelectedCalculationsHeadline, Strings.DialogDeleteSelectedCalculationsContent,
                        MessageDialogStyle.AffirmativeAndNegative
                        );
@@ -401,14 +518,16 @@ namespace PrintCostCalculator3d.ViewModels
                     IList collection = new ArrayList(SelectedMachineHourRatesView);
                     for (int i = 0; i < collection.Count; i++)
                     {
-                        var obj = collection[i] as MachineHourRateViewInfo;
-                        if (obj == null)
+                        if (collection[i] is not MachineHourRateViewInfo obj)
+                        {
                             continue;
+                        }
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        Calculations.Remove(obj.MachineHourRate);
+                        //_ = HourlyMachineRates.Remove(obj.MachineHourRate);
+                        await DatabaseHandler.Instance.DeleteHourlyMachineRateAsync(obj.MachineHourRate);
                     }
-
-                    OnPropertyChanged(nameof(Calculations));
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
                 }
             }
             catch (Exception exc)
@@ -417,33 +536,37 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedMachineHourRateCommand
+        public ICommand EditSelectedMachineHourRateCommand => 
+            new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
+        bool EditSelectedMachineHourRateCommand_CanExecute()
         {
-            get => new RelayCommand(async(p) => await EditSelectedMachineHourRateAction());
+            return SelectedMachineHourRateView != null && SelectedMachineHourRatesView?.Count == 1;
         }
         async Task EditSelectedMachineHourRateAction()
         {
             try
             {
-                var selectedMhr = SelectedMachineHourRateView.MachineHourRate;
-                var _dialog = new CustomDialog() { Title = Strings.EditMHR };
-                var newViewModel = new NewMachineHourRatingViewModel(async instance =>
+                HourlyMachineRate selectedHourlyMachineRate = SelectedMachineHourRateView.MachineHourRate;
+                CustomDialog _dialog = new() { Title = Strings.EditMHR };
+                NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    updateMachineHourRateFromInstance(instance, selectedMhr);
-                    //Calculations.Remove(selectedMhr);
-                    //Calculations.Add(getMachineHourRateFromInstance(instance));
+                   
+                    HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate.Name, hourlyMachineRate?.Name));
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, selectedMhr, Calculations[Calculations.Count - 1].Name));
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator,
-                selectedMhr
+                selectedHourlyMachineRate
                 );
 
-                _dialog.Content = new Views.NewMachineHourRateDialogView()
+                _dialog.Content = new NewHourlyMachineRateDialogView()
                 {
                     DataContext = newViewModel
                 };
@@ -452,7 +575,7 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -461,57 +584,58 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Template Commands
-        public ICommand EditMHRCommand
-        {
-            get => new RelayCommand(async(p) => await EditMHRAction(p));
-        }
-        async Task EditMHRAction(object mhr)
+        public ICommand EditHourlyMachineRateCommand => new RelayCommand(async (p) => await EditHourlyMachineRateAction(p));
+        async Task EditHourlyMachineRateAction(object parameter)
         {
             try
             {
-                var selectedMhr = mhr as HourlyMachineRate;
-                if (selectedMhr == null)
+                if (parameter is not HourlyMachineRate selectedHourlyMachineRate)
                 {
                     return;
                 }
-                var _dialog = new CustomDialog() { Title = Strings.EditMHR };
-                var newViewModel = new NewMachineHourRatingViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.EditMHR };
+                NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     // Get list of printers using this hourly machine rate calculation
-                    var printers = Printers.Where(printer => printer.HourlyMachineRate != null
-                        && printer.HourlyMachineRate.Id == selectedMhr.Id
-                    );
+                    List<Printer3d> printers = Printers.Where(printer => printer.HourlyMachineRate != null
+                        && printer.HourlyMachineRate.Id == selectedHourlyMachineRate.Id
+                    )?.ToList();
+                    HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
 
-                    updateMachineHourRateFromInstance(instance, selectedMhr);
-                    //Calculations.Remove(selectedMhr);
-                    //MachineHourRate newRate = getMachineHourRateFromInstance(instance);
-                    //Calculations.Add(newRate);
-
-                    if(printers.Count() > 0)
+                    if (printers.Count() > 0)
                     {
                         MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogUpdateMachineHourRateToPrintersHeadline,
-                            string.Format(Strings.DialogUpdateMachineHourRateToPrintersFormatedContent, selectedMhr.Name),
+                            string.Format(Strings.DialogUpdateMachineHourRateToPrintersFormatedContent, selectedHourlyMachineRate.Name),
                             MessageDialogStyle.AffirmativeAndNegative
                             );
                         if(res == MessageDialogResult.Affirmative)
                         {
-                            updatePrinters(selectedMhr);
+                            for(int i = 0; i < printers.Count(); i++)
+                            {
+                                Printer3d printer = printers[i];
+                                printer.HourlyMachineRate = hourlyMachineRate;
+                                await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
+                            }
+                            //UpdatePrinters(hourlyMachineRate);
                         }
                     }
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, selectedMhr, Calculations[Calculations.Count - 1].Name));
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate.Name, hourlyMachineRate?.Name));
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator,
-                selectedMhr
+                selectedHourlyMachineRate
                 );
 
-                _dialog.Content = new Views.NewMachineHourRateDialogView()
+                _dialog.Content = new NewHourlyMachineRateDialogView()
                 {
                     DataContext = newViewModel
                 };
@@ -527,25 +651,24 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateMHRCommand
-        {
-            get => new RelayCommand((p) => DuplicateMHRAction(p));
-        }
-        void DuplicateMHRAction(object obj)
+        public ICommand DuplicateHourlyMachineRateCommand => new RelayCommand(async (p) => await DuplicateHourlyMachineRateAction(p));
+        async Task DuplicateHourlyMachineRateAction(object obj)
         {
             try
             {
                 if (obj is HourlyMachineRate mhr)
                 {
-                    IEnumerable<HourlyMachineRate> duplicates = Calculations.Where(m => m.Name.StartsWith(m.Name.Split('_')[0]));
+                    IEnumerable<HourlyMachineRate> duplicates = HourlyMachineRates.Where(m => m.Name.StartsWith(m.Name.Split('_')[0]));
 
-                    HourlyMachineRate newMhr = (HourlyMachineRate)mhr.Clone();
-                    newMhr.Id = Guid.NewGuid();
-                    newMhr.Name = string.Format("{0}_{1}", newMhr.Name.Split('_')[0], duplicates.Count());
-                    Calculations.Add(newMhr);
-                    MachineHourRateViews.Refresh();
+                    HourlyMachineRate newHourlyMachineRate = (HourlyMachineRate)mhr.Clone();
+                    newHourlyMachineRate.Id = Guid.NewGuid();
+                    newHourlyMachineRate.Name = string.Format("{0}_{1}", newHourlyMachineRate.Name.Split('_')[0], duplicates.Count());
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newMhr.Name));
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(newHourlyMachineRate);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, newHourlyMachineRate.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadHourlyMachineRatesAction());
                 }
             }
             catch (Exception exc)
@@ -554,24 +677,20 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteMHRCommand
-        {
-            get => new RelayCommand(async(p) => await DeleteMHRAction(p));
-        }
-        async Task DeleteMHRAction(object p)
+        public ICommand DeleteHourlyMachineRateCommand => new RelayCommand(async (p) => await DeleteHourlyMachineRateAction(p));
+        async Task DeleteHourlyMachineRateAction(object p)
         {
             try
             {
-                HourlyMachineRate mhr = p as HourlyMachineRate;
-                if (mhr != null)
+                if (p is HourlyMachineRate mhr)
                 {
-                    var res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteMachineHourRateHeadline, Strings.DialogDeleteMachineHourRateContent,
                         MessageDialogStyle.AffirmativeAndNegative
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        Calculations.Remove(mhr);
+                        _ = HourlyMachineRates.Remove(mhr);
                         logger.Error(string.Format(Strings.EventDeletedItemFormated, mhr.Name));
                     }
                 }
@@ -587,46 +706,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        void updatePrinters(HourlyMachineRate mhr)
-        {
-            var col = Printers;
-            foreach(var printer in col)
-            {
-                if (printer.HourlyMachineRate != null && printer.HourlyMachineRate.Id == mhr.Id)
-                    printer.HourlyMachineRate = mhr;
-            }
-            SettingsManager.Save();
-        }
-        HourlyMachineRate getMachineHourRateFromInstance(NewMachineHourRatingViewModel instance)
-        {
-            HourlyMachineRate temp = new HourlyMachineRate();
-            try
-            {
-                temp = new HourlyMachineRate()
-                {
-                    Id = instance.Id,
-                    Name = instance.Name,
-                    PerYear = instance.IsPerYear,
-                    MachineHours = instance.MachineHours,
-                    ReplacementCosts = instance.ReplacementCosts,
-                    UsefulLifeYears = instance.UsefulLifeYears,
-                    InterestRate = instance.InterestRate,
-                    MaintenanceCosts = instance.MaintenanceCosts,
-                    LocationCosts = instance.LocationCosts,
-                    EnergyCosts = instance.EnergyCosts,
-                    AdditionalCosts = instance.AdditionalCosts,
-                    MaintenanceCostsVariable = instance.MaintenanceCostsVariable,
-                    EnergyCostsVariable = instance.EnergyCostsVariable,
-                    AdditionalCostsVariable = instance.AdditionalCostsVariable,
-            };
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
-            }
-            return temp;
-        }
-        void updateMachineHourRateFromInstance(NewMachineHourRatingViewModel instance, HourlyMachineRate machineRate)
+
+        void UpdateMachineHourRateFromInstance(NewHourlyMachineRateViewModel instance, HourlyMachineRate machineRate)
         {
             try
             {
@@ -651,12 +732,18 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
             }
         }
-        public void OnViewVisible()
-        {
-            CreateMachineHourRateViewInfos();
-            OnPropertyChanged(nameof(IsLicenseValid));
-        }
 
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
         public void OnViewHide()
         {
 

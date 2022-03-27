@@ -1,0 +1,39 @@
+﻿using System;
+
+namespace PrintCostCalculator3d.Models.Exporter
+{
+    public class CalculationExporterSettings
+    {
+        #region Properties
+        public bool AddCompanyInfo { get; set; }
+        public bool AddLogo { get; set; }
+        public bool AddVatId { get; set; }
+        public bool AddPhoneNumber { get; set; }
+        public bool AddFaxNumber { get; set; }
+        public bool AddEmail { get; set; }
+        public bool AddWebsite { get; set; }
+        public bool AddCustomer { get; set; }
+        public bool AddDate { get; set; }
+        public bool AddDetailedCostBreakdown { get; set; }
+        public bool AddFileList { get; set; }
+
+        #region CompanyInfo
+        public string CompanyName { get; set; }
+        public string CompanyAddress { get; set; }
+        public string CompanyZip { get; set; }
+        public string CompanyCity { get; set; }
+        public string CompanyVat { get; set; }
+        public string CompanyPhone { get; set; }
+        public string CompanyFax { get; set; }
+        public string CompanyMail { get; set; }
+        public string CompanyWebsite { get; set; }
+        public byte[] Logo { get; set; }
+        #endregion
+
+        #region DateTime
+
+        #endregion
+        public DateTime Date { get; set; }
+        #endregion
+    }
+}

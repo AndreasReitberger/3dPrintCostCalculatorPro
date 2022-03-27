@@ -149,9 +149,17 @@
     <value>Aktiviere Logging für die OctoPrint Verbindung</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Hinzufügen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AddAddress" xml:space="preserve">
+    <value>Adresse hinzufügen</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="AddAndSaveSliceCommandToList" xml:space="preserve">
     <value>Füge Slicer-Befehl zur Liste hinzu und speichere</value>
@@ -165,9 +173,53 @@
     <value>Kategorie hinzufügen</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="AddCompanyEmailAddressToExport" xml:space="preserve">
+    <value>Firmen-Email-Adresse zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyFaxNumberToExport" xml:space="preserve">
+    <value>Firmen-Faxnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyInfoToExport" xml:space="preserve">
+    <value>Firmendaten zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyLogoToExport" xml:space="preserve">
+    <value>Firmenlogo zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyPhoneNumberToExport" xml:space="preserve">
+    <value>Firmen-Telefonnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyVatIdToExport" xml:space="preserve">
+    <value>Umsatzsteuer-Identifikationsnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyWebsiteToExport" xml:space="preserve">
+    <value>Firmen-Website zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="AddCustomAddition" xml:space="preserve">
     <value>Benutzerdefinierten Zuschlag hinzufügen</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="AddCustomer" xml:space="preserve">
+    <value>Kunde hinzufügen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCustomerToExport" xml:space="preserve">
+    <value>Kunde zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddDateToExport" xml:space="preserve">
+    <value>Datum zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddDetailedCostBreakdownToExport" xml:space="preserve">
+    <value>Detailierte Kostenzusammensetzung zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="AddExcelTemplate" xml:space="preserve">
     <value>Excel-Vorlage hinzufügen</value>
@@ -176,6 +228,10 @@
   <data name="AddExcelTemplateSettings" xml:space="preserve">
     <value>Einstellung für Excel-Vorlage hinzufügen</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="AddFileListToExport" xml:space="preserve">
+    <value>Dateiliste zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Additional" xml:space="preserve">
     <value>Zusätzlich</value>
@@ -197,6 +253,10 @@
     <value>Maschinenstundensatz hinzufügen</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="AddMaintenanceRecord" xml:space="preserve">
+    <value>Wartungsnachweis hinzufügen</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="AddManuelPrintFileInformation" xml:space="preserve">
     <value>Manuell Druckinformationen hinzufügen</value>
     <comment>1.1.4-beta</comment>
@@ -212,6 +272,14 @@
   <data name="AddPrinter" xml:space="preserve">
     <value>Drucker hinzufügen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresse</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Adressen</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="AddServer" xml:space="preserve">
     <value>Server hinzufügen</value>
@@ -253,6 +321,10 @@
     <value>Ich stimme zu</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="AllAxis" xml:space="preserve">
     <value>Alle Achsen</value>
     <comment>0.1.1-beta</comment>
@@ -260,6 +332,10 @@
   <data name="AllInformationPerMonth" xml:space="preserve">
     <value>Berechne als pro Monat</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AllSelectedMaterialsAreUsedInMultiMaterialPrint" xml:space="preserve">
+    <value>Es werden alle ausgewählten Materialien im Multi-Material-Druck verwendet</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="AlwaysShowIconInTray" xml:space="preserve">
     <value>Icon immer im Tray anzeigen</value>
@@ -280,6 +356,10 @@
   <data name="ApplyCustomAdditionsToResult" xml:space="preserve">
     <value>Möchtest du benutzerdefinierte Zuschläge zu deiner Kalkulation hinzufügen?</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="ApplyCustomerForCalculation" xml:space="preserve">
+    <value>Einen Kunden für diese Kalkulation verwenden?</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ApplyEnergyCostsNote" xml:space="preserve">
     <value>Dies gilt für die aus der Druckdauer, dem Stromverbrauch deines Druckers und dem angegebenen Energiepreis berechneten Energiekosten. Wenn du bereits einen Maschinenstundensatz berechnet und zugewiesen hast, musst du die Energiekosten nicht zusätzlich berechnen, da diese bereits in der Maschinenstundensatzberechnung berücksichtigt werden!</value>
@@ -328,6 +408,14 @@
   <data name="AppName3dPrinterWorkstep" xml:space="preserve">
     <value>Zusätzliche Arbeitsschritte</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AppNameCalculations" xml:space="preserve">
+    <value>Kalkulationen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AppNameCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="AppNameDashboard" xml:space="preserve">
     <value>Dashboard</value>
@@ -393,6 +481,14 @@
     <value>Zurück</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Sichern</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Sichern &amp; Wiederherstellen</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="BJ" xml:space="preserve">
     <value>BJ (Binder Jetting)®</value>
     <comment>0.0.1-beta</comment>
@@ -420,6 +516,10 @@
   <data name="CalculationFailrate" xml:space="preserve">
     <value>Kalkulation - Fehlerrate</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="CalculationFile" xml:space="preserve">
+    <value>Kalkulationsdatei</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="CalculationList" xml:space="preserve">
     <value>Kalkulationen - Liste</value>
@@ -473,6 +573,10 @@
     <value>Kalkulation - Stückzahl</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="CalculationReport" xml:space="preserve">
+    <value>Kalkulationsbericht</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="CalculationResult" xml:space="preserve">
     <value>Berechnungsergebnis(se)</value>
     <comment>0.0.1-beta</comment>
@@ -525,6 +629,10 @@
     <value>Lizenz überprüfen</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="City" xml:space="preserve">
+    <value>Stadt</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Leeren</value>
     <comment>0.0.1-beta</comment>
@@ -537,6 +645,10 @@
     <value>Filter leeren</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
+    <value>Alle Voreinstellungs-Tabellen vor der Synchronisierung leeren?</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="CLI" xml:space="preserve">
     <value>CLI (Command Line Interface)</value>
     <comment>0.0.7-beta</comment>
@@ -548,6 +660,10 @@
   <data name="Closed" xml:space="preserve">
     <value>Geschlossen</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Aufzählungen</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Color" xml:space="preserve">
     <value>Farbe</value>
@@ -605,6 +721,10 @@
     <value>Fortfahren</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ContinueAnyway" xml:space="preserve">
+    <value>Trotzdem fortfahren</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="ControlIsDisabledDuringPrint" xml:space="preserve">
     <value>Die Drucker-Steuerung ist solange deaktiviert, wie ein Druck läuft!</value>
     <comment>0.1.1-beta</comment>
@@ -621,9 +741,25 @@
     <value>In Zwischenablage kopieren</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Costs" xml:space="preserve">
+    <value>Kosten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Land</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CountryCode" xml:space="preserve">
+    <value>Länderkürzel</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="CraftWare" xml:space="preserve">
     <value>CraftWare</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Konto erstellen</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
     <value>Erstelle eine neue Kalkulation, wenn der Berechnen-Button gedrückt wird?</value>
@@ -657,6 +793,18 @@
     <value>Benutzerdefiniert</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="CustomAddition" xml:space="preserve">
+    <value>Benutzerdefinierter Zusatz</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CustomAdditions" xml:space="preserve">
+    <value>Benutzerdefinierte Zusätze</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Kunde</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="CustomerAddressCity" xml:space="preserve">
     <value>Kunde - Adresse - Stadt</value>
     <comment>0.0.9-beta</comment>
@@ -685,13 +833,33 @@
     <value>Kunde - Nachname</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Cut" xml:space="preserve">
     <value>Ausschneiden</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="DatabaseMigration" xml:space="preserve">
+    <value>Datenbank-Migration</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DatagridView" xml:space="preserve">
     <value>Als DataGrid anzeigen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Datasheet" xml:space="preserve">
+    <value>Datenblatt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Datasheets" xml:space="preserve">
+    <value>Datenblätter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="DeactivateLicense" xml:space="preserve">
     <value>Lizenz deaktivieren</value>
@@ -757,9 +925,17 @@
     <value>Dichte</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Depth" xml:space="preserve">
+    <value>Tiefe</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="Description" xml:space="preserve">
     <value>Beschreibung</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="DialogActionNotAllowedHereContent" xml:space="preserve">
     <value>Die Aktion, die du ausgeführt hast, ist hier nicht erlaubt oder unterstützt.</value>
@@ -776,6 +952,22 @@
   <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
     <value>Neue Eigenschaft hinzufügen</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
+    <value>Die Sicherungprozess von '{0}' ist fehlgeschlagen!</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogBackupFailedHeadline" xml:space="preserve">
+    <value>Sicherung fehlgeschlagen!</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
+    <value>Der Sicherungsvorgang war fehlerhaft oder wurde abgebrochen! Bitte vergewissere dich, dass das Backup abgeschlossen wird. Ansonsten wird die Migration nicht empfohlen.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
+    <value>Sicherung fehlgeschlagen oder abgebrochen</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>Die Kalkulation wurde erfolgreich gespeichert.</value>
@@ -969,6 +1161,22 @@
     <value>Diesen Arbeitsschritt löschen?</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
+    <value>Der Download von '{0}' ist fehlgeschlagen. Bitte versuche es nochmals.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadFailedHeadline" xml:space="preserve">
+    <value>Download fehlgeschlagen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadSucceededFormatContent" xml:space="preserve">
+    <value>Der Download von '{0}' war erfolgreich.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadSucceededHeadline" xml:space="preserve">
+    <value>Download erfolgreich</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DialogDownloadWebCamVersionContent" xml:space="preserve">
     <value>Die WebCam-Funktion fügt ca. 130 MB an Daten zum Tool hinzu. Deswegen haben wir uns entschieden, zwei Versionen zu machen. Wenn du also die WebCam-Funktion nutzen möchtest, lade bitte die Version von unten herunter.</value>
     <comment>0.0.8_1-beta</comment>
@@ -1001,8 +1209,16 @@
     <value>Ein unerwarteter Fehler ist aufgetreten</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="DialogExportCustomersFormatContent" xml:space="preserve">
+    <value>Dadurch werden alle Kunden als '{0}' exportiert. Fortfahren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogExportCustomersHeadline" xml:space="preserve">
+    <value>Alle Kunden exportieren</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DialogExportToFileSucceededForamtedContent" xml:space="preserve">
-    <value>Die Daten wurden erfolfreich in '{0}' exportiert.</value>
+    <value>Die Daten wurden erfolgreich nach '{0}' exportiert.</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="DialogExportToFileSucceededHeadline" xml:space="preserve">
@@ -1097,6 +1313,14 @@
     <value>Gcode-Dateien importieren?</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="DialogInputValueFormatContent" xml:space="preserve">
+    <value>Bitte gib einen Wert für '{0}' ein.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogInputValueHeadline" xml:space="preserve">
+    <value>Wert eingeben</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DialogInvalidFileTypeSelectedFormatContent" xml:space="preserve">
     <value>Du hast einen ungültigen Dateityp '{0}' ausgewählt. Bitte wähle nur eine Datei mit folgenden Dateierweiterungen aus: {1}</value>
     <comment>0.1.1-beta</comment>
@@ -1169,6 +1393,14 @@
     <value>Laden fehlgeschlagen</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="DialogLoadCalculationPresetsFromProfileFormatContent" xml:space="preserve">
+    <value>Möchtest du die Voreinstellungen von dem ausgewählten Profil '{0}' laden? Dies überschreibt deine aktuelle Konfiguration für diese Kalkulation?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
+    <value>Voreinstellungen aus Profil laden?</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
     <value>Der Maschinenstundensatz wurde erfolgreich gespeichert. Du kannst diesen nun für deine Drucker auswählen.</value>
     <comment>0.0.1-beta</comment>
@@ -1224,6 +1456,14 @@
   <data name="DialogOpenMultipleFileLocationsHeadline" xml:space="preserve">
     <value>Öffne multiple Dateispeicherorte</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
+    <value>Das Profil '{0}' ist aktuell ausgewählt. Möchtest du dieses Profil mit den neuen Einstellungen überschreiben?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogOverwriteExistingProfileHeadline" xml:space="preserve">
+    <value>Profil überschreiben?</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="DialogOverwriteExistingSettingsFormatedContent" xml:space="preserve">
     <value>Es scheint, dass in deinem ausgewählten Zielpfad auf "{0}" bereits eine Einstellungsdatei vorhanden ist. Wie willst du weitermachen?</value>
@@ -1417,6 +1657,14 @@
     <value>Slicer-Druckerkonfiguration fehlt</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="DialogStartMigrationContent" xml:space="preserve">
+    <value>Dies wird alle gewählten Daten von der alten 'settings.xml'-Datei in eine neue Datenbankdatei verschieben. Du wirst gefragt eine Sicherung deiner Einstellungen zu speichern. Fortfahren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogStartMigrationHeadline" xml:space="preserve">
+    <value>Migration starten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="DialogStlFileFaildToBeDisplayedFormatedContent" xml:space="preserve">
     <value>Die Stl-Datei '{0}' ist zu groß oder hat zu viele Details für den Viewer. Das ist eine Begrenzung der verwendeten Drittanbieter-Softwarelösung.</value>
     <comment>1.1.8-beta</comment>
@@ -1424,6 +1672,14 @@
   <data name="DialogStlFileFailedToBeDisplayedHeadline" xml:space="preserve">
     <value>Stl-Datei hat zu viele Details</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
+    <value>Die Synchronisierung von '{0}' wurde abgeschlossen. Gesamt wurden '{1}' Elemente synchronisiert.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogSyncCompletedHeadline" xml:space="preserve">
+    <value>Synchronisierung abgeschlossen!</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="DialogUpdateMachineHourRateToPrintersFormatedContent" xml:space="preserve">
     <value>Dieser Maschinenstundensatz '{0}' ist mit mindestens einen Drucker verlinkt. Möchtest du die verlinkten Stundensätze ebenfalls aktualisieren?</value>
@@ -1509,6 +1765,14 @@
     <value>Bearbeiten</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="EditAddress" xml:space="preserve">
+    <value>Adresse bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Kunde bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="EditManufacturer" xml:space="preserve">
     <value>Hersteller bearbeiten</value>
     <comment>0.1.0-beta</comment>
@@ -1516,6 +1780,10 @@
   <data name="EditMaterial" xml:space="preserve">
     <value>Material bearbeiten</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="EditMaterialType" xml:space="preserve">
+    <value>Materialtyp bearbeiten</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="EditMHR" xml:space="preserve">
     <value>Maschinenstundensatz bearbeiten</value>
@@ -1545,6 +1813,14 @@
     <value>Arbeitsschritt bearbeiten</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Email-Addressen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EmailAddresses" xml:space="preserve">
+    <value>Email-Addressen</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="EnableDarkTheme" xml:space="preserve">
     <value>Dark-Theme aktivieren</value>
     <comment>1.1.4-beta</comment>
@@ -1552,6 +1828,14 @@
   <data name="EnableGlobalLogging" xml:space="preserve">
     <value>Aktiviere globales Event-Logging (empfohlen)</value>
     <comment>0.0.6-beta</comment>
+  </data>
+  <data name="EnableSyncWithLexOffice" xml:space="preserve">
+    <value>LexOffice-Synchronisation aktivieren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EnableSyncWithSevDesk" xml:space="preserve">
+    <value>SevDesk-Synchronisation aktivieren?</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="EnableTransparency" xml:space="preserve">
     <value>Transparenz aktivieren</value>
@@ -1572,6 +1856,10 @@
   <data name="EnhancedMarginCalculationSettings" xml:space="preserve">
     <value>Erweiterete Gewinnberechnungs-Einstellungen</value>
     <comment>v1.2.3</comment>
+  </data>
+  <data name="EnterAccessTokenForApiBelowDots" xml:space="preserve">
+    <value>Gib deinen Zugriffstoken unten ein...</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="EnterANameForTheSlicerCommand" xml:space="preserve">
     <value>Bitte gib einen Namen für deinen Slicer-Befehl ein, um diesen später zu identifizieren.</value>
@@ -1641,6 +1929,10 @@
     <value>Kalkulation {0} gespeichert in {1}</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="EventCheckForUpdates" xml:space="preserve">
+    <value>Prüfe auf eine Aktualisierung</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="EventCouldNotReadFileInformation" xml:space="preserve">
     <value>Dateiinformationen für '{0}' konnten nicht gelesen werden</value>
     <comment>0.0.3-beta</comment>
@@ -1648,6 +1940,10 @@
   <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
     <value>Das Währungssymbol '{0}' kann keiner verfügbaren Sprachkultur zugeordnet werden.</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
+    <value>Daten von '{0}' geladen in {1}</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="EventDeletedItemFormated" xml:space="preserve">
     <value>Objekt gelöscht: {0}</value>
@@ -1717,6 +2013,14 @@
     <value>Der Maschinenstundensatz '{0}' wurde zugeordnet zu: {1}</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="EventMaterialTypesRestoredToDefault" xml:space="preserve">
+    <value>Materialtypen wurden auf Standard zurückgesetzt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventNoUpdateAvailable" xml:space="preserve">
+    <value>Keine Aktualisierung verfügbar. Deine Applikation ist auf dem neusten Stand.</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="EventOctoPrintServerInit" xml:space="preserve">
     <value>OctoPrint Server initialisiert: {0}</value>
     <comment>1.1.8-beta</comment>
@@ -1761,6 +2065,14 @@
     <value>Unbekannter Slicer für den verwendeten GCode: {0}</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
+    <value>Neue Aktualisierung verfügbar! Bitte aktualisiere auf '{0}'.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
+    <value>Materialtypen wurden aus der Firebase-Configuration aktualisiert</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="EventUpdateErrorFormated" xml:space="preserve">
     <value>Fehler beim Suchen nach Updates: {0}</value>
     <comment>0.0.4-beta</comment>
@@ -1800,6 +2112,18 @@
   <data name="Everything" xml:space="preserve">
     <value>Alle</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="ExcelExporter" xml:space="preserve">
+    <value>Excel-Exporter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="ExcelFile" xml:space="preserve">
+    <value>Excel-Datei</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ExcelTemplate" xml:space="preserve">
+    <value>Excel-Vorlage</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ExcelTemplateCoordinates" xml:space="preserve">
     <value>Koordinaten für Excel-Vorlage</value>
@@ -1841,6 +2165,10 @@
     <value>Exportieren...</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="ExporterSettings" xml:space="preserve">
+    <value>Exporter-Einstellungen</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="ExportExcel" xml:space="preserve">
     <value>Als Excel-Datei exportieren</value>
     <comment>0.0.9-beta</comment>
@@ -1852,6 +2180,14 @@
   <data name="Extruder" xml:space="preserve">
     <value>Extruder</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Failrate" xml:space="preserve">
+    <value>Fehlerrate</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Faxnummer</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="FDM" xml:space="preserve">
     <value>FDM (Fused Deposition Modeling)®</value>
@@ -1889,6 +2225,10 @@
     <value>Die Datei muss mit '{0}' enden!</value>
     <comment>0.0.2-beta</comment>
   </data>
+  <data name="FileFilterDatabase" xml:space="preserve">
+    <value>Datenbank (*.db)|*.db</value>
+    <comment>1.2.10</comment>
+  </data>
   <data name="FileName" xml:space="preserve">
     <value>Dateiname</value>
     <comment>0.0.3-beta</comment>
@@ -1921,6 +2261,10 @@
     <value>Filterkosten</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="FilterImageFile" xml:space="preserve">
+    <value>Bild (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Filters" xml:space="preserve">
     <value>Filter</value>
     <comment>1.1.8-beta</comment>
@@ -1929,9 +2273,25 @@
     <value>Finale Preisempfehlung:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="FindMaterialInPresets" xml:space="preserve">
+    <value>Material in Voreinstellungen finden</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="FindPrinterInPresets" xml:space="preserve">
+    <value>Drucker in Voreinstellungen finden</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="FixCost" xml:space="preserve">
+    <value>Fixkosten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="FixCosts" xml:space="preserve">
     <value>Fixkosten</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="FixedCosts" xml:space="preserve">
+    <value>Fixkosten</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="FlashForge" xml:space="preserve">
     <value>FlashForge</value>
@@ -1997,12 +2357,16 @@
     <value>Allgemein</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="GetAccessToken" xml:space="preserve">
+    <value>Zugriffstoken erhalten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="GloveCosts" xml:space="preserve">
-    <value>Handschukosten</value>
+    <value>Handschuhkosten</value>
     <comment>1.1.8-beta</comment>
   </data>
   <data name="Gloves" xml:space="preserve">
@@ -2061,6 +2425,10 @@
     <value>Heizbett</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Height" xml:space="preserve">
+    <value>Höhe</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="HelpMessage_CustomAdditionsWithSameOrder" xml:space="preserve">
     <value>Benutzerdefinierte Zuschläge mit der gleichen Reihenfolge werden aufsummiert. Dann wird die resultierende Rate auf den Kalkulationspreis angewendet. Zum Beispiel, wenn du einen Zuschlag von 30% und einen mit 10% hast. Beide haben die Reihenfolge '0', dann werden 40% auf den Preis aufgerechnet.</value>
     <comment>1.1.3-beta</comment>
@@ -2105,9 +2473,17 @@
     <value>Achesn in Ausgangsposition</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="HourlyMachineRates" xml:space="preserve">
+    <value>Maschinenstundensätze</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="HourRate" xml:space="preserve">
     <value>Stundensatz</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ideaMaker" xml:space="preserve">
     <value>ideaMaker</value>
@@ -2169,9 +2545,25 @@
     <value>Prüfe Lizenzstatus....</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="IsCustomerCompany" xml:space="preserve">
+    <value>Ist der Kunde eine Firma?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="IsDownloadingFileDots" xml:space="preserve">
+    <value>Lädt Datei herunter...</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="IsLoadingFilesDots" xml:space="preserve">
     <value>Lädt Dateien...</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="IsSyncingNowDots" xml:space="preserve">
+    <value>Synchronisiert aktuell...</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Schlüssel</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Kind" xml:space="preserve">
     <value>Art</value>
@@ -2193,6 +2585,10 @@
   </data>
   <data name="LabelAdditionalWorkstepCosts" xml:space="preserve">
     <value>Zusätzliche Arbeitsschritte:</value>
+  </data>
+  <data name="LabelAddress" xml:space="preserve">
+    <value>Adresse:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelAmountOfFiltersInPackage" xml:space="preserve">
     <value>Filter in Packung:</value>
@@ -2238,8 +2634,16 @@
     <value>Verrechnungstyp:*</value>
     <comment>1.1.3-beta</comment>
   </data>
+  <data name="LabelCity" xml:space="preserve">
+    <value>Stadt:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelColor" xml:space="preserve">
     <value>Farbe:</value>
+  </data>
+  <data name="LabelCompanyName" xml:space="preserve">
+    <value>Firma:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelConentOfIsopropanolInContainer" xml:space="preserve">
     <value>Inhalt in Behältnis:</value>
@@ -2249,9 +2653,29 @@
     <value>Konsolenausgabe:</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="LabelContactPerson" xml:space="preserve">
+    <value>Kontaktperson:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelContainerPrice" xml:space="preserve">
     <value>Behähltniskosten:</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="LabelCosts:" xml:space="preserve">
+    <value>Kosten:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCostsPerMaterialChangesManadatory" xml:space="preserve">
+    <value>Kosten pro Materialwechsel:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelCountry" xml:space="preserve">
+    <value>Land:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCountryCode" xml:space="preserve">
+    <value>Länderkürzel:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelCreatingGcodeLayerModel" xml:space="preserve">
     <value>Erstelle GCode-Schichtenmodell:</value>
@@ -2272,8 +2696,16 @@
   <data name="LabelCustomAmount" xml:space="preserve">
     <value>Bitte gib einen eigenen Betrag für dein Trinkgeld ein!</value>
   </data>
+  <data name="LabelCustomerId" xml:space="preserve">
+    <value>Kundennummer:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelDateOfEULAAgreement" xml:space="preserve">
     <value>Datum der Zustimmung:</value>
+  </data>
+  <data name="LabelDateTime" xml:space="preserve">
+    <value>Datum/Zeit:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelDebitorNumber" xml:space="preserve">
     <value>Debitorennummer:</value>
@@ -2293,6 +2725,10 @@
   <data name="LabelDensityMandatory" xml:space="preserve">
     <value>Dichte:*</value>
   </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Beschreibung:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelDonationInfo" xml:space="preserve">
     <value>Deine Spende wird später über PayPal abgewickelt. Du wrist zu unserer PayPal.me-Website weitergeleitet, wenn du auf den Button "Via PayPal spenden" klickst.</value>
     <comment>0.0.1-beta</comment>
@@ -2307,6 +2743,14 @@
   <data name="LabelDownloadUri" xml:space="preserve">
     <value>Download-URL:</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="LabelDuration" xml:space="preserve">
+    <value>Dauer:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelEmailAddress" xml:space="preserve">
+    <value>E-Mail:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelEnableLoggingRepetierServerPro" xml:space="preserve">
     <value>Aktiviere Logging für die Repetier Server Pro Verbindung</value>
@@ -2352,6 +2796,10 @@
   <data name="LabelFailRate" xml:space="preserve">
     <value>Fehlerrate:</value>
   </data>
+  <data name="LabelFaxNumber" xml:space="preserve">
+    <value>Faxnummer:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelFilamentDensity" xml:space="preserve">
     <value>Filament-Dichte:</value>
   </data>
@@ -2382,6 +2830,10 @@
     <value>Filters pro Auftrag:</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="LabelFirstName" xml:space="preserve">
+    <value>Vorname:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelFixedPrice" xml:space="preserve">
     <value>Fester Maschinenstundensatz:</value>
     <comment>0.1.0-beta</comment>
@@ -2389,6 +2841,46 @@
   <data name="LabelFolder" xml:space="preserve">
     <value>Ordner:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelFoundHourlyMachineRates" xml:space="preserve">
+    <value>Gefundene Maschinenstundensätze:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundManufacturers" xml:space="preserve">
+    <value>Gefundene Hersteller:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundMaterials" xml:space="preserve">
+    <value>Gefundene Materialien:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundMaterialTypes" xml:space="preserve">
+    <value>Gefundene Materialtypen:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundOctoPrintServers" xml:space="preserve">
+    <value>Gefundene OctoPrint-Server:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundPrinters" xml:space="preserve">
+    <value>Gefundene Drucker:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundRepetierProServer" xml:space="preserve">
+    <value>Gefundene Repetier-Server:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundSuppliers" xml:space="preserve">
+    <value>Gefundene Lieferanten:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundWorkstepCategories" xml:space="preserve">
+    <value>Gefundene Arbeitsschritt-Kategorien:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundWorksteps" xml:space="preserve">
+    <value>Gefundene Arbeitsschritte:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelGcode" xml:space="preserve">
     <value>Gcode:</value>
@@ -2456,11 +2948,19 @@
   <data name="LabelIsSupplierActiveMandatory" xml:space="preserve">
     <value>Ist aktiv*:</value>
   </data>
+  <data name="LabelLastName" xml:space="preserve">
+    <value>Nachname:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelLocation" xml:space="preserve">
     <value>Standort:</value>
   </data>
   <data name="LabelLocationCosts" xml:space="preserve">
     <value>Standort-Kosten:</value>
+  </data>
+  <data name="LabelLogo" xml:space="preserve">
+    <value>Logo:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelMachineCosts" xml:space="preserve">
     <value>Maschinen-Kosten:</value>
@@ -2492,6 +2992,10 @@
   </data>
   <data name="LabelMargin" xml:space="preserve">
     <value>Gewinn:</value>
+  </data>
+  <data name="LabelMaterialChangesPerPrint" xml:space="preserve">
+    <value>Materialwechsel pro Druck:</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="LabelMaterialCosts" xml:space="preserve">
     <value>Materialkosten:</value>
@@ -2558,12 +3062,20 @@
     <value>Prozentsatz:*</value>
     <comment>1.1.3-beta</comment>
   </data>
+  <data name="LabelPhoneNumber" xml:space="preserve">
+    <value>Telefon:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelPieces" xml:space="preserve">
     <value>Menge</value>
   </data>
   <data name="LabelPingCounter" xml:space="preserve">
     <value>Ping-Zähler:</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="LabelPolymer" xml:space="preserve">
+    <value>Polymer:</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="LabelPort" xml:space="preserve">
     <value>Schnittstelle:</value>
@@ -2596,6 +3108,10 @@
   <data name="LabelPrintDurationMandatory" xml:space="preserve">
     <value>Druckdauer*:</value>
   </data>
+  <data name="LabelPrinter" xml:space="preserve">
+    <value>Drucker:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelPrinterModelMandatory" xml:space="preserve">
     <value>Druckermodell*:</value>
   </data>
@@ -2623,6 +3139,10 @@
   <data name="LabelPrintTimeCorrectionValue" xml:space="preserve">
     <value>Druckzeit-Korrekturfaktor:</value>
     <comment>1.1.5-beta</comment>
+  </data>
+  <data name="LabelProfile" xml:space="preserve">
+    <value>Profil:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelProgress" xml:space="preserve">
     <value>Fortschritt:</value>
@@ -2661,6 +3181,10 @@
   <data name="LabelReplacemenCostsManadatory" xml:space="preserve">
     <value>Wiederanschaffungskosten*:</value>
   </data>
+  <data name="LabelSafetyDatasheet" xml:space="preserve">
+    <value>Sicherheitsdatenblatt:</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="LabelSelectCurrentCalculationMandatory" xml:space="preserve">
     <value>Wähle die Kalkulation*:</value>
   </data>
@@ -2673,6 +3197,10 @@
   <data name="LabelSelectedCaculation" xml:space="preserve">
     <value>Gewählte Kalkulation:</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelSelectedCustomer" xml:space="preserve">
+    <value>Gewählter Kunde:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelSelectedFiles" xml:space="preserve">
     <value>Ausgewählte Datei(en):</value>
@@ -2699,6 +3227,10 @@
     <value>Verfahren wählen:</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="LabelSelectTheSettingsYouWantToMigrate" xml:space="preserve">
+    <value>Wähle die Einstellungen unten, welche du in die Datenbank migrieren möchtest:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelSelectTheSettingsYouWantToReset" xml:space="preserve">
     <value>Wähle die Einstellungen, welche du zurücksetzen möchtest:</value>
     <comment>0.0.7-beta</comment>
@@ -2710,6 +3242,10 @@
   <data name="LabelServerMandatory" xml:space="preserve">
     <value>Server:*</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
+    <value>Gefundene Einstellungsschlüssel für Migration:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelShopUri" xml:space="preserve">
     <value>Shop-Link:</value>
@@ -2746,6 +3282,14 @@
     <value>Eigenes Währungssymbol angeben</value>
     <comment>1.1.3-beta</comment>
   </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Spulengewicht:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Einheit Spulengewicht:</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="LabelStl" xml:space="preserve">
     <value>STL:</value>
     <comment>0.0.3-beta</comment>
@@ -2754,9 +3298,17 @@
     <value>Anzahl gespeicherter Events:*</value>
     <comment>0.0.6-beta</comment>
   </data>
+  <data name="LabelStreet" xml:space="preserve">
+    <value>Straße:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabelSubTotal" xml:space="preserve">
     <value>Zwischensumme:</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelSupplement" xml:space="preserve">
+    <value>Ergänzung:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelSupplierNameMandatory" xml:space="preserve">
     <value>Name des Lieferanten*:</value>
@@ -2767,6 +3319,10 @@
   </data>
   <data name="LabelTaxRate" xml:space="preserve">
     <value>Steuersatz:</value>
+  </data>
+  <data name="LabelTechnicalDatasheet" xml:space="preserve">
+    <value>Technisches Datenblatt:</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="LabelTemeratureMandatory" xml:space="preserve">
     <value>Temperatur*:</value>
@@ -2792,6 +3348,10 @@
   <data name="LabelValueMandatory" xml:space="preserve">
     <value>Wert:*</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelVATId" xml:space="preserve">
+    <value>Umsatzsteuer-ID:</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="LabelVendor" xml:space="preserve">
     <value>Verkäufer:</value>
@@ -2849,6 +3409,14 @@
   <data name="LabelWorkstepTypeMandatory" xml:space="preserve">
     <value>Typ des Arbeitsschrittes*:</value>
   </data>
+  <data name="LabelZipCode" xml:space="preserve">
+    <value>Postleitzahl:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelZipCodeAndCity" xml:space="preserve">
+    <value>Postleitzahl/Stadt:</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="LabeTemplateFileMandatory" xml:space="preserve">
     <value>Excel-Vorlage-Datei:*</value>
     <comment>0.0.9-beta</comment>
@@ -2878,6 +3446,10 @@
   <data name="LENS" xml:space="preserve">
     <value>LENS (Laser Engineered Net Shaping)®</value>
   </data>
+  <data name="LexOffice" xml:space="preserve">
+    <value>LexOffice</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Libraries" xml:space="preserve">
     <value>Bibliotheken</value>
   </data>
@@ -2906,12 +3478,16 @@
     <value>Liste</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Listenansicht</value>
+    <comment>1.2.10</comment>
+  </data>
   <data name="Liter" xml:space="preserve">
     <value>Liter</value>
     <comment>1.1.8-beta</comment>
   </data>
   <data name="Load" xml:space="preserve">
-    <value>Öffnen</value>
+    <value>Laden</value>
   </data>
   <data name="LoadFromManufacturer" xml:space="preserve">
     <value>Von Hersteller laden</value>
@@ -2948,14 +3524,34 @@
   <data name="LocationCosts" xml:space="preserve">
     <value>Standortkosten</value>
   </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logo</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Maschine</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="MachineHourRate" xml:space="preserve">
     <value>Maschinenstundensatz</value>
   </data>
   <data name="MachineHours" xml:space="preserve">
     <value>Maschinenstunden</value>
   </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>Warten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="MaintainanceAndRepairCosts" xml:space="preserve">
     <value>Wartungs- &amp; Instandhaltungskosten</value>
+  </data>
+  <data name="MaintainPrinter" xml:space="preserve">
+    <value>Drucker warten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MaintenanceRecord" xml:space="preserve">
+    <value>Wartungsnachweis</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Makerbot" xml:space="preserve">
     <value>Makerbot</value>
@@ -3005,6 +3601,10 @@
   <data name="Materials" xml:space="preserve">
     <value>Materialien</value>
   </data>
+  <data name="MaterialTypes" xml:space="preserve">
+    <value>Materialtypen</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="MaxAccelerationE" xml:space="preserve">
     <value>Max. Beschleunigung Extruder:</value>
     <comment>1.1.4-beta</comment>
@@ -3040,6 +3640,18 @@
     <value>Nachrichten</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="Migrate" xml:space="preserve">
+    <value>Migrieren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MigrateAnyway" xml:space="preserve">
+    <value>Trozdem migrieren</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="MigrationInProgressPleaseWaitDots" xml:space="preserve">
+    <value>Migration aktiv, bitte warte...</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Milliliter" xml:space="preserve">
     <value>Milliliter</value>
     <comment>1.1.8-beta</comment>
@@ -3049,6 +3661,10 @@
   </data>
   <data name="MinimizeToTrayInsteadOfTaskbar" xml:space="preserve">
     <value>In Tray minimieren anstatt in die Taskleiste</value>
+  </data>
+  <data name="MinPowderNeeded" xml:space="preserve">
+    <value>Min. benötigte Pulvermenge</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Misc" xml:space="preserve">
     <value>Sonstiges</value>
@@ -3083,12 +3699,20 @@
   <data name="New" xml:space="preserve">
     <value>Neu</value>
   </data>
+  <data name="NewAddress" xml:space="preserve">
+    <value>Neue Adresse</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="NewCategory" xml:space="preserve">
     <value>Neue Kategorie</value>
   </data>
   <data name="NewCustomAddition" xml:space="preserve">
     <value>Neuer benutzerdefinierter Zuschlag</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Neuer Kunde</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="NewExcelExporterSettings" xml:space="preserve">
     <value>Neue Einstellung für Excel-Vorlage</value>
@@ -3112,6 +3736,10 @@
     <value>Neues Material (neues Fenster)</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="NewMaterialType" xml:space="preserve">
+    <value>Neuer Materialtyp</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="NewPrinter" xml:space="preserve">
     <value>Neuer Drucker</value>
   </data>
@@ -3133,6 +3761,10 @@
   <data name="NewWorkstepAsNewWindow" xml:space="preserve">
     <value>Neuer Arbeitsschritt (neues Fenster)</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
+    <value>Du hast noch kein Konto? Klicke unten, um einen neuen Account zu erstellen [Partner-Link, wir verdienen Provision, wenn du über diesen Link ein Konto erstellst].</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="NoAdditionsAvailableYetForThisProcedureDots" xml:space="preserve">
     <value>Bis jetzt keine speziellen Zusätze für dieses Verfahren verfügbar...</value>
@@ -3176,9 +3808,21 @@
   <data name="NotChanged" xml:space="preserve">
     <value>Nicht geändert</value>
   </data>
+  <data name="NoteCostsMultiMaterial" xml:space="preserve">
+    <value>Bitte beachte, dass dieser Abschnitt nicht für einen automatischen Werkzeugwechselmechanismus (wie die MMU von Prusa) gedacht ist. Dies gilt eher für manuelle Materialwechsel, beispielsweise wenn die Deckschicht eine andere Farbe haben soll.</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="NoteCustomAddition" xml:space="preserve">
     <value>Du kannst hier benutzerdefinierte Zuschläge definieren. Diese werden später zu deinem finalen Preis hinzugefügt.</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="NoteGlobalConfiguration" xml:space="preserve">
+    <value>Das Tool verwendet Firebase von Google zur Synchronisierung mit einer Voreinstellungsdatenbank. Damit ist sichergestellt, dass das Tool immer über die aktuellsten Daten verfügt. Darüber hinaus kannst du Materialien und Drucker aus den bekanntesten auf dem Markt auswählen. Diese Voreinstellungsdatenbank wird regelmäßig aktualisiert. In diesem Abschnitt kannst du auch fehlende Einträge nachreichen. Weitere Informationen zur globalen Konfiguration findest du in unserer Dokumentation.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
+    <value>Beachte, dass die Materialkosten, auf Grund der Multi-Material-Einstellungen, kombiniert sind. </value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="NotePingCounter" xml:space="preserve">
     <value>Um die Verbindung zum WebSocket offen zu halten muss ein Ping-Befehle an den Repetier Server gesendet werden. Der angezeigte Wert zeigt die gesendeten Ping-Befehle.</value>
@@ -3187,6 +3831,18 @@
   <data name="NoteRepetierServerPrinterName" xml:space="preserve">
     <value>Gib den Namen so an, wie er dir im Dashboard angezeigt wird. Das Tool ersetzt automatisch Leerzeichen mit einem Unterstrich.</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
+    <value>Ist diese Option ausgewählt, dann werden alle ausgewählten Materialien für die Berechnung der Materialkosten für den Druck herangezogen.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Note_CompanyInformation" xml:space="preserve">
+    <value>Wenn aktiviert und bereitgestellt, werden diese Informationen zum Druckkalkulationsexport hinzugefügt.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Note_DatabaseMigration" xml:space="preserve">
+    <value>Bitte beachte, dass wir ab dieser Version alle Einstellungen in einer Datenbank speichern. Um deine Einstellungen zu behalten, starte bitte die Migration unten.</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Note_OctoPrintShowFunctions" xml:space="preserve">
     <value>Wenn du alle für OctoPrint relevanten Funktionen in der Software ausblenden möchtest, entferne einfach den Haken im Kontrollkästchen.</value>
@@ -3393,6 +4049,10 @@
     <value>Mehere Gcodes analysieren</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="Part" xml:space="preserve">
+    <value>Teil</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Password" xml:space="preserve">
     <value>Passwort</value>
   </data>
@@ -3409,6 +4069,14 @@
   <data name="Pause" xml:space="preserve">
     <value>Pause</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="PdfExporter" xml:space="preserve">
+    <value>PDF-Exporter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="PdfFile" xml:space="preserve">
+    <value>PDF-Datei</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Percent" xml:space="preserve">
     <value>Prozent</value>
@@ -3436,9 +4104,29 @@
   <data name="PerYear" xml:space="preserve">
     <value>/ Jahr</value>
   </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Telefonnummer</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PhoneNumbers" xml:space="preserve">
+    <value>Telefonnummern</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PiceIncludesTax" xml:space="preserve">
+    <value>Preis bereits mit Steuer?</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="PlainCosts" xml:space="preserve">
+    <value>Einfache Kosten</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="PleaseAddValidExcelColumnString" xml:space="preserve">
     <value>Bitte gib eine gültige Excel-Spalte an!</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="Polymer" xml:space="preserve">
+    <value>Polymer</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="Portable" xml:space="preserve">
     <value>Portable</value>
@@ -3633,6 +4321,10 @@
     <value>Starte die Anwendung neu um die Sprache auf die ausgewählte zu ändern!</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="Resume" xml:space="preserve">
     <value>Weiter</value>
     <comment>0.1.1-beta</comment>
@@ -3648,6 +4340,10 @@
   <data name="RunSlicer" xml:space="preserve">
     <value>Slicer starten</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SafetyDatasheet" xml:space="preserve">
+    <value>Sicherheitsdatenblatt</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Speichern</value>
@@ -3707,6 +4403,14 @@
   <data name="SelectFolder" xml:space="preserve">
     <value>Wähle Ordner</value>
   </data>
+  <data name="SelectFromList" xml:space="preserve">
+    <value>Aus Liste wählen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SelectFromPresets" xml:space="preserve">
+    <value>Aus Voreinstellungen wählen</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="SelectGcodeFile" xml:space="preserve">
     <value>Wähle eine .gcode Datei...</value>
   </data>
@@ -3736,6 +4440,14 @@
   <data name="SelectTabContent" xml:space="preserve">
     <value>Tab-Inhalt auswählen</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Datenspeicher ablegen möchtest.</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Tool-Einstellungen ablegen möchtest.</value>
+    <comment>1.2.10</comment>
   </data>
   <data name="SelectYourDefaultPrintServer" xml:space="preserve">
     <value>Wähle deinen Standard-Druckserver unten.</value>
@@ -3797,6 +4509,14 @@
   <data name="Settings" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
+  <data name="SettingsDatabase" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SettingsDatabaseMigration" xml:space="preserve">
+    <value>Migration</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="SettingsEventLogger" xml:space="preserve">
     <value>Event-Logger</value>
     <comment>0.0.6-beta</comment>
@@ -3808,8 +4528,24 @@
   <data name="SettingsFileNotFoundOrCorrupted" xml:space="preserve">
     <value>Die  Einstellungsdatei konnte nicht gefunden werden oder ist beschädigt</value>
   </data>
+  <data name="SettingsGlobalConfiguration" xml:space="preserve">
+    <value>Globale Konfiguration</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="SettingsGroupApps" xml:space="preserve">
     <value>App-Einstellungen</value>
+  </data>
+  <data name="SettingsGroupCalculator" xml:space="preserve">
+    <value>Rechner</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SettingsGroupCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsGroupDatabase" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>1.2.10</comment>
   </data>
   <data name="SettingsGroupDebug" xml:space="preserve">
     <value>Debug</value>
@@ -3843,6 +4579,14 @@
     <value>Kalkulationen</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="SettingsNameCompanyInfo" xml:space="preserve">
+    <value>Firmendaten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsNameCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="SettingsNameEULA" xml:space="preserve">
     <value>EULA</value>
   </data>
@@ -3874,6 +4618,10 @@
     <value>OctoPrint</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="SettingsNamePdfExporter" xml:space="preserve">
+    <value>PDF-Exporter</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="SettingsNamePrinter" xml:space="preserve">
     <value>3D Drucker</value>
     <comment>0.1.0-beta</comment>
@@ -3901,6 +4649,10 @@
   <data name="SetZoomFitPage" xml:space="preserve">
     <value>Zoomen, um an die Seite anzupassen</value>
   </data>
+  <data name="SevDesk" xml:space="preserve">
+    <value>SevDesk</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Show" xml:space="preserve">
     <value>Zeige</value>
   </data>
@@ -3911,6 +4663,10 @@
   <data name="ShowCameraInfo" xml:space="preserve">
     <value>Zeige Kamerainfos an?</value>
     <comment>0.0.2-beta</comment>
+  </data>
+  <data name="ShowEdit" xml:space="preserve">
+    <value>Anzeigen oder bearbeiten</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ShowEULA" xml:space="preserve">
     <value>Zeige EULA</value>
@@ -4000,12 +4756,24 @@
     <value>Snapmakerjs</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Ersatzteile</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="Speed" xml:space="preserve">
     <value>Geschwindigkeit</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Spulengewicht</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="StartupApplication" xml:space="preserve">
     <value>Start-Applikation</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Stl" xml:space="preserve">
     <value>Stl</value>
@@ -4014,6 +4782,18 @@
   <data name="STLViewer" xml:space="preserve">
     <value>STL Viewer</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Straße</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="StringValueInvalidLengthFormat" xml:space="preserve">
+    <value>Die Länge des Textes muss '{0}' Zeichen lang sein!</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Supplement" xml:space="preserve">
+    <value>Ergänzung</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="SupplierIsInvalidForPurchase" xml:space="preserve">
     <value>Lieferant ist gesppert</value>
@@ -4027,6 +4807,18 @@
     <value>Lieferanten</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="Synchronisation" xml:space="preserve">
+    <value>Synchronisation</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Jetzt synchronisieren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SyncOnStartup" xml:space="preserve">
+    <value>Beim Start synchronisieren?</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="TabContent" xml:space="preserve">
     <value>Tab-Inhalt</value>
     <comment>1.1.8-beta</comment>
@@ -4036,6 +4828,10 @@
   </data>
   <data name="TabHeaderCalculations" xml:space="preserve">
     <value>Kalkulationen</value>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tabellen</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
     <value>Kosten für Aushärten mit berücksichtigen?</value>
@@ -4048,6 +4844,10 @@
   <data name="TakeGlovesCostIntoAccount" xml:space="preserve">
     <value>Kosten für Handschuhe mit berücksichtigen?</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakeMultiMaterialCostsIntoAccount" xml:space="preserve">
+    <value>Kosten für Multi-Material mit berücksichtigen?</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="TakeNozzleWearCoststIntoAccount" xml:space="preserve">
     <value>Kosten für Düsenabnutzung mit berücksichtigen?</value>
@@ -4068,6 +4868,10 @@
   <data name="Tax" xml:space="preserve">
     <value>Steuer</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="TechnicalDatasheet" xml:space="preserve">
+    <value>Technisches Datenblatt</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="Temperature" xml:space="preserve">
     <value>Temperatur</value>
@@ -4183,9 +4987,17 @@
     <value>Auswahl zur Kalkulation hinzufügen</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
+    <value>In diesem Abschnitt kannst du Kosteneinstellungen für Drucke aus mehreren Materialien (Multi-Material) festlegen. Du kannst Kosten für jeden manuellen Materialwechsel hinzufügen und angeben, ob alle ausgewählten Materialien für diesen Druck verwendet werden sollen.</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="ToolTip_DeleteFiles" xml:space="preserve">
     <value>Lösche Datei(en)</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="ToolTip_EditProfile" xml:space="preserve">
+    <value>Profil bearbeiten</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
     <value>Gib die Mindestmenge an Pulver hier ein (Liter)</value>
@@ -4195,9 +5007,21 @@
     <value>Wenn diese Option aktiviert ist, kannst du einen festen Wert für deinen Maschinenstundensatz eingeben, z. B. wenn du deinen Maschinenstundensatz bereits in einem anderen Tool / Excel-Blatt berechnet hast.</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="ToolTip_GcodeFiles" xml:space="preserve">
+    <value>Bitte beachte, dass beim Parsen einer Gcode-Datei nur das Volume genommen wird. Das Gewicht wird später anhand der Dichte des/der ausgewählten Materials/Materialien berechnet.</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="ToolTip_LexOfficeSync" xml:space="preserve">
+    <value>Dadurch wird die Kundensynchronisierung von LexOffice aktiviert. Nach der Aktivierung werden alle bestehenden Kunden aus LexOffice abgerufen und in die lokale Datenbank eingefügt.</value>
+    <comment>v1.2.10</comment>
+  </data>
   <data name="ToolTip_LoadGcodeAnalysisFromOctoPrint" xml:space="preserve">
     <value>Lade Gcode-Analyse von OctoPrint</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="ToolTip_LoadProfile" xml:space="preserve">
+    <value>Profil laden</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ToolTip_New" xml:space="preserve">
     <value>Neu</value>
@@ -4214,6 +5038,14 @@
   <data name="ToolTip_Reload" xml:space="preserve">
     <value>Neu laden</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="ToolTip_SaveSettingsAsProfile" xml:space="preserve">
+    <value>Einstellungen als Profil speichern</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_SevDeskSync" xml:space="preserve">
+    <value>Dadurch wird die Kundensynchronisierung von SevDesk aktiviert. Nach der Aktivierung werden alle bestehenden Kunden aus SevDesk abgerufen und in die lokale Datenbank eingefügt.</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="ToolTip_StartPrint" xml:space="preserve">
     <value>Dieses Modell drucken</value>
@@ -4308,6 +5140,10 @@
     <value>Ausgewählten Hersteller verwenden</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="UseSelectedMaterial" xml:space="preserve">
+    <value>Ausgewähltes Material verwenden</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="UseSelectedPrinter" xml:space="preserve">
     <value>Ausgewählten Drucker verwenden</value>
     <comment>0.0.9-beta</comment>
@@ -4360,6 +5196,10 @@
   <data name="VariableProgressOf" xml:space="preserve">
     <value>{0} von {1} {2} abgeschlossen</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="VATId" xml:space="preserve">
+    <value>Umsatzsteuer-ID</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Vendor" xml:space="preserve">
     <value>Verkäufer</value>
@@ -4423,6 +5263,10 @@
     <value>WebCam</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="Website" xml:space="preserve">
+    <value>Webseite</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="Weight" xml:space="preserve">
     <value>Gewicht</value>
     <comment>1.1.4-beta</comment>
@@ -4431,12 +5275,24 @@
     <value>Gewicht in Gramm</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="Width" xml:space="preserve">
+    <value>Breite</value>
+    <comment>v1.2.11</comment>
+  </data>
   <data name="Window" xml:space="preserve">
     <value>Fenster</value>
   </data>
   <data name="WokrstepCalculationNote" xml:space="preserve">
     <value>Abhängig von dem Kalkulationstyp, den du auswählst wird der Preis entweder pro Stück, pro Auftrag oder für die angegebene Zeit berechnet.</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Workstep" xml:space="preserve">
+    <value>Arbeitsschritt</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="WorkstepCategories" xml:space="preserve">
+    <value>Arbeitsschritt-Kategorien</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="Worksteps" xml:space="preserve">
     <value>Arbeitsschritte</value>
@@ -4492,5 +5348,9 @@
   <data name="ZAxis" xml:space="preserve">
     <value>Z-Achse</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Postleitzahl:</value>
+    <comment>v1.2.10</comment>
   </data>
 </root>

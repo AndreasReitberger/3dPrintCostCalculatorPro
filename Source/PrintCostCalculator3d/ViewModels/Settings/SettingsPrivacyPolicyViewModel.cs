@@ -12,46 +12,10 @@ namespace PrintCostCalculator3d.ViewModels
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
-        #region Properties
-        public bool EnableLogging
-        {
-            get { return SettingsManager.Current.EventLogger_EnableLogging; }
-            set
-            {
-                if (SettingsManager.Current.EventLogger_EnableLogging != value)
-                {
-                    SettingsManager.Current.EventLogger_EnableLogging = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        public int StoredEvents
-        {
-            get { return SettingsManager.Current.EventLogger_AmountSavedLogs; }
-            set
-            {
-                if (SettingsManager.Current.EventLogger_AmountSavedLogs != value)
-                {
-                    SettingsManager.Current.EventLogger_AmountSavedLogs = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        #endregion
-
         #region Constructor, Load Settings
         public SettingsPrivacyPolicyViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
-        void LoadSettings()
-        {
-            //SettingsManager.Current.RepetierServerPro = new RepetierServerPro();
         }
         #endregion
 
@@ -60,14 +24,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region iCommands & Actions
-        public ICommand SaveCommand { get; }
-
-        public ICommand CancelCommand { get; }
-
-        public ICommand BrowseFileCommand
-        {
-            get { return new RelayCommand(p => BrowseFileAction()); }
-        }
+        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
 
         void BrowseFileAction()
         {

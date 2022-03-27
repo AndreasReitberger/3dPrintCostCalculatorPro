@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PrintCostCalculator3d
+﻿namespace PrintCostCalculator3d
 {
     public enum SettingsViewName
     {
@@ -12,6 +6,11 @@ namespace PrintCostCalculator3d
         Window,
         Appearance,
         ExcelExporter,
+        PdfExporter,
+        Database,
+        GlobalConfiguration,
+        Customer,
+        Company,
         Language,
         Update,
         ImportExport,

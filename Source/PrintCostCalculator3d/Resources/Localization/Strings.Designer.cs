@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
     // -Klasse über ein Tool wie ResGen oder Visual Studio automatisch generiert.
     // Um einen Member hinzuzufügen oder zu entfernen, bearbeiten Sie die .ResX-Datei und führen dann ResGen
     // mit der /str-Option erneut aus, oder Sie erstellen Ihr VS-Projekt neu.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Strings {
@@ -133,11 +133,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Active ähnelt.
+        /// </summary>
+        public static string Active {
+            get {
+                return ResourceManager.GetString("Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Add ähnelt.
         /// </summary>
         public static string Add {
             get {
                 return ResourceManager.GetString("Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add address ähnelt.
+        /// </summary>
+        public static string AddAddress {
+            get {
+                return ResourceManager.GetString("AddAddress", resourceCulture);
             }
         }
         
@@ -169,11 +187,110 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company email address to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyEmailAddressToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyEmailAddressToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company fax number to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyFaxNumberToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyFaxNumberToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company info to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyInfoToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyInfoToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company logo to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyLogoToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyLogoToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company phone number to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyPhoneNumberToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyPhoneNumberToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company vat id to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyVatIdToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyVatIdToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add company website to export? ähnelt.
+        /// </summary>
+        public static string AddCompanyWebsiteToExport {
+            get {
+                return ResourceManager.GetString("AddCompanyWebsiteToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Add custom addition ähnelt.
         /// </summary>
         public static string AddCustomAddition {
             get {
                 return ResourceManager.GetString("AddCustomAddition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add customer ähnelt.
+        /// </summary>
+        public static string AddCustomer {
+            get {
+                return ResourceManager.GetString("AddCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add customer to export? ähnelt.
+        /// </summary>
+        public static string AddCustomerToExport {
+            get {
+                return ResourceManager.GetString("AddCustomerToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add date to export? ähnelt.
+        /// </summary>
+        public static string AddDateToExport {
+            get {
+                return ResourceManager.GetString("AddDateToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add detailed cost breakdown to export? ähnelt.
+        /// </summary>
+        public static string AddDetailedCostBreakdownToExport {
+            get {
+                return ResourceManager.GetString("AddDetailedCostBreakdownToExport", resourceCulture);
             }
         }
         
@@ -192,6 +309,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string AddExcelTemplateSettings {
             get {
                 return ResourceManager.GetString("AddExcelTemplateSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add file list to export? ähnelt.
+        /// </summary>
+        public static string AddFileListToExport {
+            get {
+                return ResourceManager.GetString("AddFileListToExport", resourceCulture);
             }
         }
         
@@ -241,6 +367,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add maintenance record ähnelt.
+        /// </summary>
+        public static string AddMaintenanceRecord {
+            get {
+                return ResourceManager.GetString("AddMaintenanceRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Add manual file information ähnelt.
         /// </summary>
         public static string AddManuelPrintFileInformation {
@@ -273,6 +408,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string AddPrinter {
             get {
                 return ResourceManager.GetString("AddPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Address ähnelt.
+        /// </summary>
+        public static string Address {
+            get {
+                return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Addresses ähnelt.
+        /// </summary>
+        public static string Addresses {
+            get {
+                return ResourceManager.GetString("Addresses", resourceCulture);
             }
         }
         
@@ -394,6 +547,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die All ähnelt.
+        /// </summary>
+        public static string All {
+            get {
+                return ResourceManager.GetString("All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die All axis ähnelt.
         /// </summary>
         public static string AllAxis {
@@ -408,6 +570,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string AllInformationPerMonth {
             get {
                 return ResourceManager.GetString("AllInformationPerMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die All selected materials are used in the multi material print ähnelt.
+        /// </summary>
+        public static string AllSelectedMaterialsAreUsedInMultiMaterialPrint {
+            get {
+                return ResourceManager.GetString("AllSelectedMaterialsAreUsedInMultiMaterialPrint", resourceCulture);
             }
         }
         
@@ -498,6 +669,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ApplyCustomAdditionsToResult {
             get {
                 return ResourceManager.GetString("ApplyCustomAdditionsToResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Apply a customer for this calculation? ähnelt.
+        /// </summary>
+        public static string ApplyCustomerForCalculation {
+            get {
+                return ResourceManager.GetString("ApplyCustomerForCalculation", resourceCulture);
             }
         }
         
@@ -606,6 +786,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string AppName3dPrinterWorkstep {
             get {
                 return ResourceManager.GetString("AppName3dPrinterWorkstep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calculations ähnelt.
+        /// </summary>
+        public static string AppNameCalculations {
+            get {
+                return ResourceManager.GetString("AppNameCalculations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customers ähnelt.
+        /// </summary>
+        public static string AppNameCustomers {
+            get {
+                return ResourceManager.GetString("AppNameCustomers", resourceCulture);
             }
         }
         
@@ -804,6 +1002,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Back {
             get {
                 return ResourceManager.GetString("Back", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Backup ähnelt.
+        /// </summary>
+        public static string Backup {
+            get {
+                return ResourceManager.GetString("Backup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Backup &amp; Restore ähnelt.
+        /// </summary>
+        public static string BackupAndRestore {
+            get {
+                return ResourceManager.GetString("BackupAndRestore", resourceCulture);
             }
         }
         
@@ -1051,6 +1267,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calculation file ähnelt.
+        /// </summary>
+        public static string CalculationFile {
+            get {
+                return ResourceManager.GetString("CalculationFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Calculations - List ähnelt.
         /// </summary>
         public static string CalculationList {
@@ -1164,6 +1389,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string CalculationQuantity {
             get {
                 return ResourceManager.GetString("CalculationQuantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calculation report ähnelt.
+        /// </summary>
+        public static string CalculationReport {
+            get {
+                return ResourceManager.GetString("CalculationReport", resourceCulture);
             }
         }
         
@@ -1366,6 +1600,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die City ähnelt.
+        /// </summary>
+        public static string City {
+            get {
+                return ResourceManager.GetString("City", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Clear ähnelt.
         /// </summary>
         public static string Clear {
@@ -1380,6 +1623,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ClearFilter {
             get {
                 return ResourceManager.GetString("ClearFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clear all presets table before syncing? ähnelt.
+        /// </summary>
+        public static string ClearPresetsTablesBeforeSyncing {
+            get {
+                return ResourceManager.GetString("ClearPresetsTablesBeforeSyncing", resourceCulture);
             }
         }
         
@@ -1407,6 +1659,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Closed {
             get {
                 return ResourceManager.GetString("Closed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Collections ähnelt.
+        /// </summary>
+        public static string Collections {
+            get {
+                return ResourceManager.GetString("Collections", resourceCulture);
             }
         }
         
@@ -1573,6 +1834,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Continue anyway ähnelt.
+        /// </summary>
+        public static string ContinueAnyway {
+            get {
+                return ResourceManager.GetString("ContinueAnyway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The printer control is disbaled aslong you are printing! ähnelt.
         /// </summary>
         public static string ControlIsDisabledDuringPrint {
@@ -1627,6 +1897,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Costs ähnelt.
+        /// </summary>
+        public static string Costs {
+            get {
+                return ResourceManager.GetString("Costs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Cote d&apos;Ivoire ähnelt.
         /// </summary>
         public static string CotedIvoire {
@@ -1636,11 +1915,38 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Country ähnelt.
+        /// </summary>
+        public static string Country {
+            get {
+                return ResourceManager.GetString("Country", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Country code ähnelt.
+        /// </summary>
+        public static string CountryCode {
+            get {
+                return ResourceManager.GetString("CountryCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die CraftWare ähnelt.
         /// </summary>
         public static string CraftWare {
             get {
                 return ResourceManager.GetString("CraftWare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Create account ähnelt.
+        /// </summary>
+        public static string CreateAccount {
+            get {
+                return ResourceManager.GetString("CreateAccount", resourceCulture);
             }
         }
         
@@ -1735,6 +2041,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Custom addition ähnelt.
+        /// </summary>
+        public static string CustomAddition {
+            get {
+                return ResourceManager.GetString("CustomAddition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Custom additions ähnelt.
+        /// </summary>
+        public static string CustomAdditions {
+            get {
+                return ResourceManager.GetString("CustomAdditions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customer ähnelt.
+        /// </summary>
+        public static string Customer {
+            get {
+                return ResourceManager.GetString("Customer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Customer - Address - City ähnelt.
         /// </summary>
         public static string CustomerAddressCity {
@@ -1798,6 +2131,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customers ähnelt.
+        /// </summary>
+        public static string Customers {
+            get {
+                return ResourceManager.GetString("Customers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Cut ähnelt.
         /// </summary>
         public static string Cut {
@@ -1825,11 +2167,47 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Database migration ähnelt.
+        /// </summary>
+        public static string DatabaseMigration {
+            get {
+                return ResourceManager.GetString("DatabaseMigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die View as Datagrid ähnelt.
         /// </summary>
         public static string DatagridView {
             get {
                 return ResourceManager.GetString("DatagridView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Datasheet ähnelt.
+        /// </summary>
+        public static string Datasheet {
+            get {
+                return ResourceManager.GetString("Datasheet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Datasheets ähnelt.
+        /// </summary>
+        public static string Datasheets {
+            get {
+                return ResourceManager.GetString("Datasheets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Date ähnelt.
+        /// </summary>
+        public static string Date {
+            get {
+                return ResourceManager.GetString("Date", resourceCulture);
             }
         }
         
@@ -1987,11 +2365,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Depth ähnelt.
+        /// </summary>
+        public static string Depth {
+            get {
+                return ResourceManager.GetString("Depth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Description ähnelt.
         /// </summary>
         public static string Description {
             get {
                 return ResourceManager.GetString("Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Details ähnelt.
+        /// </summary>
+        public static string Details {
+            get {
+                return ResourceManager.GetString("Details", resourceCulture);
             }
         }
         
@@ -2028,6 +2424,42 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogAddNewAttributeHeadline {
             get {
                 return ResourceManager.GetString("DialogAddNewAttributeHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The backup process of &apos;{0}&apos; failed! ähnelt.
+        /// </summary>
+        public static string DialogBackupFailedFormatContent {
+            get {
+                return ResourceManager.GetString("DialogBackupFailedFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Backup failed! ähnelt.
+        /// </summary>
+        public static string DialogBackupFailedHeadline {
+            get {
+                return ResourceManager.GetString("DialogBackupFailedHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The backup process faild or was cancelled! Please make sure that the backup succeeds. Otherwise the migration is not recommended! ähnelt.
+        /// </summary>
+        public static string DialogBackupFailedOrCancelledContent {
+            get {
+                return ResourceManager.GetString("DialogBackupFailedOrCancelledContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Backup faild or cancelled ähnelt.
+        /// </summary>
+        public static string DialogBackupFailedOrCancelledHeadline {
+            get {
+                return ResourceManager.GetString("DialogBackupFailedOrCancelledHeadline", resourceCulture);
             }
         }
         
@@ -2464,6 +2896,42 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The download of &apos;{0}&apos; failed! Please try again. ähnelt.
+        /// </summary>
+        public static string DialogDownloadFailedFormatContent {
+            get {
+                return ResourceManager.GetString("DialogDownloadFailedFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Download failed ähnelt.
+        /// </summary>
+        public static string DialogDownloadFailedHeadline {
+            get {
+                return ResourceManager.GetString("DialogDownloadFailedHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The download of &apos;{0}&apos; succeeded! ähnelt.
+        /// </summary>
+        public static string DialogDownloadSucceededFormatContent {
+            get {
+                return ResourceManager.GetString("DialogDownloadSucceededFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Download succeeded ähnelt.
+        /// </summary>
+        public static string DialogDownloadSucceededHeadline {
+            get {
+                return ResourceManager.GetString("DialogDownloadSucceededHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The WebCam feature adds about 130 MB data to the project. This is why we decided to make two versions out of it. So if you want to use the WebCam featuere, please download the WebCam version below. ähnelt.
         /// </summary>
         public static string DialogDownloadWebCamVersionContent {
@@ -2532,6 +3000,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogExceptionHeadline {
             get {
                 return ResourceManager.GetString("DialogExceptionHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This will export all customers as &apos;{0}&apos;. Proceed? ähnelt.
+        /// </summary>
+        public static string DialogExportCustomersFormatContent {
+            get {
+                return ResourceManager.GetString("DialogExportCustomersFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export all customers ähnelt.
+        /// </summary>
+        public static string DialogExportCustomersHeadline {
+            get {
+                return ResourceManager.GetString("DialogExportCustomersHeadline", resourceCulture);
             }
         }
         
@@ -2752,6 +3238,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please input a value for &apos;{0}&apos;. ähnelt.
+        /// </summary>
+        public static string DialogInputValueFormatContent {
+            get {
+                return ResourceManager.GetString("DialogInputValueFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Input value ähnelt.
+        /// </summary>
+        public static string DialogInputValueHeadline {
+            get {
+                return ResourceManager.GetString("DialogInputValueHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die You selected an invalid file type &apos;{0}&apos;. Please select a file with following file extension(s) only: {1} ähnelt.
         /// </summary>
         public static string DialogInvalidFileTypeSelectedFormatContent {
@@ -2914,6 +3418,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Do you want to load the presets from the selected profile &apos;{0}&apos;? This will overwrite your current configuration for this calculation? ähnelt.
+        /// </summary>
+        public static string DialogLoadCalculationPresetsFromProfileFormatContent {
+            get {
+                return ResourceManager.GetString("DialogLoadCalculationPresetsFromProfileFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Load presets from profile? ähnelt.
+        /// </summary>
+        public static string DialogLoadCalculationPresetsFromProfileHeadline {
+            get {
+                return ResourceManager.GetString("DialogLoadCalculationPresetsFromProfileHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The Machine-Hour-Rating was saved successfully. You can now assign it for your printers. ähnelt.
         /// </summary>
         public static string DialogMHRSavedSuccessfullyContent {
@@ -3036,6 +3558,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogOpenMultipleFileLocationsHeadline {
             get {
                 return ResourceManager.GetString("DialogOpenMultipleFileLocationsHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The profile &apos;{0}&apos; is currently selected. Do you want to overwrite it with the new settings? ähnelt.
+        /// </summary>
+        public static string DialogOverwriteExistingProfileFormatContent {
+            get {
+                return ResourceManager.GetString("DialogOverwriteExistingProfileFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Overwrite profile? ähnelt.
+        /// </summary>
+        public static string DialogOverwriteExistingProfileHeadline {
+            get {
+                return ResourceManager.GetString("DialogOverwriteExistingProfileHeadline", resourceCulture);
             }
         }
         
@@ -3472,6 +4012,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This will move all selected data from the old &apos;settings.xml&apos; file to a database file. You will be asked to store a backup of the current settings file. Proceed? ähnelt.
+        /// </summary>
+        public static string DialogStartMigrationContent {
+            get {
+                return ResourceManager.GetString("DialogStartMigrationContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Start migration ähnelt.
+        /// </summary>
+        public static string DialogStartMigrationHeadline {
+            get {
+                return ResourceManager.GetString("DialogStartMigrationHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The stl file &apos;{0}&apos; is too big or has to many details to be displayed in the viewer. This is a limitation of the used thirdparty library. ähnelt.
         /// </summary>
         public static string DialogStlFileFaildToBeDisplayedFormatedContent {
@@ -3486,6 +4044,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogStlFileFailedToBeDisplayedHeadline {
             get {
                 return ResourceManager.GetString("DialogStlFileFailedToBeDisplayedHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The sync of &apos;{0}&apos; has completed. Totally &apos;{1}&apos; elements have been synchronized. ähnelt.
+        /// </summary>
+        public static string DialogSyncCompletedFormatContent {
+            get {
+                return ResourceManager.GetString("DialogSyncCompletedFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sync completed! ähnelt.
+        /// </summary>
+        public static string DialogSyncCompletedHeadline {
+            get {
+                return ResourceManager.GetString("DialogSyncCompletedHeadline", resourceCulture);
             }
         }
         
@@ -3724,6 +4300,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit address ähnelt.
+        /// </summary>
+        public static string EditAddress {
+            get {
+                return ResourceManager.GetString("EditAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit customer ähnelt.
+        /// </summary>
+        public static string EditCustomer {
+            get {
+                return ResourceManager.GetString("EditCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Edit manufacturer ähnelt.
         /// </summary>
         public static string EditManufacturer {
@@ -3738,6 +4332,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string EditMaterial {
             get {
                 return ResourceManager.GetString("EditMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit material type ähnelt.
+        /// </summary>
+        public static string EditMaterialType {
+            get {
+                return ResourceManager.GetString("EditMaterialType", resourceCulture);
             }
         }
         
@@ -3823,6 +4426,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Email address ähnelt.
+        /// </summary>
+        public static string EmailAddress {
+            get {
+                return ResourceManager.GetString("EmailAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Email addresses ähnelt.
+        /// </summary>
+        public static string EmailAddresses {
+            get {
+                return ResourceManager.GetString("EmailAddresses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Enable dark theme ähnelt.
         /// </summary>
         public static string EnableDarkTheme {
@@ -3837,6 +4458,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string EnableGlobalLogging {
             get {
                 return ResourceManager.GetString("EnableGlobalLogging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enable LexOffice synchronization? ähnelt.
+        /// </summary>
+        public static string EnableSyncWithLexOffice {
+            get {
+                return ResourceManager.GetString("EnableSyncWithLexOffice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enable SevDesk synchronization? ähnelt.
+        /// </summary>
+        public static string EnableSyncWithSevDesk {
+            get {
+                return ResourceManager.GetString("EnableSyncWithSevDesk", resourceCulture);
             }
         }
         
@@ -3882,6 +4521,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string EnhancedMarginCalculationSettings {
             get {
                 return ResourceManager.GetString("EnhancedMarginCalculationSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add your access token below... ähnelt.
+        /// </summary>
+        public static string EnterAccessTokenForApiBelowDots {
+            get {
+                return ResourceManager.GetString("EnterAccessTokenForApiBelowDots", resourceCulture);
             }
         }
         
@@ -4075,11 +4723,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Checking for an update ähnelt.
+        /// </summary>
+        public static string EventCheckForUpdates {
+            get {
+                return ResourceManager.GetString("EventCheckForUpdates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Couldn&apos;t read file information for &apos;{0}&apos; ähnelt.
         /// </summary>
         public static string EventCouldNotReadFileInformation {
             get {
                 return ResourceManager.GetString("EventCouldNotReadFileInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Loaded data from &apos;{0}&apos; in {1} ähnelt.
+        /// </summary>
+        public static string EventDataLoadedFromDatabaseFormated {
+            get {
+                return ResourceManager.GetString("EventDataLoadedFromDatabaseFormated", resourceCulture);
             }
         }
         
@@ -4237,6 +4903,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Material types have been restored to default. ähnelt.
+        /// </summary>
+        public static string EventMaterialTypesRestoredToDefault {
+            get {
+                return ResourceManager.GetString("EventMaterialTypesRestoredToDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die No update available. Your application is up to date. ähnelt.
+        /// </summary>
+        public static string EventNoUpdateAvailable {
+            get {
+                return ResourceManager.GetString("EventNoUpdateAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die OctoPrint server init: {0} ähnelt.
         /// </summary>
         public static string EventOctoPrintServerInit {
@@ -4336,6 +5020,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Update available! Please update to &apos;{0}&apos;. ähnelt.
+        /// </summary>
+        public static string EventUpdateAvailableToVersionFormated {
+            get {
+                return ResourceManager.GetString("EventUpdateAvailableToVersionFormated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Material types have been updated from the Firebase configuration. ähnelt.
+        /// </summary>
+        public static string EventUpdatedMaterialTypesFromFirebase {
+            get {
+                return ResourceManager.GetString("EventUpdatedMaterialTypesFromFirebase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Error while searching for updates: {0} ähnelt.
         /// </summary>
         public static string EventUpdateErrorFormated {
@@ -4422,6 +5124,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Everything {
             get {
                 return ResourceManager.GetString("Everything", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Excel Exporter ähnelt.
+        /// </summary>
+        public static string ExcelExporter {
+            get {
+                return ResourceManager.GetString("ExcelExporter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Excel file ähnelt.
+        /// </summary>
+        public static string ExcelFile {
+            get {
+                return ResourceManager.GetString("ExcelFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Excel template ähnelt.
+        /// </summary>
+        public static string ExcelTemplate {
+            get {
+                return ResourceManager.GetString("ExcelTemplate", resourceCulture);
             }
         }
         
@@ -4516,6 +5245,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Exporter settings ähnelt.
+        /// </summary>
+        public static string ExporterSettings {
+            get {
+                return ResourceManager.GetString("ExporterSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Export to Excel ähnelt.
         /// </summary>
         public static string ExportExcel {
@@ -4543,11 +5281,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Failrate ähnelt.
+        /// </summary>
+        public static string Failrate {
+            get {
+                return ResourceManager.GetString("Failrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Faroe Islands ähnelt.
         /// </summary>
         public static string FaroeIslands {
             get {
                 return ResourceManager.GetString("FaroeIslands", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Fax number ähnelt.
+        /// </summary>
+        public static string FaxNumber {
+            get {
+                return ResourceManager.GetString("FaxNumber", resourceCulture);
             }
         }
         
@@ -4642,6 +5398,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Database (*.db)|*.db ähnelt.
+        /// </summary>
+        public static string FileFilterDatabase {
+            get {
+                return ResourceManager.GetString("FileFilterDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die File Name ähnelt.
         /// </summary>
         public static string FileName {
@@ -4714,6 +5479,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Image (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg ähnelt.
+        /// </summary>
+        public static string FilterImageFile {
+            get {
+                return ResourceManager.GetString("FilterImageFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Filters ähnelt.
         /// </summary>
         public static string Filters {
@@ -4732,6 +5506,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Find material in presets ähnelt.
+        /// </summary>
+        public static string FindMaterialInPresets {
+            get {
+                return ResourceManager.GetString("FindMaterialInPresets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Find printer in presets ähnelt.
+        /// </summary>
+        public static string FindPrinterInPresets {
+            get {
+                return ResourceManager.GetString("FindPrinterInPresets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Finland ähnelt.
         /// </summary>
         public static string Finland {
@@ -4741,11 +5533,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Fix cost ähnelt.
+        /// </summary>
+        public static string FixCost {
+            get {
+                return ResourceManager.GetString("FixCost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Fix costs ähnelt.
         /// </summary>
         public static string FixCosts {
             get {
                 return ResourceManager.GetString("FixCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Fixed costs ähnelt.
+        /// </summary>
+        public static string FixedCosts {
+            get {
+                return ResourceManager.GetString("FixedCosts", resourceCulture);
             }
         }
         
@@ -4971,6 +5781,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Germany {
             get {
                 return ResourceManager.GetString("Germany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Get access token ähnelt.
+        /// </summary>
+        public static string GetAccessToken {
+            get {
+                return ResourceManager.GetString("GetAccessToken", resourceCulture);
             }
         }
         
@@ -5236,6 +6055,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Height ähnelt.
+        /// </summary>
+        public static string Height {
+            get {
+                return ResourceManager.GetString("Height", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Custom additions with the same order will be summed. Then, the resulting rate will be applied to the calculation price. For instance, you got one addition with 30% and one with 10%. Both are with the order 0. So 40% will be added to the price. ähnelt.
         /// </summary>
         public static string HelpMessage_CustomAdditionsWithSameOrder {
@@ -5353,6 +6181,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Hourly machine rates ähnelt.
+        /// </summary>
+        public static string HourlyMachineRates {
+            get {
+                return ResourceManager.GetString("HourlyMachineRates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Hour rate ähnelt.
         /// </summary>
         public static string HourRate {
@@ -5376,6 +6213,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Iceland {
             get {
                 return ResourceManager.GetString("Iceland", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Id ähnelt.
+        /// </summary>
+        public static string Id {
+            get {
+                return ResourceManager.GetString("Id", resourceCulture);
             }
         }
         
@@ -5560,6 +6406,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Is the customer a company? ähnelt.
+        /// </summary>
+        public static string IsCustomerCompany {
+            get {
+                return ResourceManager.GetString("IsCustomerCompany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Is downloading file... ähnelt.
+        /// </summary>
+        public static string IsDownloadingFileDots {
+            get {
+                return ResourceManager.GetString("IsDownloadingFileDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Isle of Man ähnelt.
         /// </summary>
         public static string IsleofMan {
@@ -5583,6 +6447,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Israel {
             get {
                 return ResourceManager.GetString("Israel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Is syncing now... ähnelt.
+        /// </summary>
+        public static string IsSyncingNowDots {
+            get {
+                return ResourceManager.GetString("IsSyncingNowDots", resourceCulture);
             }
         }
         
@@ -5646,6 +6519,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Kenya {
             get {
                 return ResourceManager.GetString("Kenya", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Key ähnelt.
+        /// </summary>
+        public static string Key {
+            get {
+                return ResourceManager.GetString("Key", resourceCulture);
             }
         }
         
@@ -5745,6 +6627,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelAdditionalWorkstepCosts {
             get {
                 return ResourceManager.GetString("LabelAdditionalWorkstepCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Address: ähnelt.
+        /// </summary>
+        public static string LabelAddress {
+            get {
+                return ResourceManager.GetString("LabelAddress", resourceCulture);
             }
         }
         
@@ -5857,11 +6748,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die City: ähnelt.
+        /// </summary>
+        public static string LabelCity {
+            get {
+                return ResourceManager.GetString("LabelCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Color: ähnelt.
         /// </summary>
         public static string LabelColor {
             get {
                 return ResourceManager.GetString("LabelColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Company: ähnelt.
+        /// </summary>
+        public static string LabelCompanyName {
+            get {
+                return ResourceManager.GetString("LabelCompanyName", resourceCulture);
             }
         }
         
@@ -5884,11 +6793,56 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Contact person: ähnelt.
+        /// </summary>
+        public static string LabelContactPerson {
+            get {
+                return ResourceManager.GetString("LabelContactPerson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Container price ähnelt.
         /// </summary>
         public static string LabelContainerPrice {
             get {
                 return ResourceManager.GetString("LabelContainerPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Costs: ähnelt.
+        /// </summary>
+        public static string LabelCosts_ {
+            get {
+                return ResourceManager.GetString("LabelCosts:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Costs per material changes: ähnelt.
+        /// </summary>
+        public static string LabelCostsPerMaterialChangesManadatory {
+            get {
+                return ResourceManager.GetString("LabelCostsPerMaterialChangesManadatory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Country: ähnelt.
+        /// </summary>
+        public static string LabelCountry {
+            get {
+                return ResourceManager.GetString("LabelCountry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Country code: ähnelt.
+        /// </summary>
+        public static string LabelCountryCode {
+            get {
+                return ResourceManager.GetString("LabelCountryCode", resourceCulture);
             }
         }
         
@@ -5938,11 +6892,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customer Id: ähnelt.
+        /// </summary>
+        public static string LabelCustomerId {
+            get {
+                return ResourceManager.GetString("LabelCustomerId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Date of agreement: ähnelt.
         /// </summary>
         public static string LabelDateOfEULAAgreement {
             get {
                 return ResourceManager.GetString("LabelDateOfEULAAgreement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Date/time: ähnelt.
+        /// </summary>
+        public static string LabelDateTime {
+            get {
+                return ResourceManager.GetString("LabelDateTime", resourceCulture);
             }
         }
         
@@ -5992,6 +6964,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Description: ähnelt.
+        /// </summary>
+        public static string LabelDescription {
+            get {
+                return ResourceManager.GetString("LabelDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The donation is hanled by PayPal later. You will be redirected to PayPal.me if you click the &apos;Donate with PayPal&apos; button. &gt; The donation is handled by PayPal later. You will be redirected to PayPal.me if you click the &apos;Donate with PayPal&apos; button. ähnelt.
         /// </summary>
         public static string LabelDonationInfo {
@@ -6024,6 +7005,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelDownloadUri {
             get {
                 return ResourceManager.GetString("LabelDownloadUri", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Duration: ähnelt.
+        /// </summary>
+        public static string LabelDuration {
+            get {
+                return ResourceManager.GetString("LabelDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Email: ähnelt.
+        /// </summary>
+        public static string LabelEmailAddress {
+            get {
+                return ResourceManager.GetString("LabelEmailAddress", resourceCulture);
             }
         }
         
@@ -6136,6 +7135,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Fax number: ähnelt.
+        /// </summary>
+        public static string LabelFaxNumber {
+            get {
+                return ResourceManager.GetString("LabelFaxNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Filament density: ähnelt.
         /// </summary>
         public static string LabelFilamentDensity {
@@ -6208,6 +7216,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Firstname: ähnelt.
+        /// </summary>
+        public static string LabelFirstName {
+            get {
+                return ResourceManager.GetString("LabelFirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Fixed machine hour rate: ähnelt.
         /// </summary>
         public static string LabelFixedPrice {
@@ -6222,6 +7239,96 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelFolder {
             get {
                 return ResourceManager.GetString("LabelFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found hourly machine rates: ähnelt.
+        /// </summary>
+        public static string LabelFoundHourlyMachineRates {
+            get {
+                return ResourceManager.GetString("LabelFoundHourlyMachineRates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found manufacturers: ähnelt.
+        /// </summary>
+        public static string LabelFoundManufacturers {
+            get {
+                return ResourceManager.GetString("LabelFoundManufacturers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found materials: ähnelt.
+        /// </summary>
+        public static string LabelFoundMaterials {
+            get {
+                return ResourceManager.GetString("LabelFoundMaterials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found material types: ähnelt.
+        /// </summary>
+        public static string LabelFoundMaterialTypes {
+            get {
+                return ResourceManager.GetString("LabelFoundMaterialTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found OctoPrint servers: ähnelt.
+        /// </summary>
+        public static string LabelFoundOctoPrintServers {
+            get {
+                return ResourceManager.GetString("LabelFoundOctoPrintServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found printers: ähnelt.
+        /// </summary>
+        public static string LabelFoundPrinters {
+            get {
+                return ResourceManager.GetString("LabelFoundPrinters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found Repetier servers: ähnelt.
+        /// </summary>
+        public static string LabelFoundRepetierProServer {
+            get {
+                return ResourceManager.GetString("LabelFoundRepetierProServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found suppliers: ähnelt.
+        /// </summary>
+        public static string LabelFoundSuppliers {
+            get {
+                return ResourceManager.GetString("LabelFoundSuppliers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found workstep categories: ähnelt.
+        /// </summary>
+        public static string LabelFoundWorkstepCategories {
+            get {
+                return ResourceManager.GetString("LabelFoundWorkstepCategories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found worksteps: ähnelt.
+        /// </summary>
+        public static string LabelFoundWorksteps {
+            get {
+                return ResourceManager.GetString("LabelFoundWorksteps", resourceCulture);
             }
         }
         
@@ -6406,6 +7513,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Lastname: ähnelt.
+        /// </summary>
+        public static string LabelLastName {
+            get {
+                return ResourceManager.GetString("LabelLastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Location: ähnelt.
         /// </summary>
         public static string LabelLocation {
@@ -6420,6 +7536,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelLocationCosts {
             get {
                 return ResourceManager.GetString("LabelLocationCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Logo: ähnelt.
+        /// </summary>
+        public static string LabelLogo {
+            get {
+                return ResourceManager.GetString("LabelLogo", resourceCulture);
             }
         }
         
@@ -6510,6 +7635,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelMargin {
             get {
                 return ResourceManager.GetString("LabelMargin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Material changes per print: ähnelt.
+        /// </summary>
+        public static string LabelMaterialChangesPerPrint {
+            get {
+                return ResourceManager.GetString("LabelMaterialChangesPerPrint", resourceCulture);
             }
         }
         
@@ -6685,6 +7819,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phone: ähnelt.
+        /// </summary>
+        public static string LabelPhoneNumber {
+            get {
+                return ResourceManager.GetString("LabelPhoneNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Quantity ähnelt.
         /// </summary>
         public static string LabelPieces {
@@ -6699,6 +7842,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelPingCounter {
             get {
                 return ResourceManager.GetString("LabelPingCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Polymer: ähnelt.
+        /// </summary>
+        public static string LabelPolymer {
+            get {
+                return ResourceManager.GetString("LabelPolymer", resourceCulture);
             }
         }
         
@@ -6784,6 +7936,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Printer: ähnelt.
+        /// </summary>
+        public static string LabelPrinter {
+            get {
+                return ResourceManager.GetString("LabelPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Printer model*: ähnelt.
         /// </summary>
         public static string LabelPrinterModelMandatory {
@@ -6852,6 +8013,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelPrintTimeCorrectionValue {
             get {
                 return ResourceManager.GetString("LabelPrintTimeCorrectionValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Profile: ähnelt.
+        /// </summary>
+        public static string LabelProfile {
+            get {
+                return ResourceManager.GetString("LabelProfile", resourceCulture);
             }
         }
         
@@ -6937,6 +8107,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Safety datasheet: ähnelt.
+        /// </summary>
+        public static string LabelSafetyDatasheet {
+            get {
+                return ResourceManager.GetString("LabelSafetyDatasheet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Select the calculation*: ähnelt.
         /// </summary>
         public static string LabelSelectCurrentCalculationMandatory {
@@ -6969,6 +8148,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelSelectedCaculation {
             get {
                 return ResourceManager.GetString("LabelSelectedCaculation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Selected customer: ähnelt.
+        /// </summary>
+        public static string LabelSelectedCustomer {
+            get {
+                return ResourceManager.GetString("LabelSelectedCustomer", resourceCulture);
             }
         }
         
@@ -7036,6 +8224,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select the settings you want to migrate to the database below: ähnelt.
+        /// </summary>
+        public static string LabelSelectTheSettingsYouWantToMigrate {
+            get {
+                return ResourceManager.GetString("LabelSelectTheSettingsYouWantToMigrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Select the settings you want to reset: ähnelt.
         /// </summary>
         public static string LabelSelectTheSettingsYouWantToReset {
@@ -7059,6 +8256,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelServerMandatory {
             get {
                 return ResourceManager.GetString("LabelServerMandatory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Found setting keys for migration: ähnelt.
+        /// </summary>
+        public static string LabelSettingKeysFoundForMigration {
+            get {
+                return ResourceManager.GetString("LabelSettingKeysFoundForMigration", resourceCulture);
             }
         }
         
@@ -7171,11 +8377,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Street: ähnelt.
+        /// </summary>
+        public static string LabelStreet {
+            get {
+                return ResourceManager.GetString("LabelStreet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sub total: ähnelt.
         /// </summary>
         public static string LabelSubTotal {
             get {
                 return ResourceManager.GetString("LabelSubTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Supplement: ähnelt.
+        /// </summary>
+        public static string LabelSupplement {
+            get {
+                return ResourceManager.GetString("LabelSupplement", resourceCulture);
             }
         }
         
@@ -7203,6 +8427,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelTaxRate {
             get {
                 return ResourceManager.GetString("LabelTaxRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Technical datasheet: ähnelt.
+        /// </summary>
+        public static string LabelTechnicalDatasheet {
+            get {
+                return ResourceManager.GetString("LabelTechnicalDatasheet", resourceCulture);
             }
         }
         
@@ -7266,6 +8499,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelValueMandatory {
             get {
                 return ResourceManager.GetString("LabelValueMandatory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die VAT ID: ähnelt.
+        /// </summary>
+        public static string LabelVATId {
+            get {
+                return ResourceManager.GetString("LabelVATId", resourceCulture);
             }
         }
         
@@ -7423,6 +8665,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zip code: ähnelt.
+        /// </summary>
+        public static string LabelZipCode {
+            get {
+                return ResourceManager.GetString("LabelZipCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zip code/city: ähnelt.
+        /// </summary>
+        public static string LabelZipCodeAndCity {
+            get {
+                return ResourceManager.GetString("LabelZipCodeAndCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Excel template file:* ähnelt.
         /// </summary>
         public static string LabeTemplateFileMandatory {
@@ -7531,6 +8791,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die LexOffice ähnelt.
+        /// </summary>
+        public static string LexOffice {
+            get {
+                return ResourceManager.GetString("LexOffice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Liberia ähnelt.
         /// </summary>
         public static string Liberia {
@@ -7626,6 +8895,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string List {
             get {
                 return ResourceManager.GetString("List", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die List view ähnelt.
+        /// </summary>
+        public static string ListView {
+            get {
+                return ResourceManager.GetString("ListView", resourceCulture);
             }
         }
         
@@ -7738,6 +9016,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Logo ähnelt.
+        /// </summary>
+        public static string Logo {
+            get {
+                return ResourceManager.GetString("Logo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Luxembourg ähnelt.
         /// </summary>
         public static string Luxembourg {
@@ -7761,6 +9048,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Macedonia {
             get {
                 return ResourceManager.GetString("Macedonia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Machine ähnelt.
+        /// </summary>
+        public static string Machine {
+            get {
+                return ResourceManager.GetString("Machine", resourceCulture);
             }
         }
         
@@ -7792,11 +9088,38 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Maintain ähnelt.
+        /// </summary>
+        public static string Maintain {
+            get {
+                return ResourceManager.GetString("Maintain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Maintainance &amp; Repair Costs ähnelt.
         /// </summary>
         public static string MaintainanceAndRepairCosts {
             get {
                 return ResourceManager.GetString("MaintainanceAndRepairCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Maintain printer ähnelt.
+        /// </summary>
+        public static string MaintainPrinter {
+            get {
+                return ResourceManager.GetString("MaintainPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Maintenance record ähnelt.
+        /// </summary>
+        public static string MaintenanceRecord {
+            get {
+                return ResourceManager.GetString("MaintenanceRecord", resourceCulture);
             }
         }
         
@@ -7972,6 +9295,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Material types ähnelt.
+        /// </summary>
+        public static string MaterialTypes {
+            get {
+                return ResourceManager.GetString("MaterialTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Mauritania ähnelt.
         /// </summary>
         public static string Mauritania {
@@ -8098,6 +9430,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Migrate ähnelt.
+        /// </summary>
+        public static string Migrate {
+            get {
+                return ResourceManager.GetString("Migrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Migrate anyway ähnelt.
+        /// </summary>
+        public static string MigrateAnyway {
+            get {
+                return ResourceManager.GetString("MigrateAnyway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Migration in progress, please wait... ähnelt.
+        /// </summary>
+        public static string MigrationInProgressPleaseWaitDots {
+            get {
+                return ResourceManager.GetString("MigrationInProgressPleaseWaitDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Milliliter ähnelt.
         /// </summary>
         public static string Milliliter {
@@ -8121,6 +9480,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string MinimizeToTrayInsteadOfTaskbar {
             get {
                 return ResourceManager.GetString("MinimizeToTrayInsteadOfTaskbar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Min powder needed ähnelt.
+        /// </summary>
+        public static string MinPowderNeeded {
+            get {
+                return ResourceManager.GetString("MinPowderNeeded", resourceCulture);
             }
         }
         
@@ -8314,6 +9682,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New address ähnelt.
+        /// </summary>
+        public static string NewAddress {
+            get {
+                return ResourceManager.GetString("NewAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die New Caledonia ähnelt.
         /// </summary>
         public static string NewCaledonia {
@@ -8337,6 +9714,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string NewCustomAddition {
             get {
                 return ResourceManager.GetString("NewCustomAddition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New customer ähnelt.
+        /// </summary>
+        public static string NewCustomer {
+            get {
+                return ResourceManager.GetString("NewCustomer", resourceCulture);
             }
         }
         
@@ -8391,6 +9777,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string NewMaterialAsNewWindow {
             get {
                 return ResourceManager.GetString("NewMaterialAsNewWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New material type ähnelt.
+        /// </summary>
+        public static string NewMaterialType {
+            get {
+                return ResourceManager.GetString("NewMaterialType", resourceCulture);
             }
         }
         
@@ -8490,6 +9885,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string NMarianaIslands {
             get {
                 return ResourceManager.GetString("NMarianaIslands", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die You don&apos;t have an account yet? Click below to create a new one [Affiliate Link, wo earn commission if you create an account over this link]. ähnelt.
+        /// </summary>
+        public static string NoAccountCreateNewOneAffiliateLink {
+            get {
+                return ResourceManager.GetString("NoAccountCreateNewOneAffiliateLink", resourceCulture);
             }
         }
         
@@ -8602,6 +10006,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die If this option is set, all selected materials will be used to calculate the material price for the print job. ähnelt.
+        /// </summary>
+        public static string Note_AllSelectedMaterialsAreUsed {
+            get {
+                return ResourceManager.GetString("Note_AllSelectedMaterialsAreUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die If enabled and provided, this information will be added to the print calculation export. ähnelt.
+        /// </summary>
+        public static string Note_CompanyInformation {
+            get {
+                return ResourceManager.GetString("Note_CompanyInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please note, with this version we switch to a database to save all settings. In order to keep your settings, please start the migration below. ähnelt.
+        /// </summary>
+        public static string Note_DatabaseMigration {
+            get {
+                return ResourceManager.GetString("Note_DatabaseMigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die If you want to hide all OctoPrint relevant functions from the tool, just uncheck this control. ähnelt.
         /// </summary>
         public static string Note_OctoPrintShowFunctions {
@@ -8647,11 +10078,38 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please note, this section is not for an automatic tool change mechanism (like the MMU from Prusa). This applies more to manuell material changes, for instance if the top layer should have a different color. ähnelt.
+        /// </summary>
+        public static string NoteCostsMultiMaterial {
+            get {
+                return ResourceManager.GetString("NoteCostsMultiMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die You can define custom additions here. Those will be added to your final price later. ähnelt.
         /// </summary>
         public static string NoteCustomAddition {
             get {
                 return ResourceManager.GetString("NoteCustomAddition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The tool uses Firebase by Google to sync with a presets database. This ensures that the tool always has the latest data. Moreover this allows you to select materials &amp; printers from the most-known available on the market. This presets database will be updated regulary. You are also able to submit missing entries in this section. Check our documentation for more information about the global configuration. ähnelt.
+        /// </summary>
+        public static string NoteGlobalConfiguration {
+            get {
+                return ResourceManager.GetString("NoteGlobalConfiguration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Note, material costs are combined due to multi-material settings. ähnelt.
+        /// </summary>
+        public static string NoteMaterialCostCombinedDueToMultiMaterialSettings {
+            get {
+                return ResourceManager.GetString("NoteMaterialCostCombinedDueToMultiMaterialSettings", resourceCulture);
             }
         }
         
@@ -9133,6 +10591,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Part ähnelt.
+        /// </summary>
+        public static string Part {
+            get {
+                return ResourceManager.GetString("Part", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Password ähnelt.
         /// </summary>
         public static string Password {
@@ -9174,6 +10641,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Pause {
             get {
                 return ResourceManager.GetString("Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die PDF Exporter ähnelt.
+        /// </summary>
+        public static string PdfExporter {
+            get {
+                return ResourceManager.GetString("PdfExporter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die PDF file ähnelt.
+        /// </summary>
+        public static string PdfFile {
+            get {
+                return ResourceManager.GetString("PdfFile", resourceCulture);
             }
         }
         
@@ -9259,6 +10744,42 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phone number ähnelt.
+        /// </summary>
+        public static string PhoneNumber {
+            get {
+                return ResourceManager.GetString("PhoneNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Phone numbers ähnelt.
+        /// </summary>
+        public static string PhoneNumbers {
+            get {
+                return ResourceManager.GetString("PhoneNumbers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Price includes tax? ähnelt.
+        /// </summary>
+        public static string PiceIncludesTax {
+            get {
+                return ResourceManager.GetString("PiceIncludesTax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Plain costs ähnelt.
+        /// </summary>
+        public static string PlainCosts {
+            get {
+                return ResourceManager.GetString("PlainCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Please provide a valid Excel column! ähnelt.
         /// </summary>
         public static string PleaseAddValidExcelColumnString {
@@ -9273,6 +10794,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Poland {
             get {
                 return ResourceManager.GetString("Poland", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Polymer ähnelt.
+        /// </summary>
+        public static string Polymer {
+            get {
+                return ResourceManager.GetString("Polymer", resourceCulture);
             }
         }
         
@@ -9772,6 +11302,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Restore ähnelt.
+        /// </summary>
+        public static string Restore {
+            get {
+                return ResourceManager.GetString("Restore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Resume ähnelt.
         /// </summary>
         public static string Resume {
@@ -9840,6 +11379,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Rwanda {
             get {
                 return ResourceManager.GetString("Rwanda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Safety datasheet ähnelt.
+        /// </summary>
+        public static string SafetyDatasheet {
+            get {
+                return ResourceManager.GetString("SafetyDatasheet", resourceCulture);
             }
         }
         
@@ -10069,6 +11617,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select from list ähnelt.
+        /// </summary>
+        public static string SelectFromList {
+            get {
+                return ResourceManager.GetString("SelectFromList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select from presets ähnelt.
+        /// </summary>
+        public static string SelectFromPresets {
+            get {
+                return ResourceManager.GetString("SelectFromPresets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Select a .gcode file... ähnelt.
         /// </summary>
         public static string SelectGcodeFile {
@@ -10137,6 +11703,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SelectTabContent {
             get {
                 return ResourceManager.GetString("SelectTabContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select a target where you want to store the database file for the data storage. ähnelt.
+        /// </summary>
+        public static string SelectTargetFileForDatabaseDataStorage {
+            get {
+                return ResourceManager.GetString("SelectTargetFileForDatabaseDataStorage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Select a target where you want to store the database file for the tool settings storage. ähnelt.
+        /// </summary>
+        public static string SelectTargetFileForDatabaseSettingsStorage {
+            get {
+                return ResourceManager.GetString("SelectTargetFileForDatabaseSettingsStorage", resourceCulture);
             }
         }
         
@@ -10294,6 +11878,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Database ähnelt.
+        /// </summary>
+        public static string SettingsDatabase {
+            get {
+                return ResourceManager.GetString("SettingsDatabase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Migration ähnelt.
+        /// </summary>
+        public static string SettingsDatabaseMigration {
+            get {
+                return ResourceManager.GetString("SettingsDatabaseMigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Event Logger ähnelt.
         /// </summary>
         public static string SettingsEventLogger {
@@ -10321,11 +11923,47 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Global Configuration ähnelt.
+        /// </summary>
+        public static string SettingsGlobalConfiguration {
+            get {
+                return ResourceManager.GetString("SettingsGlobalConfiguration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die App Settings ähnelt.
         /// </summary>
         public static string SettingsGroupApps {
             get {
                 return ResourceManager.GetString("SettingsGroupApps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Calculator ähnelt.
+        /// </summary>
+        public static string SettingsGroupCalculator {
+            get {
+                return ResourceManager.GetString("SettingsGroupCalculator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customers ähnelt.
+        /// </summary>
+        public static string SettingsGroupCustomers {
+            get {
+                return ResourceManager.GetString("SettingsGroupCustomers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Database ähnelt.
+        /// </summary>
+        public static string SettingsGroupDatabase {
+            get {
+                return ResourceManager.GetString("SettingsGroupDatabase", resourceCulture);
             }
         }
         
@@ -10411,6 +12049,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Company info ähnelt.
+        /// </summary>
+        public static string SettingsNameCompanyInfo {
+            get {
+                return ResourceManager.GetString("SettingsNameCompanyInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Company info ähnelt.
+        /// </summary>
+        public static string SettingsNameCompanyInfo1 {
+            get {
+                return ResourceManager.GetString("SettingsNameCompanyInfo1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Customers ähnelt.
+        /// </summary>
+        public static string SettingsNameCustomers {
+            get {
+                return ResourceManager.GetString("SettingsNameCustomers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die EULA ähnelt.
         /// </summary>
         public static string SettingsNameEULA {
@@ -10492,6 +12157,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Pdf Exporter ähnelt.
+        /// </summary>
+        public static string SettingsNamePdfExporter {
+            get {
+                return ResourceManager.GetString("SettingsNamePdfExporter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die 3D Printer ähnelt.
         /// </summary>
         public static string SettingsNamePrinter {
@@ -10564,6 +12238,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die SevDesk ähnelt.
+        /// </summary>
+        public static string SevDesk {
+            get {
+                return ResourceManager.GetString("SevDesk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Seychelles ähnelt.
         /// </summary>
         public static string Seychelles {
@@ -10596,6 +12279,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ShowCameraInfo {
             get {
                 return ResourceManager.GetString("ShowCameraInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Show or edit ähnelt.
+        /// </summary>
+        public static string ShowEdit {
+            get {
+                return ResourceManager.GetString("ShowEdit", resourceCulture);
             }
         }
         
@@ -10888,6 +12580,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Spareparts ähnelt.
+        /// </summary>
+        public static string Spareparts {
+            get {
+                return ResourceManager.GetString("Spareparts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Speed ähnelt.
         /// </summary>
         public static string Speed {
@@ -10911,6 +12612,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string StartupApplication {
             get {
                 return ResourceManager.GetString("StartupApplication", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Status ähnelt.
+        /// </summary>
+        public static string Status {
+            get {
+                return ResourceManager.GetString("Status", resourceCulture);
             }
         }
         
@@ -10942,11 +12652,38 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Street ähnelt.
+        /// </summary>
+        public static string Street {
+            get {
+                return ResourceManager.GetString("Street", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The length of the string must be &apos;{0}&apos; chars! ähnelt.
+        /// </summary>
+        public static string StringValueInvalidLengthFormat {
+            get {
+                return ResourceManager.GetString("StringValueInvalidLengthFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Sudan ähnelt.
         /// </summary>
         public static string Sudan {
             get {
                 return ResourceManager.GetString("Sudan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Supplement ähnelt.
+        /// </summary>
+        public static string Supplement {
+            get {
+                return ResourceManager.GetString("Supplement", resourceCulture);
             }
         }
         
@@ -11014,6 +12751,33 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Synchronisation ähnelt.
+        /// </summary>
+        public static string Synchronisation {
+            get {
+                return ResourceManager.GetString("Synchronisation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sync now ähnelt.
+        /// </summary>
+        public static string SyncNow {
+            get {
+                return ResourceManager.GetString("SyncNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Synchronise on startup? ähnelt.
+        /// </summary>
+        public static string SyncOnStartup {
+            get {
+                return ResourceManager.GetString("SyncOnStartup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Syria ähnelt.
         /// </summary>
         public static string Syria {
@@ -11046,6 +12810,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string TabHeaderCalculations {
             get {
                 return ResourceManager.GetString("TabHeaderCalculations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Tables ähnelt.
+        /// </summary>
+        public static string Tables {
+            get {
+                return ResourceManager.GetString("Tables", resourceCulture);
             }
         }
         
@@ -11091,6 +12864,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string TakeGlovesCostIntoAccount {
             get {
                 return ResourceManager.GetString("TakeGlovesCostIntoAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Take multi material costs into account? ähnelt.
+        /// </summary>
+        public static string TakeMultiMaterialCostsIntoAccount {
+            get {
+                return ResourceManager.GetString("TakeMultiMaterialCostsIntoAccount", resourceCulture);
             }
         }
         
@@ -11145,6 +12927,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Tax {
             get {
                 return ResourceManager.GetString("Tax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Technical datasheet ähnelt.
+        /// </summary>
+        public static string TechnicalDatasheet {
+            get {
+                return ResourceManager.GetString("TechnicalDatasheet", resourceCulture);
             }
         }
         
@@ -11266,11 +13057,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die In this section you can determine multi-material print cost settings. You can add costs for each manuel material switch and specify whether all selected materials are used for this print. ähnelt.
+        /// </summary>
+        public static string ToolTip_CostsMultiMaterialPrints {
+            get {
+                return ResourceManager.GetString("ToolTip_CostsMultiMaterialPrints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Delete file(s) ähnelt.
         /// </summary>
         public static string ToolTip_DeleteFiles {
             get {
                 return ResourceManager.GetString("ToolTip_DeleteFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit profile ähnelt.
+        /// </summary>
+        public static string ToolTip_EditProfile {
+            get {
+                return ResourceManager.GetString("ToolTip_EditProfile", resourceCulture);
             }
         }
         
@@ -11293,11 +13102,38 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please note, if you parse a gcode file, only the volume is taken. The weight will be calculated after using the density of the selected material(s). ähnelt.
+        /// </summary>
+        public static string ToolTip_GcodeFiles {
+            get {
+                return ResourceManager.GetString("ToolTip_GcodeFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This will enable the customer sync from LexOffice. Once enabled, it will fetch all existing customers from LexOffice and insert it in the local database. ähnelt.
+        /// </summary>
+        public static string ToolTip_LexOfficeSync {
+            get {
+                return ResourceManager.GetString("ToolTip_LexOfficeSync", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Load gcode analysis from OctoPrint ähnelt.
         /// </summary>
         public static string ToolTip_LoadGcodeAnalysisFromOctoPrint {
             get {
                 return ResourceManager.GetString("ToolTip_LoadGcodeAnalysisFromOctoPrint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Load profile ähnelt.
+        /// </summary>
+        public static string ToolTip_LoadProfile {
+            get {
+                return ResourceManager.GetString("ToolTip_LoadProfile", resourceCulture);
             }
         }
         
@@ -11334,6 +13170,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ToolTip_Reload {
             get {
                 return ResourceManager.GetString("ToolTip_Reload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Save settings as profile ähnelt.
+        /// </summary>
+        public static string ToolTip_SaveSettingsAsProfile {
+            get {
+                return ResourceManager.GetString("ToolTip_SaveSettingsAsProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This will enable the customer sync from SevDesk. Once enabled, it will fetch all existing customers from SevDesk and insert it in the local database. ähnelt.
+        /// </summary>
+        public static string ToolTip_SevDeskSync {
+            get {
+                return ResourceManager.GetString("ToolTip_SevDeskSync", resourceCulture);
             }
         }
         
@@ -11869,6 +13723,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Use selected material ähnelt.
+        /// </summary>
+        public static string UseSelectedMaterial {
+            get {
+                return ResourceManager.GetString("UseSelectedMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Use selected printer ähnelt.
         /// </summary>
         public static string UseSelectedPrinter {
@@ -12009,6 +13872,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string VariableProgressOf {
             get {
                 return ResourceManager.GetString("VariableProgressOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die VAT Id ähnelt.
+        /// </summary>
+        public static string VATId {
+            get {
+                return ResourceManager.GetString("VATId", resourceCulture);
             }
         }
         
@@ -12202,6 +14074,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Website ähnelt.
+        /// </summary>
+        public static string Website {
+            get {
+                return ResourceManager.GetString("Website", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Weight ähnelt.
         /// </summary>
         public static string Weight {
@@ -12238,6 +14119,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Width ähnelt.
+        /// </summary>
+        public static string Width {
+            get {
+                return ResourceManager.GetString("Width", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Window ähnelt.
         /// </summary>
         public static string Window {
@@ -12252,6 +14142,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string WokrstepCalculationNote {
             get {
                 return ResourceManager.GetString("WokrstepCalculationNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Workstep ähnelt.
+        /// </summary>
+        public static string Workstep {
+            get {
+                return ResourceManager.GetString("Workstep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Workstep categories ähnelt.
+        /// </summary>
+        public static string WorkstepCategories {
+            get {
+                return ResourceManager.GetString("WorkstepCategories", resourceCulture);
             }
         }
         
@@ -12414,6 +14322,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Zimbabwe {
             get {
                 return ResourceManager.GetString("Zimbabwe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Zip code ähnelt.
+        /// </summary>
+        public static string ZipCode {
+            get {
+                return ResourceManager.GetString("ZipCode", resourceCulture);
             }
         }
     }

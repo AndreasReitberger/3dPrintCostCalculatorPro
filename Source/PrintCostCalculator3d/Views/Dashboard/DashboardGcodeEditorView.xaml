@@ -96,7 +96,7 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition  />
                         </Grid.ColumnDefinitions>
                         <Rectangle Width="20" Height="20">
                             <Rectangle.OpacityMask>
@@ -136,7 +136,7 @@
             <Grid>
                 <DockPanel>
                     <DockPanel  DockPanel.Dock="Top">
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Layers}" />
                             </Rectangle.OpacityMask>
@@ -144,7 +144,7 @@
                         <TextBlock Text="{Binding Gcode.ModelLayers.Count, Mode=OneWay}" Style="{StaticResource AccentTextBlock}"  Margin="5" VerticalAlignment="Center"/>
                     </DockPanel>
                     <DockPanel  DockPanel.Dock="Top">
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=AxisX}" />
                             </Rectangle.OpacityMask>
@@ -152,7 +152,7 @@
                         <TextBlock Text="{Binding Gcode.Width, Mode=OneWay}" Style="{StaticResource AccentTextBlock}"  Margin="5" VerticalAlignment="Center"/>
                     </DockPanel>
                     <DockPanel  DockPanel.Dock="Top">
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=AxisY}" />
                             </Rectangle.OpacityMask>
@@ -160,7 +160,7 @@
                         <TextBlock Text="{Binding Gcode.Depth, Mode=OneWay}" Style="{StaticResource AccentTextBlock}"  Margin="5" VerticalAlignment="Center"/>
                     </DockPanel>
                     <DockPanel  DockPanel.Dock="Top">
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=AxisZ}" />
                             </Rectangle.OpacityMask>

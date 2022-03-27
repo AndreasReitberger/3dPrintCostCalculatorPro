@@ -2,12 +2,13 @@
 {
     public enum ApplicationName
     {
-        None,   
+        None,
         Dashboard,
-        _3dPrintingCalcualtion, // Replaced by dashboard
-        _3dPrintingPrinter,
-        _3dPrintingMaterial,
-        _3dPrintingWorkstep,
+        Calcualtions,
+        Customers,
+        Printers,
+        Materials,
+        Worksteps,
         MachineHourRateCalc,
         RepetierServerProDashboard,
         OctoPrintDashboard,

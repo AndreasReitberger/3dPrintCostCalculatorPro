@@ -19,14 +19,14 @@ namespace PrintCostCalculator3d.Resources.Localization {
     // -Klasse über ein Tool wie ResGen oder Visual Studio automatisch generiert.
     // Um einen Member hinzuzufügen oder zu entfernen, bearbeiten Sie die .ResX-Datei und führen dann ResGen
     // mit der /str-Option erneut aus, oder Sie erstellen Ihr VS-Projekt neu.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class StaticStrings {
         
-        static global::System.Resources.ResourceManager resourceMan;
+        private static global::System.Resources.ResourceManager resourceMan;
         
-        static global::System.Globalization.CultureInfo resourceCulture;
+        private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
         internal StaticStrings() {
@@ -165,6 +165,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string FilterGCodeSTLCalculationFile {
             get {
                 return ResourceManager.GetString("FilterGCodeSTLCalculationFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Pdf (*.pdf)|*.pdf ähnelt.
+        /// </summary>
+        public static string FilterPdfFile {
+            get {
+                return ResourceManager.GetString("FilterPdfFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die XML (*.xml)|*.xml ähnelt.
+        /// </summary>
+        public static string FilterXmlFile {
+            get {
+                return ResourceManager.GetString("FilterXmlFile", resourceCulture);
             }
         }
         

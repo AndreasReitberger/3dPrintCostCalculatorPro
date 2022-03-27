@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
             
              xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
-             xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
              xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
@@ -13,11 +12,10 @@
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
              
-             xmlns:CSMS="clr-namespace:PrintCostCalculator3d"
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:SettingsGeneralViewModel}"
+             d:DataContext="{d:DesignInstance viewModels:SettingsCalculationsViewModel}"
              >
     <UserControl.Resources>
         <converters:ApplicationNameToTranslatedStringConverter x:Key="ApplicationNameToTranslatedStringConverter" />
@@ -25,18 +23,26 @@
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
+            <RowDefinition />
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <!-- Main Content -->
-        <ScrollViewer Style="{StaticResource DefaultScrollViewer}">
-            <StackPanel Grid.Row="0">
+        <ScrollViewer
+            Style="{StaticResource DefaultScrollViewer}"
+            >
+            <StackPanel>
                 <!-- Open Calculation -->
-                <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Calculations}" />
-                <mah:ToggleSwitch Header="{x:Static localization:Strings.OpenCalculationViewOnFileLoaded}" 
-                              OnContent="{x:Static localization:Strings.On}" 
-                              OffContent="{x:Static localization:Strings.Off}" 
-                              IsOn="{Binding OpenCalculationResultView}" Margin="0,0,0,10"/>
+                <TextBlock
+                    Style="{StaticResource HeaderTextBlock}"
+                    Text="{x:Static localization:Strings.Calculations}"
+                    />
+                <mah:ToggleSwitch
+                    Header="{x:Static localization:Strings.OpenCalculationViewOnFileLoaded}" 
+                    OnContent="{x:Static localization:Strings.On}" 
+                    OffContent="{x:Static localization:Strings.Off}" 
+                    IsOn="{Binding OpenCalculationResultView}"
+                    Margin="0,0,0,10"
+                    />
                 
                 <!-- Use Volume for calc instead of weight -->
                 <mah:ToggleSwitch 
@@ -50,9 +56,9 @@
                 <ScrollViewer VerticalScrollBarVisibility="Disabled" Style="{StaticResource FadeOutScrollViewer}">
                     <Grid Margin="5">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="auto"/>
@@ -328,7 +334,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="5" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition  />
             </Grid.ColumnDefinitions>
             <Rectangle Width="24" Height="24" Fill="{DynamicResource MahApps.Brushes.Accent}">
                 <Rectangle.OpacityMask>

@@ -41,7 +41,7 @@
             <Grid Grid.Row="0" Margin="0,0,0,20">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition  />
                 </Grid.ColumnDefinitions>
                 <Image Grid.Column="0" Grid.Row="0" Width="128" Height="128" Source="/Resources/Images/IconApp.png" VerticalAlignment="Center" />
                 <StackPanel Grid.Column="1" Margin="20,0,0,0">
@@ -106,7 +106,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition  />
                 </Grid.ColumnDefinitions>
                 <DockPanel Grid.Column="0">
                     <Button x:Name="ButtonCheckForUpdates" Margin="5" DockPanel.Dock="Left" Command="{Binding CheckForUpdatesCommand}" IsEnabled="{Binding IsUpdateCheckRunning, Converter={StaticResource BooleanReverseConverter}}" Style="{StaticResource DefaultButton}" Content="{x:Static localization:Strings.CheckForUpdates}" />
@@ -117,9 +117,9 @@
                             <Grid Margin="5,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition  />
                                 </Grid.ColumnDefinitions>
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Paypal}" />
                                     </Rectangle.OpacityMask>
@@ -200,7 +200,7 @@
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding (documentation:LibraryInfo.Library)}" MinWidth="150" />
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:LibraryInfo.Description)}" MinWidth="300" Width="*" >
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:LibraryInfo.Description)}" MinWidth="300"  >
                         <DataGridTextColumn.ElementStyle>
                             <Style>
                                 <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
@@ -215,7 +215,7 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition  />
                         </Grid.ColumnDefinitions>
                         <Rectangle Width="20" Height="20" Margin="10,5,0,5" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                             <Rectangle.OpacityMask>
@@ -253,7 +253,7 @@
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding (documentation:ResourceInfo.Resource)}" MinWidth="150" />
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:ResourceInfo.Description)}" MinWidth="300" Width="*">
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:ResourceInfo.Description)}" MinWidth="300" >
                         <DataGridTextColumn.ElementStyle>
                             <Style>
                                 <Setter Property="TextBlock.TextWrapping" Value="Wrap" />

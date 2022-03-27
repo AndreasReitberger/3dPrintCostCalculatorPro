@@ -7,7 +7,7 @@ namespace PrintCostCalculator3d
     public static class SlicerViewManager
     {
         // List of all applications
-        public static List<SlicerViewInfo> List => new List<SlicerViewInfo>
+        public static List<SlicerViewInfo> List => new()
         {
             /*
             // General
@@ -20,15 +20,12 @@ namespace PrintCostCalculator3d
 
         public static string TranslateGroup(Group group)
         {
-            switch (group)
+            return group switch
             {
-                case Group.GUI:
-                    return Strings.GUI;
-                case Group.CLI:
-                    return Strings.CLI;
-                default:
-                    return Strings.SettingsGroupNotFound;
-            }
+                Group.GUI => Strings.GUI,
+                Group.CLI => Strings.CLI,
+                _ => Strings.SettingsGroupNotFound,
+            };
         }
 
         public enum Group

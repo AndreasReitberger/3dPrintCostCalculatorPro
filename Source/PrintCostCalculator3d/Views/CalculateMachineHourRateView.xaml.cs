@@ -1,19 +1,7 @@
-﻿using PrintCostCalculator3d.ViewModels;
-using MahApps.Metro.Controls.Dialogs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.ViewModels;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PrintCostCalculator3d.Views
 {
@@ -23,7 +11,7 @@ namespace PrintCostCalculator3d.Views
     public partial class CalculateMachineHourRateView : UserControl
     {
         #region ViewModel
-        readonly CalculateMachineHourRateViewModel _viewModel = new CalculateMachineHourRateViewModel(DialogCoordinator.Instance);
+        readonly CalculateMachineHourRateViewModel _viewModel = new(DialogCoordinator.Instance);
         #endregion
 
         #region Constructor
@@ -40,9 +28,9 @@ namespace PrintCostCalculator3d.Views
             _viewModel.OnViewHide();
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
         #endregion
     }

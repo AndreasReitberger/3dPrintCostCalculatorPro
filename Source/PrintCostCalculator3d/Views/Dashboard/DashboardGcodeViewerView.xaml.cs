@@ -3,6 +3,7 @@ using HelixToolkit.Wpf.SharpDX;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.GCode;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dashboard;
@@ -92,12 +93,12 @@ namespace PrintCostCalculator3d.Views.Dashboard
 
         public void OnViewVisible()
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            DispatchManager.UpdateUIThreadSave(async() =>
             {
                 view2dGcode.ZoomExtents();
                 //view2dGcode.Camera.ZoomExtents(view2dGcode, 1);
                 view3dGcode.Camera.ZoomExtents(view3dGcode, 1);
-                _viewModel.OnViewVisible();
+                await _viewModel.OnViewVisibleAsync();
             });
         }
         #endregion

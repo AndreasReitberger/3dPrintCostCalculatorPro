@@ -3,15 +3,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:PrintCostCalculator3d.Views"
              
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
-             xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
              xmlns:Converters="clr-namespace:PrintCostCalculator3d.Converters"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-
+             xmlns:wpfHelper="clr-namespace:PrintCostCalculator3d.WpfHelper"
+             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+             
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
@@ -25,15 +26,31 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition />
         </Grid.RowDefinitions>
-        <TextBlock Text="{x:Static localization:Strings.YourLicenseInformation}" Style="{StaticResource HeaderTextBlock}" HorizontalAlignment="Center" Margin="10" Grid.Row="0"/>
-        <StackPanel Grid.Row="1" Visibility="{Binding HasNoLicense, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}">
+        <TextBlock 
+            Text="{x:Static localization:Strings.YourLicenseInformation}"
+            Style="{StaticResource HeaderTextBlock}"
+            HorizontalAlignment="Center"
+            Margin="10"
+            />
+        <StackPanel 
+            Grid.Row="1" 
+            Visibility="{Binding HasNoLicense, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+            >
             <!-- License -->
             <DockPanel>
-                <Rectangle Width="24" Height="24" DockPanel.Dock="Left" Margin="5">
+                <Rectangle
+                    Width="24"
+                    Height="24"
+                    DockPanel.Dock="Left"
+                    Margin="5"
+                    >
                     <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=AccountKeyOutline}" />
+                        <VisualBrush 
+                            Stretch="Uniform"
+                            Visual="{iconPacks:Material Kind=AccountKeyOutline}"
+                            />
                     </Rectangle.OpacityMask>
                     <Rectangle.Style>
                         <Style TargetType="{x:Type Rectangle}">
@@ -41,56 +58,96 @@
                         </Style>
                     </Rectangle.Style>
                 </Rectangle>
-                <Button x:Name="btnDeleteLicense" Margin="5,5,5,0" VerticalAlignment="Top"
-                        Command="{Binding DeleteCommand}" Grid.Row="1" Grid.ColumnSpan="2"
-                        DockPanel.Dock="Right"
-                >
+                
+                <Button 
+                    x:Name="btnDeleteLicense"
+                    Margin="5,5,5,0"
+                    VerticalAlignment="Top"
+                    Command="{Binding DeleteCommand}" 
+                    Grid.Row="1" 
+                    Grid.ColumnSpan="2"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource ImageButton}"
+                    >
                     <Button.Content>
                         <Grid Margin="5,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                            <Rectangle 
+                                Width="20" 
+                                Height="20" 
+                                Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                                Margin="10,5,0,5"
+                                HorizontalAlignment="Left"
+                                >
                                 <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Delete}" />
+                                    <VisualBrush 
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:MaterialLight Kind=Delete}"
+                                        />
                                 </Rectangle.OpacityMask>
                             </Rectangle>
-                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.DeleteLicense}" TextAlignment="Center" Margin="10,5" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="{x:Static localization:Strings.DeleteLicense}"
+                                TextAlignment="Center"
+                                Margin="10,5"
+                                />
                         </Grid>
                     </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-                        </Style>
-                    </Button.Style>
-                </Button>
-                <Button x:Name="btnCheckLicense" Margin="5,5,5,0" VerticalAlignment="Top"
-                        Command="{Binding CheckLicenseCommand}" Grid.Row="1" Grid.ColumnSpan="2"
-                        DockPanel.Dock="Right"
-                >
-                    <Button.Content>
-                        <Grid Margin="5,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Check}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.CheckLicense}" TextAlignment="Center" Margin="10,5" />
-                        </Grid>
-                    </Button.Content>
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="True" />
-                        </Style>
-                    </Button.Style>
                 </Button>
                 
-                <TextBox Style="{StaticResource DefaultTextBox}" Text="{x:Static localization:StaticStrings.HiddenLicense}" Margin="5"/>
+                <Button
+                    x:Name="btnCheckLicense"
+                    Margin="5,5,5,0"
+                    VerticalAlignment="Top"
+                    Command="{Binding CheckLicenseCommand}"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource ImageButton}"
+                    >
+                    <Button.Content>
+                        <Grid Margin="5,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle 
+                                Width="20"
+                                Height="20"
+                                Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                                Margin="10,5,0,5"
+                                HorizontalAlignment="Left"
+                                >
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush 
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:MaterialLight Kind=Check}"
+                                        />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock 
+                                Grid.Column="1" 
+                                Text="{x:Static localization:Strings.CheckLicense}"
+                                TextAlignment="Center"
+                                Margin="10,5"
+                                />
+                        </Grid>
+                    </Button.Content>
+                </Button>
+
+                <PasswordBox 
+                    x:Name="PasswordBoxPassword" 
+                    Style="{StaticResource DefaultPasswordBox}"
+                    Height="{Binding ElementName=btnCheckLicense, Path=Height}"
+                    >
+                    <behaviors:Interaction.Behaviors>
+                        <wpfHelper:PasswordBoxBindingBehavior Password="{Binding LicenseKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </behaviors:Interaction.Behaviors>
+                </PasswordBox>
             </DockPanel>
             <DockPanel Margin="10,0">
                 <TextBlock Text="{Binding License.isValid, Converter={StaticResource BooleanToValidInvalidConverter}}" Style="{StaticResource AccentTextBlock}" Margin="5" DockPanel.Dock="Right"/>
@@ -135,9 +192,9 @@
                         <Grid Margin="5,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition  />
                             </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Plus}" />
                                 </Rectangle.OpacityMask>

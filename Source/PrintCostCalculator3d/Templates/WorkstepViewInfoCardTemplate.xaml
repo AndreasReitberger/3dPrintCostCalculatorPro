@@ -32,7 +32,7 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition />
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
@@ -45,7 +45,7 @@
                                       Padding="0"
                                       Background="{DynamicResource MahApps.Brushes.Gray10}">
                                 <MenuItem.Icon>
-                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                    <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DotsVertical}" />
                                         </Rectangle.OpacityMask>
@@ -58,7 +58,7 @@
                                           CommandParameter="{Binding Workstep}"
                                     >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CircleEditOutline}" />
                                             </Rectangle.OpacityMask>
@@ -73,7 +73,7 @@
                                   CommandParameter="{Binding Workstep}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentDuplicate}" />
                                             </Rectangle.OpacityMask>
@@ -88,7 +88,7 @@
                                   CommandParameter="{Binding Workstep}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                             </Rectangle.OpacityMask>
@@ -122,7 +122,12 @@
             </Border>
 
             <!-- Hour Rate -->
-            <Border Grid.Row="2" Grid.ColumnSpan="3" Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="0,0,10,10">
+            <Border 
+                Grid.Row="2"
+                Grid.ColumnSpan="3"
+                Background="{DynamicResource MahApps.Brushes.Gray10}" 
+                CornerRadius="0,0,10,10"
+                >
                 <StackPanel >
                     <!-- Label -->
                     <TextBlock Text="{x:Static localization:Strings.HourRate}" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center" >
@@ -156,14 +161,14 @@
                 <Grid DockPanel.Dock="Top">
                     <Grid.ColumnDefinitions>
 
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition />
                         <ColumnDefinition Width="4"/>
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto"/>
                         <RowDefinition Height="4"/>
-                        <RowDefinition Height="*"/>
+                        <RowDefinition />
                     </Grid.RowDefinitions>
                     <!-- Category -->
                     <StackPanel Grid.Column="2" Grid.Row="0">
@@ -207,8 +212,12 @@
                                 </Style.Triggers>
                             </Style>
                         </DockPanel.Style>
-                        <Label Content="{x:Static localization:Strings.LabelWorkstepDuration}" DockPanel.Dock="Top" 
-                               HorizontalContentAlignment="Left" VerticalContentAlignment="Center"/>
+                        <Label 
+                            Content="{x:Static localization:Strings.LabelWorkstepDuration}" 
+                            DockPanel.Dock="Top" 
+                            HorizontalContentAlignment="Left"
+                            VerticalContentAlignment="Center"
+                            />
 
                         <DockPanel DockPanel.Dock="Bottom">
                             <Label Content="{x:Static localization:Strings.LabelWorkstepDurationUnit}" DockPanel.Dock="Right" HorizontalContentAlignment="Left" VerticalContentAlignment="Center"/>

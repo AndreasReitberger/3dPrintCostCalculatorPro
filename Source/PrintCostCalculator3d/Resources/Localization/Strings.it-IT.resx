@@ -159,9 +159,17 @@
     <value>Aggiungi il comando slicer all'elenco e salva</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Aggiungi attributo</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="AddCategory" xml:space="preserve">
     <value>Aggiungi categoria</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AddCustomAddition" xml:space="preserve">
+    <value>Aggiungi aggiunta personalizzata</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="AddExcelTemplate" xml:space="preserve">
     <value>Aggiungi modello Excel
@@ -177,6 +185,14 @@
     <value>Inoltre</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="AdditionalMaterialAttributes" xml:space="preserve">
+    <value>Attributi materiali aggiuntivi</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Additons" xml:space="preserve">
+    <value>aggiunte</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="AddLicense" xml:space="preserve">
     <value>Aggiungi licenza</value>
     <comment>0.0.1-beta</comment>
@@ -185,6 +201,10 @@
     <value>Aggiungi la tariffa oraria della macchina
 </value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="AddManuelPrintFileInformation" xml:space="preserve">
+    <value>Aggiungi informazioni file manuali</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="AddManufacturer" xml:space="preserve">
     <value>Aggiungi produttore</value>
@@ -197,6 +217,10 @@
   <data name="AddPrinter" xml:space="preserve">
     <value>Aggiungi stampante</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AddServer" xml:space="preserve">
+    <value>Aggiungi server</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="AddSlicer" xml:space="preserve">
     <value>Aggiungi Slicer</value>
@@ -258,6 +282,10 @@
     <value>L'applicazione viene quindi riavviata</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ApplyCustomAdditionsToResult" xml:space="preserve">
+    <value>Vuoi aggiungere aggiunte personalizzate al tuo calcolo?</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="ApplyEnergyCostsNote" xml:space="preserve">
     <value>Questo vale per i costi energetici calcolati dal tempo di stampa, il consumo energetico della stampante e il prezzo dell'energia specificato. Se hai già calcolato e assegnato una tariffa oraria della macchina, non devi calcolare i costi energetici in quanto questi sono già presi in considerazione nel calcolo della tariffa oraria della macchina!
 </value>
@@ -268,9 +296,29 @@
 </value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Applicare impostazioni di calcolo del margine avanzate</value>
+    <comment>1.2.3-beta</comment>
+  </data>
+  <data name="ApplyManualPrintInformation" xml:space="preserve">
+    <value>Applicare le informazioni sul lavoro di stampa manuale</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ApplyProcedureSpecificAdditions" xml:space="preserve">
+    <value>Applicare integrazioni specifiche per la procedura?</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="ApplyTaxRateToResult" xml:space="preserve">
     <value>Vuoi aggiungere un'aliquota fiscale al tuo calcolo?</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="ApplyVolume" xml:space="preserve">
+    <value>Applica volume</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ApplyWeight" xml:space="preserve">
+    <value>Applicare peso</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="AppName3dPrintCostCalculator" xml:space="preserve">
     <value>Calcolatore dei costi di stampa 3D</value>
@@ -287,6 +335,10 @@
   <data name="AppName3dPrinterWorkstep" xml:space="preserve">
     <value>Fasi di lavoro aggiuntive</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AppNameDashboard" xml:space="preserve">
+    <value>Pannello di controllo</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="AppNameEventLog" xml:space="preserve">
     <value>Registratore di eventi</value>
@@ -336,6 +388,14 @@
     <value>Almeno un'applicazione deve essere visibile!</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Attribute" xml:space="preserve">
+    <value>Attributo</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Attributes" xml:space="preserve">
+    <value>Attributes</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="AutoconnectOnStart" xml:space="preserve">
     <value>Connetti automaticamente all'avvio del server</value>
     <comment>0.1.1-beta</comment>
@@ -359,6 +419,14 @@
   <data name="Calculate" xml:space="preserve">
     <value>Calcolare</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="CalculateVolume" xml:space="preserve">
+    <value>Calcola volume</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="CalculateWeight" xml:space="preserve">
+    <value>Calcola peso</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="CalculationFailrate" xml:space="preserve">
     <value>Calcolo - tasso di errore</value>
@@ -427,6 +495,10 @@
   <data name="CalculationType" xml:space="preserve">
     <value>Tipo di calcolo</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Calculator" xml:space="preserve">
+    <value>Calcolatore</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Abortire</value>
@@ -552,13 +624,25 @@
     <value>Coordinate d'inizio le per il modello di Excel</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Copy" xml:space="preserve">
+    <value>copia</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="CopyEventInformationToClipboard" xml:space="preserve">
     <value>Copia negli appunti</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="CraftWare" xml:space="preserve">
+    <value>CraftWare</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="CreateCopies" xml:space="preserve">
     <value>Redigere una copia</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
+    <value>Creare un nuovo calcolo quando si fa clic sul pulsante Calcola?</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="CredentialWithThisNameAlreadyExists" xml:space="preserve">
     <value>I dati di accesso con questo nome esistono già!</value>
@@ -567,6 +651,14 @@
   <data name="Cura" xml:space="preserve">
     <value>Ultimaker Cura</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="CuringCosts" xml:space="preserve">
+    <value>Costi di indurimento</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="CurrencySymbol" xml:space="preserve">
+    <value>Simbolo di valuta</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="CurrentConnection" xml:space="preserve">
     <value>Connessione corrente</value>
@@ -608,6 +700,10 @@
   <data name="CustomerLastName" xml:space="preserve">
     <value>Cliente - cognome</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Tagliare</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="DatagridView" xml:space="preserve">
     <value>Mostra come DataGrid</value>
@@ -683,6 +779,22 @@ Gli elementi selezionati qui vengono attivati ​​per impostazione predefinita
   <data name="Description" xml:space="preserve">
     <value>Descrizione</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="DialogActionNotAllowedHereContent" xml:space="preserve">
+    <value>L'azione che hai eseguito non è consentita o supportata qui.</value>
+    <comment>1.2.1-beta</comment>
+  </data>
+  <data name="DialogActionNotAllowedHereHeadline" xml:space="preserve">
+    <value>Azione non consentita qui</value>
+    <comment>1.2.1-beta</comment>
+  </data>
+  <data name="DialogAddNewAttributeContent" xml:space="preserve">
+    <value>Inserisci il nome per il nuovo attributo di seguito.</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
+    <value>Aggiungi nuovo attributo</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>Il calcolo è stato salvato correttamente.</value>
@@ -1105,6 +1217,14 @@ Purtroppo il caricamento del file di calcolo selezionato non è riuscito. Riprov
     <value>Nessun file selezionato</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="DialogNoPrinterProfileFoundContent" xml:space="preserve">
+    <value>Lo strumento non è stato in grado di trovare i profili della stampante sul server OctoPrint. Verificare se è stato creato almeno un profilo della stampante aprendo OctoPrint nel browser. Si prega di contattare il nostro supporto se l'errore persiste.</value>
+    <comment>1.1.2-RC</comment>
+  </data>
+  <data name="DialogNoPrinterProfileFoundHeadline" xml:space="preserve">
+    <value>Nessun profilo di stampante trovato</value>
+    <comment>1.1.2-RC</comment>
+  </data>
   <data name="DialogOctoPrintServerNotConfiguredContent" xml:space="preserve">
     <value>Sembra che tu non abbia ancora inserito alcuna informazione per il tuo server OctoPrint. Vai alla pagina delle impostazioni e fai questo.</value>
     <comment>0.1.1-beta</comment>
@@ -1160,6 +1280,14 @@ Purtroppo il caricamento del file di calcolo selezionato non è riuscito. Riprov
   <data name="DialogPausePrintHeadline" xml:space="preserve">
     <value>Metti in pausa la stampa</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataFormatedContent" xml:space="preserve">
+    <value>Hai selezionato aggiunte specifiche per la procedura per la famiglia di materiali '{0}', tuttavia non hai selezionato una stampante e/o un materiale specificato con questa famiglia di materiali. Selezionare una stampante/materiale corrispondente o disattivare le aggiunte specifiche della procedura nella scheda "Procedura".</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataHeadline" xml:space="preserve">
+    <value>Mancano dati relativi alle integrazioni specifiche della procedura</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="DialogRemoteControlPrintersFormatContent" xml:space="preserve">
     <value>Benvenuto nel centro di controllo {0}. Verificare sempre che la stampante sia gratuita e pronta per l'uso quando si inizia a stampare in remoto. Inoltre, quando si sposta l'asse della stampante, tenere presente che ciò può essere fatto senza danneggiare la stampante. Noi e il nostro software non siamo responsabili per danni causati da controllo incustodito!</value>
@@ -1315,6 +1443,30 @@ Le impostazioni sono state ripristinate correttamente.</value>
     <value>Comando affettatrice salvato</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="DialogSlicerPrinterConfigIsMissingContent" xml:space="preserve">
+    <value>Il parser necessita di almeno una configurazione della stampante per calcolare con precisione il tempo di stampa. Vai alla scheda "Impostazioni" e crea prima la configurazione della stampante.</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DialogSlicerPrinterConfigIsMissingHeadline" xml:space="preserve">
+    <value>Manca la configurazione della stampante affettatrice</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DialogStlFileFaildToBeDisplayedFormatedContent" xml:space="preserve">
+    <value>Il file stl '{0}' è troppo grande o ha troppi dettagli per essere visualizzato nel visualizzatore. Questa è una limitazione della libreria di terze parti utilizzata.</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="DialogStlFileFailedToBeDisplayedHeadline" xml:space="preserve">
+    <value>Il file Stl ha troppi dettagli</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersFormatedContent" xml:space="preserve">
+    <value>Questa tariffa oraria della macchina '{0}' è collegata ad almeno una stampante. Vuoi aggiornare la tariffa oraria della macchina collegata a quella modificata?</value>
+    <comment>1.1.2-RC</comment>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersHeadline" xml:space="preserve">
+    <value>Aggiorna stampanti collegate</value>
+    <comment>1.1.2-RC</comment>
+  </data>
   <data name="Disconnected" xml:space="preserve">
     <value>Diviso</value>
     <comment>0.0.8-beta</comment>
@@ -1356,6 +1508,10 @@ Le impostazioni sono state ripristinate correttamente.</value>
 </value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="DownloadAsApp" xml:space="preserve">
+    <value>Scarica ora come app mobile!</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="DragAndDropFileHere" xml:space="preserve">
     <value>Trascina i file qui ...</value>
     <comment>0.0.8-beta</comment>
@@ -1367,6 +1523,14 @@ Le impostazioni sono state ripristinate correttamente.</value>
   <data name="Duration" xml:space="preserve">
     <value>Durata</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="DurationCuring" xml:space="preserve">
+    <value>Durata (Cura)</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DurationDrying" xml:space="preserve">
+    <value>Durata (Asciugatura)</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="EBAM" xml:space="preserve">
     <value>EBAM (Electron-Beam Additve Manufacturing)®</value>
@@ -1396,6 +1560,10 @@ Le impostazioni sono state ripristinate correttamente.</value>
     <value>Modifica stampante</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="EditServer" xml:space="preserve">
+    <value>Modifica server</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="EditSlicer" xml:space="preserve">
     <value>Modifica Slicer</value>
     <comment>0.0.7-beta</comment>
@@ -1411,6 +1579,10 @@ Le impostazioni sono state ripristinate correttamente.</value>
   <data name="EditWorkstep" xml:space="preserve">
     <value>Modifica fase di lavoro</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="EnableDarkTheme" xml:space="preserve">
+    <value>Abilita tema scuro</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="EnableGlobalLogging" xml:space="preserve">
     <value>
@@ -1432,6 +1604,10 @@ Abilita registrazione eventi globale (consigliata)</value>
   <data name="EnhancedControl" xml:space="preserve">
     <value>Controllo esteso</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="EnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Impostazioni avanzate di calcolo del margine</value>
+    <comment>1.2.3-beta</comment>
   </data>
   <data name="EnterANameForTheSlicerCommand" xml:space="preserve">
     <value>Inserisci un nome per il comando slicer per identificarlo in seguito.</value>
@@ -1507,6 +1683,10 @@ Abilita registrazione eventi globale (consigliata)</value>
     <value>Impossibile leggere le informazioni sul file per "{0}"</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Non è stato possibile collegare il simbolo di valuta '{0}' a un'informazione culturale disponibile.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="EventDeletedItemFormated" xml:space="preserve">
     <value>Oggetto eliminato: {0}</value>
     <comment>0.0.3-beta</comment>
@@ -1519,6 +1699,10 @@ Abilita registrazione eventi globale (consigliata)</value>
     <value>Oggetto elaborato: {0} =&gt; {1}
 </value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="EventEnteredValueWasInvalidFormated" xml:space="preserve">
+    <value>Il valore inserito '{0}' non era valido.</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="EventExceptionOccurredFormated" xml:space="preserve">
     <value>Si è verificata un'eccezione con la destinazione '{0}' e il seguente messaggio: {1}</value>
@@ -1539,6 +1723,10 @@ Abilita registrazione eventi globale (consigliata)</value>
   <data name="EventGcodeFailedToSentToRepetierServerPro" xml:space="preserve">
     <value>GCode non può essere inviato a Repetier Server Pro: {0} / {1}</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="EventGcodeFileParseSucceededFormated" xml:space="preserve">
+    <value>Il gcode '{0}' è stato analizzato con successo in '{1}'.</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="EventGcodeSentToRepetierServerPro" xml:space="preserve">
     <value>GCode inviato a Repetier Server Pro: {0} / {1}</value>
@@ -1569,6 +1757,10 @@ Abilita registrazione eventi globale (consigliata)</value>
 </value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="EventOctoPrintServerInit" xml:space="preserve">
+    <value>OctoPrint server init: {0}</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="EventOpenFolderFormated" xml:space="preserve">
     <value>Cartella aperta: {0}</value>
     <comment>0.0.3-beta</comment>
@@ -1584,6 +1776,14 @@ Abilita registrazione eventi globale (consigliata)</value>
   <data name="EventRepetierServerProInit" xml:space="preserve">
     <value>Repetier Server Pro inizializzato: {0}</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="EventSettingsBackupSucceededFormated" xml:space="preserve">
+    <value>Il backup del file delle impostazioni è stato creato con successo in '{0}'</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="EventSettingsFileNotFoundAtFormated" xml:space="preserve">
+    <value>Impossibile trovare il file delle impostazioni in '{0}'!</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="EventUncatchedRepetierEventFormated" xml:space="preserve">
     <value>Ricevi un evento di ripetizione imprevisto tramite WebSocket: {0}
@@ -1653,6 +1853,22 @@ La connessione al WebSocket {0} è stata chiusa dal server.</value>
     <value>È possibile assegnare proprietà dal nostro oggetto di calcolo alle coordinate nel modello di Excel. L'esportatore quindi scrive i dati corrispondenti nel file modello Excel fornito.</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="ExcludeFromMarginCalculation" xml:space="preserve">
+    <value>Escludi dal calcolo del margine</value>
+    <comment>1.2.3-beta</comment>
+  </data>
+  <data name="ExcludeMaterialCostsFromMarginCalculation" xml:space="preserve">
+    <value>Escludere i costi del materiale dal calcolo del margine?</value>
+    <comment>1.2.3-beta</comment>
+  </data>
+  <data name="ExcludePrinterCostsFromMarginCalculation" xml:space="preserve">
+    <value>Escludere i costi della stampante dal calcolo del margine?</value>
+    <comment>1.2.3-beta</comment>
+  </data>
+  <data name="ExcludeWorkstepsFromMarginCalculation" xml:space="preserve">
+    <value>Escludere le fasi di lavoro dal calcolo del margine?</value>
+    <comment>1.2.3-beta</comment>
+  </data>
   <data name="ExecuteCommand" xml:space="preserve">
     <value>Eseguire l'ordine</value>
     <comment>0.1.1-beta</comment>
@@ -1665,6 +1881,10 @@ La connessione al WebSocket {0} è stata chiusa dal server.</value>
     <value>Esporta come file PDF
 </value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="ExportDots" xml:space="preserve">
+    <value>Esportare...</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="ExportExcel" xml:space="preserve">
     <value>Esporta come file Excel</value>
@@ -1690,6 +1910,10 @@ La connessione al WebSocket {0} è stata chiusa dal server.</value>
   <data name="Filament" xml:space="preserve">
     <value>Filamento</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="FilamentDiameter" xml:space="preserve">
+    <value>Diametro del filamento</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="FileAction" xml:space="preserve">
     <value>Azione sul file</value>
@@ -1732,10 +1956,22 @@ Il file non esiste o l'estensione del file non è valida!</value>
     <value>Tipo di file</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Fill" xml:space="preserve">
+    <value>Riempire</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="FilterApplicationFile" xml:space="preserve">
     <value>Applicazione (*.exe) | *.exe
 </value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="FilterCosts" xml:space="preserve">
+    <value>Filtro costa</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filtri</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="FinalRecomendedPrice" xml:space="preserve">
     <value>Consiglio sul prezzo finale:</value>
@@ -1757,6 +1993,10 @@ Il file non esiste o l'estensione del file non è valida!</value>
     <value>La cartella non esiste
 </value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="FormatNotSupportedAnyMore" xml:space="preserve">
+    <value>Il formato file '{0}' è deprecato!</value>
+    <comment>1.2.4-beta</comment>
   </data>
   <data name="GCode" xml:space="preserve">
     <value>GCode</value>
@@ -1795,6 +2035,18 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Preferisci i valori annotati nei commenti di affettatrici famose?</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="GcodeParserPrintTimeCalculation" xml:space="preserve">
+    <value>Calcolo del tempo di stampa</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Gcodes" xml:space="preserve">
+    <value>Gcodes</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="GcodeViewer" xml:space="preserve">
+    <value>Visualizzatore Gcode</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="General" xml:space="preserve">
     <value>Generalmente</value>
     <comment>0.0.1-beta</comment>
@@ -1802,6 +2054,14 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="GloveCosts" xml:space="preserve">
+    <value>Costo dei guanti</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="Gloves" xml:space="preserve">
+    <value>Guanti</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="GoOneDirectoryBack" xml:space="preserve">
     <value>Una directory indietro</value>
@@ -1827,6 +2087,10 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>GUI (Interfaccia utente grafica)</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="HandlingFee" xml:space="preserve">
+    <value>Commissione di gestione</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="HasHeatbed" xml:space="preserve">
     <value>Ha una basa riscaldata?</value>
     <comment>0.0.1-beta</comment>
@@ -1851,9 +2115,25 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Letto riscaldatore</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="HelpMessage_CustomAdditionsWithSameOrder" xml:space="preserve">
+    <value>Le aggiunte personalizzate con lo stesso ordine verranno sommate. Quindi, il tasso risultante verrà applicato al prezzo di calcolo. Ad esempio, hai un'aggiunta con il 30% e una con il 10%. Entrambi sono con l'ordine 0. Quindi il 40% verrà aggiunto al prezzo.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="HelpMessage_DefaultPrintServer" xml:space="preserve">
     <value>Il server di stampa selezionato qui è impostato come predefinito per l'invio del codice G.</value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="HelpMessage_OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Questo sovrascriverà il simbolo di valuta predefinito della lingua selezionata con quello specificato di seguito.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="HelpMessage_OverwriteNumberFormat" xml:space="preserve">
+    <value>Se si seleziona questa opzione, l'intero formato del numero verrà sovrascritto. Ciò include la formattazione numerica, il formato della data eccetera</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="HelpTextNewGcodeSelectionMethod" xml:space="preserve">
+    <value>Grazie al supporto multi file ora puoi aggiungere più di un gcode al tuo calcolo. Se non disponi di un gcode, aggiungi le informazioni di stampa manualmente utilizzando il pulsante a sinistra.</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="HelpTranslate" xml:space="preserve">
     <value>Aiuta a tradurre questo strumento?</value>
@@ -1866,6 +2146,14 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
   <data name="Hide" xml:space="preserve">
     <value>Nascondere</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="HintFeatureDisabledInThisRelease" xml:space="preserve">
+    <value>Questa funzione è attualmente disabilitata e sarà disponibile in un aggiornamento successivo.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="HintUseAndHoldCtrlToMarkMore" xml:space="preserve">
+    <value>*Tieni premuto il tasto 'ctrl' e fai clic sulle voci dell'elenco per selezionare più aggiunte.</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="HomeAxis" xml:space="preserve">
     <value>Assi nella posizione iniziale</value>
@@ -1888,6 +2176,14 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Importa automaticamente Gcode dopo lo slicing (solo CLI)</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="IncludeAlphaVersions" xml:space="preserve">
+    <value>Includere le versioni alfa?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="IncludeBetaVersions" xml:space="preserve">
+    <value>Versioni beta incluse?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
     <value>Inserire il percorso del file '[percorso file]' automaticamente alla fine del comando</value>
     <comment>0.1.1-beta</comment>
@@ -1896,9 +2192,21 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Informazioni</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="InfoFactorToCalculateWeightOutOfLiterOrMililiter" xml:space="preserve">
+    <value>Questo fattore è necessario se si aggiungono litri/millilitro invece di g o kg. Lo strumento deve sapere quanto litro ha un kg. Ad esempio la tua polvere è 2 kg e il volume in litri è 4 l, inserisci 2 (1 kg = 2 l)</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="InfoPowderRefreshing" xml:space="preserve">
+    <value>Ciò tiene conto della polvere necessaria per rinfrescare, oltre alla polvere necessaria per l'oggetto da stampare. Aggiungi la polvere minima necessaria per il lavoro di stampa. Lo strumento calcolerà il materiale aggiornato come: (min. polvere nella stampante - polvere per oggetto) * frequenza di aggiornamento impostata per il materiale utilizzato.</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="InfoPrivacyPolicy" xml:space="preserve">
     <value>La tua privacy è importante per noi! Pertanto, non raccogliamo o condividiamo nessuna delle tue informazioni preziose! Lo strumento funziona completamente offline. Solo se sei un utente professionista l'applicazione controlla la tua licenza di tanto in tanto.</value>
     <comment>0.0.6-beta</comment>
+  </data>
+  <data name="InfoProcedureSpecificAdditions" xml:space="preserve">
+    <value>Alcune procedure richiedono metodi specifici da prendere in considerazione per il calcolo. Ad esempio in SLS c'è un aggiornamento del materiale. In questa sezione puoi impostare quelle aggiunte speciali (se disponibili).</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="InterestRate" xml:space="preserve">
     <value>Tasso d'interesse</value>
@@ -1915,6 +2223,10 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
   <data name="IsCheckingLicenseState" xml:space="preserve">
     <value>Controlla lo stato della licenza ....</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="IsLoadingFilesDots" xml:space="preserve">
+    <value>Caricamento file in corso...</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="Kind" xml:space="preserve">
     <value>Tipo</value>
@@ -1940,6 +2252,14 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Passaggi aggiuntivi:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelAmountOfFiltersInPackage" xml:space="preserve">
+    <value>Filtri nel pacchetto:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="LabelAmountOfGlovesInPackage" xml:space="preserve">
+    <value>Guanti in confezione:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelAPIKeyRepetierMandatory" xml:space="preserve">
     <value>La tua chiave API *:</value>
     <comment>0.0.1-beta</comment>
@@ -1947,6 +2267,10 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
   <data name="LabelApiVersion" xml:space="preserve">
     <value>Versione API:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelAttributeMandatory" xml:space="preserve">
+    <value>Attributo:*</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelBaudrate" xml:space="preserve">
     <value>Baud rate:</value>
@@ -1960,25 +2284,53 @@ Se questa opzione è attivata, il parser controlla innanzitutto se lo slicer uti
     <value>Ammortamento calcolato:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelCalculatedPricePerGlove" xml:space="preserve">
+    <value>Prezzo per guanto:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="LabelCalculatedPricePerLiterIsopropanol" xml:space="preserve">
+    <value>Prezzo per litro:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
     <value>Base di calcolo per il tempo:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelCalculationTyepMandatory" xml:space="preserve">
+    <value>Tipo di calcolo:*</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="LabelColor" xml:space="preserve">
     <value>Colore:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelConentOfIsopropanolInContainer" xml:space="preserve">
+    <value>Contenuto nel contenitore:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelConsoleOutput" xml:space="preserve">
     <value>Uscita console:</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="LabelContainerPrice" xml:space="preserve">
+    <value>Prezzo del contenitore</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelCreatingGcodeLayerModel" xml:space="preserve">
     <value>Crea modello layer GCode:</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="LabelCuringDuration" xml:space="preserve">
+    <value>Durata della polimerizzazione:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelCurrentPath" xml:space="preserve">
     <value>Percorso del file corrente:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelCustomAdditions" xml:space="preserve">
+    <value>Seleziona una o più aggiunte personalizzate da aggiungere in seguito al prezzo di calcolo.</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="LabelCustomAmount" xml:space="preserve">
     <value>Inserisci il tuo importo per il tuo suggerimento!</value>
@@ -2047,6 +2399,18 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Spese d'energia*:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelExampleCurrency" xml:space="preserve">
+    <value>Valuta di esempio:</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="LabelExampleDateTime" xml:space="preserve">
+    <value>Esempio di data e ora:</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="LabelExamples" xml:space="preserve">
+    <value>Esempi:</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="LabelExcelColumnMandatory" xml:space="preserve">
     <value>Colonna: *</value>
     <comment>0.0.9-beta</comment>
@@ -2055,6 +2419,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Linea: *
 </value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="LabelFactorLiterToKgMandatory" xml:space="preserve">
+    <value>Fattore litro in kg:*</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="LabelFailRate" xml:space="preserve">
     <value>Tasso di errore:</value>
@@ -2073,9 +2441,25 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="LabelFilamentWeight" xml:space="preserve">
+    <value>Peso del filamento:</value>
+    <comment>1.1.2-RC</comment>
+  </data>
   <data name="LabelFileName" xml:space="preserve">
     <value>Nome file:</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="LabelFileNameMandatory" xml:space="preserve">
+    <value>Nome del file:*</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelFiltersPackagePrice" xml:space="preserve">
+    <value>Prezzo del pacchetto di filtri:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="LabelFiltersPerJob" xml:space="preserve">
+    <value>Filtri per lavoro:</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelFixedPrice" xml:space="preserve">
     <value>Tariffa oraria fissa della macchina:
@@ -2089,6 +2473,18 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelGcode" xml:space="preserve">
     <value>Gcode:</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="LabelGcodeOrPrintInformation" xml:space="preserve">
+    <value>Gcode / informazioni di stampa:</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelGlovesPackagePrice" xml:space="preserve">
+    <value>Prezzo del pacchetto di guanti:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="LabelGlovesPerJob" xml:space="preserve">
+    <value>Guanti necessari per lavoro:</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelGuidReadOnly" xml:space="preserve">
     <value>GUID (sola lettura):</value>
@@ -2141,6 +2537,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelIsManufacturerActive" xml:space="preserve">
     <value>Il produttore viene rilasciato per gli ordini</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelIsopropanolContainerPrice" xml:space="preserve">
+    <value>Prezzo del contenitore di isopropanolo:</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelIsSupplierActive" xml:space="preserve">
     <value>Il fornitore viene rilasciato per gli ordini</value>
@@ -2207,6 +2607,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Tipo materiale*:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelMaterialMandatory" xml:space="preserve">
+    <value>Materiale:*</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="LabelMaterialTypeMandatory" xml:space="preserve">
     <value>Tipo materiale*:</value>
     <comment>0.0.1-beta</comment>
@@ -2218,6 +2622,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelMaxPowerConsumptionMandatory" xml:space="preserve">
     <value>Max. Potenza *:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelMinPowderInBuildAreaMandatory" xml:space="preserve">
+    <value>Polvere nell'area di costruzione:*</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="LabelNameMandatory" xml:space="preserve">
     <value>Nome *:</value>
@@ -2235,6 +2643,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>A: {0}</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="LabelOrderIdMandatory" xml:space="preserve">
+    <value>Ordine:*</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="LabelOrUsePreDefinedAmoutns" xml:space="preserve">
     <value>oppure scegli tra le quantità preimpostate di seguito.</value>
     <comment>0.0.1-beta</comment>
@@ -2247,6 +2659,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Pacchetto *:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelPackagePrice" xml:space="preserve">
+    <value>Prezzo del pacchetto:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelPackageSize" xml:space="preserve">
     <value>Contenuto della confezione:</value>
     <comment>0.0.1-beta</comment>
@@ -2254,6 +2670,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelParsingGcode" xml:space="preserve">
     <value>Analizza GCode:</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="LabelPercentageMandatory" xml:space="preserve">
+    <value>Percentuale:*</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="LabelPieces" xml:space="preserve">
     <value>Lotto</value>
@@ -2266,6 +2686,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelPort" xml:space="preserve">
     <value>Interfaccia:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelPortMandatory" xml:space="preserve">
+    <value>Porta:*</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelPowerLevel" xml:space="preserve">
     <value>Livello di potenza:</value>
@@ -2282,6 +2706,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelPriceMandatory" xml:space="preserve">
     <value>Prezzo *:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelPricePerMinute" xml:space="preserve">
+    <value>Prezzo al minuto:</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelPriceWithoutTax" xml:space="preserve">
     <value>Senza tasse:</value>
@@ -2319,6 +2747,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Tempo di stampa stimato:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelPrintTimeCorrectionValue" xml:space="preserve">
+    <value>Fattore di correzione del tempo di stampa:</value>
+    <comment>1.1.5-beta</comment>
+  </data>
   <data name="LabelProgress" xml:space="preserve">
     <value>Progresso:</value>
     <comment>0.0.3-beta</comment>
@@ -2339,6 +2771,18 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelQuantityMandatory" xml:space="preserve">
     <value>Quantità *:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelRecommendedPrice" xml:space="preserve">
+    <value>Prezzo consigliato:</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="LabelRefreshedMaterial" xml:space="preserve">
+    <value>Materiale aggiornato:</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="LabelRefreshRateMandatory" xml:space="preserve">
+    <value>Frequenza di aggiornamento:*</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="LabelRepetierServerAddressMandatory" xml:space="preserve">
     <value>Indirizzo IP / nome dominio: *
@@ -2369,9 +2813,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Scegli la stampante *:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelSelectedCaculation" xml:space="preserve">
+    <value>Calcolo selezionato:</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="LabelSelectedFiles" xml:space="preserve">
     <value>File selezionati:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="LabelSelectFilesFromList" xml:space="preserve">
+    <value>Seleziona i file dall'elenco</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelSelectFromList" xml:space="preserve">
     <value>Scegli dalla lista:</value>
@@ -2390,6 +2842,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="LabelSelectTargetProcedure" xml:space="preserve">
+    <value>Seleziona la procedura:</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="LabelSelectTheSettingsYouWantToReset" xml:space="preserve">
     <value>Scegli le impostazioni che desideri ripristinare:</value>
     <comment>0.0.7-beta</comment>
@@ -2397,6 +2853,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelSerialPort" xml:space="preserve">
     <value>Interfaccia seriale:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelServerMandatory" xml:space="preserve">
+    <value>Server:*</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelShopUri" xml:space="preserve">
     <value>Link al negozio:</value>
@@ -2434,6 +2894,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Tipo di utilizzo: *</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
+    <value>Specifica nuovo simbolo di valuta</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="LabelStl" xml:space="preserve">
     <value>STL:</value>
     <comment>0.0.3-beta</comment>
@@ -2441,6 +2905,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelStoredEventsAmountMandatory" xml:space="preserve">
     <value>Numero di eventi salvati: *</value>
     <comment>0.0.6-beta</comment>
+  </data>
+  <data name="LabelSubTotal" xml:space="preserve">
+    <value>Totale parziale:</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelSupplierNameMandatory" xml:space="preserve">
     <value>Nome fornitore *:</value>
@@ -2467,6 +2935,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Quantità di materiale richiesto *:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelUsedIsopropanol" xml:space="preserve">
+    <value>Isopropanolo usato:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelUsefulLifeYearsMandatory" xml:space="preserve">
     <value>Vita utile in anni *:</value>
     <comment>0.0.1-beta</comment>
@@ -2474,6 +2946,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelUseSavedCommands" xml:space="preserve">
     <value>Usa comando salvato:</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="LabelValueMandatory" xml:space="preserve">
+    <value>Valore:*</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelVendor" xml:space="preserve">
     <value>Venditore:</value>
@@ -2487,6 +2963,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Volume *:</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="LabelWearFactorPerPrintJob" xml:space="preserve">
+    <value>Fattore di usura per lavoro di stampa:</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="LabelWebCam" xml:space="preserve">
     <value>WebCam:</value>
     <comment>0.0.8-beta</comment>
@@ -2494,6 +2974,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelWebSocket" xml:space="preserve">
     <value>WebSocket:</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="LabelWeightMandatory" xml:space="preserve">
+    <value>Il peso:*</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LabelWorksheetMandatory" xml:space="preserve">
     <value>Cartella di lavoro: *
@@ -2602,6 +3086,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Lista</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Liter" xml:space="preserve">
+    <value>Litro</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="Load" xml:space="preserve">
     <value>Aprire</value>
     <comment>0.0.1-beta</comment>
@@ -2622,6 +3110,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Carica dalla stampante
 </value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="LoadingFilesFromServerDots" xml:space="preserve">
+    <value>Carica file dal server ...</value>
+    <comment>1.1.2-RC</comment>
+  </data>
+  <data name="LoadIntoCalculator" xml:space="preserve">
+    <value>Carica nella calcolatrice</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="LoadPrinterList" xml:space="preserve">
     <value>Carica l'elenco delle stampanti</value>
@@ -2651,6 +3147,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Makerbot</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ManualPrintJobInformation" xml:space="preserve">
+    <value>Informazioni sul lavoro di stampa manuale</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Manufacturer" xml:space="preserve">
     <value>Fabbricante</value>
     <comment>0.0.1-beta</comment>
@@ -2669,6 +3169,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Fabbricante</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="Margin" xml:space="preserve">
+    <value>Margine</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="MarkedFiledsMandatory" xml:space="preserve">
     <value>Tutti i campi contrassegnati con '*' sono obbligatori.</value>
     <comment>0.0.1-beta</comment>
@@ -2681,6 +3185,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Materiale</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="MaterialCosts" xml:space="preserve">
+    <value>Costi del materiale</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="MaterialIsSealed" xml:space="preserve">
     <value>Il materiale è chiuso
 </value>
@@ -2689,6 +3197,26 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="Materials" xml:space="preserve">
     <value>Materiali</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="MaxAccelerationE" xml:space="preserve">
+    <value>massimo accelerazione Estrusore:</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="MaxAccelerationEWhileExtruding" xml:space="preserve">
+    <value>massimo Estrusore di accelerazione (durante l'estrusione):</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="MaxAccelerationEWhileRetracting" xml:space="preserve">
+    <value>massimo accelerazione Estrusore (durante la ritrazione):</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="MaxAccelerationXandY" xml:space="preserve">
+    <value>massimo accelerazione X e Y:</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="MaxAccelerationZ" xml:space="preserve">
+    <value>massimo accelerazione Z:</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="MaxTempHeatbed" xml:space="preserve">
     <value>Max. Temp. Letto di riscaldamento</value>
@@ -2705,6 +3233,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="Messages" xml:space="preserve">
     <value>Messagi</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Milliliter" xml:space="preserve">
+    <value>Millilitro</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="MinimizeInsteadOfTerminating" xml:space="preserve">
     <value>Riduci al minimo quando chiudi invece di uscire</value>
@@ -2730,6 +3262,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Modello</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="ModelViewers" xml:space="preserve">
+    <value>Visualizzatori di modelli</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="MoveAndRestart" xml:space="preserve">
     <value>Sposta e riavvia</value>
     <comment>0.0.7-beta</comment>
@@ -2753,6 +3289,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="NewCategory" xml:space="preserve">
     <value>Nuova categoria</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="NewCustomAddition" xml:space="preserve">
+    <value>Nuova aggiunta personalizzata</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="NewExcelExporterSettings" xml:space="preserve">
     <value>Nuova impostazione per il modello Excel
@@ -2789,6 +3329,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Nuova stampante (nuova finestra)</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="NewServer" xml:space="preserve">
+    <value>Nuovo server</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="NewSupplier" xml:space="preserve">
     <value>Nuovo fornitore</value>
     <comment>0.0.1-beta</comment>
@@ -2800,6 +3344,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="NewWorkstepAsNewWindow" xml:space="preserve">
     <value>Nuovo passaggio (nuova finestra)</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="NoAdditionsAvailableYetForThisProcedureDots" xml:space="preserve">
+    <value>Non sono ancora disponibili aggiunte speciali per questa procedura...</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="NoFileAddedPleaseAddOneFirst" xml:space="preserve">
+    <value>Nessun file è stato ancora aggiunto a questo calcolo. Seleziona un file gcode dal tuo computer o aggiungi le informazioni manualmente.</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="NoFilesOrFolderInThisDirectoryFound" xml:space="preserve">
     <value>Nessun file o cartella trovato in questa directory / posizione di archiviazione.</value>
@@ -2829,9 +3381,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>No, salva come nuovo</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="NoServersCreatedInSettingsYetDots" xml:space="preserve">
+    <value>Nessun server ancora creato nelle impostazioni...</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="NotChanged" xml:space="preserve">
     <value>Non è cambiato</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="NoteCustomAddition" xml:space="preserve">
+    <value>Puoi definire aggiunte personalizzate qui. Questi verranno aggiunti al prezzo finale in seguito.</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="NotePingCounter" xml:space="preserve">
     <value>Per mantenere aperta la connessione a WebSocket, è necessario inviare un comando ping al server Repetier. Il valore visualizzato mostra i comandi ping inviati.</value>
@@ -2849,6 +3409,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>A dipendenza del slicer utilizzato, è possibile aggiungere un prefisso o suffisso al nome del file STL. Qui puoi specificare il formato in modo che lo strumento possa trovare e importare il file Gcode in un secondo momento.</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Note_ReloadCalculationsOnRestart" xml:space="preserve">
+    <value>Se questa opzione è impostata, lo strumento ricaricherà automaticamente i calcoli dell'ultima sessione.</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Note_SlicerPrinterConfiguration" xml:space="preserve">
+    <value>Si prega di compilare questi valori nel modo più accurato possibile. Questi valori sono importanti per calcolare il tempo di stampa dal tuo gcode.</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Note_UpdateInterval" xml:space="preserve">
     <value>Questo è l'intervallo di tempo in secondi in cui lo strumento recupera le informazioni più recenti dal server di stampa.</value>
     <comment>0.1.1-beta</comment>
@@ -2857,9 +3425,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Nessun aggiornamento è attualmente disponibile.</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="NoWorkstepsAddedToThisCalculationDots" xml:space="preserve">
+    <value>Nessuna fase di lavoro aggiunta per questo calcolo...</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Nozzle" xml:space="preserve">
     <value>ugello</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="NozzleWearCosts" xml:space="preserve">
+    <value>Ugello (usura)</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="NPJ" xml:space="preserve">
     <value>NPJ (NanoParticle Jetting)®</value>
@@ -2956,6 +3532,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="OpenInBrowser" xml:space="preserve">
+    <value>Apri nel browser</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="OpenInSlicer" xml:space="preserve">
     <value>Apri in slicer</value>
     <comment>0.1.1-beta</comment>
@@ -3004,17 +3584,41 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>O</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Order" xml:space="preserve">
+    <value>Ordine</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Sommario</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Overwrite" xml:space="preserve">
     <value>Sovrascrittura</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
+    <value>Sovrascrivere il formato numerico completo con la localizzazione selezionata?</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="OverwriteCurrencySymbol" xml:space="preserve">
     <value>Sovrascrivi il simbolo di valuta</value>
     <comment>0.0.6-beta</comment>
   </data>
+  <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
+    <value>Sovrascrivere il simbolo di valuta predefinito della lingua impostata?</value>
+    <comment>1.1.3-beta</comment>
+  </data>
   <data name="PackageSize" xml:space="preserve">
     <value>Contenuto della confezione:</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="ParseGcodes" xml:space="preserve">
+    <value>Analizza i gcode</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ParseMultipleGcodes" xml:space="preserve">
+    <value>Analizza più gcode</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Password</value>
@@ -3028,9 +3632,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Le password non corrispondono!</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Paste" xml:space="preserve">
+    <value>incollare</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="Pause" xml:space="preserve">
     <value>Pausa</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>Per cento</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="PercentageProgressOf" xml:space="preserve">
     <value>Completato {0} del {1}%</value>
@@ -3095,9 +3707,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Stampare</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="PrintCosts" xml:space="preserve">
+    <value>Costi di stampa</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="Printer" xml:space="preserve">
     <value>Stampante</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="PrinterControlDisabledDueToPrinterIsOfflineOrDisconnectedDots" xml:space="preserve">
+    <value>Il pannello di controllo è disattivato perché la stampante è offline o scollegata...</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="PrinterHasHeatbed" xml:space="preserve">
     <value>La stampante ha un letto riscaldato</value>
@@ -3116,6 +3736,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="PrintSheetWearCosts" xml:space="preserve">
+    <value>Foglio di stampa (usura)</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="PrintTime" xml:space="preserve">
+    <value>Tempo di stampa</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="PrivacyCheckNoAnalytics" xml:space="preserve">
     <value>Non utilizziamo software di analisi per tracciare il tuo comportamento!</value>
     <comment>0.0.6-beta</comment>
@@ -3123,6 +3751,18 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="PrivacyCheckNoDataCollection" xml:space="preserve">
     <value>Non raccogliamo i tuoi dati, mai!</value>
     <comment>0.0.6-beta</comment>
+  </data>
+  <data name="Procedure" xml:space="preserve">
+    <value>Procedura</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="Procedures" xml:space="preserve">
+    <value>Procedures</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="ProcedureSpecific" xml:space="preserve">
+    <value>Specifico della procedura</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="ProductName" xml:space="preserve">
     <value>Nome del prodotto</value>
@@ -3149,14 +3789,34 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>PrusaSlicer</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantità</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Aliquote</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Reconnect" xml:space="preserve">
     <value>Connettiti di nuovo</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>ricaricare</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
+    <value>La frequenza di aggiornamento sarà presa dal materiale corrispondente, se specificato.</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="RemainingContent" xml:space="preserve">
     <value>Contenuto rimanente
 </value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="RememberCalculationsTillNextStartup" xml:space="preserve">
+    <value>Ricorda i calcoli fino al prossimo avvio</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="Reorder" xml:space="preserve">
     <value>Riordino</value>
@@ -3231,6 +3891,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Continua</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Rotate3dModelAroundMouseDownPoint" xml:space="preserve">
+    <value>Ruota il punto verso il basso del mouse del modello 3D?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="Row" xml:space="preserve">
     <value>Fila</value>
     <comment>0.0.9-beta</comment>
@@ -3295,6 +3959,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Questa sezione è attualmente bloccata e sarà disponibile in una versione futura.</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="SelectAServerToStartTheDashboard" xml:space="preserve">
+    <value>Seleziona prima un server per avviare la dashboard</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="SelectedGcode" xml:space="preserve">
     <value>Gcode selezionato</value>
     <comment>0.1.1-beta</comment>
@@ -3315,6 +3983,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Scegli un file .gcode ...</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="SelectGcodeFiles" xml:space="preserve">
+    <value>Seleziona file gcode...</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="SelectGcodesToGetStartedDots" xml:space="preserve">
+    <value>Seleziona gcode per iniziare...</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="SelectOrDropGcodeFile" xml:space="preserve">
     <value>Scegli o trascina il file .gcode</value>
     <comment>0.0.1-beta</comment>
@@ -3330,6 +4006,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="SelectSlicerAppPath" xml:space="preserve">
     <value>Scegli il percorso di installazione dello Slicer</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SelectTabContent" xml:space="preserve">
+    <value>Seleziona il contenuto della scheda</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="SelectYourDefaultPrintServer" xml:space="preserve">
     <value>Scegli il tuo server di stampa predefinito di seguito.</value>
@@ -3351,9 +4031,33 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Invia a Slicer</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ServerApiKey" xml:space="preserve">
+    <value>Chiave API</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ServerIsConnectingDots" xml:space="preserve">
+    <value>Il server si sta connettendo...</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ServerIsOffline" xml:space="preserve">
+    <value>Il server è offline</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="ServerIsOnline" xml:space="preserve">
+    <value>Il server è online</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Server</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="SetFlow" xml:space="preserve">
     <value>Impostare il flusso</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Impostare automaticamente i calcoli caricati come selezionati?</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Imposta la password principale</value>
@@ -3497,6 +4201,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Mostra</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="ShowCalculationResultWhenSelectedCalculationChanged" xml:space="preserve">
+    <value>Mostra il risultato del calcolo sul calcolo è cambiato?</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="ShowCameraInfo" xml:space="preserve">
     <value>Mostra le informazioni sulla fotocamera?</value>
     <comment>0.0.2-beta</comment>
@@ -3565,9 +4273,17 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Se non viene fornito alcun comando, viene aperta solo la GUI dello slicer e vengono caricati i file STL. Controllare i comandi per il proprio slicer preferito nella documentazione del slicer (se supportato).</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="SlicerConfig" xml:space="preserve">
+    <value>Configurazione slicer</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="SlicerMultipleInstancesNote" xml:space="preserve">
     <value>Se si attiva questa opzione, viene aperto un slicer per ciascun file. Altrimenti tutti i file vengono aperti nello stesso slicer.</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SlicerPrinterConfigurationNameLabel" xml:space="preserve">
+    <value>Nome configurazione stampante:</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="Slicers" xml:space="preserve">
     <value>Slicers</value>
@@ -3619,6 +4335,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Fornitori</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="TabContent" xml:space="preserve">
+    <value>Contenuto della scheda</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="TabHeaderCalculate" xml:space="preserve">
     <value>Calcola</value>
     <comment>0.0.1-beta</comment>
@@ -3627,9 +4347,54 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Calcoli</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
+    <value>Prendere in considerazione i costi per la cura?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakeFilterCostIntoAccount" xml:space="preserve">
+    <value>Prendere i costi per il filtro in considerazione (resina, isporpanolo)?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakeGlovesCostIntoAccount" xml:space="preserve">
+    <value>Prendere in considerazione i costi dei guanti?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakeNozzleWearCoststIntoAccount" xml:space="preserve">
+    <value>Prendere in considerazione i costi di usura degli ugelli?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakePrintSheetWearCostsIntoAccount" xml:space="preserve">
+    <value>Prendere in considerazione i costi di usura del foglio 
+di stampa?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="TakeRefreshIntoAccount" xml:space="preserve">
+    <value>Prendere in considerazione l'aggiornamento?</value>
+    <comment>1.1.7-beta</comment>
+  </data>
+  <data name="TakeWashingIntoAccount" xml:space="preserve">
+    <value>Prendere i costi per il lavaggio in considerazione?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>Tasse</value>
+    <comment>1.1.7-beta</comment>
+  </data>
   <data name="Temperature" xml:space="preserve">
     <value>Temperatura</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="TemperatureDrying" xml:space="preserve">
+    <value>Temperatura (Asciugatura)</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="TemperatureHeatedBed" xml:space="preserve">
+    <value>Temperatura (letto riscaldato)</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="TemperatureNozzle" xml:space="preserve">
+    <value>Temperatura (ugello)</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="TemplateTargetMandatory" xml:space="preserve">
     <value>Obiettivo: *
@@ -3652,6 +4417,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>La chiave API ...</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="TooltipApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Qui puoi regolare il calcolo del margine ed escludere parti da esso.</value>
+    <comment>1.2.3-beta</comment>
+  </data>
   <data name="TooltipApplyTaxRate" xml:space="preserve">
     <value>Selezionare questa opzione per attivare l'aliquota fiscale</value>
     <comment>0.0.1-beta</comment>
@@ -3659,6 +4428,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="TooltipCreateCopies" xml:space="preserve">
     <value>Se selezionato, il risultato viene scritto in un nuovo file. Gli originali rimangono inalterati</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="TooltipCustomAddition" xml:space="preserve">
+    <value>Questo verrà aggiunto al prezzo</value>
+    <comment>1.1.3-beta</comment>
   </data>
   <data name="ToolTipDeleteAllSelectedCalculations" xml:space="preserve">
     <value>Elimina tutti i calcoli selezionati
@@ -3731,9 +4504,21 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Calcolo in base al tipo di calcolo desiderato.</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="ToolTip_AddGcodeFromList" xml:space="preserve">
+    <value>Aggiungi gcode dalla lista</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
+    <value>Aggiungi selezione al calcolo</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="ToolTip_DeleteFiles" xml:space="preserve">
     <value>Elimina file</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
+    <value>Inserisci il minimo polvere necessaria qui (litro)</value>
+    <comment>1.1.7-beta</comment>
   </data>
   <data name="ToolTip_FixedValueForMachineHourRate" xml:space="preserve">
     <value>Se questa opzione è attivata, è possibile inserire un valore fisso per la tariffa oraria della macchina, ad es. B. se hai già calcolato la tariffa oraria della macchina in un altro strumento / foglio Excel.
@@ -3772,6 +4557,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="ToolTip_TranslateProjectUrl" xml:space="preserve">
     <value>Aiuta a tradurre questo strumento nella tua lingua!</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Totale</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="Transparency" xml:space="preserve">
     <value>Trasparenza</value>
@@ -3835,6 +4624,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="UseNewUpdateManager" xml:space="preserve">
+    <value>Utilizzare il nuovo gestore degli aggiornamenti?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="UserAgreedToEULA" xml:space="preserve">
     <value>L'utente ha accettato il Contratto di licenza con l'utente finale (EULA)</value>
     <comment>0.0.1-beta</comment>
@@ -3859,9 +4652,21 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Usa la stampante selezionata</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="UseSelectedServer" xml:space="preserve">
+    <value>Usa il server selezionato</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="UseSelectedSupplier" xml:space="preserve">
     <value>Usa fornitori selezionati</value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="UseSelection" xml:space="preserve">
+    <value>Usa selezione</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="UseVolumeInsteadOfWeightForCalculation" xml:space="preserve">
+    <value>Utilizzare il volume invece del peso per il calcolo?</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="UstId" xml:space="preserve">
     <value>UstId.</value>
@@ -3878,6 +4683,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="ValidNumberFrom10Till100" xml:space="preserve">
     <value>Inserisci un numero valido tra 10 e 100!</value>
     <comment>0.0.2-beta</comment>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Valore</value>
+    <comment>1.1.4-beta</comment>
   </data>
   <data name="ValueCannotBeEmpty" xml:space="preserve">
     <value>Il valore non può essere vuoto!</value>
@@ -3927,6 +4736,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Visibile nella barra dell'applicazione</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Volume</value>
+    <comment>1.1.4-beta</comment>
+  </data>
   <data name="Voxelizer2" xml:space="preserve">
     <value>Voxelizer 2</value>
     <comment>0.0.9-beta</comment>
@@ -3943,6 +4756,10 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Scegli questa opzione solo se la tua connessione è crittografata (https://). In caso contrario, ciò può causare problemi di connessione!</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="WashingCosts" xml:space="preserve">
+    <value>Costi di lavaggio</value>
+    <comment>1.1.8-beta</comment>
+  </data>
   <data name="Watermark_OctoPrintApiKey" xml:space="preserve">
     <value>Inserisci la tua chiave API ...
 </value>
@@ -3955,6 +4772,14 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="WebCam" xml:space="preserve">
     <value>WebCam</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Il peso</value>
+    <comment>1.1.4-beta</comment>
+  </data>
+  <data name="WeightInGramm" xml:space="preserve">
+    <value>Peso in grammi</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="Window" xml:space="preserve">
     <value>Finestra</value>

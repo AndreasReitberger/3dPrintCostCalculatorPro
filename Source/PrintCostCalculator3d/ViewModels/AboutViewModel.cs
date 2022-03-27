@@ -1,4 +1,7 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.nUpdate;
 using PrintCostCalculator3d.Models.Settings;
@@ -6,6 +9,7 @@ using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -125,8 +129,6 @@ namespace PrintCostCalculator3d.ViewModels
         public ICollectionView ResourcesView { get; }
 
         ResourceInfo _selectedResourceInfo;
-        //object _dialogCoordinator;
-
         public ResourceInfo SelectedResourceInfo
         {
             get => _selectedResourceInfo;
@@ -142,23 +144,6 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public AboutViewModel()
-        {
-            LibrariesView = CollectionViewSource.GetDefaultView(LibraryManager.List);
-            LibrariesView.SortDescriptions.Add(new SortDescription(nameof(LibraryInfo.Library), ListSortDirection.Ascending));
-
-            ResourcesView = CollectionViewSource.GetDefaultView(ResourceManager.List);
-            ResourcesView.SortDescriptions.Add(new SortDescription(nameof(ResourceInfo.Resource), ListSortDirection.Ascending));
-
-            IsLicenseValid = LicenseManager.LicensesIsValid;
-            LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
-        }
         public AboutViewModel(IDialogCoordinator dialogCoordinator)
         {
             LibrariesView = CollectionViewSource.GetDefaultView(LibraryManager.List);
@@ -167,29 +152,63 @@ namespace PrintCostCalculator3d.ViewModels
             ResourcesView = CollectionViewSource.GetDefaultView(ResourceManager.List);
             ResourcesView.SortDescriptions.Add(new SortDescription(nameof(ResourceInfo.Resource), ListSortDirection.Ascending));
 
-            this._dialogCoordinator = dialogCoordinator;
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
-        }
-
-        void LoadSettings()
-        {
-            UseNewUpdateManager = SettingsManager.Current.Update_UseNewUpdater;
         }
         #endregion
 
         #region Commands & Actions
-        public ICommand CheckForUpdatesCommand
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(async(p) => await CheckForUpdatesAction()); }
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Update_UseNewUpdater,
+
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        #endregion
+
+        public ICommand CheckForUpdatesCommand => new RelayCommand(async (p) => await CheckForUpdatesAction());
 
         async Task CheckForUpdatesAction()
         {
@@ -202,7 +221,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Process.Start((string)url);
+                _ = Process.Start((string)url);
                 logger.Info(string.Format(Strings.EventOpenUri, (string)url));
             }
             catch(Exception exc)
@@ -211,10 +230,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenLicenseFolderCommand
-        {
-            get { return new RelayCommand(p => OpenLicenseFolderAction()); }
-        }
+        public ICommand OpenLicenseFolderCommand => new RelayCommand(p => OpenLicenseFolderAction());
 
         void OpenLicenseFolderAction()
         {
@@ -232,7 +248,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             if (UseNewUpdateManager)
             {
-                var nUpdater = new NUpdateManager();
+                NUpdateManager nUpdater = new();
                 nUpdater.UpdateAvailable += Updater_UpdateAvailable;
                 nUpdater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 //updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion; ;
@@ -241,7 +257,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                var updater = new Updater();
+                Updater updater = new();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
                 updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion; ;
@@ -254,7 +270,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Process.Start(LibraryManager.GetLicenseLocation());
+                _ = Process.Start(LibraryManager.GetLicenseLocation());
             }
             catch (Exception exc)
             {
@@ -299,6 +315,25 @@ namespace PrintCostCalculator3d.ViewModels
 
             IsUpdateCheckRunning = false;
             ShowUpdaterMessage = true;
+        }
+        #endregion
+
+        #region LifeCycle
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+
+        public void OnViewHide()
+        {
+
         }
         #endregion
     }

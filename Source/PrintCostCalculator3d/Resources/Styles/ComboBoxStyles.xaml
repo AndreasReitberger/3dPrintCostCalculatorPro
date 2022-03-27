@@ -9,7 +9,9 @@
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource DefaultErrorTemplate}" />
     </Style>
 
-    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}" />
+    <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}">
+        <Setter Property="Height" Value="38" />
+    </Style>
 
     <Style x:Key="EditableComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}">
         <Setter Property="IsEditable" Value="True" />
@@ -19,6 +21,21 @@
         <Setter Property="IsEditable" Value="True" />
         <Setter Property="ContextMenu" Value="{StaticResource CutCopyPasteContextMenu}" />
     </Style>
+
+    <Style x:Key="EditableVirtualizedComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource MahApps.Styles.ComboBox}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel 
+                        VirtualizingStackPanel.IsVirtualizing="True" 
+                        VirtualizingStackPanel.VirtualizationMode="Recycling" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="IconTemplateComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}">
         <Setter Property="ItemTemplate">
             <Setter.Value>

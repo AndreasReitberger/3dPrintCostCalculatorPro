@@ -1,4 +1,6 @@
-﻿using PrintCostCalculator3d.ViewModels;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.ViewModels;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -10,12 +12,22 @@ namespace PrintCostCalculator3d.Views
     /// </summary>
     public partial class SettingsGeneralView : UserControl
     {
-        readonly SettingsGeneralViewModel _viewModel = new SettingsGeneralViewModel();
+        readonly SettingsGeneralViewModel _viewModel = new(DialogCoordinator.Instance);
 
         public SettingsGeneralView()
         {
             InitializeComponent();
             DataContext = _viewModel;
+        }
+
+        public void OnViewHide()
+        {
+            _viewModel?.OnViewHide();
+        }
+
+        public async Task OnViewVisibleAsync()
+        {
+            await _viewModel?.OnViewVisibleAsync();
         }
 
         void ListBoxVisibleToHide_OnMouseDoubleClick(object sender, MouseButtonEventArgs e)

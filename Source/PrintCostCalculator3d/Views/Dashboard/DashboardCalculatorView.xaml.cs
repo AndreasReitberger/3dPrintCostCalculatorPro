@@ -42,9 +42,9 @@ namespace PrintCostCalculator3d.Views.Dashboard
             _viewModel.OnViewHide();
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
         #endregion
     }

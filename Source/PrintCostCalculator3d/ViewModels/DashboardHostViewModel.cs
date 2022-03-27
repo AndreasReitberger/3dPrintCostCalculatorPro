@@ -1,28 +1,29 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
-using AndreasReitberger.Models.CalculationAdditions;
 using AndreasReitberger.Models.FileAdditions;
 using Dragablz;
 using GalaSoft.MvvmLight.Messaging;
-using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models._3dprinting;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.ViewModels.Slicer;
+using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dashboard;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -72,32 +73,6 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (_isLocked == value)
-                    return;
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set
-            {
-                if (_isBeta == value)
-                    return;
-                _isBeta = value;
                 OnPropertyChanged();
             }
         }
@@ -175,7 +150,10 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_selectedInfoTab == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Calculation_SelectedInfoTab = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SelectedInfoTab, value);
+                }
+
                 _selectedInfoTab = value;
                 OnPropertyChanged();
             }
@@ -193,14 +171,14 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.AdvancedViewer_ExpandView = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ExpandView, value);
+                }
                 _expandProfileView = value;
-
-
                 if (_canProfileWidthChange)
+                {
                     ResizeProfile(false);
-
+                }
                 OnPropertyChanged();
             }
         }
@@ -218,8 +196,10 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
+                {
                     // Do not save the size when collapsed
-                    SettingsManager.Current.AdvancedViewer_ProfileWidth = value.Value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ProfileWidth, value.Value);
+                }
 
                 _profileWidth = value;
 
@@ -399,6 +379,23 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        bool _preferValuesInCommentsFromKnownSlicers = true;
+        public bool PreferValuesInCommentsFromKnownSlicers
+        {
+            get => _preferValuesInCommentsFromKnownSlicers;
+            set
+            {
+                if (value == _preferValuesInCommentsFromKnownSlicers)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
+                }
+                _preferValuesInCommentsFromKnownSlicers = value;
+                OnPropertyChanged();
+            }
+        }
+
         SlicerPrinterConfiguration _printerConfig;
         public SlicerPrinterConfiguration PrinterConfig
         {
@@ -408,7 +405,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (value == _printerConfig)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.GcodeParser_PrinterConfig = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
+                }
                 _printerConfig = value;
                 OnPropertyChanged();
             }
@@ -422,8 +421,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _printerConfigs)
                     return;
+                
                 if (!IsLoading)
-                    SettingsManager.Current.GcodeParser_PrinterConfigs = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
+                }
                 _printerConfigs = value;
                 OnPropertyChanged();
             }
@@ -537,6 +539,18 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        double? _totalPrice = 0;
+        public double? TotalPrice
+        {
+            get => _totalPrice;
+            set
+            {
+                if (_totalPrice == value) return;
+                _totalPrice = value;
+                OnPropertyChanged();
+            }
+        }
+        /*
         public double TotalPrice
         {
             get
@@ -544,11 +558,23 @@ namespace PrintCostCalculator3d.ViewModels
                 return Calculations.Sum(calc => calc.TotalCosts);
             }
         }
+        
         public double TotalPrintTime
         {
             get
             {
                 return Calculations.Sum(calc => calc.TotalPrintTime);
+            }
+        }*/
+        double? _totalPrintTime = 0;
+        public double? TotalPrintTime
+        {
+            get => _totalPrintTime;
+            set
+            {
+                if (_totalPrintTime == value) return;
+                _totalPrintTime = value;
+                OnPropertyChanged();
             }
         }
 
@@ -610,6 +636,26 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
+        #region Exporter
+        
+        bool _writeToTemplate;
+        public bool WriteToTemplate
+        {
+            get => _writeToTemplate;
+            set
+            {
+                if (value == _writeToTemplate)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
+                }
+                _writeToTemplate = value;
+                OnPropertyChanged();
+            }
+        }
+        #endregion
+
         #endregion
 
         #region PrintServer
@@ -645,7 +691,10 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_showOctoPrintFunctions == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_ShowFunctions = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
+                }
+
                 _showOctoPrintFunctions = value;
                 OnPropertyChanged();
             }
@@ -704,7 +753,10 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_showRepetierServerProFunctions == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_ShowFunctions = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowFunctions, value);
+                }
+
                 _showRepetierServerProFunctions = value;
                 OnPropertyChanged();
             }
@@ -737,7 +789,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_tabs == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Tabs = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Dashboard_Tabs, value);
+                }
                 _tabs = value;
                 OnPropertyChanged();
             }
@@ -831,7 +885,10 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_reloadCalculationsOnStartup == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Calculation_ReloadCalculationsOnStartup = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup, value);
+                }
+
                 _reloadCalculationsOnStartup = value;
                 OnPropertyChanged();
             }
@@ -846,7 +903,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_setLoadedCalculationAsSelected == value) return;
                 _setLoadedCalculationAsSelected = value;
                 if (!IsLoading)
-                    SettingsManager.Current.General_SetLoadedCalculationAsSelected = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_SetLoadedCalculationAsSelected, value);
+                }
                 OnPropertyChanged();
             }
         }
@@ -857,18 +916,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
-
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
                 SharedCalculatorInstance.AutoBackupOnChange = true;
                 SharedCalculatorInstance.BackupPath = Path.Combine(SettingsManager.GetSettingsLocation(), "calculations.xml");
 
-                SharedCalculatorInstance.OnCalculationsChanged += SharedCalculatorInstance_OnCalculationsChanged;
-                SharedCalculatorInstance.OnSelectedCalculationChanged += SharedCalculatorInstance_OnSelectedCalculationChanged;
+                //SharedCalculatorInstance.OnCalculationsChanged += SharedCalculatorInstance_OnCalculationsChanged;
+                //SharedCalculatorInstance.OnSelectedCalculationChanged += SharedCalculatorInstance_OnSelectedCalculationChanged;
 
                 SharedCalculatorInstance.OnGcodesChanged += SharedCalculatorInstance_OnGcodesChanged;
                 SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
@@ -876,21 +931,24 @@ namespace PrintCostCalculator3d.ViewModels
                 SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged;
                 SharedCalculatorInstance.OnSelectedStlChanged += SharedCalculatorInstance_OnSelectedStlChanged;
 
-                LoadDefaults();
+                //LoadDefaults();
                 RegisterMessages();
+                SubscribeEvents();
 
-                this._dialogCoordinator = dialogCoordinator;
+                _dialogCoordinator = dialogCoordinator;
                 InterTabClient = new DragablzInterTabClient(ApplicationName.Dashboard);
                 InterLayoutClient = new DragablzInterLayoutClient(ApplicationName.Dashboard);
                 //InterLayoutClient = new DefaultInterLayoutClient();
 
                 if(Tabs == null || Tabs.Count == 0)
+                {
                     TabItems = new ObservableCollection<DragablzTabItem>
                     {
                         new DragablzTabItem(Strings.Calculator, new DashboardCalculatorView(DashboardTabContentType.Calculator), _tabId),
                         new DragablzTabItem(Strings.STLViewer, new DashboardStlViewerView(DashboardTabContentType.StlViewer), _tabId),
                         new DragablzTabItem(Strings.GcodeViewer, new DashboardGcodeViewerView(DashboardTabContentType.GcodeViewer), _tabId),
                     };
+                }
                 else
                 {
                     TabItems = new ObservableCollection<DragablzTabItem>();
@@ -927,39 +985,22 @@ namespace PrintCostCalculator3d.ViewModels
                 TabItems.CollectionChanged += TabItems_CollectionChanged;
                 if (TabItems.Count > 0)
                 {
-                    foreach(DragablzTabItem tab in TabItems)
-                    {
-                        switch (tab.View)
-                        {
-                            case DashboardCalculatorView c1:
-                                c1.OnViewVisible();
-                                break;
-                            case DashboardGcodeEditorView c2:
-                                c2.OnViewVisible();
-                                break;
-                            case DashboardGcodeViewerView c3:
-                                c3.OnViewVisible();
-                                break;
-                            case DashboardStlViewerView c4:
-                                c4.OnViewVisible();
-                                break;
-                            default:
-                                break;
-                        }
-                    }
+                    RefreshTabs();
                 }
 
                 InitRepetierServerPro();
                 InitOctoPrint();
 
-                Calculation = SharedCalculatorInstance.Calculation;
-                Calculations.CollectionChanged += Calculations_CollectionChanged;
+                //Calculation = SharedCalculatorInstance.Calculation;
+                //Calculations.CollectionChanged += Calculations_CollectionChanged;
 
                 Gcode = SharedCalculatorInstance.Gcode;
                 Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
                 StlFile = SharedCalculatorInstance.StlFile;
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
+                
+                /*
                 if (ReloadCalculationsOnStartup)
                 {
                     try
@@ -972,7 +1013,7 @@ namespace PrintCostCalculator3d.ViewModels
                         logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
-
+                */
                 logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
@@ -1016,29 +1057,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         void Tabs_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            SettingsManager.Current.Tabs = Tabs;
-        }
-
-        void LoadDefaults()
-        {
-            PrinterConfigs = SettingsManager.Current.GcodeParser_PrinterConfigs;
-            PrinterConfig = SettingsManager.Current.GcodeParser_PrinterConfig;
-        }
-
-        void LoadSettings()
-        {
-            Tabs = new ObservableCollection<DashboardTabContentType>(SettingsManager.Current.Tabs.Distinct());
-            SelectedInfoTab = SettingsManager.Current.Calculation_SelectedInfoTab;
-
-            SetLoadedCalculationAsSelected = SettingsManager.Current.General_SetLoadedCalculationAsSelected;
-            ReloadCalculationsOnStartup = SettingsManager.Current.Calculation_ReloadCalculationsOnStartup;
-
-            ProfileWidth = ExpandProfileView ? 
-                new GridLength(SettingsManager.Current.AdvancedViewer_ProfileWidth) : 
-                new GridLength(GlobalStaticConfiguration.CalculationView_WidthCollapsed);
-            _tempProfileWidth = SettingsManager.Current.AdvancedViewer_ProfileWidth;
-
-            ExpandProfileView = SettingsManager.Current.AdvancedViewer_ExpandView;
+            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Dashboard_Tabs, Tabs);
         }
 
         void RegisterMessages()
@@ -1048,6 +1067,18 @@ namespace PrintCostCalculator3d.ViewModels
             Messenger.Default.Register<SettingsChangedEventArgs>(this, SettingsChangedAction);
         }
 
+        void SubscribeEvents()
+        {
+            DatabaseHandler.Instance.CalculationsChanged += Instance_CalculationsChanged;
+        }
+
+        private void Instance_CalculationsChanged(object sender, AndreasReitberger.Models.Database.Events.CalculationChangedDatabaseEventArgs e)
+        {
+            if (!IsLoading)
+            {
+                _ = Task.Run(async () => await LoadCalculationsAction());
+            }
+        }
         #endregion
 
         #region Messages
@@ -1055,9 +1086,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if(msg != null)
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
+
             }
         }
         void GcodesChangedAction(GcodesChangedMessage msg)
@@ -1121,22 +1150,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         void OnProgressUpdateAction(int progress)
         {
-            if(progress > 5)
-            {
-
-            }
             Progress = progress;
         }
         
+        [Obsolete("Replaced by event from DatabaseHandler.Instance")]
         void Calculations_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            OnPropertyChanged(nameof(Calculations));
-            OnPropertyChanged(nameof(TotalPrice));
-            OnPropertyChanged(nameof(TotalPrintTime));
-            CreateCalculationViewInfos();
-            
             try
             {
+                OnPropertyChanged(nameof(Calculations));
+                OnPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrintTime));
+                CreateCalculationViewInfos();
+                
                 if(e != null)
                 {
                     switch (e.Action)
@@ -1173,6 +1199,10 @@ namespace PrintCostCalculator3d.ViewModels
                             break;
                     }
                 }
+
+                // Update labels
+                TotalPrice = Calculations?.Sum(calc => calc.TotalCosts);
+                TotalPrintTime = Calculations?.Sum(calc => calc.TotalPrintTime);
             }
             catch (Exception exc)
             {
@@ -1325,6 +1355,10 @@ namespace PrintCostCalculator3d.ViewModels
                     default:
                         break;
                 }
+
+                // Update labels
+                TotalPrice = Calculations?.Sum(calc => calc.TotalCosts);
+                TotalPrintTime = Calculations?.Sum(calc => calc.TotalPrintTime);
             }
         }
 
@@ -1431,45 +1465,157 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands
-        public ICommand GoProCommand
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get => new RelayCommand(p => GoProAction());
+            try
+            {
+                IsBusy = true;
+                List<Task> tasks = new()
+                {
+                    LoadCalculationsAction(),
+                };
+                await Task.WhenAll(tasks);
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Dashboard_Tabs,
+                        ApplicationSettingsKey.Calculation_SelectedInfoTab,
+
+                        ApplicationSettingsKey.General_SetLoadedCalculationAsSelected,
+                        ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup,
+
+                        ApplicationSettingsKey.AdvancedViewer_ExpandView,
+                        ApplicationSettingsKey.AdvancedViewer_ProfileWidth,
+
+                        ApplicationSettingsKey.GcodeParser_PrinterConfigs,
+                        ApplicationSettingsKey.GcodeParser_PrinterConfig,
+                        ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers,
+
+                        ApplicationSettingsKey.General_SetLoadedCalculationAsSelected,
+                        ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup,
+
+                        ApplicationSettingsKey.OctoPrint_ShowFunctions,
+                        ApplicationSettingsKey.RepetierServerPro_ShowFunctions,
+
+                        ApplicationSettingsKey.ExporterExcel_WriteToTemplate,
+
+                    });
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            // General
+                            Tabs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<DashboardTabContentType>>(settings, ApplicationSettingsKey.Dashboard_Tabs, new());
+                            SelectedInfoTab = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_SelectedInfoTab);
+
+                            SetLoadedCalculationAsSelected = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_SetLoadedCalculationAsSelected);
+                            ReloadCalculationsOnStartup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup);
+
+                            PrinterConfigs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
+                            PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<SlicerPrinterConfiguration>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
+                            PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+
+                            // View
+                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.AdvancedViewer_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.AdvancedViewer_ProfileWidth);
+                            ProfileWidth = ExpandProfileView ?
+                                new GridLength(_tempProfileWidth) :
+                                new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
+
+                            // OctoPrint
+                            ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
+                            // RepetierServer
+                            ShowRepetierServerProFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowFunctions, true);
+
+                            // Exporter
+                            WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
+                            
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
-        async void GoProAction()
+
+        public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
+        async Task LoadCalculationsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                
+                if (IsLoadingCalculations) 
+                    return;
+                await Task.Run(async () =>
+                {
+                    IsLoadingCalculations = true;
+                    List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
+                        CreateCalculationViewInfos();
+
+                        TotalPrice = Calculations?.Sum(calc => calc.TotalCosts);
+                        TotalPrintTime = Calculations?.Sum(calc => calc.TotalPrintTime);
+                    });
+                    IsLoadingCalculations = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+        #endregion
+
+        #region ProVersion
+        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
+        async Task GoProAction()
         {
             try
             {
                 string uri = GlobalStaticConfiguration.goProUri;
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    var res = await this._dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogGoProHeadline,
-                        Strings.DialogGoProContent,
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+        #endregion
 
         #region FileHandling
-        public ICommand ReadStlGcodeFileCommand
-        {
-            get => new RelayCommand(async (p) => await ReadStlGcodeFileAction());
-        }
+        public ICommand ReadStlGcodeFileCommand => new RelayCommand(async (p) => await ReadStlGcodeFileAction());
         async Task ReadStlGcodeFileAction()
         {
             try
             {
-                var openFileDialog = new System.Windows.Forms.OpenFileDialog
+                System.Windows.Forms.OpenFileDialog openFileDialog = new()
                 {
                     Filter = StaticStrings.FilterGCodeSTLCalculationFile,
                 };
@@ -1495,10 +1641,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand OnDropStlFileCommand
-        {
-            get => new RelayCommand(async (p) => await OnDropStlFileAction(p));
-        }
+        public ICommand OnDropStlFileCommand => new RelayCommand(async (p) => await OnDropStlFileAction(p));
         async Task OnDropStlFileAction(object p)
         {
             try
@@ -1515,7 +1658,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 try
                                 {
-                                    await ReadFileInformation(file);
+                                    _ = await ReadFileInformation(file);
                                     logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
                                 }
                                 catch (Exception exc)
@@ -1524,7 +1667,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 }
 
                             }
-                            await this._dialogCoordinator.ShowMessageAsync(this,
+                            _ = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogFileLoadedHeadline,
                                 Strings.DialogFileLoadedContent
                                 );
@@ -1540,10 +1683,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 
-        public ICommand OnDragOverCommand
-        {
-            get => new RelayCommand((p) => OnDragOverAction(p));
-        }
+        public ICommand OnDragOverCommand => new RelayCommand((p) => OnDragOverAction(p));
         void OnDragOverAction(object p)
         {
             try
@@ -1551,7 +1691,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (p is DragEventArgs args)
                 {
                     if (mainDropGrid == null) return;
-                    var ptTargetClient = args.GetPosition(mainDropGrid);
+                    Point ptTargetClient = args.GetPosition(mainDropGrid);
 
                     if (ptTargetClient.X >= 0 && ptTargetClient.X <= mainDropGrid.ActualWidth
                         && ptTargetClient.Y >= 0 && ptTargetClient.Y <= mainDropGrid.ActualHeight)
@@ -1567,11 +1707,8 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
-        public ICommand OnDragEnterCommand
-        {
-            get => new RelayCommand((p) => OnDragEnterAction(p));
-        }
+
+        public ICommand OnDragEnterCommand => new RelayCommand((p) => OnDragEnterAction(p));
         void OnDragEnterAction(object p)
         {
             try
@@ -1588,10 +1725,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand OnDragLeaveCommand
-        {
-            get => new RelayCommand((p) => OnDragLeaveAction(p));
-        }
+        public ICommand OnDragLeaveCommand => new RelayCommand((p) => OnDragLeaveAction(p));
         void OnDragLeaveAction(object p)
         {
             try
@@ -1609,17 +1743,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ParseMultipleGcodesCommand
-        {
-            get => new RelayCommand(async (p) => await ParseMultipleGcodesAction());
-        }
+        public ICommand ParseMultipleGcodesCommand => new RelayCommand(async (p) => await ParseMultipleGcodesAction());
         async Task ParseMultipleGcodesAction()
         {
             try
             {
                 if (PrinterConfig == null)
                 {
-                    var res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogSlicerPrinterConfigIsMissingHeadline,
                         Strings.DialogSlicerPrinterConfigIsMissingContent,
                         MessageDialogStyle.AffirmativeAndNegative,
@@ -1659,10 +1790,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand CancelGcodeAnalyseCommand
-        {
-            get => new RelayCommand((p) => CancelGcodeAnalyseAction());
-        }
+        public ICommand CancelGcodeAnalyseCommand => new RelayCommand((p) => CancelGcodeAnalyseAction());
         void CancelGcodeAnalyseAction()
         {
             try
@@ -1680,10 +1808,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region GoToSettings
-        public ICommand OpenSettingsCommand
-        {
-            get { return new RelayCommand(p => OpenSettingsAction()); }
-        }
+        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
 
         static void OpenSettingsAction()
         {
@@ -1692,15 +1817,12 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Settings
-        public ICommand ShowQuickSettingsCommand
-        {
-            get { return new RelayCommand(async (p) => await ShowQuickSettingsAction()); }
-        }
+        public ICommand ShowQuickSettingsCommand => new RelayCommand(async (p) => await ShowQuickSettingsAction());
         async Task ShowQuickSettingsAction()
         {
             try
             {
-                var _childWindow = new ChildWindow()
+                ChildWindow _childWindow = new()
                 {
                     Title = Strings.Settings,
                     AllowMove = true,
@@ -1710,9 +1832,9 @@ namespace PrintCostCalculator3d.ViewModels
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
-                var viewModel = new QuickSettingsDialogViewModel(instance =>
+                QuickSettingsDialogViewModel viewModel = new(instance =>
                 {
-                    _childWindow.Close();
+                    _ = _childWindow.Close();
                     Messenger.Default.Send(new SettingsChangedEventArgs());
                     //LoadSettings();
                 }, instance =>
@@ -1739,10 +1861,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region TabControl
-        public ICommand AddTabCommand
-        {
-            get { return new RelayCommand(async(p) => await AddTabAction()); }
-        }
+        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
 
         async Task AddTabAction()
         {
@@ -1750,8 +1869,8 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 _tabId++;
 
-                var _dialog = new CustomDialog() { Title = Strings.NewTab };
-                var viewModel = new DashboardSelectTabContentDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.NewTab };
+                DashboardSelectTabContentDialogViewModel viewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.TabContent.ToString());
@@ -1764,14 +1883,14 @@ namespace PrintCostCalculator3d.ViewModels
                                 view = new DashboardCalculatorView(instance.TabContent);
                                 if(view != null)
                                 {
-                                    ((DashboardCalculatorView)view).OnViewVisible();
+                                    await ((DashboardCalculatorView)view).OnViewVisibleAsync();
                                 }
                                 break;
                             case DashboardTabContentType.StlViewer:
                                 view = new DashboardStlViewerView(instance.TabContent);
                                 if (view != null)
                                 {
-                                    ((DashboardStlViewerView)view).OnViewVisible();
+                                    await ((DashboardStlViewerView)view).OnViewVisibleAsync();
                                 }
                                 break;
                             case DashboardTabContentType.GcodeViewer:
@@ -1785,27 +1904,30 @@ namespace PrintCostCalculator3d.ViewModels
                                 view = new DashboardGcodeEditorView(instance.TabContent);
                                 if (view != null)
                                 {
-                                    ((DashboardGcodeEditorView)view).OnViewVisible();
+                                    await ((DashboardGcodeEditorView)view).OnViewVisibleAsync();
                                 }
                                 break;
                             default:
                                 view = new DashboardCalculatorView(instance.TabContent);
                                 if (view != null)
                                 {
-                                    ((DashboardCalculatorView)view).OnViewVisible();
+                                    await ((DashboardCalculatorView)view).OnViewVisibleAsync();
                                 }
                                 break;
                         }
                         if (view != null)
+                        {
                             TabItems.Add(new DragablzTabItem(GetLocalizedTabName(instance.TabContent), view, _tabId));
+                        }
                         SelectedTabIndex = TabItems.Count - 1;
                     }
                     else
+                    {
                         SelectedTabIndex = TabItems.IndexOf(item);
-
+                    }
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , _dialogCoordinator
                 );
@@ -1839,10 +1961,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region PrintServer
-        public ICommand SendGCodeFilesCommand
-        {
-            get { return new RelayCommand(async (p) => await SendGCodeFilesAction(p)); }
-        }
+        public ICommand SendGCodeFilesCommand => new RelayCommand(async (p) => await SendGCodeFilesAction(p));
         async Task SendGCodeFilesAction(object parameter)
         {
             try
@@ -1896,7 +2015,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
 
                             CustomDialog _dialog = new() { Title = Strings.UploadFiles };
-                            RepetierServerUploadModelDialogViewModel newViewModel = new(async instance =>
+                            RepetierUploadModelDialogViewModel newViewModel = new(async instance =>
                             {
                                 await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
@@ -1950,23 +2069,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region OctoPrint
-        public ICommand LoadGcodeAnalysisFromOctoPrintCommand
-        {
-            get { return new RelayCommand(async (p) => await LoadGcodeAnalysisFromOctoPrintAction()); }
-        }
+        public ICommand LoadGcodeAnalysisFromOctoPrintCommand => new RelayCommand(async (p) => await LoadGcodeAnalysisFromOctoPrintAction());
         async Task LoadGcodeAnalysisFromOctoPrintAction()
         {
             try
             {
-                var _dialog = new CustomDialog() { Title = Strings.SelectGcodeFiles };
-                var newViewModel = new OctoPrintSelectGcodeFromServerDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.SelectGcodeFiles };
+                OctoPrintSelectGcodeFromServerDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Stack<OctoPrintFile> files = new(instance.SelectedModelsView.OfType<Models.Applications.OctoPrintModelViewInfo>().Select(info => info.Model.File).ToList());
                     while (files.Count > 0)
                     {
                         OctoPrintFile octoFile = files.Pop();
-                        if (octoFile.Children != null)
+                        if (octoFile.Children != null && octoFile.Children.Count > 0)
                         {
                             foreach (OctoPrintFile file in octoFile.Children)
                             {
@@ -2030,10 +2146,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Expander
 
         #region Stl
-        public ICommand SliceSelectedStlFilesCommand
-        {
-            get { return new RelayCommand(async (p) => await SliceSelectedStlFilesAction()); }
-        }
+        public ICommand SliceSelectedStlFilesCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesAction());
         async Task SliceSelectedStlFilesAction()
         {
             try
@@ -2046,7 +2159,7 @@ namespace PrintCostCalculator3d.ViewModels
                 SliceStlDialogViewModel newSlicerDialogViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    if (instance.SlicerName.Group == SlicerViewManager.Group.CLI)
+                    if (instance.SlicerName.ExecutionType == SlicerExecutionType.CLI)
                     {
                         ObservableCollection<string> files = instance.FilesForImport;
                         if (files.Count > 0)
@@ -2098,13 +2211,13 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator,
                 _files
                 );
 
-                _dialog.Content = new Views.SlicerViews.SliceStlFilesDialog()
+                _dialog.Content = new SliceStlFilesDialog()
                 {
                     DataContext = newSlicerDialogViewModel
                 };
@@ -2116,10 +2229,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SliceSelectedStlFilesChildWindowCommand
-        {
-            get { return new RelayCommand(async (p) => await SliceSelectedStlFilesChildWindowAction()); }
-        }
+        public ICommand SliceSelectedStlFilesChildWindowCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesChildWindowAction());
         async Task SliceSelectedStlFilesChildWindowAction()
         {
             try
@@ -2139,7 +2249,7 @@ namespace PrintCostCalculator3d.ViewModels
                 SliceStlDialogViewModel newSlicerDialogViewModel = new(async instance =>
                 {
                     _ = _childWindow.Close();
-                    if (instance.SlicerName.Group == SlicerViewManager.Group.CLI)
+                    if (instance.SlicerName.ExecutionType == SlicerExecutionType.CLI)
                     {
                         ObservableCollection<string> files = instance.FilesForImport;
                         if (files.Count > 0)
@@ -2191,13 +2301,13 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }, instance =>
                 {
-                    _childWindow.Close();
+                    _ = _childWindow.Close();
                 },
-                    this._dialogCoordinator,
+                    _dialogCoordinator,
                     _files
                 );
 
-                _childWindow.Content = new Views.SlicerViews.SliceStlFilesDialog()
+                _childWindow.Content = new SliceStlFilesDialog()
                 {
                     DataContext = newSlicerDialogViewModel,
                     Width = Application.Current.MainWindow.ActualWidth * 0.8,
@@ -2208,17 +2318,14 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
-        
-        public ICommand OpenStlFileLocationCommand
-        {
-            get { return new RelayCommand(async (p) => await OpenStlFileLocationAction()); }
-        }
+
+        public ICommand OpenStlFileLocationCommand => new RelayCommand(async (p) => await OpenStlFileLocationAction());
         async Task OpenStlFileLocationAction()
         {
             try
@@ -2228,13 +2335,13 @@ namespace PrintCostCalculator3d.ViewModels
 
                 else if (SelectedStlFiles.Count == 1)
                 {
-                    var path = Path.GetDirectoryName(StlFile.StlFilePath);
+                    string path = Path.GetDirectoryName(StlFile.StlFilePath);
                     Process.Start(path);
                     logger.InfoFormat(Strings.EventOpenFolderFormated, path);
                 }
                 else
                 {
-                    var res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
@@ -2242,8 +2349,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         foreach (Stl file in SelectedStlFiles)
                         {
-                            var path = Path.GetDirectoryName(file.StlFilePath);
-                            Process.Start(path);
+                            string path = Path.GetDirectoryName(file.StlFilePath);
+                            _ = Process.Start(path);
                             logger.InfoFormat(Strings.EventOpenFolderFormated, path);
                         }
                         OnPropertyChanged(nameof(StlFiles));
@@ -2253,17 +2360,14 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand DeleteSelectedStlFilesCommand
-        {
-            get { return new RelayCommand(async (p) => await DeleteSelectedStlFilesAction()); }
-        }
+        public ICommand DeleteSelectedStlFilesCommand => new RelayCommand(async (p) => await DeleteSelectedStlFilesAction());
         async Task DeleteSelectedStlFilesAction()
         {
             try
@@ -2302,26 +2406,24 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Gcode
-        public ICommand OpenGCodeFileLocationCommand
-        {
-            get { return new RelayCommand(async (p) => await OpenGCodeFileLocationAction()); }
-        }
+        public ICommand OpenGCodeFileLocationCommand => new RelayCommand(async (p) => await OpenGCodeFileLocationAction());
         async Task OpenGCodeFileLocationAction()
         {
             try
             {
                 if (SelectedGcodeFiles.Count == 0)
+                {
                     return;
-
+                }
                 else if (SelectedGcodeFiles.Count == 1)
                 {
-                    var path = Path.GetDirectoryName(Gcode.FilePath);
+                    string path = Path.GetDirectoryName(Gcode.FilePath);
                     Process.Start(path);
                     logger.InfoFormat(Strings.EventOpenFolderFormated, path);
                 }
                 else
                 {
-                    var res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
@@ -2329,8 +2431,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         foreach (Gcode file in SelectedGcodeFiles)
                         {
-                            var path = Path.GetDirectoryName(file.FilePath);
-                            Process.Start(path);
+                            string path = Path.GetDirectoryName(file.FilePath);
+                            _ = Process.Start(path);
                             logger.InfoFormat(Strings.EventOpenFolderFormated, path);
                         }
                     }
@@ -2339,44 +2441,41 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand OpenGCodeViewerCommand
-        {
-            get { return new RelayCommand(async (p) => await OpenGCodeViewerAction()); }
-        }
+        public ICommand OpenGCodeViewerCommand => new RelayCommand(async (p) => await OpenGCodeViewerAction());
         async Task OpenGCodeViewerAction()
         {
             try
             {
-                var _childWindow = new ChildWindow()
+                ChildWindow _childWindow = new()
                 {
                     Title = Strings.GCodeInfo,
                     AllowMove = true,
                     ShowCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
-                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (System.Windows.Media.Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
+                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
-                var newGcodeViewDialogViewModel = new GcodeViewModel(instance =>
+                GcodeEditorDialogViewModel newGcodeViewDialogViewModel = new(instance =>
                 {
-                    _childWindow.Close();
+                    _ = _childWindow.Close();
 
                 }, instance =>
                 {
-                    _childWindow.Close();
+                    _ = _childWindow.Close();
                 },
-                    this._dialogCoordinator,
+                    _dialogCoordinator,
                     Gcode
                 );
 
-                _childWindow.Content = new Views.GcodeViewDialog()
+                _childWindow.Content = new GcodeEditorDialogView()
                 {
                     DataContext = newGcodeViewDialogViewModel
                 };
@@ -2385,22 +2484,28 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand OpenGCodeViewerNewWindowCommand
-        {
-            get { return new RelayCommand(async (p) => await OpenGCodeViewerNewWindowAction()); }
-        }
+        public ICommand OpenGCodeViewerNewWindowCommand => new RelayCommand(async (p) => await OpenGCodeViewerNewWindowAction());
         async Task OpenGCodeViewerNewWindowAction()
         {
             try
             {
-
+                // If the editor is not open as tab, add it first
+                if (!IsTabAvailable(DashboardTabContentType.GcodeEditor))
+                {
+                    UserControl view = new DashboardGcodeEditorView(DashboardTabContentType.GcodeEditor);
+                    if (view != null)
+                    {
+                        TabItems.Add(new DragablzTabItem(GetLocalizedTabName(DashboardTabContentType.GcodeEditor), view, _tabId));
+                    }
+                    SelectedTabIndex = TabItems.Count - 1;
+                }
                 if (SelectedGcodeFiles != null && SelectedGcodeFiles.Count > 0)
                 {
                     Messenger.Default.Send(new GcodesEditActionMessage()
@@ -2408,27 +2513,23 @@ namespace PrintCostCalculator3d.ViewModels
                         GcodeFiles = SelectedGcodeFiles.Cast<Gcode>().ToList(),
                     });
                 }
-                //Messenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ShowGcodeEditor"));
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand DeleteSelectedGCodeFilesCommand
-        {
-            get { return new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction()); }
-        }
+        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction());
         async Task DeleteSelectedGCodeFilesAction()
         {
             try
             {
-                var res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRemoveSelectedFilesFromListHeadline,
                     Strings.DialogRemoveSelectedFilesFromListContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -2461,10 +2562,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand AddSelectedGcodesToCalculationCommand
-        {
-            get { return new RelayCommand(async (p) => await AddSelectedGcodesToCalculationAction()); }
-        }
+        public ICommand AddSelectedGcodesToCalculationCommand => new RelayCommand(async (p) => await AddSelectedGcodesToCalculationAction());
         async Task AddSelectedGcodesToCalculationAction()
         {
             try
@@ -2474,7 +2572,7 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -2487,10 +2585,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Template Commands
 
         #region Calculation
-        public ICommand ShowCalculationCommand
-        {
-            get => new RelayCommand((p) => ShowCalculationResult(p as Calculation3d));
-        }
+        public ICommand ShowCalculationCommand => new RelayCommand((p) => ShowCalculationResult(p as Calculation3d));
         void ShowCalculationResult(Calculation3d calc)
         {
             try
@@ -2509,10 +2604,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteCalculationFromTemplateCommand
-        {
-            get => new RelayCommand(async (p) => await DeleteCalculationFromTemplateAction(p));
-        }
+        public ICommand DeleteCalculationFromTemplateCommand => new RelayCommand(async (p) => await DeleteCalculationFromTemplateAction(p));
         async Task DeleteCalculationFromTemplateAction(object p)
         {
             try
@@ -2537,10 +2629,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectAllCalculationsCommand
-        {
-            get => new RelayCommand((p) => SelectAllCalculationsAction());
-        }
+        public ICommand SelectAllCalculationsCommand => new RelayCommand((p) => SelectAllCalculationsAction());
         void SelectAllCalculationsAction()
         {
             try
@@ -2562,10 +2651,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedCalculationsCommand
-        {
-            get => new RelayCommand(async (p) => await DeleteSelectedCalculationsAction());
-        }
+        public ICommand DeleteSelectedCalculationsCommand => new RelayCommand(async (p) => await DeleteSelectedCalculationsAction());
         async Task DeleteSelectedCalculationsAction()
         {
             try
@@ -2596,10 +2682,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ExportCalculationsCommand
-        {
-            get => new RelayCommand(async (p) => await ExportCalculationsAction());
-        }
+        public ICommand ExportCalculationsCommand => new RelayCommand(async (p) => await ExportCalculationsAction());
         async Task ExportCalculationsAction()
         {
             try
@@ -2610,22 +2693,24 @@ namespace PrintCostCalculator3d.ViewModels
                 if (calculations.Count == 0) return;
 
                 //If write to template is set
-                if (SettingsManager.Current.ExporterExcel_WriteToTemplate)
+                if (WriteToTemplate)
                 {
-                    var _dialog = new CustomDialog() { Title = Strings.Export };
-                    var exportCalculationsViewModel = new ExportCalculationViewModel(async instance =>
+                    CustomDialog _dialog = new() { Title = Strings.Export };
+                    ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                     {
                         await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         bool result = false;
                         foreach (ExporterTemplate template in instance.Templates)
                         {
-                            ExcelHandler.WriteCalculationsToExporterTemplate(calculations, instance.ExportPath, template, CultureInfo.CurrentCulture, instance.ExportAsPdf);
+                            _ = ExcelHandler.WriteCalculationsToExporterTemplate(calculations, instance.ExportPath, template, CultureInfo.CurrentCulture, instance.ExportAsPdf);
                             if (!result)
+                            {
                                 break;
+                            }
                         }
                         if (result)
                         {
-                            var res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, instance.ExportPath),
                                     MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
                                     {
@@ -2636,7 +2721,9 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 string folder = Path.GetDirectoryName(instance.ExportPath);
                                 if (Directory.Exists(folder))
-                                    Process.Start(folder);
+                                {
+                                    _ = Process.Start(folder);
+                                }
                             }
                         }
                     }, instance =>
@@ -2648,7 +2735,7 @@ namespace PrintCostCalculator3d.ViewModels
                     , _dialogCoordinator
                     );
 
-                    _dialog.Content = new Views.ExportCalculationsDialogView()
+                    _dialog.Content = new ExportCalculationsDialogView()
                     {
                         DataContext = exportCalculationsViewModel
                     };
@@ -2657,21 +2744,18 @@ namespace PrintCostCalculator3d.ViewModels
                 //
                 else
                 {
-                    var saveFileDialog = new System.Windows.Forms.SaveFileDialog
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    if (!string.IsNullOrEmpty(filePath))
                     {
-                        Filter = StaticStrings.FilterExcelFile,
-                    };
-                    if (saveFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                    {
-
                         try
                         {
-                            var result = ExcelHandler.ExportCaclulations(calculations, saveFileDialog.FileName, CultureInfo.CurrentCulture, false);
+                            bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
-                                var res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
-                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, saveFileDialog.FileName),
-                                    MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
+                                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
+                                    MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, 
+                                    new MetroDialogSettings()
                                     {
                                         AffirmativeButtonText = Strings.OpenFile,
                                         FirstAuxiliaryButtonText = Strings.OpenFolder,
@@ -2679,21 +2763,24 @@ namespace PrintCostCalculator3d.ViewModels
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    if (File.Exists(saveFileDialog.FileName))
-                                        Process.Start(saveFileDialog.FileName);
+                                    if (File.Exists(filePath))
+                                    {
+                                        _ = Process.Start(filePath);
+                                    }
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(saveFileDialog.FileName);
+                                    string folder = Path.GetDirectoryName(filePath);
                                     if (Directory.Exists(folder))
-                                        Process.Start(folder);
+                                    {
+                                        _ = Process.Start(folder);
+                                    }
                                 }
                             }
-                            //logger.Info(string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
                         }
                         catch (Exception exc)
                         {
-                            await this._dialogCoordinator.ShowMessageAsync(this,
+                            _ = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogSaveCalculationFailedHeadline,
                                 Strings.DialogSaveCalculationFailedContent
                                 );
@@ -2708,20 +2795,17 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ExportCalculationCommand
-        {
-            get => new RelayCommand(async (p) => await ExportCalculationAction(p));
-        }
+        public ICommand ExportCalculationCommand => new RelayCommand(async (p) => await ExportCalculationAction(p));
         async Task ExportCalculationAction(object calc)
         {
             try
             {
                 if (calc is not Calculation3d currentCalculation) return;
 
-                if (SettingsManager.Current.ExporterExcel_WriteToTemplate)
+                if (WriteToTemplate)
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
-                    ExportCalculationViewModel exportCalculationsViewModel = new(async instance =>
+                    ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                     {
                         await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         bool result = false;
@@ -2769,24 +2853,20 @@ namespace PrintCostCalculator3d.ViewModels
                 //
                 else
                 {
-                    System.Windows.Forms.SaveFileDialog saveFileDialog = new()
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    if (!string.IsNullOrEmpty(filePath))
                     {
-                        Filter = StaticStrings.FilterExcelFile,
-                    };
-                    if (saveFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                    {
-
                         try
                         {
                             ObservableCollection<Calculation3d> calculations = new()
                             {
                                 currentCalculation
                             };
-                            bool result = ExcelHandler.ExportCaclulations(calculations, saveFileDialog.FileName, CultureInfo.CurrentCulture, false);
+                            bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
                                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
-                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, saveFileDialog.FileName),
+                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
                                     MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                     {
                                         AffirmativeButtonText = Strings.OpenFile,
@@ -2795,14 +2875,14 @@ namespace PrintCostCalculator3d.ViewModels
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    if (File.Exists(saveFileDialog.FileName))
+                                    if (File.Exists(filePath))
                                     {
-                                        _ = Process.Start(saveFileDialog.FileName);
+                                        _ = Process.Start(filePath);
                                     }
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(saveFileDialog.FileName);
+                                    string folder = Path.GetDirectoryName(filePath);
                                     if (Directory.Exists(folder))
                                     {
                                         _ = Process.Start(folder);
@@ -2813,7 +2893,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         catch (Exception exc)
                         {
-                            await this._dialogCoordinator.ShowMessageAsync(this,
+                            _ = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogSaveCalculationFailedHeadline,
                                 Strings.DialogSaveCalculationFailedContent
                                 );
@@ -2828,10 +2908,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SaveCalculationFromTemplateCommand
-        {
-            get => new RelayCommand((p) => SaveCalculationFromTemplateAction(p));
-        }
+        public ICommand SaveCalculationFromTemplateCommand => new RelayCommand((p) => SaveCalculationFromTemplateAction(p));
         void SaveCalculationFromTemplateAction(object calc)
         {
             try
@@ -2851,10 +2928,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand
-        {
-            get => new RelayCommand((p) => LoadCalculationIntoCalculatorFromTemplateAction(p));
-        }
+        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand((p) => LoadCalculationIntoCalculatorFromTemplateAction(p));
         void LoadCalculationIntoCalculatorFromTemplateAction(object calc)
         {
             try
@@ -2872,16 +2946,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ExportCalculationToExcelCommand
-        {
-            get => new RelayCommand(async (p) => await ExportCalculationToExcelAction());
-        }
+        public ICommand ExportCalculationToExcelCommand => new RelayCommand(async (p) => await ExportCalculationToExcelAction());
         async Task ExportCalculationToExcelAction()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.Export };
-                ExportCalculationViewModel exportCalculationsViewModel = new(async instance =>
+                ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     foreach (ExporterTemplate template in instance.SelectedTemplates)
@@ -2909,15 +2980,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedCalculationsChangedCommand
-        {
-            get => new RelayCommand((p) => SelectedCalculationsChangedAction(p));
-        }
+        public ICommand SelectedCalculationsChangedCommand => new RelayCommand((p) => SelectedCalculationsChangedAction(p));
         void SelectedCalculationsChangedAction(object p)
         {
             if (p is CalculationViewInfo calc)
             {
-
+                _ = calc;
             }
         }
         #endregion
@@ -2987,17 +3055,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro =
-                    new RepetierServerPro(SettingsManager.Current.RepetierServerPro_Ip,
-                    SettingsManager.Current.RepetierServerPro_API,
-                    SettingsManager.Current.RepetierServerPro_Port,
-                    SettingsManager.Current.RepetierServerPro_EnableSecureConnection
-                    );
-
-                RepetierServerCurrentPrinter = SettingsManager.Current.RepetierServerPro_LastPrinterSlug;
-
+                RepetierServerPro = RepetierServerPro.Instance;
                 RepetierServerProValid = RepetierServerPro.IsReady;
-                logger.Info(string.Format(Strings.EventRepetierServerProInit, this.RepetierServerPro.ToString()));
+                logger.Info(string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
             }
             catch (Exception exc)
             {
@@ -3010,7 +3070,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 OctoPrint = OctoPrintServer.Instance;
                 OctoPrintValid = OctoPrint.IsReady;
-                logger.Info(string.Format(Strings.EventOctoPrintServerInit, this.OctoPrint.ToString()));
+                logger.Info(string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
             }
             catch (Exception exc)
             {
@@ -3076,7 +3136,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 });
 
                                 gc = await GcodeParser.Instance.FromGcodeAsync(
-                                    gc, filesCount == 1 ? overallProg : prog, cts.Token, SettingsManager.Current.GcodeParser_PreferValuesInCommentsFromKnownSlicers, PrinterConfig);
+                                    gc, filesCount == 1 ? overallProg : prog, cts.Token, PreferValuesInCommentsFromKnownSlicers, PrinterConfig);
 
                                 if (cts.Token.IsCancellationRequested)
                                 {
@@ -3104,7 +3164,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsWorking = false;
         }
-
         async Task ListenToGcodeChannel(ChannelReader<Gcode> reader)
         {
             //because async methods use a state machine to handle awaits
@@ -3214,16 +3273,17 @@ namespace PrintCostCalculator3d.ViewModels
 
         void CreateCalculationViewInfos()
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            DispatchManager.UpdateUIThreadSave(() => 
+            //Application.Current.Dispatcher.Invoke(() =>
             {
                 ObservableCollection<Calculation3d> selection = new(SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation).ToList());
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
                 CalculationViews = new CollectionViewSource
                 {
-                    Source = Calculations.Select(calc => new CalculationViewInfo()
+                    Source = Calculations?.Select(calc => new CalculationViewInfo()
                     {
-                        Name = calc.Files.Count > 0 ? calc.Files[0].Name : "",
+                        Name = calc.Name,
                         Calculation = calc,
                         Icon = c,
                         Group = CalculationViewManager.Group.MISC,
@@ -3239,33 +3299,46 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public void OnViewVisible()
+        #region Tabs
+        bool IsTabAvailable(DashboardTabContentType tab)
         {
-            try
-            {
-                OnPropertyChanged(nameof(IsLicenseValid));
-                InitRepetierServerPro();
-                InitOctoPrint();
-
-                LoadDefaults();
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
+            string header = GetLocalizedTabName(tab);
+            DragablzTabItem exists = TabItems.FirstOrDefault(availableTab => availableTab.Header == header);
+            return exists != null;
         }
 
-        public void OnViewHide()
+        void RefreshTabs()
         {
-
+            foreach (DragablzTabItem tab in TabItems)
+            {
+                switch (tab.View)
+                {
+                    case DashboardCalculatorView c1:
+                        Task.Run(async () => await c1.OnViewVisibleAsync());
+                        break;
+                    case DashboardGcodeEditorView c2:
+                        Task.Run(async () => await c2.OnViewVisibleAsync());
+                        break;
+                    case DashboardGcodeViewerView c3:
+                        c3.OnViewVisible();
+                        break;
+                    case DashboardStlViewerView c4:
+                        //c4.OnViewVisibleAsync();
+                        Task.Run(async () => await c4.OnViewVisibleAsync());
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
-        
-        public async void AddTab(string host = null)
+        #endregion
+
+        //public async void AddTab(string host = null)
+        public async Task AddTab(string host = null)
         {
             try
             {
                 _tabId++;
-
                 CustomDialog _dialog = new() { Title = Strings.Printers };
                 DashboardSelectTabContentDialogViewModel viewModel = new(async instance =>
                 {
@@ -3312,5 +3385,44 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
+        #region LifeCycle
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    RefreshTabs();
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                    //LoadDefaults();
+                    InitRepetierServerPro();
+                    InitOctoPrint();
+                });
+            });
+        }
+        /*
+        public void OnViewVisibleAsync()
+        {
+            try
+            {
+                OnPropertyChanged(nameof(IsLicenseValid));
+                InitRepetierServerPro();
+                InitOctoPrint();
+
+                LoadDefaults();
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+        */
+
+        public void OnViewHide()
+        {
+
+        }
+        #endregion
     }
 }

@@ -73,16 +73,9 @@ namespace PrintCostCalculator3d.Controls
             _applicationName = applicationName;
 
             InterTabClient = new DragablzInterTabClient(applicationName);
-
             InterTabController.Partition = applicationName.ToString();
 
-            //ApplicationTitle = ApplicationViewManager.GetTranslatedNameByName(applicationName);
             ApplicationTitle = applicationName;
-            /*
-            if (applicationName == ApplicationViewManager.Name.PuTTY)
-                IsPuTTYControl = true;
-                */
-            //SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
         }
         #endregion
 

@@ -1,10 +1,9 @@
-﻿using System.Globalization;
+﻿using AndreasReitberger.Core.Utilities;
+using PrintCostCalculator3d.Models.Settings;
+using System.Globalization;
 using System.Security;
 using System.Text.RegularExpressions;
 using System.Windows.Controls;
-using AndreasReitberger.Utilities;
-using PrintCostCalculator3d.Models.Settings;
-using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.Validators
 {
@@ -15,10 +14,9 @@ namespace PrintCostCalculator3d.Validators
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
             string license = SecureStringHelper.ConvertToString((SecureString)value);
-            if (!string.IsNullOrEmpty(license) && (Regex.IsMatch((string)license, LicenseManager.FormatCheck.ToString())))
-                return ValidationResult.ValidResult;
-
-            return new ValidationResult(false, Resources.Localization.Strings.EnterValidRepetierApiKey);
+            return !string.IsNullOrEmpty(license) && Regex.IsMatch(license, LicenseManager.FormatCheck.ToString())
+                ? ValidationResult.ValidResult
+                : new ValidationResult(false, Resources.Localization.Strings.EnterValidRepetierApiKey);
         }
     }
 }

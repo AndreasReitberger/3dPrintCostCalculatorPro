@@ -32,7 +32,7 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition />
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
@@ -45,7 +45,7 @@
                                       Padding="0"
                                       Background="{DynamicResource MahApps.Brushes.Gray10}">
                                 <MenuItem.Icon>
-                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                    <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DotsVertical}" />
                                         </Rectangle.OpacityMask>
@@ -59,7 +59,7 @@
                                           
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CircleEditOutline}" />
                                             </Rectangle.OpacityMask>
@@ -74,7 +74,7 @@
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentDuplicate}" />
                                             </Rectangle.OpacityMask>
@@ -89,7 +89,7 @@
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                             </Rectangle.OpacityMask>
@@ -114,18 +114,18 @@
             <!-- Details -->
             <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="10,4">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition />
                     <ColumnDefinition Width="4"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="4"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition />
                 </Grid.RowDefinitions>
                 <!-- Active / Inactive -->
                 <StackPanel Grid.Column="2" Grid.Row="0"
-                            Visibility="{Binding isActive, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                            Visibility="{Binding IsActive, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                     <Rectangle Width="16" Height="16"
                                 Style="{StaticResource RectangleItemTemplate}" Margin="10,5">
                         <Rectangle.OpacityMask>
@@ -138,7 +138,7 @@
                                 Style="{StaticResource TextBlockItemTemplate}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Grid.Row="0"
-                            Visibility="{Binding isActive, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                            Visibility="{Binding IsActive, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                     <Rectangle Width="16" Height="16"
                                 Style="{StaticResource RectangleItemTemplate}" Margin="10,5">
                         <Rectangle.OpacityMask>

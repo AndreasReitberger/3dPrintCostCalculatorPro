@@ -9,7 +9,7 @@
              
              MinWidth="720"
              
-             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:GcodeViewModel}"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:GcodeEditorDialogViewModel}"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <avalonEdit:TextEditor Margin="5" Grid.Column="0"

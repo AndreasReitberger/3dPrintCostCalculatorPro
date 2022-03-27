@@ -1,30 +1,76 @@
-﻿using AndreasReitberger.Enums;
+﻿using AndreasReitberger;
+using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
+using AndreasReitberger.Models.CalculationAdditions;
+using AndreasReitberger.Models.CustomerAdditions;
+using AndreasReitberger.Models.MaterialAdditions;
 using AndreasReitberger.Models.PrinterAdditions;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.ViewModels._3dPrinting;
+using PrintCostCalculator3d.ViewModels;
+using PrintCostCalculator3d.ViewModels.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Utilities
 {
     public static class InstanceConverter
-    {
-        /*
-         * 
-         *
-         */    
+    {   
         #region Variables
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
 
+        #region Manufacturers
+        public static Manufacturer GetManufacturerFromInstance(NewManufacturerViewModel instance)
+        {
+            Manufacturer temp = new();
+            try
+            {
+                temp = new Manufacturer()
+                {
+                    Id = instance.Id,
+                    Name = instance.Name,
+                    DebitorNumber = instance.DebitorNumber,
+                    IsActive = instance.IsActive,
+                    Website = instance.ShopUri,
+                    CountryCode = instance.CountryCode,
+                };
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
+        #region Supplier
+        public static Supplier GetSupplierFromInstance(NewSupplierViewModel instance)
+        {
+            Supplier temp = new();
+            try
+            {
+                temp = new Supplier()
+                {
+                    Id = instance.Id,
+                    Name = instance.Name,
+                    DebitorNumber = instance.DebitorNumber,
+                    IsActive = instance.IsActive,
+                    Website = instance.ShopUri,
+                };
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
         #region Material
-        public static Material3d GetMaterialFromInstance(NewMaterialViewModel instance, Material3d material = null)
+        public static Material3d GetMaterialFromInstance(NewMaterialDialogViewModel instance, Material3d material = null)
         {
             Material3d temp = material ?? new Material3d();
             try
@@ -43,12 +89,14 @@ namespace PrintCostCalculator3d.Utilities
                 temp.TypeOfMaterial = instance.TypeOfMaterial;
                 temp.MaterialFamily = instance.MaterialFamily;
                 temp.Attributes = instance.Attributes.ToList();
+                temp.SafetyDatasheet = instance.SafetyDatasheet;
+                temp.TechnicalDatasheet = instance.TechnicalDatasheet;
 
-                temp.ProcedureAttributes = new List<AndreasReitberger.Models.MaterialAdditions.Material3dProcedureAttribute>();
+                temp.ProcedureAttributes = new List<Material3dProcedureAttribute>();
                 if (temp.MaterialFamily == Material3dFamily.Powder)
                 {
                     temp.ProcedureAttributes.Add(
-                        new AndreasReitberger.Models.MaterialAdditions.Material3dProcedureAttribute()
+                        new Material3dProcedureAttribute()
                         {
                             Family = instance.MaterialFamily,
                             //Procedure = Printer3dType.SLS,
@@ -64,12 +112,29 @@ namespace PrintCostCalculator3d.Utilities
             }
             return temp;
         }
+
+        public static Material3dType GetMaterialTypeFromInstance(NewMaterialTypeDialogViewModel instance, Material3dType materialType = null)
+        {
+            Material3dType temp = materialType ?? new Material3dType();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.Material = instance.Material;
+                temp.Family = instance.MaterialFamily;
+                temp.Polymer = instance.Polymer;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
         #endregion
 
         #region Printer
-        public static Printer3d GetPrinterFromInstance(New3DPrinterViewModel instance, Printer3d printer = null)
+        public static Printer3d GetPrinterFromInstance(NewPrinterDialogViewModel instance, Printer3d printer = null)
         {
-            Printer3d temp = printer ?? new Printer3d();
+            Printer3d temp = printer ?? new();
             try
             {
                 temp.Id = instance.Id;
@@ -80,11 +145,12 @@ namespace PrintCostCalculator3d.Utilities
                 temp.MaterialType = instance.MaterialFamily;
                 temp.Model = instance.Model;
                 temp.UseFixedMachineHourRating = instance.UseFixedMachineHourRating;
-                if (temp.UseFixedMachineHourRating)
-                    temp.HourlyMachineRate = new HourlyMachineRate() { FixMachineHourRate = instance.MachineHourRate };
-                else
-                    temp.HourlyMachineRate = instance.MachineHourRateCalculation;
-                temp.BuildVolume = instance.BuildVolume;
+                temp.HourlyMachineRate = temp.UseFixedMachineHourRating
+                    ? new HourlyMachineRate() { FixMachineHourRate = instance.MachineHourRate }
+                    : instance.MachineHourRateCalculation;
+                temp.Width = instance.Width;
+                temp.Depth = instance.Depth;
+                temp.Height = instance.Height;
                 temp.PowerConsumption = instance.PowerConsumption;
                 temp.Uri = instance.LinkToReorder;
                 temp.Attributes = instance.Attributes.ToList();
@@ -106,10 +172,76 @@ namespace PrintCostCalculator3d.Utilities
             }
             return temp;
         }
+        public static Maintenance3d GetPrinterMaintenanceFromInstance(MaintainPrinterDialogViewModel instance, Maintenance3d maintenance = null)
+        {
+            Maintenance3d temp = maintenance ?? new();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.Date = instance.DateTime;
+                temp.Duration = instance.Duration;
+                temp.Description = instance.Description;
+                temp.Category = instance.Category;
+                temp.AdditionalCosts = instance.AdditionalCosts;
+                temp.Spareparts = instance.Spareparts?.ToList();
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
+        #region Customer
+        public static Customer3d GetCustomerFromInstance(NewCustomerDialogViewModel instance, Customer3d Customer = null)
+        {
+            Customer3d temp = Customer ?? new();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.CustomerId = instance.CustomerId;
+                temp.IsCompany = instance.IsCompany;
+                temp.Salutation = instance.Salutation;
+                temp.Name = instance.Name;
+                temp.LastName = instance.LastName;
+                temp.VAT = instance.VAT;
+                temp.ContactPerson = instance.ContactPerson;
+                temp.Addresses = instance.Addresses;
+                temp.EmailAddresses = instance.EmailAddresses;
+                temp.PhoneNumbers = instance.PhoneNumbers;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
+        #region Address
+        public static Address GetAddressFromInstance(NewAddressDialogViewModel instance, Address address = null)
+        {
+            Address temp = address ?? new();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.Supplement = instance.Supplement;
+                temp.Street = instance.Street;
+                temp.City = instance.City;
+                temp.Zip = instance.Zip;
+                temp.CountryCode = instance.CountryCode;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
         #endregion
 
         #region Workstep
-        public static Workstep GetWorkstepFromInstance(NewWorkstepViewModel instance, Workstep workstep = null)
+        public static Workstep GetWorkstepFromInstance(NewWorkstepDialogViewModel instance, Workstep workstep = null)
         {
             Workstep temp = workstep ?? new Workstep();
             try
@@ -127,6 +259,100 @@ namespace PrintCostCalculator3d.Utilities
             }
             return temp;
         }
+        #endregion
+
+        #region HourlyMachineRate
+        public static HourlyMachineRate GetMachineHourRateFromInstance(NewHourlyMachineRateViewModel instance)
+        {
+            HourlyMachineRate temp = new();
+            try
+            {
+                temp = new HourlyMachineRate()
+                {
+                    Id = instance.Id,
+                    Name = instance.Name,
+                    PerYear = instance.IsPerYear,
+                    MachineHours = instance.MachineHours,
+                    ReplacementCosts = instance.ReplacementCosts,
+                    UsefulLifeYears = instance.UsefulLifeYears,
+                    InterestRate = instance.InterestRate,
+                    MaintenanceCosts = instance.MaintenanceCosts,
+                    LocationCosts = instance.LocationCosts,
+                    EnergyCosts = instance.EnergyCosts,
+                    AdditionalCosts = instance.AdditionalCosts,
+                    MaintenanceCostsVariable = instance.MaintenanceCostsVariable,
+                    EnergyCostsVariable = instance.EnergyCostsVariable,
+                    AdditionalCostsVariable = instance.AdditionalCostsVariable,
+                };
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
+        #region CustomAddition
+        public static CustomAddition GetCustomAdditionFromInstance(NewCustomAdditionDialogViewModel instance)
+        {
+            CustomAddition temp = new();
+            try
+            {
+                temp = new CustomAddition()
+                {
+                    Name = instance.Name,
+                    Order = instance.Order,
+                    Percentage = instance.Percentage,
+                    CalculationType = instance.CalculationType,
+                };
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+
+        #region PrintServers
+        public static OctoPrintServer GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintServer server = null)
+        {
+            OctoPrintServer temp = server ?? new OctoPrintServer();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.ServerAddress = instance.Address;
+                temp.Port = instance.Port;
+                temp.API = instance.API;
+                temp.IsSecure = instance.SSL;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        
+        public static RepetierServerPro GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierServerPro server = null)
+        {
+            RepetierServerPro temp = server ?? new RepetierServerPro();
+            try
+            {
+                temp.Id = instance.Id;
+                temp.ServerName = instance.ServerName;
+                temp.ServerAddress = instance.Address;
+                temp.Port = instance.Port;
+                temp.API = instance.API;
+                temp.IsSecure = instance.SSL;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        
         #endregion
     }
 }

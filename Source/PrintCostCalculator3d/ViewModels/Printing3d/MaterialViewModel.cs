@@ -3,16 +3,19 @@ using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-//Additional
 using PrintCostCalculator3d.Utilities;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -21,7 +24,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace PrintCostCalculator3d.ViewModels._3dPrinting
+namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
     public class MaterialViewModel : ViewModelBase
     {
@@ -86,12 +89,25 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                 {
                     return;
                 }
+                _material = value;
+                OnPropertyChanged();
+            }
+        }
+        #endregion
+
+        #region Settings
+        bool _listViewItemTemplate = true;
+        public bool ListViewItemTemplate
+        {
+            get => _listViewItemTemplate;
+            set
+            {
+                if (_listViewItemTemplate == value) return;
                 if (!IsLoading)
                 {
-                    SettingsManager.Current.PrinterMaterials = value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
                 }
-
-                _material = value;
+                _listViewItemTemplate = value;
                 OnPropertyChanged();
             }
         }
@@ -133,38 +149,12 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
         #region Constructor, LoadSettings
         public MaterialViewModel(IDialogCoordinator dialog)
         {
-            this._dialogCoordinator = dialog;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
+            _dialogCoordinator = dialog;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Materials.CollectionChanged += Materials_CollectionChanged;
-            CreateMaterialViewInfos();
-
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
-        }
-
-        void LoadSettings()
-        {
-            Materials = SettingsManager.Current.PrinterMaterials;
-        }
-
-        void Materials_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            try
-            {
-                CreateMaterialViewInfos();
-                SettingsManager.Save();
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-
         }
         #endregion
 
@@ -177,55 +167,136 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
         #endregion
 
         #region ICommand & Actions
-        public ICommand AddNewMaterialCommand
+
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(async (p) => await AddNewMaterialAction()); }
+            try
+            {
+                IsBusy = true;
+                List<Task> tasks = new()
+                {
+                    LoadMaterialsAction(),
+                };
+                await Task.WhenAll(tasks);
+
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Calculation_ListViewItemTemplate,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+
+                            IsLoading = false;
+
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        async Task LoadMaterialsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                if (IsLoadingMaterials)
+                    return;
+                await Task.Run(async () =>
+                {
+                    IsLoadingMaterials = true;
+                    List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
+                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        CreateViewInfos();
+                    });
+                    IsLoadingMaterials = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+
+        #endregion
+
+        #region Dialogs
+        public ICommand AddNewMaterialCommand => new RelayCommand(async (p) => await AddNewMaterialAction());
         async Task AddNewMaterialAction()
         {
             try
             {
-
-                var _dialog = new CustomDialog() { Title = Strings.NewMaterial };
-                var newMaterialViewModel = new NewMaterialViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.NewMaterial };
+                NewMaterialDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Materials.Add(InstanceConverter.GetMaterialFromInstance(instance));
-                    
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Materials[Materials.Count - 1].Name));
+                    Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
+
+                    await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, material?.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    this._dialogCoordinator
+                    _dialogCoordinator
                 );
 
-                _dialog.Content = new Views._3dPrinting.NewMaterialDialog()
+                _dialog.Content = new NewMaterialDialog()
                 {
-                    DataContext = newMaterialViewModel
+                    DataContext = newViewModel
                 };
-                
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch(Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
-        
-        public ICommand AddNewMaterialChildWindowCommand
-        {
-            get { return new RelayCommand(async (p) => await AddNewMaterialChildWindowAction()); }
-        }
+
+        public ICommand AddNewMaterialChildWindowCommand => new RelayCommand(async (p) => await AddNewMaterialChildWindowAction());
         async Task AddNewMaterialChildWindowAction()
         {
             try
             {
-
                 ChildWindow _childWindow = new()
                 {
                     Title = Strings.NewMaterial,
@@ -236,12 +307,16 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
-                NewMaterialViewModel newMaterialViewModel = new(instance =>
+                NewMaterialDialogViewModel newMaterialViewModel = new(async instance =>
                 {
                     _ = _childWindow.Close();
-                    Materials.Add(InstanceConverter.GetMaterialFromInstance(instance));
+                    Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Materials[Materials.Count - 1].Name));
+                    await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, material?.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -249,7 +324,7 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                     _dialogCoordinator
                 );
 
-                _childWindow.Content = new Views._3dPrinting.NewMaterialDialog()
+                _childWindow.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel
                 };
@@ -261,15 +336,12 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             }
         }
 
-        public ICommand DeleteMaterialCommand
-        {
-            get => new RelayCommand(async (p) => await DeleteMaterialAction(p));
-        }
-        async Task DeleteMaterialAction(object p)
+        public ICommand DeleteMaterialCommand => new RelayCommand(async (p) => await DeleteMaterialAction(p));
+        async Task DeleteMaterialAction(object parameter)
         {
             try
             {
-                if (p is Material3d material)
+                if (parameter is Material3d material)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteMaterialHeadline, Strings.DialogDeleteMaterialContent,
@@ -277,8 +349,12 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        _ = Materials.Remove(material);
+                        //_ = Materials.Remove(material);
+                        await DatabaseHandler.Instance.DeleteMaterialAsync(material);
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, material.Name));
+
+                        // Refresh list
+                        await Task.Run(async () => await LoadMaterialsAction());
                     }
                 }
             }
@@ -287,26 +363,25 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
-        public ICommand DuplicateMaterialCommand
-        {
-            get => new RelayCommand((p) => DuplicateMaterialAction(p));
-        }
-        void DuplicateMaterialAction(object p)
+
+        public ICommand DuplicateMaterialCommand => new RelayCommand(async (p) => await DuplicateMaterialAction(p));
+        async Task DuplicateMaterialAction(object parameter)
         {
             try
             {
-                if (p is Material3d material)
+                if (parameter is Material3d material)
                 {
                     IEnumerable<Material3d> duplicates = Materials.Where(mat => mat.Name.StartsWith(material.Name.Split('_')[0]));
 
                     Material3d newMaterial = (Material3d)material.Clone();
                     newMaterial.Id = Guid.NewGuid();
                     newMaterial.Name = string.Format("{0}_{1}", newMaterial.Name.Split('_')[0], duplicates.Count());
-                    Materials.Add(newMaterial);
-                    MaterialViews.Refresh();
-
+                    
+                    await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(newMaterial);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }
             }
             catch (Exception exc)
@@ -315,24 +390,26 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             }
         }
 
-        public ICommand EditMaterialCommand
-        {
-            get => new RelayCommand(async (p) => await EditMaterialAction(p));
-        }
-        async Task EditMaterialAction(object material)
+        public ICommand EditMaterialCommand => new RelayCommand(async (p) => await EditMaterialAction(p));
+        async Task EditMaterialAction(object parameter)
         {
             try
             {
-                if (material is not Material3d selectedMaterial)
+                if (parameter is not Material3d selectedMaterial)
                 {
                     return;
                 }
                 CustomDialog _dialog = new() { Title = Strings.EditMaterial };
-                NewMaterialViewModel newMaterialViewModel = new (async instance =>
+                NewMaterialDialogViewModel newMaterialViewModel = new (async instance =>
                 {
-                   await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                   UpdateMaterialFromInstance(instance, selectedMaterial);
-                   logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial, Materials[Materials.Count - 1]));
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
+
+                    await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }, instance =>
                 {
                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -341,7 +418,7 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                     selectedMaterial
                 );
 
-                _dialog.Content = new Views._3dPrinting.NewMaterialDialog()
+                _dialog.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel
                 };
@@ -353,28 +430,13 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             }
         }
 
-        public ICommand ReorderMaterialCommand
-        {
-            get => new RelayCommand(async (p) => await ReorderMaterialAction(p));
-        }
+        public ICommand ReorderMaterialCommand => new RelayCommand(async (p) => await ReorderMaterialAction(p));
         async Task ReorderMaterialAction(object parameter)
         {
             try
             {
                 string uri = parameter as string;
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogOpenExternalUriHeadline,
-                        string.Format(Strings.DialogOpenExternalUriFormatedContent, uri),
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        _ = Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch(Exception exc)
             {
@@ -382,9 +444,10 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             }
         }
 
-        public ICommand DeleteSelectedMaterialsCommand
+        public ICommand DeleteSelectedMaterialsCommand => new RelayCommand(async (p) => await DeleteSelectedMaterialsAction(), p => DeleteSelectedMaterialsCommand_CanExecute());
+        bool DeleteSelectedMaterialsCommand_CanExecute()
         {
-            get => new RelayCommand(async (p) => await DeleteSelectedMaterialsAction());
+            return SelectedMaterialsView != null;
         }
         async Task DeleteSelectedMaterialsAction()
         {
@@ -405,10 +468,11 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                             continue;
                         }
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        _ = Materials.Remove(obj.Material);
+                        //_ = Materials.Remove(obj.Material);
+                        await DatabaseHandler.Instance.DeleteMaterialAsync(obj.Material);
                     }
-
-                    OnPropertyChanged(nameof(Materials));
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }
             }
             catch(Exception exc)
@@ -417,9 +481,10 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             }
         }
 
-        public ICommand EditSelectedMaterialCommand
+        public ICommand EditSelectedMaterialCommand => new RelayCommand(async (p) => await EditSelectedMaterialAction(), p => EditSelectedMaterialCommand_CanExecute());
+        bool EditSelectedMaterialCommand_CanExecute()
         {
-            get => new RelayCommand(async (p) => await EditSelectedMaterialAction());
+            return SelectedMaterialView != null && SelectedMaterialsView?.Count == 1;
         }
         async Task EditSelectedMaterialAction()
         {
@@ -427,11 +492,16 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
             {
                 Material3d selectedMaterial = SelectedMaterialView.Material;
                 CustomDialog _dialog = new() { Title = Strings.EditMaterial };
-                NewMaterialViewModel newMaterialViewModel = new(async instance =>
+                NewMaterialDialogViewModel newMaterialViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    UpdateMaterialFromInstance(instance, selectedMaterial);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial, Materials[Materials.Count - 1]));
+                    Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
+
+                    await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
+
+                    // Refresh list
+                    await Task.Run(async () => await LoadMaterialsAction());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -440,7 +510,7 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
                     selectedMaterial
                 );
 
-                _dialog.Content = new Views._3dPrinting.NewMaterialDialog()
+                _dialog.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel
                 };
@@ -453,69 +523,15 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
         }
         #endregion
 
+        #endregion
+
         #region Methods
-        /*
-        Material3d getMaterialFromInstance(NewMaterialViewModel instance, Material3d material = null)
-        {
-            Material3d temp = material ?? new Material3d();
-            try
-            {
-                temp.Id = instance.Id;
-                temp.Name = instance.Name;
-                temp.SKU = instance.SKU;
-                temp.UnitPrice = instance.Price;
-                temp.Unit = instance.Unit;
-                temp.Uri = instance.LinkToReorder;
-                temp.PackageSize = instance.PackageSize;
-                //Supplier = instance.Supplier;
-                temp.Manufacturer = instance.Manufacturer;
-                temp.Density = instance.Density;
-                temp.FactorLToKg = instance.FactorLiterToKg;
-                temp.TypeOfMaterial = instance.TypeOfMaterial;
-                temp.MaterialFamily = instance.MaterialFamily;
-                temp.Attributes = instance.Attributes.ToList();
-                if(temp.MaterialFamily == Material3dFamily.Powder)
-                {
-                    temp.ProcedureAttributes.Add(
-                        new AndreasReitberger.Models.MaterialAdditions.Material3dProcedureAttribute()
-                        {
-                            Family = instance.MaterialFamily,
-                            //Procedure = Printer3dType.SLS,
-                            Attribute = ProcedureAttribute.MaterialRefreshingRatio,
-                            Value = instance.RefreshingRate,
-                        });
-                }
-                    //ColorCode = 
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
-            }
-            return temp;
-        }
-        */
-        void UpdateMaterialFromInstance(NewMaterialViewModel instance, Material3d material)
-        {
-            try
-            {
-                InstanceConverter.GetMaterialFromInstance(instance, material);
 
-                SettingsManager.Current.PrinterMaterials = Materials;
-                SettingsManager.Save();
-
-                OnPropertyChanged(nameof(Materials));
-                CreateMaterialViewInfos();
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
-            }
-        }
-        void CreateMaterialViewInfos()
+        void CreateViewInfos()
         {
             try
             {
-                Application.Current.Dispatcher.Invoke(() =>
+                DispatchManager.UpdateUIThreadSave(() =>
                 {
                     Canvas c = new();
                     _ = c.Children.Add(new PackIconModern { Kind = PackIconModernKind.Box });
@@ -540,9 +556,22 @@ namespace PrintCostCalculator3d.ViewModels._3dPrinting
 
         }
 
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                //await LoadPrintersAction();
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+
         public void OnViewVisible()
         {
-            CreateMaterialViewInfos();
+            CreateViewInfos();
             OnPropertyChanged(nameof(IsLicenseValid));
         }
 

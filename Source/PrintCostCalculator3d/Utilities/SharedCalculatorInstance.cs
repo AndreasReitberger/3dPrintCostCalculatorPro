@@ -1,16 +1,13 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Enums;
+using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Models;
-using AndreasReitberger.Models.CalculationAdditions;
-using AndreasReitberger.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models._3dprinting;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -113,7 +110,6 @@ namespace PrintCostCalculator3d.Utilities
                     Calculations.CollectionChanged += Calculations_CollectionChanged;
                 }
                 OnPropertyChanged();
-
             }
         }
         #endregion
@@ -259,7 +255,9 @@ namespace PrintCostCalculator3d.Utilities
                 if(AutoBackupOnChange)
                 {
                     if (!string.IsNullOrEmpty(BackupPath))
+                    {
                         SaveCurrentSessionCalculations(BackupPath);
+                    }
                 }
             }
             catch(Exception exc)
@@ -284,10 +282,12 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     if (e.NewItems != null)
                     {
-                        var items = e.NewItems.Cast<Gcode>().ToList();
+                        List<Gcode> items = e.NewItems.Cast<Gcode>().ToList();
                         if (items != null && items.Count > 0)
+                        {
                             Gcode = items[0];
-                     }
+                        }
+                    }
                 }
             }
             catch (Exception exc)
@@ -318,6 +318,20 @@ namespace PrintCostCalculator3d.Utilities
         #region Methods
 
         #region Public
+        public void InvokeUpdate()
+        {
+            try
+            {
+                // Force update
+                //Calculations_CollectionChanged(this, new(NotifyCollectionChangedAction.Add, new ArrayList(Calculations)));
+                Calculations_CollectionChanged(this, new(NotifyCollectionChangedAction.Add, new ArrayList()));
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
         public void LoadLastSessionCalculations(string filePath)
         {
             try
@@ -325,20 +339,24 @@ namespace PrintCostCalculator3d.Utilities
                 //string filePath = Path.Combine(SettingsManager.GetSettingsLocation(), "calculations.xml");
                 if (File.Exists(filePath))
                 {
-                    var calculations = CalculationFile.DecryptAndDeserializeArray(filePath);
+                    Calculation3d[] calculations = CalculationFile.DecryptAndDeserializeArray(filePath);
                     // If it's already the new format, this will be null (Remove with next update)
                     if (calculations != null)
                     {
-                        foreach (var calc in calculations)
+                        foreach (Calculation3d calc in calculations)
+                        {
                             Calculations.Add(calc);
+                        }
                     }
                     else
                     {
-                        var calculationsLib = Calculator3dExporter.DecryptAndDeserializeArray(filePath);
+                        Calculation3d[] calculationsLib = Calculator3dExporter.DecryptAndDeserializeArray(filePath);
                         if (calculationsLib != null)
                         {
-                            foreach (var calc in calculationsLib)
+                            foreach (Calculation3d calc in calculationsLib)
+                            {
                                 Calculations.Add(calc);
+                            }
                         }
                     }
                 }

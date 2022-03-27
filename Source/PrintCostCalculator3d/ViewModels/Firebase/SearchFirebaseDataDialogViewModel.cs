@@ -1,10 +1,10 @@
 ﻿using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.ViewModels._3dPrinting;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
 using System.Collections;
 using System.Collections.ObjectModel;
@@ -231,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            this._dialogCoordinator = dialogCoordinator;
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -251,31 +251,28 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region iCommands & Actions
-        public ICommand LoadFromManufacturerCommand
-        {
-            get => new RelayCommand(p => LoadFromManufacturerAction());
-        }
-        async void LoadFromManufacturerAction()
+        public ICommand LoadFromManufacturerCommand => new RelayCommand(async (p) => await LoadFromManufacturerAction());
+        async Task LoadFromManufacturerAction()
         {
             try
             {
-                var _dialog = new CustomDialog() { Title = Strings.Manufacturers };
-                var newViewModel = new SelectManufacturerViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.Manufacturers };
+                SelectManufacturerViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    this.Name = instance.SelectedManufacturer.Name;
-                    this.DebitorNumber = instance.SelectedManufacturer.DebitorNumber;
-                    this.IsActive = instance.SelectedManufacturer.isActive;
-                    this.ShopUri = instance.SelectedManufacturer.Website;
+                    Name = instance.SelectedManufacturer.Name;
+                    DebitorNumber = instance.SelectedManufacturer.DebitorNumber;
+                    IsActive = instance.SelectedManufacturer.IsActive;
+                    ShopUri = instance.SelectedManufacturer.Website;
 
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator
                 );
 
-                _dialog.Content = new Views._3dPrinting.SelectManufacturerDialog()
+                _dialog.Content = new SelectManufacturerDialog()
                 {
                     DataContext = newViewModel
                 };
@@ -284,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );

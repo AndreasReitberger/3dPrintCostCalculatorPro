@@ -1,18 +1,8 @@
-﻿using GalaSoft.MvvmLight.Messaging;
-using log4net;
+﻿using AndreasReitberger;
 using MahApps.Metro.Controls.Dialogs;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
-using PrintCostCalculator3d.Windows;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace PrintCostCalculator3d.Views
 {
@@ -22,43 +12,14 @@ namespace PrintCostCalculator3d.Views
     public partial class RepetierServerProControlPanelView : UserControl
     {
         #region ViewModel
-        readonly RepetierServerProControlPanelViewModel _viewModel; // = new RepetierServerProControlPanelViewModel(DialogCoordinator.Instance);
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        readonly RepetierControlPanelViewModel _viewModel;
         #endregion
 
-        public RepetierServerProControlPanelView(string Printer = "")
+        public RepetierServerProControlPanelView(string printer, RepetierServerPro server)
         {
             InitializeComponent();
-            DataContext = _viewModel = new RepetierServerProControlPanelViewModel(DialogCoordinator.Instance, Printer);
-            // Register some events
-            //Messenger.Default.Register<NotificationMessage>(this, NotificationMessageReceived);
+            DataContext = _viewModel = new RepetierControlPanelViewModel(DialogCoordinator.Instance, printer, server);
         }
-
-        #region Events
-        void NotificationMessageReceived(NotificationMessage msg)
-        {
-            if (msg.Notification == "ShowWebCam")
-            {
-                try
-                {
-                    var type = msg.Sender.GetType();
-
-                    IList items = (System.Collections.IList)msg.Sender;
-                    var collection = items.Cast<string>();
-                    ObservableCollection<string> uris = new ObservableCollection<string>(collection);
-
-                    WebCamWindow viewer = new WebCamWindow(uris);
-                    viewer.Owner = Application.Current.MainWindow;
-                    viewer.Show();
-                }
-                catch (Exception exc)
-                {
-                    logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-                }
-
-            }
-        }
-        #endregion
 
         #region Methods
         public void CloseTab()
@@ -72,7 +33,7 @@ namespace PrintCostCalculator3d.Views
 
         public async Task OnViewVisibleAsync()
         {
-            await _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
         #endregion
 

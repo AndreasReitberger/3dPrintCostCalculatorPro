@@ -11,243 +11,305 @@
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
              xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
+             xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+             xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
              
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="550" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance viewModels:SettingsRepetierServerViewModel}"
              >
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
         </Grid.RowDefinitions>
-        <StackPanel Margin="10" Grid.Row="0">
-            
-            <!-- Enable Logging-->
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=BugReport}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <CheckBox x:Name="ckbLogger" IsChecked="{Binding EnableLogging}" Style="{StaticResource DefaultCheckBox}"  Margin="10">
-                    <TextBlock Text="{x:Static localization:Strings.LabelEnableLoggingRepetierServerPro}" Margin="5" TextWrapping="Wrap"/>
-                </CheckBox>
-            </DockPanel>
-            
-            <!-- Secure Connection -->
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=Security}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.Warning_SecureConnection}" 
-                                            Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                    <Rectangle.Resources>
-                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
-                    </Rectangle.Resources>
-                </Rectangle>
-                <CheckBox x:Name="ckbIsSecure" IsChecked="{Binding EnableSecureConnection}" Style="{StaticResource DefaultCheckBox}"  Margin="10">
-                    <TextBlock Text="{x:Static localization:Strings.LabelEnableSecureConnectionRepetierServerPro}" Margin="5" TextWrapping="Wrap"/>
-                </CheckBox>
-            </DockPanel>
 
-            <!-- IP Address-->
+        <!-- Mandatory note -->
+        <GroupBox 
+            Style="{StaticResource WithoutHeaderGroupBox}"
+            >
             <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Domain}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Label Content="{x:Static localization:Strings.LabelRepetierServerAddressMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.RepetierServerProConnectionNote}" 
-                                            Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                    <Rectangle.Resources>
-                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
-                    </Rectangle.Resources>
-                </Rectangle>
-                <TextBox x:Name="tbIp" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.TooltipIPAdressRepetierOrFQDN}" Margin="10">
-                    <TextBox.Text>
-                        <Binding Path="Ip" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                <validators:RepetierServerConnectionStringValidator ValidatesOnTargetUpdated="True" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </TextBox.Text>
-                </TextBox>
+                <Image 
+                    Width="64"
+                    Height="64"
+                    Source="/Resources/Images/RepetierServer.png" 
+                    VerticalAlignment="Center" 
+                    DockPanel.Dock="Right"
+                    />
+                <TextBlock 
+                    Text="{x:Static localization:Strings.LegalNoteRepetierServerPro}"
+                    Style="{StaticResource AccentTextBlock}" 
+                    TextWrapping="WrapWithOverflow" 
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Center"
+                    Margin="10,5"
+                    />
             </DockPanel>
-            <!-- API Key -->
-            
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Key}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Label Content="{x:Static localization:Strings.LabelAPIKeyRepetierMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                <TextBox x:Name="tbApi" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.TooltipApiKeyRepetier}" Margin="10">
-                    <TextBox.Text>
-                        <Binding Path="API" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                <validators:RepetierApiKeyValidator ValidatesOnTargetUpdated="True" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </TextBox.Text>
-                </TextBox>
-            </DockPanel>
-            <!-- Printer Name -->
-            
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Printer3d}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Label Content="{x:Static localization:Strings.LabelPrinterNameMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                <Button Margin="10" VerticalAlignment="Top" Height="38"
-                        Command="{Binding LoadPrinterListCommand}" DockPanel.Dock="Right"
-                        >
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="False" />
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ElementName=tbIp, Path=(Validation.HasError)}" Value="False" />
-                                        <Condition Binding="{Binding ElementName=tbApi, Path=(Validation.HasError)}" Value="False" />
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="IsEnabled" Value="True" />
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+        </GroupBox>
+
+        <!-- Content -->
+        <TabControl
+            Grid.Row="1"
+            Style="{StaticResource DefaultTabControl}"
+            >
+            <TabItem
+                Header="{x:Static localization:Strings.General}"
+                >
+                <!--<ScrollViewer>-->
+                <StackPanel 
+                    Margin="10"
+                    >
+
+                    <!-- Enable Logging-->
+                    <DockPanel>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            Margin="10"
+                            >
                             <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
+                                <VisualBrush 
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:MaterialDesign Kind=BugReport}"
+                                    />
                             </Rectangle.OpacityMask>
                         </Rectangle>
-                        <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.LoadPrinterList}" TextAlignment="Center" Margin="10,5" />
-                    </Grid>
-                </Button>
-                <ComboBox x:Name="cbPrinters" 
-                          SelectedItem="{Binding SelectedPrinter}" 
-                          ItemsSource="{Binding Printers}" 
-                          DisplayMemberPath="Name"
-                          Height="38"  Margin="10">
-                    <!-- Mahapps 2.x -->
-                    <behaviors:Interaction.Triggers>
-                        <behaviors:EventTrigger EventName="SelectionChanged" >
-                            <behaviors:InvokeCommandAction 
-                                Command="{Binding SelectedPrinterChangedCommand}" 
-                                CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
-                        </behaviors:EventTrigger>
-                    </behaviors:Interaction.Triggers>
-                    <!-- Mahapps 1.6
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="SelectionChanged">
-                            <i:InvokeCommandAction Command="{Binding SelectedPrinterChangedCommand}" 
-                                                                       CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                    -->
-                </ComboBox>
-            </DockPanel>
-            <!-- Printer Name -->
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Select}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Label Content="{x:Static localization:Strings.LabelPrinterSlug}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                <TextBox x:Name="tbName" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.TooltipPrinterNameRepetier}" IsReadOnly="True" Margin="10">
-                    <TextBox.Text>
-                        <Binding Path="PrinterSlug" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </TextBox.Text>
-                </TextBox>
-            </DockPanel>
-            <TextBlock Text="{x:Static localization:Strings.NoteRepetierServerPrinterName}" TextWrapping="WrapWithOverflow" Style="{StaticResource AccentTextBlock}" Margin="10"/>
-            
-            <!-- Send Test File -->
-            
-            <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=File}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
-                <Label Content="{x:Static localization:Strings.SendTestFile}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                <Button Margin="10" VerticalAlignment="Top" Height="38"
-                        Command="{Binding SendTestFileCommand}" DockPanel.Dock="Right"
-                        >
-                    <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                            <Setter Property="IsEnabled" Value="False" />
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ElementName=tbIp, Path=(Validation.HasError)}" Value="False" />
-                                        <Condition Binding="{Binding ElementName=tbName, Path=(Validation.HasError)}" Value="False" />
-                                        <Condition Binding="{Binding ElementName=tbApi, Path=(Validation.HasError)}" Value="False" />
-                                        <Condition Binding="{Binding ElementName=tbFile, Path=(Validation.HasError)}" Value="False" />
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="IsEnabled" Value="True" />
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                        <CheckBox
+                            x:Name="ckbLogger"
+                            IsChecked="{Binding EnableLogging}"
+                            Style="{StaticResource DefaultCheckBox}" 
+                            Margin="10">
+                            <TextBlock 
+                                Text="{x:Static localization:Strings.LabelEnableLoggingRepetierServerPro}"
+                                Margin="5"
+                                TextWrapping="Wrap"
+                                />
+                        </CheckBox>
+                    </DockPanel>
+
+                    <!-- Secure Connection -->
+                    <DockPanel>
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            Margin="10"
+                            >
                             <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=UploadNetworkOutline}" />
+                                <VisualBrush
+                                    Stretch="Uniform"
+                                    Visual="{iconPacks:MaterialDesign Kind=Security}"
+                                    />
                             </Rectangle.OpacityMask>
                         </Rectangle>
-                        <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.SendTestFile}" TextAlignment="Center" Margin="10,5" />
-                    </Grid>
-                </Button>
-                <TextBox x:Name="tbFile" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.SelectGcodeFile}" 
-                         Style="{StaticResource BrowseFolderTextBox}"
-                         HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch"
-                         Controls:TextBoxHelper.ButtonCommand="{Binding BrowseFileCommand}"
-                         Margin="10"
-                         >
-                    <TextBox.Text>
-                        <Binding Path="testfile" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
-                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                            </Binding.ValidationRules>
-                        </Binding>
-                    </TextBox.Text>
-                </TextBox>
+                        <Rectangle
+                            DockPanel.Dock="Right"
+                            ToolTip="{x:Static localization:Strings.Warning_SecureConnection}" 
+                            Style="{StaticResource HelpImageRectangle}"
+                            Margin="10,5"
+                            >
+                            <Rectangle.Resources>
+                                <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
+                            </Rectangle.Resources>
+                        </Rectangle>
+                        <CheckBox
+                            x:Name="ckbIsSecure"
+                            IsChecked="{Binding EnableSecureConnection}"
+                            Style="{StaticResource DefaultCheckBox}"
+                            Margin="10"
+                            >
+                            <TextBlock
+                                Text="{x:Static localization:Strings.LabelEnableSecureConnectionRepetierServerPro}"
+                                Margin="5"
+                                TextWrapping="Wrap"
+                                />
+                        </CheckBox>
+                    </DockPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem
+                Header="{x:Static localization:Strings.Servers}"
+                >
+                <ScrollViewer>
+                    <StackPanel>
+                        <DockPanel 
+                            DockPanel.Dock="Top"
+                            >
+                            <!-- Delete Button -->
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top" 
+                                Height="38"
+                                Width="45"
+                                Command="{Binding DeleteSelectedServersCommand}" 
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                >
+                                <Button.Content>
+                                    <Rectangle 
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush 
+                                                    Stretch="Uniform" 
+                                                    Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                </Button.Content>
+                            </Button>
 
-            </DockPanel>
+                            <!-- Edit Button -->
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top"
+                                Height="38" 
+                                Width="45"
+                                Command="{Binding EditSelectedServerCommand}" 
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                >
+                                <Button.Content>
+                                    <Rectangle 
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=CircleEditOutline}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </Button.Content>
+                            </Button>
 
-            <GroupBox Style="{StaticResource WithoutHeaderGroupBox}">
-                <DockPanel>
-                    <Image Grid.Column="0" Grid.Row="0" Width="64" Height="64" Source="/Resources/Images/RepetierServer.png" VerticalAlignment="Center" DockPanel.Dock="Right"/>
-                    <TextBlock Text="{x:Static localization:Strings.LegalNoteRepetierServerPro}" Style="{StaticResource AccentTextBlock}" 
-                               TextWrapping="WrapWithOverflow" HorizontalAlignment="Left" VerticalAlignment="Center"
-                               Margin="10,5"
-                               />
-                </DockPanel>
-            </GroupBox>
-        </StackPanel>
+                            <!-- Add Button -->
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewServerCommand}"
+                                >
+                                <Button.Content>
+                                    <Rectangle 
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush 
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=Plus}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </Button.Content>
+                            </Button>
+
+                            <!-- Add Button (new window) -->
+                            <Button 
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewServerChildWindowCommand}"
+                                >
+                                <Button.Content>
+                                    <Rectangle 
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=OpenInNew}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </Button.Content>
+                            </Button>
+                            <Separator
+                                DockPanel.Dock="Right"                   
+                                Style="{StaticResource DefaultSeparator}"
+                                />
+                        </DockPanel>
+
+                        <CustomControls:MultiSelectListBox 
+                            x:Name="mslbServers"
+                            Margin="4"
+                            ItemsSource="{Binding Servers}" 
+                            SelectedItem="{Binding SelectedServer, UpdateSourceTrigger=PropertyChanged}" 
+                            SelectedItemsList="{Binding SelectedServersList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            SelectionMode="Multiple">
+                            <CustomControls:MultiSelectListBox.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.ContainerStyle>
+                                        <Style TargetType="{x:Type GroupItem}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate>
+                                                        <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
+                                                            <Expander.Header>
+                                                                <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                                            </Expander.Header>
+                                                            <ItemsPresenter />
+                                                        </Expander>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </GroupStyle.ContainerStyle>
+                                </GroupStyle>
+                            </CustomControls:MultiSelectListBox.GroupStyle>
+                            <CustomControls:MultiSelectListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <!--<templates:OctoPrintServerCardTemplate />-->
+                                    <templates:PrintServerInfoListTemplate />
+                                </DataTemplate>
+                            </CustomControls:MultiSelectListBox.ItemTemplate>
+                            <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                <Style TargetType="{x:Type ListBoxItem}">
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="6"/>
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                    <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                <Border Background="Transparent" BorderThickness="0">
+                                                    <Grid MinHeight="30">
+                                                        <ContentPresenter />
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                            <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                            <CustomControls:MultiSelectListBox.Template>
+                                <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                    <Border>
+                                        <ItemsPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </CustomControls:MultiSelectListBox.Template>
+                            <CustomControls:MultiSelectListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <!--<WrapPanel/>-->
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </CustomControls:MultiSelectListBox.ItemsPanel>
+                        </CustomControls:MultiSelectListBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
     </Grid>
 </UserControl>

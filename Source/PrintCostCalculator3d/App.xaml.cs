@@ -1,29 +1,41 @@
-﻿using PrintCostCalculator3d.Models.Settings;
+﻿using AndreasReitberger.Models.MaterialAdditions;
+using log4net;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Exporter;
+using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Properties;
+using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows;
-using System.Windows.Threading;
 using System.Windows.Markup;
-using System.Globalization;
-using log4net;
-using PrintCostCalculator3d.Resources.Localization;
+using System.Windows.Threading;
 
 namespace PrintCostCalculator3d
 {
     public partial class App
     {
-        // Single instance identifier
+        #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
-        readonly string SyncfusionKey = "NDY4ODAwQDMxMzkyZTMyMmUzMExtOXBKbCt3L2xKdDZaY3V0MWZlMFNhNlNWQktnWkpuMzEyMU94UmJYWTA9"; //"MzEwMTUwQDMxMzgyZTMyMmUzME96R045N2dmK2tzRHpQcWNGdDZNVHFybDN3TlpSQzlscmZrZkkwS2VsUjA9";
+        readonly string SyncfusionKey = "NTUwMDI0QDMxMzkyZTM0MmUzMGpZSHpmWmtyMUZFWGdjSmttZUlzQ0RycitFUzJ6SFAraXZVUzdvWHJnMzQ9";
+        
         Mutex _mutex;
         DispatcherTimer _dispatcherTimer;
+
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         readonly SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
+        bool _singleInstanceClose;
+        #endregion
 
+        #region Properties
         bool _isLicenseValid = false;
         public bool IsLicenseValid
         {
@@ -34,33 +46,26 @@ namespace PrintCostCalculator3d
                 _isLicenseValid = value;
             }
         }
+        #endregion
 
-        bool _singleInstanceClose;
-
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            base.OnStartup(e);
-        }
-
+        #region Constructor
         public App()
         {
             ShutdownMode = ShutdownMode.OnLastWindowClose;
         }
+        #endregion
 
-        void Application_Startup(object sender, StartupEventArgs e)
+        #region Methods
+
+        //async void Application_Startup(object sender, StartupEventArgs e)
+        async void Application_Startup(object sender, StartupEventArgs e)
         {
             try
             {
                 // Register Syncfusion license
                 Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionKey);
 
-                // Detect the current configuration
-                //Models.Settings.ConfigurationManager.Detect();
-
-                // Detect the current configuration
                 ConfigurationManager.Detect();
-
-                // Get assembly informations   
                 AssemblyManager.Load();
 
                 // Load application settings (profiles/Profiles/clients are loaded when needed)
@@ -74,35 +79,76 @@ namespace PrintCostCalculator3d
                     }
 
                     SettingsManager.Load();
-
-
-                    // Update settings (Default --> %AppData%\NETworkManager\Settings)
                     if (AssemblyManager.Current.Version > new Version(SettingsManager.Current.SettingsVersion))
-                        SettingsManager.Update(AssemblyManager.Current.Version, new Version(SettingsManager.Current.SettingsVersion));
+                    {
+                        SettingsManager.Update(
+                            AssemblyManager.Current.Version,
+                            new Version(SettingsManager.Current.SettingsVersion)
+                            );
+                    }
                 }
-                catch (InvalidOperationException)
+                catch (InvalidOperationException exc)
                 {
                     SettingsManager.InitDefault();
                     ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 }
-                if (SettingsManager.Current.MaterialTypes.Count == 0)
-                    SettingsManager.Current.MaterialTypes = GlobalStaticConfiguration.MaterialTypes;
 
-                if (SettingsManager.Current.ExporterExcel_Templates.Count == 0)
-                    SettingsManager.Current.ExporterExcel_Templates = GlobalStaticConfiguration.defaultTemplates;
-                // Load localization (requires settings to be loaded first)
-
-                var culture = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode).Culture;
-                if (SettingsManager.Current.General_OverwriteCurrencySymbol)
+                string dataPath = SettingsManager.Current.Database_PathData;
+                string database = string.Empty;
+                try
+                {
+                    database = DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Data);
+                    if (!File.Exists(database))
+                    {
+                        FileInfo fileInfo = new(database);
+                        if (!Directory.Exists(fileInfo.DirectoryName))
+                        {
+                            Directory.CreateDirectory(fileInfo.DirectoryName);
+                        }
+                    }
+                    DatabaseHandler.Instance = new DatabaseHandler(database);
+                    if (DatabaseHandler.Instance.IsInitialized)
+                    {
+                        logger.Info($"Database successfully initialized: {database}");
+                    }
+                    // Presets
+                    database = DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Presets);
+                    DatabasePresetsHandler.Instance = new DatabasePresetsHandler(database);
+                    if (DatabasePresetsHandler.Instance.IsInitialized)
+                    {
+                        logger.Info($"Presets database successfully initialized: {database}");
+                        //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    //var tables = DatabaseHandler.Instance.GetTableMappings(database);
+                    //var attributes = tables.FirstOrDefault(mapping => mapping.TableName == "calculationattributes");
+                    //await DatabaseHandler.Instance.ClearTableAsync(attributes);
+                    //await DatabaseHandler.Instance.TryDropTableAsync(attributes);
+                    logger.Error($"Database failed to initialize: {dataPath}\nException: {ex.Message}");
+                }
+                // Load localization (requires settings to be loaded first)               
+                string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                bool overwriteCurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+                
+                CultureInfo culture = LocalizationManager.GetInstance(cultureCode).Culture;
+                if (overwriteCurrencySymbol)
                 {
                     culture = new CultureInfo(culture.Name, true);
-                    culture.NumberFormat.CurrencySymbol = SettingsManager.Current.General_CurrencySymbol;
-                    string overwriteCultureCode = SettingsManager.Current.General_OverwriteCultureCode;
-                    var temp = CultureInfo
+                    culture.NumberFormat.CurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_CurrencySymbol, GlobalStaticConfiguration.DefaultCurrencySymbol);
+                    
+                    string overwriteCultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                    CultureInfo temp = CultureInfo
                                 .GetCultures(CultureTypes.AllCultures)
                                 .Where(c => !c.IsNeutralCulture && c.Name == overwriteCultureCode).FirstOrDefault();
-                    if (SettingsManager.Current.General_OverwriteNumberFormats)
+                    
+                    bool overwriteNumberFormats = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteNumberFormats, false);
+                    if (overwriteNumberFormats)
+                    {
                         culture.NumberFormat = temp.NumberFormat;
+                    }
                     if (temp != null && !string.IsNullOrEmpty(overwriteCultureCode))
                     {
                         FrameworkElement.LanguageProperty.OverrideMetadata(
@@ -119,49 +165,48 @@ namespace PrintCostCalculator3d
                             XmlLanguage.GetLanguage(
                             culture.IetfLanguageTag)));
                     }
-
                 }
                 else
+                {
                     FrameworkElement.LanguageProperty.OverrideMetadata(
                         typeof(FrameworkElement),
                         new FrameworkPropertyMetadata(
                             XmlLanguage.GetLanguage(
                             culture.IetfLanguageTag)));
-
-                //WpfFramework.Resources.Localization.Strings.Culture = LocalizationManager.Culture;
-
+                }
+                
                 Strings.Culture = culture;
                 Thread.CurrentThread.CurrentCulture = culture;
                 Thread.CurrentThread.CurrentUICulture = culture;
+                
                 // Create mutex
                 _mutex = new Mutex(true, "{" + GUID + "}");
-                var mutexIsAcquired = _mutex.WaitOne(TimeSpan.Zero, true);
-
-                // Release mutex
+                bool mutexIsAcquired = _mutex.WaitOne(TimeSpan.Zero, true);
                 if (mutexIsAcquired)
-                    _mutex.ReleaseMutex();
-
-                if (SettingsManager.Current.Window_MultipleInstances || mutexIsAcquired)
                 {
-                    if (SettingsManager.Current.General_BackgroundJobInterval != 0)
+                    _mutex.ReleaseMutex();
+                }
+
+                bool multipleInstances = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MultipleInstances, false);
+                if (multipleInstances || mutexIsAcquired)
+                {
+                    int backgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_BackgroundJobInterval, 0);
+                    if (backgroundJobInterval != 0)
                     {
                         _dispatcherTimer = new DispatcherTimer
                         {
-                            Interval = TimeSpan.FromMinutes(SettingsManager.Current.General_BackgroundJobInterval)
+                            Interval = TimeSpan.FromMinutes(backgroundJobInterval)
                         };
 
                         _dispatcherTimer.Tick += DispatcherTimer_Tick;
-
                         _dispatcherTimer.Start();
                     }
-
-                    StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
+                    StartupUri = new Uri($"{nameof(MainWindow)}.xaml", UriKind.Relative);
                 }
                 else
                 {
                     // Bring the already running application into the foreground
                     SingleInstance.PostMessage((IntPtr)SingleInstance.HWND_BROADCAST, SingleInstance.WM_SHOWME, IntPtr.Zero, IntPtr.Zero);
-
                     _singleInstanceClose = true;
                     Shutdown();
                 }
@@ -176,24 +221,12 @@ namespace PrintCostCalculator3d
         {
             Save();
         }
-
-        protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
-        {
-            base.OnSessionEnding(e);
-
-            e.Cancel = true;
-
-            Shutdown();
-        }
-
         void Application_Exit(object sender, ExitEventArgs e)
         {
             // Save settings, when the application is normally closed
             if (_singleInstanceClose)
                 return;
-
             _dispatcherTimer?.Stop();
-
             Save();
         }
 
@@ -201,15 +234,30 @@ namespace PrintCostCalculator3d
         {
             // Save local settings (custom settings path in AppData/Local)
             Settings.Default.Save();
-
-            if (SettingsManager.Current.SettingsChanged) // This will also create the "Settings" folder, if it does not exist
+            /*
+            if (SettingsManager.Current.SettingsChanged)
                 SettingsManager.Save();
-
+            */
             if (CredentialManager.CredentialsChanged)
                 CredentialManager.Save();
 
             if (LicenseManager.LicensesChanged)
                 LicenseManager.Save();
         }
+        #endregion
+
+        #region Overrides
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+        }
+
+        protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+        {
+            base.OnSessionEnding(e);
+            e.Cancel = true;
+            Shutdown();
+        }
+        #endregion
     }
 }

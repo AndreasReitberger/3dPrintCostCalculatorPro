@@ -12,6 +12,8 @@ using System.Threading;
 using System.Windows.Threading;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Enums;
 
 namespace PrintCostCalculator3d.Models
 {
@@ -22,8 +24,7 @@ namespace PrintCostCalculator3d.Models
     public class LogWatcher
     {
         string logContent;
-        
-        MemoryAppenderWithEvents memoryAppender;
+        readonly MemoryAppenderWithEvents memoryAppender;
 
         /// <summary>
         /// Represents the method that will handle new logevents
@@ -33,10 +34,7 @@ namespace PrintCostCalculator3d.Models
         /// <summary>
         /// Gets the content of the logentry.
         /// </summary>
-        public string LogContent
-        {
-            get { return logContent; }
-        }
+        public string LogContent => logContent;
 
         /// <summary>
         /// Standard Constructor
@@ -120,12 +118,12 @@ namespace PrintCostCalculator3d.Models
         #endregion
 
         #region Variables
-        LogWatcher logWatcher = new();
+        readonly LogWatcher logWatcher = new();
         //ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        public virtual Dispatcher DispatcherObject 
-        { 
-            get; 
-            protected set; 
+        public virtual Dispatcher DispatcherObject
+        {
+            get;
+            protected set;
         }
 
         static Logger _instance;
@@ -198,7 +196,7 @@ namespace PrintCostCalculator3d.Models
         #region Methods
         void LogWatcher_Updated(object sender, EventArgs e)
         {
-            if (!SettingsManager.Current.EventLogger_EnableLogging)
+            if (!DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_EnableLogging, true))
             {
                 return;
             }
@@ -223,6 +221,14 @@ namespace PrintCostCalculator3d.Models
                 "error" => Strings.Error,
                 _ => log[1],
             };
+
+#if DEBUG
+            if(tempEvent.Category == Strings.Error)
+            {
+
+            }
+#endif
+            int maxLogs = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
             if (DispatcherObject.Thread != Thread.CurrentThread)
             {
                 DispatcherObject.Invoke(new Action(() => Events.Add(tempEvent)));
@@ -230,7 +236,7 @@ namespace PrintCostCalculator3d.Models
                 {
                     DispatcherObject.Invoke(new Action(() => WriteEventToFile(tempEvent)));
                 }
-                if (Events.Count >= SettingsManager.Current.EventLogger_AmountSavedLogs)
+                if (Events.Count >= maxLogs)
                 {
                     DispatcherObject.Invoke(new Action(() => Events.RemoveAt(0)));
                 }
@@ -242,7 +248,7 @@ namespace PrintCostCalculator3d.Models
                 {
                     WriteEventToFile(tempEvent);
                 }
-                if (Events.Count >= SettingsManager.Current.EventLogger_AmountSavedLogs)
+                if (Events.Count >= maxLogs)
                 {
                     Events.RemoveAt(0);
                 }

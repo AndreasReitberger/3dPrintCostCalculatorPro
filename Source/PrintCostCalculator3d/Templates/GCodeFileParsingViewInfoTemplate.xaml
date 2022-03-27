@@ -15,11 +15,11 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="50" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition  />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition />
         </Grid.RowDefinitions>
         <!-- Icon -->
         <Rectangle Grid.Column="0" Margin="10" Style="{StaticResource RectangleItemTemplate}">

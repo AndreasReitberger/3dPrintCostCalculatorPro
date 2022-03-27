@@ -35,7 +35,7 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition />
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
@@ -48,7 +48,7 @@
                                       Padding="0"
                                       Background="{DynamicResource MahApps.Brushes.Gray10}">
                                 <MenuItem.Icon>
-                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                    <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DotsVertical}" />
                                         </Rectangle.OpacityMask>
@@ -62,7 +62,7 @@
                                           
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CircleEditOutline}" />
                                             </Rectangle.OpacityMask>
@@ -77,7 +77,7 @@
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentDuplicate}" />
                                             </Rectangle.OpacityMask>
@@ -92,7 +92,7 @@
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                             </Rectangle.OpacityMask>
@@ -101,13 +101,15 @@
                                 </MenuItem>
 
                                 <!-- Refresh -->
-                                <MenuItem Header="{x:Static localization:Strings.Refresh}" Style="{StaticResource MahApps.Styles.MenuItem}"
+                                <MenuItem
+                                    Header="{x:Static localization:Strings.Refresh}"
+                                    Style="{StaticResource MahApps.Styles.MenuItem}"
                                   Command="{Binding DataContext.RefreshServerCommand, 
                                                     RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
                                             </Rectangle.OpacityMask>
@@ -122,7 +124,7 @@
                                   CommandParameter="{Binding }" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=GoogleChrome}" />
                                             </Rectangle.OpacityMask>

@@ -1,10 +1,23 @@
-﻿using PrintCostCalculator3d.Models.Settings;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
     public class SettingsUpdateViewModel : ViewModelBase
     {
+        #region Variables
+        readonly IDialogCoordinator _dialogCoordinator;
+        #endregion
+
         #region Properties
         bool _checkForUpdatesAtStartup;
         public bool CheckForUpdatesAtStartup
@@ -14,10 +27,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _checkForUpdatesAtStartup)
                     return;
-
                 if (!IsLoading)
-                    SettingsManager.Current.Update_CheckForUpdatesAtStartup = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, value);
+                }
                 _checkForUpdatesAtStartup = value;
                 OnPropertyChanged();
             }
@@ -33,8 +46,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Update_UseNewUpdater = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_UseNewUpdater, value);
+                }
                 _useNewUpdater = value;
                 OnPropertyChanged();
             }
@@ -50,8 +64,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Update_IncludeBetaVersions = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
+                }
                 _includeAlphaVersions = value;
                 OnPropertyChanged();
             }
@@ -67,8 +82,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Update_IncludeBetaVersions = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
+                }
                 _includeBetaVersions = value;
                 OnPropertyChanged();
             }
@@ -76,19 +92,83 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor, LoadSettings
-        public SettingsUpdateViewModel()
+        public SettingsUpdateViewModel(IDialogCoordinator dialogCoordinator)
         {
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
+            _dialogCoordinator = dialogCoordinator; 
+        }
+        #endregion
+
+        #region Commands
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Update_CheckForUpdatesAtStartup,
+                        ApplicationSettingsKey.Update_UseNewUpdater,
+                        ApplicationSettingsKey.Update_IncludeAlphaVersions,
+                        ApplicationSettingsKey.Update_IncludeBetaVersions,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            CheckForUpdatesAtStartup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, true);
+                            UseNewUpdater = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
+                            IncludeAlphaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
+                            IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
+
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
 
-        void LoadSettings()
+        #endregion
+
+        #endregion
+
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
         {
-            CheckForUpdatesAtStartup = SettingsManager.Current.Update_CheckForUpdatesAtStartup;
-            UseNewUpdater = SettingsManager.Current.Update_UseNewUpdater;
-            IncludeAlphaVersions = SettingsManager.Current.Update_IncludeAlphaVersions;
-            IncludeBetaVersions = SettingsManager.Current.Update_IncludeBetaVersions;
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+
+        public void OnViewHide()
+        {
+
         }
         #endregion
     }

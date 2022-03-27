@@ -60,10 +60,15 @@
                         SnapsToDevicePixels="True" Margin="0"
                         LastChildFill="False"
                         >
-                        <ContentPresenter x:Name="PART_HeaderContent" Margin="{TemplateBinding Padding}" ContentSource="Header" 
-                                          VerticalAlignment="Center" HorizontalAlignment="Center" TextBlock.FontSize="14" 
-                                          TextBlock.FontFamily="{StaticResource MahApps.Fonts.Family.Header}" 
-                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        <ContentPresenter 
+                            x:Name="PART_HeaderContent" 
+                            Margin="{TemplateBinding Padding}"
+                            ContentSource="Header" 
+                            VerticalAlignment="Center" 
+                            HorizontalAlignment="Center" 
+                            TextBlock.FontSize="12" 
+                            TextBlock.FontFamily="{StaticResource MahApps.Fonts.Family.Header}" 
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </DockPanel>
                     <!--
                     <Grid x:Name="PART_Grid" Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Margin="0">

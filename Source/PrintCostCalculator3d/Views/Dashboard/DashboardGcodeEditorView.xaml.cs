@@ -1,6 +1,4 @@
-﻿using GalaSoft.MvvmLight.Messaging;
-using log4net;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.ViewModels.Dashboard;
 using System.Threading.Tasks;
@@ -16,7 +14,6 @@ namespace PrintCostCalculator3d.Views.Dashboard
 
         #region ViewModel
         readonly DashboardGcodeEditorViewModel _viewModel;
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         public DashboardTabContentType TabContentType { get; set; }
         #endregion
 
@@ -25,9 +22,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
             InitializeComponent();
             TabContentType = Name;
 
-            DataContext = _viewModel = new DashboardGcodeEditorViewModel(DialogCoordinator.Instance, Name);
-
-            //Messenger.Default.Register<NotificationMessage>(this, NotificationMessageReceived);
+            DataContext = _viewModel = new(DialogCoordinator.Instance, Name);
         }
 
         #region Methods
@@ -40,9 +35,9 @@ namespace PrintCostCalculator3d.Views.Dashboard
             _viewModel.OnViewHide();
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
         #endregion
     }

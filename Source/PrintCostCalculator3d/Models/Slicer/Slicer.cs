@@ -4,11 +4,13 @@ using System.Collections.Generic;
 
 namespace PrintCostCalculator3d.Models.Slicer
 {
+
+    /*
     public class SlicerActions
     {
         //https://manual.slic3r.org/advanced/command-line
         #region Properties
-        public static List<SlicerActions> Commands = new List<SlicerActions>()
+        public static List<SlicerActions> Commands = new()
         {
             // slic3r [ ACTION ] [ OPTIONS ] [ model1.stl model2.stl ... ]
             new SlicerActions() { Slicers = new SlicerName[] { SlicerName.Slic3r, SlicerName.PrusaSlicer}, Action = "-help" },
@@ -36,10 +38,13 @@ namespace PrintCostCalculator3d.Models.Slicer
     public SlicerActions() { }
         #endregion
     }
+    */
+
+    [Obsolete("Replaced by 'Slicer3d' class")]
     public class Slicer
     {
         #region Static 
-        public static List<Slicer> SupportedSlicers = new List<Slicer>()
+        public static List<Slicer> SupportedSlicers = new()
         {
             new Slicer() { SlicerName = SlicerName.Slic3r },
             new Slicer() { SlicerName = SlicerName.PrusaSlicer },
@@ -89,6 +94,7 @@ namespace PrintCostCalculator3d.Models.Slicer
         #endregion
     }
 
+    [Obsolete("Replaced by 'Slicer' enum")]
     public enum SlicerName
     {
         [LocalizedDescription("Unknown", typeof(Strings))]

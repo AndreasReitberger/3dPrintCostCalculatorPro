@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using PrintCostCalculator3d.Resources.Localization;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Controls;
-using PrintCostCalculator3d.Resources.Localization;
 
 namespace PrintCostCalculator3d.Validators
 {

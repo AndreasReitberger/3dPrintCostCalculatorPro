@@ -18,7 +18,7 @@
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:RepetierServerProControlPanelViewModel}"
+             d:DataContext="{d:DesignInstance viewModels:RepetierControlPanelViewModel}"
              >
     <UserControl.Resources>
         <Converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -49,21 +49,13 @@
                     PassEventArgsToCommand="True" />
             </behaviors:EventTrigger>
         </behaviors:Interaction.Triggers>
-        <!-- Mahapps 1.6
-        <i:Interaction.Triggers>
-            <i:EventTrigger EventName="Drop">
-                <cmd:EventToCommand Command="{Binding OnDropFilesCommand}" PassEventArgsToCommand="True"/>
-            </i:EventTrigger>
-        </i:Interaction.Triggers>
-        -->
-        <DockPanel Grid.Row="1" Visibility="Visible">
-            <!-- Headline -->
-            <DockPanel DockPanel.Dock="Top">
 
-            </DockPanel>
+        <DockPanel>
+            <!-- Headline -->
             <TextBlock Text="{x:Static localization:Strings.YourRepetierServerDashboard}" 
                     Style="{StaticResource HeaderTextBlock}" HorizontalAlignment="Center" 
                     Margin="10" Grid.Row="0" DockPanel.Dock="Top"/>
+            
             <!-- Control Panel -->
             <DockPanel DockPanel.Dock="Top">
                 <DockPanel.Style>
@@ -119,9 +111,9 @@
                                             <Grid Margin="5,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=Settings}" />
                                                     </Rectangle.OpacityMask>
@@ -165,9 +157,9 @@
                                             <Grid Margin="5,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=MaterialDesign}" />
                                                     </Rectangle.OpacityMask>
@@ -227,9 +219,9 @@
                                             <Grid Margin="5,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=Settings}" />
                                                     </Rectangle.OpacityMask>
@@ -281,9 +273,9 @@
                                             <Grid Margin="5,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=Settings}" />
                                                     </Rectangle.OpacityMask>
@@ -334,9 +326,9 @@
                                             <Grid Margin="5,0">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Fan}" />
                                                     </Rectangle.OpacityMask>
@@ -354,7 +346,7 @@
                             </Grid>
 
                         </MenuItem>
-                        <!-- Messages -->
+                        <!-- Messages 
                         <MenuItem Margin="5,0" MinWidth="100">
                             <MenuItem.Icon>
                                 <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
@@ -373,7 +365,7 @@
                                     <ScrollViewer>
                                         <Grid>
                                             <Grid.RowDefinitions>
-                                                <RowDefinition Height="*"/>
+                                                <RowDefinition />
                                             </Grid.RowDefinitions>
                                             <StackPanel Grid.Row="0"
                                                     Visibility="{Binding HasMessages, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
@@ -430,7 +422,6 @@
                                                             </Setter>
                                                         </Style>
                                                     </CustomControls:MultiSelectListBox.ItemContainerStyle>
-                                                    <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
                                                     <CustomControls:MultiSelectListBox.Template>
                                                         <ControlTemplate TargetType="{x:Type ItemsControl}">
                                                             <Border>
@@ -450,7 +441,8 @@
                                 </StackPanel>
                             </Grid>
 
-                        </MenuItem>
+                        </MenuItem>-->
+                        
                         <!-- Misc -->
                         <MenuItem Margin="5,0" MinWidth="90">
                             <MenuItem.Icon>
@@ -507,10 +499,11 @@
                 <!-- Fill -->
                 <Label />
             </DockPanel>
+            
             <!-- Main Content -->
             <Grid DockPanel.Dock="Top">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition  />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition MinWidth="{x:Static local:GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed}" 
                                       Width="{Binding ProfileWidth, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" 
@@ -518,23 +511,30 @@
                 </Grid.ColumnDefinitions>
                 
                 <!-- Content -->
-                <TabControl Grid.Column="0" Style="{StaticResource DefaultTabControl}">
+                <TabControl 
+                    Style="{StaticResource DefaultTabControl}"
+                    >
                     <!-- Files -->
                     <TabItem Header="{x:Static localization:Strings.Files}">
                         <DockPanel>
                             <DockPanel DockPanel.Dock="Top">
                                 <!-- Delete Button -->
-                                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                Command="{Binding DeleteSelectedModelsCommand}" 
-                                HorizontalAlignment="Right" DockPanel.Dock="Right"
-                                >
+                                <Button 
+                                    Margin="5" 
+                                    VerticalAlignment="Top" 
+                                    Height="38"
+                                    Width="45"
+                                    Command="{Binding DeleteSelectedModelsCommand}" 
+                                    HorizontalAlignment="Right" 
+                                    DockPanel.Dock="Right"
+                                    >
                                     <Button.Content>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition  />
                                             </Grid.ColumnDefinitions>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                                 </Rectangle.OpacityMask>
@@ -557,16 +557,21 @@
                                     </Button.Style>
                                 </Button>
                                 <!-- Add Button -->
-                                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                    Style="{StaticResource ImageButton}" Command="{Binding OpenAndSendGcodeFileCommand}"
+                                <Button 
+                                    Margin="5" 
+                                    VerticalAlignment="Top" 
+                                    Height="38" Width="45" 
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}" 
+                                    Command="{Binding OpenAndSendGcodeFileCommand}"
                                     >
                                     <Button.Content>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition  />
                                             </Grid.ColumnDefinitions>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Plus}" />
                                                 </Rectangle.OpacityMask>
@@ -574,17 +579,23 @@
                                         </Grid>
                                     </Button.Content>
                                 </Button>
-                                <!-- Add Button -->
-                                <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                    Style="{StaticResource ImageButton}" Command="{Binding RefreshModelListCommand}"
+                                <!-- Refresh Button -->
+                                <Button
+                                    Margin="5" 
+                                    VerticalAlignment="Top" 
+                                    Height="38" 
+                                    Width="45"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}" 
+                                    Command="{Binding RefreshModelListCommand}"
                                     >
                                     <Button.Content>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition  />
                                             </Grid.ColumnDefinitions>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
                                                 </Rectangle.OpacityMask>
@@ -681,7 +692,7 @@
                                         >
                                         <!-- File Name -->
                                         <DockPanel>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=File}" />
                                                 </Rectangle.OpacityMask>
@@ -690,7 +701,7 @@
                                         </DockPanel>
                                         <!-- Layer -->
                                         <DockPanel>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Layers}" />
                                                 </Rectangle.OpacityMask>
@@ -706,7 +717,7 @@
                                         </DockPanel>
                                         <!-- Duration -->
                                         <DockPanel>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Clock}" />
                                                 </Rectangle.OpacityMask>
@@ -715,7 +726,7 @@
                                         </DockPanel>
                                         <!-- Progress Bar -->
                                         <DockPanel>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ProgressClock}" />
                                                 </Rectangle.OpacityMask>
@@ -771,7 +782,7 @@
                                     >
                                     <StackPanel Grid.Row="0">
                                         <DockPanel>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Webcam}" />
                                                 </Rectangle.OpacityMask>
@@ -789,9 +800,9 @@
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition  />
                                                     </Grid.ColumnDefinitions>
-                                                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                         <Rectangle.OpacityMask>
                                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Webcam}" />
                                                         </Rectangle.OpacityMask>
@@ -815,7 +826,7 @@
                                     <DockPanel>
      
                                         <DockPanel  DockPanel.Dock="Top">
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Web}" />
                                                 </Rectangle.OpacityMask>
@@ -832,7 +843,7 @@
                                         </DockPanel>
 
                                         <DockPanel  DockPanel.Dock="Top">
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Counter}" />
                                                 </Rectangle.OpacityMask>
@@ -860,5 +871,11 @@
                 </Expander>
             </Grid>
         </DockPanel>
+
+        <Controls:ProgressRing 
+            Height="64" 
+            Width="64" 
+            IsActive="{Binding IsBusy}"
+            />
     </Grid>
 </UserControl>

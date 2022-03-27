@@ -1,29 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Serialization;
-using AndreasReitberger;
+﻿using AndreasReitberger;
 using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
 using AndreasReitberger.Models.CalculationAdditions;
 using AndreasReitberger.Models.MaterialAdditions;
+using AndreasReitberger.Models.SlicerAdditions;
 using AndreasReitberger.Models.WorkstepAdditions;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models._3dprinting;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Slicer;
-using PrintCostCalculator3d.Resources.Localization;
-
-//ADDITIONAL
-using PrintCostCalculator3d.Utilities;
+using System;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -74,6 +66,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region EULA
+        /*
         bool _showEULAOnStartup = true;
         public bool ShowEULAOnStartup
         {
@@ -87,6 +80,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
+        
         bool _agreedEULA = false;
         public bool AgreedEULA
         {
@@ -114,13 +108,13 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
-
+        */
         #endregion
 
         #region Dashboard
 
         #region Tabs
-        ObservableCollection<DashboardTabContentType> _tabs = new ObservableCollection<DashboardTabContentType>();
+        ObservableCollection<DashboardTabContentType> _tabs = new();
         public ObservableCollection<DashboardTabContentType> Tabs
         {
             get => _tabs;
@@ -380,7 +374,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new ObservableCollection<OctoPrintServer>();
+        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
         public ObservableCollection<OctoPrintServer> OctoPrintServers
         {
             get => _octoPrintServers;
@@ -667,7 +661,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<RepetierServerPro> _repetierServerProServers = new ObservableCollection<RepetierServerPro>();
+        ObservableCollection<RepetierServerPro> _repetierServerProServers = new();
         public ObservableCollection<RepetierServerPro> RepetierServerProServers
         {
             get => _repetierServerProServers;
@@ -854,8 +848,9 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Slicer
-        ObservableCollection<Models.Slicer.Slicer> _slicers = new ObservableCollection<Models.Slicer.Slicer>();
-        public ObservableCollection<Models.Slicer.Slicer> Slicers
+        ObservableCollection<Slicer.Slicer> _slicers = new();
+        [Obsolete("Replaced by 'Slicer3d' class")]
+        public ObservableCollection<Slicer.Slicer> Slicers
         {
             get => _slicers;
             set
@@ -868,9 +863,25 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
+
+        ObservableCollection<Slicer3d> _slicer_Slicers = new();
+        public ObservableCollection<Slicer3d> Slicer_Slicers
+        {
+            get => _slicer_Slicers;
+            set
+            {
+                if (value == _slicer_Slicers)
+                    return;
+
+                _slicer_Slicers = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
         
-        Models.Slicer.Slicer _slicerLastUsed;
-        public Models.Slicer.Slicer Slicer_LastUsed
+        Slicer.Slicer _slicerLastUsed;
+        [Obsolete("Replaced by 'Slicer3d' class")]
+        public Slicer.Slicer Slicer_LastUsed
         {
             get => _slicerLastUsed;
             set
@@ -883,8 +894,24 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
+
+        Slicer3d _slicerActiveSlicer;
+        public Slicer3d Slicer_ActiveSlicer
+        {
+            get => _slicerActiveSlicer;
+            set
+            {
+                if (value == _slicerActiveSlicer)
+                    return;
+
+                _slicerActiveSlicer = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
         
-        ObservableCollection<SlicerCommand> _slicerCommands = new ObservableCollection<SlicerCommand>();
+        ObservableCollection<SlicerCommand> _slicerCommands = new();
+        [Obsolete("Replaced by 'Slicer3dCommand' class")]
         public ObservableCollection<SlicerCommand> SlicerCommands
         {
             get => _slicerCommands;
@@ -898,6 +925,21 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
+        
+        ObservableCollection<Slicer3dCommand> _slicer_Commands = new();
+        public ObservableCollection<Slicer3dCommand> Slicer_Commands
+        {
+            get => _slicer_Commands;
+            set
+            {
+                if (value == _slicer_Commands)
+                    return;
+
+                _slicer_Commands = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
 
         #endregion
 
@@ -906,7 +948,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #region Printing3dLibrary
 
         #region Printers
-        ObservableCollection<Printer3d> _printers = new ObservableCollection<Printer3d>();
+        ObservableCollection<Printer3d> _printers = new();
         public ObservableCollection<Printer3d> Printers
         {
             get => _printers;
@@ -924,7 +966,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Materials
 
-        ObservableCollection<Material3d> _materials = new ObservableCollection<Material3d>();
+        ObservableCollection<Material3d> _materials = new();
         public ObservableCollection<Material3d> PrinterMaterials
         {
             get => _materials;
@@ -939,7 +981,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<Material3dType> _materialTypes = new ObservableCollection<Material3dType>();
+        ObservableCollection<Material3dType> _materialTypes = new();
         public ObservableCollection<Material3dType> MaterialTypes
         {
             get => _materialTypes;
@@ -958,7 +1000,7 @@ namespace PrintCostCalculator3d.Models.Settings
         
         #region HourlyMachineRates
 
-        ObservableCollection<HourlyMachineRate> _hourlyMachineRates = new ObservableCollection<HourlyMachineRate>();
+        ObservableCollection<HourlyMachineRate> _hourlyMachineRates = new();
         public ObservableCollection<HourlyMachineRate> HourlyMachineRates
         {
             get => _hourlyMachineRates;
@@ -976,7 +1018,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Worksteps
-        ObservableCollection<Workstep> _worksteps = new ObservableCollection<Workstep>();
+        ObservableCollection<Workstep> _worksteps = new();
         public ObservableCollection<Workstep> Worksteps
         {
             get => _worksteps;
@@ -991,7 +1033,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         
-        ObservableCollection<WorkstepCategory> _workstepCategories = new ObservableCollection<WorkstepCategory>();
+        ObservableCollection<WorkstepCategory> _workstepCategories = new();
         public ObservableCollection<WorkstepCategory> WorkstepCategories
         {
             get => _workstepCategories;
@@ -1010,7 +1052,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Suppliers and Manufacturers
 
-        ObservableCollection<Manufacturer> _manufacturers = new ObservableCollection<Manufacturer>();
+        ObservableCollection<Manufacturer> _manufacturers = new();
         public ObservableCollection<Manufacturer> Manufacturers
         {
             get => _manufacturers;
@@ -1025,7 +1067,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<Supplier> _suppliers = new ObservableCollection<Supplier>();
+        ObservableCollection<Supplier> _suppliers = new();
         public ObservableCollection<Supplier> Suppliers
         {
             get => _suppliers;
@@ -1043,7 +1085,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region CustomAttributes
-        ObservableCollection<string> _materialAttributes = new ObservableCollection<string>();
+        ObservableCollection<string> _materialAttributes = new();
         public ObservableCollection<string> MaterialAttributes
         {
             get => _materialAttributes;
@@ -1060,7 +1102,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Defaults
-        ObservableCollection<Printer3d> _calculation_DefaultPrintersLib = new ObservableCollection<Printer3d>();
+        ObservableCollection<Printer3d> _calculation_DefaultPrintersLib = new();
         public ObservableCollection<Printer3d> Calculation_DefaultPrintersLib
         {
             get => _calculation_DefaultPrintersLib;
@@ -1075,7 +1117,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<Material3d> _calculation_DefaultMaterialsLib = new ObservableCollection<Material3d>();
+        ObservableCollection<Material3d> _calculation_DefaultMaterialsLib = new();
         public ObservableCollection<Material3d> Calculation_DefaultMaterialsLib
         {
             get => _calculation_DefaultMaterialsLib;
@@ -1090,7 +1132,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<Workstep> _calculation_DefaultWorkstepsLib = new ObservableCollection<Workstep>();
+        ObservableCollection<Workstep> _calculation_DefaultWorkstepsLib = new();
         public ObservableCollection<Workstep> Calculation_DefaultWorkstepsLib
         {
             get => _calculation_DefaultWorkstepsLib;
@@ -1110,7 +1152,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region 3dPrinting DELETE COLLECTIONS LATER
-
+        /*
         ObservableCollection<MachineHourRate> _machineHourRateCalculations = new ObservableCollection<MachineHourRate>();
         public ObservableCollection<MachineHourRate> MachineHourRateCalculations
         {
@@ -1125,7 +1167,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
-        
+        */
         double _energyCosts = 0.25f;
         public double EnergyCosts
         {
@@ -1233,6 +1275,21 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Calculation
+        bool _Calculation_ListViewItemTemplate = true;
+        public bool Calculation_ListViewItemTemplate
+        {
+            get => _Calculation_ListViewItemTemplate;
+            set
+            {
+                if (_Calculation_ListViewItemTemplate != value)
+                {
+                    _Calculation_ListViewItemTemplate = value;
+                    OnPropertyChanged();
+                    SettingsChanged = true;
+                }
+            }
+        }
+
         bool _Calculation_ApplyCustomAdditions = false;
         public bool Calculation_ApplyCustomAdditions
         {
@@ -1367,6 +1424,21 @@ namespace PrintCostCalculator3d.Models.Settings
                 }
             }
         }
+           
+        bool _calculation_ApplyCustomer = false;
+        public bool Calculation_ApplyCustomer
+        {
+            get => _calculation_ApplyCustomer;
+            set
+            {
+                if (_calculation_ApplyCustomer != value)
+                {
+                    _calculation_ApplyCustomer = value;
+                    OnPropertyChanged();
+                    SettingsChanged = true;
+                }
+            }
+        }
             
         public bool Calculation_ShowGcodeInfos
         {
@@ -1413,7 +1485,7 @@ namespace PrintCostCalculator3d.Models.Settings
         }
         bool _Calculation_UseVolumeForCalculation = GlobalStaticConfiguration.CalculationView_UseVolumeForCalculation;
 
-        ObservableCollection<CustomAddition> _Calculation_CustomAdditions = new ObservableCollection<CustomAddition>();
+        ObservableCollection<CustomAddition> _Calculation_CustomAdditions = new();
         public ObservableCollection<CustomAddition> Calculation_CustomAdditions
         {
             get => _Calculation_CustomAdditions;
@@ -1988,7 +2060,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = new ObservableCollection<ApplicationViewInfo>();
+        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = new();
         public ObservableCollection<ApplicationViewInfo> General_ApplicationList
         {
             get => _general_ApplicationList;
@@ -2003,23 +2075,6 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        //SvnRepositiories
-        ObservableCollection<object> _repos = new ObservableCollection<object>();
-        public ObservableCollection<object> Repos
-        {
-            get => _repos;
-            set
-            {
-                if (value == _repos)
-                    return;
-
-                _repos = value;
-                OnPropertyChanged();
-                SettingsChanged = true;
-            }
-        }
-
-        // Window
         bool _window_ConfirmClose;
         public bool Window_ConfirmClose
         {
@@ -2257,8 +2312,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Exporters
-        ObservableCollection<ExporterTemplate> _exporterTemplates = new ObservableCollection<ExporterTemplate>();
-        //ObservableCollection<ExporterTemplate> _exporterTemplates = GlobalStaticConfiguration.defaultTemplates;
+        ObservableCollection<ExporterTemplate> _exporterTemplates = new();
         public ObservableCollection<ExporterTemplate> ExporterExcel_Templates
         {
             get => _exporterTemplates;
@@ -2379,7 +2433,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<SlicerPrinterConfiguration> _gcodeParser_PrinterConfigs = new ObservableCollection<SlicerPrinterConfiguration>();
+        ObservableCollection<SlicerPrinterConfiguration> _gcodeParser_PrinterConfigs = new();
         public ObservableCollection<SlicerPrinterConfiguration> GcodeParser_PrinterConfigs
         {
             get => _gcodeParser_PrinterConfigs;
@@ -2410,6 +2464,155 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
+        #endregion
+
+        #region Customers
+        bool _customers_EnableLexOfficeSync = false;
+        public bool Customers_EnableLexOfficeSync
+        {
+            get => _customers_EnableLexOfficeSync;
+            set
+            {
+                if (value == _customers_EnableLexOfficeSync)
+                {
+                    return;
+                }
+                _customers_EnableLexOfficeSync = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        string _customers_LexOffice_Token = string.Empty;
+        public string Customers_LexOffice_Token
+        {
+            get => _customers_LexOffice_Token;
+            set
+            {
+                if (value == _customers_LexOffice_Token)
+                {
+                    return;
+                }
+                _customers_LexOffice_Token = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        bool _customers_EnableSevDeskSync = false;
+        public bool Customers_EnableSevDeskSync
+        {
+            get => _customers_EnableSevDeskSync;
+            set
+            {
+                if (value == _customers_EnableSevDeskSync)
+                {
+                    return;
+                }
+                _customers_EnableSevDeskSync = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        string _customers_SevDesk_Token = string.Empty;
+        public string Customers_SevDesk_Token
+        {
+            get => _customers_SevDesk_Token;
+            set
+            {
+                if (value == _customers_SevDesk_Token)
+                {
+                    return;
+                }
+                _customers_SevDesk_Token = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+        #endregion
+
+        #region Database Migration
+        bool _database_Migrate = true;
+        public bool Database_Migrate
+        {
+            get => _database_Migrate;
+            set
+            {
+                if (value == _database_Migrate)
+                {
+                    return;
+                }
+                _database_Migrate = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        bool _storeDataInDatabase = true;
+        public bool Database_StoreDataInDatabase
+        {
+            get => _storeDataInDatabase;
+            set
+            {
+                if (value == _storeDataInDatabase)
+                {
+                    return;
+                }
+                _storeDataInDatabase = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        bool _storeSettingsInDatabase = false;
+        public bool Database_StoreSettingsInDatabase
+        {
+            get => _storeSettingsInDatabase;
+            set
+            {
+                if (value == _storeSettingsInDatabase)
+                {
+                    return;
+                }
+                _storeSettingsInDatabase = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        string _database_PathData = "data.db";
+        public string Database_PathData
+        {
+            get => _database_PathData;
+            set
+            {
+                if (value == _database_PathData)
+                {
+                    return;
+                }
+                _database_PathData = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+
+        string _database_PathSettings = "settings.db";
+        public string Database_PathSettings
+        {
+            get => _database_PathSettings;
+            set
+            {
+                if (value == _database_PathSettings)
+                {
+                    return;
+                }
+                _database_PathSettings = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+        
         #endregion
 
         #endregion

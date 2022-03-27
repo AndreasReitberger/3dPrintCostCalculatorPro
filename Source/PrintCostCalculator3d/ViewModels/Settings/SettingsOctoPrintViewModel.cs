@@ -2,14 +2,16 @@
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
-using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using PrintCostCalculator3d.Views;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -26,34 +28,6 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        #region ModulState
-        bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (_isLocked == value)
-                    return;
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set
-            {
-                if (_isBeta == value)
-                    return;
-                _isBeta = value;
-                OnPropertyChanged();
-            }
-        }
-        #endregion
-
         #region Servers
         ObservableCollection<OctoPrintServer> _servers = new();
         public ObservableCollection<OctoPrintServer> Servers
@@ -63,7 +37,9 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_servers == value) return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrintServers = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
+                }
                 _servers = value;
                 OnPropertyChanged();
             }
@@ -89,7 +65,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (Equals(value, _selectedServersList))
                     return;
-
                 _selectedServersList = value;
                 OnPropertyChanged();
             }
@@ -108,7 +83,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_updateInterval == value) return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_UpdateInterval = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_UpdateInterval, value);
+                }
+
                 _updateInterval = value;
                 OnPropertyChanged();
             }
@@ -147,7 +125,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_showOctoPrintFunctions == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_ShowFunctions = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
+                }
                 _showOctoPrintFunctions = value;
                 OnPropertyChanged();
             }
@@ -171,12 +151,12 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_address == value) return;
-
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_Address = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Address, value);
+                }
                 _address = value;
-                OnPropertyChanged();
-                
+                OnPropertyChanged();               
             }
         }
 
@@ -199,12 +179,12 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_api == value) return;
-
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_API = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_API, value);
+                }
                 _api = value;
-                OnPropertyChanged();
-                
+                OnPropertyChanged();               
             }
         }
 
@@ -215,12 +195,12 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_printerSlug == value) return;
-
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_LastUsedPrinter = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_LastUsedPrinter, value);
+                }
                 _printerSlug = value;
-                OnPropertyChanged();
-                
+                OnPropertyChanged();             
             }
         }
 
@@ -230,11 +210,11 @@ namespace PrintCostCalculator3d.ViewModels
             get => _EnableLogging;
             set
             {
-                if (_EnableLogging == value)return;
-                
+                if (_EnableLogging == value)return;            
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_EnableLogging = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableLogging, value);
+                }
                 _EnableLogging = value;
                 OnPropertyChanged();
             }
@@ -250,7 +230,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 _EnableSecureConnection = value;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_EnableSecureConnection = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableSecureConnection, value);
+                }
                 OnPropertyChanged();
             }
         }
@@ -301,31 +283,12 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsOctoPrintViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            Servers.CollectionChanged += Servers_CollectionChanged;
-            Task.Run(async() => await OnViewVisibleAsync());
-            //initOctoPrint();
         }
 
         void Servers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            SettingsManager.Save();
-        }
-
-        void LoadSettings()
-        {
-            Servers = SettingsManager.Current.OctoPrintServers;
-
-            ShowOctoPrintFunctions = SettingsManager.Current.OctoPrint_ShowFunctions;
-            UpdateInterval = SettingsManager.Current.OctoPrint_UpdateInterval;
-            Address = SettingsManager.Current.OctoPrint_Address;
-            API = SettingsManager.Current.OctoPrint_API;
-            PrinterSlug = SettingsManager.Current.OctoPrint_LastUsedPrinter;
-            EnableSecureConnection = SettingsManager.Current.OctoPrint_EnableSecureConnection;
-            EnableLogging = SettingsManager.Current.OctoPrint_EnableLogging;
+            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, Servers);
+            //SettingsManager.Save();
         }
         #endregion
 
@@ -342,14 +305,70 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region iCommands & Actions
-        public ICommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
-
-        public ICommand BrowseFileCommand
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(p => BrowseFileAction()); }
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.OctoPrint_Servers,
+                        ApplicationSettingsKey.OctoPrint_ShowFunctions,
+                        ApplicationSettingsKey.OctoPrint_EnableLogging,
+                        ApplicationSettingsKey.OctoPrint_EnableSecureConnection,
+                        ApplicationSettingsKey.OctoPrint_LastUsedPrinter,
+                        ApplicationSettingsKey.OctoPrint_API,
+                        ApplicationSettingsKey.OctoPrint_Address,
+                        ApplicationSettingsKey.OctoPrint_UpdateInterval,
+
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers.CollectionChanged += Servers_CollectionChanged;
+
+                            ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
+                            EnableLogging = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableLogging, true);
+                            EnableSecureConnection = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableSecureConnection, true);
+
+                            PrinterSlug = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_LastUsedPrinter);
+                            API = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_API);
+                            Address = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_Address);
+                            UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        #endregion
+
+        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
 
         void BrowseFileAction()
         {
@@ -363,10 +382,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SendTestFileCommand
-        {
-            get { return new RelayCommand((p) => SendTestFileAction()); }
-        }
+        public ICommand SendTestFileCommand => new RelayCommand((p) => SendTestFileAction());
 
         void SendTestFileAction()
         {
@@ -398,10 +414,7 @@ namespace PrintCostCalculator3d.ViewModels
             */
         }
 
-        public ICommand LoadPrinterListCommand
-        {
-            get => new RelayCommand(async(p) => await LoadPrinterListAction(p));
-        }
+        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction(p));
         async Task LoadPrinterListAction(object p)
         {
             try
@@ -434,10 +447,9 @@ namespace PrintCostCalculator3d.ViewModels
                 IsLoadingPrinters = false;
             }
         }
-        public ICommand AddServerToListCommand
-        {
-            get => new RelayCommand((p) => AddServerToListAction());
-        }
+
+        #region MultiServers
+        public ICommand AddServerToListCommand => new RelayCommand((p) => AddServerToListAction());
         void AddServerToListAction()
         {
             try
@@ -452,10 +464,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand
-        {
-            get => new RelayCommand((p) => SelectedPrinterChangedAction(p));
-        }
+        public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction(p));
         void SelectedPrinterChangedAction(object p)
         {
             try
@@ -468,29 +477,34 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        
-        public ICommand AddNewServerCommand
-        {
-            get { return new RelayCommand(async (p) => await AddNewServerAction()); }
-        }
+        public ICommand AddNewServerCommand => new RelayCommand(async (p) => await AddNewServerAction());
         async Task AddNewServerAction()
         {
             try
             {
-                var _dialog = new CustomDialog() { Title = Strings.NewServer };
-                var newViewModel = new OctoPrintNewServerDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.NewServer };
+                OctoPrintNewServerDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Servers.Add(GetServerFromInstance(instance));
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Servers[Servers.Count - 1].ToString()));
+                    OctoPrintServer server = InstanceConverter.GetServerFromInstance(instance);
+                    if (server.IsReady)
+                    {
+                        _ = Task.Run(async () => {
+                            await server.CheckOnlineAsync();
+                            OnPropertyChanged(nameof(server));
+                        });
+                    }
+
+                    Servers.Add(server);
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    this._dialogCoordinator
+                    _dialogCoordinator
                 );
 
-                _dialog.Content = new Views.OctoPrintNewServerDialog()
+                _dialog.Content = new OctoPrintNewServerDialog()
                 {
                     DataContext = newViewModel
                 };
@@ -500,22 +514,18 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand AddNewServerChildWindowCommand
-        {
-            get { return new RelayCommand(async (p) => await AddNewServerChildWindowAction()); }
-        }
+        public ICommand AddNewServerChildWindowCommand => new RelayCommand(async (p) => await AddNewServerChildWindowAction());
         async Task AddNewServerChildWindowAction()
         {
             try
             {
-
                 ChildWindow _childWindow = new()
                 {
                     Title = Strings.NewMaterial,
@@ -529,16 +539,26 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintNewServerDialogViewModel newViewModel = new(instance =>
                 {
                     _ = _childWindow.Close();
-                    Servers.Add(GetServerFromInstance(instance));
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Servers[Servers.Count - 1].ToString()));
+
+                    OctoPrintServer server = InstanceConverter.GetServerFromInstance(instance);
+                    if (server.IsReady)
+                    {
+                        _ = Task.Run(async () => {
+                            await server.CheckOnlineAsync();
+                            OnPropertyChanged(nameof(server));
+                        });
+                    }
+                    Servers.Add(server);
+
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
                 {
-                    _childWindow.Close();
+                    _ = _childWindow.Close();
                 },
                     _dialogCoordinator
                 );
 
-                _childWindow.Content = new Views.OctoPrintNewServerDialog()
+                _childWindow.Content = new OctoPrintNewServerDialog()
                 {
                     DataContext = newViewModel
                 };
@@ -547,22 +567,23 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand DeleteSelectedServersCommand
+        public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServersAction(), p => DeleteSelectedServerCommand_CanExecute());
+        bool DeleteSelectedServerCommand_CanExecute()
         {
-            get => new RelayCommand(async (p) => await DeleteSelectedServersAction());
+            return SelectedServer != null;
         }
         async Task DeleteSelectedServersAction()
         {
             try
             {
-                var res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                        string.Format(Strings.DialogDeleteSelectionFormatedHeadline, Strings.Servers), 
                        string.Format(Strings.DialogDeleteSelectionFormatedContent, Strings.Servers),
                        MessageDialogStyle.AffirmativeAndNegative
@@ -577,11 +598,9 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             continue;
                         }
-
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, obj));
                         _ = Servers.Remove(obj);
                     }
-
                     OnPropertyChanged(nameof(Servers));
                 }
             }
@@ -591,9 +610,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedServerCommand
+        public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServerAction(), p => EditSelectedServerCommand_CanExecute());
+        bool EditSelectedServerCommand_CanExecute()
         {
-            get => new RelayCommand(async (p) => await EditSelectedServerAction());
+            return SelectedServer != null;
         }
         async Task EditSelectedServerAction()
         {
@@ -605,6 +625,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     UpdateServerFromInstance(instance, server);
+
+                    await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.OctoPrint_Servers, Servers);
                     logger.Info(string.Format(Strings.EventEditedItemFormated, server, server));
                 }, instance =>
                 {
@@ -614,7 +636,7 @@ namespace PrintCostCalculator3d.ViewModels
                     server
                 );
 
-                _dialog.Content = new Views.OctoPrintNewServerDialog()
+                _dialog.Content = new OctoPrintNewServerDialog()
                 {
                     DataContext = newViewModel
                 };
@@ -625,13 +647,11 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+        #endregion
 
         #region TemplateCommands
 
-        public ICommand DeleteServerCommand
-        {
-            get => new RelayCommand(async (p) => await DeleteServerAction(p));
-        }
+        public ICommand DeleteServerCommand => new RelayCommand(async (p) => await DeleteServerAction(p));
         async Task DeleteServerAction(object parameter)
         {
             try
@@ -655,10 +675,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateServerCommand
-        {
-            get => new RelayCommand((p) => DuplicateServerAction(p));
-        }
+        public ICommand DuplicateServerCommand => new RelayCommand((p) => DuplicateServerAction(p));
         void DuplicateServerAction(object parameter)
         {
             try
@@ -685,10 +702,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditServerCommand
-        {
-            get => new RelayCommand(async (p) => await EditServerAction(p));
-        }
+        public ICommand EditServerCommand => new RelayCommand(async (p) => await EditServerAction(p));
         async Task EditServerAction(object parameter)
         {
             try
@@ -702,6 +716,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     UpdateServerFromInstance(instance, server);
+                    await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.OctoPrint_Servers, Servers);
                     logger.Info(string.Format(Strings.EventEditedItemFormated, server, (OctoPrintServer)parameter));
                 }, instance =>
                 {
@@ -711,7 +726,7 @@ namespace PrintCostCalculator3d.ViewModels
                     server
                 );
 
-                _dialog.Content = new Views.OctoPrintNewServerDialog()
+                _dialog.Content = new OctoPrintNewServerDialog()
                 {
                     DataContext = newViewModel
                 };
@@ -723,10 +738,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand RefreshServerCommand
-        {
-            get => new RelayCommand(async (p) => await RefreshServerAction(p));
-        }
+        public ICommand RefreshServerCommand => new RelayCommand(async (p) => await RefreshServerAction(p));
         async Task RefreshServerAction(object parameter)
         {
             try
@@ -742,10 +754,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenServerCommand
-        {
-            get => new RelayCommand(async (p) => await OpenServerAction(p));
-        }
+        public ICommand OpenServerCommand => new RelayCommand(async (p) => await OpenServerAction(p));
         async Task OpenServerAction(object parameter)
         {
             try
@@ -755,20 +764,8 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 }
 
-                string uri = instance.ToString();
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogOpenExternalUriHeadline,
-                        string.Format(Strings.DialogOpenExternalUriFormatedContent, uri),
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                         _ = Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }
+                string uri = instance.FullWebAddress;
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
             {
@@ -780,40 +777,19 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        OctoPrintServer GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintServer server = null)
-        {
-            OctoPrintServer temp = server ?? new OctoPrintServer();
-            try
-            {
-                temp.Id = instance.Id;
-                temp.ServerAddress = instance.Address;
-                temp.Port = instance.Port;
-                temp.API = instance.API;
-                temp.IsSecure = instance.SSL;
 
-                if (temp.IsReady)
-                {
-                    _ = Task.Run(async () => {
-                        await temp.CheckOnlineAsync();
-                        OnPropertyChanged(nameof(temp));
-                    });
-                }
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
-            }
-            return temp;
-        }
         void UpdateServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintServer server)
         {
             try
             {
-                _ = GetServerFromInstance(instance, server);
-
-                SettingsManager.Current.OctoPrintServers = Servers;
-                SettingsManager.Save();
-
+                OctoPrintServer newServer = InstanceConverter.GetServerFromInstance(instance, server);
+                if (newServer.IsReady)
+                {
+                    _ = Task.Run(async () => {
+                        await server.CheckOnlineAsync();
+                        OnPropertyChanged(nameof(server));
+                    });
+                }
                 OnPropertyChanged(nameof(Servers));
             }
             catch (Exception exc)
@@ -821,7 +797,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
             }
         }
-        public async Task OnViewVisibleAsync()
+        public async Task CheckServersOnlineStateAsync()
         {
 
             List<Task> tasks = new();
@@ -840,8 +816,24 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }));
             }
-
             await Task.WhenAll(tasks);
+        }
+
+        #endregion
+
+
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+                await CheckServersOnlineStateAsync();
+            });
         }
 
         public void OnViewHide()

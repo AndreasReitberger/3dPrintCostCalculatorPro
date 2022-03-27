@@ -1,13 +1,13 @@
-﻿using System;
+﻿using AndreasReitberger.Models;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using PrintCostCalculator3d.Models.Slicer;
 
 namespace PrintCostCalculator3d
 {
     public class SlicerViewInfo
     {
-        public String Name { get; set; }
+        public string Name { get; set; }
         public string TranslatedName { get; set; }
         public Canvas Icon { get; set; }
         public SlicerViewManager.Group Group { get; set; }
@@ -15,7 +15,7 @@ namespace PrintCostCalculator3d
         public bool IsVisible { get; set; }
         public bool Selected
         { get; set; }
-        public Slicer Slicer
+        public Slicer3d Slicer
         { get; set; }
 
         public SlicerViewInfo()
@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d
 
         }
 
-        public SlicerViewInfo(String name, Canvas icon, SlicerViewManager.Group group)
+        public SlicerViewInfo(string name, Canvas icon, SlicerViewManager.Group group)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d
             TranslatedGroup = SlicerViewManager.TranslateGroup(group);
         }
 
-        public SlicerViewInfo(String name, UIElement uiElement, SlicerViewManager.Group group)
+        public SlicerViewInfo(string name, UIElement uiElement, SlicerViewManager.Group group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

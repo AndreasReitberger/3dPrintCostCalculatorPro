@@ -12,10 +12,10 @@ namespace PrintCostCalculator3d.Views
     public partial class RepetierDashboardHostView : UserControl
     {
         readonly RepetierDashboardHostViewModel _viewModel;
-        public RepetierDashboardHostView()
+        public RepetierDashboardHostView(string server)
         {
             InitializeComponent(); 
-            _viewModel = new RepetierDashboardHostViewModel(DialogCoordinator.Instance);
+            _viewModel = new RepetierDashboardHostViewModel(DialogCoordinator.Instance, server);
             DataContext = _viewModel;
 
             InterTabController.Partition = ApplicationName.RepetierServerProDashboard.ToString();
@@ -35,7 +35,10 @@ namespace PrintCostCalculator3d.Views
 
             }
         }
-
+        public void CloseTab()
+        {
+            _viewModel.OnClose();
+        }
         public void AddTab(string host)
         {
             _viewModel.AddTab(host);
@@ -46,9 +49,9 @@ namespace PrintCostCalculator3d.Views
             _viewModel.OnViewHide();
         }
 
-        public async Task OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            await _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
     }
 }

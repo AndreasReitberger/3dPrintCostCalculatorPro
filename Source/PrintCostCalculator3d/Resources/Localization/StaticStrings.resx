@@ -180,4 +180,10 @@
   <data name="FilterCalculationFileLibrary" xml:space="preserve">
     <value>Calculation File (*.3dcx)|*.3dcx</value>
   </data>
+  <data name="FilterXmlFile" xml:space="preserve">
+    <value>XML (*.xml)|*.xml</value>
+  </data>
+  <data name="FilterPdfFile" xml:space="preserve">
+    <value>Pdf (*.pdf)|*.pdf</value>
+  </data>
 </root>

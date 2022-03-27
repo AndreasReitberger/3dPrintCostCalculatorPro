@@ -28,7 +28,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _locationSelectedPath)
                     return;
-
                 _locationSelectedPath = value;
                 OnPropertyChanged();
             }
@@ -58,8 +57,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
+                {
                     MakePortable(value);
-
+                }
                 _isPortable = value;
                 OnPropertyChanged();
             }
@@ -168,236 +168,271 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand BrowseFolderCommand
-        {
-            get { return new RelayCommand(p => BrowseFolderAction()); }
-        }
+        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
 
         void BrowseFolderAction()
         {
-            var dialog = new System.Windows.Forms.FolderBrowserDialog();
+            try
+            {
+                System.Windows.Forms.FolderBrowserDialog dialog = new();
+                if (Directory.Exists(LocationSelectedPath))
+                {
+                    dialog.SelectedPath = LocationSelectedPath;
+                }
 
-            if (Directory.Exists(LocationSelectedPath))
-                dialog.SelectedPath = LocationSelectedPath;
-
-            var dialogResult = dialog.ShowDialog();
-
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-                LocationSelectedPath = dialog.SelectedPath;
+                System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
+                if (dialogResult == System.Windows.Forms.DialogResult.OK)
+                {
+                    LocationSelectedPath = dialog.SelectedPath;
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
 
-        public ICommand OpenLocationCommand
-        {
-            get { return new RelayCommand(p => OpenLocationAction()); }
-        }
+        public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction());
 
         static void OpenLocationAction()
         {
-            Process.Start("explorer.exe", SettingsManager.GetSettingsLocation());
+            try
+            {
+                Process.Start("explorer.exe", SettingsManager.GetSettingsLocation());
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
 
-        public ICommand ChangeSettingsCommand
-        {
-            get { return new RelayCommand(p => ChangeSettingsAction()); }
-        }
+        public ICommand ChangeSettingsCommand => new RelayCommand(p => ChangeSettingsAction());
 
         // Check if a file(name) is a settings file
         static bool FilesContainsSettingsFiles(IEnumerable<string> files)
         {
-            foreach (var file in files)
+            try
             {
-                var fileName = Path.GetFileName(file);
-
-                if (SettingsManager.GetSettingsFileName() == fileName)
-                    return true;
-                /*
-                if (ProfileManager.ProfilesFileName == fileName)
-                    return true;
-                    */
+                foreach (string file in files)
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (SettingsManager.GetSettingsFileName() == fileName)
+                    {
+                        return true;
+                    }
+                }
             }
-
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
             return false;
         }
 
-        async void ChangeSettingsAction()
+        async Task ChangeSettingsAction()
         {
-            MovingFiles = true;
-            var overwrite = false;
-            var forceRestart = false;
-
-            var filesTargedLocation = Directory.GetFiles(LocationSelectedPath);
-
-            // Check if there are any settings files in the folder...
-            if (FilesContainsSettingsFiles(filesTargedLocation))
-            {
-                var settings = AppearanceManager.MetroDialog;
-
-                settings.AffirmativeButtonText = Strings.Overwrite;
-                settings.NegativeButtonText = Strings.Cancel;
-                settings.FirstAuxiliaryButtonText = Strings.MoveAndRestart;
-                settings.DefaultButtonFocus = MessageDialogResult.FirstAuxiliary;
-
-                var result = await _dialogCoordinator.ShowMessageAsync(this, 
-                    Strings.DialogOverwriteExistingSettingsHeadline, 
-                    string.Format(Strings.DialogOverwriteExistingSettingsFormatedContent, filesTargedLocation), 
-                    MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, AppearanceManager.MetroDialog);
-
-                switch (result)
-                {
-                    case MessageDialogResult.Negative:
-                        MovingFiles = false;
-                        return;
-                    case MessageDialogResult.Affirmative:
-                        overwrite = true;
-                        break;
-                    case MessageDialogResult.FirstAuxiliary:
-                        forceRestart = true;
-                        break;
-                }
-            }
-
-            // Try moving files (permissions, file is in use...)
             try
             {
-                await SettingsManager.MoveSettingsAsync(SettingsManager.GetSettingsLocation(), LocationSelectedPath, overwrite, filesTargedLocation);
+                MovingFiles = true;
+                bool overwrite = false;
+                bool forceRestart = false;
 
-                Properties.Settings.Default.Settings_CustomSettingsLocation = LocationSelectedPath;
+                string[] filesTargedLocation = Directory.GetFiles(LocationSelectedPath);
 
-                // Show the user some awesome animation to indicate we are working on it :)
-                await Task.Delay(2000);
+                // Check if there are any settings files in the folder...
+                if (FilesContainsSettingsFiles(filesTargedLocation))
+                {
+                    var settings = AppearanceManager.MetroDialog;
+
+                    settings.AffirmativeButtonText = Strings.Overwrite;
+                    settings.NegativeButtonText = Strings.Cancel;
+                    settings.FirstAuxiliaryButtonText = Strings.MoveAndRestart;
+                    settings.DefaultButtonFocus = MessageDialogResult.FirstAuxiliary;
+
+                    var result = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogOverwriteExistingSettingsHeadline,
+                        string.Format(Strings.DialogOverwriteExistingSettingsFormatedContent, filesTargedLocation),
+                        MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, AppearanceManager.MetroDialog);
+
+                    switch (result)
+                    {
+                        case MessageDialogResult.Negative:
+                            MovingFiles = false;
+                            return;
+                        case MessageDialogResult.Affirmative:
+                            overwrite = true;
+                            break;
+                        case MessageDialogResult.FirstAuxiliary:
+                            forceRestart = true;
+                            break;
+                    }
+                }
+
+                // Try moving files (permissions, file is in use...)
+                try
+                {
+                    await SettingsManager.MoveSettingsAsync(SettingsManager.GetSettingsLocation(), LocationSelectedPath, overwrite, filesTargedLocation);
+
+                    Properties.Settings.Default.Settings_CustomSettingsLocation = LocationSelectedPath;
+
+                    // Show the user some awesome animation to indicate we are working on it :)
+                    await Task.Delay(2000);
+                }
+                catch (Exception ex)
+                {
+                    var settings = AppearanceManager.MetroDialog;
+
+                    settings.AffirmativeButtonText = Strings.OK;
+                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, settings);
+                }
+
+                LocationSelectedPath = string.Empty;
+                LocationSelectedPath = Properties.Settings.Default.Settings_CustomSettingsLocation;
+
+                if (forceRestart)
+                {
+                    SettingsManager.ForceRestart = true;
+                    CloseAction();
+                }
             }
-            catch (Exception ex)
+            catch (Exception exc)
             {
-                var settings = AppearanceManager.MetroDialog;
-
-                settings.AffirmativeButtonText = Strings.OK;
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
-                await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, settings);
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
-
-            LocationSelectedPath = string.Empty;
-            LocationSelectedPath = Properties.Settings.Default.Settings_CustomSettingsLocation;
-
-            if (forceRestart)
-            {
-                SettingsManager.ForceRestart = true;
-                CloseAction();
-            }
-
             MovingFiles = false;
         }
 
-        public ICommand RestoreDefaultSettingsLocationCommand
-        {
-            get { return new RelayCommand(p => RestoreDefaultSettingsLocationAction()); }
-        }
-
+        public ICommand RestoreDefaultSettingsLocationCommand => new RelayCommand(p => RestoreDefaultSettingsLocationAction());
         void RestoreDefaultSettingsLocationAction()
         {
-            LocationSelectedPath = SettingsManager.GetDefaultSettingsLocation();
+            try
+            {
+                LocationSelectedPath = SettingsManager.GetDefaultSettingsLocation();
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
 
-        public ICommand ResetSettingsCommand
+        public ICommand ResetSettingsCommand => new RelayCommand(async (p) => await ResetSettingsAction());
+        public async Task ResetSettingsAction()
         {
-            get { return new RelayCommand(p => ResetSettingsAction()); }
-        }
-
-        public async void ResetSettingsAction()
-        {
-            var settings = AppearanceManager.MetroDialog;
-
-            settings.AffirmativeButtonText = Strings.Continue;
-            settings.NegativeButtonText = Strings.Cancel;
-
-            settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
-
-            var message = Strings.SelectedSettingsAreReset;
-
-            if (ResetEverything || ResetSettings)
+            try
             {
-                message += Environment.NewLine + Environment.NewLine + $"* {Strings.TheSettingsLocationIsNotAffected}";
-                message += Environment.NewLine + $"* {Strings.ApplicationIsRestartedAfterwards}";
+                MetroDialogSettings settings = AppearanceManager.MetroDialog;
+                settings.AffirmativeButtonText = Strings.Continue;
+                settings.NegativeButtonText = Strings.Cancel;
+                settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
+
+                string message = Strings.SelectedSettingsAreReset;
+                if (ResetEverything || ResetSettings)
+                {
+                    message += Environment.NewLine + Environment.NewLine + $"* {Strings.TheSettingsLocationIsNotAffected}";
+                    message += Environment.NewLine + $"* {Strings.ApplicationIsRestartedAfterwards}";
+                }
+
+                if (await _dialogCoordinator.ShowMessageAsync(this, Strings.AreYouSure, message, MessageDialogStyle.AffirmativeAndNegative, settings) != MessageDialogResult.Affirmative)
+                    return;
+
+                bool forceRestart = false;
+                if (SettingsExists && (ResetEverything || ResetSettings))
+                {
+                    SettingsManager.Reset();
+                    forceRestart = true;
+                }
+
+                if (ProfilesExists && (ResetEverything || ResetProfiles))
+                {
+                    //ProfileManager.Reset();
+                }
+
+                // Restart after reset or show a completed message
+                if (forceRestart)
+                {
+                    CloseAction();
+                }
+                else
+                {
+                    settings.AffirmativeButtonText = Strings.OK;
+                    await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogSettingsResetSucceededHeadline,
+                        Strings.DialogSettingsResetSucceededContent,
+                        MessageDialogStyle.Affirmative, settings
+                        );
+                }
             }
-
-            if (await _dialogCoordinator.ShowMessageAsync(this, Strings.AreYouSure, message, MessageDialogStyle.AffirmativeAndNegative, settings) != MessageDialogResult.Affirmative)
-                return;
-
-            var forceRestart = false;
-
-            if (SettingsExists && (ResetEverything || ResetSettings))
+            catch (Exception exc)
             {
-                SettingsManager.Reset();
-                forceRestart = true;
-            }
-
-            if (ProfilesExists && (ResetEverything || ResetProfiles))
-            {
-                //ProfileManager.Reset();
-            }
-
-            // Restart after reset or show a completed message
-            if (forceRestart)
-            {
-                CloseAction();
-            }
-            else
-            {
-                settings.AffirmativeButtonText = Strings.OK;
-
-                await _dialogCoordinator.ShowMessageAsync(this, 
-                    Strings.DialogSettingsResetSucceededHeadline, 
-                    Strings.DialogSettingsResetSucceededContent, 
-                    MessageDialogStyle.Affirmative, settings
-                    );
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
         #endregion
 
         #region Methods
-        async void MakePortable(bool isPortable)
+        async Task MakePortable(bool isPortable)
         {
-            MakingPortable = true;
-
-            // Save settings before moving them
-            if (SettingsManager.Current.SettingsChanged)
-                SettingsManager.Save();
-
-            // Try moving files (permissions, file is in use...)
             try
             {
-                await SettingsManager.MakePortableAsync(isPortable, true);
+                MakingPortable = true;
 
-                Properties.Settings.Default.Settings_CustomSettingsLocation = string.Empty;
-                LocationSelectedPath = SettingsManager.GetSettingsLocationNotPortable();
+                // Save settings before moving them
+                if (SettingsManager.Current.SettingsChanged)
+                    SettingsManager.Save();
 
-                // Show the user some awesome animation to indicate we are working on it :)
-                await Task.Delay(2000);
+                // Try moving files (permissions, file is in use...)
+                try
+                {
+                    await SettingsManager.MakePortableAsync(isPortable, true);
+
+                    Properties.Settings.Default.Settings_CustomSettingsLocation = string.Empty;
+                    LocationSelectedPath = SettingsManager.GetSettingsLocationNotPortable();
+
+                    // Show the user some awesome animation to indicate we are working on it :)
+                    await Task.Delay(2000);
+                }
+                catch (Exception ex)
+                {
+                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, AppearanceManager.MetroDialog);
+                }
             }
-            catch (Exception ex)
+            catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
-                await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, AppearanceManager.MetroDialog);
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
-
             MakingPortable = false;
         }
 
         public void SaveAndCheckSettings()
         {
-            // Save everything
-            if (SettingsManager.Current.SettingsChanged)
-                SettingsManager.Save();
+            try
+            { 
+                // Save everything
+                if (SettingsManager.Current.SettingsChanged)
+                    SettingsManager.Save();
 
-            // Check if files exist
-            SettingsExists = File.Exists(SettingsManager.GetSettingsFilePath());
-            //ProfilesExists = File.Exists(ProfileManager.GetProfilesFilePath());
+                // Check if files exist
+                SettingsExists = File.Exists(SettingsManager.GetSettingsFilePath());
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
 
         public void SetLocationPathFromDragDrop(string path)
         {
-            LocationSelectedPath = path;
-
-            OnPropertyChanged(nameof(LocationSelectedPath));
+            try
+            {
+                LocationSelectedPath = path;
+                OnPropertyChanged(nameof(LocationSelectedPath));
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
         }
         #endregion
     }

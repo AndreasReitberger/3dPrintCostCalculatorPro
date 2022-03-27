@@ -99,31 +99,11 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            this._dialogCoordinator = dialogCoordinator;
+            _dialogCoordinator = dialogCoordinator;
         }
         #endregion
 
         #region iCommands & Actions
-
-        public ICommand LoadFromSupplierCommand
-        {
-            get => new RelayCommand(p => LoadFromSupplierAction());
-        }
-        async void LoadFromSupplierAction()
-        {
-            try
-            {
-
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-        }
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

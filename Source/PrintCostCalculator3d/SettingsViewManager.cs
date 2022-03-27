@@ -6,27 +6,36 @@ namespace PrintCostCalculator3d
     public static class SettingsViewManager
     {
         // List of all applications
-        public static List<SettingsViewInfo> List => new List<SettingsViewInfo>
+        public static List<SettingsViewInfo> List => new()
         {
             // General
             new SettingsViewInfo(SettingsViewName.General, new PackIconMaterial{ Kind = PackIconMaterialKind.Layers }, Group.General),
+            new SettingsViewInfo(SettingsViewName.Company, new PackIconMaterial{ Kind = PackIconMaterialKind.OfficeBuildingOutline }, Group.General),
             new SettingsViewInfo(SettingsViewName.Window, new PackIconPicolIcons { Kind = PackIconPicolIconsKind.BrowserWindow }, Group.General),
             new SettingsViewInfo(SettingsViewName.Appearance, new PackIconMaterial { Kind = PackIconMaterialKind.Palette }, Group.General),
             new SettingsViewInfo(SettingsViewName.Language, new PackIconMaterial { Kind = PackIconMaterialKind.Translate }, Group.General),
             new SettingsViewInfo(SettingsViewName.Update, new PackIconMaterial { Kind = PackIconMaterialKind.Download }, Group.General),
-            //new SettingsViewInfo(Name.ImportExport, new PackIconMaterial { Kind = PackIconMaterialKind.Import }, Group.General),
-            new SettingsViewInfo(SettingsViewName.Calculation, new PackIconMaterial { Kind = PackIconMaterialKind.Calculator }, Group.General),
-            new SettingsViewInfo(SettingsViewName.Printer, new PackIconMaterial { Kind = PackIconMaterialKind.Printer3d }, Group.General),
-            new SettingsViewInfo(SettingsViewName.Settings, new PackIconMaterialLight { Kind = PackIconMaterialLightKind.Cog }, Group.General),
+            // Calculator
+            new SettingsViewInfo(SettingsViewName.Calculation, new PackIconMaterial { Kind = PackIconMaterialKind.Calculator }, Group.Calculator),
+            new SettingsViewInfo(SettingsViewName.Printer, new PackIconMaterial { Kind = PackIconMaterialKind.Printer3d }, Group.Calculator),
+            new SettingsViewInfo(SettingsViewName.Settings, new PackIconMaterialLight { Kind = PackIconMaterialLightKind.Cog }, Group.Calculator),
+            new SettingsViewInfo(SettingsViewName.GlobalConfiguration, new PackIconMaterial { Kind = PackIconMaterialKind.CogSyncOutline }, Group.Calculator),
 
             // Applications
-            new SettingsViewInfo(SettingsViewName.Repetier, new PackIconMaterial { Kind = PackIconMaterialKind.Speedometer }, Group.Applications),
+            new SettingsViewInfo(SettingsViewName.Repetier, new PackIconMaterial { Kind = PackIconMaterialKind.RemoteDesktop }, Group.Applications),
             new SettingsViewInfo(SettingsViewName.OctoPrint, new PackIconSimpleIcons{ Kind = PackIconSimpleIconsKind.OctopusDeploy }, Group.Applications),
             new SettingsViewInfo(SettingsViewName.Slicer,new PackIconModern{ Kind = PackIconModernKind.Slice }, Group.Applications),
             new SettingsViewInfo(SettingsViewName.Gcode,new PackIconModern{ Kind = PackIconModernKind.PageCode }, Group.Applications),
 
+            // Database
+            new SettingsViewInfo(SettingsViewName.Database,new PackIconMaterial{ Kind = PackIconMaterialKind.DatabaseSettingsOutline }, Group.Database),
+            
+            // Customer
+            new SettingsViewInfo(SettingsViewName.Customer,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Customer),
+            
             // Exporter
-            new SettingsViewInfo(SettingsViewName.ExcelExporter,new PackIconModern{ Kind = PackIconModernKind.OfficeExcel }, Group.Exporter),
+            new SettingsViewInfo(SettingsViewName.PdfExporter, new PackIconFileIcons{ Kind = PackIconFileIconsKind.AdobeAcrobat }, Group.Exporter),
+            new SettingsViewInfo(SettingsViewName.ExcelExporter,new PackIconFileIcons { Kind = PackIconFileIconsKind.Excel }, Group.Exporter),
 
             // License
             new SettingsViewInfo(SettingsViewName.License,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountKey }, Group.License),
@@ -41,76 +50,60 @@ namespace PrintCostCalculator3d
 
         public static string TranslateName(SettingsViewName name)
         {
-            switch (name)
+            return name switch
             {
-                case SettingsViewName.General:
-                    return Resources.Localization.Strings.SettingsNameGeneral;
-                case SettingsViewName.Window:
-                    return Resources.Localization.Strings.SettingsNameWindow;
-                case SettingsViewName.Appearance:
-                    return Resources.Localization.Strings.SettingsNameAppearance;
-                case SettingsViewName.ExcelExporter:
-                    return Resources.Localization.Strings.SettingsNameExcelExporter;
-                case SettingsViewName.Language:
-                    return Resources.Localization.Strings.SettingsNameLanguage;
-                case SettingsViewName.Update:
-                    return Resources.Localization.Strings.SettingsNameUpdate;
-                case SettingsViewName.Calculation:
-                    return Resources.Localization.Strings.SettingsNameCalculation;
-                case SettingsViewName.Printer:
-                    return Resources.Localization.Strings.SettingsNamePrinter;
-                case SettingsViewName.Settings:
-                    return Resources.Localization.Strings.SettingsNameAppSettings;
-                case SettingsViewName.ImportExport:
-                    return Resources.Localization.Strings.SettingsNameImportExport;
-                case SettingsViewName.Repetier:
-                    return Resources.Localization.Strings.SettingsNameRepetierServer;
-                case SettingsViewName.OctoPrint:
-                    return Resources.Localization.Strings.SettingsNameOctoPrint;
-                case SettingsViewName.Slicer:
-                    return Resources.Localization.Strings.SettingsNameSlicer;
-                case SettingsViewName.Gcode:
-                    return Resources.Localization.Strings.SettingsNameGcode;
-                case SettingsViewName.License:
-                    return Resources.Localization.Strings.SettingsNameLicense;
-                case SettingsViewName.EULA:
-                    return Resources.Localization.Strings.SettingsNameEULA;
-                case SettingsViewName.EventLogger:
-                    return Resources.Localization.Strings.SettingsEventLogger;
-                case SettingsViewName.PrivacyPolicy:
-                    return Resources.Localization.Strings.SettingsPrivacyPolicy;
-                default:
-                    return Resources.Localization.Strings.SettingsNameNotFound;
-            }
+                SettingsViewName.General => Resources.Localization.Strings.SettingsNameGeneral,
+                SettingsViewName.Window => Resources.Localization.Strings.SettingsNameWindow,
+                SettingsViewName.Appearance => Resources.Localization.Strings.SettingsNameAppearance,
+                SettingsViewName.ExcelExporter => Resources.Localization.Strings.SettingsNameExcelExporter,
+                SettingsViewName.PdfExporter => Resources.Localization.Strings.SettingsNamePdfExporter,
+                SettingsViewName.Language => Resources.Localization.Strings.SettingsNameLanguage,
+                SettingsViewName.Update => Resources.Localization.Strings.SettingsNameUpdate,
+                SettingsViewName.Calculation => Resources.Localization.Strings.SettingsNameCalculation,
+                SettingsViewName.Printer => Resources.Localization.Strings.SettingsNamePrinter,
+                SettingsViewName.Settings => Resources.Localization.Strings.SettingsNameAppSettings,
+                SettingsViewName.ImportExport => Resources.Localization.Strings.SettingsNameImportExport,
+                SettingsViewName.Repetier => Resources.Localization.Strings.SettingsNameRepetierServer,
+                SettingsViewName.OctoPrint => Resources.Localization.Strings.SettingsNameOctoPrint,
+                SettingsViewName.Slicer => Resources.Localization.Strings.SettingsNameSlicer,
+                SettingsViewName.Gcode => Resources.Localization.Strings.SettingsNameGcode,
+                SettingsViewName.License => Resources.Localization.Strings.SettingsNameLicense,
+                SettingsViewName.EULA => Resources.Localization.Strings.SettingsNameEULA,
+                SettingsViewName.EventLogger => Resources.Localization.Strings.SettingsEventLogger,
+                SettingsViewName.PrivacyPolicy => Resources.Localization.Strings.SettingsPrivacyPolicy,
+                SettingsViewName.Customer => Resources.Localization.Strings.SettingsNameCustomers,
+                SettingsViewName.Company => Resources.Localization.Strings.SettingsNameCompanyInfo,
+                SettingsViewName.Database => Resources.Localization.Strings.SettingsDatabase,
+                SettingsViewName.GlobalConfiguration => Resources.Localization.Strings.SettingsGlobalConfiguration,
+                _ => Resources.Localization.Strings.SettingsNameNotFound,
+            };
         }
 
         public static string TranslateGroup(Group group)
         {
-            switch (group)
+            return group switch
             {
-                case Group.General:
-                    return Resources.Localization.Strings.SettingsGroupGeneral;
-                    //return Resources.Localization.Strings.General;
-                case Group.Applications:
-                    return Resources.Localization.Strings.SettingsGroupApps;
-                case Group.Exporter:
-                    return Resources.Localization.Strings.SettingsGroupApps;
-                case Group.License:
-                    return Resources.Localization.Strings.SettingsGroupLicense;
-                case Group.Debug:
-                    return Resources.Localization.Strings.SettingsGroupDebug;
-                case Group.Privacy:
-                    return Resources.Localization.Strings.SettingsGroupPrivacyPolicy;
-                default:
-                    return Resources.Localization.Strings.SettingsGroupNotFound;
-            }
+                Group.General => Resources.Localization.Strings.SettingsGroupGeneral,
+                Group.Applications => Resources.Localization.Strings.SettingsGroupApps,
+                Group.Exporter => Resources.Localization.Strings.SettingsGroupExporter,
+                Group.License => Resources.Localization.Strings.SettingsGroupLicense,
+                Group.Debug => Resources.Localization.Strings.SettingsGroupDebug,
+                Group.Privacy => Resources.Localization.Strings.SettingsGroupPrivacyPolicy,
+                Group.Customer => Resources.Localization.Strings.SettingsGroupCustomers,
+                Group.Database => Resources.Localization.Strings.SettingsGroupDatabase,
+                Group.Calculator => Resources.Localization.Strings.SettingsGroupCalculator,
+                _ => Resources.Localization.Strings.SettingsGroupNotFound,
+            };
         }
 
 
         public enum Group
         {
             General,
+            Calculator,
             Applications,
+            Database,
+            Customer,
             Exporter,
             License,
             Debug,

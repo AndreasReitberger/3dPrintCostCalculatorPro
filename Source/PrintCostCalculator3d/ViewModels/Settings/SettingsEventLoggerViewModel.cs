@@ -1,7 +1,12 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -13,28 +18,36 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
+        bool _enableLogging = true;
         public bool EnableLogging
         {
-            get { return SettingsManager.Current.EventLogger_EnableLogging; }
+            get => _enableLogging;
             set
             {
-                if (SettingsManager.Current.EventLogger_EnableLogging != value)
+                if (value == _enableLogging)
+                    return;
+                if (!IsLoading)
                 {
-                    SettingsManager.Current.EventLogger_EnableLogging = value;
-                    OnPropertyChanged();
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_EnableLogging, value);
                 }
+                _enableLogging = value;
+                OnPropertyChanged();
             }
         }
+        int _storedEvents = 100;
         public int StoredEvents
         {
-            get { return SettingsManager.Current.EventLogger_AmountSavedLogs; }
+            get => _storedEvents;
             set
             {
-                if (SettingsManager.Current.EventLogger_AmountSavedLogs != value)
+                if (value == _storedEvents)
+                    return;
+                if (!IsLoading)
                 {
-                    SettingsManager.Current.EventLogger_AmountSavedLogs = value;
-                    OnPropertyChanged();
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_AmountSavedLogs, value);
                 }
+                _storedEvents = value;
+                OnPropertyChanged();
             }
         }
 
@@ -46,13 +59,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             _dialogCoordinator = instance;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
-        void LoadSettings()
-        {
-            //SettingsManager.Current.RepetierServerPro = new RepetierServerPro();
+            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 
@@ -60,36 +67,68 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        #region iCommands & Actions
-        public ICommand SaveCommand { get; }
+        #region Commands
 
-        public ICommand CancelCommand { get; }
-
-        public ICommand BrowseFileCommand
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(p => BrowseFileAction()); }
-        }
-
-        void BrowseFileAction()
-        {
-            var openFileDialog = new System.Windows.Forms.OpenFileDialog
+            try
             {
-                Filter = StaticStrings.FilterGCodeFile
-            };
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.EventLogger_EnableLogging,
+                        ApplicationSettingsKey.EventLogger_AmountSavedLogs,
 
-            if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-            {
+                    });
 
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            EnableLogging = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.EventLogger_EnableLogging, true);
+                            StoredEvents = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
             }
-                
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
 
         #endregion
 
-        #region Methods
-        public void OnViewVisible()
-        {
+        #endregion
 
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

@@ -2,11 +2,12 @@
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -75,7 +76,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintFileLocation> _locations = new ObservableCollection<OctoPrintFileLocation>();
+        ObservableCollection<OctoPrintFileLocation> _locations = new();
         public ObservableCollection<OctoPrintFileLocation> Locations
         {
             get => _locations; //OctoPrintFileLocation.GetList();
@@ -86,6 +87,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
+        
         _File _gcode;
         public _File Gcode
         {
@@ -100,7 +102,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<_File> _gcodes = new ObservableCollection<_File>();
+        ObservableCollection<_File> _gcodes = new();
         public ObservableCollection<_File> Gcodes
         {
             get => _gcodes;
@@ -128,7 +130,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-
         string _target = "local";
         public string Target
         {
@@ -147,12 +148,14 @@ namespace PrintCostCalculator3d.ViewModels
         public OctoPrintUploadModelDialogViewModel(
             Action<OctoPrintUploadModelDialogViewModel> saveCommand, 
             Action<OctoPrintUploadModelDialogViewModel> cancelHandler, 
-            IDialogCoordinator dialogCoordinator, OctoPrintFileLocation location = null, string target = "",
+            IDialogCoordinator dialogCoordinator,
+            OctoPrintFileLocation location = null,
+            string target = "",
             ObservableCollection<_File> files = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
-            this._dialogCoordinator = dialogCoordinator;
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -186,16 +189,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region iCommands & Actions
-        public ICommand CreateNewGroupCommand
-        {
-            get => new RelayCommand(async(p) => await CreateNewGroupAction());
-        }
+        #region Commands & Actions
+        public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroupAction());
         async Task CreateNewGroupAction()
         {
             try
             {
-                var result = await this._dialogCoordinator.ShowInputAsync(this,
+                string result = await _dialogCoordinator.ShowInputAsync(this,
                         Strings.DialogRepetierCreateNewGroupHeadline,
                         Strings.DialogRepetierCreateNewGroupContent,
                         new MetroDialogSettings()
@@ -216,15 +216,33 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ReadGcodeFileCommand
-        {
-            get => new RelayCommand(p => ReadGcodeFileAction());
-        }
+        public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
         void ReadGcodeFileAction()
         {
             try
             {
-                var openFileDialog = new System.Windows.Forms.OpenFileDialog
+                List<string> files = FileManager.BrowseFiles(StaticStrings.FilterGCodeFile);
+                foreach (string file in files)
+                {
+                    string ext = Path.GetExtension(file);
+                    if (ext.ToLower() != ".gcode" && ext.ToLower() != ".gc" && ext.ToLower() != ".gco")
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        _File f = new(Path.GetFileName(file), file);
+                        Gcodes.Add(f);
+                        logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                    }
+                    catch (Exception exc)
+                    {
+                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    }
+                }
+                /*
+                System.Windows.Forms.OpenFileDialog openFileDialog = new()
                 {
                     Filter = StaticStrings.FilterGCodeFile,
                     Multiselect = true,
@@ -236,10 +254,13 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         string ext = Path.GetExtension(file);
                         if (ext.ToLower() != ".gcode" && ext.ToLower() != ".gc" && ext.ToLower() != ".gco")
+                        {
                             continue;
+                        }
+
                         try
                         {
-                            _File f = new _File(Path.GetFileName(file), file);
+                            _File f = new(Path.GetFileName(file), file);
                             Gcodes.Add(f);
                             logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
                         }
@@ -250,6 +271,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
 
                 }
+                */
             }
             catch (Exception exc)
             {
@@ -258,10 +280,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand OnDropFileCommand
-        {
-            get => new RelayCommand(p => OnDropFileAction(p));
-        }
+        public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
         void OnDropFileAction(object p)
         {
             try
@@ -281,7 +300,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     continue;
                                 try
                                 {
-                                    _File f = new _File(Path.GetFileName(file), file);
+                                    _File f = new(Path.GetFileName(file), file);
                                     Gcodes.Add(f);
                                     logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
                                 }
@@ -301,15 +320,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand
-        {
-            get { return new RelayCommand(async (p) => await DeleteSelectedFilesAction()); }
-        }
+        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction());
         async Task DeleteSelectedFilesAction()
         {
             try
             {
-                var res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRemoveSelectedFilesFromListHeadline,
                     Strings.DialogRemoveSelectedFilesFromListContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -321,8 +337,7 @@ namespace PrintCostCalculator3d.ViewModels
                         IList collection = new ArrayList(SelectedGcodeFiles);
                         for (int i = 0; i < collection.Count; i++)
                         {
-                            var file = collection[i] as _File;
-                            if (file == null)
+                            if (collection[i] is not _File file)
                                 continue;
                             logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             Gcodes.Remove(file);
@@ -337,17 +352,14 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
             }
         }
 
-        public ICommand UploadFilesCommand
-        {
-            get => new RelayCommand(async(p) => await UploadFilesAction());
-        }
+        public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
         async Task UploadFilesAction()
         {
             try
@@ -360,18 +372,22 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count);
 
-                    var res = await Server.UploadFileAsync(Location, Target, f.FilePath, false, false);
+                    bool res = await Server.UploadFileAsync(Location, Target, f.FilePath, false, false);
                     if(!res)
                     {
                         
                     }
                     if (prog != null)
                     {
-                        float test = (((float)i / Gcodes.Count) * 100f);
+                        float test = (float)i / Gcodes.Count * 100f;
                         if (i < Gcodes.Count - 1)
+                        {
                             prog.Report(Convert.ToInt32(test));
+                        }
                         else
+                        {
                             prog.Report(100);
+                        }
                     }
                     i++;
                 }

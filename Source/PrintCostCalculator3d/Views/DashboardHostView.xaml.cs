@@ -18,8 +18,8 @@ namespace PrintCostCalculator3d.Views
         public DashboardHostView()
         {
             InitializeComponent(); 
-            _viewModel = new DashboardHostViewModel(DialogCoordinator.Instance);
-            _viewModel.mainDropGrid = this.mainGrid;
+            _viewModel = new(DialogCoordinator.Instance);
+            _viewModel.mainDropGrid = mainGrid;
             DataContext = _viewModel;
 
             InterTabController.Partition = ApplicationName.Dashboard.ToString();
@@ -52,9 +52,10 @@ namespace PrintCostCalculator3d.Views
             _viewModel.OnViewHide();
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
+        
         {
-            _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
     }
 }

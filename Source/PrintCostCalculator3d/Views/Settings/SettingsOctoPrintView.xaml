@@ -11,8 +11,6 @@
              xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
-             xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
-             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
              
              dialogs:DialogParticipation.Register="{Binding}"
@@ -27,81 +25,120 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition />
         </Grid.RowDefinitions>
 
         <!-- Mandatory note from OctoPrint -->
-        <GroupBox Style="{StaticResource WithoutHeaderGroupBox}">
+        <GroupBox
+            Style="{StaticResource WithoutHeaderGroupBox}"
+            >
             <DockPanel>
-                <Image Grid.Column="0" Grid.Row="0" Width="64" Height="64" Source="/Resources/Images/Octoprint.png" VerticalAlignment="Center" DockPanel.Dock="Right"/>
-                <TextBlock Text="{x:Static localization:Strings.LegalNoteOctoprint}" Style="{StaticResource AccentTextBlock}" 
-                               TextWrapping="WrapWithOverflow" HorizontalAlignment="Left" VerticalAlignment="Center"
-                               Margin="10,5"
-                               />
+                <Image 
+                    Width="64"
+                    Height="64"
+                    Source="/Resources/Images/Octoprint.png" 
+                    VerticalAlignment="Center" 
+                    DockPanel.Dock="Right"
+                    />
+                <TextBlock 
+                    Text="{x:Static localization:Strings.LegalNoteOctoprint}"
+                    Style="{StaticResource AccentTextBlock}" 
+                    TextWrapping="WrapWithOverflow" 
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Center"
+                    Margin="10,5"
+                    />
             </DockPanel>
         </GroupBox>
 
         <!-- Content -->
         <TabControl
             Grid.Row="1"
-            Style="{StaticResource DefaultTabControl}">
+            Style="{StaticResource DefaultTabControl}"
+            >
             <TabItem
-                Header="{x:Static localization:Strings.General}">
+                Header="{x:Static localization:Strings.General}"
+                >
                 <!--<ScrollViewer>-->
-                <StackPanel Margin="10"
-                    Visibility="{Binding IsLocked, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"       
+                <StackPanel 
+                    Margin="10"
                     >
                     <!-- Hide OctoPrint features from the tool -->
                     <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                        <Rectangle 
+                            Width="20"
+                            Height="20"
+                            Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                            Margin="10"
+                            >
                             <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=TelevisionClean}" />
+                                <VisualBrush 
+                                    Stretch="Uniform" 
+                                    Visual="{iconPacks:Material Kind=Television}" 
+                                    />
                             </Rectangle.OpacityMask>
                         </Rectangle>
-                        <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.Note_OctoPrintShowFunctions}" 
-                                            Style="{StaticResource HelpImageRectangle}" Margin="10,5">
+                        <Rectangle 
+                            DockPanel.Dock="Right" 
+                            Width="24" 
+                            Height="24" 
+                            ToolTip="{x:Static localization:Strings.Note_OctoPrintShowFunctions}" 
+                            Style="{StaticResource HelpImageRectangle}"
+                            Margin="10,5"
+                            >
                             <Rectangle.Resources>
-                                <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
+                                <Style 
+                                    TargetType="{x:Type ToolTip}" 
+                                    BasedOn="{StaticResource WarnToolTip}" 
+                                    />
                             </Rectangle.Resources>
                         </Rectangle>
-                        <CheckBox x:Name="ckbShowFunctions" IsChecked="{Binding ShowOctoPrintFunctions}" Style="{StaticResource DefaultCheckBox}"  Margin="10">
-                            <TextBlock Text="{x:Static localization:Strings.ShowOctoPrintFeaturesInTool}" Margin="5" TextWrapping="Wrap"/>
+                        <CheckBox 
+                            x:Name="ckbShowFunctions"
+                            IsChecked="{Binding ShowOctoPrintFunctions}"
+                            Style="{StaticResource DefaultCheckBox}"  
+                            Margin="10"
+                            >
+                            <TextBlock 
+                                Text="{x:Static localization:Strings.ShowOctoPrintFeaturesInTool}" 
+                                Margin="5" 
+                                TextWrapping="Wrap"
+                                />
                         </CheckBox>
                     </DockPanel>
 
                     <!-- Enable Logging-->
                     <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                        <Rectangle 
+                            Width="20" 
+                            Height="20" 
+                            Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                            Margin="10"
+                            >
                             <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=BugReport}" />
+                                <VisualBrush 
+                                    Stretch="Uniform" 
+                                    Visual="{iconPacks:MaterialDesign Kind=BugReport}" 
+                                    />
                             </Rectangle.OpacityMask>
                         </Rectangle>
-                        <CheckBox x:Name="ckbLogger" IsChecked="{Binding EnableLogging}" Style="{StaticResource DefaultCheckBox}"  Margin="10">
-                            <TextBlock Text="{x:Static localization:Strings.ActivateLoggingForOctoPrint}" Margin="5" TextWrapping="Wrap"/>
+                        <CheckBox 
+                            x:Name="ckbLogger" 
+                            IsChecked="{Binding EnableLogging}"
+                            Style="{StaticResource DefaultCheckBox}"  
+                            Margin="10"
+                            >
+                            <TextBlock 
+                                Text="{x:Static localization:Strings.ActivateLoggingForOctoPrint}"
+                                Margin="5"
+                                TextWrapping="Wrap"
+                                />
                         </CheckBox>
                     </DockPanel>
 
-                    <!-- Secure Connection 
-                    <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=Security}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                        <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.Warning_SecureConnection}" 
-                                            Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                            <Rectangle.Resources>
-                                <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
-                            </Rectangle.Resources>
-                        </Rectangle>
-                        <CheckBox x:Name="ckbIsSecure" IsChecked="{Binding EnableSecureConnection}" Style="{StaticResource DefaultCheckBox}"  Margin="10">
-                            <TextBlock Text="{x:Static localization:Strings.LabelEnableSecureConnectionRepetierServerPro}" Margin="5" TextWrapping="Wrap"/>
-                        </CheckBox>
-                    </DockPanel>-->
-
                     <!-- UpdateInterval -->
                     <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=RefreshCircle}" />
                             </Rectangle.OpacityMask>
@@ -129,166 +166,6 @@
                             </Controls:NumericUpDown.Value>
                         </Controls:NumericUpDown>
                     </DockPanel>
-
-                    <!-- IP Address
-                    <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Domain}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                        <Label Content="{x:Static localization:Strings.LabelRepetierServerAddressMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                        <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.RepetierServerProConnectionNote}" 
-                                            Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                            <Rectangle.Resources>
-                                <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
-                            </Rectangle.Resources>
-                        </Rectangle>
-                        <TextBox x:Name="tbIp" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.TooltipIPAdressRepetierOrFQDN}" Margin="10">
-                            <TextBox.Text>
-                                <Binding Path="Address" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                    <Binding.ValidationRules>
-                                        <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                        <validators:RepetierServerConnectionStringValidator ValidatesOnTargetUpdated="True" />
-                                    </Binding.ValidationRules>
-                                </Binding>
-                            </TextBox.Text>
-                        </TextBox>
-                    </DockPanel>-->
-
-                    <!-- API Key 
-                    <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Key}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                        <Label Content="{x:Static localization:Strings.LabelAPIKeyRepetierMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                        <TextBox x:Name="tbApi" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.Watermark_OctoPrintApiKey}" Margin="10">
-                            <TextBox.Text>
-                                <Binding Path="API" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                    <Binding.ValidationRules>
-                                        <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                        <validators:OctoPrintApiKeyValidator ValidatesOnTargetUpdated="True" />
-                                    </Binding.ValidationRules>
-                                </Binding>
-                            </TextBox.Text>
-                        </TextBox>
-                    </DockPanel>-->
-                    
-                    <!-- Printer Name 
-                    <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Printer3d}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                        <Label Content="{x:Static localization:Strings.LabelPrinterNameMandatory}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-
-                        <Button 
-                            x:Name="btnQueryPrinter" Margin="10" VerticalAlignment="Top" Height="38"
-                            Command="{Binding LoadPrinterListCommand}" DockPanel.Dock="Right"
-                            >
-                            <Button.Style>
-                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                    <Setter Property="IsEnabled" Value="False" />
-                                    <Style.Triggers>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=tbIp, Path=(Validation.HasError)}" Value="False" />
-                                                <Condition Binding="{Binding ElementName=tbApi, Path=(Validation.HasError)}" Value="False" />
-                                                <Condition Binding="{Binding IsLoadingPrinters}" Value="False" />
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="IsEnabled" Value="True" />
-                                        </MultiDataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                    <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
-                                    </Rectangle.OpacityMask>
-                                </Rectangle>
-                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.LoadPrinterList}" TextAlignment="Center" Margin="10,5" />
-                            </Grid>
-                        </Button>
-                        <Controls:ProgressRing Visibility="{Binding IsLoadingPrinters, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" 
-                                          Height="{Binding ElementName=btnQueryPrinter, Path=ActualHeight}" Width="{Binding ElementName=btnQueryPrinter, Path=ActualHeight}" 
-                                          HorizontalAlignment="Left" IsActive="True" DockPanel.Dock="Right" />
-                        <ComboBox x:Name="cbPrinters" SelectedItem="{Binding SelectedPrinterProfile}" ItemsSource="{Binding PrinterProfiles}" Height="38"  Margin="10"
-                          DisplayMemberPath="Value.Name" SelectedValuePath="Value">
-                            <behaviors:Interaction.Triggers>
-                                <behaviors:EventTrigger EventName="SelectionChanged" >
-                                    <behaviors:InvokeCommandAction 
-                                Command="{Binding SelectedPrinterChangedCommand}" 
-                                CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
-                                </behaviors:EventTrigger>
-                            </behaviors:Interaction.Triggers>
-                        </ComboBox>
-                    </DockPanel>-->
-                    
-                    <!-- Printer Name 
-                    <DockPanel>
-                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Select}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                        <Label Content="{x:Static localization:Strings.LabelPrinterSlug}" Margin="5" MinWidth="200" VerticalContentAlignment="Center"/>
-                        <TextBox x:Name="tbName" Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.TooltipPrinterNameRepetier}" IsReadOnly="True" Margin="10">
-                            <TextBox.Text>
-                                <Binding Path="PrinterSlug" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                    <Binding.ValidationRules>
-                                        <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                    </Binding.ValidationRules>
-                                </Binding>
-                            </TextBox.Text>
-                        </TextBox>
-                    </DockPanel>
-                    <TextBlock Text="{x:Static localization:Strings.NoteRepetierServerPrinterName}" TextWrapping="WrapWithOverflow" Style="{StaticResource AccentTextBlock}" Margin="10"/>
--->
-                    
-                    <!-- Add printer
-                    <DockPanel LastChildFill="False">
-                        <Button 
-                            x:Name="btnAdd" Margin="10" VerticalAlignment="Top" Height="38"
-                            Command="{Binding AddServerToListCommand}" DockPanel.Dock="Right"
-                            >
-                            <Button.Style>
-                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                    <Setter Property="IsEnabled" Value="False" />
-                                    <Style.Triggers>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding ElementName=tbIp, Path=(Validation.HasError)}" Value="False" />
-                                                <Condition Binding="{Binding ElementName=tbApi, Path=(Validation.HasError)}" Value="False" />
-                                                <Condition Binding="{Binding IsLoadingPrinters}" Value="False" />
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="IsEnabled" Value="True" />
-                                        </MultiDataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
-                                    <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PlaylistPlus}" />
-                                    </Rectangle.OpacityMask>
-                                </Rectangle>
-                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Add}" TextAlignment="Center" Margin="10,5" />
-                            </Grid>
-                        </Button>
-                    </DockPanel>-->
-                    
                 </StackPanel>
                 <!--</ScrollViewer>-->
             </TabItem>
@@ -296,125 +173,153 @@
                 Header="{x:Static localization:Strings.Servers}">
                 <ScrollViewer>
                     <StackPanel>
-                        <DockPanel DockPanel.Dock="Top">
+                        <DockPanel 
+                            DockPanel.Dock="Top"
+                            >
                             <!-- Delete Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                    Command="{Binding DeleteSelectedMaterialsCommand}" CommandParameter="{Binding Workstep}" 
-                                    HorizontalAlignment="Right" DockPanel.Dock="Right"
-                                    >
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top" 
+                                Height="38"
+                                Width="45"
+                                Command="{Binding DeleteSelectedServersCommand}" 
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle 
+                                            Width="20" 
+                                            Height="20" 
+                                            Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                                            Margin="10,5,0,5"
+                                            >
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
+                                                <VisualBrush 
+                                                    Stretch="Uniform" 
+                                                    Visual="{iconPacks:Material Kind=Delete}"
+                                                    />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
-                                        <TextBlock Grid.Column="1" Text="" TextAlignment="Center" Margin="10,5" />
                                     </Grid>
                                 </Button.Content>
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                        <Setter Property="IsEnabled" Value="True" />
-                                        <Style.Triggers>
-                                            <MultiDataTrigger>
-                                                <MultiDataTrigger.Conditions>
-                                                    <Condition Binding="{Binding ElementName=mslbServers, Path=SelectedItems.Count}" Value="0" />
-                                                </MultiDataTrigger.Conditions>
-                                                <Setter Property="IsEnabled" Value="False" />
-                                            </MultiDataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
                             </Button>
+                            
                             <!-- Edit Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                    Command="{Binding EditSelectedServerCommand}" 
-                                    DockPanel.Dock="Right">
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top"
+                                Height="38" 
+                                Width="45"
+                                Command="{Binding EditSelectedServerCommand}" 
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle 
+                                            Width="20" 
+                                            Height="20" 
+                                            Fill="{DynamicResource MahApps.Brushes.Gray3}"
+                                            Margin="10,5,0,5"
+                                            >
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CircleEditOutline}" />
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=CircleEditOutline}"
+                                                    />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
                                     </Grid>
                                 </Button.Content>
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                        <Setter Property="IsEnabled" Value="False" />
-                                        <Style.Triggers>
-                                            <MultiDataTrigger>
-                                                <MultiDataTrigger.Conditions>
-                                                    <Condition Binding="{Binding ElementName=mslbServers, Path=SelectedItems.Count}" Value="1" />
-                                                </MultiDataTrigger.Conditions>
-                                                <Setter Property="IsEnabled" Value="True" />
-                                            </MultiDataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
                             </Button>
+                            
                             <!-- Add Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                Style="{StaticResource ImageButton}" Command="{Binding AddNewServerCommand}"
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewServerCommand}"
                                 >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle 
+                                            Width="20" 
+                                            Height="20" 
+                                            Fill="{DynamicResource MahApps.Brushes.Gray3}" 
+                                            Margin="10,5,0,5"
+                                            >
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Plus}" />
+                                                <VisualBrush 
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=Plus}"
+                                                    />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
                                     </Grid>
                                 </Button.Content>
                             </Button>
+                            
                             <!-- Add Button (new window) -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                Style="{StaticResource ImageButton}" Command="{Binding AddNewServerChildWindowCommand}"
+                            <Button 
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewServerChildWindowCommand}"
                                 >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle 
+                                            Width="20" 
+                                            Height="20" 
+                                            Fill="{DynamicResource MahApps.Brushes.Gray3}" 
+                                            Margin="10,5,0,5"
+                                            >
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=OpenInNew}" />
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=OpenInNew}"
+                                                    />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
                                     </Grid>
                                 </Button.Content>
                             </Button>
-                            <Label />
-                            <!-- SearchBox
-                            <TextBox 
-                                x:Name="TextBoxSearch" 
-                                VerticalAlignment="Center" HorizontalAlignment="Stretch" 
-                                Margin="10" 
-                                Text="{Binding SearchMaterial, UpdateSourceTrigger=PropertyChanged}" 
-                                Style="{StaticResource SearchTextBox}" />-->
+                            <Separator
+                                DockPanel.Dock="Right"                   
+                                Style="{StaticResource DefaultSeparator}"
+                                />
                         </DockPanel>
-                        <!--
-                        <TextBox x:Name="TextBoxSearchMaterial" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="10" Text="{Binding SearchMaterial, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SearchTextBox}" />
-                        -->
+
                         <CustomControls:MultiSelectListBox 
                             x:Name="mslbServers"
                             Margin="4"
                             ItemsSource="{Binding Servers}" 
                             SelectedItem="{Binding SelectedServer, UpdateSourceTrigger=PropertyChanged}" 
-                            SelectedItemsList="{Binding SelectedServerList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            SelectedItemsList="{Binding SelectedServersList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                             SelectionMode="Multiple">
                             <CustomControls:MultiSelectListBox.GroupStyle>
                                 <GroupStyle>
@@ -482,9 +387,10 @@
         </TabControl>
         
         <!-- Is Locked -->
-        <Grid Grid.Row="1" 
-              Visibility="{Binding IsLocked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"             
-              >
+        <Grid
+            Grid.Row="1" 
+            Visibility="{Binding IsLocked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"             
+            >
             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

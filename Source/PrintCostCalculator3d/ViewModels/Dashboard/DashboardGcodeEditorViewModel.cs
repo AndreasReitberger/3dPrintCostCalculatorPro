@@ -7,14 +7,17 @@ using ICSharpCode.AvalonEdit.Utils;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.SyntaxHighlighting;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Templates;
 using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.ViewModels._3dPrinting;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
@@ -255,14 +258,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.GcodeViewer_ExpandProfileView = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ExpandProfileView, value);
+                }
 
                 _expandProfileView = value;
-
-
                 if (_canProfileWidthChange)
+                {
                     ResizeProfile(false);
-
+                }
                 OnPropertyChanged();
             }
         }
@@ -280,14 +284,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
 
                 if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
+                {
                     // Do not save the size when collapsed
-                    SettingsManager.Current.GcodeViewer_ProfileWidth = value.Value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ProfileWidth, value.Value);
+                }
 
                 _profileWidth = value;
-
                 if (_canProfileWidthChange)
+                {
                     ResizeProfile(true);
-
+                }
                 OnPropertyChanged();
             }
         }
@@ -327,21 +333,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Constructor
-        //public DashboardGcodeEditorViewModel(IDialogCoordinator dialogCoordinator, DashboardTabContentType TabName, IList<GCode> files = null)
         public DashboardGcodeEditorViewModel(IDialogCoordinator dialogCoordinator, DashboardTabContentType TabName)
         {
             try
             {
                 TabContentType = TabName;
-                this._dialogCoordinator = dialogCoordinator;
+                _dialogCoordinator = dialogCoordinator;
                 GetHighlightingDefinitions();
 
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
 
                 //Gcodes = new ObservableCollection<GCode>(files);
                 SharedCalculatorInstance.OnGcodesChanged += SharedCalculatorInstance_OnGcodesChanged;
@@ -374,16 +375,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
-        }
-
-        void LoadSettings()
-        {
-            ProfileWidth = ExpandProfileView ?
-                new GridLength(SettingsManager.Current.GcodeViewer_ProfileWidth) :
-                new GridLength(GlobalStaticConfiguration.GcodeInfo_WidthCollapsed);
-            _tempProfileWidth = SettingsManager.Current.GcodeViewer_ProfileWidth;
-
-            ExpandProfileView = SettingsManager.Current.GcodeViewer_ExpandProfileView;
         }
 
         void RegisterMessages()
@@ -539,41 +530,90 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
         #endregion
 
-        #region iCommands & Actions
+        #region Commands & Actions
+
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.GcodeViewer_ExpandProfileView,
+                        ApplicationSettingsKey.GcodeViewer_ProfileWidth,
+                    });
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            // View
+                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeViewer_ExpandProfileView);
+                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeViewer_ProfileWidth);
+                            ProfileWidth = ExpandProfileView ?
+                                new GridLength(_tempProfileWidth) :
+                                new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
+
+                            IsLoading = false;
+
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+        #endregion
 
         #region TabControl
 
-        public ICommand AddTabCommand
-        {
-            get => new RelayCommand(async(p) => await AddTabAction()); 
-        }
+        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
         async Task AddTabAction()
         {
             try
             {
-                var _dialog = new CustomDialog() { Title = Strings.SelectedGcode };
-                var newViewModel = new SelectGcodesDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.SelectedGcode };
+                SelectGcodesDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    foreach (var file in instance.Gcodes)
+                    foreach (Gcode file in instance.Gcodes)
                     {
-                        var tab = TabItems.FirstOrDefault(tabItem => tabItem.Header == file.FileName);
+                        DragablzTabItem tab = TabItems.FirstOrDefault(tabItem => tabItem.Header == file.FileName);
                         if (tab == null)
                         {
                             TabItems.Add(new DragablzTabItem(file.FileName, new CodeEditorViewTemplate(_tabId, file), _tabId++));
                             SelectedTabIndex = TabItems.Count - 1;
                         }
                         else
+                        {
                             SelectedTabIndex = tab.Id;
+                        }
                     }
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    this._dialogCoordinator
+                    _dialogCoordinator
                 );
 
-                _dialog.Content = new Views._3dPrinting.SelectGcodesDialogView()
+                _dialog.Content = new SelectGcodesDialogView()
                 {
                     DataContext = newViewModel
                 };
@@ -583,7 +623,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -599,10 +639,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region DragnDrop
-        public ICommand OnDropFileCommand
-        {
-            get => new RelayCommand(async (p) => await OnDropFileAction(p));
-        }
+        public ICommand OnDropFileCommand => new RelayCommand(async (p) => await OnDropFileAction(p));
         async Task OnDropFileAction(object p)
         {
             try
@@ -628,7 +665,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 }
 
                             }
-                            await this._dialogCoordinator.ShowMessageAsync(this,
+                            _ = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogFileLoadedHeadline,
                                 Strings.DialogFileLoadedContent
                                 );
@@ -744,17 +781,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             SelectedTabIndex = TabItems.Count - 1;
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            try
+            await Task.Run(async () =>
             {
-                OnPropertyChanged(nameof(IsLicenseValid));
-
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

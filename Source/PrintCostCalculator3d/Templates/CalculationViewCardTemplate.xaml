@@ -31,7 +31,7 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition />
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
 
@@ -44,7 +44,7 @@
                                       Padding="0"
                                       Background="{DynamicResource MahApps.Brushes.Gray10}">
                                 <MenuItem.Icon>
-                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                    <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DotsVertical}" />
                                         </Rectangle.OpacityMask>
@@ -58,7 +58,7 @@
                                           
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=OpenInNew}" />
                                             </Rectangle.OpacityMask>
@@ -73,7 +73,7 @@
                                   CommandParameter="{Binding Calculation}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                             </Rectangle.OpacityMask>
@@ -88,7 +88,7 @@
                                   CommandParameter="{Binding Calculation}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Calculator}" />
                                             </Rectangle.OpacityMask>
@@ -116,7 +116,7 @@
                                   CommandParameter="{Binding Calculation}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSaveOutline}" />
                                             </Rectangle.OpacityMask>
@@ -144,7 +144,7 @@
                                   CommandParameter="{Binding Calculation}" 
                                   >
                                     <MenuItem.Icon>
-                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.ThemeForeground}">
+                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileExport}" />
                                             </Rectangle.OpacityMask>
@@ -193,14 +193,14 @@
             <!-- Container -->
             <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="10,4">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition />
                     <ColumnDefinition Width="4"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="4"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition />
                 </Grid.RowDefinitions>
                 
                 <!-- Price -->

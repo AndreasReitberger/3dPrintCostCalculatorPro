@@ -1,0 +1,298 @@
+{
+  "MaterialTypes": [
+    {
+      "Id": "8e484dcc-c4d5-46ab-beeb-af51cb3a68ed",
+      "Family": 0,
+      "Material": "PLA",
+      "Polymer": null
+    },
+    {
+      "Id": "622260a0-b22f-46e0-b374-a910e3e235a6",
+      "Family": 0,
+      "Material": "ABS",
+      "Polymer": null
+    },
+    {
+      "Id": "0e07ac70-41b8-406e-8552-ac6f865720d6",
+      "Family": 0,
+      "Material": "ASA",
+      "Polymer": null
+    },
+    {
+      "Id": "c44f621d-cbf5-40a1-bddf-28796008ae3c",
+      "Family": 0,
+      "Material": "PET",
+      "Polymer": null
+    },
+    {
+      "Id": "a393bec9-914e-48b6-9443-8e87d6d9ddf1",
+      "Family": 0,
+      "Material": "PETG",
+      "Polymer": null
+    },
+    {
+      "Id": "0e435ca7-e9db-4b61-8688-aa97871ffafb",
+      "Family": 0,
+      "Material": "FLEX",
+      "Polymer": null
+    },
+    {
+      "Id": "dccd7bc7-f11a-4dd0-87eb-c0a9997514ed",
+      "Family": 0,
+      "Material": "HIPS",
+      "Polymer": null
+    },
+    {
+      "Id": "8ad8b3aa-0ec5-4c74-9cf7-6d31fbdd55b8",
+      "Family": 0,
+      "Material": "EDGE",
+      "Polymer": null
+    },
+    {
+      "Id": "2fccb43e-c960-4ee1-a991-5fade4312f6d",
+      "Family": 0,
+      "Material": "NGEN",
+      "Polymer": null
+    },
+    {
+      "Id": "f2d85e22-322d-43b4-a30e-4deb3e1e0bd5",
+      "Family": 0,
+      "Material": "NYLON",
+      "Polymer": null
+    },
+    {
+      "Id": "bb49bbb2-3755-4599-9d23-d2816def487a",
+      "Family": 0,
+      "Material": "PVA",
+      "Polymer": null
+    },
+    {
+      "Id": "12484168-2cd0-4c24-9a6e-dffd9500dae9",
+      "Family": 0,
+      "Material": "PC",
+      "Polymer": null
+    },
+    {
+      "Id": "02665507-53f7-4556-82fe-3fc6c9d2ceff",
+      "Family": 0,
+      "Material": "PP",
+      "Polymer": null
+    },
+    {
+      "Id": "02c2d7c4-50dd-4cf4-b6de-bc4df2c29bba",
+      "Family": 0,
+      "Material": "PEI",
+      "Polymer": null
+    },
+    {
+      "Id": "f60bffeb-fbcc-436e-8ccd-53eb4050ad58",
+      "Family": 0,
+      "Material": "PEEK",
+      "Polymer": null
+    },
+    {
+      "Id": "59a7b1df-00f9-475d-af08-89f4c1506178",
+      "Family": 0,
+      "Material": "PEKK",
+      "Polymer": null
+    },
+    {
+      "Id": "1b3ddb51-f668-4126-aaa7-b482dce492ac",
+      "Family": 0,
+      "Material": "POM",
+      "Polymer": null
+    },
+    {
+      "Id": "424a3caf-3421-4d7d-b058-5179632c2b02",
+      "Family": 0,
+      "Material": "PSU",
+      "Polymer": null
+    },
+    {
+      "Id": "348118be-2b59-43ab-a149-bafb4b5dfb57",
+      "Family": 0,
+      "Material": "PVDF",
+      "Polymer": null
+    },
+    {
+      "Id": "f8dc5259-d09d-4293-9b65-98326a6d910d",
+      "Family": 0,
+      "Material": "SCAFF",
+      "Polymer": null
+    },
+    {
+      "Id": "5deef566-833e-4ceb-8f75-7dc94ebd64a0",
+      "Family": 0,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "4868d168-c0d6-473c-8dd3-48ff8bc1fe4f",
+      "Family": 1,
+      "Material": "TOUGH",
+      "Polymer": null
+    },
+    {
+      "Id": "cf353137-9cc4-438b-881b-59cf499367a8",
+      "Family": 1,
+      "Material": "CAST",
+      "Polymer": null
+    },
+    {
+      "Id": "747a5849-7609-4eff-866b-363438682095",
+      "Family": 1,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "e310404a-ef1c-4f09-b8c3-517e67b94019",
+      "Family": 2,
+      "Material": "Alumide",
+      "Polymer": "PA12-MED(Al)"
+    },
+    {
+      "Id": "3f20ad59-f300-4a50-8aa2-8d6dcf78475d",
+      "Family": 2,
+      "Material": "CarbonMide",
+      "Polymer": "PA12-CF"
+    },
+    {
+      "Id": "28df1545-2d21-493c-addb-b16e047bb7d7",
+      "Family": 2,
+      "Material": "EOS PEEK HP3",
+      "Polymer": "PEEK"
+    },
+    {
+      "Id": "d74ec5fb-19ef-41f0-b595-e2cf819d3b3e",
+      "Family": 2,
+      "Material": "PA 1101",
+      "Polymer": "PA11"
+    },
+    {
+      "Id": "f1447978-a9d9-4a51-bfa8-8620d9a95174",
+      "Family": 2,
+      "Material": "PA 1102 Black",
+      "Polymer": "PA11"
+    },
+    {
+      "Id": "7990e554-4aeb-4781-adb5-4c1db4c31bfa",
+      "Family": 2,
+      "Material": "PA 2105",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "1df654ec-265a-4dc7-b004-3d48cdafddba",
+      "Family": 2,
+      "Material": "PA 2200 Balance 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "ce1ad7bc-23ee-487f-b8a3-23cc5407f2cd",
+      "Family": 2,
+      "Material": "PA 2200 Performance 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "d1af5a71-4a41-4b0f-b48f-60cc734f9353",
+      "Family": 2,
+      "Material": "PA 2200 Speed 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "3dbb8e2c-3920-4242-a2a1-653f490abdc1",
+      "Family": 2,
+      "Material": "PA 2200 Top Speed 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "19aec2f7-8e22-4d98-9d25-836b3add4e86",
+      "Family": 2,
+      "Material": "PA 2201",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "deee8df0-8888-47d4-9866-564decf9caf6",
+      "Family": 2,
+      "Material": "PA 2202 Black",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "f1f2c1a3-c525-4ccb-a49e-01880a060af2",
+      "Family": 2,
+      "Material": "PA 2210 FR",
+      "Polymer": "PA12 FR"
+    },
+    {
+      "Id": "3d6c6b2c-149c-4d6e-b20a-ca139686d4e3",
+      "Family": 2,
+      "Material": "PA 2241 FR",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "f9e4ad77-64eb-440a-a88f-4fe69ce4c782",
+      "Family": 2,
+      "Material": "PA 2100 GF",
+      "Polymer": "PA12-GB"
+    },
+    {
+      "Id": "6472498c-25e8-453e-b7f4-efe3f22008eb",
+      "Family": 2,
+      "Material": "PP 1101",
+      "Polymer": "PA12-MED(Al)"
+    },
+    {
+      "Id": "135d2eb5-90b9-4133-9da7-1afbd632b2e0",
+      "Family": 2,
+      "Material": "PrimeCast 101",
+      "Polymer": "PP"
+    },
+    {
+      "Id": "98b62619-14f5-4c9e-8518-797b9565c2fa",
+      "Family": 2,
+      "Material": "PrimePart® PLUS PA 2221",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "69fd5614-779a-4df5-b7b4-29854daf75c5",
+      "Family": 2,
+      "Material": "PrimePart® ST PEBA 2301",
+      "Polymer": "TPA"
+    },
+    {
+      "Id": "3c589b7e-6633-44e2-8d33-56e902ed0698",
+      "Family": 2,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "349e42d7-b475-4862-a3ba-76c7dd1a1be6",
+      "Family": 3,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "717e5cb2-e105-4fe3-8770-039319f051c4",
+      "Family": 1,
+      "Material": "WASHABLE",
+      "Polymer": null
+    },
+    {
+      "Id": "506a0be3-54f4-44e8-bf33-6b61a91a7cb0",
+      "Family": 1,
+      "Material": "FLEX",
+      "Polymer": null
+    },
+    {
+      "Id": "21448075-93dc-4b70-8a87-8aff551fec5d",
+      "Family": 1,
+      "Material": "DENTAL",
+      "Polymer": null
+    },
+    {
+      "Id": "00c691aa-a3cb-44b9-813e-77fa0d35ad83",
+      "Family": 1,
+      "Material": "BIO",
+      "Polymer": null
+    }
+  ]
+}

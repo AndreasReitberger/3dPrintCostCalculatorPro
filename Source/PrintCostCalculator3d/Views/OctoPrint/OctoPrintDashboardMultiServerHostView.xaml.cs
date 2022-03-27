@@ -1,7 +1,8 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.ViewModels;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using PrintCostCalculator3d.ViewModels;
 
 namespace PrintCostCalculator3d.Views
 {
@@ -10,10 +11,10 @@ namespace PrintCostCalculator3d.Views
     /// </summary>
     public partial class OctoPrintDashboardMultiServerHostView : UserControl
     {
-        readonly OctoPrintDashboardMultiServerHostViewModel _viewModel;
+        readonly OctoPrintDashboardMultiServerHostViewModel _viewModel = new(DialogCoordinator.Instance);
         public OctoPrintDashboardMultiServerHostView()
         {
-            InitializeComponent(); _viewModel = new OctoPrintDashboardMultiServerHostViewModel(DialogCoordinator.Instance);
+            InitializeComponent();
             DataContext = _viewModel;
 
             InterTabController.Partition = "OctoPrintMultiServerDashboard"; //ApplicationName.OctoPrintMultiServerDashboard.ToString();
@@ -44,9 +45,9 @@ namespace PrintCostCalculator3d.Views
             _viewModel.OnViewHide();
         }
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            _viewModel.OnViewVisible();
+            await _viewModel.OnViewVisibleAsync();
         }
     }
 }

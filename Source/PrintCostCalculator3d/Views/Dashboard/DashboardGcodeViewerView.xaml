@@ -48,7 +48,7 @@
             <DockPanel>
                 <!-- Selected Gcode -->
                 <DockPanel DockPanel.Dock="Top">
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                         <Rectangle.OpacityMask>
                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=File}" />
                         </Rectangle.OpacityMask>
@@ -82,9 +82,9 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition  />
                             </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Delete}" />
                                 </Rectangle.OpacityMask>
@@ -119,9 +119,9 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition  />
                             </Grid.ColumnDefinitions>
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
                                 </Rectangle.OpacityMask>
@@ -163,7 +163,7 @@
                 <DockPanel DockPanel.Dock="Top" 
                            Visibility="{Binding IsWorking, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                            >
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                         <Rectangle.OpacityMask>
                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ProgressCheck}" />
                         </Rectangle.OpacityMask>
@@ -173,7 +173,7 @@
                                             Margin="5" ToolTip="{x:Static localization:Strings.Documentation}" 
                                             Cursor="Hand" HorizontalAlignment="Center" VerticalAlignment="Center" Width="45" MinWidth="0">
                         <StackPanel Orientation="Horizontal">
-                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}">
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=BookPerspectiveHelp}" />
                                 </Rectangle.OpacityMask>
@@ -211,7 +211,7 @@
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition  />
                                 </Grid.ColumnDefinitions>
 
                                 <Rectangle Width="20" Height="20" Margin="10,4,0,4" Fill="{DynamicResource MahApps.Brushes.Gray3}"
@@ -274,9 +274,9 @@
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition  />
                                             </Grid.ColumnDefinitions>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                 <Rectangle.OpacityMask>
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Magnify}" />
                                                 </Rectangle.OpacityMask>
@@ -288,7 +288,7 @@
                             
                             <!--  Layer slider -->
                             <DockPanel DockPanel.Dock="Bottom">
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Layers}" />
                                     </Rectangle.OpacityMask>
@@ -368,9 +368,9 @@
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition  />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Magnify}" />
                                                     </Rectangle.OpacityMask>

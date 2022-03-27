@@ -1,11 +1,14 @@
 ﻿using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -13,8 +16,7 @@ namespace PrintCostCalculator3d.ViewModels
     class SettingsGcodeParserViewModel : ViewModelBase
     {
         #region Variables
-        //readonly IDialogCoordinator _dialogCoordinator;
-        //readonly bool _isLoading;
+        readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
@@ -27,8 +29,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (value == _PreferValuesInCommentsFromKnownSlicers)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.GcodeParser_PreferValuesInCommentsFromKnownSlicers = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
+                }
                 _PreferValuesInCommentsFromKnownSlicers = value;
                 OnPropertyChanged();
             }
@@ -44,8 +47,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.General_BackgroundJobInterval = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
+                }
                 _backgroundJobInterval = value;
                 OnPropertyChanged();
             }
@@ -60,7 +64,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (value == _printerConfig)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.GcodeParser_PrinterConfig = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
+                }
                 _printerConfig = value;
                 OnPropertyChanged();
             }
@@ -78,9 +84,8 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 if (!IsLoading)
                 {
-                    SettingsManager.Current.GcodeParser_PrinterConfigs = value;
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
                 }
-
                 _printerConfigs = value;
                 OnPropertyChanged();
             }
@@ -98,6 +103,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
+        
         double _aMax_xy = 1000;
         public double AMax_xy
         {
@@ -183,36 +189,65 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion   
 
         #region Constructor, LoadSettings
-        public SettingsGcodeParserViewModel()
-        {
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
         public SettingsGcodeParserViewModel(IDialogCoordinator instance)
         {
-            _ = instance;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
-
-
-        void LoadSettings()
-        {
-            PreferValuesInCommentsFromKnownSlicers = SettingsManager.Current.GcodeParser_PreferValuesInCommentsFromKnownSlicers;
-            PrinterConfigs = SettingsManager.Current.GcodeParser_PrinterConfigs;
-            PrinterConfig = SettingsManager.Current.GcodeParser_PrinterConfig;
-            //BackgroundJobInterval = SettingsManager.Current.General_BackgroundJobInterval;
+            _dialogCoordinator = instance;
+            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 
         #region ICommands & Actions
-        public ICommand SelectedPrinterConfigChangedCommand
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand((p) => SelectedPrinterConfigChangedAction(p)); }
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers,
+                        ApplicationSettingsKey.GcodeParser_PrinterConfigs,
+                        ApplicationSettingsKey.GcodeParser_PrinterConfig,
+
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+                            PrinterConfigs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
+                            PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<SlicerPrinterConfiguration>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        #endregion
+
+        public ICommand SelectedPrinterConfigChangedCommand => new RelayCommand((p) => SelectedPrinterConfigChangedAction(p));
 
         void SelectedPrinterConfigChangedAction(object parameter)
         {
@@ -234,20 +269,15 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand DeleteCommand
-        {
-            get { return new RelayCommand((p) => DeleteAction()); }
-        }
+        public ICommand DeleteCommand => new RelayCommand((p) => DeleteAction());
 
         void DeleteAction()
         {
             _ = PrinterConfigs.Remove(PrinterConfig);
             PrinterConfig = PrinterConfigs.Count > 0 ? PrinterConfigs[0] : null;
         }
-        public ICommand AddCommand
-        {
-            get { return new RelayCommand((p) => AddAction(), p => AddCommand_CanExecute()); }
-        }
+        
+        public ICommand AddCommand => new RelayCommand((p) => AddAction(), p => AddCommand_CanExecute());
         bool AddCommand_CanExecute()
         {
             bool execute =
@@ -274,10 +304,17 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region Methods
-        public void OnViewVisible()
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
         {
-
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

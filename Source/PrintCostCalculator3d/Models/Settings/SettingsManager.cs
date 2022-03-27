@@ -1,23 +1,23 @@
-﻿using log4net;
+﻿using AndreasReitberger.Models;
+using log4net;
+using PrintCostCalculator3d.Resources.Localization;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
-using PrintCostCalculator3d.Models._3dprinting;
-using PrintCostCalculator3d.Models.Exporter;
-using PrintCostCalculator3d.Resources.Localization;
-using AndreasReitberger;
-using Assimp.Configs;
-using AndreasReitberger.Models;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
+    [Obsolete]
     public static class SettingsManager
     {
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        #region Logger
+        static readonly ILog logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        #endregion
 
         const string SettingsFolderName = "Settings";
         const string SettingsFileName = "Settings";
@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public static bool ForceRestart { get; set; }
         public static bool HotKeysChanged { get; set; }
 
-        static string GetApplicationName()
+        public static string GetApplicationName()
         {
             try
             {
@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        static string GetApplicationLocation()
+        public static string GetApplicationLocation()
         {
             try
             {
@@ -132,8 +132,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public static string GetSettingsLocationNotPortable()
         {
-            var settingsLocation = GetCustomSettingsLocation();
-
+            string settingsLocation = GetCustomSettingsLocation();
             if (!string.IsNullOrEmpty(settingsLocation) && Directory.Exists(settingsLocation))
                 return settingsLocation;
 
@@ -148,17 +147,15 @@ namespace PrintCostCalculator3d.Models.Settings
                 if (File.Exists(GetSettingsFilePath()))
                 {
                     SettingsInfo settingsInfo;
-
-                    var xmlSerializer = new XmlSerializer(typeof(SettingsInfo));
+                    XmlSerializer xmlSerializer = new(typeof(SettingsInfo));
                     //var xmlSerializer = new XmlSerializer(typeof(ExporterTemplate));
-
-                    using (var fileStream = new FileStream(GetSettingsFilePath(), FileMode.Open))
+                    UpdateOutdatedApplicationNames(GetSettingsFilePath());
+                    using (FileStream fileStream = new(GetSettingsFilePath(), FileMode.Open))
                     {
                         settingsInfo = (SettingsInfo)xmlSerializer.Deserialize(fileStream);
                     }
 
                     Current = settingsInfo;
-
                     // Set the setting changed to false after loading them from a file...
                     Current.SettingsChanged = false;
                 }
@@ -170,7 +167,33 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                // Move corrupted settings file
+                Backup(Path.Combine(GetSettingsLocation(), "Corrupted", DateTime.Now.Ticks.ToString()));
                 Current = new SettingsInfo();
+            }
+        }
+
+        private static void UpdateOutdatedApplicationNames(string settingsFile)
+        {
+            try
+            {
+                Dictionary<string, string> outdatedAppNames = new()
+                {
+                    {"_3dPrintingCalculation", nameof(ApplicationName.Calcualtions)},
+                    { "_3dPrintingPrinter", nameof(ApplicationName.Printers)},
+                    { "_3dPrintingMaterial", nameof(ApplicationName.Materials)},
+                    { "_3dPrintingWorkstep", nameof(ApplicationName.Worksteps)},
+                };
+                string text = File.ReadAllText(settingsFile);
+                foreach(var keypair in outdatedAppNames)
+                {
+                    text = text.Replace(keypair.Key, keypair.Value);
+                }               
+                File.WriteAllText(settingsFile, text);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -179,15 +202,14 @@ namespace PrintCostCalculator3d.Models.Settings
             try
             {
                 // Create the directory if it does not exist
-                Directory.CreateDirectory(GetSettingsLocation());
-                var t = GetSettingsLocation();
-                var xmlSerializer = new XmlSerializer(typeof(SettingsInfo));
+                _ = Directory.CreateDirectory(GetSettingsLocation());
+                string t = GetSettingsLocation();
+                XmlSerializer xmlSerializer = new(typeof(SettingsInfo));
 
-                using (var fileStream = new FileStream(Path.Combine(GetSettingsFilePath()), FileMode.Create))
+                using (FileStream fileStream = new(Path.Combine(GetSettingsFilePath()), FileMode.Create))
                 {
                     xmlSerializer.Serialize(fileStream, Current);
                 }
-
                 // Set the setting changed to false after saving them as file...
                 Current.SettingsChanged = false;
             }
@@ -204,27 +226,30 @@ namespace PrintCostCalculator3d.Models.Settings
 
         static void MoveSettings(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
         {
-            var sourceFiles = Directory.GetFiles(sourceLocation);
-
+            string[] sourceFiles = Directory.GetFiles(sourceLocation);
             // Create the dircetory and copy the files to the new location
-            Directory.CreateDirectory(targedLocation);
-
-            foreach (var file in sourceFiles)
+            _ = Directory.CreateDirectory(targedLocation);
+            foreach (string file in sourceFiles)
             {
                 // Skip if file exists and user don't want to overwrite it
                 if (!overwrite && (filesTargedLocation ?? throw new ArgumentNullException(nameof(filesTargedLocation))).Any(x => Path.GetFileName(x) == Path.GetFileName(file)))
+                {
                     continue;
-
+                }
                 File.Copy(file, Path.Combine(targedLocation, Path.GetFileName(file)), overwrite);
             }
 
             // Delete the old files
-            foreach (var file in sourceFiles)
+            foreach (string file in sourceFiles)
+            {
                 File.Delete(file);
+            }
 
             // Delete the folder, if it is not the default settings locations and does not contain any files or directories
             if (sourceLocation != GetDefaultSettingsLocation() && Directory.GetFiles(sourceLocation).Length == 0 && Directory.GetDirectories(sourceLocation).Length == 0)
+            {
                 Directory.Delete(sourceLocation);
+            }
         }
 
         public static Task MakePortableAsync(bool isPortable, bool overwrite)
@@ -273,7 +298,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 // Version is 0.0.0.0 on first run or settings reset --> skip updates 
                 if (settingsVersion > new Version("0.0.0.0"))
                 {
-                    var reorderApplications = false;
+                    bool reorderApplications = false;
 
                     if (Current.GcodeParser_PrinterConfigs.Count == 0)
                     {
@@ -289,10 +314,21 @@ namespace PrintCostCalculator3d.Models.Settings
                         });
                     }
 
-                    // Features added in 1.2.4.0
-                    if (settingsVersion < new Version("1.2.4.0"))
-                    { 
-                        
+                    // Features added in 1.2.10.0
+                    if (settingsVersion < new Version("1.2.10.0"))
+                    {
+                        if(Current.Slicers?.Count > 0)
+                        {
+                            // Migrate slicer, if any
+                            Current.Slicer_Slicers = new(Current.Slicers.Select(slicer => new Slicer3d()
+                            {
+                                Id = slicer.Id,
+                                SlicerName = (AndreasReitberger.Enums.Slicer)Enum.Parse(typeof(AndreasReitberger.Enums.Slicer), slicer.SlicerName.ToString()),
+                                DownloadUri = slicer.DownloadUri,
+                                InstallationPath = slicer.InstallationPath,                              
+                            }));
+                        }
+                        reorderApplications = true;
                     }
 
                     // Reorder application view
@@ -303,7 +339,9 @@ namespace PrintCostCalculator3d.Models.Settings
                 }
                 // Set material types if missing
                 if (Current.MaterialTypes.Count == 0)
-                    Current.MaterialTypes = GlobalStaticConfiguration.MaterialTypes;
+                {
+                    Current.MaterialTypes = new(GlobalStaticConfiguration.DefaultMaterialTypes);
+                }
                 // Update settings version
                 Current.SettingsVersion = programmVersion.ToString();
             }
@@ -322,7 +360,9 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     string newPath = destinationFolder;
                     if (!Directory.Exists(newPath))
-                        Directory.CreateDirectory(newPath);
+                    {
+                        _ = Directory.CreateDirectory(newPath);
+                    }
                     File.Copy(
                         fileInfo.FullName,
                         Path.Combine(newPath, fileInfo.Name),

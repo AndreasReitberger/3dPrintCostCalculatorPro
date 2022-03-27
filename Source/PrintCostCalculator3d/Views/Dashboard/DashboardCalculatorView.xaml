@@ -4,10 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              
-             xmlns:local="clr-namespace:PrintCostCalculator3d"
-             xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"       
+             xmlns:controls="clr-namespace:PrintCostCalculator3d.Controls"       
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"       
-             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dashboard"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
@@ -15,7 +14,6 @@
              xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-             xmlns:Enums="clr-namespace:AndreasReitberger.Enums;assembly=3dPrintCalculatorLibrary"
              
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
@@ -23,12 +21,6 @@
              d:DataContext="{d:DesignInstance viewModels:DashboardCalculatorViewModel}"
              >
     <UserControl.Resources>
-        <ObjectDataProvider x:Key="Units" MethodName="GetValues" ObjectType="{x:Type Enums:Unit}">
-            <ObjectDataProvider.MethodParameters>
-                <x:Type Type="Enums:Unit"/>
-            </ObjectDataProvider.MethodParameters>
-        </ObjectDataProvider>
-
         <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
         <converters:IsObjectNullToBoolConverter x:Key="IsObjectNullToBoolConverter" />
@@ -61,7 +53,9 @@
 
                 Margin="5" Grid.Column="0" Grid.ColumnSpan="5">
                 <!-- General -->
-                <TabItem Header="{x:Static localization:Strings.General}">
+                <TabItem 
+                    Header="{x:Static localization:Strings.General}"
+                    >
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -71,7 +65,7 @@
                         <StackPanel>
                             <!-- Selected Calculation -->
                             <DockPanel>
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CalculatorVariant}" />
                                     </Rectangle.OpacityMask>
@@ -93,9 +87,9 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition  />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=NotificationClearAll}" />
                                             </Rectangle.OpacityMask>
@@ -104,9 +98,13 @@
                                     </Grid>
                                 </Button>
 
-                                <ComboBox x:Name="cbCalculation" SelectedItem="{Binding Calculation}" 
-                                            ItemsSource="{Binding Calculations}" Height="38" Margin="5"
-                                            >
+                                <ComboBox 
+                                    x:Name="cbCalculation" 
+                                    SelectedItem="{Binding Calculation}" 
+                                    ItemsSource="{Binding Calculations}" 
+                                    Height="38"
+                                    Margin="5"
+                                    >
                                     <ComboBox.Style>
                                         <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBox}">
                                             <Setter Property="IsEnabled" Value="True"/>
@@ -120,16 +118,96 @@
                                     <!-- Mahapps 2.x -->
                                     <behaviors:Interaction.Triggers>
                                         <behaviors:EventTrigger EventName="SelectionChanged" >
+                                            <behaviors:InvokeCommandAction
+                                                Command="{Binding SelectedCalculationChangedCommand}" 
+                                                CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"
+                                                />
+                                        </behaviors:EventTrigger>
+                                    </behaviors:Interaction.Triggers>
+                                </ComboBox>
+                            </DockPanel>
+                            
+                            <!-- Selected Customer -->
+                            <DockPanel>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Account}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label 
+                                    Content="{x:Static localization:Strings.LabelSelectedCustomer}" 
+                                    Margin="2" 
+                                    MinWidth="160" 
+                                    VerticalAlignment="Center"
+                                    />
+                                <Label 
+                                    Width="92" 
+                                    DockPanel.Dock="Right" 
+                                    Margin="5"
+                                    />
+                                <!--
+                                <Button 
+                                    Margin="5,5,52,5"
+                                    VerticalAlignment="Top" 
+                                    Height="35" 
+                                    Width="45"
+                                    DockPanel.Dock="Right"
+                                    Command="{Binding NewCalculationCommand}" 
+                                    CommandParameter="{Binding ElementName=cbCalculation, Path=SelectedItem}"
+                                    ToolTip="{x:Static localization:Strings.Clear}"
+                                    >
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource ImageButton}">
+                                            <Setter Property="IsEnabled" Value="True"/>
+                                            <Style.Triggers>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition  />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=NotificationClearAll}" />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Grid>
+                                </Button>
+                                -->
+
+                                <ComboBox 
+                                    IsEditable="True"
+                                    SelectedItem="{Binding SelectedCustomer}" 
+                                    ItemsSource="{Binding Customers}" 
+                                    Height="38"
+                                    Margin="5"
+                                    >
+                                    <ComboBox.Style>
+                                        <Style TargetType="ComboBox" BasedOn="{StaticResource EditableVirtualizedComboBox}">
+                                            <Setter Property="IsEnabled" Value="True"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Customers.Count}" Value="0">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ComboBox.Style>
+                                    <!-- Mahapps 2.x 
+                                    <behaviors:Interaction.Triggers>
+                                        <behaviors:EventTrigger EventName="SelectionChanged" >
                                             <behaviors:InvokeCommandAction Command="{Binding SelectedCalculationChangedCommand}" 
                                                                             CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
                                         </behaviors:EventTrigger>
                                     </behaviors:Interaction.Triggers>
+                                    -->
                                 </ComboBox>
                             </DockPanel>
 
                             <!-- Project name -->
                             <DockPanel>
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=RenameBox}" />
                                     </Rectangle.OpacityMask>
@@ -161,7 +239,7 @@
                                 <!-- Icon -->
                                 <Rectangle 
                                     VerticalAlignment="Top"
-                                    Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" 
+                                    Style="{StaticResource ImageButtonIconRectangle}" 
                                     Margin="10,10,0,10">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileMultipleOutline}" />
@@ -188,9 +266,9 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition  />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PlaylistPlus}" />
                                             </Rectangle.OpacityMask>
@@ -214,9 +292,9 @@
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition  />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                             <Rectangle.OpacityMask>
                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=ListAdd}" />
                                             </Rectangle.OpacityMask>
@@ -229,8 +307,20 @@
                                 <DockPanel DockPanel.Dock="Top" >
                                     <CheckBox 
                                         IsChecked="{Binding ShowSelectedFiles}" 
-                                        Style="{StaticResource MahApps.Styles.ToggleButton.TreeViewItem.ExpandCollapse}"/>
-                                    <Controls:Badged 
+                                        Style="{StaticResource MahApps.Styles.ToggleButton.TreeViewItem.ExpandCollapse}"
+                                        />
+                                    <Rectangle 
+                                        DockPanel.Dock="Right" 
+                                        Width="24" 
+                                        Height="24"
+                                        ToolTip="{x:Static localization:Strings.ToolTip_GcodeFiles}" 
+                                        Style="{StaticResource HelpImageRectangle}" 
+                                        Margin="10,5">
+                                        <Rectangle.Resources>
+                                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                        </Rectangle.Resources>
+                                    </Rectangle>
+                                    <mah:Badged 
                                         DockPanel.Dock="Left"
                                         Margin="10,5"
                                         BadgePlacementMode="Left" 
@@ -248,7 +338,7 @@
                                             </TextBlock.Style>
                                         </TextBlock>
 
-                                    </Controls:Badged>
+                                    </mah:Badged>
                                 </DockPanel>
                             </DockPanel>
 
@@ -272,7 +362,7 @@
                                         </Style>
                                     </ScrollViewer.Style>
                                     <!-- SelectedItemsList="{Binding SelectedFilesList}" -->
-                                    <CustomControls:MultiSelectDataGrid
+                                    <controls:MultiSelectDataGrid
                                         ItemsSource="{Binding Files}"
                                         Style="{StaticResource DefaultDataGrid}"
                                         CanUserAddRows="False"
@@ -280,32 +370,32 @@
                                         AutoGenerateColumns="False"
                                         IsReadOnly="False"
                                         >
-                                        <CustomControls:MultiSelectDataGrid.Columns>
+                                        <controls:MultiSelectDataGrid.Columns>
                                             <DataGridTextColumn 
                                                     Header="{x:Static localization:Strings.FileName}"
                                                     Binding="{Binding FileName}"/>
                                             <!-- Binding="{Binding PrintTime, Converter={StaticResource DecimalHoursToTimeSpanConverter}}"-->
-                                            <Controls:DataGridNumericUpDownColumn 
+                                            <mah:DataGridNumericUpDownColumn 
                                                     Header="{x:Static localization:Strings.PrintTime}"
                                                     Binding="{Binding PrintTime}"
                                                 
                                                 />
                                             <!-- Binding="{Binding Volume, StringFormat={}{0} cm³}" -->
-                                            <Controls:DataGridNumericUpDownColumn 
+                                            <mah:DataGridNumericUpDownColumn 
                                                     Header="{x:Static localization:Strings.Volume}"
                                                     Binding="{Binding Volume}"
                                                     StringFormat="{}{0} cm³"
                                                 />
                                             <!-- Binding="{Binding Weight.Weight}"  -->
-                                            <Controls:DataGridNumericUpDownColumn 
+                                            <mah:DataGridNumericUpDownColumn 
                                                 Header="{x:Static localization:Strings.Weight}"
                                                 Binding="{Binding Weight.Weight}"
                                                 />
-
+                                            <!-- ItemsSource="{Binding Source={StaticResource Units}}" -->
                                             <DataGridComboBoxColumn
                                                 Header="{x:Static localization:Strings.Unit}"
                                                 SelectedItemBinding="{Binding Weight.Unit}"
-                                                ItemsSource="{Binding Source={StaticResource Units}}"
+                                                ItemsSource="{Binding Units}"
                                                 />
                                             <DataGridTextColumn 
                                                 Header="{x:Static localization:Strings.WeightInGramm}"
@@ -313,13 +403,13 @@
                                                 IsReadOnly="True"
                                                 />
                                             
-                                            <Controls:DataGridNumericUpDownColumn
+                                            <mah:DataGridNumericUpDownColumn
                                                 Header="{x:Static localization:Strings.Quantity}"
                                                 Binding="{Binding Quantity}"
                                                 Minimum="1"
                                                 />
-                                        </CustomControls:MultiSelectDataGrid.Columns>
-                                    </CustomControls:MultiSelectDataGrid>
+                                        </controls:MultiSelectDataGrid.Columns>
+                                    </controls:MultiSelectDataGrid>
                                 </ScrollViewer>
                                 <!-- If no files added -->
                                 <TextBlock
@@ -341,6 +431,10 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                             </Grid>
+                            
+                            <Separator
+                                Style="{StaticResource DefaultSeparator}"
+                                />
                         </StackPanel>
 
                         <!-- Calculation information -->
@@ -393,7 +487,7 @@
                                             >
                                             <!-- Energy costs -->
                                             <DockPanel>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerPlug}" />
                                                     </Rectangle.OpacityMask>
@@ -401,21 +495,21 @@
                                                 <Label Content="{x:Static localization:Strings.LabelEnergyCostsMandatory}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                 <Label Content="ct/kWh" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
-                                                <Controls:NumericUpDown StringFormat="C2" Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                <mah:NumericUpDown StringFormat="C2" Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     ToolTip="{x:Static localization:Strings.TooltipEnergyCosts}"
                                                                     >
-                                                    <Controls:NumericUpDown.Value>
+                                                    <mah:NumericUpDown.Value>
                                                         <Binding Path="EnergyCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                             <Binding.ValidationRules>
                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                             </Binding.ValidationRules>
                                                         </Binding>
-                                                    </Controls:NumericUpDown.Value>
-                                                </Controls:NumericUpDown>
+                                                    </mah:NumericUpDown.Value>
+                                                </mah:NumericUpDown>
                                             </DockPanel>
                                             <!-- Power Consumption slider -->
                                             <DockPanel>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerSettings}" />
                                                     </Rectangle.OpacityMask>
@@ -423,18 +517,18 @@
                                                 <Label Content="{x:Static localization:Strings.LabelPowerLevel}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                 <Label Content="{x:Static localization:StaticStrings.Percent}" Margin="5" DockPanel.Dock="Right" MinWidth="92"/>
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
-                                                <Controls:NumericUpDown Minimum="0" Maximum="100" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                <mah:NumericUpDown Minimum="0" Maximum="100" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                 DockPanel.Dock="Right"
                                                                 MinWidth="100"
                                                                 >
-                                                    <Controls:NumericUpDown.Value>
+                                                    <mah:NumericUpDown.Value>
                                                         <Binding Path="PowerLevel" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                             <Binding.ValidationRules>
                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                             </Binding.ValidationRules>
                                                         </Binding>
-                                                    </Controls:NumericUpDown.Value>
-                                                </Controls:NumericUpDown>
+                                                    </mah:NumericUpDown.Value>
+                                                </mah:NumericUpDown>
                                                 <Label Content="{x:Static localization:Strings.Or}" Margin="5" DockPanel.Dock="Right"/>
                                                 <Slider 
                                                     Value="{Binding PowerLevel}" 
@@ -492,7 +586,7 @@
                                             >
                                             <!-- Tax rate -->
                                             <DockPanel>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Calculator}" />
                                                     </Rectangle.OpacityMask>
@@ -500,22 +594,22 @@
                                                 <Label Content="{x:Static localization:Strings.LabelTaxRate}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                 <Label Content="%" DockPanel.Dock="Right" Margin="10,5,5,5" MinWidth="92"/>
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
-                                                <Controls:NumericUpDown 
+                                                <mah:NumericUpDown 
                                                     x:Name="nudTaxRate" Minimum="0"  Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                     ToolTip="{x:Static localization:Strings.TooltipTaxRate}">
-                                                    <Controls:NumericUpDown.Value>
+                                                    <mah:NumericUpDown.Value>
                                                         <Binding Path="Taxrate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                             <Binding.ValidationRules>
                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                             </Binding.ValidationRules>
                                                         </Binding>
-                                                    </Controls:NumericUpDown.Value>
-                                                    <Controls:NumericUpDown.Style>
-                                                        <Style TargetType="{x:Type Controls:NumericUpDown}" BasedOn="{StaticResource DefaultNumericUpDown}">
+                                                    </mah:NumericUpDown.Value>
+                                                    <mah:NumericUpDown.Style>
+                                                        <Style TargetType="{x:Type mah:NumericUpDown}" BasedOn="{StaticResource DefaultNumericUpDown}">
                                                             <Setter Property="IsEnabled" Value="True" />
                                                         </Style>
-                                                    </Controls:NumericUpDown.Style>
-                                                </Controls:NumericUpDown>
+                                                    </mah:NumericUpDown.Style>
+                                                </mah:NumericUpDown>
 
                                             </DockPanel>
                                         </StackPanel>
@@ -525,7 +619,7 @@
 
                                 <!-- Margins -->
                                 <DockPanel>
-                                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ChartDonut}" />
                                         </Rectangle.OpacityMask>
@@ -533,18 +627,18 @@
                                     <Label Content="{x:Static localization:Strings.LabelMargin}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                     <Label Content=" %" Margin="5" DockPanel.Dock="Right" MinWidth="92"/>
                                     <!-- Mahapps 1.6 HasDecimals="False" -->
-                                    <Controls:NumericUpDown Minimum="0" Maximum="1000"  Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                    <mah:NumericUpDown Minimum="0" Maximum="1000"  Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                             ToolTip="{x:Static localization:Strings.TooltipPieces}" DockPanel.Dock="Right"
                                                             MinWidth="100"
                                                             >
-                                        <Controls:NumericUpDown.Value>
+                                        <mah:NumericUpDown.Value>
                                             <Binding Path="Margin" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                 <Binding.ValidationRules>
                                                     <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                 </Binding.ValidationRules>
                                             </Binding>
-                                        </Controls:NumericUpDown.Value>
-                                    </Controls:NumericUpDown>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
                                     <Label Content="{x:Static localization:Strings.Or}" Margin="5" DockPanel.Dock="Right"/>
                                     <Slider 
                                         Value="{Binding Margin}" 
@@ -604,21 +698,21 @@
                                                 Style="{StaticResource HeaderTextBlock}" 
                                                 Text="{x:Static localization:Strings.ExcludeFromMarginCalculation}" 
                                                 />
-                                            <Controls:ToggleSwitch 
+                                            <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludePrinterCostsFromMarginCalculation}" 
                                                 OnContent="{x:Static localization:Strings.On}" 
                                                 OffContent="{x:Static localization:Strings.Off}" 
                                                 IsOn="{Binding ExcludePrinterCostsFromMarginCalculation}" 
                                                 Margin="0,0,0,10"
                                                 />
-                                            <Controls:ToggleSwitch 
+                                            <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludeMaterialCostsFromMarginCalculation}" 
                                                 OnContent="{x:Static localization:Strings.On}" 
                                                 OffContent="{x:Static localization:Strings.Off}" 
                                                 IsOn="{Binding ExcludeMaterialCostsFromMarginCalculation}" 
                                                 Margin="0,0,0,10"
                                                 />
-                                            <Controls:ToggleSwitch 
+                                            <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludeWorkstepsFromMarginCalculation}" 
                                                 OnContent="{x:Static localization:Strings.On}" 
                                                 OffContent="{x:Static localization:Strings.Off}" 
@@ -632,7 +726,7 @@
                                 
                                 <!-- Fail Rate -->
                                 <DockPanel>
-                                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ProgressAlert}" />
                                         </Rectangle.OpacityMask>
@@ -640,18 +734,18 @@
                                     <Label Content="{x:Static localization:Strings.LabelFailRate}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                     <Label Content=" %" Margin="5" DockPanel.Dock="Right" MinWidth="92"/>
                                     <!-- Mahapps 1.6 HasDecimals="False" -->
-                                    <Controls:NumericUpDown Minimum="0" Maximum="100" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                    <mah:NumericUpDown Minimum="0" Maximum="100" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                             ToolTip="{x:Static localization:Strings.TooltipFailRate}" DockPanel.Dock="Right"
                                                             MinWidth="100"
                                                             >
-                                        <Controls:NumericUpDown.Value>
+                                        <mah:NumericUpDown.Value>
                                             <Binding Path="FailRate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                 <Binding.ValidationRules>
                                                     <validators:GreaterThanZeroValidator AllowZero="True" ValidatesOnTargetUpdated="True" />
                                                 </Binding.ValidationRules>
                                             </Binding>
-                                        </Controls:NumericUpDown.Value>
-                                    </Controls:NumericUpDown>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
                                     <Label Content="{x:Static localization:Strings.Or}" Margin="5" DockPanel.Dock="Right"/>
                                     <Slider 
                                         Value="{Binding FailRate}" Maximum="100" Minimum="0" Margin="5"
@@ -663,7 +757,7 @@
 
                                 <!-- Handling Fee -->
                                 <DockPanel>
-                                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                         <Rectangle.OpacityMask>
                                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=PlayForWork}" />
                                         </Rectangle.OpacityMask>
@@ -671,16 +765,16 @@
                                     <Label Content="{x:Static localization:Strings.LabelHandlingFee}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                     <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
                                     <!-- Mahapps 1.6 HasDecimals="False" -->
-                                    <Controls:NumericUpDown Minimum="0" StringFormat="C2" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                    <mah:NumericUpDown Minimum="0" StringFormat="C2" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                             ToolTip="{x:Static localization:Strings.TooltipHandlingFee}"
                                                             >
-                                        <Controls:NumericUpDown.Value>
+                                        <mah:NumericUpDown.Value>
                                             <Binding Path="HandlingFee" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                 <Binding.ValidationRules>
                                                 </Binding.ValidationRules>
                                             </Binding>
-                                        </Controls:NumericUpDown.Value>
-                                    </Controls:NumericUpDown>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
                                 </DockPanel>
                             </StackPanel>
                         </ScrollViewer>
@@ -688,7 +782,9 @@
                 </TabItem>
 
                 <!-- Procedure specific -->
-                <TabItem Header="{x:Static localization:Strings.Procedure}">
+                <TabItem 
+                    Header="{x:Static localization:Strings.Procedures}"
+                    >
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -711,7 +807,7 @@
                             <DockPanel
                                 Visibility="{Binding ApplyProcedureSpecificAdditions, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                 >
-                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Printer3dNozzleOutline}" />
                                     </Rectangle.OpacityMask>
@@ -863,49 +959,49 @@
                                                             >
                                                             <!-- Replacement costs -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Printer3dNozzleOutline}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelReplacemenCostsManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="C2"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="NozzleReplacementCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Wear factor -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Fuse}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelWearFactorPerPrintJob}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <TextBlock Text="{Binding NozzleWearCostsPerPrintJob, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Maximum="100" 
                                                                     Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="{}{0:N2}%"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="NozzleWearFactorPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
                                                         </StackPanel>
                                                     </StackPanel>
@@ -940,49 +1036,155 @@
                                                             >
                                                             <!-- Replacement costs -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Layers}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelReplacemenCostsManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="C2"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="PrintSheetReplacementCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Wear factor -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Fuse}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelWearFactorPerPrintJob}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <TextBlock Text="{Binding PrintSheetWearCostsPerPrintJob, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Maximum="100" 
                                                                     Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="{}{0:N2}%"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="PrintSheetWearFactorPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </GroupBox>
+                                                
+                                                <!-- Multi Material -->
+                                                <GroupBox 
+                                                    Style="{StaticResource WithoutHeaderGroupBox}"
+                                                    Margin="5"
+                                                    >
+                                                    <StackPanel>
+                                                        <DockPanel>
+                                                            <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.InfoPowderRefreshing}" 
+                                                                    Style="{StaticResource HelpImageRectangle}" Margin="10,5">
+                                                                <Rectangle.Resources>
+                                                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                                </Rectangle.Resources>
+                                                            </Rectangle>
+
+                                                            <ToggleButton 
+                                                                x:Name="tglMultiMaterial"
+                                                                DockPanel.Dock="Right"
+                                                                Style="{StaticResource EditToggleButton}"/>
+
+                                                            <CheckBox 
+                                                                x:Name="ckbFilamentApplyMultiMaterialCosts" 
+                                                                Content="{x:Static localization:Strings.TakeMultiMaterialCostsIntoAccount}" 
+                                                                IsChecked="{Binding ApplyMultiMaterialCosts}" Margin="12,5,5,5" MinHeight="32"/>
+                                                        </DockPanel>
+                                                        <StackPanel
+                                                            Visibility="{Binding ElementName=tglMultiMaterial, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                            >
+                                                            <!-- Costs per material switch -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ToggleSwitchOutline}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelCostsPerMaterialChangesManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="C2"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="MultiMaterialChangeCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <!-- Material changes -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Counter}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelMaterialChangesPerPrint}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Maximum="100" 
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="{}{0:N0}"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="MultiMaterialChangesPerPrint" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <TextBlock
+                                                                Margin="5"
+                                                                Text="{x:Static localization:Strings.NoteCostsMultiMaterial}"
+                                                                />
+
+                                                            <Separator
+                                                                Height="1"
+                                                                Style="{StaticResource DefaultSeparator}"
+                                                                />
+
+                                                            <DockPanel>
+                                                                <Rectangle
+                                                                    DockPanel.Dock="Right"
+                                                                    ToolTip="{x:Static localization:Strings.Note_AllSelectedMaterialsAreUsed}" 
+                                                                    Style="{StaticResource HelpImageRectangle}"
+                                                                    Margin="10,5"
+                                                                    >
+                                                                    <Rectangle.Resources>
+                                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                                    </Rectangle.Resources>
+                                                                </Rectangle>
+                                                                <CheckBox 
+                                                                    Content="{x:Static localization:Strings.AllSelectedMaterialsAreUsedInMultiMaterialPrint}" 
+                                                                    IsChecked="{Binding MultiMaterialAllSelectetMaterialsAreUsed}"
+                                                                    Margin="12,5,5,5"
+                                                                    MinHeight="32"
+                                                                    />
                                                             </DockPanel>
                                                         </StackPanel>
                                                     </StackPanel>
@@ -1025,69 +1227,69 @@
                                                             >
                                                             <!-- Package Size -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Package}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelAmountOfGlovesInPackage}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="{x:Static localization:Strings.Gloves}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="GlovesInPackage" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Package Price -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Tag}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelGlovesPackagePrice}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <TextBlock Text="{Binding CostPerGlove, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="C2"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="GlovesPackagePrice" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Gloves per job -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Hand}" />
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BoxingGlove}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelGlovesPerJob}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="GlovesPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                         </StackPanel>
@@ -1121,68 +1323,68 @@
                                                             >
                                                             <!-- Container Size -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=SprayBottle}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelConentOfIsopropanolInContainer}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                                 <Label Content="{x:Static localization:Strings.Liter}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="IsopropanolContainerContent" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Container Price -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Tag}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelIsopropanolContainerPrice}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <TextBlock Text="{Binding CostPerLiterIsopropanol, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="IsopropanolContainerPrice" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Isopropanol per printjob -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Hand}" />
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BoxingGlove}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelUsedIsopropanol}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="{x:Static localization:Strings.Liter}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="IsopropanolPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                         </StackPanel>
@@ -1219,69 +1421,69 @@
                                                             >
                                                             <!-- Package Size -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Package}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelAmountOfFiltersInPackage}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="{x:Static localization:Strings.Filters}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="FiltersInPackage" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Package Price -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Tag}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelFiltersPackagePrice}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <TextBlock Text="{Binding CostPerFilter, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     StringFormat="C2"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="FiltersPackagePrice" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <!-- Filters per job -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Hand}" />
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BoxingGlove}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelFiltersPerJob}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
                                                                 <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                     Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                     >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="FiltersPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                         </StackPanel>
@@ -1323,25 +1525,25 @@
                                                             >
                                                             <!-- Min. needed powder -->
                                                             <DockPanel>
-                                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
                                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Cube}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelMinPowderInBuildAreaMandatory}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
 
-                                                                <Controls:NumericUpDown 
+                                                                <mah:NumericUpDown 
                                                                 Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                                 ToolTip="{x:Static localization:Strings.ToolTip_EnterMinimumPowderNeededInBuildArea}"
                                                                 >
-                                                                    <Controls:NumericUpDown.Value>
+                                                                    <mah:NumericUpDown.Value>
                                                                         <Binding Path="PowderInBuildArea" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                                             <Binding.ValidationRules>
                                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                                             </Binding.ValidationRules>
                                                                         </Binding>
-                                                                    </Controls:NumericUpDown.Value>
-                                                                </Controls:NumericUpDown>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
                                                             </DockPanel>
 
                                                             <TextBlock 
@@ -1374,32 +1576,95 @@
                         </Grid>
                     </Grid>
                 </TabItem>
-
-                
+           
                 <!-- Printers -->
                 <TabItem>
                     <TabItem.Header>
                         <!-- Header="{x:Static localization:Strings.Printers}" -->
                         <DockPanel>
-                            <Controls:Badged 
+                            <mah:Badged 
                                 Badge="{Binding SelectedPrintersView.Count}" 
                                 BadgePlacementMode="Right"
                                 Margin="20,4"
                                 DockPanel.Dock="Right"
                                 />
-                            <TextBlock Text="{x:Static localization:Strings.Printers}" Margin="0,0,0,0" FontSize="16"
-                                       FontFamily="{StaticResource MahApps.Fonts.Family.Header}"/>
+                            <TextBlock
+                                Text="{x:Static localization:Strings.Printers}"
+                                Margin="0,0,0,0"
+                                FontSize="16"
+                                FontFamily="{StaticResource MahApps.Fonts.Family.Header}"
+                                />
                         </DockPanel>
                     </TabItem.Header>
                     <ScrollViewer>
                         <StackPanel>
-                            <TextBox x:Name="TextBoxSearchPrinter" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="10" Text="{Binding SearchPrinter, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SearchTextBox}" />
-                            <CustomControls:MultiSelectListBox x:Name="lbPrinters" Margin="4" Grid.Row="1" 
-                                     ItemsSource="{Binding PrinterViews}" 
-                                     SelectedItem="{Binding SelectedPrinterView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                     SelectedItemsList="{Binding SelectedPrintersView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                     SelectionMode="Multiple">
-                                <CustomControls:MultiSelectListBox.GroupStyle>
+                            <DockPanel>
+                                <!--
+                                <Controls:ToggleSwitch
+                                    DockPanel.Dock="Right"
+                                    OnContent="{x:Static localization:Strings.ListView}" 
+                                    OffContent="{x:Static localization:Strings.CardView}" 
+                                    IsOn="{Binding ListViewItemTemplate}" 
+                                    Margin="5"
+                                    />
+                                -->
+                                <TextBox 
+                                    x:Name="TextBoxSearchPrinter"
+                                    DockPanel.Dock="Left"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="10"
+                                    Text="{Binding SearchPrinter, UpdateSourceTrigger=PropertyChanged}"
+                                    Style="{StaticResource SearchTextBox}" 
+                                    />
+                            </DockPanel>
+                            <controls:MultiSelectListBox 
+                                x:Name="lbPrinters"
+                                Margin="4"
+                                Grid.Row="1" 
+                                ItemsSource="{Binding PrinterViews}" 
+                                SelectedItem="{Binding SelectedPrinterView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectedItemsList="{Binding SelectedPrintersView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectionMode="Multiple">
+                                <controls:MultiSelectListBox.Style>
+                                    <Style TargetType="controls:MultiSelectListBox" BasedOn="{StaticResource DefaultListBox}">
+                                        <Setter Property="ItemTemplate">
+                                            <Setter.Value>
+                                                <DataTemplate>
+                                                    <templates:PrinterViewInfoCardTemplate />
+                                                </DataTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="ItemsPanel">
+                                            <Setter.Value>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding ListViewItemTemplate}"
+                                                Value="true">
+                                                <Setter Property="ItemTemplate">
+                                                    <Setter.Value>
+                                                        <DataTemplate>
+                                                            <templates:PrinterViewInfoListTemplate />
+                                                        </DataTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="ItemsPanel">
+                                                    <Setter.Value>
+                                                        <ItemsPanelTemplate>
+                                                            <VirtualizingStackPanel />
+                                                        </ItemsPanelTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </controls:MultiSelectListBox.Style>
+                                <controls:MultiSelectListBox.GroupStyle>
                                     <GroupStyle>
                                         <GroupStyle.ContainerStyle>
                                             <Style TargetType="{x:Type GroupItem}">
@@ -1418,17 +1683,17 @@
                                             </Style>
                                         </GroupStyle.ContainerStyle>
                                     </GroupStyle>
-                                </CustomControls:MultiSelectListBox.GroupStyle>
+                                </controls:MultiSelectListBox.GroupStyle>
+                                <!--
                                 <CustomControls:MultiSelectListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <!-- 
-                                        <templates:PrinterViewInfoTemplate />
-                                        -->
                                         <templates:PrinterViewInfoCardTemplate />
                                     </DataTemplate>
                                 </CustomControls:MultiSelectListBox.ItemTemplate>
-                                <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                -->
+                                <controls:MultiSelectListBox.ItemContainerStyle>
                                     <Style TargetType="{x:Type ListBoxItem}">
+                                        <!--<Setter Property="HorizontalAlignment" Value="Left"/>-->
                                         <Setter Property="Padding" Value="0"/>
                                         <Setter Property="Margin" Value="6"/>
                                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -1445,22 +1710,23 @@
                                             </Setter.Value>
                                         </Setter>
                                     </Style>
-                                </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                </controls:MultiSelectListBox.ItemContainerStyle>
                                 <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                                <CustomControls:MultiSelectListBox.Template>
+                                <controls:MultiSelectListBox.Template>
                                     <ControlTemplate TargetType="{x:Type ItemsControl}">
                                         <Border>
                                             <ItemsPresenter />
                                         </Border>
                                     </ControlTemplate>
-                                </CustomControls:MultiSelectListBox.Template>
+                                </controls:MultiSelectListBox.Template>
+                                <!--
                                 <CustomControls:MultiSelectListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel/>
-                                        <!--<VirtualizingStackPanel />-->
                                     </ItemsPanelTemplate>
                                 </CustomControls:MultiSelectListBox.ItemsPanel>
-                            </CustomControls:MultiSelectListBox>
+                                -->
+                            </controls:MultiSelectListBox>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
@@ -1470,7 +1736,7 @@
                     <TabItem.Header>
                         <!-- Header="{x:Static localization:Strings.Materials}" -->
                         <DockPanel>
-                            <Controls:Badged 
+                            <mah:Badged 
                                 Badge="{Binding SelectedMaterialsView.Count}" 
                                 BadgePlacementMode="Right"
                                 Margin="20,4"
@@ -1483,12 +1749,54 @@
                     <ScrollViewer>
                         <StackPanel>
                             <TextBox x:Name="TextBoxSearchMaterial" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="10" Text="{Binding SearchMaterial, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SearchTextBox}" />
-                            <CustomControls:MultiSelectListBox x:Name="lbMaterials" Margin="4" Grid.Row="1" 
-                                                               ItemsSource="{Binding MaterialViews}" 
-                                                               SelectedItem="{Binding SelectedMaterialView, UpdateSourceTrigger=PropertyChanged}" 
-                                                               SelectedItemsList="{Binding SelectedMaterialsView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                                               SelectionMode="Multiple">
-                                <CustomControls:MultiSelectListBox.GroupStyle>
+                            <controls:MultiSelectListBox 
+                                x:Name="lbMaterials" 
+                                Margin="4"
+                                Grid.Row="1" 
+                                ItemsSource="{Binding MaterialViews}" 
+                                SelectedItem="{Binding SelectedMaterialView, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectedItemsList="{Binding SelectedMaterialsView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectionMode="Multiple"
+                                >
+                                <controls:MultiSelectListBox.Style>
+                                    <Style TargetType="controls:MultiSelectListBox" BasedOn="{StaticResource DefaultListBox}">
+                                        <Setter Property="ItemTemplate">
+                                            <Setter.Value>
+                                                <DataTemplate>
+                                                    <templates:MaterialViewInfoCardTemplate />
+                                                </DataTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="ItemsPanel">
+                                            <Setter.Value>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding ListViewItemTemplate}"
+                                                Value="true">
+                                                <Setter Property="ItemTemplate">
+                                                    <Setter.Value>
+                                                        <DataTemplate>
+                                                            <templates:MaterialViewInfoListTemplate />
+                                                        </DataTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="ItemsPanel">
+                                                    <Setter.Value>
+                                                        <ItemsPanelTemplate>
+                                                            <VirtualizingStackPanel />
+                                                        </ItemsPanelTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </controls:MultiSelectListBox.Style>
+                                <controls:MultiSelectListBox.GroupStyle>
                                     <GroupStyle>
                                         <GroupStyle.ContainerStyle>
                                             <Style TargetType="{x:Type GroupItem}">
@@ -1508,14 +1816,15 @@
                                         </GroupStyle.ContainerStyle>
 
                                     </GroupStyle>
-                                </CustomControls:MultiSelectListBox.GroupStyle>
+                                </controls:MultiSelectListBox.GroupStyle>
+                                <!--
                                 <CustomControls:MultiSelectListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <!--<templates:MaterialViewInfoTemplate />-->
                                         <templates:MaterialViewInfoCardTemplate />
                                     </DataTemplate>
                                 </CustomControls:MultiSelectListBox.ItemTemplate>
-                                <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                -->
+                                <controls:MultiSelectListBox.ItemContainerStyle>
                                     <Style TargetType="{x:Type ListBoxItem}">
                                         <Setter Property="Padding" Value="0"/>
                                         <Setter Property="Margin" Value="6"/>
@@ -1533,22 +1842,23 @@
                                             </Setter.Value>
                                         </Setter>
                                     </Style>
-                                </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                </controls:MultiSelectListBox.ItemContainerStyle>
                                 <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                                <CustomControls:MultiSelectListBox.Template>
+                                <controls:MultiSelectListBox.Template>
                                     <ControlTemplate TargetType="{x:Type ItemsControl}">
                                         <Border>
                                             <ItemsPresenter />
                                         </Border>
                                     </ControlTemplate>
-                                </CustomControls:MultiSelectListBox.Template>
+                                </controls:MultiSelectListBox.Template>
+                                <!--
                                 <CustomControls:MultiSelectListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <WrapPanel/>
-                                        <!--<VirtualizingStackPanel />-->
                                     </ItemsPanelTemplate>
                                 </CustomControls:MultiSelectListBox.ItemsPanel>
-                            </CustomControls:MultiSelectListBox>
+                                -->
+                            </controls:MultiSelectListBox>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
@@ -1558,7 +1868,7 @@
                     <TabItem.Header>
                         <!-- Header="{x:Static localization:Strings.Additional}" -->
                         <DockPanel>
-                            <Controls:Badged 
+                            <mah:Badged 
                                 Badge="{Binding SelectedWorkstepsView.Count}" 
                                 BadgePlacementMode="Right"
                                 Margin="20,4"
@@ -1570,21 +1880,18 @@
                         </DockPanel>
                     </TabItem.Header>
                     <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
                         <!--  Pro Content -->
-                        <ScrollViewer Grid.Row="1" 
-                            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                        <ScrollViewer
+                            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                            >
                             <StackPanel>
                                 <TextBox x:Name="TextBoxSearchTasks" VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="10" Text="{Binding SearchWorksteps, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SearchTextBox}" />
-                                <CustomControls:MultiSelectListBox x:Name="lbAdditionals" Margin="4" Grid.Row="1" 
+                                <controls:MultiSelectListBox x:Name="lbAdditionals" Margin="4" Grid.Row="1" 
                                                                ItemsSource="{Binding WorkstepViews}" 
                                                                SelectedItem="{Binding SelectedWorkstepView, UpdateSourceTrigger=PropertyChanged}" 
                                                                SelectedItemsList="{Binding SelectedWorkstepsView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                                                SelectionMode="Multiple">
-                                    <CustomControls:MultiSelectListBox.GroupStyle>
+                                    <controls:MultiSelectListBox.GroupStyle>
                                         <GroupStyle>
                                             <GroupStyle.ContainerStyle>
                                                 <Style TargetType="{x:Type GroupItem}">
@@ -1603,13 +1910,13 @@
                                                 </Style>
                                             </GroupStyle.ContainerStyle>
                                         </GroupStyle>
-                                    </CustomControls:MultiSelectListBox.GroupStyle>
-                                    <CustomControls:MultiSelectListBox.ItemTemplate>
+                                    </controls:MultiSelectListBox.GroupStyle>
+                                    <controls:MultiSelectListBox.ItemTemplate>
                                         <DataTemplate>
                                             <templates:WorkstepViewInfoCardTemplate />
                                         </DataTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemTemplate>
-                                    <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    </controls:MultiSelectListBox.ItemTemplate>
+                                    <controls:MultiSelectListBox.ItemContainerStyle>
                                         <Style TargetType="{x:Type ListBoxItem}">
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="6"/>
@@ -1627,76 +1934,27 @@
                                                 </Setter.Value>
                                             </Setter>
                                         </Style>
-                                    </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    </controls:MultiSelectListBox.ItemContainerStyle>
                                     <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                                    <CustomControls:MultiSelectListBox.Template>
+                                    <controls:MultiSelectListBox.Template>
                                         <ControlTemplate TargetType="{x:Type ItemsControl}">
                                             <Border>
                                                 <ItemsPresenter />
                                             </Border>
                                         </ControlTemplate>
-                                    </CustomControls:MultiSelectListBox.Template>
-                                    <CustomControls:MultiSelectListBox.ItemsPanel>
+                                    </controls:MultiSelectListBox.Template>
+                                    <controls:MultiSelectListBox.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <WrapPanel />
                                         </ItemsPanelTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemsPanel>
-                                </CustomControls:MultiSelectListBox>
+                                    </controls:MultiSelectListBox.ItemsPanel>
+                                </controls:MultiSelectListBox>
                             </StackPanel>
                         </ScrollViewer>
                         <!-- Go Pro -->
-                        <Grid Grid.Row="1" 
-                            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"             
-                            >
-                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <Rectangle Width="24" Height="24">
-                                    <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=AccountAlertOutline}" />
-                                    </Rectangle.OpacityMask>
-                                    <Rectangle.Style>
-                                        <Style TargetType="{x:Type Rectangle}">
-                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                            <Style.Triggers>
-                                                <DataTrigger 
-                                                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Rectangle}}, 
-                                                    Path=IsMouseOver}" Value="True">
-                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Rectangle.Style>
-                                </Rectangle>
-                                <TextBlock Grid.Row="1" Style="{StaticResource HeaderTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Text="{x:Static localization:Strings.ProOnlyFunction}" Margin="10" TextWrapping="Wrap" TextAlignment="Center" />
-                                <Button x:Name="btnPro" Margin="20" VerticalAlignment="Top"
-                                    Command="{Binding GoProCommand}" Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Center"
-                                    >
-                                    <Button.Content>
-                                        <Grid Margin="5,0">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
-                                                <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Upload}" />
-                                                </Rectangle.OpacityMask>
-                                            </Rectangle>
-                                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.GoPro}" TextAlignment="Center" Margin="10,5" />
-                                        </Grid>
-                                    </Button.Content>
-                                    <Button.Style>
-                                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                            <Setter Property="IsEnabled" Value="True" />
-                                        </Style>
-                                    </Button.Style>
-                                </Button>
-                            </Grid>
-                        </Grid>
+                        <templates:UpgradeProViewTemplate 
+                            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+                            />
                     </Grid>
                 </TabItem>
 
@@ -1737,10 +1995,10 @@
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="auto"/>
-                                                <RowDefinition Height="*"/>
+                                                <RowDefinition />
                                             </Grid.RowDefinitions>
                                             <DockPanel>
-                                                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                     <Rectangle.OpacityMask>
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PlusBoxMultiple}" />
                                                     </Rectangle.OpacityMask>
@@ -1753,9 +2011,9 @@
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
-                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition  />
                                                         </Grid.ColumnDefinitions>
-                                                        <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                             <Rectangle.OpacityMask>
                                                                 <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PlusBoxMultiple}" />
                                                             </Rectangle.OpacityMask>
@@ -1771,24 +2029,24 @@
                                                 <TextBlock Text="{x:Static localization:Strings.HintUseAndHoldCtrlToMarkMore}" Style="{StaticResource MessageTextBlock}"
                                                            FontStyle="Italic" FontSize="12"
                                                            DockPanel.Dock="Bottom"/>
-                                                <CustomControls:MultiSelectDataGrid 
+                                                <controls:MultiSelectDataGrid 
                                                     Style="{StaticResource DefaultDataGrid}"
                                                     VerticalAlignment="Stretch"
                                                     ItemsSource="{Binding CustomAdditions}"
                                                     SelectedItem="{Binding SelectedCustomAdditions}"
                                                     SelectedItemsList="{Binding SelectedCustomAdditions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                                                    <CustomControls:MultiSelectDataGrid.Columns>
+                                                    <controls:MultiSelectDataGrid.Columns>
                                                         <DataGridCheckBoxColumn ElementStyle="{DynamicResource MetroDataGridCheckBox}"
                                                                         EditingElementStyle="{DynamicResource MetroDataGridCheckBox}"
                                                                         Header="IsSelected"
                                                                         Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=IsSelected, Mode=OneWay}" 
                                                                         />
                                                         <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding Name}"/>
-                                                        <Controls:DataGridNumericUpDownColumn Header="{x:Static localization:Strings.Order}"
+                                                        <mah:DataGridNumericUpDownColumn Header="{x:Static localization:Strings.Order}"
                                                           Binding="{Binding Order}"
                                                           StringFormat="F0"
                                                           Minimum="0" />
-                                                        <Controls:DataGridNumericUpDownColumn Header="{x:Static localization:Strings.Percent}"
+                                                        <mah:DataGridNumericUpDownColumn Header="{x:Static localization:Strings.Percent}"
                                                           Binding="{Binding Percentage}"
                                                           StringFormat="{}{0:F0} %"
                                                           Minimum="0" />
@@ -1804,8 +2062,8 @@
                                                                 </Style>
                                                             </DataGridComboBoxColumn.EditingElementStyle>
                                                         </DataGridComboBoxColumn>
-                                                    </CustomControls:MultiSelectDataGrid.Columns>
-                                                </CustomControls:MultiSelectDataGrid>
+                                                    </controls:MultiSelectDataGrid.Columns>
+                                                </controls:MultiSelectDataGrid>
                                             </DockPanel>
                                         </Grid>
                                     </GroupBox>
@@ -1818,10 +2076,134 @@
                 </TabItem>
             </TabControl>
 
-            <!-- Button Load -->
-            <Button Margin="5,10,5,0" VerticalAlignment="Top" Height="38"
-                        Command="{Binding LoadCalculationCommand}" Grid.ColumnSpan="1" Grid.Row="1" Grid.Column="2"
+            <!-- Calculation Profiles -->
+            <DockPanel
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                >
+                <Label
+                    Content="{x:Static localization:Strings.LabelProfile}"
+                    Style="{StaticResource LabelItemTemplate}"
+                    VerticalContentAlignment="Center"
+                    />
+                <Grid>
+                    <DockPanel
+                        IsEnabled="{Binding IsLicenseValid}"
                         >
+                        <!-- Profiles -->
+                        <ComboBox
+                    Width="200"
+                    DockPanel.Dock="Left"
+                    IsEditable="False"
+                    Style="{StaticResource EditableVirtualizedComboBox}"
+                    Margin="5"
+                    ItemsSource="{Binding CalculationProfiles}"
+                    SelectedItem="{Binding CalculationProfile}"
+                    Height="38"
+                    />
+
+                        <!-- Load profile -->
+                        <Button 
+                    Margin="5,10,5,0" 
+                    VerticalAlignment="Top"
+                    Height="38"
+                    Command="{Binding LoadFromCalculationProfileCommand}"
+                    CommandParameter="{Binding CalculationProfile}"
+                    Style="{StaticResource ImageButton}"
+                    ToolTip="{x:Static localization:Strings.ToolTip_LoadProfile}"
+                    >
+                            <Grid>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Reload}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Grid>
+                        </Button>
+
+                        <!-- Edit profile -->
+                        <Button 
+                    Margin="5,10,5,0" 
+                    VerticalAlignment="Top"
+                    Height="38"
+                    Command="{Binding EditCalculationProfileCommand}" 
+                    CommandParameter="{Binding CalculationProfile}"
+                    Style="{StaticResource ImageButton}"
+                    ToolTip="{x:Static localization:Strings.ToolTip_EditProfile}"
+                    >
+                            <Grid>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSaveEditOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Grid>
+                        </Button>
+
+                        <!-- Save profile -->
+                        <Button 
+                    Margin="5,10,5,0" 
+                    VerticalAlignment="Top"
+                    Height="38"
+                    Command="{Binding SaveAsCalculationProfileCommand}" 
+                    CommandParameter="{Binding CalculationProfile}"
+                    Style="{StaticResource ImageButton}"
+                    ToolTip="{x:Static localization:Strings.ToolTip_SaveSettingsAsProfile}"
+                    >
+                            <Grid>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSaveCheckOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Grid>
+                        </Button>
+                    </DockPanel>
+
+                    <Grid
+                        Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+                        Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                        Opacity="0.75"
+                        >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition  />
+                        </Grid.ColumnDefinitions>
+                        <!-- Pro Only -->
+                        <Rectangle
+                            Style="{StaticResource ImageButtonIconRectangle}"
+                            Margin="10,5,0,5"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Lock}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="{x:Static localization:Strings.ProOnly}"
+                            TextAlignment="Left"
+                            VerticalAlignment="Center"
+                            Margin="10,5"
+                            />
+                    </Grid>
+
+                </Grid>
+                <Separator
+                    DockPanel.Dock="Right"                   
+                    Style="{StaticResource DefaultSeparator}"
+                    />
+            </DockPanel>
+
+            <!-- Button Load -->
+            <Button 
+                Margin="5,10,5,0"
+                VerticalAlignment="Top" 
+                Height="38"
+                Command="{Binding LoadCalculationCommand}" 
+                Grid.ColumnSpan="1"
+                Grid.Row="1"
+                Grid.Column="2"
+                >
                 <Button.Style>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
                         <Setter Property="IsEnabled" Value="False" />
@@ -1838,17 +2220,17 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition  />
                     </Grid.ColumnDefinitions>
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5"
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5"
                                Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                >
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=OpenInApp}" />
+                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileOutline}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                     <!-- Pro Only -->
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5"
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5"
                                                Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
                                                >
                         <Rectangle.OpacityMask>
@@ -1860,9 +2242,15 @@
             </Button>
 
             <!-- Button Save -->
-            <Button Margin="5,10,5,0" VerticalAlignment="Top" Height="38"
-                        Command="{Binding SaveCalculationCommand}" Grid.ColumnSpan="1" Grid.Row="1" Grid.Column="3"
-                        >
+            <Button 
+                Margin="5,10,5,0" 
+                VerticalAlignment="Top"
+                Height="38"
+                Command="{Binding SaveCalculationCommand}" 
+                Grid.ColumnSpan="1"
+                Grid.Row="1" 
+                Grid.Column="3"
+                >
                 <Button.Style>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
                         <Setter Property="IsEnabled" Value="False" />
@@ -1873,12 +2261,6 @@
                                     <Condition Binding="{Binding Path=SelectedItems.Count, ElementName=lbMaterials, Converter={StaticResource IsMoreOrEqualThanConverter}, ConverterParameter=1}" Value="True" />
                                     <Condition Binding="{Binding CanBeSaved}" Value="True" />
                                     <Condition Binding="{Binding IsLicenseValid}" Value="True" />
-                                    <!--
-                                    <Condition Binding="{Binding Path=SelectedItems, ElementName=lbPrinters, 
-                                        Converter={StaticResource MoreThanXSelectedConverter}, ConverterParameter=1, UpdateSourceTrigger=PropertyChanged}" Value="True" />
-                                    <Condition Binding="{Binding Path=SelectedItems, ElementName=lbMaterials, 
-                                        Converter={StaticResource MoreThanXSelectedConverter}, ConverterParameter=1, UpdateSourceTrigger=PropertyChanged}" Value="True" />
-                                -->
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="IsEnabled" Value="True" />
                             </MultiDataTrigger>
@@ -1888,17 +2270,17 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition  />
                     </Grid.ColumnDefinitions>
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5"
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5"
                                Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                >
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSave}" />
+                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSaveOutline}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                     <!-- Pro Only -->
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5"
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5"
                                                Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
                                                >
                         <Rectangle.OpacityMask>
@@ -1911,8 +2293,13 @@
 
             <!-- Button Calculate -->
             <Button 
-                Margin="5,10,5,0" VerticalAlignment="Top" Height="38"
-                Command="{Binding CalculateCommand}" Grid.ColumnSpan="1" Grid.Row="1" Grid.Column="4"
+                Margin="5,10,5,0" 
+                VerticalAlignment="Top" 
+                Height="38"
+                Command="{Binding CalculateCommand}" 
+                Grid.ColumnSpan="1" 
+                Grid.Row="1" 
+                Grid.Column="4"
                 >
                 <Button.Style>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
@@ -1936,9 +2323,9 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition  />
                     </Grid.ColumnDefinitions>
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5">
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                         <Rectangle.OpacityMask>
                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Calculator}" />
                         </Rectangle.OpacityMask>

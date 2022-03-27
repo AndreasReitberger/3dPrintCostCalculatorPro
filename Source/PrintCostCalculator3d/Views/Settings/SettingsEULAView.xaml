@@ -20,7 +20,7 @@
             <!-- Header -->
             <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.EULA}" DockPanel.Dock="Top" MinHeight="36"/>
             <DockPanel DockPanel.Dock="Top">
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10">
                     <Rectangle.OpacityMask>
                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=AccountCheckOutline}" />
                     </Rectangle.OpacityMask>

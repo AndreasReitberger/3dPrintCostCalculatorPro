@@ -1,11 +1,17 @@
-﻿using AndreasReitberger.Utilities;
+﻿using AndreasReitberger.Core.Utilities;
 using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.Views;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dialogs;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Security;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -15,11 +21,26 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        //readonly DispatcherTimer _searchDispatcherTimer = new DispatcherTimer();
-        //readonly DispatcherTimer _dispatcherTimer;
         #endregion
 
         #region Properties
+        bool _licenseFirstStart = true;
+        public bool LicenseFirstStart
+        {
+            get => _licenseFirstStart;
+            set
+            {
+                if (value == _licenseFirstStart)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.License_IsFirstStart, value);
+                }
+                _licenseFirstStart = value;
+                OnPropertyChanged();
+            }
+        }
+        
         bool _licensesFileExists;
         public bool LicensesFileExists
         {
@@ -64,20 +85,6 @@ namespace PrintCostCalculator3d.ViewModels
             
         }
 
-        bool _isLocked = true;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (value == _isLocked)
-                    return;
-
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
         LicenseInfo _license;
         public LicenseInfo License
         {
@@ -88,6 +95,35 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _license = value;
+                OnPropertyChanged();
+            }
+        }
+
+        SecureString _licenseKey; // = new();
+        public SecureString LicenseKey
+        {
+            get => _licenseKey;
+            set
+            {
+                if (value == _licenseKey)
+                    return;
+                _licenseKey = value;
+
+                ValidateLicenseKey();
+                OnPropertyChanged();
+            }
+        }
+
+        bool _isLicenseKeyEmpty;
+        public bool IsLicenseKeyEmpty
+        {
+            get => _isLicenseKeyEmpty;
+            set
+            {
+                if (value == _isLicenseKeyEmpty)
+                    return;
+
+                _isLicenseKeyEmpty = value;
                 OnPropertyChanged();
             }
         }
@@ -111,24 +147,27 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsLicenseViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-            IsLoading = true;
 
+            IsLoading = true;
+            InitLicenseInfo();
+            IsLoading = false;
+
+            //Task.Run(async () => await OnViewVisibleAsync());
+        }
+
+        void InitLicenseInfo()
+        {
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
             CheckLicensesLoaded();
-
-            IsLoading = false;
         }
 
-        void LoadSettings()
-        {
-
-        }
-        void _dispatcherTimer_Tick(object sender, EventArgs e)
+        void DispatcherTimer_Tick(object sender, EventArgs e)
         {
             if (TimeRemaining == TimeSpan.Zero)
+            {
                 TimerLockUiStop();
-
+            }
             TimeRemaining = TimeRemaining.Add(TimeSpan.FromSeconds(-1));
         }
         #endregion
@@ -142,10 +181,52 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand SetMasterPasswordCommand
+
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(async(p) => await SetMasterPasswordAction()); }
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.License_IsFirstStart,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            LicenseFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.License_IsFirstStart, true);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        #endregion
+
+        public ICommand SetMasterPasswordCommand => new RelayCommand(async (p) => await SetMasterPasswordAction());
 
         async Task SetMasterPasswordAction()
         {
@@ -154,7 +235,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Title = Strings.SetMasterPassword
             };
 
-            CredentialsSetMasterPasswordViewModel credentialsSetMasterPasswordViewModel = new(instance =>
+            CredentialsSetMasterPasswordDialogViewModel credentialsSetMasterPasswordViewModel = new(instance =>
             {
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
 
@@ -177,22 +258,17 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand DecryptAndLoadCommand
-        {
-            get { return new RelayCommand(p => DecryptAndLoadAction()); }
-        }
-
-        async void DecryptAndLoadAction()
+        public ICommand DecryptAndLoadCommand => new RelayCommand(async (p) => await DecryptAndLoadAction());
+        async Task DecryptAndLoadAction()
         {
             CustomDialog customDialog = new()
             {
                 Title = Strings.MasterPassword
             };
 
-            LicensesMasterPasswordViewModel licensesMasterPasswordViewModel = new(async instance =>
+            LicensesMasterPasswordDialogViewModel licensesMasterPasswordViewModel = new(async instance =>
             {
                 await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-
                 if (!LicenseManager.Load(instance.Password))
                 {
                     _ = await _dialogCoordinator.ShowMessageAsync(this,
@@ -202,7 +278,6 @@ namespace PrintCostCalculator3d.ViewModels
                 }
 
                 CheckLicensesLoaded();
-
                 TimerLockUiStart();
             }, instance =>
             {
@@ -213,15 +288,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 DataContext = licensesMasterPasswordViewModel
             };
-
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand ChangeMasterPasswordCommand
-        {
-            get { return new RelayCommand(async(p) => await ChangeMasterPasswordAction()); }
-        }
-
+        public ICommand ChangeMasterPasswordCommand => new RelayCommand(async (p) => await ChangeMasterPasswordAction());
         async Task ChangeMasterPasswordAction()
         {
             CustomDialog customDialogSetMasterPassword = new()
@@ -229,7 +299,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Title = Strings.SetMasterPassword
             };
 
-            LicensesSetMasterPasswordViewModel licensesSetMasterPasswordViewModel = new(instance =>
+            LicensesSetMasterPasswordDialogViewModel licensesSetMasterPasswordViewModel = new(instance =>
             {
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialogSetMasterPassword);
                 CredentialManager.SetMasterPassword(instance.Password);
@@ -242,15 +312,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 DataContext = licensesSetMasterPasswordViewModel
             };
-
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialogSetMasterPassword);
         }
 
-        public ICommand AddCommand
-        {
-            get { return new RelayCommand(async(p) => await AddAction()); }
-        }
-
+        public ICommand AddCommand => new RelayCommand(async (p) => await AddAction());
         async Task AddAction()
         {
             CustomDialog customDialog = new()
@@ -258,9 +323,9 @@ namespace PrintCostCalculator3d.ViewModels
                 Title = Strings.AddLicense
             };
 
-            LicenseViewModel licenseViewModel = new(instance =>
+            NewLicenseDialogViewModel licenseViewModel = new(instance =>
             {
-                _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
+                _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
 
                 LicenseInfo licenseInfo = new()
                 {
@@ -308,24 +373,19 @@ namespace PrintCostCalculator3d.ViewModels
                 }
             }, instance =>
             {
+                LicenseFirstStart = false;
                 // Use Personal License
-                SettingsManager.Current.License_IsFirstStart = false;
-                SettingsManager.Save();
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
             });
 
-            customDialog.Content = new LicenseDialog
+            customDialog.Content = new NewLicenseDialog
             {
                 DataContext = licenseViewModel
             };
-
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand EditCommand
-        {
-            get { return new RelayCommand(p => EditAction(), Edit_CanExecute); }
-        }
+        public ICommand EditCommand => new RelayCommand(p => EditAction(), Edit_CanExecute);
 
         bool Edit_CanExecute(object paramter)
         {
@@ -336,10 +396,7 @@ namespace PrintCostCalculator3d.ViewModels
             //Edit();
         }
 
-        public ICommand DeleteCommand
-        {
-            get { return new RelayCommand(async(p) => await DeleteAction()); }
-        }
+        public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction());
         async Task DeleteAction()
         {
             MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
@@ -380,20 +437,17 @@ namespace PrintCostCalculator3d.ViewModels
                 }
             }
         }
-        public ICommand CheckLicenseCommand
-        {
-            get { return new RelayCommand(p => CheckLicenseAction()); }
-        }
-        async void CheckLicenseAction()
+        
+        public ICommand CheckLicenseCommand => new RelayCommand(async(p) => await CheckLicenseAction());
+        async Task CheckLicenseAction()
         {
             try 
             {
-                string mes;
-                var check = LicenseManager.StatusLicenseWooSl(out mes, License);
+                bool check = LicenseManager.StatusLicenseWooSl(out string mes, License);
                 if (!check)
                 {
                     // Ask to re-activate
-                    var dialogRes = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseDeactivatedRemoteHeadline,
+                    MessageDialogResult dialogRes = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseDeactivatedRemoteHeadline,
                         Strings.DialogLicenseDeactivatedRemoteContent,
                         MessageDialogStyle.AffirmativeAndNegative,
                         new MetroDialogSettings()
@@ -404,13 +458,8 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (dialogRes == MessageDialogResult.Affirmative)
                     {
-                        var res = LicenseManager.ActivateLicenseWooSl(out mes, LicenseManager.Licenses[0]);
-                        if (res)
-                        {
-                            License.isValid = true;
-                        }
-                        else
-                            License.isValid = false;
+                        bool res = LicenseManager.ActivateLicenseWooSl(out mes, LicenseManager.Licenses[0]);
+                        License.isValid = res;
                     }
                     else
                     {
@@ -419,7 +468,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseCheckSucceededHeadline, Strings.DialogLicenseCheckSucceededContent);
+                    _ = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseCheckSucceededHeadline, Strings.DialogLicenseCheckSucceededContent);
                 }
                 License.LastLicenseCheck = DateTime.Now;
                 LicenseManager.Save();
@@ -432,10 +481,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LockUnlockCommand
-        {
-            get { return new RelayCommand(p => LockUnlockAction()); }
-        }
+        public ICommand LockUnlockCommand => new RelayCommand(p => LockUnlockAction());
 
         void LockUnlockAction()
         {
@@ -457,7 +503,16 @@ namespace PrintCostCalculator3d.ViewModels
             // IF credentials are loaded, view to add/edit/remove is shown
             LicensesLoaded = LicenseManager.IsLoaded;
             if (LicenseManager.Licenses.Count == 1)
+            {
                 License = LicenseManager.Licenses[0];
+                LicenseKey = License?.License ?? new();
+                OnPropertyChanged(nameof(LicenseKey));
+            }
+        }
+
+        void ValidateLicenseKey()
+        {
+            IsLicenseKeyEmpty = (LicenseKey == null || LicenseKey.Length == 0);
         }
 
         void TimerLockUiStart()
@@ -475,10 +530,20 @@ namespace PrintCostCalculator3d.ViewModels
 
             IsLocked = true;
         }
+        #endregion
 
-        public void OnViewVisible()
+
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
         {
-
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

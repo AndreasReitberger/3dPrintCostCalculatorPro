@@ -1,17 +1,23 @@
-﻿using PrintCostCalculator3d.Models.Settings;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
     class SettingsWindowViewModel : ViewModelBase
     {
+        #region Variables
+        readonly IDialogCoordinator _dialogCoordinator;
+        #endregion
+
         #region Properties
-        //readonly bool _isLoading;
 
         bool _minimizeInsteadOfTerminating;
         public bool MinimizeInsteadOfTerminating
@@ -23,8 +29,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Window_MinimizeInsteadOfTerminating = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, value);
+                }
                 _minimizeInsteadOfTerminating = value;
                 OnPropertyChanged();
             }
@@ -40,8 +47,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Window_MinimizeToTrayInsteadOfTaskbar = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar, value);
+                }
                 _minimizeToTrayInsteadOfTaskbar = value;
                 OnPropertyChanged();
             }
@@ -57,8 +65,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Window_ConfirmClose = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_ConfirmClose, value);
+                }
                 OnPropertyChanged();
                 _confirmClose = value;
             }
@@ -74,8 +83,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Window_MultipleInstances = value;
-                
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MultipleInstances, value);
+                }
                 OnPropertyChanged();
                 _multipleInstances = value;
             }
@@ -91,8 +101,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.TrayIcon_AlwaysShowIcon = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.TrayIcon_AlwaysShowIcon, value);
+                }
                 _alwaysShowIconInTray = value;
                 OnPropertyChanged();
             }
@@ -100,20 +111,87 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor, LoadSettings
-        public SettingsWindowViewModel()
+        public SettingsWindowViewModel(IDialogCoordinator dialogCoordinator)
         {
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
+            _dialogCoordinator = dialogCoordinator;
+        }
+        #endregion
+
+        #region Commands
+        
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating,
+                        ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar,
+                        ApplicationSettingsKey.Window_ConfirmClose,
+                        ApplicationSettingsKey.Window_MultipleInstances,
+
+                        ApplicationSettingsKey.TrayIcon_AlwaysShowIcon,
+
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            MinimizeInsteadOfTerminating = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
+                            MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
+                            ConfirmClose = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
+                            MultipleInstances = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
+
+                            AlwaysShowIconInTray = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
 
-        void LoadSettings()
+        #endregion
+        
+        #endregion
+
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
         {
-            AlwaysShowIconInTray = SettingsManager.Current.TrayIcon_AlwaysShowIcon;
-            MinimizeInsteadOfTerminating = SettingsManager.Current.Window_MinimizeInsteadOfTerminating;
-            ConfirmClose = SettingsManager.Current.Window_ConfirmClose;
-            MultipleInstances = SettingsManager.Current.Window_MultipleInstances;
-            MinimizeToTrayInsteadOfTaskbar = SettingsManager.Current.Window_MinimizeToTrayInsteadOfTaskbar;
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+
+        public void OnViewHide()
+        {
+
         }
         #endregion
     }

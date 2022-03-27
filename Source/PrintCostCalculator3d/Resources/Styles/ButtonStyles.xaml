@@ -2,6 +2,37 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     
                     >
+
+    <!-- Must be in Buttons style sheet -->
+    <Style x:Key="ImageButtonIconRectangle" TargetType="{x:Type Rectangle}">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
+                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SmallImageButtonIconRectangle" TargetType="{x:Type Rectangle}" BasedOn="{StaticResource ImageButtonIconRectangle}">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+    </Style>
+
+    <Style x:Key="ContextMenuButtonIconRectangle" TargetType="{x:Type Rectangle}" BasedOn="{StaticResource SmallImageButtonIconRectangle}">
+        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+    </Style>
+
+    <Style x:Key="ImageWithTextButtonIconRectangle" TargetType="{x:Type Rectangle}" BasedOn="{StaticResource ImageButtonIconRectangle}">
+        <Setter Property="Margin" Value="10,5,0,5" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style x:Key="AccentImageButtonIconRectangle" TargetType="{x:Type Rectangle}" BasedOn="{StaticResource ImageButtonIconRectangle}">
+        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}" />
+    </Style>
+
     <Style x:Key="DefaultButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MahApps.Styles.Button.Flat}">
         <Setter Property="MinWidth" Value="150" />
         <Setter Property="MinHeight" Value="35" />
@@ -59,16 +90,20 @@
     </Style>
 
     <Style x:Key="ImageWithTextButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
+        <Setter Property="Height" Value="38" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     </Style>
 
     <Style x:Key="ImageButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
         <Setter Property="MinWidth" Value="35" />
+        <Setter Property="Margin" Value="5" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="Width" Value="45" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     </Style>
-
+    
     <Style x:Key="CleanButton" TargetType="{x:Type Button}" >
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">

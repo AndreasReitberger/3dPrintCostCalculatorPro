@@ -10,12 +10,13 @@ namespace PrintCostCalculator3d.Views
     /// </summary>
     public partial class SettingsSettingsView : UserControl
     {
-        readonly SettingsSettingsViewModel _viewModel = new SettingsSettingsViewModel(DialogCoordinator.Instance);
+        readonly SettingsSettingsViewModel _viewModel = new(DialogCoordinator.Instance);
         public SettingsSettingsView()
         {
             InitializeComponent();
             DataContext = _viewModel;
         }
+
         void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             if (_viewModel.CloseAction != null)

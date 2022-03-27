@@ -21,14 +21,14 @@
              >
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
+            <RowDefinition />
 
         </Grid.RowDefinitions>
         <StackPanel Margin="10" Grid.Row="0">
 
             <!-- Enable Logging-->
             <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10">
                     <Rectangle.OpacityMask>
                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=BugReport}" />
                     </Rectangle.OpacityMask>
@@ -40,7 +40,7 @@
 
             <!-- Events stored-->
             <DockPanel>
-                <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10">
+                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10">
                     <Rectangle.OpacityMask>
                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Numeric}" />
                     </Rectangle.OpacityMask>

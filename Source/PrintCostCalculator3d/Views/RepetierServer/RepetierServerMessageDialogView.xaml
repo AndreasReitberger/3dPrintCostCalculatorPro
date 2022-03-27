@@ -16,7 +16,7 @@
              xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
              
              MinWidth="840"
-             mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:RepetierServerMessageDialogViewModel}"
+             mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:RepetierMessageDialogViewModel}"
              d:DesignHeight="600" d:DesignWidth="800">
     <UserControl.Resources>
         <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
@@ -27,7 +27,7 @@
             <RowDefinition Height="55"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition />
             <ColumnDefinition Width="180"/>
         </Grid.ColumnDefinitions>
 
@@ -35,7 +35,7 @@
             <DockPanel>
                 <!-- Headline -->
                 <DockPanel DockPanel.Dock="Top">
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" DockPanel.Dock="Top">
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" DockPanel.Dock="Top">
                         <Rectangle.OpacityMask>
                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Email}" />
                         </Rectangle.OpacityMask>
@@ -58,9 +58,9 @@
                 <Grid Margin="5,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition  />
                     </Grid.ColumnDefinitions>
-                    <Rectangle Width="20" Height="20" Fill="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
                         <Rectangle.OpacityMask>
                             <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Delete}" />
                         </Rectangle.OpacityMask>

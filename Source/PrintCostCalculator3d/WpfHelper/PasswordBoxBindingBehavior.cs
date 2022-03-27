@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.WpfHelper
             set => SetValue(PasswordProperty, value);
         }
 
-        public static readonly DependencyProperty PasswordProperty = DependencyProperty.Register("Password", typeof(SecureString), typeof(PasswordBoxBindingBehavior), new PropertyMetadata(null));
+        public static readonly DependencyProperty PasswordProperty = DependencyProperty.Register(nameof(Password), typeof(SecureString), typeof(PasswordBoxBindingBehavior), new PropertyMetadata(null));
 
         void OnPasswordBoxValueChanged(object sender, RoutedEventArgs e)
         {

@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
@@ -59,7 +60,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintPrinter> _printers = new ObservableCollection<OctoPrintPrinter>();
+        ObservableCollection<OctoPrintPrinter> _printers = new();
         public ObservableCollection<OctoPrintPrinter> Printers
         {
             get => _printers;
@@ -116,38 +117,23 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
+
         public OctoPrintPrinterProfileSelectionDialogViewModel(
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> saveCommand, 
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler, 
-            OctoPrintServer instance)
+            OctoPrintServer instance,
+            IDialogCoordinator dialogCoordinator
+            )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            IsLicenseValid = LicenseManager.LicensesIsValid;
-            LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            //LoadSettings();
-            initOctoPrint(instance);
-        }
-        public OctoPrintPrinterProfileSelectionDialogViewModel(
-            Action<OctoPrintPrinterProfileSelectionDialogViewModel> saveCommand, 
-            Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler, 
-            OctoPrintServer instance, IDialogCoordinator dialogCoordinator)
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            //LoadSettings();
-            initOctoPrint(instance);
-
-            this._dialogCoordinator = dialogCoordinator;
-        }
-        void LoadSettings()
-        {
+            Task.Run(async() => await InitOctoPrintAsync(instance));
         }
         #endregion
 
@@ -160,7 +146,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        async void initOctoPrint(OctoPrintServer instance)
+        async Task InitOctoPrintAsync(OctoPrintServer instance)
         {
             try
             {
@@ -169,8 +155,10 @@ namespace PrintCostCalculator3d.ViewModels
                 await OctoPrintServer.CheckOnlineAsync();
                 IsOnline = OctoPrintServer.IsOnline;
 
-                if (IsReady && IsOnline && LoadPrinterListCommand.CanExecute(null))
-                    LoadPrinterListCommand.Execute(null);
+                if (IsOnline) // && LoadPrinterListCommand.CanExecute(null))
+                {
+                    await LoadPrinterListAction();
+                }
             }
             catch (Exception exc)
             {
@@ -179,30 +167,27 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region iCommands & Actions
-        public ICommand SelectedPrinterChangedCommand
-        {
-            get => new RelayCommand(p => SelectedPrinterChangedAction(p));
-        }
+        #region Commands & Actions
+        public ICommand SelectedPrinterChangedCommand => new RelayCommand(p => SelectedPrinterChangedAction(p));
         void SelectedPrinterChangedAction(object p)
         {
-            OctoPrintPrinter printer = p as OctoPrintPrinter;
-            if (printer != null)
+            if (p is OctoPrintPrinter printer)
             {
                 Printer = printer.Id;
             }
         }
-        public ICommand LoadPrinterListCommand
-        {
-            get => new RelayCommand(async(p) => await LoadPrinterListAction());
-        }
+        
+        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction());
         async Task LoadPrinterListAction()
         {
             try
             {
                 IsLoadingPrinters = true;
                 if (OctoPrintServer == null || !OctoPrintServer.IsReady)
+                {
                     return;
+                }
+
                 await OctoPrintServer.CheckOnlineAsync();
                 if (OctoPrintServer.IsOnline)
                 {
@@ -210,7 +195,9 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         Printers = await OctoPrintServer.GetAllPrinterProfilesAsync();
                         if (Printers.Count > 0)
+                        {
                             SelectedPrinter = Printers[0];
+                        }
                     }
                     catch (Exception exc)
                     {
@@ -220,7 +207,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    await this._dialogCoordinator.ShowMessageAsync(this,
+                    _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOctoPrintServerOfflineHeadline,
                         Strings.DialogOctoPrintServerOfflineContent
                         );
@@ -238,6 +225,25 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
+        #endregion
+
+        #region LifeCycle
+
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                //await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+        public void OnViewHide()
+        {
+
+        }
         #endregion
     }
 }

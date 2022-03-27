@@ -2874,7 +2874,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="DialogExportToFileSucceededForamtedContent" xml:space="preserve">
-    <value>Die Daten wurden erfolfreich in '{0}' exportiert.</value>
+    <value>Die Daten wurden erfolgreich nach '{0}' exportiert.</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="DialogExportToFileSucceededHeadline" xml:space="preserve">
@@ -4262,7 +4262,7 @@
     <comment>1.1.8-beta</comment>
   </data>
   <data name="GloveCosts" xml:space="preserve">
-    <value>Handschukosten</value>
+    <value>Handschuhkosten</value>
     <comment>1.1.8-beta</comment>
   </data>
   <data name="Gloves" xml:space="preserve">
@@ -4492,5 +4492,893 @@
   <data name="TooltipApplyEnhancedMarginCalculationSettings" xml:space="preserve">
     <value>Hier kannst du die Gewinnberechnung anpassen und Elemente ausnehmen.</value>
     <comment>v1.2.3</comment>
+  </data>
+  <data name="FileFilterDatabase" xml:space="preserve">
+    <value>Datenbank (*.db)|*.db</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Listenansicht</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Datenspeicher ablegen möchtest.</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Tool-Einstellungen ablegen möchtest.</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SettingsDatabase" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="SettingsGroupDatabase" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="ToolTip_GcodeFiles" xml:space="preserve">
+    <value>Bitte beachte, dass beim Parsen einer Gcode-Datei nur das Volume genommen wird. Das Gewicht wird später anhand der Dichte des/der ausgewählten Materials/Materialien berechnet.</value>
+    <comment>1.2.10</comment>
+  </data>
+  <data name="AddAddress" xml:space="preserve">
+    <value>Adresse hinzufügen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyEmailAddressToExport" xml:space="preserve">
+    <value>Firmen-Email-Adresse zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyFaxNumberToExport" xml:space="preserve">
+    <value>Firmen-Faxnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyInfoToExport" xml:space="preserve">
+    <value>Firmendaten zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyLogoToExport" xml:space="preserve">
+    <value>Firmenlogo zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyPhoneNumberToExport" xml:space="preserve">
+    <value>Firmen-Telefonnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyVatIdToExport" xml:space="preserve">
+    <value>Umsatzsteuer-Identifikationsnummer zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCompanyWebsiteToExport" xml:space="preserve">
+    <value>Firmen-Website zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCustomer" xml:space="preserve">
+    <value>Kunde hinzufügen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddCustomerToExport" xml:space="preserve">
+    <value>Kunde zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddDateToExport" xml:space="preserve">
+    <value>Datum zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddDetailedCostBreakdownToExport" xml:space="preserve">
+    <value>Detailierte Kostenzusammensetzung zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddFileListToExport" xml:space="preserve">
+    <value>Dateiliste zu Export hinzufügen?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AddMaintenanceRecord" xml:space="preserve">
+    <value>Wartungsnachweis hinzufügen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresse</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Adressen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ApplyCustomerForCalculation" xml:space="preserve">
+    <value>Einen Kunden für diese Kalkulation verwenden?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AppNameCalculations" xml:space="preserve">
+    <value>Kalkulationen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="AppNameCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CalculationFile" xml:space="preserve">
+    <value>Kalkulationsdatei</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CalculationReport" xml:space="preserve">
+    <value>Kalkulationsbericht</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Stadt</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Aufzählungen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ContinueAnyway" xml:space="preserve">
+    <value>Trotzdem fortfahren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Costs" xml:space="preserve">
+    <value>Kosten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Land</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CountryCode" xml:space="preserve">
+    <value>Länderkürzel</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Konto erstellen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CustomAddition" xml:space="preserve">
+    <value>Benutzerdefinierter Zusatz</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="CustomAdditions" xml:space="preserve">
+    <value>Benutzerdefinierte Zusätze</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Kunde</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DatabaseMigration" xml:space="preserve">
+    <value>Datenbank-Migration</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
+    <value>Die Sicherungprozess von '{0}' ist fehlgeschlagen!</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogBackupFailedHeadline" xml:space="preserve">
+    <value>Sicherung fehlgeschlagen!</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
+    <value>Der Download von '{0}' ist fehlgeschlagen. Bitte versuche es nochmals.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadFailedHeadline" xml:space="preserve">
+    <value>Download fehlgeschlagen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadSucceededFormatContent" xml:space="preserve">
+    <value>Der Download von '{0}' war erfolgreich.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogDownloadSucceededHeadline" xml:space="preserve">
+    <value>Download erfolgreich</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogExportCustomersFormatContent" xml:space="preserve">
+    <value>Dadurch werden alle Kunden als '{0}' exportiert. Fortfahren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogExportCustomersHeadline" xml:space="preserve">
+    <value>Alle Kunden exportieren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogInputValueFormatContent" xml:space="preserve">
+    <value>Bitte gib einen Wert für '{0}' ein.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogInputValueHeadline" xml:space="preserve">
+    <value>Wert eingeben</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileFormatContent" xml:space="preserve">
+    <value>Möchtest du die Voreinstellungen von dem ausgewählten Profil '{0}' laden? Dies überschreibt deine aktuelle Konfiguration für diese Kalkulation?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
+    <value>Voreinstellungen aus Profil laden?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
+    <value>Das Profil '{0}' ist aktuell ausgewählt. Möchtest du dieses Profil mit den neuen Einstellungen überschreiben?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogOverwriteExistingProfileHeadline" xml:space="preserve">
+    <value>Profil überschreiben?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogStartMigrationContent" xml:space="preserve">
+    <value>Dies wird alle gewählten Daten von der alten 'settings.xml'-Datei in eine neue Datenbankdatei verschieben. Du wirst gefragt eine Sicherung deiner Einstellungen zu speichern. Fortfahren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogStartMigrationHeadline" xml:space="preserve">
+    <value>Migration starten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
+    <value>Die Synchronisierung von '{0}' wurde abgeschlossen. Gesamt wurden '{1}' Elemente synchronisiert.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogSyncCompletedHeadline" xml:space="preserve">
+    <value>Synchronisierung abgeschlossen!</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EditAddress" xml:space="preserve">
+    <value>Adresse bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Kunde bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Email-Addressen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EmailAddresses" xml:space="preserve">
+    <value>Email-Addressen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EnableSyncWithLexOffice" xml:space="preserve">
+    <value>LexOffice-Synchronisation aktivieren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EnableSyncWithSevDesk" xml:space="preserve">
+    <value>SevDesk-Synchronisation aktivieren?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="EnterAccessTokenForApiBelowDots" xml:space="preserve">
+    <value>Gib deinen Zugriffstoken unten ein...</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ExcelFile" xml:space="preserve">
+    <value>Excel-Datei</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Failrate" xml:space="preserve">
+    <value>Fehlerrate</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Faxnummer</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FileFilterDatabase1" xml:space="preserve">
+    <value>Datenbank (*.db)|*.db</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FilterImageFile" xml:space="preserve">
+    <value>Bild (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FixCost" xml:space="preserve">
+    <value>Fixkosten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="FixedCosts" xml:space="preserve">
+    <value>Fixkosten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="GetAccessToken" xml:space="preserve">
+    <value>Zugriffstoken erhalten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="HourlyMachineRates" xml:space="preserve">
+    <value>Maschinenstundensätze</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="IsCustomerCompany" xml:space="preserve">
+    <value>Ist der Kunde eine Firma?</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="IsDownloadingFileDots" xml:space="preserve">
+    <value>Lädt Datei herunter...</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="IsSyncingNowDots" xml:space="preserve">
+    <value>Synchronisiert aktuell...</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Schlüssel</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelAddress" xml:space="preserve">
+    <value>Adresse:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCity" xml:space="preserve">
+    <value>Stadt:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCompanyName" xml:space="preserve">
+    <value>Firma:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelContactPerson" xml:space="preserve">
+    <value>Kontaktperson:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCosts:" xml:space="preserve">
+    <value>Kosten:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCountry" xml:space="preserve">
+    <value>Land:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCountryCode" xml:space="preserve">
+    <value>Länderkürzel:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelCustomerId" xml:space="preserve">
+    <value>Kundennummer:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelDateTime" xml:space="preserve">
+    <value>Datum/Zeit:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Beschreibung:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelDuration" xml:space="preserve">
+    <value>Dauer:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelEmailAddress" xml:space="preserve">
+    <value>E-Mail:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFaxNumber" xml:space="preserve">
+    <value>Faxnummer:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFirstName" xml:space="preserve">
+    <value>Vorname:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundHourlyMachineRates" xml:space="preserve">
+    <value>Gefundene Maschinenstundensätze:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundManufacturers" xml:space="preserve">
+    <value>Gefundene Hersteller:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundMaterials" xml:space="preserve">
+    <value>Gefundene Materialien:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundMaterialTypes" xml:space="preserve">
+    <value>Gefundene Materialtypen:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundOctoPrintServers" xml:space="preserve">
+    <value>Gefundene OctoPrint-Server:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundPrinters" xml:space="preserve">
+    <value>Gefundene Drucker:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundRepetierProServer" xml:space="preserve">
+    <value>Gefundene Repetier-Server:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundSuppliers" xml:space="preserve">
+    <value>Gefundene Lieferanten:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundWorkstepCategories" xml:space="preserve">
+    <value>Gefundene Arbeitsschritt-Kategorien:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelFoundWorksteps" xml:space="preserve">
+    <value>Gefundene Arbeitsschritte:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelLastName" xml:space="preserve">
+    <value>Nachname:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelLogo" xml:space="preserve">
+    <value>Logo:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelPhoneNumber" xml:space="preserve">
+    <value>Telefon:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelPrinter" xml:space="preserve">
+    <value>Drucker:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelProfile" xml:space="preserve">
+    <value>Profil:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelSelectedCustomer" xml:space="preserve">
+    <value>Gewählter Kunde:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelSelectTheSettingsYouWantToMigrate" xml:space="preserve">
+    <value>Wähle die Einstellungen unten, welche du in die Datenbank migrieren möchtest:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
+    <value>Gefundene Einstellungsschlüssel für Migration:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelStreet" xml:space="preserve">
+    <value>Straße:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelSupplement" xml:space="preserve">
+    <value>Ergänzung:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelVATId" xml:space="preserve">
+    <value>Umsatzsteuer-ID:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelZipCode" xml:space="preserve">
+    <value>Postleitzahl:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LabelZipCodeAndCity" xml:space="preserve">
+    <value>Postleitzahl/Stadt:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="LexOffice" xml:space="preserve">
+    <value>LexOffice</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ListView1" xml:space="preserve">
+    <value>Listenansicht</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logo</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Maschine</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>Warten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MaintainPrinter" xml:space="preserve">
+    <value>Drucker warten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MaintenanceRecord" xml:space="preserve">
+    <value>Wartungsnachweis</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MaterialTypes" xml:space="preserve">
+    <value>Materialtypen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Migrate" xml:space="preserve">
+    <value>Migrieren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MigrationInProgressPleaseWaitDots" xml:space="preserve">
+    <value>Migration aktiv, bitte warte...</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="MinPowderNeeded" xml:space="preserve">
+    <value>Min. benötigte Pulvermenge</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="NewAddress" xml:space="preserve">
+    <value>Neue Adresse</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Neuer Kunde</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
+    <value>Du hast noch kein Konto? Klicke unten, um einen neuen Account zu erstellen [Partner-Link, wir verdienen Provision, wenn du über diesen Link ein Konto erstellst].</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Note_CompanyInformation" xml:space="preserve">
+    <value>Wenn aktiviert und bereitgestellt, werden diese Informationen zum Druckkalkulationsexport hinzugefügt.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Note_DatabaseMigration" xml:space="preserve">
+    <value>Bitte beachte, dass wir ab dieser Version alle Einstellungen in einer Datenbank speichern. Um deine Einstellungen zu behalten, starte bitte die Migration unten.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Part" xml:space="preserve">
+    <value>Teil</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PdfFile" xml:space="preserve">
+    <value>PDF-Datei</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Telefonnummer</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PhoneNumbers" xml:space="preserve">
+    <value>Telefonnummern</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="PlainCosts" xml:space="preserve">
+    <value>Einfache Kosten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage1" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Datenspeicher ablegen möchtest.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage1" xml:space="preserve">
+    <value>Wähle ein Ziel, wo du die Datenbankdatei für den Tool-Einstellungen ablegen möchtest.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsDatabase1" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsDatabaseMigration" xml:space="preserve">
+    <value>Migration</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsGroupCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsGroupDatabase1" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsNameCompanyInfo" xml:space="preserve">
+    <value>Firmendaten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsNameCustomers" xml:space="preserve">
+    <value>Kunden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SettingsNamePdfExporter" xml:space="preserve">
+    <value>PDF-Exporter</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SevDesk" xml:space="preserve">
+    <value>SevDesk</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ShowEdit" xml:space="preserve">
+    <value>Anzeigen oder bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Ersatzteile</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Straße</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Supplement" xml:space="preserve">
+    <value>Ergänzung</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Jetzt synchronisieren</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tabellen</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_EditProfile" xml:space="preserve">
+    <value>Profil bearbeiten</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_GcodeFiles1" xml:space="preserve">
+    <value>Bitte beachte, dass beim Parsen einer Gcode-Datei nur das Volume genommen wird. Das Gewicht wird später anhand der Dichte des/der ausgewählten Materials/Materialien berechnet.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_LexOfficeSync" xml:space="preserve">
+    <value>Dadurch wird die Kundensynchronisierung von LexOffice aktiviert. Nach der Aktivierung werden alle bestehenden Kunden aus LexOffice abgerufen und in die lokale Datenbank eingefügt.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_LoadProfile" xml:space="preserve">
+    <value>Profil laden</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_SaveSettingsAsProfile" xml:space="preserve">
+    <value>Einstellungen als Profil speichern</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ToolTip_SevDeskSync" xml:space="preserve">
+    <value>Dadurch wird die Kundensynchronisierung von SevDesk aktiviert. Nach der Aktivierung werden alle bestehenden Kunden aus SevDesk abgerufen und in die lokale Datenbank eingefügt.</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="VATId" xml:space="preserve">
+    <value>Umsatzsteuer-ID</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Workstep" xml:space="preserve">
+    <value>Arbeitsschritt</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="WorkstepCategories" xml:space="preserve">
+    <value>Arbeitsschritt-Kategorien</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Postleitzahl:</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="ExcelTemplate" xml:space="preserve">
+    <value>Excel-Vorlage</value>
+    <comment>v1.2.10</comment>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="AllSelectedMaterialsAreUsedInMultiMaterialPrint" xml:space="preserve">
+    <value>Es werden alle ausgewählten Materialien im Multi-Material-Druck verwendet</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Sichern</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Sichern &amp; Wiederherstellen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
+    <value>Alle Voreinstellungs-Tabellen vor der Synchronisierung leeren?</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Datasheet" xml:space="preserve">
+    <value>Datenblatt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Datasheets" xml:space="preserve">
+    <value>Datenblätter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Depth" xml:space="preserve">
+    <value>Tiefe</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
+    <value>Der Sicherungsvorgang war fehlerhaft oder wurde abgebrochen! Bitte vergewissere dich, dass das Backup abgeschlossen wird. Ansonsten wird die Migration nicht empfohlen.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
+    <value>Sicherung fehlgeschlagen oder abgebrochen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EditMaterialType" xml:space="preserve">
+    <value>Materialtyp bearbeiten</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventCheckForUpdates" xml:space="preserve">
+    <value>Prüfe auf eine Aktualisierung</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
+    <value>Daten von '{0}' geladen in {1}</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventMaterialTypesRestoredToDefault" xml:space="preserve">
+    <value>Materialtypen wurden auf Standard zurückgesetzt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventNoUpdateAvailable" xml:space="preserve">
+    <value>Keine Aktualisierung verfügbar. Deine Applikation ist auf dem neusten Stand.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
+    <value>Neue Aktualisierung verfügbar! Bitte aktualisiere auf '{0}'.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
+    <value>Materialtypen wurden aus der Firebase-Configuration aktualisiert</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="ExcelExporter" xml:space="preserve">
+    <value>Excel-Exporter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="ExporterSettings" xml:space="preserve">
+    <value>Exporter-Einstellungen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="FindMaterialInPresets" xml:space="preserve">
+    <value>Material in Voreinstellungen finden</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="FindPrinterInPresets" xml:space="preserve">
+    <value>Drucker in Voreinstellungen finden</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Höhe</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelCostsPerMaterialChangesManadatory" xml:space="preserve">
+    <value>Kosten pro Materialwechsel:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelMaterialChangesPerPrint" xml:space="preserve">
+    <value>Materialwechsel pro Druck:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelPolymer" xml:space="preserve">
+    <value>Polymer:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSafetyDatasheet" xml:space="preserve">
+    <value>Sicherheitsdatenblatt:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Spulengewicht:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Einheit Spulengewicht:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelTechnicalDatasheet" xml:space="preserve">
+    <value>Technisches Datenblatt:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="MigrateAnyway" xml:space="preserve">
+    <value>Trozdem migrieren</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="NewMaterialType" xml:space="preserve">
+    <value>Neuer Materialtyp</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="NoteCostsMultiMaterial" xml:space="preserve">
+    <value>Bitte beachte, dass dieser Abschnitt nicht für einen automatischen Werkzeugwechselmechanismus (wie die MMU von Prusa) gedacht ist. Dies gilt eher für manuelle Materialwechsel, beispielsweise wenn die Deckschicht eine andere Farbe haben soll.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="NoteGlobalConfiguration" xml:space="preserve">
+    <value>Das Tool verwendet Firebase von Google zur Synchronisierung mit einer Voreinstellungsdatenbank. Damit ist sichergestellt, dass das Tool immer über die aktuellsten Daten verfügt. Darüber hinaus kannst du Materialien und Drucker aus den bekanntesten auf dem Markt auswählen. Diese Voreinstellungsdatenbank wird regelmäßig aktualisiert. In diesem Abschnitt kannst du auch fehlende Einträge nachreichen. Weitere Informationen zur globalen Konfiguration findest du in unserer Dokumentation.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
+    <value>Beachte, dass die Materialkosten, auf Grund der Multi-Material-Einstellungen, kombiniert sind. </value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
+    <value>Ist diese Option ausgewählt, dann werden alle ausgewählten Materialien für die Berechnung der Materialkosten für den Druck herangezogen.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="PdfExporter" xml:space="preserve">
+    <value>PDF-Exporter</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="PiceIncludesTax" xml:space="preserve">
+    <value>Preis bereits mit Steuer?</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Polymer" xml:space="preserve">
+    <value>Polymer</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SafetyDatasheet" xml:space="preserve">
+    <value>Sicherheitsdatenblatt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SelectFromList" xml:space="preserve">
+    <value>Aus Liste wählen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SelectFromPresets" xml:space="preserve">
+    <value>Aus Voreinstellungen wählen</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SettingsGlobalConfiguration" xml:space="preserve">
+    <value>Globale Konfiguration</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SettingsGroupCalculator" xml:space="preserve">
+    <value>Rechner</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Spulengewicht</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="StringValueInvalidLengthFormat" xml:space="preserve">
+    <value>Die Länge des Textes muss '{0}' Zeichen lang sein!</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Synchronisation" xml:space="preserve">
+    <value>Synchronisation</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="SyncOnStartup" xml:space="preserve">
+    <value>Beim Start synchronisieren?</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="TakeMultiMaterialCostsIntoAccount" xml:space="preserve">
+    <value>Kosten für Multi-Material mit berücksichtigen?</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="TechnicalDatasheet" xml:space="preserve">
+    <value>Technisches Datenblatt</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
+    <value>In diesem Abschnitt kannst du Kosteneinstellungen für Drucke aus mehreren Materialien (Multi-Material) festlegen. Du kannst Kosten für jeden manuellen Materialwechsel hinzufügen und angeben, ob alle ausgewählten Materialien für diesen Druck verwendet werden sollen.</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="UseSelectedMaterial" xml:space="preserve">
+    <value>Ausgewähltes Material verwenden</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Webseite</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Breite</value>
+    <comment>v1.2.11</comment>
   </data>
 </root>

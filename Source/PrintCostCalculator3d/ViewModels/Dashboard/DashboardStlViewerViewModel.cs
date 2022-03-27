@@ -9,13 +9,16 @@ using MahApps.Metro.Controls.Dialogs;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Database.Settings;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Helix;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
@@ -30,6 +33,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
     public class DashboardStlViewerViewModel : ViewModelBase
     {
         #region Variables
+        readonly IDialogCoordinator _dialogCoordinator;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
         #endregion
 
@@ -37,59 +41,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region ModulState
         public DashboardTabContentType TabContentType { get; set; }
-
-        bool _isRefreshing = false;
-        public bool IsRefreshing
-        {
-            get => _isRefreshing;
-            set
-            {
-                if (_isRefreshing == value) return;
-                _isRefreshing = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (_isLocked == value)
-                    return;
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set
-            {
-                if (_isBeta == value)
-                    return;
-                _isBeta = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isFirstStart = true;
-        public bool IsFirstStart
-        {
-            get => _isFirstStart;
-            set
-            {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_FirstStart = value;
-                _isFirstStart = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
@@ -103,14 +54,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.RepetierServerPro_Panel_ExpandView = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ExpandView, value);
+                }
                 _expandProfileView = value;
-
-
                 if (_canProfileWidthChange)
                     ResizeProfile(false);
-
                 OnPropertyChanged();
             }
         }
@@ -127,14 +76,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (value == _profileWidth)
                     return;
 
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                    SettingsManager.Current.RepetierServerPro_Panel_ProfileWidth = value.Value;
-
+                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ProfileWidth, value.Value);
+                }
                 _profileWidth = value;
-
                 if (_canProfileWidthChange)
                     ResizeProfile(true);
-
                 OnPropertyChanged();
             }
         }
@@ -233,10 +181,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }
                 else
+                {
                     Clear3dViewer();
-
-                OnPropertyChanged();
-                
+                }
+                OnPropertyChanged();               
             }
         }
 
@@ -280,7 +228,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (_showCameraInfo == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Helix_ShowCameraInfo = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
+                }
                 _showCameraInfo = value;
                 OnPropertyChanged();
             }
@@ -295,7 +245,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (_viewerRotateAroundMouseDownPoint == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Helix_RotateAroundMouseDownPoint = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, value);
+                }
                 _viewerRotateAroundMouseDownPoint = value;
                 OnPropertyChanged();
             }
@@ -310,7 +262,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (_showGcodeInfos == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Calculation_ShowGcodeInfos = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
+                }
                 _showGcodeInfos = value;
                 OnPropertyChanged();
             }
@@ -325,7 +279,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (_showGcodeGrid == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.Calculation_ShowGcodeGrid = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
+                }
                 _showGcodeGrid = value;
                 OnPropertyChanged();
             }
@@ -338,11 +294,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             TabContentType = TabName;
 
-            _ = dialog;
+            _dialogCoordinator = dialog;
             RegisterMessages();
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -356,17 +309,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
-        void LoadSettings()
-        {
-            ShowCameraInfo = SettingsManager.Current.Helix_ShowCameraInfo;
-            ViewerRotateAroundMouseDownPoint = SettingsManager.Current.Helix_RotateAroundMouseDownPoint;
-
-            IsFirstStart = SettingsManager.Current.RepetierServerPro_FirstStart;
-            ExpandProfileView = SettingsManager.Current.RepetierServerPro_Panel_ExpandView;
-
-            ProfileWidth = ExpandProfileView ? new GridLength(SettingsManager.Current.RepetierServerPro_Panel_ProfileWidth) : new GridLength(GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed);
-            _tempProfileWidth = SettingsManager.Current.RepetierServerPro_Panel_ProfileWidth;
-        }
         void RegisterMessages()
         {
             Messenger.Default.Register<Stl>(this, StlReceivedAsync);
@@ -379,9 +321,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (msg != null)
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
+
             }
         }
 
@@ -396,7 +336,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object sender, LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -450,14 +390,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedStlChanged(object sender, Models.Events.StlChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedStlChanged(object sender, StlChangedEventArgs e)
         {
             if (e != null)
             {
                 StlFile = e.NewStl;
             }
         }
-        void SharedCalculatorInstance_OnStlsChanged(object sender, Models.Events.StlsChangedEventArgs e)
+        void SharedCalculatorInstance_OnStlsChanged(object sender, StlsChangedEventArgs e)
         {
             if (e != null)
             {
@@ -504,11 +444,66 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region ICommand & Actions
 
-        #region Helix3dView
-        public ICommand ZoomToFitCommand
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get => new RelayCommand((p) => ZoomToFitAction(p));
+            try
+            {
+                IsBusy = true;
+
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Helix_ShowCameraInfo,
+                        ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint,
+
+                        ApplicationSettingsKey.GcodeViewer_ExpandProfileView,
+                        ApplicationSettingsKey.GcodeViewer_ProfileWidth,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            ShowCameraInfo = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_ShowCameraInfo, true);
+                            ViewerRotateAroundMouseDownPoint = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, true);
+
+                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeInfo_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeInfo_ProfileWidth);
+                            ProfileWidth = ExpandProfileView ?
+                                new GridLength(_tempProfileWidth) :
+                                new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
+
+                            IsLoading = false;
+
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        #endregion
+
+        #region Helix3dView
+        public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
         void ZoomToFitAction(object p)
         {
             try
@@ -685,17 +680,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         #endregion
 
-        public void OnViewVisible()
+        public async Task OnViewVisibleAsync()
         {
-            try
+            await Task.Run(async () =>
             {
-                OnPropertyChanged(nameof(IsLicenseValid));
-
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

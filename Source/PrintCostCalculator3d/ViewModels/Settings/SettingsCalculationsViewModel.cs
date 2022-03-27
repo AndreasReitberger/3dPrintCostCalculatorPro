@@ -1,16 +1,17 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using AndreasReitberger.Models;
+using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using PrintCostCalculator3d.Models.Settings;
-using PrintCostCalculator3d.Utilities;
-using AndreasReitberger.Models;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -18,11 +19,10 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        //readonly bool _isLoading;
         #endregion
 
         #region Properties
-        ObservableCollection<Printer3d> _printers = new ObservableCollection<Printer3d>();
+        ObservableCollection<Printer3d> _printers = new();
         public ObservableCollection<Printer3d> Printers
         {
             get => _printers;
@@ -30,7 +30,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _printers)
                     return;
-
                 _printers = value;
                 OnPropertyChanged();
             }
@@ -44,7 +43,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _SelectedPrinter)
                     return;
-
                 _SelectedPrinter = value;
                 OnPropertyChanged();
             }
@@ -56,23 +54,18 @@ namespace PrintCostCalculator3d.ViewModels
             get => _SelectedPrinters;
             set
             {
-                //if (_SelectedPrinters.Equals(value))
-                //   return;
-
                 if (!IsLoading)
                 {
-                    ObservableCollection<Printer3d> _prints =
-                        new ObservableCollection<Printer3d>(value.Cast<Printer3d>().ToList());
-                    SettingsManager.Current.Calculation_DefaultPrintersLib = _prints;
-                    SettingsManager.Save();
+                    List<Printer3d> _printerSelection =
+                        new(value.Cast<Printer3d>()?.ToList() ?? new());
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultPrintersLib, _printerSelection);
                 }
-
                 _SelectedPrinters = value;
                 OnPropertyChanged();
             }
         }
         
-        ObservableCollection<Material3d> _materials = new ObservableCollection<Material3d>();
+        ObservableCollection<Material3d> _materials = new();
         public ObservableCollection<Material3d> Materials
         {
             get => _materials;
@@ -94,7 +87,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _SelectedMaterial)
                     return;
-
                 _SelectedMaterial = value;
                 OnPropertyChanged();
             }
@@ -106,23 +98,18 @@ namespace PrintCostCalculator3d.ViewModels
             get => _SelectedMaterials;
             set
             {
-                //if (_SelectedMaterials.Equals(value))
-                //    return;
-
                 if (!IsLoading)
                 {
-                    ObservableCollection<Material3d> _mats = 
-                        new ObservableCollection<Material3d>(value.Cast<Material3d>().ToList());
-                    SettingsManager.Current.Calculation_DefaultMaterialsLib = _mats;
-                    SettingsManager.Save();
+                    List<Material3d> _materialsSelection =
+                        new(value.Cast<Material3d>()?.ToList() ?? new());
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultMaterialsLib, _materialsSelection);
                 }
-
                 _SelectedMaterials = value;
                 OnPropertyChanged();
             }
         }     
         
-        ObservableCollection<Workstep> _worksteps = new ObservableCollection<Workstep>();
+        ObservableCollection<Workstep> _worksteps = new();
         public ObservableCollection<Workstep> Worksteps
         {
             get => _worksteps;
@@ -144,7 +131,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _SelectedWorkstep)
                     return;
-
                 _SelectedWorkstep = value;
                 OnPropertyChanged();
             }
@@ -156,17 +142,12 @@ namespace PrintCostCalculator3d.ViewModels
             get => _SelectedWorksteps;
             set
             {
-                //if (_SelectedWorksteps.Equals(value))
-                //    return;
-
                 if (!IsLoading)
                 {
-                    ObservableCollection<Workstep> _ws = 
-                        new ObservableCollection<Workstep>(value.Cast<Workstep>().ToList());
-                    SettingsManager.Current.Calculation_DefaultWorkstepsLib = _ws;
-                    SettingsManager.Save();
+                    List<Workstep> _workstepsSelection =
+                        new(value.Cast<Workstep>()?.ToList() ?? new());
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, _workstepsSelection);
                 }
-
                 _SelectedWorksteps = value;
                 OnPropertyChanged();
             }
@@ -182,12 +163,14 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.General_OpenCalculationResultView = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OpenCalculationResultView, value);
+                }
                 _openCalculationResultView = value;
                 OnPropertyChanged();
             }
         }
+        
         bool _useVolumeForCalculation = true;
         public bool UseVolumeForCalculation
         {
@@ -198,8 +181,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 if (!IsLoading)
-                    SettingsManager.Current.Calculation_UseVolumeForCalculation = value;
-
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
+                }
                 _useVolumeForCalculation = value;
                 OnPropertyChanged();
             }
@@ -221,68 +205,184 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion   
 
         #region Constructor, LoadSettings
-        public SettingsCalculationsViewModel()
-        {
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
         public SettingsCalculationsViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-        }
-
-        void LoadSettings()
-        {
-            Printers = SettingsManager.Current.Printers;
-            SelectedPrinters = SettingsManager.Current.Calculation_DefaultPrintersLib;
-            //SelectedPrinters.CollectionChanged += SelectedPrinters_CollectionChanged;
-
-            Materials = SettingsManager.Current.PrinterMaterials;
-            SelectedMaterials = SettingsManager.Current.Calculation_DefaultMaterialsLib;
-
-            Worksteps = SettingsManager.Current.Worksteps;
-            SelectedWorksteps = SettingsManager.Current.Calculation_DefaultWorkstepsLib;
-            //SelectedMaterials.CollectionChanged += SelectedMaterials_CollectionChanged;       
-
-            OpenCalculationResultView = SettingsManager.Current.General_OpenCalculationResultView;
-            UseVolumeForCalculation = SettingsManager.Current.Calculation_UseVolumeForCalculation;
-        }
-
-        void SelectedMaterials_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            OnPropertyChanged(nameof(SelectedMaterials));
-            SettingsManager.Save();
-        }
-
-        void SelectedPrinters_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            OnPropertyChanged(nameof(SelectedPrinters));
-            SettingsManager.Save();
+            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 
         #region ICommands & Actions
-        public ICommand VisibleToHideApplicationCommand
+        
+        #region Database
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get { return new RelayCommand(p => VisibleToHideApplicationAction()); }
+            try
+            {
+                IsBusy = true;
+                List<Task> tasks = new()
+                {
+                    LoadPrintersAction(),
+                    LoadMaterialsAction(),
+                    LoadWorkstepsAction(),
+                };
+                await Task.WhenAll(tasks);
+
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Calculation_DefaultMaterialsLib,
+                        ApplicationSettingsKey.Calculation_DefaultPrintersLib,
+                        ApplicationSettingsKey.Calculation_DefaultWorkstepsLib,
+
+                        ApplicationSettingsKey.General_OpenCalculationResultView,
+                        ApplicationSettingsKey.Calculation_UseVolumeForCalculation,
+                    });
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            SelectedMaterials = DatabaseHandler.Instance.GetSettingsObject<List<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
+                            SelectedPrinters = DatabaseHandler.Instance.GetSettingsObject<List<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
+                            SelectedWorksteps = DatabaseHandler.Instance.GetSettingsObject<List<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+
+                            OpenCalculationResultView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView, true);
+                            UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
+
+                            IsLoading = false;
+
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
 
-        void VisibleToHideApplicationAction()
+        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        async Task LoadPrintersAction()
         {
-           
+            try
+            {
+                IsBusy = true;
+                if (IsLoadingPrinters)
+                    return;
+                await Task.Run(async () =>
+                {
+                    IsLoadingPrinters = true;
+                    List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
+                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        //CreateViewInfos();
+                    });
+                    IsLoadingPrinters = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
+
+        public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        async Task LoadMaterialsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                if (IsLoadingMaterials)
+                    return;
+                await Task.Run(async () =>
+                {
+                    IsLoadingMaterials = true;
+                    List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        //CreateSupplierViewInfos();
+                    });
+                    IsLoadingMaterials = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+
+        public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        async Task LoadWorkstepsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                if (IsLoadingWorksteps)
+                    return;
+                await Task.Run(async () =>
+                {
+                    IsLoadingWorksteps = true;
+                    List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        //CreateSupplierViewInfos();
+                    });
+                    IsLoadingWorksteps = false;
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+        #endregion
 
         #endregion
 
-        #region Methods
-        public void OnViewVisible()
+        #region Lifecycle
+        public async Task OnViewVisibleAsync()
         {
-
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
         }
 
         public void OnViewHide()

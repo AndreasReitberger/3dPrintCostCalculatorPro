@@ -2,13 +2,15 @@
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
-using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -80,31 +82,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region ModulState
-        bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set
-            {
-                if (_isLocked == value)
-                    return;
-                _isLocked = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set
-            {
-                if (_isBeta == value)
-                    return;
-                _isBeta = value;
-                OnPropertyChanged();
-            }
-        }
 
         bool _isFirstStart = true;
         public bool IsFirstStart
@@ -115,7 +92,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_isFirstStart == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_FirstStart = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
+                }
                 _isFirstStart = value;
                 OnPropertyChanged();
             }
@@ -143,7 +122,9 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_ShowNote == value)
                     return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_ShowNote = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
+                }
                 _ShowNote = value;
                 OnPropertyChanged();
             }
@@ -151,18 +132,19 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Servers
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new ObservableCollection<OctoPrintServer>();
-        public ObservableCollection<OctoPrintServer> OctoPrintServers
+        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
+        public ObservableCollection<OctoPrintServer> Servers
         {
             get => _octoPrintServers;
             set
             {
                 if (_octoPrintServers == value) return;
                 if (!IsLoading)
-                    SettingsManager.Current.OctoPrintServers = value;
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
+                }
                 _octoPrintServers = value;
-                OnPropertyChanged();
-                
+                OnPropertyChanged();               
             }
         }
         #endregion
@@ -183,59 +165,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 _selectedTabIndex = value;
-                //Gcode = Gcodes[SelectedTabIndex];
                 OnPropertyChanged();
             }
         }
-        #endregion
-
-        #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
-
-                if (!IsLoading)
-                    SettingsManager.Current.OctoPrint_ExpandView = value;
-
-                _expandProfileView = value;
-
-
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-
-                OnPropertyChanged();
-            }
-        }
-
-        bool _canProfileWidthChange = true;
-        double _tempProfileWidth;
-
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
-        {
-            get => _profileWidth;
-            set
-            {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                    SettingsManager.Current.OctoPrint_ProfileWidth = value.Value;
-
-                _profileWidth = value;
-
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-
-                OnPropertyChanged();
-            }
-        }
-
         #endregion
 
         #endregion
@@ -245,42 +177,35 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
+                _dialogCoordinator = dialogCoordinator;
 
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-                OctoPrintServers.CollectionChanged += OctoPrintServers_CollectionChanged;
+                Servers.CollectionChanged += OctoPrintServers_CollectionChanged;
 
-                this._dialogCoordinator = dialogCoordinator;
                 InterTabClient = new DragablzInterTabClient("OctoPrintMultiServerDashboard");
 
-                TabItems = new ObservableCollection<DragablzTabItem>
-                {
-                    //new DragablzTabItem(Strings.NewTab, new RepetierServerProControlPanelView(_tabId), _tabId)
-                    //new DragablzTabItem(Strings.NewTab, new RepetierServerProControlPanelView(), _tabId)
-                };
+                TabItems = new();
                 if (TabItems.Count > 0)
                 {
-                    OctoPrintDashboardHostView initView = TabItems[TabItems.Count - 1].View as OctoPrintDashboardHostView;
-                    if (initView != null)
-                        Task.Run(async() => await initView.OnViewVisibleAsync());
+                    if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
+                    {
+                        Task.Run(async () => await initView.OnViewVisibleAsync());
+                    }
                 }
                 else
                 {
                     //If only one server is added
-                    if (OctoPrintServers.Count == 1)
+                    if (Servers.Count == 1)
                     {
-                        TabItems.Add(new DragablzTabItem(OctoPrintServers[0].ServerAddress, new OctoPrintDashboardHostView(OctoPrintServers[0].ServerAddress), _tabId));
-                        OctoPrintDashboardHostView initView = TabItems[TabItems.Count - 1].View as OctoPrintDashboardHostView;
-                        if (initView != null)
+                        TabItems.Add(new DragablzTabItem(Servers[0].ServerAddress, new OctoPrintDashboardHostView(Servers[0].ServerAddress), _tabId));
+                        if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
+                        {
                             Task.Run(async () => await initView.OnViewVisibleAsync());
+                        }
                     }
                 }
-                // Register some events
-                //Messenger.Default.Register<RepetierServerProMessage>(this, RepetierMessageReceived);
             }
             catch (Exception exc)
             {
@@ -290,35 +215,10 @@ namespace PrintCostCalculator3d.ViewModels
 
         void OctoPrintServers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            SettingsManager.Save();
+            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, Servers);
+            //SettingsManager.Save();
         }
 
-        void LoadSettings()
-        {
-            ShowNote = SettingsManager.Current.OctoPrint_ShowNote;
-            IsFirstStart = SettingsManager.Current.OctoPrint_FirstStart;
-
-            ProfileWidth = ExpandProfileView ? new GridLength(SettingsManager.Current.OctoPrint_ProfileWidth) : new GridLength(GlobalStaticConfiguration.OctoPrint_WidthCollapsed);
-            _tempProfileWidth = SettingsManager.Current.OctoPrint_ProfileWidth;
-            ExpandProfileView = SettingsManager.Current.OctoPrint_ExpandView;
-
-            OctoPrintServers = SettingsManager.Current.OctoPrintServers;
-            if(OctoPrintServers.Count == 0)
-            {
-                // If a single instance is already setup (from an older version)
-                var server = new OctoPrintServer()
-                {
-                    ServerAddress = SettingsManager.Current.OctoPrint_Address,
-                    API = SettingsManager.Current.OctoPrint_API,
-                    IsSecure = SettingsManager.Current.OctoPrint_EnableSecureConnection,
-                };
-                if(server.IsReady)
-                {
-                    OctoPrintServers.Add(server);
-                }
-            }
-            HasServers = OctoPrintServers.Count > 0;
-        }
         #endregion
 
         #region Events
@@ -331,81 +231,36 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Methods
 
-        #region Expander
-        void ResizeProfile(bool dueToChangedSize)
-        {
-            _canProfileWidthChange = false;
-
-            if (dueToChangedSize)
-            {
-                ExpandProfileView = Math.Abs(ProfileWidth.Value - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix;
-            }
-            else
-            {
-                if (ExpandProfileView)
-                {
-                    ProfileWidth = Math.Abs(_tempProfileWidth - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) < GlobalStaticConfiguration.FloatPointFix ? 
-                        new GridLength(GlobalStaticConfiguration.OctoPrint_DefaultWidthExpanded) : 
-                        new GridLength(_tempProfileWidth);
-                }
-                else
-                {
-                    _tempProfileWidth = ProfileWidth.Value;
-                    ProfileWidth = new GridLength(GlobalStaticConfiguration.OctoPrint_WidthCollapsed);
-                }
-            }
-
-            _canProfileWidthChange = true;
-        }
-        #endregion
-
-        public void OnViewVisible()
-        {
-            try
-            {
-                OnPropertyChanged(nameof(IsLicenseValid));
-            }
-            catch(Exception exc)
-            {                
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
-        }
-
-        public void OnViewHide()
-        {
-
-        }
-
-        public async void AddTab(string host = null)
+        public async Task AddTab(string host = null)
         {
             try
             {
                 _tabId++;
 
-                var _dialog = new CustomDialog() { Title = Strings.Servers };
-                var newViewModel = new OctoPrintServerSelectionDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.Servers };
+                OctoPrintServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
                     if (item == null)
                     {
                         TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
-                        OctoPrintDashboardHostView initView = TabItems[TabItems.Count - 1].View as OctoPrintDashboardHostView;
-                        if (initView != null)
+                        if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
+                        {
                             await initView.OnViewVisibleAsync();
+                        }
 
                         SelectedTabIndex = TabItems.Count - 1;
                     }
                     else
+                    {
                         SelectedTabIndex = TabItems.IndexOf(item);
-
-
-
+                    }
                 }, async instance =>
                 {
                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , OctoPrintServers
+                , Servers
                 , _dialogCoordinator
                 );
 
@@ -422,42 +277,83 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region iCommands & Actions
+        #region Commands & Actions
 
-        public ICommand GoProCommand
+        #region Database
+
+        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        async Task LoadDatabaseSettingsAction()
         {
-            get => new RelayCommand(p => GoProAction());
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.OctoPrint_Servers,
+
+                        ApplicationSettingsKey.OctoPrint_ShowNote,
+                        ApplicationSettingsKey.OctoPrint_FirstStart,
+
+                        //ApplicationSettingsKey.OctoPrint_ExpandView,
+                        //ApplicationSettingsKey.OctoPrint_ProfileWidth,
+
+                        ApplicationSettingsKey.OctoPrint_UpdateInterval,
+
+                    });
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            HasServers = Servers?.Count > 0;
+
+                            ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
+                            IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
+
+                            IsLoading = false;
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                });
+
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
         }
-        async void GoProAction()
+        #endregion
+
+        #region Pro Version
+        public ICommand GoProCommand => new RelayCommand(async(p) => await GoProAction());
+        async Task GoProAction()
         {
             try
             {
                 string uri = GlobalStaticConfiguration.goProUri;
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    var res = await this._dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogGoProHeadline,
-                        Strings.DialogGoProContent,
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+        #endregion
 
         #region GoToSettings
-        public ICommand OpenSettingsCommand
-        {
-            get { return new RelayCommand(p => OpenSettingsAction()); }
-        }
+        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
 
         static void OpenSettingsAction()
         {
@@ -465,40 +361,36 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
+        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
 
-        public ICommand AddTabCommand
-        {
-            get { return new RelayCommand(p => AddTabAction()); }
-        }
-
-        async void AddTabAction()
+        async Task AddTabAction()
         {
             try
             {
                 _tabId++;
-
-                var _dialog = new CustomDialog() { Title = Strings.Servers };
-                var newViewModel = new OctoPrintServerSelectionDialogViewModel(async instance =>
+                CustomDialog _dialog = new() { Title = Strings.Servers };
+                OctoPrintServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
                     if (item == null)
                     {
                         TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
-                        OctoPrintDashboardHostView initView = TabItems[TabItems.Count - 1].View as OctoPrintDashboardHostView;
-                        if (initView != null)
+                        if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
+                        {
                             await initView.OnViewVisibleAsync();
-
+                        }
                         SelectedTabIndex = TabItems.Count - 1;
                     }
                     else
+                    {
                         SelectedTabIndex = TabItems.IndexOf(item);
-
+                    }
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , OctoPrintServers
+                , Servers
                 , _dialogCoordinator
                 );
 
@@ -527,9 +419,29 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
+        
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
+        #endregion
+
+        #region LifeCycle
+
+        public async Task OnViewVisibleAsync()
+        {
+            await Task.Run(async () =>
+            {
+                await LoadDatabaseSettingsAction();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    OnPropertyChanged(nameof(IsLicenseValid));
+                });
+            });
+        }
+        public void OnViewHide()
+        {
+            _dispatcherTimer?.Stop();
+        }
         #endregion
     }
 }
