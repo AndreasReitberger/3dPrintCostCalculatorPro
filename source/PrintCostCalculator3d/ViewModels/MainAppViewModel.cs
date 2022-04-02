@@ -1375,8 +1375,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start(GlobalStaticConfiguration.documentationUri);
-                logger.Info(string.Format(Strings.EventOpenUri, GlobalStaticConfiguration.documentationUri));
+                _ = Process.Start(GlobalStaticConfiguration.DocumentationUri);
+                logger.Info(string.Format(Strings.EventOpenUri, GlobalStaticConfiguration.DocumentationUri));
             }
             catch (Exception exc)
             {

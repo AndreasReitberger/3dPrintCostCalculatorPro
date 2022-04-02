@@ -593,6 +593,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 AttributeName = DefaultAttributes?.FirstOrDefault();
                             
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewPrinterDialogViewModel));
                         }
                         catch (Exception exc)
                         {

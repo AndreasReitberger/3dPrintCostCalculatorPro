@@ -298,9 +298,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.RepetierServerPro_ShowNote,
                         ApplicationSettingsKey.RepetierServerPro_FirstStart,
 
-                        //ApplicationSettingsKey.RepetierServerPro_ExpandView,
-                        //ApplicationSettingsKey.RepetierServerPro_ProfileWidth,
-
                         ApplicationSettingsKey.RepetierServerPro_UpdateInterval,
 
                     });
@@ -317,6 +314,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierDashboardMultiServerHostViewModel));
                         }
                         catch (Exception exc)
                         {

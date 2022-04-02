@@ -279,6 +279,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LoadSuppliersAction(),
                 };
                 await Task.WhenAll(tasks);
+                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsPrintersViewModel));
             }
             catch (Exception exc)
             {

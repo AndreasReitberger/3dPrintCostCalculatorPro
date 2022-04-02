@@ -79,6 +79,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Access token ähnelt.
+        /// </summary>
+        public static string AccessToken {
+            get {
+                return ResourceManager.GetString("AccessToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Accumulated Offers ähnelt.
         /// </summary>
         public static string AccumulatedOffers {
@@ -147,6 +156,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Add {
             get {
                 return ResourceManager.GetString("Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add access token ähnelt.
+        /// </summary>
+        public static string AddAccessToken {
+            get {
+                return ResourceManager.GetString("AddAccessToken", resourceCulture);
             }
         }
         
@@ -1555,6 +1573,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Change access token ähnelt.
+        /// </summary>
+        public static string ChangeAccessToken {
+            get {
+                return ResourceManager.GetString("ChangeAccessToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Check for Updates ähnelt.
         /// </summary>
         public static string CheckForUpdates {
@@ -1821,6 +1848,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ConnectPrinter {
             get {
                 return ResourceManager.GetString("ConnectPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Contact support ähnelt.
+        /// </summary>
+        public static string ContactSupport {
+            get {
+                return ResourceManager.GetString("ContactSupport", resourceCulture);
             }
         }
         
@@ -2406,6 +2442,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogActionNotAllowedHereHeadline {
             get {
                 return ResourceManager.GetString("DialogActionNotAllowedHereHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please enter your access token for &apos;{0}&apos;. ähnelt.
+        /// </summary>
+        public static string DialogAddAccessTokenFormatContent {
+            get {
+                return ResourceManager.GetString("DialogAddAccessTokenFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter your access token ähnelt.
+        /// </summary>
+        public static string DialogAddAccessTokenHeadline {
+            get {
+                return ResourceManager.GetString("DialogAddAccessTokenHeadline", resourceCulture);
             }
         }
         
@@ -4084,6 +4138,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die You can view your license key below. Please note, this is read only. You cannot change the key from here. In order to switch your key, use the &apos;Deactivate &amp; delete license&apos; buttons instead. Afterwards enter your new key. ähnelt.
+        /// </summary>
+        public static string DialogViewLicenseContent {
+            get {
+                return ResourceManager.GetString("DialogViewLicenseContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die View license (read only) ähnelt.
+        /// </summary>
+        public static string DialogViewLicenseHeadline {
+            get {
+                return ResourceManager.GetString("DialogViewLicenseHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Disconnected ähnelt.
         /// </summary>
         public static string Disconnected {
@@ -4953,6 +5025,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string EventOSIncompatibleWithNewVersionFormatedEvent {
             get {
                 return ResourceManager.GetString("EventOSIncompatibleWithNewVersionFormatedEvent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Page &apos;{0}&apos; was refreshed successfully. ähnelt.
+        /// </summary>
+        public static string EventPageRefreshedFormated {
+            get {
+                return ResourceManager.GetString("EventPageRefreshedFormated", resourceCulture);
             }
         }
         
@@ -6114,6 +6195,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string HelpTranslate {
             get {
                 return ResourceManager.GetString("HelpTranslate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Hidden ähnelt.
+        /// </summary>
+        public static string Hidden {
+            get {
+                return ResourceManager.GetString("Hidden", resourceCulture);
             }
         }
         
@@ -8859,6 +8949,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LicenseFormatValid {
             get {
                 return ResourceManager.GetString("LicenseFormatValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die License code is hidden. To get your license key login into your account or check your purchase confirmation. ähnelt.
+        /// </summary>
+        public static string LicenseHiddenLoginToAccountOn {
+            get {
+                return ResourceManager.GetString("LicenseHiddenLoginToAccountOn", resourceCulture);
             }
         }
         
@@ -12823,6 +12922,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Your license key is bound to an account on our website &apos;andreas-reitberger.de&apos;. To view or manager your license key, or if you are facing an issue with it, please use the available buttons below. ähnelt.
+        /// </summary>
+        public static string TaglineYourAccount {
+            get {
+                return ResourceManager.GetString("TaglineYourAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Taiwan ähnelt.
         /// </summary>
         public static string Taiwan {
@@ -13939,6 +14047,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die View license ähnelt.
+        /// </summary>
+        public static string ViewLicense {
+            get {
+                return ResourceManager.GetString("ViewLicense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die ViewOffer ähnelt.
         /// </summary>
         public static string ViewOffer {
@@ -13953,6 +14070,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ViewOnline {
             get {
                 return ResourceManager.GetString("ViewOnline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die View/Create license key ähnelt.
+        /// </summary>
+        public static string ViewOrCreateLicenseKey {
+            get {
+                return ResourceManager.GetString("ViewOrCreateLicenseKey", resourceCulture);
             }
         }
         
@@ -14250,6 +14376,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string YesOverwrite {
             get {
                 return ResourceManager.GetString("YesOverwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Your account ähnelt.
+        /// </summary>
+        public static string YourAccount {
+            get {
+                return ResourceManager.GetString("YourAccount", resourceCulture);
             }
         }
         

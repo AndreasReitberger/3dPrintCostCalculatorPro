@@ -195,6 +195,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 );
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(ExportCalculationDialogViewModel));
                         }
                         catch (Exception exc)
                         {

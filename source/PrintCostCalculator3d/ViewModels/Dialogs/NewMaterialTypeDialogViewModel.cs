@@ -166,6 +166,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 IsBusy = true;
+                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewMaterialTypeDialogViewModel));
             }
             catch (Exception exc)
             {

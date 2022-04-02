@@ -226,6 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 SelectedTemplateView = Templates.FirstOrDefault();
                             }
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsExcelExporterViewModel));
                         }
                         catch (Exception exc)
                         {

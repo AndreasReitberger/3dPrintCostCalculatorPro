@@ -561,7 +561,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeEditorViewModel));
                         }
                         catch (Exception exc)
                         {

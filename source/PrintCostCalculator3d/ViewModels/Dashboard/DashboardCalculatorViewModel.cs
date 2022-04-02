@@ -2631,6 +2631,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
                         }
                         catch (Exception exc)
                         {

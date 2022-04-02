@@ -61,31 +61,72 @@
                         <StackPanel
                             Visibility="{Binding EnableLexOfficeSync, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                             >
+                            <!---->
                             <TextBlock 
                                 Text="{x:Static localization:Strings.EnterAccessTokenForApiBelowDots}" 
                                 Style="{StaticResource DefaultTextBlock}" 
                                 Margin="0,0,0,10" 
                                 />
-                            <DockPanel>
+                            
+                            <DockPanel
+                                Margin="0,0,0,10" 
+                                >
+                                <!-- Height="{Binding ElementName=tbLexOfficeToken, Path=Height}" -->
                                 <Button 
+                                    Margin="5,2"
                                     DockPanel.Dock="Right"
-                                    Height="{Binding ElementName=tbLexOfficeToken, Path=Height}"
                                     Content="{x:Static localization:Strings.GetAccessToken}"
                                     Command="{Binding GetAccessTokenCommand}" 
                                     CommandParameter="lexoffice"
                                     HorizontalAlignment="Left"
                                     Style="{StaticResource DefaultButton}"
                                     />
+                                <Button
+                                    Margin="5,2"
+                                    DockPanel.Dock="Left"
+                                    Command="{Binding AddAccessTokenCommand}" 
+                                    CommandParameter="lexoffice"
+                                    HorizontalAlignment="Left"
+                                    >
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource DefaultButton}">
+                                            <Setter Property="Content" Value="{x:Static localization:Strings.AddAccessToken}" />
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding HasToken}"
+                                                    Value="True">
+                                                    <Setter Property="Content" Value="{x:Static localization:Strings.ChangeAccessToken}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <!--
                                 <TextBox 
                                     x:Name="tbLexOfficeToken"
                                     Text="{Binding LexOfficeToken}"
                                     Width="350" 
                                     HorizontalAlignment="Left"
-                                    Margin="0,0,0,20"
+                                    Margin="0,2,5,2"
                                     Style="{StaticResource DefaultTextBox}"
                                     />
+                                
+                                <TextBox 
+                                    x:Name="tbLexOfficeToken"
+                                    Text="{x:Static localization:Strings.Hidden}"
+                                    Width="350" 
+                                    HorizontalAlignment="Left"
+                                    Margin="0,2,5,2"
+                                    IsReadOnly="True"
+                                    Style="{StaticResource TextBlockAsTextBox}"
+                                    />-->
+                                <Separator
+                                    Style="{StaticResource DefaultSeparator}"
+                                    />
                             </DockPanel>
-                            <DockPanel>
+                            <DockPanel
+                                Margin="0,0,0,10"
+                                >
                                 <mah:ProgressRing 
                                     DockPanel.Dock="Left"
                                     Margin="10"
@@ -95,6 +136,7 @@
                                     IsActive="True"
                                     />
                                 <Button 
+                                    Margin="5,2"
                                     x:Name="btnSyncNow"
                                     Content="{x:Static localization:Strings.SyncNow}"
                                     Command="{Binding SyncCustomersCommand}" 
@@ -143,7 +185,11 @@
                 Header="{x:Static localization:Strings.SevDesk}"
                 >
                 <Grid>
-                    
+                    <TextBlock
+                        Text="{x:Static localization:Strings.HintFeatureDisabledInThisRelease}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        />
                 </Grid>
             </TabItem>
         </TabControl>

@@ -161,15 +161,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 // Keep this order!
                 await LoadMaterialsAction(); 
                 await LoadManufacturersAction();
-                
-                /*
-                List<Task> tasks = new()
-                {
-                    LoadManufacturersAction(),
-                    LoadPrintersAction(),
-                };
-                await Task.WhenAll(tasks);
-                */
+                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectMaterialFromPresetsDialogViewModel));
             }
             catch (Exception exc)
             {

@@ -30,8 +30,10 @@ namespace PrintCostCalculator3d
         public static bool Window_AllowMultipleInstances = true;
 
         // Support
-        public static string supportEmail = "kontakt@andreas-reitberger.de";
-        public static string documentationUri = "https://andreas-reitberger.de/en/docs/3d-druckkosten-kalkulator/";
+        public static string SupportEmail = "kontakt@andreas-reitberger.de";
+        public static string SupportUri = "https://andreas-reitberger.de/en/kontaktiere-uns/";
+        public static string AccountUri = "https://andreas-reitberger.de/en/my-account/orders/";
+        public static string DocumentationUri = "https://andreas-reitberger.de/en/docs/3d-druckkosten-kalkulator/";
 
         // License
         public static string licenseUriEnvato = "codecanyon.net";

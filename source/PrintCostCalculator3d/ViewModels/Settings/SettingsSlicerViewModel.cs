@@ -275,6 +275,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CreateSlicerCommandViewInfos();
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsSlicerViewModel));
                         }
                         catch (Exception exc)
                         {

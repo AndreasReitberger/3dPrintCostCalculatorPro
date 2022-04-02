@@ -950,6 +950,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Location = Locations.FirstOrDefault();
                             
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintControlPanelViewModel));
                         }
                         catch (Exception exc)
                         {

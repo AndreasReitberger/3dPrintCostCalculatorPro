@@ -29,15 +29,15 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Module
-        bool _isSyncing = false;
-        public bool IsSyncing
+        bool _hasToken = false;
+        public bool HasToken
         {
-            get => _isSyncing;
+            get => _hasToken;
             set
             {
-                if (value == _isSyncing)
+                if (value == _hasToken)
                     return;
-                _isSyncing = value;
+                _hasToken = value;
                 OnPropertyChanged();
             }
         }
@@ -87,6 +87,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_AccessToken, value);
                 }
                 _lexOfficeToken = value;
+                HasToken = !string.IsNullOrEmpty(value);
                 OnPropertyChanged();
             }
         }
@@ -174,6 +175,7 @@ namespace PrintCostCalculator3d.ViewModels
                             SevDeskToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCustomersViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -317,6 +319,47 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         case "lexoffice":
                             await ConfirmExternalUriHelper.OpenExternalUriAsync("https://app.lexoffice.de/settings/#/public-api", this, _dialogCoordinator);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+            catch(Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+            //IsBusy = false;
+        }
+
+        public ICommand AddAccessTokenCommand => new RelayCommand(async(p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
+        async Task AddAccessTokenAction(object parameter)
+        {
+            try
+            {
+                if(parameter is string target)
+                {
+                    // https://app.lexoffice.de/settings/#/public-api
+                    //IsBusy = true;
+                    switch (target)
+                    {
+                        case "lexoffice":
+                            LoginDialogData input = await _dialogCoordinator.ShowLoginAsync(this,
+                                Strings.DialogAddAccessTokenHeadline,
+                                string.Format(Strings.DialogAddAccessTokenFormatContent, Strings.LexOffice),
+                                new LoginDialogSettings()
+                                {
+                                    ShouldHideUsername = true,
+                                    AffirmativeButtonText = HasToken ? Strings.Save : Strings.Add,
+                                    PasswordWatermark = $"{Strings.AccessToken}...",
+                                    EnablePasswordPreview = true,
+                                    InitialPassword = LexOfficeToken,
+                                });
+
+                            if(input != null)
+                            {
+                                LexOfficeToken = input.Password;
+                            }
                             break;
                         default:
                             break;

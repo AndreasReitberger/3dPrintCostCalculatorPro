@@ -1802,6 +1802,7 @@ namespace PrintCostCalculator3d.ViewModels
                             ShowWebCam = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowWebCam, false);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierControlPanelViewModel));
                         }
                         catch (Exception exc)
                         {

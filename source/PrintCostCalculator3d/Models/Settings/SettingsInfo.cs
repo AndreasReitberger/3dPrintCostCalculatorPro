@@ -7,6 +7,7 @@ using AndreasReitberger.Models.SlicerAdditions;
 using AndreasReitberger.Models.WorkstepAdditions;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
+using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Slicer;
 using System;
@@ -2581,7 +2582,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        string _database_PathData = "data.db";
+        string _database_PathData = DatabaseHandler.GetDatabaseLocation(DatabaseKind.Data);
         public string Database_PathData
         {
             get => _database_PathData;

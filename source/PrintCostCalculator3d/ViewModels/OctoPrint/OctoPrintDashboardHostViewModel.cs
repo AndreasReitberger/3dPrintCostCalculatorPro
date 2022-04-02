@@ -714,6 +714,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintDashboardHostViewModel));
                         }
                         catch (Exception exc)
                         {

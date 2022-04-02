@@ -223,7 +223,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
                         }
                         catch (Exception exc)
                         {

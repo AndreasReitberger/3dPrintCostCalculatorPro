@@ -361,7 +361,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CompanyLogo = DatabaseHandler.Instance.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCompanyInfoViewModel));
                         }
                         catch (Exception exc)
                         {

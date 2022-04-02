@@ -187,6 +187,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(AboutViewModel));
                         }
                         catch (Exception exc)
                         {

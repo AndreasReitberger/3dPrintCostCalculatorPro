@@ -176,7 +176,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CustomerViewModel));
                         }
                         catch (Exception exc)
                         {

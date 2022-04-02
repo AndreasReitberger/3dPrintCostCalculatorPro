@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.Models;
 using AndreasReitberger.Models.MaterialAdditions;
 using Firebase.Database;
 using Firebase.Database.Query;
-using PrintCostCalculator3d.Models.Settings;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Models
 {

@@ -95,6 +95,7 @@ namespace PrintCostCalculator3d.ViewModels
                             StoredEvents = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsEventLoggerViewModel));
                         }
                         catch (Exception exc)
                         {

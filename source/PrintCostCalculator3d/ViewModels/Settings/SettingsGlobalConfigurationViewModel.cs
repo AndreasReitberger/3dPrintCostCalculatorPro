@@ -326,10 +326,6 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 IsBusy = true;
-
-                //await LoadManufacturersAction();
-                //await LoadMaterialTypesAction();
-                
                 List<Task> tasks = new()
                 {
                     LoadManufacturersAction(),
@@ -357,7 +353,7 @@ namespace PrintCostCalculator3d.ViewModels
                             ClearPresetsBeforeSyncing = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, false);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGlobalConfigurationViewModel));
                         }
                         catch (Exception exc)
                         {

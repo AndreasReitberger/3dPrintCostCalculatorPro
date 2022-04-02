@@ -245,6 +245,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+                string selectedPath = FileManager.BrowseFolder(DatabasePathData);
+                if (!string.IsNullOrEmpty(selectedPath))
+                {
+                    DatabasePathData = selectedPath;
+                }
+                /*
                 if (parameter is string target)
                 {
                     //System.Windows.Forms.FolderBrowserDialog dialog = new();
@@ -269,6 +275,7 @@ namespace PrintCostCalculator3d.ViewModels
                             break;
                     }
                 }
+                */
             }
             catch (Exception exc)
             {

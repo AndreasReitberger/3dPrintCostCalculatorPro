@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LoadHourlyMachineRatesAction(),
                 };
                 await Task.WhenAll(tasks);
-                
+                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectHourlyMachineRateDialogViewModel));
             }
             catch (Exception exc)
             {

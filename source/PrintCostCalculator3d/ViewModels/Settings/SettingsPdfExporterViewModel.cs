@@ -259,6 +259,7 @@ namespace PrintCostCalculator3d.ViewModels
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsPdfExporterViewModel));
                         }
                         catch (Exception exc)
                         {

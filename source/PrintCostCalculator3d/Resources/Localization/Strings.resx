@@ -6460,4 +6460,64 @@
     <value>Note, material costs are combined due to multi-material settings.</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>Page '{0}' was refreshed successfully.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Access token</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Add access token</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Change access token</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Contact support</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Please enter your access token for '{0}'.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Enter your access token</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>You can view your license key below. Please note, this is read only. You cannot change the key from here. In order to switch your key, use the 'Deactivate &amp; delete license' buttons instead. Afterwards enter your new key.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value>View license (read only)</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Hidden</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>License code is hidden. To get your license key login into your account or check your purchase confirmation.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Your license key is bound to an account on our website 'andreas-reitberger.de'. To view or manager your license key, or if you are facing an issue with it, please use the available buttons below.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>View license</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>View/Create license key</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Your account</value>
+    <comment>v1.3.0</comment>
+  </data>
 </root>

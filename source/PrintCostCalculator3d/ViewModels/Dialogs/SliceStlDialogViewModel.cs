@@ -347,6 +347,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SliceStlDialogViewModel));
                         }
                         catch (Exception exc)
                         {

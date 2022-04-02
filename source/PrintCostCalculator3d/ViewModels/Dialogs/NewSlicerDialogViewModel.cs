@@ -265,6 +265,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Slicers.CollectionChanged += Slicers_CollectionChanged;
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewSlicerDialogViewModel));
                         }
                         catch (Exception exc)
                         {

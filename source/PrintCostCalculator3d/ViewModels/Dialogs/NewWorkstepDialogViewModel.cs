@@ -229,7 +229,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LoadWorkstepCategoriesAction(),
                 };
                 await Task.WhenAll(tasks);
-
+                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewWorkstepDialogViewModel));
             }
             catch (Exception exc)
             {

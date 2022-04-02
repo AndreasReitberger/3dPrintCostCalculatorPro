@@ -227,6 +227,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Printer = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierPrinterSelectionDialogViewModel));
                         }
                         catch (Exception exc)
                         {

@@ -427,6 +427,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(QuickSettingsDialogViewModel));
                         }
                         catch (Exception exc)
                         {

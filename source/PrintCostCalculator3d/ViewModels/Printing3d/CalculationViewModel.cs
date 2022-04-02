@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CalculationViewModel));
                         }
                         catch (Exception exc)
                         {

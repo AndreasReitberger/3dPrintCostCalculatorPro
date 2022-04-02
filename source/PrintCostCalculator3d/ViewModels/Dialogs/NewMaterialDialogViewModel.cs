@@ -600,6 +600,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 AttributeName = DefaultAttributes?.FirstOrDefault();
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewMaterialDialogViewModel));
                         }
                         catch (Exception exc)
                         {

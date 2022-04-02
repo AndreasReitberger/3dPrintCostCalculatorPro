@@ -226,6 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                             PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<SlicerPrinterConfiguration>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGcodeParserViewModel));
                         }
                         catch (Exception exc)
                         {

@@ -42,7 +42,7 @@
                     Margin="0,0,0,10"
                     />
                 <ComboBox
-                    ItemsSource="{Binding ApplicationsVisible, Mode=TwoWay}"
+                    ItemsSource="{Binding ApplicationsVisible}"
                     IsSynchronizedWithCurrentItem="False"
                     SelectedItem="{Binding DefaultApplicationSelectedItem}"
                     Width="250" 
@@ -87,7 +87,7 @@
                         />
                     <ListBox
                         Grid.Row="2"
-                        ItemsSource="{Binding ApplicationsVisible, Mode=TwoWay}"
+                        ItemsSource="{Binding ApplicationsVisible}"
                         SelectedItem="{Binding VisibleApplicationSelectedItem}"
                         MouseDoubleClick="ListBoxVisibleToHide_OnMouseDoubleClick"
                         BorderThickness="0,1,0,0"
@@ -175,7 +175,7 @@
                     <ListBox
                         Grid.Column="4"
                         Grid.Row="2"
-                        ItemsSource="{Binding ApplicationsHidden, Mode=TwoWay}"
+                        ItemsSource="{Binding ApplicationsHidden}"
                         SelectedItem="{Binding HiddenApplicationSelectedItem}"
                         MouseDoubleClick="ListBoxHideToVisible_OnMouseDoubleClick"
                         BorderThickness="0,1,0,0"

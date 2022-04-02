@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels
                             EULA_DateOfAgreement = DatabaseHandler.Instance.GetSettingsObject<DateTime>(settings, ApplicationSettingsKey.EULA_DateOfAgreement, DateTime.MinValue);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsEULAViewModel));
                         }
                         catch (Exception exc)
                         {

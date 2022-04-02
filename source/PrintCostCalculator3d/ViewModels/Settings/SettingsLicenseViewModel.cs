@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        SecureString _licenseKey; // = new();
+        SecureString _licenseKey;// = new();
         public SecureString LicenseKey
         {
             get => _licenseKey;
@@ -148,10 +148,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = instance;
 
+            /**/
             IsLoading = true;
             InitLicenseInfo();
             IsLoading = false;
-
+            
             //Task.Run(async () => await OnViewVisibleAsync());
         }
 
@@ -205,6 +206,7 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.License_IsFirstStart, true);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsLicenseViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -227,7 +229,6 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         public ICommand SetMasterPasswordCommand => new RelayCommand(async (p) => await SetMasterPasswordAction());
-
         async Task SetMasterPasswordAction()
         {
             CustomDialog customDialog = new()
@@ -480,6 +481,57 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
+        
+        public ICommand GetSupportCommand => new RelayCommand(async(p) => await GetSupportAction());
+        async Task GetSupportAction()
+        {
+            try 
+            {
+                await ConfirmExternalUriHelper
+                    .OpenExternalUriAsync(GlobalStaticConfiguration.SupportUri, this, _dialogCoordinator);
+            }
+            catch(Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+        
+        public ICommand ViewDashboardCommand => new RelayCommand(async(p) => await ViewDashboardAction());
+        async Task ViewDashboardAction()
+        {
+            try 
+            {
+                await ConfirmExternalUriHelper
+                    .OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
+            }
+            catch(Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+        
+        public ICommand ViewLicenseCommand => new RelayCommand(async(p) => await ViewLicenseAction());
+        async Task ViewLicenseAction()
+        {
+            try 
+            {
+                LoginDialogData input = await _dialogCoordinator.ShowLoginAsync(this,
+                                            Strings.DialogViewLicenseHeadline,
+                                            Strings.DialogViewLicenseContent,
+                                            new LoginDialogSettings()
+                                            {
+                                                ShouldHideUsername = true,
+                                                AffirmativeButtonText = Strings.OK,
+                                                PasswordWatermark = $"{Strings.License}...",
+                                                EnablePasswordPreview = true,
+                                                InitialPassword = SecureStringHelper.ConvertToString(LicenseKey),
+                                            });
+            }
+            catch(Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
 
         public ICommand LockUnlockCommand => new RelayCommand(p => LockUnlockAction());
 
@@ -505,6 +557,16 @@ namespace PrintCostCalculator3d.ViewModels
             if (LicenseManager.Licenses.Count == 1)
             {
                 License = LicenseManager.Licenses[0];
+                //LicenseKey = new();
+                /*
+                var str = SecureStringHelper.ConvertToString(License.License);
+                LicenseKey = SecureStringHelper.ConvertToSecureString(str);
+               
+                for(int i = 0; i < str.Length; i++)
+                {
+                    LicenseKey.AppendChar(str[i]);
+                }
+                */
                 LicenseKey = License?.License ?? new();
                 OnPropertyChanged(nameof(LicenseKey));
             }
@@ -541,6 +603,11 @@ namespace PrintCostCalculator3d.ViewModels
                 await LoadDatabaseSettingsAction();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
+                    /*
+                    IsLoading = true;
+                    InitLicenseInfo();
+                    IsLoading = false;
+                    */
                     OnPropertyChanged(nameof(IsLicenseValid));
                 });
             });

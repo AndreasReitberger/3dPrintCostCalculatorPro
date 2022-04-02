@@ -128,8 +128,8 @@ namespace PrintCostCalculator3d.ViewModels
                             IncludeAlphaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
                             IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
-
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsUpdateViewModel));
                         }
                         catch (Exception exc)
                         {

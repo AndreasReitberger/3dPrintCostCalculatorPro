@@ -76,7 +76,17 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICollectionView ApplicationsVisible { get; set; }
+        ICollectionView _applicationsVisible;
+        public ICollectionView ApplicationsVisible
+        {
+            get => _applicationsVisible;
+            set
+            {
+                if (_applicationsVisible == value) return;
+                _applicationsVisible = value;
+                OnPropertyChanged();
+            }
+        }
 
         ApplicationViewInfo _visibleApplicationSelectedItem;
         public ApplicationViewInfo VisibleApplicationSelectedItem
@@ -106,7 +116,17 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICollectionView ApplicationsHidden { get; set; }
+        ICollectionView _applicationsHidden;
+        public ICollectionView ApplicationsHidden
+        {
+            get => _applicationsHidden;
+            set
+            {
+                if (_applicationsHidden == value) return;
+                _applicationsHidden = value;
+                OnPropertyChanged();
+            }
+        }
 
         ApplicationViewInfo _hiddenApplicationSelectedItem;
         public ApplicationViewInfo HiddenApplicationSelectedItem
@@ -372,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels
         void InitApplicationList()
         {
             Applications = new CollectionViewSource { Source = AvailableApplications }.View;
-
+            logger.Info($"Application view created: {Applications.Cast<ApplicationViewInfo>()?.Count()}");
             ApplicationsVisible = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsVisible.Filter = o =>
             {
@@ -381,6 +401,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 return info.IsVisible;
             };
+            logger.Info($"Application view created: visible = {ApplicationsVisible.Cast<ApplicationViewInfo>()?.Count()}");
 
             ApplicationsHidden = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsHidden.Filter = o =>
@@ -390,7 +411,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 return !info.IsVisible;
             };
-            
+            logger.Info($"Application view created: hidden = {ApplicationsHidden.Cast<ApplicationViewInfo>()?.Count()}");
             ValidateHideVisibleApplications();
         }
         #endregion
@@ -429,11 +450,13 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(settings, ApplicationSettingsKey.General_ApplicationList, new(ApplicationViewManager.GetList()));
+                            logger.Info($"ApplicationList.Count = {AvailableApplications?.Count}");
                             InitApplicationList();
+
                             AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
 
                             DefaultApplicationSelectedName = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard);
-                            DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);
+                            DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);                           
 
                             BackgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_BackgroundJobInterval);
                             HistoryListEntries = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_HistoryListEntries);
@@ -451,6 +474,7 @@ namespace PrintCostCalculator3d.ViewModels
                             }
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGeneralViewModel));
                         }
                         catch (Exception exc)
                         {

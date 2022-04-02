@@ -255,7 +255,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
-
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCalculationsViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -287,7 +287,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     IsLoadingPrinters = true;
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();

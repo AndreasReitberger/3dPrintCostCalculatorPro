@@ -1537,6 +1537,7 @@ namespace PrintCostCalculator3d.ViewModels
                             WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
                             
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardHostViewModel));
                         }
                         catch (Exception exc)
                         {

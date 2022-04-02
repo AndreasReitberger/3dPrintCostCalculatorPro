@@ -205,6 +205,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Slicer = DatabaseHandler.Instance.GetSettingsObject<Slicer3d>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewSlicerCommandDialogViewModel));
                         }
                         catch (Exception exc)
                         {

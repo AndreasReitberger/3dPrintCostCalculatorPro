@@ -296,9 +296,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.OctoPrint_ShowNote,
                         ApplicationSettingsKey.OctoPrint_FirstStart,
 
-                        //ApplicationSettingsKey.OctoPrint_ExpandView,
-                        //ApplicationSettingsKey.OctoPrint_ProfileWidth,
-
                         ApplicationSettingsKey.OctoPrint_UpdateInterval,
 
                     });
@@ -315,6 +312,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintDashboardMultiServerHostViewModel));
                         }
                         catch (Exception exc)
                         {

@@ -1142,6 +1142,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UpdateInterval = WebSocketInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.RepetierServerPro_UpdateInterval, GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval);
 
                             IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierDashboardHostViewModel));
                         }
                         catch (Exception exc)
                         {
