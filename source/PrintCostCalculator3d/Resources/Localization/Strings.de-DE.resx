@@ -5381,4 +5381,68 @@
     <value>Breite</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Zugriffstoken</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Zugriffstoken hinzufügen</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Zugriffstoken ändern</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Support kontaktieren</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Bitte gib deinen Zugriffstoken für '{0}' ein.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Gib deinen Zugriffstoken ein</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>Du kannst dir hier deinen Lizenzschlüssel anzeigen lassen. Beachte aber, dass die Anzeige schreibgeschützt ist. Du kannst deinen Lizenzschlüssel hier nicht ändern. Um deinen Lizenzschlüssel zu ändern, nutze bitte die "Lizenz dekativieren &amp; löschen"-Buttons. Anschließend kannst du deinen neuen Schlüssel eingeben.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value />
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>Seite '{0}' wurde erfolgreich aktualisiert.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Versteckt</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>Lizenzschlüssel ausgeblendet. Um deinen Lizenzschlüssel herauszufinden, melde dich mit deinem Account an oder prüfe deine Bestellbestätigung.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Dein Lizenzschlüssel ist an ein Konto auf unserer Website 'andreas-reitberger.de' gebunden. Um deinen Lizenzschlüssel anzuzeigen oder zu verwalten oder wenn du ein Problem damit hast, verwende bitte die verfügbaren Button unten.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>Lizenz anzeigen</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>Lizenzschlüssel ansehen/erstellen</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Dein Konto</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Max. Logobreite:</value>
+    <comment>v1.3.0</comment>
+  </data>
 </root>

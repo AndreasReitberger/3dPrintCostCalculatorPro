@@ -187,6 +187,7 @@
         Company_Phone,
         Company_VatId,
         Company_Logo,
+        Company_LogoWidth,
         Company_Fax,
         Company_Website,
         Company_Email,

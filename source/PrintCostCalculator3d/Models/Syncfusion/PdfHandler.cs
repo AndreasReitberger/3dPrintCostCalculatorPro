@@ -72,12 +72,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 if (settings.AddLogo && settings.Logo != null)
                 {
                     /**/
-                    MemoryStream memStream = new(settings.Logo);
-                    //Stream imageStream = typeof(App).GetTypeInfo().Assembly.GetManifestResourceStream("");
+                    //MemoryStream memStream = new(settings.Logo);                    
+                    byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
+                    MemoryStream memStream = new(resizedImage);
                     PdfBitmap image = new(memStream);
-                    graphics.DrawImage(image, new PointF(0, currentY));
-                    
-
+                    //Stream imageStream = typeof(App).GetTypeInfo().Assembly.GetManifestResourceStream("");
+                    //PdfBitmap image = new(memStream);
+                    graphics.DrawImage(image, new PointF(0, currentY));            
                 }
                 // Add company infos
 

@@ -95,6 +95,14 @@
                                         </Rectangle.Style>
                                     </Rectangle>
                                     <TextBlock
+                                        Text="{Binding Path=ServerName}"
+                                        VerticalAlignment="Center"
+                                        />
+                                    <TextBlock
+                                        Text=" - "
+                                        VerticalAlignment="Center"
+                                        />
+                                    <TextBlock
                                         Text="{Binding }"
                                         VerticalAlignment="Center"
                                         />

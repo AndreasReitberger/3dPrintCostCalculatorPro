@@ -28,6 +28,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         public string CompanyMail { get; set; }
         public string CompanyWebsite { get; set; }
         public byte[] Logo { get; set; }
+        public int LogoWidth { get; set; } = 250;
         #endregion
 
         #region DateTime

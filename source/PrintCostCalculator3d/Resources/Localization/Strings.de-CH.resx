@@ -125,6 +125,10 @@
     <value>Akzent</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Zugriffstoken</value>
+    <comment>v1.3.0</comment>
+  </data>
   <data name="AccumulatedOffers" xml:space="preserve">
     <value>Kumulierte Angebote</value>
     <comment>0.0.3-beta</comment>
@@ -156,6 +160,10 @@
   <data name="Add" xml:space="preserve">
     <value>Hinzufügen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Zugriffstoken hinzufügen</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="AddAddress" xml:space="preserve">
     <value>Adresse hinzufügen</value>
@@ -617,6 +625,10 @@
     <value>Ändern</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Zugriffstoken ändern</value>
+    <comment>v1.3.0</comment>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Auf Updates prüfen</value>
     <comment>0.0.1-beta</comment>
@@ -716,6 +728,10 @@
   <data name="ConnectPrinter" xml:space="preserve">
     <value>Drucker verbinden</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Support kontaktieren</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Fortfahren</value>
@@ -944,6 +960,14 @@
   <data name="DialogActionNotAllowedHereHeadline" xml:space="preserve">
     <value>Aktion hier nicht erlaubt</value>
     <comment>v1.2.1</comment>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Bitte gib deinen Zugriffstoken für '{0}' ein.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Gib deinen Zugriffstoken ein</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="DialogAddNewAttributeContent" xml:space="preserve">
     <value>Bitte gib den Namen für die neue Eigenschaft unten an.</value>
@@ -1689,6 +1713,14 @@
     <value>Verlinkte Drucker aktualisieren</value>
     <comment>0.1.2-RC</comment>
   </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>Du kannst dir hier deinen Lizenzschlüssel anzeigen lassen. Beachte aber, dass die Anzeige schreibgeschützt ist. Du kannst deinen Lizenzschlüssel hier nicht ändern. Um deinen Lizenzschlüssel zu ändern, nutze bitte die "Lizenz dekativieren &amp; löschen"-Buttons. Anschließend kannst du deinen neuen Schlüssel eingeben.</value>
+    <comment>v1.3.0</comment>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value />
+    <comment>v1.3.0</comment>
+  </data>
   <data name="Disconnected" xml:space="preserve">
     <value>Getrennt</value>
     <comment>0.0.8-beta</comment>
@@ -2036,6 +2068,10 @@
   <data name="EventOSIncompatibleWithNewVersionFormatedEvent" xml:space="preserve">
     <value>Die Version '{0}' deines Betriebssystemes ist nicht mit dem neusten Update kompatibel!</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>Seite '{0}' wurde erfolgreich aktualisiert.</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="EventRepetierServerProInit" xml:space="preserve">
     <value>Repetier Server Pro initialisiert: {0}</value>
@@ -2452,6 +2488,10 @@
   <data name="HelpTranslate" xml:space="preserve">
     <value>Helfen dieses Tool zu übersetzen?</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Versteckt</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="HiddenApplications" xml:space="preserve">
     <value>Versteckte Applikationen</value>
@@ -3010,6 +3050,10 @@
   <data name="LabelMaterialTypeMandatory" xml:space="preserve">
     <value>Materialtyp*:</value>
   </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Max. Logobreite:</value>
+    <comment>v1.3.0</comment>
+  </data>
   <data name="LabelMaxPowerConsumption" xml:space="preserve">
     <value>Max. Leistung:</value>
   </data>
@@ -3466,6 +3510,10 @@
   <data name="LicenseFormatValid" xml:space="preserve">
     <value>Das Format der eingegebenen Lizenz ist gültig</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>Lizenzschlüssel ausgeblendet. Um deinen Lizenzschlüssel herauszufinden, melde dich mit deinem Account an oder prüfe deine Bestellbestätigung.</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="LicenseServerOffline" xml:space="preserve">
     <value>Lizenz-Server offline oder nicht erreichbar</value>
@@ -4833,6 +4881,10 @@
     <value>Tabellen</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Dein Lizenzschlüssel ist an ein Konto auf unserer Website 'andreas-reitberger.de' gebunden. Um deinen Lizenzschlüssel anzuzeigen oder zu verwalten oder wenn du ein Problem damit hast, verwende bitte die verfügbaren Button unten.</value>
+    <comment>v1.3.0</comment>
+  </data>
   <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
     <value>Kosten für Aushärten mit berücksichtigen?</value>
     <comment>1.1.8-beta</comment>
@@ -5214,12 +5266,20 @@
     <value>Bitte verwende die rechte Maustauste um das Objekt zu drehehn und die linke um es zu bewegen.</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>Lizenz anzeigen</value>
+    <comment>v1.3.0</comment>
+  </data>
   <data name="ViewOffer" xml:space="preserve">
     <value>Angebot ansehen</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="ViewOnline" xml:space="preserve">
     <value>Online anschauen</value>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>Lizenzschlüssel ansehen/erstellen</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="VisibleApplications" xml:space="preserve">
     <value>Sichtbare Applikationen</value>
@@ -5326,6 +5386,10 @@
   <data name="YesOverwrite" xml:space="preserve">
     <value>Ja, überschreiben</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Dein Konto</value>
+    <comment>v1.3.0</comment>
   </data>
   <data name="YourLicenseInformation" xml:space="preserve">
     <value>Deine Lizenz-Informationen</value>

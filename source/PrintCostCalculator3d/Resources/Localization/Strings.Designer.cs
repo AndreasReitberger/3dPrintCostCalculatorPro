@@ -7774,6 +7774,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Max. logo width: ähnelt.
+        /// </summary>
+        public static string LabelMaxLogoWidth {
+            get {
+                return ResourceManager.GetString("LabelMaxLogoWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Max. power consumption: ähnelt.
         /// </summary>
         public static string LabelMaxPowerConsumption {

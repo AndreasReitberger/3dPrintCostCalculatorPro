@@ -299,6 +299,23 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        int _maxLogoWidth =  250;
+        public int MaxLogoWidth
+        {
+            get => _maxLogoWidth;
+            set
+            {
+                if (value == _maxLogoWidth)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
+                }
+                _maxLogoWidth = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #endregion   
@@ -338,6 +355,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Company_Email,
                         ApplicationSettingsKey.Company_LogoPath,
                         ApplicationSettingsKey.Company_Logo,
+                        ApplicationSettingsKey.Company_LogoWidth,
                     });
 
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -359,6 +377,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CompanyEmail = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
                             CompanyLogoPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
                             CompanyLogo = DatabaseHandler.Instance.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            MaxLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCompanyInfoViewModel));

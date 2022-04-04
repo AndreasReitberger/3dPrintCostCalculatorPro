@@ -344,6 +344,7 @@
             </TabItem>
             <!-- Emails -->
             <TabItem 
+                Visibility="Collapsed"
                 Header="{x:Static localization:Strings.EmailAddresses}"
                 >
                 <Grid 
@@ -354,7 +355,8 @@
             </TabItem>
             
             <!-- PhoneNumbers -->
-            <TabItem 
+            <TabItem
+                Visibility="Collapsed"
                 Header="{x:Static localization:Strings.PhoneNumbers}"
                 >
                 <Grid

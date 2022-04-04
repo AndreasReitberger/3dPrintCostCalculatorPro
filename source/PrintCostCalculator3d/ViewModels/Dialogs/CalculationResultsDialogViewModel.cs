@@ -380,6 +380,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+
+        int _companyLogoWidth = 250;
+        public int CompanyLogoWidth
+        {
+            get => _companyLogoWidth;
+            set
+            {
+                if (value == _companyLogoWidth)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
+                }
+                _companyLogoWidth = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #endregion
@@ -736,6 +753,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Company_Email,
                         ApplicationSettingsKey.Company_LogoPath,
                         ApplicationSettingsKey.Company_Logo,
+                        ApplicationSettingsKey.Company_LogoWidth,
 
                     });
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -768,6 +786,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             CompanyEmail = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
                             CompanyLogoPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
                             CompanyLogo = DatabaseHandler.Instance.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            CompanyLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CalculationResultsDialogViewModel));
@@ -871,6 +890,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 CompanyMail = CompanyEmail,
                                 CompanyWebsite = CompanyWebsite,
                                 Logo = CompanyLogo,
+                                LogoWidth = CompanyLogoWidth,
 
                                 Date = Date,
                             };

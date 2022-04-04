@@ -191,8 +191,7 @@
             >
             <!-- Delete Button -->
             <Button
-                Margin="5"
-                VerticalAlignment="Top"           
+                Margin="5"        
                 DockPanel.Dock="Right"
                 Command="{Binding DataContext.DeleteModelFromTemplateCommand, 
                     RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
@@ -216,7 +215,6 @@
             <!-- Print Button -->
             <Button
                 Margin="5"
-                VerticalAlignment="Top" 
                 DockPanel.Dock="Right"
                 Command="{Binding DataContext.PrintModelFromTemplateCommand, 
                     RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
@@ -224,24 +222,22 @@
                 Style="{StaticResource ImageButton}"
                 >
                 <Button.Content>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition  />
-                        </Grid.ColumnDefinitions>
-                        <Rectangle
-                            Style="{StaticResource ImageButtonIconRectangle}"
-                            >
-                            <Rectangle.OpacityMask>
-                                <VisualBrush
-                                    Stretch="Uniform"
-                                    Visual="{iconPacks:Material Kind=Printer3dNozzleOutline}"
-                                    />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                    </Grid>
+                    <Rectangle
+                        Style="{StaticResource ImageButtonIconRectangle}"
+                        >
+                        <Rectangle.OpacityMask>
+                            <VisualBrush
+                                Stretch="Uniform"
+                                Visual="{iconPacks:Material Kind=Printer3dNozzleOutline}"
+                                />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
                 </Button.Content>
             </Button>
+
+            <Separator
+                    Style="{StaticResource DefaultSeparator}"
+                    />
         </DockPanel>
     </Grid>
 </UserControl>

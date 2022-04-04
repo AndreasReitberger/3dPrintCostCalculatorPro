@@ -23,7 +23,9 @@
         <converters:ByteArrayToImageConverter x:Key="ByteArrayToImageConverter" />
     </UserControl.Resources>
     <Grid>
-        <ScrollViewer Style="{StaticResource DefaultScrollViewer}">
+        <ScrollViewer
+            Style="{StaticResource DefaultScrollViewer}"
+            >
             <DockPanel>
                 <TextBlock 
                     Style="{StaticResource HeaderTextBlock}" 
@@ -344,6 +346,33 @@
                                         />
                                 </Border>
                             </StackPanel>
+                        </Grid>
+                    </DockPanel>
+
+                    <DockPanel DockPanel.Dock="Top">
+                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Crop}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Label 
+                                Content="{x:Static localization:Strings.LabelMaxLogoWidth}" 
+                                Margin="2" 
+                                VerticalAlignment="Center"
+                                />
+                            <mah:NumericUpDown 
+                                Margin="5" 
+                                Grid.Column="1" 
+                                Width="Auto" 
+                                HorizontalAlignment="Stretch"
+                                Value="{Binding MaxLogoWidth}"
+                                mah:TextBoxHelper.Watermark="250..."
+                                />
                         </Grid>
                     </DockPanel>
 

@@ -821,6 +821,7 @@
     <Compile Include="Utilities\FileSizeConverter.cs" />
     <Compile Include="Utilities\HotKeys.cs" />
     <Compile Include="Utilities\ImageHelper.cs" />
+    <Compile Include="Utilities\ImageResizer.cs" />
     <Compile Include="Utilities\InstanceConverter.cs" />
     <Compile Include="Utilities\IPv4AddressHelper.cs" />
     <Compile Include="Utilities\NativeMethods.cs" />

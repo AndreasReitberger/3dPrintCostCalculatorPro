@@ -6520,4 +6520,8 @@
     <value>Your account</value>
     <comment>v1.3.0</comment>
   </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Max. logo width:</value>
+    <comment>v1.3.0</comment>
+  </data>
 </root>
