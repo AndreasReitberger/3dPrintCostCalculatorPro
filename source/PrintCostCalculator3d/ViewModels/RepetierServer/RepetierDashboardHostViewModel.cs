@@ -233,6 +233,22 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        Guid _lastUsedServerId;
+        public Guid LastUsedServerId
+        {
+            get => _lastUsedServerId;
+            set
+            {
+                if (_lastUsedServerId == value) return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
+                }
+                _lastUsedServerId = value;
+                OnPropertyChanged();
+            }
+        }
+
         ObservableCollection<RepetierServerPro> _servers = new();
         public ObservableCollection<RepetierServerPro> Servers
         {
@@ -269,67 +285,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        /*
-        string _address;
-        public string Address
-        {
-            get => _address;
-            set
-            {
-                if (_address == value) return;
-                _address = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
-        public int Port
-        {
-            get => _port;
-            set
-            {
-                if (_port == value) return;
-                _port = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _api;
-        public string API
-        {
-            get => _api;
-            set
-            {
-                if (_api == value) return;
-                _api = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _lastPrinterSlug;
-        public string LastPrinterSlug
-        {
-            get => _lastPrinterSlug;
-            set
-            {
-                if (_lastPrinterSlug == value) return;
-                _lastPrinterSlug = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _ssl;
-        public bool SSL
-        {
-            get => _ssl;
-            set
-            {
-                if (_ssl == value) return;
-                _ssl = value;
-                OnPropertyChanged();
-            }
-        }
-        */
         #endregion
 
         #region Properties
@@ -621,12 +576,13 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
 
-                RepetierServerPro server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
+                RepetierServerPro server = Servers?.FirstOrDefault(s => s.ServerName == Server);
                 if (server != null)
                 {
                     Instance = server;
                     Instance.Error += Server_Error;
                     Instance.WebSocketDataReceived += Server_WebSocketDataReceived;
+                    LastUsedServerId = Instance.Id;
 
                     _dispatcherTimer.Tick += DispatcherTimer_Tick;
                     _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, WebSocketInterval);
@@ -1193,20 +1149,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             await Application.Current.Dispatcher.InvokeAsync(async() =>
                             {
-                                DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == defaultPrinter.Name);
-                                if (item == null)
-                                {
-                                    TabItems.Add(new DragablzTabItem(defaultPrinter.Name, new RepetierServerProControlPanelView(defaultPrinter.Slug, Instance), _tabId));
-                                    if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
-                                    {
-                                        await initView.OnViewVisibleAsync();
-                                    }
-                                    SelectedTabIndex = TabItems.Count - 1;                             
-                                    }
-                                else
-                                {
-                                    SelectedTabIndex = TabItems.IndexOf(item);
-                                }
+                                SelectedTabIndex = await AddTabByNameAsync(defaultPrinter.Slug);
                             });
                         }
                     }
@@ -1288,7 +1231,6 @@ namespace PrintCostCalculator3d.ViewModels
 
 
         public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
-
         async Task AddTabAction()
         {
             try
@@ -1299,6 +1241,11 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                    {
+                        SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
+                    });
+                    /*
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);
                     if (item == null)
                     {
@@ -1313,6 +1260,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         SelectedTabIndex = TabItems.IndexOf(item);
                     }
+                    */
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -1330,6 +1278,24 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+
+        async Task<int> AddTabByNameAsync(string name)
+        {
+            DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == name);
+            if (item == null)
+            {
+                TabItems.Add(new DragablzTabItem(name, new RepetierServerProControlPanelView(name, Instance), _tabId));
+                if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
+                {
+                    await Task.Run(async () => await initView.OnViewVisibleAsync());
+                }
+                return TabItems.Count - 1;
+            }
+            else
+            {
+                return TabItems.IndexOf(item);
             }
         }
 
@@ -1414,6 +1380,12 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    //SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
+                    await Application.Current.Dispatcher.InvokeAsync(async () =>
+                    {
+                        SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
+                    });
+                    /*
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);
                     if (item == null)
                     {
@@ -1428,6 +1400,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         SelectedTabIndex = TabItems.IndexOf(item);
                     }
+                    */
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);

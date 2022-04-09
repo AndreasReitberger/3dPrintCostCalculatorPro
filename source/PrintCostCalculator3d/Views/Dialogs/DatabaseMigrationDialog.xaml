@@ -151,64 +151,118 @@
                 </DataGrid>
             </TabItem>
         </TabControl>
-        
-        <!-- Confirm Button -->
-        <Button 
-            x:Name="btnSave"
-            Margin="5" 
-            VerticalAlignment="Top"
-            Height="42"
-            Grid.Row="2"
-            Grid.ColumnSpan="2"
-            >
-            <Button.Content>
-                <Grid Margin="5,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition  />
-                    </Grid.ColumnDefinitions>
-                    <Rectangle
+
+        <Grid
+            Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!-- Confirm Button -->
+            <Button 
+                x:Name="btnSave"
+                Margin="5" 
+                VerticalAlignment="Top"
+                Height="42"
+                Grid.ColumnSpan="2"
+                >
+                <Button.Content>
+                    <Grid Margin="5,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition  />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle
                         Style="{StaticResource ImageWithTextButtonIconRectangle}"
                         >
-                        <Rectangle.OpacityMask>
-                            <VisualBrush
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
                                 Stretch="Uniform"
                                 Visual="{iconPacks:MaterialLight Kind=ContentDuplicate}"
                                 />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                    <TextBlock 
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock 
                         Grid.Column="1" 
                         TextAlignment="Center"
                         Margin="10,5"
                         >
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
-                                <Setter Property="Text" Value="{x:Static localization:Strings.Migrate}"/>
-                                <Style.Triggers>
-                                    <DataTrigger
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
+                                    <Setter Property="Text" Value="{x:Static localization:Strings.Migrate}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger
                                         Binding="{Binding MigrationDone}"
                                         Value="True">
-                                        <Setter Property="Text" Value="{x:Static localization:Strings.Done}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </Grid>
-            </Button.Content>
-            <Button.Style>
-                <Style TargetType="Button" BasedOn="{StaticResource ImageWithTextButton}">
-                    <Setter Property="Command" Value="{Binding MigrateDatabaseCommand}"/>
-                    <Style.Triggers>
-                        <DataTrigger
+                                            <Setter Property="Text" Value="{x:Static localization:Strings.Done}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Button.Content>
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource ImageWithTextButton}">
+                        <Setter Property="Command" Value="{Binding MigrateDatabaseCommand}"/>
+                        <Style.Triggers>
+                            <DataTrigger
                             Binding="{Binding MigrationDone}"
                             Value="True">
-                            <Setter Property="Command" Value="{Binding SaveCommand}"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Button.Style>
-        </Button>
+                                <Setter Property="Command" Value="{Binding SaveCommand}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <!-- Close app Button 
+            <Button 
+                Margin="5" 
+                VerticalAlignment="Top"
+                Height="42"
+                Grid.Column="1"
+                Command="{Binding CancelCommand}"
+                >
+                <Button.Content>
+                    <Grid Margin="5,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition  />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle
+                            Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                            >
+                            <Rectangle.OpacityMask>
+                                <VisualBrush
+                                Stretch="Uniform"
+                                Visual="{iconPacks:Material Kind=ExitToApp}"
+                                />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock 
+                            Grid.Column="1" 
+                            TextAlignment="Center"
+                            Margin="10,5"
+                            Text="{x:Static localization:Strings.Close}"
+                            Style="{StaticResource DefaultTextBlock}"
+                            />
+                    </Grid>
+                </Button.Content>
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource ImageWithTextButton}">
+                        <Setter Property="Command" Value="{Binding MigrateDatabaseCommand}"/>
+                        <Style.Triggers>
+                            <DataTrigger
+                            Binding="{Binding MigrationDone}"
+                            Value="True">
+                                <Setter Property="Command" Value="{Binding SaveCommand}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>-->
+        </Grid>
     </Grid>
 </UserControl>

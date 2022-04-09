@@ -1,15 +1,11 @@
-﻿using AndreasReitberger.Models.MaterialAdditions;
-using log4net;
+﻿using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Properties;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.IO;
@@ -25,7 +21,7 @@ namespace PrintCostCalculator3d
     {
         #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
-        readonly string SyncfusionKey = "NTUwMDI0QDMxMzkyZTM0MmUzMGpZSHpmWmtyMUZFWGdjSmttZUlzQ0RycitFUzJ6SFAraXZVUzdvWHJnMzQ9";
+        readonly string SyncfusionKey = "NjA4MTYzQDMyMzAyZTMxMmUzMFIxazROR3k3U0xXbkhUb3FQOERac0RVdUU5bkZlU0pwUDBWUWRQWGtHTzA9";
         
         Mutex _mutex;
         DispatcherTimer _dispatcherTimer;

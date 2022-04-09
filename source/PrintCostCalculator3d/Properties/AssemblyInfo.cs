@@ -21,8 +21,8 @@ using System.Windows;
                                               // designspezifischen Ressourcenwörterbuch nicht gefunden werden kann.)
 )]
 
-[assembly: nUpdateVersion("1.2.13.0")]
-[assembly: AssemblyVersion("1.2.13.0")]
-[assembly: AssemblyFileVersion("1.2.13.0")]
+[assembly: nUpdateVersion("1.2.15.0")]
+[assembly: AssemblyVersion("1.2.15.0")]
+[assembly: AssemblyFileVersion("1.2.15.0")]
 
 [assembly: log4net.Config.XmlConfigurator(ConfigFile = "log4net.config", Watch = true)] 

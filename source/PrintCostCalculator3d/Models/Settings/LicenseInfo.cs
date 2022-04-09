@@ -8,9 +8,10 @@ namespace PrintCostCalculator3d.Models.Settings
     {
         public Guid ID { get; set; }
 
-        public bool isValid { get; set; }
+        public bool IsLicenseActive { get; set; }
         public DateTime LastLicenseCheck { get; set; }
-        public SecureString License { get; set; }
+        public SecureString License { get; set; } = new SecureString();
+        public bool IsLicenseKeyValid { get => ValidateLicenseKeyProvided(); }
 
         public LicenseInfo()
         {
@@ -32,8 +33,15 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             ID = id;
             License = license;
-            isValid = valid;
+            IsLicenseActive = valid;
             LastLicenseCheck = lastCheck;
         }
+
+        #region Methods
+        public bool ValidateLicenseKeyProvided()
+        {
+            return License?.Length > 0;
+        }
+        #endregion
     }
 }

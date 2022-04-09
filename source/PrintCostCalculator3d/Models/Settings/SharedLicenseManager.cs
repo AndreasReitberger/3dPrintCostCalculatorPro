@@ -162,7 +162,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return Licenses.FirstOrDefault(x => x.ID == id);
         }
 
-        public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].isValid;
+        public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
         public bool IsOnline { get => LicenseServerIsAvailable(); }
         bool LicenseServerIsAvailable()
@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
             foreach (LicenseInfo info in Licenses)
             {
-                list.Add(new LicenseInfoSerializable(info.ID, SecureStringHelper.ConvertToString(info.License), info.isValid, info.LastLicenseCheck));
+                list.Add(new LicenseInfoSerializable(info.ID, SecureStringHelper.ConvertToString(info.License), info.IsLicenseActive, info.LastLicenseCheck));
             }
 
             XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
@@ -428,7 +428,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 //CHECK IF TE ITEM ID IS THE SAME AS SET FOR THIS TOOL
                 if (ar.Item.Id == GlobalStaticConfiguration.ItemId)
                 {
-                    License.isValid = true;
+                    License.IsLicenseActive = true;
                     resultMessage = "License is valid!";
                     return true;
                 }
@@ -826,25 +826,25 @@ namespace PrintCostCalculator3d.Models.Settings
                 if (FormatCheck.IsMatch(SecureStringHelper.ConvertToString(License.License)))
                 {
                     // Check if already a check has been performed today
-                    if (License.isValid && License.LastLicenseCheck.Date == DateTime.Now.Date)
+                    if (License.IsLicenseActive && License.LastLicenseCheck.Date == DateTime.Now.Date)
                     {
                         return true;
                     }
                     // If not, do the check
                     else
                     {
-                        License.isValid = StatusLicenseWooSl(out string mes, License);
+                        License.IsLicenseActive = StatusLicenseWooSl(out string mes, License);
                         logger.Info(string.Format(Strings.EventLicenseCheckMessageFormated, mes));
                         License.LastLicenseCheck = DateTime.Now;
-                        return License.isValid;
+                        return License.IsLicenseActive;
                     }
                 }
                 // Envato license
                 else if (FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(License.License)))
                 {
-                    License.isValid = StatusLicenseEnvato(out string mes, License);
+                    License.IsLicenseActive = StatusLicenseEnvato(out string mes, License);
                     License.LastLicenseCheck = DateTime.Now;
-                    return License.isValid;
+                    return License.IsLicenseActive;
                 }
                 // Format is invalid
                 else

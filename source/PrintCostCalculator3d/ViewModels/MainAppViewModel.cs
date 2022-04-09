@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -611,8 +612,25 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 InitializePrintServers();
 
-                await Task.Run(async () => await CheckLicense());
-                await Task.Run(async () => await CheckDatabaseMigration());
+                //await Task.Run(async () => await CheckLicense());
+                //await Task.Run(async () => await CheckDatabaseMigration());
+
+                // Init LicenseManager
+                LicenseManager = SharedLicenseManager.Instance;
+                LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+                if (!LicenseManager.IsLoaded)
+                {
+                    LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
+                }
+                /*
+                await Task.Run(async () =>
+                {
+                    await CheckLicenseAsync();
+                    await CheckDatabaseMigration();
+                });
+                */
+                await CheckLicenseAsync();
+                await CheckDatabaseMigration();
                 //ChangeApplicationView(SelectedApplication.Name, true);
                 //CheckForUpdates();
                 DatabaseHandler.Instance.QueryFinished += (sender, args) =>
@@ -750,26 +768,98 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
 
         #region Checkups
-        async Task CheckLicense()
+        async Task CheckLicenseAsync()
         {
             try
             {
-                LicenseManager = SharedLicenseManager.Instance;
-                LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-                if (!LicenseManager.IsLoaded)
+                IsCheckingLicenseInfo = true;
+
+                bool isEnvato = false;
+                LicenseInfo license = GetLicenseInfoState();
+                isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(license.License));
+
+                if (license.IsLicenseKeyValid)
                 {
-                    LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
+                    if (!license.IsLicenseActive)
+                    {
+                        //await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                        //{
+                            try
+                            {
+                                if (!isEnvato)
+                                {
+                                    // Ask to re-activate
+                                    MessageDialogResult dialogRes = await _dialogCoordinator.ShowMessageAsync(
+                                    this,
+                                    Strings.DialogLicenseDeactivatedRemoteHeadline,
+                                    Strings.DialogLicenseDeactivatedRemoteContent,
+                                    MessageDialogStyle.AffirmativeAndNegative,
+                                    new MetroDialogSettings()
+                                    {
+                                        AffirmativeButtonText = Strings.DialogLicenseDeactivatedRemoteConfirm,
+                                        NegativeButtonText = Strings.DialogLicenseDeactivatedRemoteDecline,
+                                    }
+                                    );
+                                    if (dialogRes == MessageDialogResult.Affirmative)
+                                    {
+                                        bool res = LicenseManager.ActivateLicenseWooSl(out string mes, license);
+                                        if (res)
+                                        {
+                                            license.IsLicenseActive = true;
+                                            license.LastLicenseCheck = DateTime.Now;
+                                            LicenseManager.Save();
+                                        }
+                                        else if (license.LastLicenseCheck < DateTime.Now.AddDays(-2))
+                                        {
+                                            license.IsLicenseActive = true;
+                                        }
+                                        else
+                                            license.IsLicenseActive = false;
+                                    }
+                                    else
+                                    {
+                                        await EnterLicenseAction();
+                                    }
+                                }
+                                else
+                                {
+                                    await EnterLicenseAction();
+                                }
+                            }
+                            catch (Exception exc)
+                            {
+                                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            }
+                        //});
+                    }
+                    else
+                    {
+                        license.LastLicenseCheck = DateTime.Now;
+                        LicenseManager.Save();
+                    }
+                    LicenseManager.LicensesIsValid = license.IsLicenseActive;
+                    LicenseManager.Save();
                 }
-                // If a license was found
+                // Input new license
+                else
+                {
+                    IsCheckingLicenseInfo = false;
+                    if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
+                    {
+                        //await DispatchManager.UpdateUIThreadSaveAsync(async () => await EnterLicenseAction());
+                        await EnterLicenseAction();
+                    }
+                }
+                /*
                 if (LicenseManager.Licenses.Count > 0)
                 {
                     IsCheckingLicenseInfo = true;
                     // Get license
                     LicenseInfo curLic = LicenseManager.Licenses[0];
-                    bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(curLic.License));
-                    curLic.isValid = LicenseManager.IsLicenseValid(curLic);
+                    isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(curLic.License));
+                    curLic.IsLicenseActive = LicenseManager.IsLicenseValid(curLic);
 
-                    if (!curLic.isValid)
+                    if (!curLic.IsLicenseActive)
                     {
                         //await Application.Current.Dispatcher.InvokeAsync(async () =>
                         await DispatchManager.UpdateUIThreadSaveAsync(async () =>
@@ -795,16 +885,16 @@ namespace PrintCostCalculator3d.ViewModels
                                         bool res = LicenseManager.ActivateLicenseWooSl(out string mes, curLic);
                                         if (res)
                                         {
-                                            curLic.isValid = true;
+                                            curLic.IsLicenseActive = true;
                                             curLic.LastLicenseCheck = DateTime.Now;
                                             LicenseManager.Save();
                                         }
                                         else if (curLic.LastLicenseCheck < DateTime.Now.AddDays(-2))
                                         {
-                                            curLic.isValid = true;
+                                            curLic.IsLicenseActive = true;
                                         }
                                         else
-                                            curLic.isValid = false;
+                                            curLic.IsLicenseActive = false;
                                     }
                                     else
                                     {
@@ -828,8 +918,8 @@ namespace PrintCostCalculator3d.ViewModels
                         curLic.LastLicenseCheck = DateTime.Now;
                         LicenseManager.Save();
                     }
-                    LicenseManager.LicensesIsValid = curLic.isValid;
-                    if (curLic.isValid)
+                    LicenseManager.LicensesIsValid = curLic.IsLicenseActive;
+                    if (curLic.IsLicenseActive)
                     {
                         //await Application.Current.Dispatcher.InvokeAsync(() => MainWindow.Title = GetMainViewTitle());
                         //await DispatchManager.UpdateUIThreadSaveAsync(() => MainWindow.Title = GetMainViewTitle());
@@ -843,6 +933,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DispatchManager.UpdateUIThreadSaveAsync(async () => await EnterLicenseAction());
                     }
                 }
+                */
                 await DispatchManager.UpdateUIThreadSaveAsync(() => ChangeApplicationView(SelectedApplication.Name, false));
             }
             catch (Exception exc)
@@ -850,6 +941,35 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             IsCheckingLicenseInfo = false;
+        }
+        LicenseInfo GetLicenseInfoState()
+        {
+            LicenseInfo info = new()
+            {
+                LastLicenseCheck = DateTime.Now,
+                IsLicenseActive = false,
+            };
+            try
+            {
+                // If a license was found
+                if (LicenseManager.Licenses.Count > 0)
+                {
+                    IsCheckingLicenseInfo = true;
+                    // Get license
+                    info = LicenseManager.Licenses.FirstOrDefault();
+                    //bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(info.License));
+                    
+                    info.IsLicenseActive = LicenseManager.IsLicenseValid(info);
+                    info.LastLicenseCheck = DateTime.Now;
+                    return info;
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+            IsCheckingLicenseInfo = false;
+            return info;
         }
         
         async Task CheckDatabaseMigration()
@@ -859,13 +979,14 @@ namespace PrintCostCalculator3d.ViewModels
 #if HIDE_MIGRATION_DIALOG
                 return;
 #endif
-                bool migrated = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false);
-
+                bool migrated = 
+                    DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false) ||
+                    !File.Exists(SettingsManager.GetSettingsFilePath());
+                // Don't migrate if the settings.xml file doesn't exist (indicates fresh installation)
                 if (!migrated)
                 {
-                    //await Application.Current.Dispatcher.InvokeAsync(async () =>
-                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
-                    {
+                    //await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                    //{
                         CustomDialog _dialog = new() { Title = Strings.DatabaseMigration };
                         DatabaseMigrationDialogViewModel dialogViewModel = new(async instance =>
                         {
@@ -884,6 +1005,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }, instance =>
                         {
                             _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                            CloseApplicationAction();
                         },
                         DialogCoordinator.Instance
                         );
@@ -894,14 +1016,14 @@ namespace PrintCostCalculator3d.ViewModels
                         };
                         await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                         await _dialog.WaitUntilUnloadedAsync();
-                    });
+                    //});
                 }
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsCheckingLicenseInfo = false;
+            //IsCheckingLicenseInfo = false;
         }
         #endregion
 
@@ -1398,34 +1520,34 @@ namespace PrintCostCalculator3d.ViewModels
                 Title = Strings.AddLicense
             };
 
-            NewLicenseDialogViewModel licenseViewModel = new(instance =>
+            NewLicenseDialogViewModel licenseViewModel = new(async instance =>
             {
-                _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
+                await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
 
                 LicenseInfo licenseInfo = new()
                 {
                     ID = instance.Id,
                     License = instance.License,
-                    isValid = false,
+                    IsLicenseActive = false,
                 };
                 try
                 {
                     bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(licenseInfo.License));
                     if (!isEnvato)
                     {
-                        licenseInfo.isValid = LicenseManager.ActivateLicenseWooSl(out string mes, licenseInfo);
+                        licenseInfo.IsLicenseActive = LicenseManager.ActivateLicenseWooSl(out string mes, licenseInfo);
                         logger.InfoFormat(Strings.EventLicenseCheckMessageFormated, mes);
                     }
 
                     // Check the license
-                    licenseInfo.isValid = LicenseManager.IsLicenseValid(licenseInfo);
-                    if (licenseInfo.isValid)
+                    licenseInfo.IsLicenseActive = LicenseManager.IsLicenseValid(licenseInfo);
+                    if (licenseInfo.IsLicenseActive)
                     {
                         licenseInfo.LastLicenseCheck = DateTime.Now;
                         LicenseManager.AddLicense(licenseInfo);
                         LicenseManager.Save();
 
-                        _ = _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogLicenseActivationSucceededHeadline,
                             Strings.DialogLicenseActivationSucceededContent
                             );
@@ -1444,7 +1566,7 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseManager.Save();
                         }
 
-                        _ = _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogLicenseActivationFailedHeadline,
                             Strings.DialogLicenseActivationFailedContent
                             );
@@ -1456,7 +1578,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
                 }
-            }, instance =>
+            }, async instance =>
             {
                 // Use Personal License
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.License_IsFirstStart, false);
@@ -1472,7 +1594,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
 
                 //SettingsManager.Save();
-                _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
+                await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
                 DispatchManager.UpdateUIThreadSave(() => MainWindow.Title = GetMainViewTitle());
             });
 
@@ -1482,47 +1604,9 @@ namespace PrintCostCalculator3d.ViewModels
             };
 
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
+            await customDialog.WaitUntilUnloadedAsync();
         }
         
-        public ICommand AgreeEulaCommand => new RelayCommand(async (p) => await EnterLicenseAction());
-        async Task AgreeEulaAction()
-        {
-
-            CustomDialog customDialog = new()
-            {
-                Title = Strings.AddLicense
-            };
-
-            NewLicenseDialogViewModel licenseViewModel = new(instance =>
-            {
-                _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-
-                LicenseInfo licenseInfo = new()
-                {
-                    ID = instance.Id,
-                    License = instance.License
-                };
-                try
-                {
-
-                }
-                catch (Exception exc)
-                {
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                }
-            }, instance =>
-            {
-                _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-            });
-
-            customDialog.Content = new NewLicenseDialog
-            {
-                DataContext = licenseViewModel
-            };
-
-            await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
-        }
-
         public ICommand OpenApplicationListCommand => new RelayCommand(p => OpenApplicationListAction());
         void OpenApplicationListAction()
         {

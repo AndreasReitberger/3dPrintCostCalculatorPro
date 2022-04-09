@@ -79,7 +79,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    return !License.isValid;
+                    return !License.IsLicenseActive;
                 }
             }
             
@@ -332,19 +332,19 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     ID = instance.Id,
                     License = instance.License,
-                    isValid = false,
+                    IsLicenseActive = false,
                 };
                 try
                 {
                     bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(licenseInfo.License));
                     if (!isEnvato)
                     {
-                        licenseInfo.isValid = LicenseManager.ActivateLicenseWooSl(out string mes, licenseInfo);
+                        licenseInfo.IsLicenseActive = LicenseManager.ActivateLicenseWooSl(out string mes, licenseInfo);
                     }
 
                     // Check the license
-                    licenseInfo.isValid = LicenseManager.IsLicenseValid(licenseInfo);
-                    if (licenseInfo.isValid)
+                    licenseInfo.IsLicenseActive = LicenseManager.IsLicenseValid(licenseInfo);
+                    if (licenseInfo.IsLicenseActive)
                     {
                         licenseInfo.LastLicenseCheck = DateTime.Now;
                         License = licenseInfo;
@@ -460,11 +460,11 @@ namespace PrintCostCalculator3d.ViewModels
                     if (dialogRes == MessageDialogResult.Affirmative)
                     {
                         bool res = LicenseManager.ActivateLicenseWooSl(out mes, LicenseManager.Licenses[0]);
-                        License.isValid = res;
+                        License.IsLicenseActive = res;
                     }
                     else
                     {
-                        License.isValid = false;
+                        License.IsLicenseActive = false;
                     }
                 }
                 else

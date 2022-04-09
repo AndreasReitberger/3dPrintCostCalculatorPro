@@ -131,6 +131,22 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Servers
+        Guid _server;
+        public Guid LastUsedServerId
+        {
+            get => _server;
+            set
+            {
+                if (_server == value) return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
+                }
+                _server = value;
+                OnPropertyChanged();
+            }
+        }
+
         ObservableCollection<RepetierServerPro> _servers = new();
         public ObservableCollection<RepetierServerPro> Servers
         {
@@ -189,6 +205,7 @@ namespace PrintCostCalculator3d.ViewModels
                 InterTabClient = new DragablzInterTabClient("RepetierServerMultiServerDashboard");
 
                 TabItems = new();
+                /*
                 if (TabItems.Count > 0)
                 {
                     if (TabItems[TabItems.Count - 1].View is RepetierDashboardHostView initView)
@@ -208,6 +225,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                     }
                 }
+                */
             }
             catch (Exception exc)
             {
@@ -245,6 +263,11 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                    {
+                        SelectedTabIndex = await AddTabByNameAsync(instance.SelectedServer.ServerName);
+                    });
+                    /*
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
                     if (item == null)
                     {
@@ -258,6 +281,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         SelectedTabIndex = TabItems.IndexOf(item);
                     }
+                    */
                 }, async instance =>
                 {
                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -277,6 +301,23 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
+        async Task<int> AddTabByNameAsync(string name)
+        {
+            DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == name);
+            if (item == null)
+            {
+                TabItems.Add(new DragablzTabItem(name, new RepetierDashboardHostView(name), _tabId));
+                if (TabItems[TabItems.Count - 1].View is RepetierDashboardHostView initView)
+                {
+                    await initView.OnViewVisibleAsync();
+                }
+                return TabItems.Count - 1;
+            }
+            else
+            {
+                return TabItems.IndexOf(item);
+            }
+        }
         #endregion
 
         #region Commands & Actions
@@ -294,6 +335,8 @@ namespace PrintCostCalculator3d.ViewModels
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.RepetierServerPro_Servers,
+                        ApplicationSettingsKey.RepetierServerPro_LastUsedServerId,
+                        ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug,
 
                         ApplicationSettingsKey.RepetierServerPro_ShowNote,
                         ApplicationSettingsKey.RepetierServerPro_FirstStart,
@@ -310,6 +353,8 @@ namespace PrintCostCalculator3d.ViewModels
                             Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
                             HasServers = Servers?.Count > 0;
 
+                            LastUsedServerId = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
+                            
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
@@ -371,6 +416,12 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    //SelectedTabIndex = await AddTabByNameAsync(instance.SelectedServer.ServerName);
+                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                    {
+                        SelectedTabIndex = await AddTabByNameAsync(instance.SelectedServer.ServerName);
+                    });
+                    /*
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
                     if (item == null)
                     {
@@ -385,6 +436,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         SelectedTabIndex = TabItems.IndexOf(item);
                     }
+                    */
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -431,9 +483,22 @@ namespace PrintCostCalculator3d.ViewModels
             await Task.Run(async () =>
             {
                 await LoadDatabaseSettingsAction();
-                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                await DispatchManager.UpdateUIThreadSaveAsync(async() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));
+                    string serverName = string.Empty;
+                    if (LastUsedServerId != Guid.Empty)
+                    {
+                        serverName = Servers?.FirstOrDefault(server => server.Id == LastUsedServerId)?.ServerName;                         
+                    }
+                    else if(Servers.Count > 0)
+                    {
+                        serverName = Servers?.FirstOrDefault()?.ServerName;
+                    }
+                    if (!string.IsNullOrEmpty(serverName))
+                    {
+                        SelectedTabIndex = await AddTabByNameAsync(serverName);
+                    }
                 });
             });
         }

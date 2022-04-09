@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             // Do nothing if no Pro license was found
             //var t = !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
-            return MigrationDone;
+            return !IsBusy && !MigrationDone;
         }
 
         #region Migration
