@@ -2560,10 +2560,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             // Defaults
-                            DefaultMaterials = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
-                            DefaultPrinters = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
-                            DefaultWorksteps = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
-                            
+                            if (IsInitialVisit)
+                            {
+                                DefaultMaterials = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
+                                DefaultPrinters = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
+                                DefaultWorksteps = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+                            }
                             // Calculation
                             ApplyCustomer = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomer);
                             SelectedInfoTab = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_SelectedInfoTab, 0);
@@ -5523,6 +5525,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));
+                    IsInitialVisit = false;
                 });
             });
         }

@@ -50,6 +50,13 @@ namespace PrintCostCalculator3d.Utilities
             set => SetValue(ref _isBeta, value);
         }
 
+        bool _isInitialVisit = true;
+        public bool IsInitialVisit
+        {
+            get => _isInitialVisit;
+            set => SetValue(ref _isInitialVisit, value);
+        }
+
         bool _isBusy = false;
         public bool IsBusy
         {

@@ -980,22 +980,20 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
 #endif
                 bool migrated = 
-                    DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false) ||
-                    !File.Exists(SettingsManager.GetSettingsFilePath());
+                    DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false);
                 // Don't migrate if the settings.xml file doesn't exist (indicates fresh installation)
                 if (!migrated)
                 {
-                    //await DispatchManager.UpdateUIThreadSaveAsync(async () =>
-                    //{
+                    if (File.Exists(SettingsManager.GetSettingsFilePath()))
+                    {
+                        //await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                        //{
                         CustomDialog _dialog = new() { Title = Strings.DatabaseMigration };
                         DatabaseMigrationDialogViewModel dialogViewModel = new(async instance =>
                         {
                             await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-#if DEBUG
                             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Database_Migrated, true);
-#else
-                            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Database_Migrated, true);
-#endif
+
                             await _dialogCoordinator.ShowMessageAsync(
                                 this,
                                 Strings.DialogRestartRequiredHeadline,
@@ -1016,7 +1014,12 @@ namespace PrintCostCalculator3d.ViewModels
                         };
                         await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                         await _dialog.WaitUntilUnloadedAsync();
-                    //});
+                        //});
+                    }
+                    else
+                    {
+                        DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Database_Migrated, true);
+                    }
                 }
             }
             catch (Exception exc)
