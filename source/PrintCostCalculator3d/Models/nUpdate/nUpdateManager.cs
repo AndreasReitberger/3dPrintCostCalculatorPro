@@ -1,4 +1,4 @@
-﻿//using nUpdate.Updating;
+﻿using nUpdate.UI.WPF;
 using nUpdate.Updating;
 using PrintCostCalculator3d.Models.Update;
 using System;

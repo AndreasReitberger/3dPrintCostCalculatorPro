@@ -28,22 +28,25 @@
             IsOn="{Binding CheckForUpdatesAtStartup}" Margin="0,0,0,10"/>
         
         <!-- New Updater, disbaled for now -->
-        <StackPanel
-            Visibility="Collapsed">
-            <mahAppsControls:ToggleSwitch 
+        <StackPanel>
+            <mahAppsControls:ToggleSwitch
+                IsEnabled="False"
                 Header="{x:Static localization:Strings.UseNewUpdateManager}" 
                 OnContent="{x:Static localization:Strings.On}"
                 OffContent="{x:Static localization:Strings.Off}"
-                IsOn="{Binding UseNewUpdater}" Margin="0,0,0,10"/>
+                IsOn="{Binding UseNewUpdater}" Margin="0,0,0,10"
+                />
             <StackPanel
                 Visibility="{Binding UseNewUpdater, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                 >
-                <mahAppsControls:ToggleSwitch 
+                <mahAppsControls:ToggleSwitch
+                    IsEnabled="False"
                     Header="{x:Static localization:Strings.IncludeBetaVersions}" 
                     OnContent="{x:Static localization:Strings.On}"
                     OffContent="{x:Static localization:Strings.Off}"
                     IsOn="{Binding IncludeBetaVersions}" Margin="0,0,0,10"/>
-                <mahAppsControls:ToggleSwitch 
+                <mahAppsControls:ToggleSwitch
+                    IsEnabled="False"
                     Header="{x:Static localization:Strings.IncludeAlphaVersions}" 
                     OnContent="{x:Static localization:Strings.On}"
                     OffContent="{x:Static localization:Strings.Off}"

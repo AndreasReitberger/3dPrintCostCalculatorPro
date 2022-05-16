@@ -1,4 +1,4 @@
-﻿using nUpdate.Core;
+﻿using nUpdate;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -21,8 +21,8 @@ using System.Windows;
                                               // designspezifischen Ressourcenwörterbuch nicht gefunden werden kann.)
 )]
 
-[assembly: nUpdateVersion("1.3.1.0")]
-[assembly: AssemblyVersion("1.3.1.0")]
-[assembly: AssemblyFileVersion("1.3.1.0")]
+[assembly: nUpdateVersion("1.3.2.0")]
+[assembly: AssemblyVersion("1.3.2.0")]
+[assembly: AssemblyFileVersion("1.3.2.0")]
 
 [assembly: log4net.Config.XmlConfigurator(ConfigFile = "log4net.config", Watch = true)] 

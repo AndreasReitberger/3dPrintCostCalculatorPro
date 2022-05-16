@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -1375,36 +1375,31 @@ namespace PrintCostCalculator3d.ViewModels
         void RegisterMessages()
         {
             // Notification on changes
-            Messenger.Default.Register<RepetierCurrentPrintInfo>(this, Messages.OnCurrentJobInfoChanged.ToString(), (value) => {
-                OnCurrentJobInfoChanged(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierCurrentPrintInfo, string>(this, Messages.OnCurrentJobInfoChanged.ToString(),
+                static (r, m) => r.OnCurrentJobInfoChanged(m));
 
 
-            Messenger.Default.Register<ObservableCollection<RepetierModel>>(this, Messages.OnFilesChanged.ToString(), (value) => {
-                OnFilesChanged(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, ObservableCollection<RepetierModel>, string>(this, Messages.OnFilesChanged.ToString(),
+                static (r, m) => r.OnFilesChanged(m));
 
-            Messenger.Default.Register<RepetierPrinterConfig>(this, Messages.OnPrintServerSettingsChanged.ToString(), (value) => {
-                OnPrintServerSettingsChanged(value);
-            });
-            Messenger.Default.Register<RepetierPrinterState>(this, Messages.OnPrinterStateChanged.ToString(), (value) => {
-                OnPrinterStateChanged(value);
-            });
-            Messenger.Default.Register<ObservableCollection<RepetierMessage>>(this, Messages.OnMessagesChanged.ToString(), (value) => {
-                OnMessagesChanged(value);
-            });
-            Messenger.Default.Register<EventSession>(this, Messages.OnSessionIdChanged.ToString(), (value) => {
-                OnSessionIdChanged(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierPrinterConfig, string>(this, Messages.OnPrintServerSettingsChanged.ToString(),
+            static (r, m) => r.OnPrintServerSettingsChanged(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierPrinterState, string>(this, Messages.OnPrinterStateChanged.ToString(),
+                static (r, m) => r.OnPrinterStateChanged(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, ObservableCollection<RepetierMessage>, string>(this, Messages.OnMessagesChanged.ToString(),
+                static (r, m) => r.OnMessagesChanged(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, EventSession, string>(this, Messages.OnSessionIdChanged.ToString(),
+            static (r, m) => r.OnSessionIdChanged(m));
 
             // Actions
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnRefreshData.ToString(), async (value) => {
-                await OnRefreshData(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierServerPro, string>(this, Messages.OnRefreshData.ToString(),
+            static async (r, m) => await r.OnRefreshData(m));
 
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnRefreshSettings.ToString(), (value) => {
-                OnRefreshSettings(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierServerPro, string>(this, Messages.OnRefreshSettings.ToString(),
+            static (r, m) => r.OnRefreshSettings(m));
         }
 
         void Messages_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

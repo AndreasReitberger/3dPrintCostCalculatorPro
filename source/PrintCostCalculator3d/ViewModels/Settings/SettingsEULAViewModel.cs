@@ -84,7 +84,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 EULAContent = File.ReadAllText(
-                    Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.eulaLocalPath)
+                    Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath)
                     );
             }
             catch(Exception)
@@ -155,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.eulaLocalPath);
+                string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath);
                 _ = Process.Start(path);
             }
             catch(Exception)
@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start(GlobalStaticConfiguration.eulaOnlinePath);
+                _ = Process.Start(GlobalStaticConfiguration.EulaOnlinePath);
             }
             catch (Exception)
             {

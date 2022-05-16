@@ -350,7 +350,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Printer3d printer = printers[i];
                             if (printer?.ManufacturerId == Guid.Empty)
                             {
-                                printer.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == printer.Manufacturer.Name)?.Id ?? Guid.Empty;
+                                printer.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == printer?.Manufacturer.Name)?.Id ?? Guid.Empty;
                             }
                             if(printer?.HourlyMachineRate != null)
                             {
@@ -385,9 +385,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Material3d material = materials[i];
                             if (material?.ManufacturerId == Guid.Empty)
                             {
-                                material.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == material.Manufacturer.Name)?.Id ?? Guid.Empty;
+                                material.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == material?.Manufacturer?.Name)?.Id ?? Guid.Empty;
                             }
-                            material.TypeOfMaterial = _materialTypes.FirstOrDefault(type => type.Family == material.TypeOfMaterial.Family && type.Material == material.TypeOfMaterial.Material);
+                            material.TypeOfMaterial = _materialTypes.FirstOrDefault(
+                                type => type.Family == material.TypeOfMaterial.Family && type.Material == material.TypeOfMaterial.Material);
                         }
                         await DatabaseHandler.Instance.SetMaterialsWithChildrenAsync(materials);
                     }

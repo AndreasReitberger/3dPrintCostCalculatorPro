@@ -1,7 +1,7 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
 using Dragablz;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Controls;
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_serverSettings == value) return;
                 _serverSettings = value;
-                Messenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
+                WeakReferenceMessenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
                 OnPropertyChanged();
             }
         }
@@ -314,7 +314,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_messages == value) return;
                 _messages = value;
-                Messenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
+                WeakReferenceMessenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
                 OnPropertyChanged();
             }
         }
@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_webCalls == value) return;
                 _webCalls = value;
-                Messenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
+                WeakReferenceMessenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
                 OnPropertyChanged();
             }
         }
@@ -345,7 +345,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_files == value) return;
                 _files = value;
-                Messenger.Default.Send(value, Messages.OnFilesChanged.ToString());
+                WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
                 OnPropertyChanged();
             }
         }
@@ -385,7 +385,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (_currentJobInfo == value) return;
                 // Notify other views           
                 _currentJobInfo = value;
-                Messenger.Default.Send(_currentJobInfo, Messages.OnCurrentJobInfoChanged.ToString());
+                WeakReferenceMessenger.Default.Send(_currentJobInfo, Messages.OnCurrentJobInfoChanged.ToString());
                 OnPropertyChanged();
 
             }
@@ -399,7 +399,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_currentPrinterState == value) return;
                 // Notify other views
-                Messenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
+                WeakReferenceMessenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
                 _currentPrinterState = value;
                 OnPropertyChanged();
 
@@ -606,64 +606,57 @@ namespace PrintCostCalculator3d.ViewModels
         void RegisterMessages()
         {
             #region Timer
-            Messenger.Default.Register<object>(this, Messages.OnRestartTimer.ToString(), async (value) => {
-                await OnRestartTimer(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, object, string>(this, Messages.OnRestartTimer.ToString(),
+                static async (r, m) => await r.OnRestartTimer(m));
 
-            Messenger.Default.Register<object>(this, Messages.OnTimerStopped.ToString(), (value) => {
-                OnTimerStopped(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, object, string>(this, Messages.OnTimerStopped.ToString(),
+                static (r, m) => r.OnTimerStopped(m));
 
             #endregion
 
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnCheckServerConnection.ToString(), async (value) => {
-                await OnCheckServerConnection(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnCheckServerConnection.ToString(),
+                static async (r, m) => await r.OnCheckServerConnection(m));
 
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnServerSettingsChanged.ToString(), (value) => {
-                OnServerSettingsChanged(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnServerSettingsChanged.ToString(),
+                static (r, m) => r.OnServerSettingsChanged(m));
 
-            Messenger.Default.Register<object>(this, Messages.OnRefreshSettings.ToString(), (value) => {
-                OnRefreshSettings(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, object, string>(this, Messages.OnRefreshSettings.ToString(),
+                static (r, m) => r.OnRefreshSettings(m));
 
-            Messenger.Default.Register<RepetierDashboardHostViewModel>(this, Messages.OnRefreshData.ToString(), async (value) => {
-                await OnRefreshData(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierDashboardHostViewModel, string>(this, Messages.OnRefreshData.ToString(),
+                static async (r, m) => await r.OnRefreshData(m));
 
 
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshPrinterState.ToString(), async (value) => {
-                await OnRefreshPrinterState(value);
-            });
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshMessages.ToString(), async (value) => {
-                await OnRefreshMessages(value);
-            });
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshWebCalls.ToString(), async (value) => {
-                await OnRefreshWebCalls(value);
-            });
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshCurrentJobInfo.ToString(), async (value) => {
-                await OnRefreshCurrentJobInfo(value);
-            });
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshFiles.ToString(), async (value) => {
-                await OnRefreshFiles(value);
-            });
-            Messenger.Default.Register<Tuple<RepetierServerPro, string>>(this, Messages.OnRefreshPrintServerSettings.ToString(), async (value) => {
-                await OnRefreshPrintServerSettings(value);
-            });
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnRefreshConnectionSettings.ToString(), async (value) => {
-                await OnRefreshConnectionSettings(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshPrinterState.ToString(),
+                static async (r, m) => await r.OnRefreshPrinterState(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshMessages.ToString(),
+                static async (r, m) => await r.OnRefreshMessages(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshWebCalls.ToString(),
+                static async (r, m) => await r.OnRefreshWebCalls(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshCurrentJobInfo.ToString(),
+                static async (r, m) => await r.OnRefreshCurrentJobInfo(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshFiles.ToString(),
+                static async (r, m) => await r.OnRefreshFiles(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshPrintServerSettings.ToString(),
+                static async (r, m) => await r.OnRefreshPrintServerSettings(m));
+
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnRefreshConnectionSettings.ToString(),
+               static async (r, m) => await r.OnRefreshConnectionSettings(m));
+
             // Repetier Server
             #region WebSocket
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnWebSocketReconnect.ToString(), (value) => {
-                OnWebSocketReconnect(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnWebSocketReconnect.ToString(),
+            static (r, m) => r.OnWebSocketReconnect(m));
+
             #endregion
 
-            Messenger.Default.Register<RepetierServerPro>(this, Messages.OnRefreshExternalCommands.ToString(), async (value) => {
-                await OnRefreshExternalCommands(value);
-            });
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnRefreshExternalCommands.ToString(),
+               static async (r, m) => await r.OnRefreshExternalCommands(m));
         }
 
         #endregion
@@ -682,13 +675,13 @@ namespace PrintCostCalculator3d.ViewModels
         void Server_MessagesChanged(object sender, RepetierMessagesChangedEventArgs e)
         {
             // Update messages
-            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
+            WeakReferenceMessenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
 
         void Server_JobsChanged(object sender, RepetierJobsChangedEventArgs e)
         {
             // Update jobstates
-            Messenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
+            WeakReferenceMessenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
         void Server_JobFinished(object sender, RepetierJobFinishedEventArgs e)
         {
@@ -779,7 +772,7 @@ namespace PrintCostCalculator3d.ViewModels
                     FetchPrinterDataViaTimer = true;
                     await Task.Delay(150);
                     //StartTimer(UpdateInterval);
-                    Messenger.Default.Send(Instance, Messages.OnTimerStarted.ToString());
+                    WeakReferenceMessenger.Default.Send(Instance, Messages.OnTimerStarted.ToString());
                 }
 
                 /*
@@ -788,7 +781,7 @@ namespace PrintCostCalculator3d.ViewModels
                     FetchPrinterDataViaTimer = true;
                     Server.ConnectWebSocket();
                     //_dispatcherTimer.Start();
-                    Messenger.Default.Send(Server, Messages.OnTimerStarted.ToString());
+                    WeakReferenceMessenger.Default.Send(Server, Messages.OnTimerStarted.ToString());
                 }
                 */
             }
@@ -809,7 +802,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Instance.CancelCurrentRequests();
                 Instance.DisconnectWebSocket();
 
-                Messenger.Default.Send(Instance, Messages.OnCheckServerConnection.ToString());
+                WeakReferenceMessenger.Default.Send(Instance, Messages.OnCheckServerConnection.ToString());
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnTimerStopped)));
             }
             catch (Exception exc)
@@ -842,7 +835,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Debug.WriteLine(string.Format("Message: Started => {0}", nameof(OnServerSettingsChanged)));
 
-                Messenger.Default.Send(instance, Messages.OnRefreshData.ToString());
+                WeakReferenceMessenger.Default.Send(instance, Messages.OnRefreshData.ToString());
 
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnServerSettingsChanged)));
             }
@@ -1174,7 +1167,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                string uri = GlobalStaticConfiguration.goProUri;
+                string uri = GlobalStaticConfiguration.GoProUri;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
@@ -1438,7 +1431,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged(nameof(IsLicenseValid));
                 if (IsLicenseValid)
                     await RefreshAction();
-                //Messenger.Default.Send(this, Messages.OnRefreshData.ToString());
+                //WeakReferenceMessenger.Default.Send(this, Messages.OnRefreshData.ToString());
                 //RefreshDashboardAction();
 
             }

@@ -3,7 +3,7 @@ using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
 using AndreasReitberger.Models.CalculationAdditions;
 using AndreasReitberger.Models.FileAdditions;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
@@ -2066,13 +2066,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void RegisterMessages()
         {
-            //Messenger.Default.Register<GcodesChangedMessage>(this, GcodesChangedAction);
-            Messenger.Default.Register<SettingsChangedEventArgs>(this, SettingsChangedAction);
-
-            Messenger.Default.Register<Calculation3d>(this, async(p) => await CalculationReceivedAsync(p));
-            Messenger.Default.Register<CalculationsChangedMessage>(this, CalculationsChangedAction);
-            Messenger.Default.Register<GcodesParseMessage>(this, async (p) => await GcodeParseActionAsync(p));
-            Messenger.Default.Register<CalculationActionMessage>(this, async (p) => await CalculationActionAsync(p));
+            //WeakReferenceMessenger.Default.Register<GcodesChangedMessage>(this, GcodesChangedAction);
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, Calculation3d>(this, static async (r, m) => await r.CalculationReceivedAsync(m));
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, CalculationsChangedMessage>(this, static (r, m) => r.CalculationsChangedAction(m));
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, GcodesParseMessage>(this, static async (r, m) => await r.GcodeParseActionAsync(m));
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, CalculationActionMessage>(this, static async (r, m) => await r.CalculationActionAsync(m));
         }
         #endregion
 
@@ -2278,7 +2277,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddCalculation(newItem);
-                                //Messenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Add });
+                                //WeakReferenceMessenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Add });
                             }
 
                             break;
@@ -2289,7 +2288,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveCalculation(newItem);
-                                //Messenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Remove });
+                                //WeakReferenceMessenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Remove });
                             }
                             break;
                         case NotifyCollectionChangedAction.Replace:
@@ -3212,7 +3211,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                string uri = GlobalStaticConfiguration.goProUri;
+                string uri = GlobalStaticConfiguration.GoProUri;
                 if (!string.IsNullOrEmpty(uri))
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
@@ -3602,7 +3601,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.ExcludePrinterCostsFromMarginCalculation = ExcludePrinterCostsFromMarginCalculation;
                 calculation.ExcludeMaterialCostsFromMarginCalculation = ExcludeMaterialCostsFromMarginCalculation;
 
-
+                calculation.DifferFileCosts = true;
                 calculation.Calculate();
                 Calculation = calculation;
 
@@ -3839,7 +3838,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 Gcode gcode = Gcode;
                 // Update 2D/3D viewers
-                Messenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.SetSelected });
+                WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.SetSelected });
             }
             catch (Exception exc)
             {
@@ -4234,7 +4233,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                Messenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ShowGcodeEditor"));
+                WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ShowGcodeEditor"));
             }
             catch (Exception exc)
             {
@@ -4264,7 +4263,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 continue;
                             }
                             logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            Messenger.Default.Send(new GcodesChangedMessage() { Gcode = file, Action = MessagingAction.Remove });
+                            WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = file, Action = MessagingAction.Remove });
                             _ = Gcodes.Remove(file);
                         }
                         OnPropertyChanged(nameof(Gcodes));
@@ -4658,7 +4657,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                 IsSendingGcode = true;
 
-                // Use messenger for this
+                // Use WeakReferenceMessenger for this
 
 
                 IsSendingGcode = false;
@@ -4680,9 +4679,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (Gcode == gcode)
                     {
                         // Clear 2D/3D views on deletion
-                        Messenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.ClearHelixView });
+                        WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.ClearHelixView });
                     }
-                    Messenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.Remove });
+                    WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.Remove });
 
                     _ = Gcodes.Remove(gcode);
                     logger.Info(string.Format(Strings.EventDeletedItemFormated, gcode.FileName));

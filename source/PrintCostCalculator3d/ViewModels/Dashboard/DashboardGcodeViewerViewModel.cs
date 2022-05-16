@@ -1,5 +1,5 @@
 ﻿using AndreasReitberger.Models;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.Wpf.SharpDX;
 using HelixToolkit.Wpf.SharpDX.Animations;
 using MahApps.Metro.Controls.Dialogs;
@@ -446,8 +446,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void RegisterMessages()
         {
-            Messenger.Default.Register<SettingsChangedEventArgs>(this, SettingsChangedAction);
-            Messenger.Default.Register<GcodesChangedMessage>(this, async (p) => await GcodesChangedActionAsync(p));
+            WeakReferenceMessenger.Default.Register<DashboardGcodeViewerViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
+            WeakReferenceMessenger.Default.Register<DashboardGcodeViewerViewModel, GcodesChangedMessage>(this, static async (r, m) => await r.GcodesChangedActionAsync(m));
         }
         #endregion
 
@@ -736,7 +736,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         GcodeCamera.LookAt(new Point3D(0, 0, 0), 1);
                         break;
                 }
-                Messenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ResetCameraGcode"));
+                WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ResetCameraGcode"));
                 */
             }
             catch (Exception exc)
@@ -768,7 +768,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     GcodeLayer = 0;
                     GcodeLayer = 1;
                 });
-                //Messenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
+                //WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
             }
             catch (Exception exc)
             {
@@ -843,7 +843,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         Gcode3dLayerGeometry = collection;
                     });
-                    Messenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
+                    WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
                 }
                 else
                 {

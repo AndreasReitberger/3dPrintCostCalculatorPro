@@ -1,7 +1,7 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
 using AndreasReitberger.Utilities;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
@@ -824,7 +824,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     if(instance?.SettingsChanged ?? false)
                     {
                         await Task.Run(async() => await LoadDatabaseSettingsAction());
-                        Messenger.Default.Send(new SettingsChangedEventArgs());
+                        WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     }
                     //LoadSettings();
                 }, async instance =>
@@ -833,7 +833,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     if (instance?.SettingsChanged ?? false)
                     {
                         await Task.Run(async () => await LoadDatabaseSettingsAction());
-                        Messenger.Default.Send(new SettingsChangedEventArgs());
+                        WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     }
                 },
                 _dialogCoordinator,

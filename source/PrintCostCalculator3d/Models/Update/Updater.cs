@@ -5,6 +5,7 @@ using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using PrintCostCalculator3d.Models.Dispatch;
 
 namespace PrintCostCalculator3d.Models.Update
 {
@@ -73,13 +74,13 @@ namespace PrintCostCalculator3d.Models.Update
         #region Methods
         public void Check()
         {
-            _ = Task.Run(() =>
+            _ = Task.Run(async() =>
               {
                   try
                   {
-                      string message;
-                      string version = LicenseManager.GetCodeVersionWooSl(out message);
-                      Version latestVersion = new Version(version);
+                      Tuple<string, string> result = await LicenseManager.GetCodeVersionWooSlAsync();
+                      string version = result.Item1;
+                      Version latestVersion = new(version);
 
                       if (ConfigurationManager.Current.OSVersion < new Version(10, 0) && latestVersion >= new Version(2, 0))
                       {
@@ -87,12 +88,17 @@ namespace PrintCostCalculator3d.Models.Update
                           logger.WarnFormat(Strings.EventOSIncompatibleWithNewVersionFormatedEvent, ConfigurationManager.Current.OSVersion);
                           return;
                       }
-
-                    if (latestVersion > AssemblyManager.Current.Version)
-                          OnUpdateAvailable(new UpdateAvailableArgs(latestVersion));
-                      else
-                          OnNoUpdateAvailable();
-
+                      await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                      {
+                          if (latestVersion > AssemblyManager.Current.Version)
+                          {
+                              OnUpdateAvailable(new UpdateAvailableArgs(latestVersion));
+                          }
+                          else
+                          {
+                              OnNoUpdateAvailable();
+                          }
+                      });
                   }
                   catch (Exception)
                   {

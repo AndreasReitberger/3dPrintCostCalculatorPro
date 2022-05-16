@@ -193,7 +193,7 @@
                 Margin="10,0"
                 >
                 <TextBlock
-                    Text="{Binding License.isValid, Converter={StaticResource BooleanToValidInvalidConverter}}"
+                    Text="{Binding License.IsLicenseKeyValid, Converter={StaticResource BooleanToValidInvalidConverter}}"
                     Style="{StaticResource AccentTextBlock}"
                     Margin="5"
                     DockPanel.Dock="Right"

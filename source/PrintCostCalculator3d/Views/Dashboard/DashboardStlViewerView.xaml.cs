@@ -1,24 +1,14 @@
-﻿using GalaSoft.MvvmLight.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.Wpf.SharpDX;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dashboard;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PrintCostCalculator3d.Views.Dashboard
 {
@@ -41,7 +31,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
             TabContentType = Name;
             DataContext = _viewModel = new DashboardStlViewerViewModel(DialogCoordinator.Instance, Name);
 
-            Messenger.Default.Register<NotificationMessage>(this, NotificationMessageReceived);
+            WeakReferenceMessenger.Default.Register<DashboardStlViewerView, NotificationMessage >(this, static (r, m) => r.NotificationMessageReceived(m));
         }
 
         #region Messages

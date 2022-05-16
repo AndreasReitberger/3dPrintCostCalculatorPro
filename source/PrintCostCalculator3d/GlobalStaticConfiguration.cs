@@ -36,21 +36,21 @@ namespace PrintCostCalculator3d
         public static string DocumentationUri = "https://andreas-reitberger.de/en/docs/3d-druckkosten-kalkulator/";
 
         // License
-        public static string licenseUriEnvato = "codecanyon.net";
+        public static string LicenseUriEnvato = "codecanyon.net";
 
-        public static string licenseUri = "andreas-reitberger.de";
-        public static string licenseProductName = "AR-3DDKKV2";
+        public static string LicenseUri = "andreas-reitberger.de";
+        public static string LicenseProductName = "AR-3DDKKV2";
 
-        public static string goProUri = "https://andreas-reitberger.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";
+        public static string GoProUri = "https://andreas-reitberger.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";
 
         // Envato
-        public static string author_sales_enpoint_uri = $"https://api.envato.com/v3/market/author/sale";//$"https://api.envato.com/v3/market/buyer/purchase";
+        public static string AuthorSalesEnpointUri = $"https://api.envato.com/v3/market/author/sale";//$"https://api.envato.com/v3/market/buyer/purchase";
         public static string ItemId = "22886235";
-        public static string accesstoken = "IMlyqC1mDVaprCxhl70ZANAJZtkIkQwz"; // "xYn434gnROSO3I6169kwUV7wlUrAOlx0"; //"etf7ESaYXhNsprPGlTxLcB0B1AsUZZ4z";
+        public static string AccessToken = "IMlyqC1mDVaprCxhl70ZANAJZtkIkQwz"; // "xYn434gnROSO3I6169kwUV7wlUrAOlx0"; //"etf7ESaYXhNsprPGlTxLcB0B1AsUZZ4z";
 
         // EULA
-        public static string eulaOnlinePath = "https://andreas-reitberger.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf";
-        public static string eulaLocalPath = @"EULA\eula-3d-print-cost-calcualtor-english.txt";
+        public static string EulaOnlinePath = "https://andreas-reitberger.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf";
+        public static string EulaLocalPath = @"EULA\eula-3d-print-cost-calcualtor-english.txt";
 
         // Fixes
         public static double FloatPointFix => 1.0;

@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -62,7 +63,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public string ErrorCode { get; set; }
 
         [DataMember(Name = "message")]
-        public CodeVersionMessage versionMessage { get; set; }
+        public CodeVersionMessage VersionMessage { get; set; }
     }
     [DataContract]
     public class CodeVersionMessage
@@ -102,7 +103,8 @@ namespace PrintCostCalculator3d.Models.Settings
         public string Homepage { get; set; }
 
         [DataMember(Name = "sections")]
-        public string[] Sections { get; set; }
+        public Dictionary<string, string> Sections { get; set; }
+        //public string[] Sections { get; set; }
 
         [DataMember(Name = "banners")]
         public CodeVersionBanners Banners { get; set; }

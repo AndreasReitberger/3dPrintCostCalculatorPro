@@ -1,5 +1,5 @@
 ﻿using AndreasReitberger.Models;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
@@ -261,7 +261,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 EventSystem.RedirectToApplication(ApplicationName.Dashboard, "");
                 await Task.Delay(50);
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = calc.Id,
                     Action = CalculationMessagingAction.Show,
@@ -601,7 +601,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 if (calc is not Calculation3d currentCalculation) return;
 
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = currentCalculation.Id,
                     Action = CalculationMessagingAction.Save,
@@ -622,7 +622,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 if (parameter is not Calculation3d calc) return;
                 EventSystem.RedirectToApplication(ApplicationName.Dashboard, "");
                 await Task.Delay(50);
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = calc.Id,
                     Action = CalculationMessagingAction.LoadIntoCalculator,

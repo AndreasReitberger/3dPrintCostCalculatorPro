@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger.Models;
 using Dragablz;
-using GalaSoft.MvvmLight.Messaging;
+using CommunityToolkit.Mvvm.Messaging;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Highlighting;
 using ICSharpCode.AvalonEdit.Utils;
@@ -379,7 +379,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void RegisterMessages()
         {
-            Messenger.Default.Register<GcodesEditActionMessage>(this, OnGcodesEditActionReceived);
+            WeakReferenceMessenger.Default.Register<DashboardGcodeEditorViewModel, GcodesEditActionMessage>(this, static (r, m) => r.OnGcodesEditActionReceived(m));
         }
         #endregion
 

@@ -324,7 +324,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Title = Strings.AddLicense
             };
 
-            NewLicenseDialogViewModel licenseViewModel = new(instance =>
+            NewLicenseDialogViewModel licenseViewModel = new(async instance =>
             {
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
 
@@ -339,18 +339,23 @@ namespace PrintCostCalculator3d.ViewModels
                     bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(licenseInfo.License));
                     if (!isEnvato)
                     {
-                        licenseInfo.IsLicenseActive = LicenseManager.ActivateLicenseWooSl(out string mes, licenseInfo);
+                        Tuple<bool, string> resultEnvato = await LicenseManager.ActivateLicenseWooSlAsync(licenseInfo);
+                        licenseInfo.IsLicenseActive = resultEnvato.Item1;
                     }
 
                     // Check the license
-                    licenseInfo.IsLicenseActive = LicenseManager.IsLicenseValid(licenseInfo);
+                    licenseInfo.IsLicenseActive = await LicenseManager.IsLicenseValidAsync(licenseInfo);
                     if (licenseInfo.IsLicenseActive)
                     {
                         licenseInfo.LastLicenseCheck = DateTime.Now;
                         License = licenseInfo;
                         LicenseManager.AddLicense(licenseInfo);
                         LicenseManager.Save();
-                        _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseActivationSucceededHeadline, Strings.DialogLicenseActivationSucceededContent);
+                        await _dialogCoordinator.ShowMessageAsync(
+                            this,
+                            Strings.DialogLicenseActivationSucceededHeadline,
+                            Strings.DialogLicenseActivationSucceededContent)
+                        ;
                         OnPropertyChanged(nameof(HasNoLicense));
                     }
                     else
@@ -370,7 +375,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     _ = _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseFormatInvalidHeadline,
-                        string.Format(Strings.DialogLicenseFormatInvalidFormatedContent, GlobalStaticConfiguration.licenseUri, GlobalStaticConfiguration.licenseUriEnvato));
+                        string.Format(Strings.DialogLicenseFormatInvalidFormatedContent, GlobalStaticConfiguration.LicenseUri, GlobalStaticConfiguration.LicenseUriEnvato));
                 }
             }, instance =>
             {
@@ -414,7 +419,7 @@ namespace PrintCostCalculator3d.ViewModels
                 try
                 {
                     // Try to deactivate the license
-                    bool res = LicenseManager.DeactivateLicenseWooSl(out string mes, LicenseManager.Licenses[0]);
+                    Tuple<bool, string> res = await LicenseManager.DeactivateLicenseWooSlAsync(LicenseManager.Licenses[0]);
                     try
                     {
                         for (int i = 0; i < LicenseManager.Licenses.Count; i++)
@@ -429,7 +434,10 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     catch (Exception)
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogDeleteLicenseFailedHeadline, Strings.DialogDeleteLicenseFailedContent);
+                        _ = await _dialogCoordinator.ShowMessageAsync(
+                            this,
+                            Strings.DialogDeleteLicenseFailedHeadline,
+                            Strings.DialogDeleteLicenseFailedContent);
                     }
                 }
                 catch (Exception exc)
@@ -444,11 +452,13 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try 
             {
-                bool check = LicenseManager.StatusLicenseWooSl(out string mes, License);
-                if (!check)
+                Tuple<bool, string> check = await LicenseManager.StatusLicenseWooSlAsync(License);
+                if (!check.Item1)
                 {
                     // Ask to re-activate
-                    MessageDialogResult dialogRes = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseDeactivatedRemoteHeadline,
+                    MessageDialogResult dialogRes = await _dialogCoordinator.ShowMessageAsync(
+                        this,
+                        Strings.DialogLicenseDeactivatedRemoteHeadline,
                         Strings.DialogLicenseDeactivatedRemoteContent,
                         MessageDialogStyle.AffirmativeAndNegative,
                         new MetroDialogSettings()
@@ -459,8 +469,8 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (dialogRes == MessageDialogResult.Affirmative)
                     {
-                        bool res = LicenseManager.ActivateLicenseWooSl(out mes, LicenseManager.Licenses[0]);
-                        License.IsLicenseActive = res;
+                        Tuple<bool, string> res = await LicenseManager.ActivateLicenseWooSlAsync(LicenseManager.Licenses[0]);
+                        License.IsLicenseActive = res.Item1;
                     }
                     else
                     {

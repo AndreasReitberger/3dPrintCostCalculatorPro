@@ -1,4 +1,4 @@
-﻿using GalaSoft.MvvmLight.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.Wpf.SharpDX;
 using HelixToolkit.Wpf.SharpDX.Animations;
 using HelixToolkit.Wpf.SharpDX.Assimp;
@@ -311,8 +311,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void RegisterMessages()
         {
-            Messenger.Default.Register<Stl>(this, StlReceivedAsync);
-            Messenger.Default.Register<SettingsChangedEventArgs>(this, SettingsChangedAction);
+            WeakReferenceMessenger.Default.Register<DashboardStlViewerViewModel, Stl>(this, static (r, m) => r.StlReceivedAsync(m));
+            WeakReferenceMessenger.Default.Register<DashboardStlViewerViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
         }
         #endregion
 
@@ -357,7 +357,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddStl(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
                             }
 
                             break;
@@ -368,7 +368,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveStl(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
                             }
                             break;
                         case NotifyCollectionChangedAction.Replace:

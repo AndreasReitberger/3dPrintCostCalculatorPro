@@ -2,8 +2,8 @@
 using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
 using AndreasReitberger.Models.FileAdditions;
+using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
-using GalaSoft.MvvmLight.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
@@ -1062,9 +1062,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         void RegisterMessages()
         {
-            Messenger.Default.Register<GcodesChangedMessage>(this, GcodesChangedAction);
-            Messenger.Default.Register<CalculationsChangedMessage>(this, CalculationsChangedAction);
-            Messenger.Default.Register<SettingsChangedEventArgs>(this, SettingsChangedAction);
+            WeakReferenceMessenger.Default.Register<DashboardHostViewModel, GcodesChangedMessage>(this, static (r, m) => r.GcodesChangedAction(m));
+            WeakReferenceMessenger.Default.Register<DashboardHostViewModel, CalculationsChangedMessage>(this, static (r, m) => r.CalculationsChangedAction(m));
+            WeakReferenceMessenger.Default.Register<DashboardHostViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
         }
 
         void SubscribeEvents()
@@ -1174,7 +1174,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddCalculation(newItem);
-                                //Messenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Add });
+                                //WeakReferenceMessenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Add });
                             }
                             
                             break;
@@ -1185,7 +1185,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveCalculation(newItem);
-                                //Messenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Remove });
+                                //WeakReferenceMessenger.Default.Send(new CalculationsChangedMessage() { Calculation = newItem, Action = MessagingAction.Remove });
                             }
                             break;
                         case NotifyCollectionChangedAction.Replace:
@@ -1227,7 +1227,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddGcode(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
                             }
 
                             break;
@@ -1238,7 +1238,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveGcode(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
                             }
                             break;
                         case NotifyCollectionChangedAction.Replace:
@@ -1275,7 +1275,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddStl(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Add });
                             }
 
                             break;
@@ -1286,7 +1286,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveStl(newItem);
-                                //Messenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
+                                //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = newItem, Action = MessagingAction.Remove });
                             }
                             break;
                         case NotifyCollectionChangedAction.Replace:
@@ -1600,7 +1600,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                string uri = GlobalStaticConfiguration.goProUri;
+                string uri = GlobalStaticConfiguration.GoProUri;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
@@ -1836,12 +1836,12 @@ namespace PrintCostCalculator3d.ViewModels
                 QuickSettingsDialogViewModel viewModel = new(instance =>
                 {
                     _ = _childWindow.Close();
-                    Messenger.Default.Send(new SettingsChangedEventArgs());
+                    WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     //LoadSettings();
                 }, instance =>
                 {
                     _childWindow.Close();
-                    Messenger.Default.Send(new SettingsChangedEventArgs());
+                    WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     //LoadSettings();
                 },
                     _dialogCoordinator
@@ -2509,7 +2509,8 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 if (SelectedGcodeFiles != null && SelectedGcodeFiles.Count > 0)
                 {
-                    Messenger.Default.Send(new GcodesEditActionMessage()
+                    
+                    WeakReferenceMessenger.Default.Send(new GcodesEditActionMessage()
                     {
                         GcodeFiles = SelectedGcodeFiles.Cast<Gcode>().ToList(),
                     });
@@ -2593,7 +2594,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (calc == null)
                     return;
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = calc.Id,
                     Action = CalculationMessagingAction.Show,
@@ -2916,7 +2917,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (calc is not Calculation3d currentCalculation) return;
 
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = currentCalculation.Id,
                     Action = CalculationMessagingAction.Save,
@@ -2935,7 +2936,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 if (calc is not Calculation3d currentCalculation) return;
-                Messenger.Default.Send(new CalculationActionMessage()
+                WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = currentCalculation.Id,
                     Action = CalculationMessagingAction.LoadIntoCalculator,
