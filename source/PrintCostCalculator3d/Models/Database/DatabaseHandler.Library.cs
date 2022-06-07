@@ -537,7 +537,7 @@ namespace PrintCostCalculator3d.Models.Database
                     calculations[i].Materials.FirstOrDefault(item => item.Id == calculations[i].Material?.Id) ??
                     calculations[i].Materials.FirstOrDefault();
 
-                if(calculations[i].IsCalculated == false)
+                //if(calculations[i].IsCalculated == false)
                     calculations[i]?.Calculate();
             }
             return calculations;

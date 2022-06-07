@@ -3317,15 +3317,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.PowerLevel = PowerLevel;
                 calculation.EnergyCostsPerkWh = Convert.ToDouble(EnergyCosts);
                 calculation.ApplyenergyCost = ApplyEnergyCosts;
-                calculation.Printers = printers;
-                calculation.Materials = materials;
+                calculation.Printers = printers?.ToList();
+                calculation.Materials = materials?.ToList();
                 calculation.WorkSteps = SelectedWorkstepsView != null ?
-                                new ObservableCollection<Workstep>(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()) :
-                                new ObservableCollection<Workstep>();
+                                new List<Workstep>(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()) :
+                                new List<Workstep>();
                 calculation.CustomAdditions = SelectedCustomAdditions != null && ApplyCustomAdditions ?
-                                new ObservableCollection<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
-                                new ObservableCollection<CustomAddition>();
-                calculation.Rates = new ObservableCollection<CalculationAttribute>()
+                                new List<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
+                                new List<CustomAddition>();
+                calculation.Rates = new List<CalculationAttribute>()
                 {
                     new CalculationAttribute() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = Taxrate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
                     new CalculationAttribute() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true},
@@ -3337,7 +3337,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     new CalculationAttribute() { Attribute = "HandlingFee", Type= CalculationAttributeType.FixCost, Value = HandlingFee},
                 };
                 */
-                calculation.Files = Files;
+                calculation.Files = Files?.ToList();
 
                 calculation.ProcedureAttributes = new ObservableCollection<CalculationProcedureAttribute>();
                 calculation.ApplyProcedureSpecificAdditions = ApplyProcedureSpecificAdditions;
@@ -3601,7 +3601,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.ExcludePrinterCostsFromMarginCalculation = ExcludePrinterCostsFromMarginCalculation;
                 calculation.ExcludeMaterialCostsFromMarginCalculation = ExcludeMaterialCostsFromMarginCalculation;
 
-                calculation.DifferFileCosts = true;
+                //calculation.DifferFileCosts = true;
                 calculation.Calculate();
                 Calculation = calculation;
 
@@ -5479,7 +5479,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
                         .Where(workstepview => Calculation.WorkSteps.Contains(workstepview.Workstep))
                         .ToList());
-                    Files = Calculation.Files;
+                    Files = new(Calculation.Files);
 
                     SelectedInfoTab = 0;
                     OnPropertyChanged(nameof(Calculation));
