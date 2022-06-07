@@ -2673,8 +2673,10 @@ namespace PrintCostCalculator3d.ViewModels
                         }
 
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        _ = Calculations.Remove(obj.Calculation);
+                        _ = await DatabaseHandler.Instance.DeleteCalculationAsync(obj.Calculation);
+                        //_ = Calculations.Remove(obj.Calculation);
                     }
+                    await LoadCalculationsAction();
                     OnPropertyChanged(nameof(Calculations));
                 }
             }
