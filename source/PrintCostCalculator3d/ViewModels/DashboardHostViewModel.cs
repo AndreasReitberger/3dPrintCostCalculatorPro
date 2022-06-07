@@ -2620,7 +2620,9 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        _ = Calculations.Remove(calc);
+                        await DatabaseHandler.Instance.DeleteCalculationAsync(calc);
+                        await LoadCalculationsAction();
+                        //_ = Calculations.Remove(calc);
                         logger.Info(string.Format(Strings.EventDeletedItemFormated, calc.Name));
                     }
                 }
