@@ -284,6 +284,7 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<Printer3dCalculation>();
             Database?.CreateTable<Material3dCalculation>();
             Database?.CreateTable<WorkstepCalculation>();
+            Database?.CreateTable<CustomAdditionCalculation>();
 
             Database?.CreateTable<DatabaseSettingsKeyValuePair>();
         }
@@ -323,6 +324,7 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync?.CreateTableAsync<Printer3dCalculation>();
             await DatabaseAsync?.CreateTableAsync<Material3dCalculation>();
             await DatabaseAsync?.CreateTableAsync<WorkstepCalculation>();
+            await DatabaseAsync?.CreateTableAsync<CustomAdditionCalculation>();
 
             await DatabaseAsync?.CreateTableAsync<DatabaseSettingsKeyValuePair>();
         }

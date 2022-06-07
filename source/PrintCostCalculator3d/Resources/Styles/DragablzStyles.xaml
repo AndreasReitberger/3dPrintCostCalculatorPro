@@ -85,10 +85,20 @@
                                     </TextBlock>
                                     <Thumb Style="{DynamicResource InvisibleThumbStyle}" dragablz:DragablzItem.IsCustomThumb="True" />
                                 </Grid>
-                                <Button Style="{StaticResource CleanButton}" Command="dragablz:TabablzControl.CloseItemCommand" ToolTip="Close" Margin="0,0,10,0">
-                                    <Rectangle Width="16" Height="16">
+                                <Button
+                                    Style="{StaticResource CleanButton}"
+                                    Command="dragablz:TabablzControl.CloseItemCommand" 
+                                    ToolTip="Close"
+                                    Margin="0,0,10,0">
+                                    <Rectangle
+                                        Width="16"
+                                        Height="16"
+                                        >
                                         <Rectangle.OpacityMask>
-                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=WindowClose}" />
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=WindowClose}"
+                                                />
                                         </Rectangle.OpacityMask>
                                         <Rectangle.Style>
                                             <Style TargetType="{x:Type Rectangle}">

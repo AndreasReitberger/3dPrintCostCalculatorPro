@@ -1,8 +1,6 @@
 ﻿using Dragablz;
 using System;
-using System.Runtime.ConstrainedExecution;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
 
 namespace PrintCostCalculator3d.Controls

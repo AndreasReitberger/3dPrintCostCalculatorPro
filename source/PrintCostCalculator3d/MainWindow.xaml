@@ -486,10 +486,20 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Button Grid.Row="0" Command="{Binding ClearSearchCommand}" Style="{StaticResource CleanButton}" Margin="0,0,0,10">
-                                <Rectangle Width="24" Height="24">
+                            <Button
+                                Command="{Binding ClearSearchCommand}"
+                                Style="{StaticResource CleanButton}"
+                                Margin="0,0,0,10"
+                                >
+                                <Rectangle
+                                    Width="24"
+                                    Height="24"
+                                    >
                                     <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FilterRemoveOutline}" />
+                                        <VisualBrush
+                                            Stretch="Uniform"
+                                            Visual="{iconPacks:Material Kind=FilterRemoveOutline}"
+                                            />
                                     </Rectangle.OpacityMask>
                                     <Rectangle.Style>
                                         <Style TargetType="{x:Type Rectangle}">
@@ -503,7 +513,15 @@
                                     </Rectangle.Style>
                                 </Rectangle>
                             </Button>
-                            <TextBlock Grid.Row="1" Style="{StaticResource HeaderTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Text="{x:Static localization:Strings.SearchedApplicationNotFound}" Margin="10,0" TextWrapping="Wrap" TextAlignment="Center" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Style="{StaticResource HeaderTextBlock}"
+                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                Text="{x:Static localization:Strings.SearchedApplicationNotFound}"
+                                Margin="10,0"
+                                TextWrapping="Wrap"
+                                TextAlignment="Center"
+                                />
                         </Grid>
                         <Border Grid.Row="2" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0" Background="Transparent">
                             <Button Height="48" HorizontalContentAlignment="Stretch" Command="{Binding OpenSettingsCommand}">
@@ -629,23 +647,38 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition  />
+                        <RowDefinition />
                     </Grid.RowDefinitions>
-                    <Border Grid.Row="0" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,0,0,1" MouseDown="HeaderBorder_MouseDown">
+                    <Border 
+                        BorderBrush="{DynamicResource MahApps.Brushes.Gray8}"
+                        BorderThickness="0,0,0,1"
+                        MouseDown="HeaderBorder_MouseDown"
+                        >
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition  />
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="0" HorizontalAlignment="Right" Command="{Binding CloseSettingsCommand}" Style="{StaticResource CleanButton}" Margin="10">
+                            <Button
+                                HorizontalAlignment="Right"
+                                Command="{Binding CloseSettingsCommand}"
+                                Style="{StaticResource CleanButton}"
+                                Margin="10"
+                                >
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition  />
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle Grid.Column="0" Width="20" Height="20">
+                                    <Rectangle
+                                        Width="20"
+                                        Height="20"
+                                        >
                                         <Rectangle.OpacityMask>
-                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=ArrowLeft}" />
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:MaterialLight Kind=ArrowLeft}"
+                                                />
                                         </Rectangle.OpacityMask>
                                         <Rectangle.Style>
                                             <Style TargetType="{x:Type Rectangle}">
@@ -658,7 +691,12 @@
                                             </Style>
                                         </Rectangle.Style>
                                     </Rectangle>
-                                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Back}" VerticalAlignment="Center" Margin="10,0,0,0">
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Text="{x:Static localization:Strings.Back}"
+                                        VerticalAlignment="Center"
+                                        Margin="10,0,0,0"
+                                        >
                                         <TextBlock.Style>
                                             <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
                                                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
@@ -672,7 +710,17 @@
                                     </TextBlock>
                                 </Grid>
                             </Button>
-                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Height="48" TextAlignment="Center" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Settings}" FontSize="22" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Margin="10,0" />
+                            <TextBlock
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Height="48"
+                                TextAlignment="Center"
+                                Style="{StaticResource HeaderTextBlock}"
+                                Text="{x:Static localization:Strings.Settings}"
+                                FontSize="22"
+                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                Margin="10,0"
+                                />
                         </Grid>
                     </Border>
                     <ContentControl Grid.Row="1" x:Name="ContentControlSettings" />
