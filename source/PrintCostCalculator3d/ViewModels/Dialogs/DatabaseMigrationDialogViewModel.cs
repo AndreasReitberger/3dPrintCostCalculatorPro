@@ -350,7 +350,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Printer3d printer = printers[i];
                             if (printer?.ManufacturerId == Guid.Empty)
                             {
-                                printer.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == printer?.Manufacturer.Name)?.Id ?? Guid.Empty;
+                                printer.ManufacturerId = _manufacturers.FirstOrDefault(manufacturer => manufacturer.Name == printer?.Manufacturer?.Name)?.Id ?? Guid.Empty;
                             }
                             if(printer?.HourlyMachineRate != null)
                             {
