@@ -1,4 +1,5 @@
-﻿using log4net;
+﻿using AndreasReitberger.Models;
+using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
@@ -106,6 +107,15 @@ namespace PrintCostCalculator3d
                     DatabaseHandler.Instance = new DatabaseHandler(database);
                     if (DatabaseHandler.Instance.IsInitialized)
                     {
+                        try
+                        {
+                            // Try to update the tables if needed
+                            //DatabaseHandler.Instance.UpdateTable(typeof(Calculation3d));
+                        }
+                        catch(Exception exc)
+                        {
+
+                        }
                         logger.Info($"Database successfully initialized: {database}");
                     }
                     // Presets

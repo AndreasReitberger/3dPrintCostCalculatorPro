@@ -3,6 +3,7 @@ using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
 using AndreasReitberger.Models.CalculationAdditions;
 using AndreasReitberger.Models.FileAdditions;
+using AndreasReitberger.Models.WorkstepAdditions;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -3322,6 +3323,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.WorkSteps = SelectedWorkstepsView != null ?
                                 new List<Workstep>(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()) :
                                 new List<Workstep>();
+
+                calculation.WorkStepDurations = calculation.WorkSteps?.Count > 0 ?
+                    new List<WorkstepDuration>(calculation.WorkSteps
+                        ?.Where(ws => ws.CalculationType == CalculationType.PerHour)
+                        ?.Select(ws => new WorkstepDuration() { Duration = ws.Duration, WorkstepId = ws.Id })) :
+                        new List<WorkstepDuration>();
+
                 calculation.CustomAdditions = SelectedCustomAdditions != null && ApplyCustomAdditions ?
                                 new List<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
                                 new List<CustomAddition>();
@@ -5479,6 +5487,18 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
                         .Where(workstepview => Calculation.WorkSteps.Contains(workstepview.Workstep))
                         .ToList());
+                    bool updateWorksteps = false;
+                    foreach(Workstep ws in Worksteps)
+                    {
+                        WorkstepDuration workstepDuration = Calculation.WorkStepDurations?.FirstOrDefault(wsd => wsd.WorkstepId == ws.Id);
+                        if (workstepDuration != null)
+                        {
+                            ws.Duration = workstepDuration.Duration;
+                            updateWorksteps = true;
+                        }
+                    }
+                    if(updateWorksteps)
+                        CreateWorkstepViewInfos();
                     Files = new(Calculation.Files);
 
                     SelectedInfoTab = 0;

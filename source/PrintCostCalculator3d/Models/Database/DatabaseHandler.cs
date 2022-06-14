@@ -264,6 +264,7 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<Material3dAttribute>();
             Database?.CreateTable<Material3dProcedureAttribute>();
             Database?.CreateTable<Material3d>();
+            Database?.CreateTable<WorkstepDuration>();
             Database?.CreateTable<WorkstepCategory>();
             Database?.CreateTable<Workstep>();
             Database?.CreateTable<HourlyMachineRate>();
@@ -284,6 +285,7 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<Printer3dCalculation>();
             Database?.CreateTable<Material3dCalculation>();
             Database?.CreateTable<WorkstepCalculation>();
+            Database?.CreateTable<WorkstepDurationCalculation>();
             Database?.CreateTable<CustomAdditionCalculation>();
 
             Database?.CreateTable<DatabaseSettingsKeyValuePair>();
@@ -304,6 +306,7 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync?.CreateTableAsync<Material3dAttribute>();
             await DatabaseAsync?.CreateTableAsync<Material3dProcedureAttribute>();
             await DatabaseAsync?.CreateTableAsync<Material3d>();
+            await DatabaseAsync?.CreateTableAsync<WorkstepDuration>();
             await DatabaseAsync?.CreateTableAsync<WorkstepCategory>();
             await DatabaseAsync?.CreateTableAsync<Workstep>();
             await DatabaseAsync?.CreateTableAsync<HourlyMachineRate>();
@@ -324,6 +327,7 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync?.CreateTableAsync<Printer3dCalculation>();
             await DatabaseAsync?.CreateTableAsync<Material3dCalculation>();
             await DatabaseAsync?.CreateTableAsync<WorkstepCalculation>();
+            await DatabaseAsync?.CreateTableAsync<WorkstepDurationCalculation>();
             await DatabaseAsync?.CreateTableAsync<CustomAdditionCalculation>();
 
             await DatabaseAsync?.CreateTableAsync<DatabaseSettingsKeyValuePair>();
@@ -349,6 +353,28 @@ namespace PrintCostCalculator3d.Models.Database
         {
             Database?.CreateTables(CreateFlags.None, tables?.ToArray());
         }
+        #endregion
+
+        #region Update
+        /*
+        public void UpdateTable(Type targetType)
+        {
+            TableMapping tm = Database?.GetMapping(targetType);
+            UpdateTable(tm, targetType);
+        }
+        public void UpdateTable(TableMapping mapping, Type targetType)
+        {
+            string table = mapping.ToString();
+            PropertyInfo[] properties = targetType.GetProperties();
+            foreach(PropertyInfo property in properties)
+            {
+                TableMapping.Column column = mapping.FindColumnWithPropertyName(property.Name);
+                if(column == null)
+                {
+                }
+            }
+        }
+        */
         #endregion
 
         #region Delegates
