@@ -243,6 +243,7 @@
                         x:Name="nudAmount"
                         StringFormat="C"
                         HorizontalAlignment="Stretch"
+                        Width="Auto"
                         Margin="5" 
                         ToolTip="{x:Static localization:Strings.TooltipWorkstepPrice}"
                         >
