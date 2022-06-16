@@ -100,12 +100,6 @@
         "Entry"
         {
         "MsmKey" = "8:_0A1EC8375BBBC2E8420A0D9449F758A1"
-        "OwnerKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_0A1EC8375BBBC2E8420A0D9449F758A1"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -460,13 +454,19 @@
         "Entry"
         {
         "MsmKey" = "8:_206FC796D1A47735BB797A9FE743B14E"
-        "OwnerKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
+        "OwnerKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_206FC796D1A47735BB797A9FE743B14E"
-        "OwnerKey" = "8:_C3088E400A11ACB16B339B0CE891011B"
+        "OwnerKey" = "8:_87B0F1286FB124ABF10AA88A9BEE0818"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_206FC796D1A47735BB797A9FE743B14E"
+        "OwnerKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -880,7 +880,7 @@
         "Entry"
         {
         "MsmKey" = "8:_4D728830159B85F141E3618E0C25A383"
-        "OwnerKey" = "8:_C3088E400A11ACB16B339B0CE891011B"
+        "OwnerKey" = "8:_87B0F1286FB124ABF10AA88A9BEE0818"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1174,6 +1174,12 @@
         "Entry"
         {
         "MsmKey" = "8:_670AAF9C75BFFC98334256D09E924D4E"
+        "OwnerKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_670AAF9C75BFFC98334256D09E924D4E"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1283,6 +1289,12 @@
         {
         "MsmKey" = "8:_6DE2C97D100CD4EBABB194FD90178C6D"
         "OwnerKey" = "8:_6C583D17476E8EAA63B5B4FA1A3F846C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_6DE2C97D100CD4EBABB194FD90178C6D"
+        "OwnerKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1420,7 +1432,7 @@
         "Entry"
         {
         "MsmKey" = "8:_7E9AFFBF38060DFF934DD16E06FDE7E5"
-        "OwnerKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
+        "OwnerKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1485,6 +1497,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_8757F9F20CD627705D6CA4485E270C58"
         "OwnerKey" = "8:_B5327B5FD56F08752EDABCCE784634F8"
         "MsmSig" = "8:_UNDEFINED"
@@ -1492,6 +1510,12 @@
         "Entry"
         {
         "MsmKey" = "8:_8757F9F20CD627705D6CA4485E270C58"
+        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_87B0F1286FB124ABF10AA88A9BEE0818"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1517,6 +1541,12 @@
         {
         "MsmKey" = "8:_8A0B123E1FAF4881F77434C834E31624"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8A0B123E1FAF4881F77434C834E31624"
+        "OwnerKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1660,7 +1690,13 @@
         "Entry"
         {
         "MsmKey" = "8:_974AFBC74DAE9B2B28EA347C03E7180F"
-        "OwnerKey" = "8:_C3088E400A11ACB16B339B0CE891011B"
+        "OwnerKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_974AFBC74DAE9B2B28EA347C03E7180F"
+        "OwnerKey" = "8:_87B0F1286FB124ABF10AA88A9BEE0818"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1851,6 +1887,18 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+        "OwnerKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_AA0F0A6BB61157966FE8E4A900E28A4A"
         "OwnerKey" = "8:_8A8942E5CBC612C48157F0BE125A9671"
         "MsmSig" = "8:_UNDEFINED"
@@ -1870,6 +1918,12 @@
         "Entry"
         {
         "MsmKey" = "8:_AA62854057E28045B3AED7634E5731DE"
+        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1882,7 +1936,13 @@
         "Entry"
         {
         "MsmKey" = "8:_AFF66E2ABD1D1DF234D3A2011F22190F"
-        "OwnerKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
+        "OwnerKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_AFF66E2ABD1D1DF234D3A2011F22190F"
+        "OwnerKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2032,6 +2092,12 @@
         "Entry"
         {
         "MsmKey" = "8:_BA6BEECE4065256B35245A265461AD1B"
+        "OwnerKey" = "8:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_BA6BEECE4065256B35245A265461AD1B"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -2139,12 +2205,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_C3088E400A11ACB16B339B0CE891011B"
-        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_C4CD1B1A0017FD8EE0C18CB3F65CF737"
         "OwnerKey" = "8:_8A8942E5CBC612C48157F0BE125A9671"
         "MsmSig" = "8:_UNDEFINED"
@@ -2218,12 +2278,6 @@
         "Entry"
         {
         "MsmKey" = "8:_CC3F118C036EBEE2D97E6F584B141106"
-        "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -2326,7 +2380,7 @@
         "Entry"
         {
         "MsmKey" = "8:_E60157BFE119C4140F4A844D600FA123"
-        "OwnerKey" = "8:_C3088E400A11ACB16B339B0CE891011B"
+        "OwnerKey" = "8:_87B0F1286FB124ABF10AA88A9BEE0818"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2481,6 +2535,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_FC241247F0C6A5518D1C8223A88CBCD4"
+        "OwnerKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
         "MsmSig" = "8:_UNDEFINED"
@@ -2488,7 +2548,13 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_CCE3BF30CD6ECAEB68C02F11644854E4"
+        "OwnerKey" = "8:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_AAA96ADB32B6881031377B32ED0F82CF"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -7865,6 +7931,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:LexOfficeSharpApi, Version=1.0.4.0, Culture=neutral, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_86A8C5400F1698CFB7ADCD2AE3D6CDFC"
+                    {
+                    "Name" = "8:LexOfficeSharpApi.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:LexOfficeSharpApi.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8757F9F20CD627705D6CA4485E270C58"
             {
             "AssemblyRegister" = "3:1"
@@ -7879,6 +7976,37 @@
                     }
                 }
             "SourcePath" = "8:SharpDX.D3DCompiler.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_87B0F1286FB124ABF10AA88A9BEE0818"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:Firebase, Version=4.0.8.0, Culture=neutral, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_87B0F1286FB124ABF10AA88A9BEE0818"
+                    {
+                    "Name" = "8:Firebase.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:Firebase.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
@@ -8826,6 +8954,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:RestSharp, Version=108.0.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_A9E019BA7F4118A9E6C7B0A2B1EB3740"
+                    {
+                    "Name" = "8:RestSharp.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:RestSharp.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AA0F0A6BB61157966FE8E4A900E28A4A"
             {
             "AssemblyRegister" = "3:1"
@@ -8871,6 +9030,37 @@
                     }
                 }
             "SourcePath" = "8:MahApps.Metro.IconPacks.PicolIcons.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AAA96ADB32B6881031377B32ED0F82CF"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:3dPrintCalculatorLibrary, Version=1.1.3.0, Culture=neutral, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_AAA96ADB32B6881031377B32ED0F82CF"
+                    {
+                    "Name" = "8:3dPrintCalculatorLibrary.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:3dPrintCalculatorLibrary.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
@@ -9570,37 +9760,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C3088E400A11ACB16B339B0CE891011B"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Firebase, Version=4.0.8.0, Culture=neutral, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_C3088E400A11ACB16B339B0CE891011B"
-                    {
-                    "Name" = "8:Firebase.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:Firebase.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C4CD1B1A0017FD8EE0C18CB3F65CF737"
             {
             "AssemblyRegister" = "3:1"
@@ -9739,37 +9898,6 @@
                     }
                 }
             "SourcePath" = "8:System.Collections.NonGeneric.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_CCE3BF30CD6ECAEB68C02F11644854E4"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:LexOfficeSharpApi, Version=1.0.4.0, Culture=neutral, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_CCE3BF30CD6ECAEB68C02F11644854E4"
-                    {
-                    "Name" = "8:LexOfficeSharpApi.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:LexOfficeSharpApi.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
@@ -10846,15 +10974,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:3D Print Cost Calculator 2.0"
-        "ProductCode" = "8:{B563CF6A-4899-4882-8B2B-99FB399D45D6}"
-        "PackageCode" = "8:{6A2F2DD2-9576-456C-9B02-50C5CE723759}"
+        "ProductCode" = "8:{1CE95513-8721-43CB-B8F0-CCCB653EB689}"
+        "PackageCode" = "8:{46E2F53B-93EB-4D8B-AC79-205E852A0E26}"
         "UpgradeCode" = "8:{28DCA950-1566-4490-BE03-AF46DACAE70A}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.3.3"
+        "ProductVersion" = "8:1.3.4"
         "Manufacturer" = "8:Andreas Reitberger"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:https://andreas-reitberger.de"
@@ -11490,7 +11618,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_6BC4B8B7BB8A431B9F4E7ABFB4C898A5"
             {
-            "SourcePath" = "8:..\\PrintCostCalculator3d\\obj\\x64\\Release\\3dPrintCostCalculator2.exe"
+            "SourcePath" = "8:..\\PrintCostCalculator3d\\obj\\x64\\Debug\\3dPrintCostCalculator2.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_F0748B9DC97B487C8A421A3220695A0C"
