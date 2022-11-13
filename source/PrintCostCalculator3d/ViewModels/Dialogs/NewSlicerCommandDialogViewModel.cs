@@ -1,5 +1,5 @@
-﻿using AndreasReitberger.Models;
-using AndreasReitberger.Models.SlicerAdditions;
+﻿using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.SlicerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;

@@ -1,9 +1,9 @@
 ﻿using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Interface;
-using AndreasReitberger.Models;
-using AndreasReitberger.Models.MaintenanceAdditions;
-using AndreasReitberger.Models.MaterialAdditions;
-using AndreasReitberger.Models.PrinterAdditions;
+using AndreasReitberger.Print3d.Interface;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.MaintenanceAdditions;
+using AndreasReitberger.Print3d.Models.MaterialAdditions;
+using AndreasReitberger.Print3d.Models.PrinterAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;

@@ -1,9 +1,8 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Print3d.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;

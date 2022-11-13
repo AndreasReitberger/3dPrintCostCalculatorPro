@@ -196,11 +196,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add the attribution line to the exported pdf file? ähnelt.
+        /// </summary>
+        public static string AddAttributionLineToExportedFile {
+            get {
+                return ResourceManager.GetString("AddAttributionLineToExportedFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Add Category ähnelt.
         /// </summary>
         public static string AddCategory {
             get {
                 return ResourceManager.GetString("AddCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add the chart? ähnelt.
+        /// </summary>
+        public static string AddChart {
+            get {
+                return ResourceManager.GetString("AddChart", resourceCulture);
             }
         }
         
@@ -1578,6 +1596,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ChangeAccessToken {
             get {
                 return ResourceManager.GetString("ChangeAccessToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Chart ähnelt.
+        /// </summary>
+        public static string Chart {
+            get {
+                return ResourceManager.GetString("Chart", resourceCulture);
             }
         }
         

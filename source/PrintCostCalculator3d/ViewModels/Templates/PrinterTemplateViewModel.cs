@@ -1,30 +1,16 @@
-﻿using AndreasReitberger.Enums;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.Print3d.Models;
 using MahApps.Metro.Controls.Dialogs;
-using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
-using Newtonsoft.Json;
-using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Database.Settings;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using PrintCostCalculator3d.Views.Printing3d;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace PrintCostCalculator3d.ViewModels.Templates
 {

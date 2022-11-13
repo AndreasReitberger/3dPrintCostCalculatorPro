@@ -226,6 +226,56 @@
                         Margin="0,0,0,10"
                         />
                 </DockPanel>
+
+                <DockPanel
+                    DockPanel.Dock="Top"
+                    >
+                    <!--
+                    <Rectangle
+                        DockPanel.Dock="Right"
+                        ToolTip="{x:Static localization:Strings.WriteDataToTemplateFileNote}" 
+                        Style="{StaticResource HelpImageRectangle}"
+                        Margin="10,5"
+                        >
+                        <Rectangle.Resources>
+                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
+                        </Rectangle.Resources>
+                    </Rectangle>
+                    -->
+                    <mah:ToggleSwitch 
+                        Header="{x:Static localization:Strings.AddChart}" 
+                        OnContent="{x:Static localization:Strings.On}" 
+                        OffContent="{x:Static localization:Strings.Off}" 
+                        IsOn="{Binding AddChart}"
+                        Margin="0,0,0,10"
+                        />
+                </DockPanel>
+                
+                <!-- Attribution -->
+                <DockPanel
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsLicenseValid}"
+                    >
+                    <!--
+                    <Rectangle
+                        DockPanel.Dock="Right"
+                        ToolTip="{x:Static localization:Strings.WriteDataToTemplateFileNote}" 
+                        Style="{StaticResource HelpImageRectangle}"
+                        Margin="10,5"
+                        >
+                        <Rectangle.Resources>
+                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource WarnToolTip}" />
+                        </Rectangle.Resources>
+                    </Rectangle>
+                    -->
+                    <mah:ToggleSwitch 
+                        Header="{x:Static localization:Strings.AddAttributionLineToExportedFile}" 
+                        OnContent="{x:Static localization:Strings.On}" 
+                        OffContent="{x:Static localization:Strings.Off}" 
+                        IsOn="{Binding AddAttributionLineToExportedFile}"
+                        Margin="0,0,0,10"
+                        />
+                </DockPanel>
             </DockPanel>
         </ScrollViewer>
     </Grid>

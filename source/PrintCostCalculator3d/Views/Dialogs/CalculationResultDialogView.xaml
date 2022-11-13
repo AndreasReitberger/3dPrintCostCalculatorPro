@@ -55,6 +55,7 @@
 
                     <!-- Chart -->
                     <charts:SfChart
+                        x:Name="costbreakdownChart"
                         AreaBorderThickness="0"
                         MaxHeight="300"
                         Palette="Metro"

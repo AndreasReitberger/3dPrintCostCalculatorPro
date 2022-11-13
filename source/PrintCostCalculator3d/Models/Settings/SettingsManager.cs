@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Models;
+using AndreasReitberger.Print3d.Models;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
@@ -323,7 +324,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             Current.Slicer_Slicers = new(Current.Slicers.Select(slicer => new Slicer3d()
                             {
                                 Id = slicer.Id,
-                                SlicerName = (AndreasReitberger.Enums.Slicer)Enum.Parse(typeof(AndreasReitberger.Enums.Slicer), slicer.SlicerName.ToString()),
+                                SlicerName = (AndreasReitberger.Print3d.Enums.Slicer)Enum.Parse(typeof(AndreasReitberger.Print3d.Enums.Slicer), slicer.SlicerName.ToString()),
                                 DownloadUri = slicer.DownloadUri,
                                 InstallationPath = slicer.InstallationPath,                              
                             }));

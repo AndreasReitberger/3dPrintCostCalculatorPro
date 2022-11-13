@@ -11,7 +11,7 @@
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
     xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
-    xmlns:enu="clr-namespace:AndreasReitberger.Models.CalculationAdditions;assembly=3dPrintCalculatorLibrary"
+    xmlns:enu="clr-namespace:AndreasReitberger.Print3d.Models.CalculationAdditions;assembly=3dPrintCalculatorLibrary"
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
     xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
     dialogs:DialogParticipation.Register="{Binding}"

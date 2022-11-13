@@ -1,4 +1,7 @@
-﻿using System.Windows.Controls;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.ViewModels;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using System.Windows.Controls;
 
 namespace PrintCostCalculator3d.Views.Dialogs
 {
@@ -10,6 +13,19 @@ namespace PrintCostCalculator3d.Views.Dialogs
         public CalculationResultDialogView()
         {
             InitializeComponent();
+            //UpdateRefrences();
+        }
+
+        void UpdateRefrences()
+        {
+            try
+            {
+                ((CalculationResultsDialogViewModel)DataContext).chart = this.costbreakdownChart;
+            }
+            catch
+            {
+            
+            }
         }
     }
 }

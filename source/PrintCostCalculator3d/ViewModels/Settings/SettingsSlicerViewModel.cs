@@ -1,5 +1,5 @@
-﻿using AndreasReitberger.Models;
-using AndreasReitberger.Models.SlicerAdditions;
+﻿using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.SlicerAdditions;
 using IWshRuntimeLibrary;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
