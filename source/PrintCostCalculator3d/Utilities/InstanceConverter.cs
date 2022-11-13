@@ -1,10 +1,10 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Enums;
-using AndreasReitberger.Models;
-using AndreasReitberger.Models.CalculationAdditions;
-using AndreasReitberger.Models.CustomerAdditions;
-using AndreasReitberger.Models.MaterialAdditions;
-using AndreasReitberger.Models.PrinterAdditions;
+using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.CalculationAdditions;
+using AndreasReitberger.Print3d.Models.CustomerAdditions;
+using AndreasReitberger.Print3d.Models.MaterialAdditions;
+using AndreasReitberger.Print3d.Models.PrinterAdditions;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;

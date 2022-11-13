@@ -1,6 +1,8 @@
 ﻿using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
-using AndreasReitberger.Utilities;
+using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Utilities;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Utilities;

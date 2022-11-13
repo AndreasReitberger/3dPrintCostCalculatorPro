@@ -1,14 +1,11 @@
-﻿using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Models;
-using AndreasReitberger.Models.CustomerAdditions;
-using LexOfficeSharpApi;
+﻿using AndreasReitberger.API.LexOffice;
+using AndreasReitberger.Core.Utilities;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Database.Settings;
 using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
@@ -220,13 +217,13 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 try
                                 {
-                                    LexOfficeSharpApiHandler handler = new(SecureStringHelper.ConvertToSecureString(LexOfficeToken));
+                                    LexOfficeClient handler = new(SecureStringHelper.ConvertToSecureString(LexOfficeToken));
                                     ObservableCollection<LexContact> customers = await handler.GetContactsAsync(LexContactType.Customer);
                                     List<Customer3d> parsedCustomers =
                                         customers?.Select(customer => new Customer3d()
                                         {
                                             Id = customer.Id,
-                                            Handler = LexOfficeSharpApiHandler.HandlerName,
+                                            Handler = LexOfficeClient.HandlerName,
                                             IsCompany = customer.Company != null,
                                             Name = customer.Company != null ? customer.Company.Name : customer.Person.FirstName,
                                             LastName = customer.Person != null ? customer.Person.LastName : "",

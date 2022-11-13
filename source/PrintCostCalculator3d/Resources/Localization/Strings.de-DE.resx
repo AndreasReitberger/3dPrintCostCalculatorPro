@@ -5445,4 +5445,16 @@
     <value>Max. Logobreite:</value>
     <comment>v1.3.0</comment>
   </data>
+  <data name="AddAttributionLineToExportedFile" xml:space="preserve">
+    <value>Die Namensnennungszeile zur exportierten PDF-Datei hinzufügen?</value>
+    <comment>v1.3.5</comment>
+  </data>
+  <data name="AddChart" xml:space="preserve">
+    <value>Diagramm hinzufügen?</value>
+    <comment>v1.3.5</comment>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Diagramm</value>
+    <comment>v1.3.5</comment>
+  </data>
 </root>

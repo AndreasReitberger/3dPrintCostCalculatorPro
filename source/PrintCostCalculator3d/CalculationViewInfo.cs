@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AndreasReitberger.Print3d.Models;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using AndreasReitberger.Models;
-using PrintCostCalculator3d.Models._3dprinting;
 
 namespace PrintCostCalculator3d
 {

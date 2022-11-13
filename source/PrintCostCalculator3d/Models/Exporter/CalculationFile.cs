@@ -1,6 +1,5 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Print3d.Models;
 using log4net;
-using PrintCostCalculator3d.Models._3dprinting;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
 using System.IO;

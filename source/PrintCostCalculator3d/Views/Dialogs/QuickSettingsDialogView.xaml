@@ -291,6 +291,38 @@
                                     VerticalAlignment="Center"
                                     />
                             </DockPanel>
+                                                   
+                            <DockPanel>
+                                <mah:ToggleSwitch 
+                                    DockPanel.Dock="Right"
+                                    OnContent="{x:Static localization:Strings.On}"
+                                    OffContent="{x:Static localization:Strings.Off}"
+                                    IsOn="{Binding AddChart}"
+                                    Margin="10,4"
+                                    />
+                                <TextBlock 
+                                    Text="{x:Static localization:Strings.AddChart}"
+                                    Style="{StaticResource DefaultTextBlock}"
+                                    VerticalAlignment="Center"
+                                    />
+                            </DockPanel>
+                            
+                            <DockPanel
+                                IsEnabled="{Binding IsLicenseValid}"
+                                >
+                                <mah:ToggleSwitch 
+                                    DockPanel.Dock="Right"
+                                    OnContent="{x:Static localization:Strings.On}"
+                                    OffContent="{x:Static localization:Strings.Off}"
+                                    IsOn="{Binding AddAttributionLineToExportedFile}"
+                                    Margin="10,4"
+                                    />
+                                <TextBlock 
+                                    Text="{x:Static localization:Strings.AddAttributionLineToExportedFile}"
+                                    Style="{StaticResource DefaultTextBlock}"
+                                    VerticalAlignment="Center"
+                                    />
+                            </DockPanel>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>

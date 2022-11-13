@@ -1,11 +1,6 @@
-﻿using AndreasReitberger.Enums;
-using AndreasReitberger.Models;
-using PrintCostCalculator3d.Models._3dprinting;
+﻿using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 

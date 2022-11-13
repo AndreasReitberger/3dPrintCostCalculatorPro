@@ -16,6 +16,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         public bool AddDate { get; set; }
         public bool AddDetailedCostBreakdown { get; set; }
         public bool AddFileList { get; set; }
+        public bool AddChart { get; set; }
+        public bool AddAttribution { get; set; } = true;
 
         #region CompanyInfo
         public string CompanyName { get; set; }
@@ -32,9 +34,10 @@ namespace PrintCostCalculator3d.Models.Exporter
         #endregion
 
         #region DateTime
+        public DateTime Date { get; set; }
 
         #endregion
-        public DateTime Date { get; set; }
+
         #endregion
     }
 }

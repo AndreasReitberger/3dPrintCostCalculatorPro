@@ -1,5 +1,5 @@
-﻿using AndreasReitberger.Models;
-using AndreasReitberger.Models.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.MaterialAdditions;
 using SQLiteNetExtensionsAsync.Extensions;
 using System;
 using System.Collections.Generic;

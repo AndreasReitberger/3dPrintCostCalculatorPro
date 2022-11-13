@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AndreasReitberger.Enums;
-using AndreasReitberger.Models.MaterialAdditions;
-using PrintCostCalculator3d.Models;
+﻿using AndreasReitberger.Print3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
+using System.Collections.Generic;
 
 namespace PrintCostCalculator3d
 {

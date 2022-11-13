@@ -1,11 +1,8 @@
-﻿using AndreasReitberger.Enums;
+﻿using AndreasReitberger.Print3d.Enums;
 using MahApps.Metro.Controls.Dialogs;
-using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Database.Settings;
 using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;

@@ -1,9 +1,11 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Enums;
 using AndreasReitberger.Models;
-using AndreasReitberger.Models.CalculationAdditions;
-using AndreasReitberger.Models.FileAdditions;
-using AndreasReitberger.Models.WorkstepAdditions;
+using AndreasReitberger.Print3d;
+using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.CalculationAdditions;
+using AndreasReitberger.Print3d.Models.FileAdditions;
+using AndreasReitberger.Print3d.Models.WorkstepAdditions;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -3721,6 +3723,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = calcResultViewModel
                 };
+                calcResultViewModel.chart = (_dialog.Content as CalculationResultDialogView)?.costbreakdownChart;
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)

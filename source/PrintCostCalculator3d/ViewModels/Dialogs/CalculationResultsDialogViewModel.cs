@@ -1,6 +1,6 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
-using AndreasReitberger.Utilities;
+﻿using AndreasReitberger.Print3d;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Utilities;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
@@ -13,14 +13,17 @@ using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
+using Syncfusion.UI.Xaml.Charts;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Media.Imaging;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -29,6 +32,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
+        #endregion
+
+        #region Fields
+        public SfChart chart;
         #endregion
 
         #region Properties
@@ -588,6 +595,40 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+
+        bool _addAttributionLineToExportedFile = true;
+        public bool AddAttributionLineToExportedFile
+        {
+            get => _addAttributionLineToExportedFile;
+            set
+            {
+                if (_addAttributionLineToExportedFile == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
+                }
+                _addAttributionLineToExportedFile = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addChart = false;
+        public bool AddChart
+        {
+            get => _addChart;
+            set
+            {
+                if (_addChart == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
+                }
+                _addChart = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #region Chart
@@ -740,6 +781,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Exporter_AddDate,
                         ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown,
                         ApplicationSettingsKey.Exporter_AddFileList,
+                        ApplicationSettingsKey.Exporter_AddAttributionLine,
+                        ApplicationSettingsKey.Exporter_AddChart,
 
                         ApplicationSettingsKey.Company_Name,
                         ApplicationSettingsKey.Company_Address,
@@ -773,6 +816,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             AddDate = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDate, false);
                             AddDetailedCostBreakdown = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, true);
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
+                            AddAttributionLineToExportedFile = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddAttributionLine, true);
+                            AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
 
                             CompanyName = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Name);
                             CompanyAddress = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Address);
@@ -880,6 +925,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 AddDate = AddDate,
                                 AddDetailedCostBreakdown = AddDetailedCostBreakdown,
                                 AddFileList = AddFileList,
+                                AddChart = AddChart,
+                                AddAttribution = AddAttributionLineToExportedFile,
 
                                 CompanyName = CompanyName,
                                 CompanyAddress = CompanyAddress,
@@ -894,7 +941,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                                 Date = Date,
                             };
-                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings);
+                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart);
                             break;
                         case "Excel":
                             filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);

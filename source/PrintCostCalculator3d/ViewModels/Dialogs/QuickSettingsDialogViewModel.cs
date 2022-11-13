@@ -334,6 +334,40 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+
+        bool _addAttributionLineToExportedFile = true;
+        public bool AddAttributionLineToExportedFile
+        {
+            get => _addAttributionLineToExportedFile;
+            set
+            {
+                if (_addAttributionLineToExportedFile == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
+                }
+                _addAttributionLineToExportedFile = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addChart = false;
+        public bool AddChart
+        {
+            get => _addChart;
+            set
+            {
+                if (_addChart == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
+                }
+                _addChart = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #endregion
@@ -398,6 +432,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Exporter_AddDate,
                         ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown,
                         ApplicationSettingsKey.Exporter_AddFileList,
+                        ApplicationSettingsKey.Exporter_AddAttributionLine,
+                        ApplicationSettingsKey.Exporter_AddChart,
 
                     });
 
@@ -425,6 +461,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             AddDate = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDate, false);
                             AddDetailedCostBreakdown = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, true);
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
+                            AddAttributionLineToExportedFile = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddAttributionLine, true);
+                            AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(QuickSettingsDialogViewModel));
@@ -453,7 +491,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public ICommand CancelCommand { get; }
         #endregion
-
 
         #region Lifecycle
         public async Task OnViewVisibleAsync()

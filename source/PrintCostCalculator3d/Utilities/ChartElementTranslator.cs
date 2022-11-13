@@ -1,5 +1,5 @@
-﻿using AndreasReitberger.Enums;
-using AndreasReitberger.Utilities;
+﻿using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Utilities;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
 using System.Collections.ObjectModel;

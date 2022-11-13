@@ -84,6 +84,8 @@
         Exporter_AddDate,
         Exporter_AddDetailedCostBreakdown,
         Exporter_AddFileList,
+        Exporter_AddAttributionLine,
+        Exporter_AddChart,
         #endregion
 
         #region Exporter Excel

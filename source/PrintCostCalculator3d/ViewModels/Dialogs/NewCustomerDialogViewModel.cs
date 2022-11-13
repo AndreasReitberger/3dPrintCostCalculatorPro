@@ -1,5 +1,5 @@
-﻿using AndreasReitberger.Models;
-using AndreasReitberger.Models.CustomerAdditions;
+﻿using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Models.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;

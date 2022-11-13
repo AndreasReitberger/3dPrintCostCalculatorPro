@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
-using AndreasReitberger.Enums;
-using AndreasReitberger.Models;
+using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.Print3d.Models;
 
 namespace PrintCostCalculator3d
 {

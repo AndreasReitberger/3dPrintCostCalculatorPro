@@ -1,6 +1,6 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
-using AndreasReitberger.Utilities;
+﻿using AndreasReitberger.Print3d;
+using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
@@ -8,14 +8,13 @@ using PrintCostCalculator3d.Utilities;
 using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Grid;
+using Syncfusion.UI.Xaml.Charts;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
 {
@@ -26,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         #endregion
 
         #region Methods
-        public static void ExportToPdf(Calculation3d calculation, string target, CalculationExporterSettings settings)
+        public static void ExportToPdf(Calculation3d calculation, string target, CalculationExporterSettings settings, SfChart chart) // Stream chartStream = null)
         {
             PdfDocument document = new();
             PdfPage page = document.Pages.Add();
@@ -316,22 +315,39 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Diagram
-            /*
-            if (AddDiagram)
+            /* */
+            if (settings.AddChart && chart != null)
             {
-                float chartHeight = 200;
-                float chartWidth = 200 / (float)Chart.Height * (float)Chart.Width;
+                string chartString = Strings.Chart;
+                SizeF chartStringSize = fontBodyBold.MeasureString(chartString);
 
-                Stream chartStream = await Chart.GetStreamAsync();
-                graphics.DrawImage(PdfImage.FromStream(chartStream), (totalWidth - chartWidth) / 2 - leftMargin, currentY += 64,
-                    chartWidth, chartHeight);
+                //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
+                graphics.DrawString(chartString, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - chartStringSize.Width * 2) / 2) - leftMargin,
+                    currentY += 24 + chartStringSize.Height, chartStringSize.Width, chartStringSize.Height), new PdfStringFormat()
+                    {
+                        Alignment = PdfTextAlignment.Justify,
+                    });
+
+                float chartHeight = 200;
+                float chartWidth = 200 / (float)chart.ActualHeight * (float)chart.ActualWidth;
+                if(chartWidth == float.NaN)
+                {
+                    chartWidth = 260;
+                }
+
+                using (Stream chartStream = new MemoryStream())
+                {
+                    chart.Save(chartStream, new PngBitmapEncoder());
+                    graphics.DrawImage(PdfImage.FromStream(chartStream), (totalWidth - chartWidth) / 2 - leftMargin *2, currentY, // += 32,
+                        chartWidth, chartHeight);
+                }
                 currentY += chartHeight;
             }
             else
             {
                 currentY += 36;
             }
-            */
+           
 
             // Detail table 
             if (settings.AddDetailedCostBreakdown)
@@ -481,7 +497,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Watermark
-            if (currentY < totalHeight - 92)
+            if (currentY < totalHeight - 92 && settings.AddAttribution)
             {
                 string watermarkString = "Created with the 3D Print Cost Calculator App";
                 SizeF watermarkStringSize = fontBody.MeasureString(watermarkString);
@@ -490,7 +506,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             FileInfo info = new(target);
-
             string fileName = $"{Strings.CalculationReport}_{calculation.Name}.pdf";
             document.Save(target);
             document.Close(true);

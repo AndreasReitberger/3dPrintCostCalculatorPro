@@ -1,10 +1,10 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Enums;
+using AndreasReitberger.Print3d.Enums;
 using AndreasReitberger.Models;
-using AndreasReitberger.Models.CalculationAdditions;
-using AndreasReitberger.Models.MaterialAdditions;
-using AndreasReitberger.Models.SlicerAdditions;
-using AndreasReitberger.Models.WorkstepAdditions;
+using AndreasReitberger.Print3d.Models.CalculationAdditions;
+using AndreasReitberger.Print3d.Models.MaterialAdditions;
+using AndreasReitberger.Print3d.Models.SlicerAdditions;
+using AndreasReitberger.Print3d.Models.WorkstepAdditions;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Database;
@@ -17,6 +17,7 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
+using AndreasReitberger.Print3d.Models;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
