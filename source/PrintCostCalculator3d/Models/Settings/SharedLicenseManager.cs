@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Management;
@@ -307,9 +308,39 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
-                    Licenses.Add(license);
-                    Save();
-                    logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
+                    try
+                    {
+#if DEBUG
+                        logger.InfoFormat(
+                            Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                            license.ID,
+                            $"Started to add new license to the applicaiton."
+                            );
+#endif
+                        Licenses.Add(license);
+                        Save();
+#if DEBUG
+                        logger.InfoFormat(
+                            Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                            license.ID,
+                            $"License added successfully to the applicaiton."
+                            );
+#else
+                        logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
+#endif
+                    }
+                    catch (Exception exc)
+                    {
+#if DEBUG
+                        logger.InfoFormat(
+                            Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                            license.ID,
+                            $"Exception while saving license: {exc.Message}"
+                            );
+#else
+                        logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+#endif
+                    }
                 });
             }
             catch (Exception exc)
@@ -412,7 +443,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return PurchaseCode.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
         }
 
-        public async Task<Tuple<bool, string>> StatusLicenseEnvatoAsync(LicenseInfo License)
+        public async Task<Tuple<bool, string>> StatusLicenseEnvatoAsync(LicenseInfo license)
         {
             /*
             UriBuilder builder = new(GlobalStaticConfiguration.AuthorSalesEnpointUri);
@@ -426,8 +457,25 @@ namespace PrintCostCalculator3d.Models.Settings
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.AuthorSalesEnpointUri);
-                string command = QueryString(builder, SecureStringHelper.ConvertToString(License.License), true);
+                string command = QueryString(builder, SecureStringHelper.ConvertToString(license.License), true);
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Query license state from Envato: uri = '{builder.Uri}', command = '{command}'."
+                    );
+#endif
+
                 string jsonResult = await BaseEnvatoRestApiCallAsync(command, Method.Get, new(10000));
+
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"JSON result received from Envato verification: json = '{jsonResult}'."
+                    );
+#endif
+
                 VerifyPurchaseCodeRespone result = JsonConvert.DeserializeObject<VerifyPurchaseCodeRespone>(jsonResult);
 
                 //GET DATA FROM PURCHASE CODE
@@ -441,10 +489,18 @@ namespace PrintCostCalculator3d.Models.Settings
                 VerifyPurchaseCodeRespone ar = (VerifyPurchaseCodeRespone)js.ReadObject(ms);
                 */
 
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Verification result received from Envato: => {result}"
+                    );
+#endif
+
                 //CHECK IF TE ITEM ID IS THE SAME AS SET FOR THIS TOOL
                 if (result?.Item?.Id == GlobalStaticConfiguration.ItemId)
                 {
-                    License.IsLicenseActive = true;
+                    license.IsLicenseActive = true;
                     //resultMessage = "License is valid!";
                     return new(true, "License is valid!");
                 }
@@ -455,37 +511,85 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Failed to verify license from Envato."
+                    );
+#else
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+#endif
                 return new(false, exc.Message);
             }
         }
 
-        public async Task<Tuple<bool, string>> ActivateLicenseWooSlAsync(LicenseInfo lic)
+        public async Task<Tuple<bool, string>> ActivateLicenseWooSlAsync(LicenseInfo license)
         {
-            if (!VerifyLicenseFormat(SecureStringHelper.ConvertToString(lic.License)))
+            if (!VerifyLicenseFormat(SecureStringHelper.ConvertToString(license.License)))
             {
-                throw new Exception("The license key format of \"" + SecureStringHelper.ConvertToString(lic.License) + "\" is invalid!");
+                throw new Exception("The license key format of \"" + SecureStringHelper.ConvertToString(license.License) + "\" is invalid!");
             }
-            ActivationResponseWooSl[] ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.Activate, lic);
+
+#if DEBUG
+            logger.InfoFormat(
+                Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                license.ID,
+                $"Start to activate license with the license server '{GlobalStaticConfiguration.LicenseUri}'."
+                );
+#endif
+
+            ActivationResponseWooSl[] ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.Activate, license);
             try
             {
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Response received from license server: {ar}"
+                    );
+#endif
                 if (ar == null)
                 {
+#if DEBUG
+                    logger.InfoFormat(
+                        Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                        license.ID,
+                        $"License server response was null, meaining no internet connection was avilable."
+                        );
+#endif
                     return new(false, "No internet connection available...");
-                }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s100" || ar[0].ErrorCode == "s101"))
-                {
-                    //license is activated.
-                    return new(true, ar[0].ErrorMessage);
                 }
                 else
                 {
-                    //could not activate the license.
-                    return new(false, ar[0].ErrorMessage);
+#if DEBUG
+                    logger.InfoFormat(
+                        Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                        license.ID,
+                        $"License server response was valid: result = '{ar[0].Status}' / message = '{ar[0].ErrorMessage}'"
+                        );
+#endif
+                    if (ar[0].Status == "success" && (ar[0].ErrorCode == "s100" || ar[0].ErrorCode == "s101"))
+                    {
+                        //license is activated.
+                        return new(true, ar[0].ErrorMessage);
+                    }
+                    else
+                    {
+                        //could not activate the license.
+                        return new(false, ar[0].ErrorMessage);
+                    }
                 }
             }
             catch (Exception ex)
             {
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Exception while activating the license: {ex.Message}."
+                    );
+#endif
                 return new(false, ex.Message);
             }
 
@@ -709,7 +813,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
         }
-        #endregion
+#endregion
 
         #region Private
         async Task<string> BaseRestApiCallAsync(string command, Method method = Method.Get, CancellationTokenSource cts = default)
@@ -790,13 +894,31 @@ namespace PrintCostCalculator3d.Models.Settings
             else
                 return builder.ToString();
         }
-        async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo lic)
+        async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
-                string command = QueryStringWooCommerceSl(builder, action, lic, "", true);
+                string command = QueryStringWooCommerceSl(builder, action, license, "", true);
+
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"WooCommerce: Query action = '{action.Value}', uri = '{builder.Uri}', command = '{command}' ."
+                    );
+#endif
+
                 string jsonResult = await BaseRestApiCallAsync(command, Method.Get, new(10000));
+
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"WooCommerce: Json result received: json = {jsonResult}."
+                    );
+#endif
+
                 ActivationResponseWooSl[] result = JsonConvert.DeserializeObject<ActivationResponseWooSl[]>(jsonResult);
                 return result;
                 /*
@@ -813,7 +935,15 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
+#if DEBUG
+                logger.InfoFormat(
+                    Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
+                    license.ID,
+                    $"Exception while quering WooCommerce: {exc.Message}."
+                    );
+#else
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+#endif
                 return null;
             }
         }
@@ -822,7 +952,7 @@ namespace PrintCostCalculator3d.Models.Settings
         /// </summary>
         /// <param name="action">The action.</param>
         /// <returns></returns>
-        async Task<CodeVersionResponseWooSl[]> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo lic = null)
+        async Task<CodeVersionResponseWooSl[]> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license = null)
         {
             /*
             UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
@@ -833,7 +963,7 @@ namespace PrintCostCalculator3d.Models.Settings
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
-                string command = QueryStringWooCommerceSl(builder, action, lic, "", true);
+                string command = QueryStringWooCommerceSl(builder, action, license, "", true);
                 string jsonResult = await BaseRestApiCallAsync(command, Method.Get, new(10000));
                 //CodeVersionResponseWooSl resultTest = JsonConvert.DeserializeObject<CodeVersionResponseWooSl>(jsonResult);
                 CodeVersionResponseWooSl[] result = JsonConvert.DeserializeObject<CodeVersionResponseWooSl[]>(jsonResult);
@@ -913,6 +1043,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
-        #endregion
+#endregion
     }
 }
