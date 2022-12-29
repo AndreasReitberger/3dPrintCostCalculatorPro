@@ -232,27 +232,31 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             currentY += 24;
 
-            PdfGridStyle gridStyle = new();
-            gridStyle.BorderOverlapStyle = PdfBorderOverlapStyle.Overlap;
-            gridStyle.CellPadding = new PdfPaddings();
-            gridStyle.CellSpacing = 0;
-            gridStyle.Font = fontTableContent;
-
-            PdfGridRowStyle headerStyle = new();
-            headerStyle.BackgroundBrush = PdfBrushes.DarkGray;
-            headerStyle.TextBrush = PdfBrushes.White;
-            headerStyle.Font = fontTableHeader;
-
-            PdfGridRowStyle rowStyle = new();
-            rowStyle.BackgroundBrush = PdfBrushes.White; //new PdfBrush( (Color)retVal;
-            rowStyle.TextBrush = PdfBrushes.Black;
-            rowStyle.Font = fontTableContent;
-
-
-            PdfGridRowStyle rowStyleAlternate = new();
-            rowStyleAlternate.BackgroundBrush = PdfBrushes.LightGray;
-            rowStyleAlternate.TextBrush = PdfBrushes.Black;
-            rowStyleAlternate.Font = fontTableContent;
+            PdfGridStyle gridStyle = new()
+            {
+                BorderOverlapStyle = PdfBorderOverlapStyle.Overlap,
+                CellPadding = new PdfPaddings(),
+                CellSpacing = 0,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle headerStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.DarkGray,
+                TextBrush = PdfBrushes.White,
+                Font = fontTableHeader
+            };
+            PdfGridRowStyle rowStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.White, //new PdfBrush( (Color)retVal;
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle rowStyleAlternate = new()
+            {
+                BackgroundBrush = PdfBrushes.LightGray,
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
 
             // Total table 
             if (true)
@@ -268,9 +272,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     });
 
                 // Total Table
-                PdfGrid pdfGrid = new();
-                pdfGrid.Style = gridStyle;
-
+                PdfGrid pdfGrid = new()
+                {
+                    Style = gridStyle
+                };
                 pdfGrid.Columns.Add(4);
 
                 _ = pdfGrid.Headers.Add(1);
@@ -348,7 +353,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 currentY += 36;
             }
            
-
             // Detail table 
             if (settings.AddDetailedCostBreakdown)
             {
@@ -362,8 +366,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         Alignment = PdfTextAlignment.Justify,
                     });
                 // Create table
-                PdfGrid pdfGridDetails = new();
-                pdfGridDetails.Style = gridStyle;
+                PdfGrid pdfGridDetails = new()
+                {
+                    Style = gridStyle
+                };
                 // Prepare header
                 pdfGridDetails.Columns.Add(2);
                 _ = pdfGridDetails.Headers.Add(1);
@@ -432,8 +438,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         Alignment = PdfTextAlignment.Justify,
                     });
                 // Crate table
-                PdfGrid pdfGridFiles = new();
-                pdfGridFiles.Style = gridStyle;
+                PdfGrid pdfGridFiles = new()
+                {
+                    Style = gridStyle
+                };
                 // Prepare header
                 pdfGridFiles.Columns.Add(4);
                 _ = pdfGridFiles.Headers.Add(1);
@@ -510,6 +518,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             document.Save(target);
             document.Close(true);
         }
+      
         static float CalculateGridHeight(PdfGrid pdfGrid)
         {
             //Create a new document.
