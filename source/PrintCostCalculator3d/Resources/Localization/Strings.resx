@@ -6536,4 +6536,8 @@
     <value>Chart</value>
     <comment>v1.3.5</comment>
   </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>License Manager: License = '{0}' / Domain = '{1}' =&gt; Message: {2}</value>
+    <comment>v1.3.7-beta</comment>
+  </data>
 </root>

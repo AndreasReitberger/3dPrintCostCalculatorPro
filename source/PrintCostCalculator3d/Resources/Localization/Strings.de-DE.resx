@@ -5457,4 +5457,8 @@
     <value>Diagramm</value>
     <comment>v1.3.5</comment>
   </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Lizenz-Manager: Lizenz = '{0}' / Domäne = '{1}' =&gt; Nachricht {2}</value>
+    <comment>v1.3.7-beta</comment>
+  </data>
 </root>
