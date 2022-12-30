@@ -5457,4 +5457,8 @@
     <value>Diagramm</value>
     <comment>v1.3.5</comment>
   </data>
+  <data name="CustomerPdfFile" xml:space="preserve">
+    <value>PDF (Kunde)</value>
+    <comment>v1.3.7</comment>
+  </data>
 </root>

@@ -1285,6 +1285,43 @@
                             </Rectangle>
                         </MenuItem.Icon>
                     </MenuItem>
+                    <MenuItem
+                        Header="{x:Static localization:Strings.CustomerPdfFile}" 
+                        Command="{Binding SaveCalculationCommand}" 
+                        CommandParameter="PdfCustomer"
+                        IsEnabled="{Binding IsLicenseValid}"
+                        >
+                        <MenuItem.Icon>
+                            <Rectangle>
+                                <Rectangle.Style>
+                                    <Style TargetType="Rectangle" BasedOn="{StaticResource ContextMenuButtonIconRectangle}">
+                                        <Setter Property="OpacityMask">
+                                            <Setter.Value>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:FileIcons Kind=AdobeAcrobat}"
+                                                    />
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding IsLicenseValid}"
+                                                Value="False">
+                                                <Setter Property="OpacityMask">
+                                                    <Setter.Value>
+                                                        <VisualBrush
+                                                            Stretch="Uniform"
+                                                            Visual="{iconPacks:Material Kind=LockOutline}"
+                                                            />
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Rectangle.Style>
+                            </Rectangle>
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <Separator />
                     <MenuItem
                         Header="{x:Static localization:Strings.ExporterSettings}" 

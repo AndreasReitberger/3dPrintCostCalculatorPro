@@ -914,6 +914,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, SelectedCalculation?.Name);
                             CalculationExporterSettings settings = new()
                             {
+                                Type = PdfExportType.Default,
                                 AddCompanyInfo = AddCompanyInfo,
                                 AddLogo = AddLogo,
                                 AddVatId = AddVatId,
@@ -942,6 +943,40 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 Date = Date,
                             };
                             PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart);
+                            break;
+                        case "PdfCustomer":
+                            filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, SelectedCalculation?.Name);
+                            CalculationExporterSettings settingsCustomer = new()
+                            {
+                                Type = PdfExportType.Customer,
+                                AddCompanyInfo = AddCompanyInfo,
+                                AddLogo = AddLogo,
+                                AddVatId = AddVatId,
+                                AddPhoneNumber = AddPhoneNumber,
+                                AddFaxNumber = AddFaxNumber,
+                                AddEmail = AddEmail,
+                                AddWebsite = AddWebsite,
+                                AddCustomer = AddCustomer,
+                                AddDate = AddDate,
+                                AddDetailedCostBreakdown = AddDetailedCostBreakdown,
+                                AddFileList = AddFileList,
+                                AddChart = AddChart,
+                                AddAttribution = AddAttributionLineToExportedFile,
+
+                                CompanyName = CompanyName,
+                                CompanyAddress = CompanyAddress,
+                                CompanyZip = CompanyZipCode,
+                                CompanyCity = CompanyCity,
+                                CompanyFax = CompanyFaxNumber,
+                                CompanyPhone = CompanyPhoneNumber,
+                                CompanyMail = CompanyEmail,
+                                CompanyWebsite = CompanyWebsite,
+                                Logo = CompanyLogo,
+                                LogoWidth = CompanyLogoWidth,
+
+                                Date = Date,
+                            };
+                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart);
                             break;
                         case "Excel":
                             filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
