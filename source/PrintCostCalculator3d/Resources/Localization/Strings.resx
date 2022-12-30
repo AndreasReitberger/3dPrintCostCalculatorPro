@@ -6539,5 +6539,8 @@
   <data name="CustomerPdfFile" xml:space="preserve">
     <value>PDF (Customer)</value>
     <comment>v1.3.7</comment>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>License Manager: License = '{0}' / Domain = '{1}' =&gt; Message: {2}</value>
+    <comment>v1.3.7-beta</comment>
   </data>
 </root>

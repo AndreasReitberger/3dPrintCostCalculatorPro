@@ -4975,7 +4975,16 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The last license check was valid, no license check performed: Last check on {0}.
+        ///   Sucht eine lokalisierte Zeichenfolge, die License Manager: License = &apos;{0}&apos; / Domain = &apos;{1}&apos; =&gt; Message: {2} ähnelt.
+        /// </summary>
+        public static string EventLicenseDiagnosticsFormated {
+            get {
+                return ResourceManager.GetString("EventLicenseDiagnosticsFormated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The last license check was valid, no license check performed: Last check on {0} ähnelt.
         /// </summary>
         public static string EventLicenseLastCheckValidFormated {
             get {

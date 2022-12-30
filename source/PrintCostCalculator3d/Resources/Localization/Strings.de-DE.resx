@@ -5460,5 +5460,8 @@
   <data name="CustomerPdfFile" xml:space="preserve">
     <value>PDF (Kunde)</value>
     <comment>v1.3.7</comment>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Lizenz-Manager: Lizenz = '{0}' / Domäne = '{1}' =&gt; Nachricht {2}</value>
+    <comment>v1.3.7-beta</comment>
   </data>
 </root>
