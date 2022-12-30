@@ -58,16 +58,19 @@
                                         />
                                 </Rectangle.OpacityMask>
                             </Rectangle>
+                            <!--
                             <Label 
-                                Content="{x:Static localization:Strings.LabelGuidReadOnly}"
+                                Content="{x:Static localization:Strings.IsCustomerCompany}"
                                 VerticalAlignment="Center"
                                 MinWidth="200"
                                 Margin="5"
                                 />
+                            -->
                             <CheckBox 
                                 IsChecked="{Binding IsCompany}"
                                 Margin="5" 
                                 VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
                                 >
                                 <Label 
                                     Content="{x:Static localization:Strings.IsCustomerCompany}"

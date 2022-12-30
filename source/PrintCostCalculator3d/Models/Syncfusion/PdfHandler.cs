@@ -232,27 +232,31 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             currentY += 24;
 
-            PdfGridStyle gridStyle = new();
-            gridStyle.BorderOverlapStyle = PdfBorderOverlapStyle.Overlap;
-            gridStyle.CellPadding = new PdfPaddings();
-            gridStyle.CellSpacing = 0;
-            gridStyle.Font = fontTableContent;
-
-            PdfGridRowStyle headerStyle = new();
-            headerStyle.BackgroundBrush = PdfBrushes.DarkGray;
-            headerStyle.TextBrush = PdfBrushes.White;
-            headerStyle.Font = fontTableHeader;
-
-            PdfGridRowStyle rowStyle = new();
-            rowStyle.BackgroundBrush = PdfBrushes.White; //new PdfBrush( (Color)retVal;
-            rowStyle.TextBrush = PdfBrushes.Black;
-            rowStyle.Font = fontTableContent;
-
-
-            PdfGridRowStyle rowStyleAlternate = new();
-            rowStyleAlternate.BackgroundBrush = PdfBrushes.LightGray;
-            rowStyleAlternate.TextBrush = PdfBrushes.Black;
-            rowStyleAlternate.Font = fontTableContent;
+            PdfGridStyle gridStyle = new()
+            {
+                BorderOverlapStyle = PdfBorderOverlapStyle.Overlap,
+                CellPadding = new PdfPaddings(),
+                CellSpacing = 0,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle headerStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.DarkGray,
+                TextBrush = PdfBrushes.White,
+                Font = fontTableHeader
+            };
+            PdfGridRowStyle rowStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.White, //new PdfBrush( (Color)retVal;
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle rowStyleAlternate = new()
+            {
+                BackgroundBrush = PdfBrushes.LightGray,
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
 
             // Total table 
             if (true)
@@ -268,9 +272,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     });
 
                 // Total Table
-                PdfGrid pdfGrid = new();
-                pdfGrid.Style = gridStyle;
-
+                PdfGrid pdfGrid = new()
+                {
+                    Style = gridStyle
+                };
                 pdfGrid.Columns.Add(4);
 
                 _ = pdfGrid.Headers.Add(1);
@@ -328,11 +333,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         Alignment = PdfTextAlignment.Justify,
                     });
 
-                float chartHeight = 200;
-                float chartWidth = 200 / (float)chart.ActualHeight * (float)chart.ActualWidth;
+                float chartHeight = 130;
+                float chartWidth = 130 / (float)chart.ActualHeight * (float)chart.ActualWidth;
                 if(chartWidth == float.NaN)
                 {
-                    chartWidth = 260;
+                    chartWidth = 160;
                 }
 
                 using (Stream chartStream = new MemoryStream())
@@ -347,76 +352,239 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             {
                 currentY += 36;
             }
-           
 
             // Detail table 
-            if (settings.AddDetailedCostBreakdown)
+            if (settings.Type == Enums.PdfExportType.Default)
             {
-                string details = Strings.Details;
-                SizeF detailsStringSize = fontBodyBold.MeasureString(details);
+                if (settings.AddDetailedCostBreakdown)
+                {
+                    string details = Strings.Details;
+                    SizeF detailsStringSize = fontBodyBold.MeasureString(details);
 
-                //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
-                graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width * 2) / 2) - leftMargin,
-                    currentY += 24 + detailsStringSize.Height, detailsStringSize.Width, detailsStringSize.Height), new PdfStringFormat()
+                    //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
+                    graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width * 2) / 2) - leftMargin,
+                        currentY += 24 + detailsStringSize.Height, detailsStringSize.Width, detailsStringSize.Height), new PdfStringFormat()
+                        {
+                            Alignment = PdfTextAlignment.Justify,
+                        });
+                    // Create table
+                    PdfGrid pdfGridDetails = new()
                     {
-                        Alignment = PdfTextAlignment.Justify,
-                    });
-                // Create table
-                PdfGrid pdfGridDetails = new();
-                pdfGridDetails.Style = gridStyle;
-                // Prepare header
-                pdfGridDetails.Columns.Add(2);
-                _ = pdfGridDetails.Headers.Add(1);
-                PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
-                pdfGridHeader.Height = 24;
+                        Style = gridStyle
+                    };
+                    // Prepare header
+                    pdfGridDetails.Columns.Add(2);
+                    _ = pdfGridDetails.Headers.Add(1);
+                    PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                    pdfGridHeader.Height = 24;
 
-                pdfGridHeader.Cells[0].Value = Strings.Part;
-                pdfGridHeader.Cells[1].Value = Strings.Costs;
+                    pdfGridHeader.Cells[0].Value = Strings.Part;
+                    pdfGridHeader.Cells[1].Value = Strings.Costs;
 
-                foreach (PdfGridCell cell in pdfGridHeader.Cells)
-                {
-                    cell.StringFormat.Alignment = PdfTextAlignment.Center;
-                    cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
-                    cell.Style.Borders.All = PdfPens.Transparent;
-                }
-                pdfGridHeader.Style = headerStyle;
-
-                // Fill table
-                List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
-                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
-                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
-                
-                int i = 0;
-                foreach (Calculation3dChartItem item in costs)
-                {
-                    int alternate = i % 2;
-                    PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
-                    pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
-                    pdfGridRow.Height = 20;
-
-                    pdfGridRow.Cells[0].Value = item.Name;
-                    pdfGridRow.Cells[1].Value = string.Format("{0:C}", item.Value);
-                    i++;
-                }
-
-                foreach (PdfGridRow row in pdfGridDetails.Rows)
-                {
-                    foreach (PdfGridCell cell in row.Cells)
+                    foreach (PdfGridCell cell in pdfGridHeader.Cells)
                     {
                         cell.StringFormat.Alignment = PdfTextAlignment.Center;
                         cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
                         cell.Style.Borders.All = PdfPens.Transparent;
                     }
-                }
-                float gridHeight = CalculateGridHeight(pdfGridDetails);
-                // Detect page overlap
-                if (currentY + gridHeight > bounds.Height)
-                {
-                    _ = document.Pages.Add();
-                }
+                    pdfGridHeader.Style = headerStyle;
 
-                _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
-                currentY += gridHeight;
+                    // Fill table
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+
+                    int i = 0;
+                    foreach (Calculation3dChartItem item in costs)
+                    {
+                        int alternate = i % 2;
+                        PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                        pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                        pdfGridRow.Height = 20;
+
+                        pdfGridRow.Cells[0].Value = item.Name;
+                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", item.Value);
+                        i++;
+                    }
+
+                    foreach (PdfGridRow row in pdfGridDetails.Rows)
+                    {
+                        foreach (PdfGridCell cell in row.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                    }
+                    float gridHeight = CalculateGridHeight(pdfGridDetails);
+                    // Detect page overlap
+                    if (currentY + gridHeight > bounds.Height)
+                    {
+                        _ = document.Pages.Add();
+                    }
+
+                    _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                    currentY += gridHeight;
+                }
+            }
+            else
+            {
+                if (settings.AddDetailedCostBreakdown)
+                {
+                    string details = Strings.Details;
+                    SizeF detailsStringSize = fontBodyBold.MeasureString(details);
+
+                    //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
+                    graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width * 2) / 2) - leftMargin,
+                        currentY += 24 + detailsStringSize.Height, detailsStringSize.Width, detailsStringSize.Height), new PdfStringFormat()
+                        {
+                            Alignment = PdfTextAlignment.Justify,
+                        });
+                    // Create table
+                    PdfGrid pdfGridDetails = new()
+                    {
+                        Style = gridStyle
+                    };
+                    // Prepare header
+                    pdfGridDetails.Columns.Add(2);
+                    _ = pdfGridDetails.Headers.Add(1);
+                    PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                    pdfGridHeader.Height = 24;
+
+                    pdfGridHeader.Cells[0].Value = Strings.FileName;
+                    pdfGridHeader.Cells[1].Value = Strings.Costs;
+                    //pdfGridHeader.Cells[2].Value = Strings.Margin;
+
+                    foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                    {
+                        cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                        cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                        cell.Style.Borders.All = PdfPens.Transparent;
+                    }
+                    pdfGridHeader.Style = headerStyle;
+
+                    // Fill table
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+
+                    int i = 0;
+                    int alternate = i;
+                    PdfGridRow pdfGridRow;
+                    foreach (File3d file in calculation.Files)
+                    {
+                        alternate = i % 2;
+                        pdfGridRow = pdfGridDetails.Rows.Add();
+                        pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                        pdfGridRow.Height = 20;
+                        pdfGridRow.Cells[0].Value = $"{file.Name} ({file.Quantity}x)";
+
+                        List<Calculation3dChartItem> printCosts = costs.Where(c => c.FileId == file.Id).ToList();
+                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", printCosts?.Sum(printCost => printCost.Value) ?? 0);
+                        i++;
+                    }
+
+                    // All costs not related to the file it self
+                    List<Calculation3dChartItem> additionalCosts = costs.Where(c => c.FileId == Guid.Empty).ToList();
+                    alternate = i % 2;
+                    pdfGridRow = pdfGridDetails.Rows.Add();
+                    pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                    pdfGridRow.Height = 20;
+                    pdfGridRow.Cells[0].Value = Strings.Additons;
+                    pdfGridRow.Cells[1].Value = string.Format("{0:C}", additionalCosts?.Sum(c => c.Value) ?? 0);
+                    i++;
+
+                    foreach (PdfGridRow row in pdfGridDetails.Rows)
+                    {
+                        foreach (PdfGridCell cell in row.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                    }
+                    float gridHeight = CalculateGridHeight(pdfGridDetails);
+                    // Detect page overlap
+                    if (currentY + gridHeight > bounds.Height)
+                    {
+                        _ = document.Pages.Add();
+                    }
+
+                    _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                    currentY += gridHeight;
+                }
+                if (settings.AddDetailedCostBreakdown)
+                {
+                    string additions = Strings.Additons;
+                    SizeF additionsStringSize = fontBodyBold.MeasureString(additions);
+
+                    //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
+                    graphics.DrawString(additions, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - additionsStringSize.Width * 2) / 2) - leftMargin,
+                        currentY += 24 + additionsStringSize.Height, additionsStringSize.Width, additionsStringSize.Height), new PdfStringFormat()
+                        {
+                            Alignment = PdfTextAlignment.Justify,
+                        });
+                    // Create table
+                    PdfGrid pdfGridDetails = new()
+                    {
+                        Style = gridStyle
+                    };
+                    // Prepare header
+                    pdfGridDetails.Columns.Add(2);
+                    _ = pdfGridDetails.Headers.Add(1);
+                    PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                    pdfGridHeader.Height = 24;
+
+                    pdfGridHeader.Cells[0].Value = Strings.Additional;
+                    pdfGridHeader.Cells[1].Value = Strings.Costs;
+                    //pdfGridHeader.Cells[2].Value = Strings.Margin;
+
+                    foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                    {
+                        cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                        cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                        cell.Style.Borders.All = PdfPens.Transparent;
+                    }
+                    pdfGridHeader.Style = headerStyle;
+
+                    // Fill table
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+
+                    List<Calculation3dChartItem> additionalCosts = costs.Where(c => c.FileId == Guid.Empty).ToList();
+                    int i = 0;
+                    foreach (Calculation3dChartItem item in additionalCosts)
+                    {
+                        int alternate = i % 2;
+                        PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                        pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                        pdfGridRow.Height = 20;
+                        pdfGridRow.Cells[0].Value = item.Name;
+                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", item.Value);
+                        i++;
+                    }
+
+                    foreach (PdfGridRow row in pdfGridDetails.Rows)
+                    {
+                        foreach (PdfGridCell cell in row.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                    }
+                    float gridHeight = CalculateGridHeight(pdfGridDetails);
+                    // Detect page overlap
+                    if (currentY + gridHeight > bounds.Height * document.Pages.Count)
+                    {
+                        _ = document.Pages.Add();
+                        //currentY -= bounds.Height;
+                    }
+
+                    _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                    currentY += gridHeight;
+                }
             }
 
             // File information
@@ -432,8 +600,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         Alignment = PdfTextAlignment.Justify,
                     });
                 // Crate table
-                PdfGrid pdfGridFiles = new();
-                pdfGridFiles.Style = gridStyle;
+                PdfGrid pdfGridFiles = new()
+                {
+                    Style = gridStyle
+                };
                 // Prepare header
                 pdfGridFiles.Columns.Add(4);
                 _ = pdfGridFiles.Headers.Add(1);
@@ -480,22 +650,24 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 }
                 float gridHeight = CalculateGridHeight(pdfGridFiles);
                 // Detect page overlap
-                if (currentY + gridHeight > bounds.Height)
+                if (currentY + gridHeight > bounds.Height * document.Pages.Count)
                 {
                     _ = document.Pages.Add();
+                    //currentY -= bounds.Height;
                 }
 
                 _ = pdfGridFiles.Draw(page, new PointF(0, currentY += 24), layoutFormat);
                 currentY += gridHeight;
             }
 
+            /**/
             if (document.Pages.Count > 1)
             {
                 graphics = document.Pages[document.Pages.Count - 1].Graphics;
                 currentY -= bounds.Height;
                 //currentY = currentY - bounds.Height;
             }
-
+            
             // Watermark
             if (currentY < totalHeight - 92 && settings.AddAttribution)
             {
@@ -510,6 +682,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             document.Save(target);
             document.Close(true);
         }
+      
         static float CalculateGridHeight(PdfGrid pdfGrid)
         {
             //Create a new document.

@@ -586,6 +586,7 @@
     <Compile Include="Enums\CalculationMessagingAction.cs" />
     <Compile Include="Enums\DatabaseKind.cs" />
     <Compile Include="Enums\MessagingAction.cs" />
+    <Compile Include="Enums\PdfExportType.cs" />
     <Compile Include="GlobalStaticConfiguration.cs" />
     <Compile Include="MachineHourRateViewInfo.cs" />
     <Compile Include="MachineHourRateViewManager.cs" />
@@ -2073,13 +2074,13 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\Documents\GitHub\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary\3dPrintCalculatorLibrary.csproj">
-      <Project>{1d466e28-7617-45dc-b6ae-ad44d90a38c0}</Project>
-      <Name>3dPrintCalculatorLibrary</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\..\..\Documents\GitHub\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj">
       <Project>{12ca42bf-ac9b-4d1c-afdd-82e1bac6d4aa}</Project>
       <Name>LexOfficeSharpApi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary\3dPrintCalculatorLibrary.csproj">
+      <Project>{9365a5c4-3915-409e-b594-f4aa4020f9cf}</Project>
+      <Name>3dPrintCalculatorLibrary</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

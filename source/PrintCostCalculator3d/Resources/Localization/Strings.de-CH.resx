@@ -861,6 +861,10 @@
     <value>Kunde - Nachname</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="CustomerPdfFile" xml:space="preserve">
+    <value>PDF (Kunde)</value>
+    <comment>v1.3.7</comment>
+  </data>
   <data name="Customers" xml:space="preserve">
     <value>Kunden</value>
     <comment>v1.2.10</comment>

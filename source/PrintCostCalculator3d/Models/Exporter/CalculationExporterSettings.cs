@@ -1,10 +1,12 @@
-﻿using System;
+﻿using PrintCostCalculator3d.Enums;
+using System;
 
 namespace PrintCostCalculator3d.Models.Exporter
 {
     public class CalculationExporterSettings
     {
         #region Properties
+        public PdfExportType Type { get; set; } = PdfExportType.Default;
         public bool AddCompanyInfo { get; set; }
         public bool AddLogo { get; set; }
         public bool AddVatId { get; set; }
