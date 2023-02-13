@@ -1,0 +1,1322 @@
+{
+  "Manufacturers": [
+    {
+      "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Prusa Research",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+      "Note": "",
+      "CountryCode": "CZ"
+    },
+    {
+      "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Anycubic",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.anycubic.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "c235af99-3b16-470a-b2cf-16e0a8c9c88d",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Snapmaker",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://snapmaker.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "1661b6d7-88b0-41fd-8295-54103c4df102",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Elegoo",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.elegoo.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "e0af419c-08bc-4ed8-8688-af93f80a1825",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Formlabs",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://formlabs.com/",
+      "Note": "",
+      "CountryCode": "US"
+    },
+    {
+      "Id": "1d657883-2430-4b18-a07d-33b08c7b618a",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "CR-3D",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.cr3d.de/",
+      "Note": "",
+      "CountryCode": "DE"
+    },
+    {
+      "Id": "5febfb8c-dcf2-49ec-bc71-6c0fa7ebdd3f",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Flashforge",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.flashforge.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "7dba880f-e003-465d-b137-24feed5ba60a",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Creality3D",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.creality3dofficial.eu/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "1b6da6be-4a75-4d62-b607-bd98926c984d",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "innovatiQ",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.innovatiq.com/",
+      "Note": "",
+      "CountryCode": "DE"
+    },
+    {
+      "Id": "304a2d9c-5bd7-4018-9b3d-ecdcb2ba0130",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Zortrax",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://zortrax.com/",
+      "Note": "",
+      "CountryCode": "PL"
+    }
+  ],
+  "MaterialTypes": [
+    {
+      "Id": "8e484dcc-c4d5-46ab-beeb-af51cb3a68ed",
+      "Family": 0,
+      "Material": "PLA",
+      "Polymer": null
+    },
+    {
+      "Id": "622260a0-b22f-46e0-b374-a910e3e235a6",
+      "Family": 0,
+      "Material": "ABS",
+      "Polymer": null
+    },
+    {
+      "Id": "0e07ac70-41b8-406e-8552-ac6f865720d6",
+      "Family": 0,
+      "Material": "ASA",
+      "Polymer": null
+    },
+    {
+      "Id": "c44f621d-cbf5-40a1-bddf-28796008ae3c",
+      "Family": 0,
+      "Material": "PET",
+      "Polymer": null
+    },
+    {
+      "Id": "a393bec9-914e-48b6-9443-8e87d6d9ddf1",
+      "Family": 0,
+      "Material": "PETG",
+      "Polymer": null
+    },
+    {
+      "Id": "0e435ca7-e9db-4b61-8688-aa97871ffafb",
+      "Family": 0,
+      "Material": "FLEX",
+      "Polymer": null
+    },
+    {
+      "Id": "dccd7bc7-f11a-4dd0-87eb-c0a9997514ed",
+      "Family": 0,
+      "Material": "HIPS",
+      "Polymer": null
+    },
+    {
+      "Id": "8ad8b3aa-0ec5-4c74-9cf7-6d31fbdd55b8",
+      "Family": 0,
+      "Material": "EDGE",
+      "Polymer": null
+    },
+    {
+      "Id": "2fccb43e-c960-4ee1-a991-5fade4312f6d",
+      "Family": 0,
+      "Material": "NGEN",
+      "Polymer": null
+    },
+    {
+      "Id": "f2d85e22-322d-43b4-a30e-4deb3e1e0bd5",
+      "Family": 0,
+      "Material": "NYLON",
+      "Polymer": null
+    },
+    {
+      "Id": "bb49bbb2-3755-4599-9d23-d2816def487a",
+      "Family": 0,
+      "Material": "PVA",
+      "Polymer": null
+    },
+    {
+      "Id": "12484168-2cd0-4c24-9a6e-dffd9500dae9",
+      "Family": 0,
+      "Material": "PC",
+      "Polymer": null
+    },
+    {
+      "Id": "02665507-53f7-4556-82fe-3fc6c9d2ceff",
+      "Family": 0,
+      "Material": "PP",
+      "Polymer": null
+    },
+    {
+      "Id": "02c2d7c4-50dd-4cf4-b6de-bc4df2c29bba",
+      "Family": 0,
+      "Material": "PEI",
+      "Polymer": null
+    },
+    {
+      "Id": "f60bffeb-fbcc-436e-8ccd-53eb4050ad58",
+      "Family": 0,
+      "Material": "PEEK",
+      "Polymer": null
+    },
+    {
+      "Id": "59a7b1df-00f9-475d-af08-89f4c1506178",
+      "Family": 0,
+      "Material": "PEKK",
+      "Polymer": null
+    },
+    {
+      "Id": "1b3ddb51-f668-4126-aaa7-b482dce492ac",
+      "Family": 0,
+      "Material": "POM",
+      "Polymer": null
+    },
+    {
+      "Id": "424a3caf-3421-4d7d-b058-5179632c2b02",
+      "Family": 0,
+      "Material": "PSU",
+      "Polymer": null
+    },
+    {
+      "Id": "348118be-2b59-43ab-a149-bafb4b5dfb57",
+      "Family": 0,
+      "Material": "PVDF",
+      "Polymer": null
+    },
+    {
+      "Id": "f8dc5259-d09d-4293-9b65-98326a6d910d",
+      "Family": 0,
+      "Material": "SCAFF",
+      "Polymer": null
+    },
+    {
+      "Id": "5deef566-833e-4ceb-8f75-7dc94ebd64a0",
+      "Family": 0,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "4868d168-c0d6-473c-8dd3-48ff8bc1fe4f",
+      "Family": 1,
+      "Material": "TOUGH",
+      "Polymer": null
+    },
+    {
+      "Id": "cf353137-9cc4-438b-881b-59cf499367a8",
+      "Family": 1,
+      "Material": "CAST",
+      "Polymer": null
+    },
+    {
+      "Id": "747a5849-7609-4eff-866b-363438682095",
+      "Family": 1,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "e310404a-ef1c-4f09-b8c3-517e67b94019",
+      "Family": 2,
+      "Material": "Alumide",
+      "Polymer": "PA12-MED(Al)"
+    },
+    {
+      "Id": "3f20ad59-f300-4a50-8aa2-8d6dcf78475d",
+      "Family": 2,
+      "Material": "CarbonMide",
+      "Polymer": "PA12-CF"
+    },
+    {
+      "Id": "28df1545-2d21-493c-addb-b16e047bb7d7",
+      "Family": 2,
+      "Material": "EOS PEEK HP3",
+      "Polymer": "PEEK"
+    },
+    {
+      "Id": "d74ec5fb-19ef-41f0-b595-e2cf819d3b3e",
+      "Family": 2,
+      "Material": "PA 1101",
+      "Polymer": "PA11"
+    },
+    {
+      "Id": "f1447978-a9d9-4a51-bfa8-8620d9a95174",
+      "Family": 2,
+      "Material": "PA 1102 Black",
+      "Polymer": "PA11"
+    },
+    {
+      "Id": "7990e554-4aeb-4781-adb5-4c1db4c31bfa",
+      "Family": 2,
+      "Material": "PA 2105",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "1df654ec-265a-4dc7-b004-3d48cdafddba",
+      "Family": 2,
+      "Material": "PA 2200 Balance 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "ce1ad7bc-23ee-487f-b8a3-23cc5407f2cd",
+      "Family": 2,
+      "Material": "PA 2200 Performance 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "d1af5a71-4a41-4b0f-b48f-60cc734f9353",
+      "Family": 2,
+      "Material": "PA 2200 Speed 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "3dbb8e2c-3920-4242-a2a1-653f490abdc1",
+      "Family": 2,
+      "Material": "PA 2200 Top Speed 1.0",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "19aec2f7-8e22-4d98-9d25-836b3add4e86",
+      "Family": 2,
+      "Material": "PA 2201",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "deee8df0-8888-47d4-9866-564decf9caf6",
+      "Family": 2,
+      "Material": "PA 2202 Black",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "f1f2c1a3-c525-4ccb-a49e-01880a060af2",
+      "Family": 2,
+      "Material": "PA 2210 FR",
+      "Polymer": "PA12 FR"
+    },
+    {
+      "Id": "3d6c6b2c-149c-4d6e-b20a-ca139686d4e3",
+      "Family": 2,
+      "Material": "PA 2241 FR",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "f9e4ad77-64eb-440a-a88f-4fe69ce4c782",
+      "Family": 2,
+      "Material": "PA 2100 GF",
+      "Polymer": "PA12-GB"
+    },
+    {
+      "Id": "6472498c-25e8-453e-b7f4-efe3f22008eb",
+      "Family": 2,
+      "Material": "PP 1101",
+      "Polymer": "PA12-MED(Al)"
+    },
+    {
+      "Id": "135d2eb5-90b9-4133-9da7-1afbd632b2e0",
+      "Family": 2,
+      "Material": "PrimeCast 101",
+      "Polymer": "PP"
+    },
+    {
+      "Id": "98b62619-14f5-4c9e-8518-797b9565c2fa",
+      "Family": 2,
+      "Material": "PrimePart® PLUS PA 2221",
+      "Polymer": "PA12"
+    },
+    {
+      "Id": "69fd5614-779a-4df5-b7b4-29854daf75c5",
+      "Family": 2,
+      "Material": "PrimePart® ST PEBA 2301",
+      "Polymer": "TPA"
+    },
+    {
+      "Id": "3c589b7e-6633-44e2-8d33-56e902ed0698",
+      "Family": 2,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "349e42d7-b475-4862-a3ba-76c7dd1a1be6",
+      "Family": 3,
+      "Material": "MISC",
+      "Polymer": null
+    },
+    {
+      "Id": "717e5cb2-e105-4fe3-8770-039319f051c4",
+      "Family": 1,
+      "Material": "WASHABLE",
+      "Polymer": null
+    },
+    {
+      "Id": "506a0be3-54f4-44e8-bf33-6b61a91a7cb0",
+      "Family": 1,
+      "Material": "FLEX",
+      "Polymer": null
+    },
+    {
+      "Id": "21448075-93dc-4b70-8a87-8aff551fec5d",
+      "Family": 1,
+      "Material": "DENTAL",
+      "Polymer": null
+    },
+    {
+      "Id": "00c691aa-a3cb-44b9-813e-77fa0d35ad83",
+      "Family": 1,
+      "Material": "BIO",
+      "Polymer": null
+    }
+  ],
+  "Materials": [
+    {
+      "Id": "1a952058-ebe7-4e04-94d3-f1d67c8aa04b",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Prusament PLA",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 1.0,
+      "Density": 1.24,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 0,
+      "TypeOfMaterial": {
+        "Id": "8e484dcc-c4d5-46ab-beeb-af51cb3a68ed",
+        "Family": 0,
+        "Material": "PLA",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "UnitPrice": 29.99,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/prusament-pla-army-green-1kg/#a_aid=AndreasReitberger",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "https://www.prusa3d.com/de/file/3/sicherheitsdatenblatt.pdf",
+      "TechnicalDatasheet": "https://www.prusa3d.com/de/file/10/technisches-datenblatt.pdf",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "8df2b5ab-3c0e-47ac-92e6-b79f8d4cf1af",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Prusament PETG",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 1.0,
+      "Density": 1.27,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 0,
+      "TypeOfMaterial": {
+        "Id": "8e484dcc-c4d5-46ab-beeb-af51cb3a68ed",
+        "Family": 0,
+        "Material": "PLA",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "UnitPrice": 29.99,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/prusament-petg-anthracite-grey-1kg/#a_aid=AndreasReitberger",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "https://www.prusa3d.com/de/file/21/sicherheitsdatenblatt.pdf",
+      "TechnicalDatasheet": "https://www.prusa3d.com/de/file/26/technisches-datenblatt.pdf",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "56bf10d7-fe0f-4a1c-af17-ab6035f65a93",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Prusament PETG Recycled",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 2.0,
+      "Density": 1.27,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 0,
+      "TypeOfMaterial": {
+        "Id": "8e484dcc-c4d5-46ab-beeb-af51cb3a68ed",
+        "Family": 0,
+        "Material": "PLA",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "UnitPrice": 46.99,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/prusament-petg-recycled-2kg/#a_aid=AndreasReitberger",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "https://www.prusa3d.com/de/file/288913/sicherheitsdatenblatt.pdf",
+      "TechnicalDatasheet": "https://www.prusa3d.com/de/file/291607/technisches-datenblatt.pdf",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "7fc1284e-4512-44f7-aa3f-a6e5f3bee942",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Water Washable Resin",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 0.5,
+      "Density": 1.0,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 1,
+      "TypeOfMaterial": {
+        "Id": "717e5cb2-e105-4fe3-8770-039319f051c4",
+        "Family": 1,
+        "Material": "WASHABLE",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "UnitPrice": 29.9,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/anycubic-water-washable-resin-fur-lcd-dlp-uv-harz-3d-drucker?de_nav03_resin-water-wash",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "",
+      "TechnicalDatasheet": "",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "a3e699bc-0c53-4a8b-a005-cea9452f5fea",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Craftsman Resin",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 1.0,
+      "Density": 1.0,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 1,
+      "TypeOfMaterial": {
+        "Id": "4868d168-c0d6-473c-8dd3-48ff8bc1fe4f",
+        "Family": 1,
+        "Material": "TOUGH",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "UnitPrice": 25.51,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/craftsman-resin?variant=39344859611213",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "",
+      "TechnicalDatasheet": "",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "28c61cf9-3da1-49c3-933f-f53860e434d8",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "UV Resin (Colored)",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 0.5,
+      "Density": 1.0,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 1,
+      "TypeOfMaterial": {
+        "Id": "4868d168-c0d6-473c-8dd3-48ff8bc1fe4f",
+        "Family": 1,
+        "Material": "TOUGH",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "UnitPrice": 25.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/farbiges-uv-resin-500ml?de_nav03_resin_uv",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "",
+      "TechnicalDatasheet": "",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "7775f761-6853-4165-9963-33ebaa84fb14",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "UV Resin (Colored)",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 1.0,
+      "Density": 1.0,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 1,
+      "TypeOfMaterial": {
+        "Id": "4868d168-c0d6-473c-8dd3-48ff8bc1fe4f",
+        "Family": 1,
+        "Material": "TOUGH",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "UnitPrice": 39.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/farbiges-uv-resin-500ml?variant=39529665560653",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "",
+      "TechnicalDatasheet": "",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    },
+    {
+      "Id": "e12862f0-bc55-49b7-b73d-e387fb18485b",
+      "CalculationId": "00000000-0000-0000-0000-000000000000",
+      "Name": "UV Resin (Flex)",
+      "SKU": "",
+      "Unit": 1,
+      "PackageSize": 0.5,
+      "Density": 1.0,
+      "FactorLToKg": 1.0,
+      "Attributes": [],
+      "ProcedureAttributes": [],
+      "Colors": [],
+      "MaterialFamily": 1,
+      "TypeOfMaterial": {
+        "Id": "506a0be3-54f4-44e8-bf33-6b61a91a7cb0",
+        "Family": 1,
+        "Material": "FLEX",
+        "Polymer": null
+      },
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "UnitPrice": 26.9,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/anycubic-flexible-tough-resin-0-5l?de_nav03_resin_tough",
+      "ColorCode": "",
+      "Note": "",
+      "SafetyDatasheet": "",
+      "TechnicalDatasheet": "",
+      "SppolWeightUnit": 0,
+      "SppolWeight": 200.0
+    }
+  ],
+  "Printers": [
+    {
+      "Model": "i3 MK3S (Kit)",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "Price": 769.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/original-prusa-i3-mk3s-bausatz-3/#a_aid=AndreasReitberger",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 210.0,
+      "Width": 25.0,
+      "Depth": 21.0,
+      "Height": 21.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "f97d908d-08c9-4e8a-a59b-2503197c71ef"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "974af896-db54-4d1b-93be-951cea270007",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "86d5ec12-35fe-479a-9cdd-f7a4893f9432",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "i3 MK3S",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "Price": 999.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/original-prusa-i3-mk3s-drucker-3/#a_aid=AndreasReitberger",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 210.0,
+      "Width": 25.0,
+      "Depth": 21.0,
+      "Height": 21.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "e5b904eb-951c-4e94-8b88-1371276d6b10"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "adb725f2-a959-4510-a563-0ea964e8c329",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "21c49554-663a-4820-8fb4-9eb142b254c0",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "XL - 1 Extruder (Kit)",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "Price": 2099.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/original-prusa-xl-2/#a_aid=AndreasReitberger",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 500.0,
+      "Width": 36.0,
+      "Depth": 36.0,
+      "Height": 36.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "47d3a195-c8da-4920-b671-921c1ea1ff50"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "f40b3e09-f3d7-4626-ba58-3ceed3b603d5",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "d58c112b-b165-42fc-a355-7e1436f50e49",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "XL - 2 Extruder (Kit)",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "Price": 2599.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/original-prusa-xl-3/#a_aid=AndreasReitberger",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 500.0,
+      "Width": 36.0,
+      "Depth": 36.0,
+      "Height": 36.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "9583ceea-a284-4013-90be-0000850c36ec"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "d7fa9f00-31e6-4896-818f-83cc3b52a398",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "636478ec-439b-4907-961a-d70a7a2fa425",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "XL - 5 Extruder (Kit)",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Prusa Research",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+        "Note": "",
+        "CountryCode": "CZ"
+      },
+      "Price": 3699.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://www.prusa3d.com/de/produkt/original-prusa-xl-4/#a_aid=AndreasReitberger",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 500.0,
+      "Width": 36.0,
+      "Depth": 36.0,
+      "Height": 36.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "22a3680d-4ede-431d-bc7c-1fe45abac1c9"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "8b195f56-b65a-45ed-8e42-a0b06f315b0e",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "80607c34-4676-43d6-aaab-e9ebebfb3564",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Photon Mono X 6K",
+      "Type": 1,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 593.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/products/anycubic-photon-mono-x-6k?de_nav02_photonserie_X6K",
+      "MaterialType": 1,
+      "Attributes": [],
+      "PowerConsumption": 120.0,
+      "Width": 19.7,
+      "Depth": 12.2,
+      "Height": 24.5,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "f63aab13-aea7-4aaf-ad2c-7a78ec531341"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "06d6e09d-2f62-4986-b7fc-969c7ffb6a79",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "4ac95d07-db5c-4304-bd67-1b81260a7fae",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Photon Mono X",
+      "Type": 1,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 629.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/photon-mono-x-resin-3d-drucker",
+      "MaterialType": 1,
+      "Attributes": [],
+      "PowerConsumption": 120.0,
+      "Width": 19.2,
+      "Depth": 12.0,
+      "Height": 25.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "a1a4f00e-3a13-42b7-9740-1573fd4e5052"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "42662df7-8712-45fa-adce-1ef02e704b01",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "a401b1bb-1ef9-49cb-85dc-89ec8e3de6c4",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Photon Mono 4K",
+      "Type": 1,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 261.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/anycubic-photon-mono-4k",
+      "MaterialType": 1,
+      "Attributes": [],
+      "PowerConsumption": 45.0,
+      "Width": 13.2,
+      "Depth": 8.0,
+      "Height": 16.5,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "e1e93800-d5cd-401b-ba01-28552e358fbc"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "5d004feb-4e9b-49e0-8349-b07f0b025133",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "be85d424-d2b3-4f55-9648-4627757eef8b",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Mega X",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 399.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/mega-x",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 120.0,
+      "Width": 30.0,
+      "Depth": 30.0,
+      "Height": 30.5,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "d3e3c337-71e0-4301-91ca-e00fd60b8ab3"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "5d7f323b-bbd3-4a67-a58b-c594385cb99e",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "11a0bc39-4a48-45f1-a544-13ed5844240d",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "i3 Mega S",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 243.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/anycubic-i3-mega-s",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 120.0,
+      "Width": 21.0,
+      "Depth": 21.0,
+      "Height": 20.5,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "50997171-4475-418f-9c5a-7267df38c6e7"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "02903da0-15c7-48e5-8e91-02338cd9c0a7",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "511e8011-ac10-4d4f-92c0-3334348e304a",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Mega SE",
+      "Type": 0,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 153.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/anycubic-mega-zero-se",
+      "MaterialType": 0,
+      "Attributes": [],
+      "PowerConsumption": 360.0,
+      "Width": 22.0,
+      "Depth": 22.0,
+      "Height": 25.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "0f749060-9b2e-49b4-bb50-9979f47398a9"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "5a8b87ee-6ddb-4176-87a5-02a569632994",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "e57cc515-879b-4cad-85e3-02674327a45e",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Photon Mono SE",
+      "Type": 1,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 419.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/photon-mono-se-resin-3d-drucker",
+      "MaterialType": 1,
+      "Attributes": [],
+      "PowerConsumption": 55.0,
+      "Width": 22.0,
+      "Depth": 20.0,
+      "Height": 10.0,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "1d6ce64c-7322-4b93-bc2f-ff576fa6ec6e"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "9811af1f-58d3-415a-805c-161734c786b9",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "d502df1f-861c-4654-91e2-430de8e9eeff",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "Model": "Photon S",
+      "Type": 1,
+      "Manufacturer": {
+        "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+        "SupplierId": "00000000-0000-0000-0000-000000000000",
+        "Name": "Anycubic",
+        "DebitorNumber": "",
+        "IsActive": true,
+        "Website": "https://www.anycubic.com/",
+        "Note": "",
+        "CountryCode": "CN"
+      },
+      "Price": 364.0,
+      "Tax": 0.0,
+      "PriceIncludesTax": true,
+      "Uri": "https://de.anycubic.com/collections/3d-drucker/products/anycubic-photon-s",
+      "MaterialType": 1,
+      "Attributes": [],
+      "PowerConsumption": 50.0,
+      "Width": 11.5,
+      "Depth": 6.5,
+      "Height": 6.5,
+      "BuildVolume": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "Id": "d4bc9c40-cc73-4698-9e41-eabade52140f"
+      },
+      "UseFixedMachineHourRating": false,
+      "HourlyMachineRate": null,
+      "Maintenances": [],
+      "SlicerConfig": {
+        "Id": "803ba567-2caa-4ffd-850d-31a8e76689f0",
+        "AMax_xy": 1000.0,
+        "AMax_z": 1000.0,
+        "AMax_e": 5000.0,
+        "AMax_eExtrude": 1250.0,
+        "AMax_eRetract": 1250.0,
+        "PrintDurationCorrection": 1.0
+      },
+      "Image": "",
+      "Note": "",
+      "Id": "0009b1c1-47d3-4dd8-80f4-851dceb0ceae",
+      "CalculationId": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+﻿namespace PrintCostCalculator3d
+{
+    public enum SettingsViewName
+    {
+        General,
+        Window,
+        Appearance,
+        ExcelExporter,
+        PdfExporter,
+        Database,
+        GlobalConfiguration,
+        Customer,
+        Company,
+        Language,
+        Update,
+        ImportExport,
+        Calculation,
+        Printer,
+        Settings,
+        Slicer,
+        Gcode,
+        Repetier,
+        OctoPrint,
+        EventLogger,
+        PrivacyPolicy,
+        License,
+        EULA,
+    }
+}
