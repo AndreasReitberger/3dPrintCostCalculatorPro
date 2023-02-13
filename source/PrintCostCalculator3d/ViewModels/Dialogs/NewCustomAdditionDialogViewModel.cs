@@ -1,5 +1,5 @@
 ﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models.CalculationAdditions;
+using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;

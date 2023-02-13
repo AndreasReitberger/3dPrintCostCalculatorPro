@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Print3d.Models.MaterialAdditions;
+using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using HelixToolkit.Wpf.SharpDX.Utilities;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;

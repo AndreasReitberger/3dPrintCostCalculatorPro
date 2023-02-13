@@ -1,12 +1,9 @@
-﻿using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.CustomerAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;

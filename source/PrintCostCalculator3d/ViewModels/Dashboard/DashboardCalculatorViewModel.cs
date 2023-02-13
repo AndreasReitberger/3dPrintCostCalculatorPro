@@ -1,18 +1,11 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
-using AndreasReitberger.Print3d;
-using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.CalculationAdditions;
-using AndreasReitberger.Print3d.Models.FileAdditions;
-using AndreasReitberger.Print3d.Models.WorkstepAdditions;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Events;
@@ -23,7 +16,6 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -2893,7 +2885,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             newProfile.Customers.Add(SelectedCustomer);
                         }
-                        newProfile.ApplyenergyCost = ApplyEnergyCosts;
+                        newProfile.ApplyEnergyCost = ApplyEnergyCosts;
                         newProfile.EnergyCostsPerkWh = EnergyCosts;
                         newProfile.PowerLevel = PowerLevel;
 
@@ -2975,7 +2967,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Name = name,
                         //Customers = new() { SelectedCustomer },
 
-                        ApplyenergyCost = ApplyEnergyCosts,
+                        ApplyEnergyCost = ApplyEnergyCosts,
                         EnergyCostsPerkWh = EnergyCosts,
                         PowerLevel = PowerLevel,
 
@@ -3068,7 +3060,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             // Load from the profile
-                            ApplyEnergyCosts = profile.ApplyenergyCost;
+                            ApplyEnergyCosts = profile.ApplyEnergyCost;
                             EnergyCosts = profile.EnergyCostsPerkWh;
                             PowerLevel = profile.PowerLevel;
 
@@ -3319,7 +3311,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.FailRate = FailRate;
                 calculation.PowerLevel = PowerLevel;
                 calculation.EnergyCostsPerkWh = Convert.ToDouble(EnergyCosts);
-                calculation.ApplyenergyCost = ApplyEnergyCosts;
+                calculation.ApplyEnergyCost = ApplyEnergyCosts;
                 calculation.Printers = printers?.ToList();
                 calculation.Materials = materials?.ToList();
                 calculation.WorkSteps = SelectedWorkstepsView != null ?
