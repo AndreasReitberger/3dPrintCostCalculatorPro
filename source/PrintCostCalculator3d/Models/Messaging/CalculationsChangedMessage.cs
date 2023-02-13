@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Print3d.Models;
+﻿using AndreasReitberger.Print3d.SQLite;
 using PrintCostCalculator3d.Enums;
 
 namespace PrintCostCalculator3d.Models.Messaging

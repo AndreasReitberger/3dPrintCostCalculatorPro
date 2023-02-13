@@ -1,0 +1,104 @@
+{
+  "Manufacturers": [
+    {
+      "Id": "7a6cf9b5-d45f-4a85-93f9-501ba27c1063",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Prusa Research",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "http://www.prusa3d.com/#a_aid=AndreasReitberger",
+      "Note": "",
+      "CountryCode": "CZ"
+    },
+    {
+      "Id": "ce7f0e1d-ff6e-450a-9191-91c4758f2084",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Anycubic",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.anycubic.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "c235af99-3b16-470a-b2cf-16e0a8c9c88d",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Snapmaker",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://snapmaker.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "1661b6d7-88b0-41fd-8295-54103c4df102",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Elegoo",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.elegoo.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "e0af419c-08bc-4ed8-8688-af93f80a1825",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Formlabs",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://formlabs.com/",
+      "Note": "",
+      "CountryCode": "US"
+    },
+    {
+      "Id": "1d657883-2430-4b18-a07d-33b08c7b618a",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "CR-3D",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.cr3d.de/",
+      "Note": "",
+      "CountryCode": "DE"
+    },
+    {
+      "Id": "5febfb8c-dcf2-49ec-bc71-6c0fa7ebdd3f",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Flashforge",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.flashforge.com/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "7dba880f-e003-465d-b137-24feed5ba60a",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Creality3D",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.creality3dofficial.eu/",
+      "Note": "",
+      "CountryCode": "CN"
+    },
+    {
+      "Id": "1b6da6be-4a75-4d62-b607-bd98926c984d",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "innovatiQ",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://www.innovatiq.com/",
+      "Note": "",
+      "CountryCode": "DE"
+    },
+    {
+      "Id": "304a2d9c-5bd7-4018-9b3d-ecdcb2ba0130",
+      "SupplierId": "00000000-0000-0000-0000-000000000000",
+      "Name": "Zortrax",
+      "DebitorNumber": "",
+      "IsActive": true,
+      "Website": "https://zortrax.com/",
+      "Note": "",
+      "CountryCode": "PL"
+    }
+  ]
+}

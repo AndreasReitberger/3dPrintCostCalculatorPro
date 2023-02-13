@@ -1,6 +1,4 @@
-﻿using AndreasReitberger.Print3d;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
@@ -9,7 +7,6 @@ using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Grid;
 using Syncfusion.UI.Xaml.Charts;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;

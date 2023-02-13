@@ -1,16 +1,12 @@
-﻿using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.MaterialAdditions;
-using AndreasReitberger.Print3d.Models.WorkstepAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Database.Settings;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -356,12 +352,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             {
                                 HourlyMachineRate rate = _hourlyMachineRates.FirstOrDefault(hmr => hmr.Name == printer.HourlyMachineRate.Name);
                                 printer.HourlyMachineRate = rate;
-                            }
-                            
-                            // Parse outdated build volume property
-                            printer.Width = printer.BuildVolume.X;
-                            printer.Depth = printer.BuildVolume.Y;
-                            printer.Height = printer.BuildVolume.Z;
+                            }                          
                         }
                         await DatabaseHandler.Instance.SetPrintersWithChildrenAsync(printers);
                     }

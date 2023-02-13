@@ -1,14 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Print3d.Interface;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.CalculationAdditions;
-using AndreasReitberger.Print3d.Models.CustomerAdditions;
 using AndreasReitberger.Models.Database.Events;
-using AndreasReitberger.Print3d.Models.FileAdditions;
-using AndreasReitberger.Print3d.Models.MaintenanceAdditions;
-using AndreasReitberger.Print3d.Models.MaterialAdditions;
-using AndreasReitberger.Print3d.Models.PrinterAdditions;
-using AndreasReitberger.Print3d.Models.WorkstepAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database.Settings;
@@ -20,6 +11,15 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using AndreasReitberger.Print3d.SQLite.Interfaces;
+using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
+using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
+using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using AndreasReitberger.Print3d.SQLite;
+using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
+using AndreasReitberger.Print3d.SQLite.FileAdditions;
+using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 
 namespace PrintCostCalculator3d.Models.Database
 {

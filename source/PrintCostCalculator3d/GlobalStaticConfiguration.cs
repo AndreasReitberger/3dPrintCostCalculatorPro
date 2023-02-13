@@ -1,10 +1,7 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using HelixToolkit.Wpf.SharpDX;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;

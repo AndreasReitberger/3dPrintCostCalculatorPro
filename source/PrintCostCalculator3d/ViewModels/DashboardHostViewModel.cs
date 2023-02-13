@@ -2,8 +2,8 @@
 using AndreasReitberger.Print3d;
 using AndreasReitberger.Print3d.Enums;
 using AndreasReitberger.Models;
-using AndreasReitberger.Print3d.Models.FileAdditions;
-using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.SQLite.FileAdditions;
+using AndreasReitberger.Print3d.SQLite;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;

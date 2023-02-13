@@ -2,7 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models;
+using AndreasReitberger.Print3d.SQLite;
 
 namespace PrintCostCalculator3d
 {

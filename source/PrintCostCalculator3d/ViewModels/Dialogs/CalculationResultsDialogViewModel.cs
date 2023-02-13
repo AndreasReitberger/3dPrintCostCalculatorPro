@@ -1,10 +1,7 @@
-﻿using AndreasReitberger.Print3d;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Utilities;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
@@ -14,16 +11,13 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
 using Syncfusion.UI.Xaml.Charts;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {

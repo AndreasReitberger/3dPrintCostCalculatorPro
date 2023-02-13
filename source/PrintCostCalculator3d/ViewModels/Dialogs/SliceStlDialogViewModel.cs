@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.SlicerAdditions;
+using AndreasReitberger.Print3d.SQLite;
+using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;

@@ -1,13 +1,10 @@
-﻿using AndreasReitberger.Print3d;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Core.Utilities;
+﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Models;
 using log4net;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

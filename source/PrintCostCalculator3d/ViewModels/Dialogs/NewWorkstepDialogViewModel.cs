@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Models;
-using AndreasReitberger.Print3d.Models.WorkstepAdditions;
+using AndreasReitberger.Print3d.SQLite;
+using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;

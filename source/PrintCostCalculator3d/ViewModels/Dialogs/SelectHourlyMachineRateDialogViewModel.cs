@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Print3d.Models;
+﻿using AndreasReitberger.Print3d.SQLite;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Models.Database;
@@ -16,6 +16,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
+//using DatabaseHandler = PrintCostCalculator3d.Models.Database.DatabaseHandler;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
