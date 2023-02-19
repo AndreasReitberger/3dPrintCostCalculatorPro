@@ -1,12 +1,10 @@
-﻿using AndreasReitberger.Models;
-using log4net;
+﻿using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Properties;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Data;
 using System.Globalization;
 using System.IO;
@@ -22,7 +20,7 @@ namespace PrintCostCalculator3d
     {
         #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
-        readonly string SyncfusionKey = "NjA4MTYzQDMyMzAyZTMxMmUzMFIxazROR3k3U0xXbkhUb3FQOERac0RVdUU5bkZlU0pwUDBWUWRQWGtHTzA9";
+        readonly string SyncfusionKey = "MTE1NzkyOUAzMjMwMmUzNDJlMzBZVmM2ZmxxMFI1dEM4NDZVR1FDVzNLZVpjcWZrbnlLajFwdHR3THdoOWZVPQ==";
         
         Mutex _mutex;
         DispatcherTimer _dispatcherTimer;
@@ -55,7 +53,7 @@ namespace PrintCostCalculator3d
         #region Methods
 
         //async void Application_Startup(object sender, StartupEventArgs e)
-        async void Application_Startup(object sender, StartupEventArgs e)
+        void Application_Startup(object sender, StartupEventArgs e)
         {
             try
             {
@@ -107,15 +105,6 @@ namespace PrintCostCalculator3d
                     DatabaseHandler.Instance = new DatabaseHandler(database);
                     if (DatabaseHandler.Instance.IsInitialized)
                     {
-                        try
-                        {
-                            // Try to update the tables if needed
-                            //DatabaseHandler.Instance.UpdateTable(typeof(Calculation3d));
-                        }
-                        catch(Exception exc)
-                        {
-
-                        }
                         logger.Info($"Database successfully initialized: {database}");
                     }
                     // Presets
@@ -124,15 +113,10 @@ namespace PrintCostCalculator3d
                     if (DatabasePresetsHandler.Instance.IsInitialized)
                     {
                         logger.Info($"Presets database successfully initialized: {database}");
-                        //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     }
                 }
                 catch (Exception ex)
                 {
-                    //var tables = DatabaseHandler.Instance.GetTableMappings(database);
-                    //var attributes = tables.FirstOrDefault(mapping => mapping.TableName == "calculationattributes");
-                    //await DatabaseHandler.Instance.ClearTableAsync(attributes);
-                    //await DatabaseHandler.Instance.TryDropTableAsync(attributes);
                     logger.Error($"Database failed to initialize: {dataPath}\nException: {ex.Message}");
                 }
                 // Load localization (requires settings to be loaded first)               
