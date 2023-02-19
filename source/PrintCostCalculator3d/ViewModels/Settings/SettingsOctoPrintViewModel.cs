@@ -1,4 +1,6 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
@@ -29,8 +31,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Servers
-        ObservableCollection<OctoPrintServer> _servers = new();
-        public ObservableCollection<OctoPrintServer> Servers
+        ObservableCollection<OctoPrintClient> _servers = new();
+        public ObservableCollection<OctoPrintClient> Servers
         {
             get => _servers;
             set
@@ -45,8 +47,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        OctoPrintServer _selectedServer;
-        public OctoPrintServer SelectedServer
+        OctoPrintClient _selectedServer;
+        public OctoPrintClient SelectedServer
         {
             get => _selectedServer;
             set
@@ -73,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Instance
 
-        OctoPrintServer OctoPrint;
+        OctoPrintClient OctoPrint;
 
         int _updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
         public int UpdateInterval
@@ -236,19 +238,6 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-
-        bool _IsLoadingPrinters = false;
-        public bool IsLoadingPrinters
-        {
-            get => _IsLoadingPrinters;
-            set
-            {
-                if (_IsLoadingPrinters == value)
-                    return;
-                _IsLoadingPrinters = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Dynamic
@@ -295,10 +284,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void InitOctoPrint()
         {
-            OctoPrint = new OctoPrintServer()
+            OctoPrint = new OctoPrintClient()
             {
                 ServerAddress = Address,
-                API = API,
+                ApiKey = API,
                 IsSecure = EnableSecureConnection,
             };
         }
@@ -334,7 +323,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             Servers.CollectionChanged += Servers_CollectionChanged;
 
                             ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
@@ -455,7 +444,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrintServer server = new(Address, API, Port, EnableSecureConnection);
+                OctoPrintClient server = new(Address, API, Port, EnableSecureConnection);
                 Servers.Add(server);
             }
             catch (Exception exc)
@@ -487,7 +476,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintNewServerDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    OctoPrintServer server = InstanceConverter.GetServerFromInstance(instance);
+                    OctoPrintClient server = InstanceConverter.GetServerFromInstance(instance);
                     if (server.IsReady)
                     {
                         _ = Task.Run(async () => {
@@ -541,7 +530,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     _ = _childWindow.Close();
 
-                    OctoPrintServer server = InstanceConverter.GetServerFromInstance(instance);
+                    OctoPrintClient server = InstanceConverter.GetServerFromInstance(instance);
                     if (server.IsReady)
                     {
                         _ = Task.Run(async () => {
@@ -595,7 +584,7 @@ namespace PrintCostCalculator3d.ViewModels
                     IList collection = new ArrayList(SelectedServersList);
                     for (int i = 0; i < collection.Count; i++)
                     {
-                        if (collection[i] is not OctoPrintServer obj)
+                        if (collection[i] is not OctoPrintClient obj)
                         {
                             continue;
                         }
@@ -620,7 +609,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrintServer server = SelectedServer;
+                OctoPrintClient server = SelectedServer;
                 CustomDialog _dialog = new() { Title = Strings.EditServer };
                 OctoPrintNewServerDialogViewModel newViewModel = new(async instance =>
                 {
@@ -657,7 +646,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is OctoPrintServer instance)
+                if (parameter is OctoPrintClient instance)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteMaterialHeadline, Strings.DialogDeleteMaterialContent,
@@ -708,7 +697,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is not OctoPrintServer server)
+                if (parameter is not OctoPrintClient server)
                 {
                     return;
                 }
@@ -718,7 +707,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     UpdateServerFromInstance(instance, server);
                     await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.OctoPrint_Servers, Servers);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, (OctoPrintServer)parameter));
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, (OctoPrintClient)parameter));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -744,7 +733,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is OctoPrintServer instance)
+                if (parameter is OctoPrintClient instance)
                 {
                     await instance.CheckOnlineAsync();
                 }
@@ -760,7 +749,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is not OctoPrintServer instance)
+                if (parameter is not OctoPrintClient instance)
                 {
                     return;
                 }
@@ -779,11 +768,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Methods
 
-        void UpdateServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintServer server)
+        void UpdateServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintClient server)
         {
             try
             {
-                OctoPrintServer newServer = InstanceConverter.GetServerFromInstance(instance, server);
+                OctoPrintClient newServer = InstanceConverter.GetServerFromInstance(instance, server);
                 if (newServer.IsReady)
                 {
                     _ = Task.Run(async () => {
@@ -802,7 +791,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
 
             List<Task> tasks = new();
-            foreach (OctoPrintServer server in Servers)
+            foreach (OctoPrintClient server in Servers)
             {
                 tasks.Add(Task.Run(async () =>
                 {

@@ -14,6 +14,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
+    [Obsolete("Migration should be done for most clients, so remove this in later release")]
     public class DatabaseMigrationDialogViewModel : ViewModelBase
     {
         #region Variables

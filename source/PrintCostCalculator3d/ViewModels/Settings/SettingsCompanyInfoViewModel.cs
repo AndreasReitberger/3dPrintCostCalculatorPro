@@ -21,19 +21,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Module
-        bool _isSyncing = false;
-        public bool IsSyncing
-        {
-            get => _isSyncing;
-            set
-            {
-                if (value == _isSyncing)
-                    return;
-                _isSyncing = value;
-                OnPropertyChanged();
-            }
-        }
-
         int _progress = 0;
         public int Progress
         {

@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary.SQLite", "..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj", "{4FE5A729-61AD-4959-889F-F9658466CDEB}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GcodeParserSharp", "..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj", "{A57A6938-9160-4DE4-8EA6-C5A9280E3578}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		All|Any CPU = All|Any CPU
@@ -178,6 +180,36 @@ Global
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x64.Build.0 = Release|Any CPU
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x86.ActiveCfg = Release|Any CPU
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x86.Build.0 = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|Any CPU.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|Any CPU.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|ARM.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|ARM.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|ARM64.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|ARM64.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|x64.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|x64.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|x86.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.All|x86.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|ARM.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|x64.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Debug|x86.Build.0 = Debug|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|ARM.ActiveCfg = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|ARM.Build.0 = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|ARM64.Build.0 = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|x64.ActiveCfg = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|x64.Build.0 = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|x86.ActiveCfg = Release|Any CPU
+		{A57A6938-9160-4DE4-8EA6-C5A9280E3578}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

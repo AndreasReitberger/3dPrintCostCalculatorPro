@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Utilities;
 using System;
@@ -16,8 +17,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        OctoPrintServer _selectedServer;
-        public OctoPrintServer SelectedServer
+        OctoPrintClient _selectedServer;
+        public OctoPrintClient SelectedServer
         {
             get => _selectedServer;
             set
@@ -30,8 +31,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintServer> _servers = new();
-        public ObservableCollection<OctoPrintServer> Servers
+        ObservableCollection<OctoPrintClient> _servers = new();
+        public ObservableCollection<OctoPrintClient> Servers
         {
             get => _servers;
             set
@@ -64,7 +65,7 @@ namespace PrintCostCalculator3d.ViewModels
         public OctoPrintServerSelectionDialogViewModel(
             Action<OctoPrintServerSelectionDialogViewModel> saveCommand,
             Action<OctoPrintServerSelectionDialogViewModel> cancelHandler,
-            ObservableCollection<OctoPrintServer> ServerList,
+            ObservableCollection<OctoPrintClient> ServerList,
             IDialogCoordinator dialogCoordinator
             )
         {
@@ -93,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
         void SelectedServerChangedAction(object p)
         {
-            if(p is OctoPrintServer server)
+            if(p is OctoPrintClient server)
             {
 
             }

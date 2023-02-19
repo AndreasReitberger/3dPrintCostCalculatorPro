@@ -1,13 +1,8 @@
-﻿using AndreasReitberger.Enum;
-using System;
-using System.Collections.Generic;
+﻿using AndreasReitberger.API.OctoPrint.Enum;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
-using PrintCostCalculator3d.Models.Applications;
 
 namespace PrintCostCalculator3d.Converters
 {

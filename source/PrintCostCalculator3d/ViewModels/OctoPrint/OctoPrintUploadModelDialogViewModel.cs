@@ -1,11 +1,10 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -21,7 +20,7 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        readonly OctoPrintServer Server;
+        readonly OctoPrintClient Server;
         #endregion
 
         #region Properties
@@ -167,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Gcodes = files ?? new ObservableCollection<_File>();
                 Location = location ?? Locations[0];
                 Target = target;
-                Server = OctoPrintServer.Instance;
+                Server = OctoPrintClient.Instance;
                 //ModelGroups = new ObservableCollection<string>(server.getModelGroups().GroupNames);
             }
             catch (Exception exc)

@@ -8,12 +8,12 @@
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
     
-    xmlns:models="clr-namespace:AndreasReitberger;assembly=OctoPrintSharpApi"
+    xmlns:models="clr-namespace:AndreasReitberger.API.OctoPrint;assembly=OctoPrintSharpApi"
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
     
     mc:Ignorable="d" 
-    d:DataContext="{d:DesignInstance models:OctoPrintServer}"
+    d:DataContext="{d:DesignInstance models:OctoPrintClient}"
     d:DesignHeight="180" d:DesignWidth="450"
     >
     <UserControl.Resources>

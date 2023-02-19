@@ -1,16 +1,14 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Enum;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Enum;
+using AndreasReitberger.API.OctoPrint.Models;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -160,8 +158,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintServer> _servers = new();
-        public ObservableCollection<OctoPrintServer> Servers
+        ObservableCollection<OctoPrintClient> _servers = new();
+        public ObservableCollection<OctoPrintClient> Servers
         {
             get => _servers;
             set
@@ -172,8 +170,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        OctoPrintServer _instance;
-        public OctoPrintServer Instance
+        OctoPrintClient _instance;
+        public OctoPrintClient Instance
         {
             get => _instance;
             set
@@ -605,7 +603,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region OctoPrintServer
         void InitServer(string Printer = "")
         {
-            OctoPrintServer server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
+            OctoPrintClient server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
             if (server != null)
             {
                 Instance = server;
@@ -697,7 +695,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);

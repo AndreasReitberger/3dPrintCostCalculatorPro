@@ -241,7 +241,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Selection
         public ICommand OnSelectedManufacturerChangedCommand => new RelayCommand((p) => OnSelectedManufacturerChangedAction(p));
-        void OnSelectedManufacturerChangedAction(object? parameter)
+        void OnSelectedManufacturerChangedAction(object parameter)
         {
             try
             {

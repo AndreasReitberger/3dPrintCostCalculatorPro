@@ -139,7 +139,6 @@ namespace PrintCostCalculator3d.ViewModels
             IsEdit = server != null;
             try
             {
-                //server ??= new OctoPrintServer();
                 LoadItem(server ?? new RepetierServerPro() { Port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort });
                 logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
