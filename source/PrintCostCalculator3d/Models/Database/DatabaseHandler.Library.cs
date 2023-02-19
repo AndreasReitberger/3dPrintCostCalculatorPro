@@ -1,11 +1,7 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
+﻿using AndreasReitberger.Models.Database.Events;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
-using AndreasReitberger.Models.Database.Events;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
 using SQLiteNetExtensionsAsync.Extensions;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -524,7 +520,7 @@ namespace PrintCostCalculator3d.Models.Database
                     calculations[i].Materials.FirstOrDefault();
 
                 //if(calculations[i].IsCalculated == false)
-                calculations[i]?.Calculate();
+                calculations[i]?.CalculateCosts();
             }
             return calculations;
         }

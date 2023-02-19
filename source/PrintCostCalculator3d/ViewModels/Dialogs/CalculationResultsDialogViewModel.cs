@@ -729,15 +729,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             LoadDetails();
-            /*
-            SelectedCalculation.RecalculationNeeded += (sender, args) =>
-            {
-                SelectedCalculation.Calculate();
-                LoadDetails();
-            };
-            */
             Task.Run(async () => await OnDialogVisibleAsync());
-            //Calculations.CollectionChanged += Calculations_CollectionChanged;
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
@@ -1068,7 +1060,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     // Reload details
                     if (SelectedCalculation.Material != null)
                     {
-                        SelectedCalculation.Calculate();
+                        SelectedCalculation.CalculateCosts();
                         LoadDetails();
                     }
                 }

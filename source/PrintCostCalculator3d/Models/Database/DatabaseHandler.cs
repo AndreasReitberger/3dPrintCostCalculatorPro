@@ -1,25 +1,21 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Models.Database.Events;
+using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
+using AndreasReitberger.Print3d.SQLite.Interfaces;
+using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
+using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using AndreasReitberger.Print3d.SQLite.StorageAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database.Settings;
 using SQLite;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using AndreasReitberger.Print3d.SQLite.Interfaces;
-using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
-using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
-using AndreasReitberger.Print3d.SQLite.FileAdditions;
-using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 
 namespace PrintCostCalculator3d.Models.Database
 {
@@ -287,6 +283,11 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<WorkstepCalculation>();
             Database?.CreateTable<WorkstepDurationCalculation>();
             Database?.CreateTable<CustomAdditionCalculation>();
+            Database?.CreateTable<Item3d>();
+            Database?.CreateTable<Item3dUsage>();
+            Database?.CreateTable<Storage3dItem>();
+            Database?.CreateTable<Storage3dTransaction>();
+            Database?.CreateTable<Storage3d>();
 
             Database?.CreateTable<DatabaseSettingsKeyValuePair>();
         }
@@ -329,6 +330,11 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync?.CreateTableAsync<WorkstepCalculation>();
             await DatabaseAsync?.CreateTableAsync<WorkstepDurationCalculation>();
             await DatabaseAsync?.CreateTableAsync<CustomAdditionCalculation>();
+            await DatabaseAsync.CreateTableAsync<Item3d>();
+            await DatabaseAsync.CreateTableAsync<Item3dUsage>();
+            await DatabaseAsync.CreateTableAsync<Storage3dItem>();
+            await DatabaseAsync.CreateTableAsync<Storage3dTransaction>();
+            await DatabaseAsync.CreateTableAsync<Storage3d>();
 
             await DatabaseAsync?.CreateTableAsync<DatabaseSettingsKeyValuePair>();
         }

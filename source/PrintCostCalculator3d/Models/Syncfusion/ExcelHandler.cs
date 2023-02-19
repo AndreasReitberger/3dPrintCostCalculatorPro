@@ -94,7 +94,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     if (!currentCalculation.IsCalculated)
                     {
                         // Ensure that the 
-                        currentCalculation.Calculate();
+                        currentCalculation.CalculateCosts();
                     }
                     foreach (Printer3d printer in currentCalculation.Printers)
                     {
@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             currentCalculation.Material = material;
                             currentCalculation.Printer = printer;
                             // Needed if material or printer is switched
-                            currentCalculation.Calculate();
+                            currentCalculation.CalculateCosts();
 
                             var printCosts = currentCalculation.MachineCosts;
                             worksheet.Range[string.Format("G{0}", currentRow)].Number = Convert.ToDouble(printCosts);

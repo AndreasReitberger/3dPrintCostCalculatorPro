@@ -2191,7 +2191,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     if(!calc.IsCalculated)
                     {
-                        calc.Calculate();
+                        calc.CalculateCosts();
                     }
                     switch (msg.Action)
                     {
@@ -3604,7 +3604,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.ExcludeMaterialCostsFromMarginCalculation = ExcludeMaterialCostsFromMarginCalculation;
 
                 //calculation.DifferFileCosts = true;
-                calculation.Calculate();
+                calculation.CalculateCosts();
                 Calculation = calculation;
 
                 OnPropertyChanged(nameof(Calculation));
@@ -5503,7 +5503,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (ShowCalculationResultPopup)
                     {
                         if (!Calculation.IsCalculated) 
-                            Calculation.Calculate();
+                            Calculation.CalculateCosts();
                         await ShowCalculationResult(Calculation);
                     }
                 }
