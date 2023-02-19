@@ -1,8 +1,7 @@
-﻿using System;
+﻿using AndreasReitberger.API.OctoPrint.Models;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
-using AndreasReitberger.Models;
 
 namespace PrintCostCalculator3d.Converters
 {

@@ -109,7 +109,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
         
-        Unit _unit = Unit.kg;
+        Unit _unit = Unit.Kilogramm;
         public Unit Unit
         {
             get => _unit;

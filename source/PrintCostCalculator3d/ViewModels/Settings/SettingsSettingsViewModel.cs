@@ -58,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (!IsLoading)
                 {
-                    MakePortable(value);
+                    Task.Run(async() => await MakePortable(value));
                 }
                 _isPortable = value;
                 OnPropertyChanged();
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ChangeSettingsCommand => new RelayCommand(p => ChangeSettingsAction());
+        public ICommand ChangeSettingsCommand => new RelayCommand(async (p) => await ChangeSettingsAction());
 
         // Check if a file(name) is a settings file
         static bool FilesContainsSettingsFiles(IEnumerable<string> files)

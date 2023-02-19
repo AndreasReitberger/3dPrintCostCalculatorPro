@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.Models;
 using MahApps.Metro.IconPacks;
 using System;
 using System.Collections.Generic;

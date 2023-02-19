@@ -1,5 +1,4 @@
-﻿using AndreasReitberger;
-using log4net;
+﻿using AndreasReitberger.API.OctoPrint;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.ViewModels;
 using System.Threading.Tasks;
@@ -16,7 +15,7 @@ namespace PrintCostCalculator3d.Views
         readonly OctoPrintControlPanelViewModel _viewModel;
         #endregion
 
-        public OctoPrintControlPanelView(string printer, OctoPrintServer server)
+        public OctoPrintControlPanelView(string printer, OctoPrintClient server)
         {
             InitializeComponent();
             DataContext = _viewModel = new OctoPrintControlPanelViewModel(DialogCoordinator.Instance, printer, server);

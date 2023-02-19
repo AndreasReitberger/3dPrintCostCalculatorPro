@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using HelixToolkit.Wpf.SharpDX.Utilities;
@@ -43,7 +44,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Variables
         IDialogCoordinator _dialogCoordinator;
         readonly Logger Logger = Logger.Instance;
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        //static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         static readonly NVOptimusEnabler nvEnabler = new();
         //FirebaseHandler FirebaseHandler;
         //SharedLicenseManager LicenseManager;
@@ -367,8 +368,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintServer> OctoPrintServers
+        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
+        public ObservableCollection<OctoPrintClient> OctoPrintServers
         {
             get => _octoPrintServers;
             set
@@ -653,11 +654,11 @@ namespace PrintCostCalculator3d.ViewModels
         void InitializePrintServers()
         {
             OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
-            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(ApplicationSettingsKey.OctoPrint_Servers, new());
+            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
             if (OctoPrintServers.Count > 0)
             {
-                OctoPrintServer octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
-                OctoPrintServer.Instance = octo ?? OctoPrintServers[0];
+                OctoPrintClient octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
+                OctoPrintClient.Instance = octo ?? OctoPrintServers[0];
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);

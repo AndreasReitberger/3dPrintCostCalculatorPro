@@ -1,9 +1,7 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Print3d;
-using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.Models;
-using AndreasReitberger.Print3d.SQLite.FileAdditions;
-using AndreasReitberger.Print3d.SQLite;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
@@ -12,7 +10,6 @@ using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
@@ -26,7 +23,6 @@ using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dashboard;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -702,8 +698,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        OctoPrintServer _octoPrint;
-        public OctoPrintServer OctoPrint
+        OctoPrintClient _octoPrint;
+        public OctoPrintClient OctoPrint
         {
             get => _octoPrint;
             set
@@ -2103,7 +2099,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 FilePath = Gcode.FilePath,
                                 PrintTime = Gcode.PrintTime,
                                 Volume = Gcode.ExtrudedFilamentVolume,
-                                Weight = new ModelWeight(-1, Unit.g),
+                                Weight = new ModelWeight(-1, Unit.Gramm),
                             });
                             logger.Info(string.Format(Strings.EventAddedItemFormated, Gcode.FileName));
                         }
@@ -3076,7 +3072,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrint = OctoPrintServer.Instance;
+                OctoPrint = OctoPrintClient.Instance;
                 OctoPrintValid = OctoPrint.IsReady;
                 logger.Info(string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
             }

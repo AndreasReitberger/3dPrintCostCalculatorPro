@@ -254,7 +254,8 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     if (!string.IsNullOrEmpty(BackupPath))
                     {
-                        SaveCurrentSessionCalculations(BackupPath);
+                        // Not needed anymore while using database
+                        //SaveCurrentSessionCalculations(BackupPath);
                     }
                 }
             }

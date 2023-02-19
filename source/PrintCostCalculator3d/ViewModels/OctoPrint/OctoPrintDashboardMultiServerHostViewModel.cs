@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
@@ -132,8 +133,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Servers
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintServer> Servers
+        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
+        public ObservableCollection<OctoPrintClient> Servers
         {
             get => _octoPrintServers;
             set
@@ -305,7 +306,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             HasServers = Servers?.Count > 0;
 
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);

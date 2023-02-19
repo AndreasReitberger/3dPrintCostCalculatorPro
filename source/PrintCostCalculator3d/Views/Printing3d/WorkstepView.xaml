@@ -173,7 +173,7 @@
                                         </CustomControls:MultiSelectListBox.GroupStyle>
                                         <CustomControls:MultiSelectListBox.ItemTemplate>
                                             <DataTemplate>
-                                                <templates:WorkstepViewInfoCardTemplate />
+                                                <templates:WorkstepViewInfoListTemplate />
                                             </DataTemplate>
                                         </CustomControls:MultiSelectListBox.ItemTemplate>
                                         <CustomControls:MultiSelectListBox.ItemContainerStyle>

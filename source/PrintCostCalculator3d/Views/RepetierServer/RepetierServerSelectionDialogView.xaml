@@ -12,7 +12,7 @@
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              
     MinWidth="840"
-    mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:OctoPrintServerSelectionDialogViewModel}"
+    mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:RepetierServerSelectionDialogViewModel}"
     d:DesignHeight="230" d:DesignWidth="650"
     >
     <UserControl.Resources>

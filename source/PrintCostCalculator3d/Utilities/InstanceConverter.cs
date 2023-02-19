@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
@@ -312,15 +313,15 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region PrintServers
-        public static OctoPrintServer GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintServer server = null)
+        public static OctoPrintClient GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintClient server = null)
         {
-            OctoPrintServer temp = server ?? new OctoPrintServer();
+            OctoPrintClient temp = server ?? new();
             try
             {
                 temp.Id = instance.Id;
                 temp.ServerAddress = instance.Address;
                 temp.Port = instance.Port;
-                temp.API = instance.API;
+                temp.ApiKey = instance.API;
                 temp.IsSecure = instance.SSL;
             }
             catch (Exception exc)

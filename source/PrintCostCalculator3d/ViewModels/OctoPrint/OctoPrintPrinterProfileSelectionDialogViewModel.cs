@@ -1,4 +1,6 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Dispatch;
@@ -20,7 +22,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        OctoPrintServer OctoPrintServer;
+        OctoPrintClient OctoPrintServer;
 
         bool _isReady = false;
         public bool IsReady
@@ -101,27 +103,14 @@ namespace PrintCostCalculator3d.ViewModels
                 
             }
         }
-
-        bool _IsLoadingPrinters = false;
-        public bool IsLoadingPrinters
-        {
-            get => _IsLoadingPrinters;
-            set
-            {
-                if (_IsLoadingPrinters == value)
-                    return;
-                _IsLoadingPrinters = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
 
         public OctoPrintPrinterProfileSelectionDialogViewModel(
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> saveCommand, 
-            Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler, 
-            OctoPrintServer instance,
+            Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler,
+            OctoPrintClient instance,
             IDialogCoordinator dialogCoordinator
             )
         {
@@ -146,7 +135,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        async Task InitOctoPrintAsync(OctoPrintServer instance)
+        async Task InitOctoPrintAsync(OctoPrintClient instance)
         {
             try
             {

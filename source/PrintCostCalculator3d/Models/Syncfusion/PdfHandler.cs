@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Media.Imaging;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
@@ -56,7 +57,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             float leftMargin = 20;
             float offsetY = 40;
-            float verticalSpacing = 14;
+            //float verticalSpacing = 14;
 
             float currentY = 0;
             //Draw the text
@@ -400,16 +401,29 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
                     costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
 
+                    List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = costs
+                            //.Where(f => f?.FileId == file?.Id)
+                            .GroupBy(cost => cost.AttributeType)
+                            .ToList();
                     int i = 0;
-                    foreach (Calculation3dChartItem item in costs)
+                    foreach (IGrouping<CalculationAttributeType, Calculation3dChartItem> item in additionalCosts)
                     {
+                        var curItem = item.FirstOrDefault();
+                        double value = item.Sum(item => item.Value);
+                        string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
+                        File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
+                        if(file != null)
+                        {
+                            // Remove the file name from the attribute
+                            name = name?.Replace($"({file.Name})", string.Empty);
+                        }
                         int alternate = i % 2;
                         PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
                         pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
                         pdfGridRow.Height = 20;
 
-                        pdfGridRow.Cells[0].Value = item.Name;
-                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", item.Value);
+                        pdfGridRow.Cells[0].Value = name;
+                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", value);
                         i++;
                     }
 

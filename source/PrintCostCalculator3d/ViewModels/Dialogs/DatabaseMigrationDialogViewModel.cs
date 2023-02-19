@@ -14,6 +14,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
+    [Obsolete("Migration should be done for most clients, so remove this in later release")]
     public class DatabaseMigrationDialogViewModel : ViewModelBase
     {
         #region Variables
@@ -159,6 +160,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Migration
         public ICommand PreparteMigrationCommand => new RelayCommand(async (p) => await PrepareMigrationAction());
+        [Obsolete("Migration should be done for most clients, so remove this in later release")]
         async Task PrepareMigrationAction()
         {
             try
@@ -227,12 +229,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             //var t = !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
             return PreperationDone;
         }
+        [Obsolete("Migration should be done for most clients, so remove this in later release")]
         async Task MigrateDatabaseAction()
         {
             try
             {
                 // Backup current settings
-                bool cancel = false;
+                //bool cancel = false;
                 string backupSettings = string.Empty;
                 backupSettings = FileManager.BrowseFolder();
                 if (string.IsNullOrEmpty(backupSettings))

@@ -582,11 +582,11 @@ namespace PrintCostCalculator3d.Models.Database
                     _ = await DeleteWorkstepDurationAsync(calculation.WorkStepDurations[i]);
                 }
             }
-            return await DatabaseAsync?.DeleteAsync<Calculation3d>(calculation?.Id);
             if (updateList)
             {
                 await RerfreshCalculationsAsync();
             }
+            return await DatabaseAsync?.DeleteAsync<Calculation3d>(calculation?.Id);
         }
 
         public async Task<int[]> DeleteCalculationsAsync(List<Calculation3d> calculations, bool updateList = true)
@@ -606,11 +606,11 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task<int> DeleteAllCalculationsAsync(bool updateList = true)
         {
-            return await DatabaseAsync?.DeleteAllAsync<Calculation3d>();
             if (updateList)
             {
                 await RerfreshCalculationsAsync();
             }
+            return await DatabaseAsync?.DeleteAllAsync<Calculation3d>();
         }
 
         #endregion
