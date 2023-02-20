@@ -57,6 +57,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+        Material3d _material;
+        public Material3d Material
+        {
+            get => _material;
+            set
+            {
+                if (value == _material)
+                    return;
+
+                _material = value;
+                OnPropertyChanged();
+            }
+        }
         
         Guid _id = Guid.NewGuid();
         public Guid Id
@@ -473,16 +486,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             _dialogCoordinator = dialogCoordinator;
 
             IsEdit = material != null;
+            Material = material;
+            /**/
             try
             {
-                LoadItem(material ?? new Material3d());
-                Task.Run(async () => await OnDialogVisibleAsync());
+                Task.Run(async () =>
+                {
+                    await OnDialogVisibleAsync();
+                    LoadItem(material ?? new Material3d());
+                });
                 logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
+            
         }
         #endregion
 
@@ -543,7 +562,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     RefreshingRate = refreshingRatio.Value;
                 }
             }
-            BuildCollectionView();
+            //BuildCollectionView();
 
             if (SelectedMaterialTypeChangedCommand.CanExecute(MaterialFamily))
             {
@@ -846,12 +865,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     Material3dType type = o as Material3dType;
                     return type.Family == materialKind;
                 };
-                IEnumerable<Material3dType> filteredItems = view.Cast<Material3dType>();
-                if (filteredItems.Count() > 0)
+                List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
+                if (filteredItems.Count > 0)
                 {
-                    if(!filteredItems.Contains(TypeOfMaterial))
+                    //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
+                    var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
+                    if(typeFound == null)
+                    //if(!filteredItems.Contains(TypeOfMaterial))
                     {
-                        TypeOfMaterial = filteredItems.ElementAt(0);
+                        TypeOfMaterial = filteredItems.FirstOrDefault();
                     }
                 }
                 else

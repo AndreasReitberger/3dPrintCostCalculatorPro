@@ -1,7 +1,5 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.Globalization;
 using System.Windows.Data;
 

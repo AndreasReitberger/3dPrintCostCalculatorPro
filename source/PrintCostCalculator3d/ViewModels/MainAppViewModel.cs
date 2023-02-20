@@ -1055,21 +1055,32 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 var updater = new Updater();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
+                updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.Error += Updater_Error;
                 updater.Check();
             }
         }
 
-        static void Updater_Error(object sender, EventArgs e)
+        void Updater_NoUpdateAvailable(object sender, EventArgs e)
         {
-            //logger.ErrorFormat(Strings.EventUpdateErrorFormated, e.ToString());
+#if DEBUG
+            logger.InfoFormat(Strings.EventNoUpdateAvailable, e.ToString());
+#endif
+        }
+
+        void Updater_Error(object sender, EventArgs e)
+        {
+            logger.ErrorFormat(Strings.EventUpdateErrorFormated, e.ToString());
             //  Log
         }
 
         void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
         {
-            UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
-            IsUpdateAvailable = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
+                IsUpdateAvailable = true;
+            });
             if (UseNewUpdateManager && false)
             {
                 NUpdateManager manager = NUpdateManager.Instance;

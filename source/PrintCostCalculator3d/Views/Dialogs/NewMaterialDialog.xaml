@@ -180,11 +180,11 @@
                                 Margin="5"
                                 />
                                 <ComboBox 
-                                x:Name="cbMaterialTypes" 
-                                SelectedItem="{Binding TypeOfMaterial, Mode=TwoWay}" 
-                                ItemsSource="{Binding MaterialTypeViews}"
-                                Height="38"
-                                Margin="5">
+                                    x:Name="cbMaterialTypes" 
+                                    SelectedItem="{Binding TypeOfMaterial, Mode=Default}" 
+                                    ItemsSource="{Binding MaterialTypeViews}"
+                                    Height="38"
+                                    Margin="5">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock
