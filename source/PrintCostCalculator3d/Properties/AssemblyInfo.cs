@@ -8,7 +8,7 @@ using System.Windows;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andreas Reitberger Kleinunternehmen")]
 [assembly: AssemblyProduct("3D Print Cost Calculator 2.0")]
-[assembly: AssemblyCopyright("Copyright © Andreas Reitberger 2019-2022")]
+[assembly: AssemblyCopyright("Copyright © Andreas Reitberger 2019-2023")]
 [assembly: AssemblyTrademark("Andreas Reitberger")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]

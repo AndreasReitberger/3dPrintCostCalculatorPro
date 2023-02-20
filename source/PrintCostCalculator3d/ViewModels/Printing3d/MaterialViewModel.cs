@@ -22,6 +22,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
@@ -280,6 +281,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     DataContext = newViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                //await _dialog.WaitForLoadAsync();
+                //newViewModel.OnInitialized();
             }
             catch(Exception exc)
             {
@@ -328,6 +331,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     DataContext = newMaterialViewModel
                 };
                 await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                //newMaterialViewModel.OnInitialized();
             }
             catch(Exception exc)
             {
@@ -422,6 +426,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     DataContext = newMaterialViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                //await _dialog.WaitForLoadAsync();
+                //newMaterialViewModel.OnInitialized();
             }
             catch (Exception exc)
             {
@@ -514,6 +520,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     DataContext = newMaterialViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                //await _dialog.WaitForLoadAsync();
+                //newMaterialViewModel.OnInitialized();
             }
             catch (Exception exc)
             {
