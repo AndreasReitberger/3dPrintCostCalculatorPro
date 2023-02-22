@@ -1,7 +1,8 @@
 ﻿using AndreasReitberger.Models;
 using CommunityToolkit.Mvvm.Messaging;
+using HelixToolkit.SharpDX.Core;
+using HelixToolkit.SharpDX.Core.Animations;
 using HelixToolkit.Wpf.SharpDX;
-using HelixToolkit.Wpf.SharpDX.Animations;
 using MahApps.Metro.Controls.Dialogs;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;

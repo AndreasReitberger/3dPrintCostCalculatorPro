@@ -1,5 +1,5 @@
-﻿using HelixToolkit.Wpf.SharpDX;
-using HelixToolkit.Wpf.SharpDX.Model.Scene;
+﻿using HelixToolkit.SharpDX.Core;
+using HelixToolkit.SharpDX.Core.Model.Scene;
 using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.ViewModels.Helix

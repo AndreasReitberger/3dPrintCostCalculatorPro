@@ -1,23 +1,18 @@
 ﻿using AndreasReitberger;
-using AndreasReitberger.Print3d.Enums;
+using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Models;
-using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
-using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Slicer;
-using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
-using AndreasReitberger.Print3d.SQLite;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -376,8 +371,8 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintServer> OctoPrintServers
+        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
+        public ObservableCollection<OctoPrintClient> OctoPrintServers
         {
             get => _octoPrintServers;
             set

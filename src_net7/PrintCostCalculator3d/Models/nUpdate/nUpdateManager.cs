@@ -1,13 +1,10 @@
-﻿using nUpdate.UI.WPF;
-using nUpdate.Updating;
+﻿using nUpdate.Updating;
 using PrintCostCalculator3d.Models.Update;
-using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Models.nUpdate
@@ -95,7 +92,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
                 OnPropertyChanged();
             }
         }
-
+        /*
         UpdaterUI _ui;
         public UpdaterUI UI
         { 
@@ -107,7 +104,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
                 OnPropertyChanged();
             }
         }
-
+        */
         #endregion
 
         #region EvemtHandlers
@@ -149,7 +146,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
                 IncludeBeta = IncludeBetaVersions,
                 IncludeAlpha = IncludeAlphaVersions
             };
-            UI = new UpdaterUI(Manager, SynchronizationContext.Current);         
+            //UI = new UpdaterUI(Manager, SynchronizationContext.Current);         
         }
 
         #region Methods
@@ -198,10 +195,13 @@ namespace PrintCostCalculator3d.Models.nUpdate
                 OnError();
             }
         }
+        [Obsolete("Not supported on net7")]
         public void ShowUpdateUi()
         {
+            /*
             if(UI != null)
                 UI.ShowUserInterface();
+            */
         }
         #endregion
 

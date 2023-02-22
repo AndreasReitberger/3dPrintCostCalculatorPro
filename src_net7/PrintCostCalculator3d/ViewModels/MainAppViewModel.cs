@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using HelixToolkit.Wpf.SharpDX.Utilities;
@@ -43,8 +44,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Variables
         IDialogCoordinator _dialogCoordinator;
         readonly Logger Logger = Logger.Instance;
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        static readonly NVOptimusEnabler nvEnabler = new();
+        //static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        //static readonly NVOptimusEnabler nvEnabler = new();
         //FirebaseHandler FirebaseHandler;
         //SharedLicenseManager LicenseManager;
         #endregion
@@ -367,8 +368,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<OctoPrintServer> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintServer> OctoPrintServers
+        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
+        public ObservableCollection<OctoPrintClient> OctoPrintServers
         {
             get => _octoPrintServers;
             set
@@ -653,11 +654,11 @@ namespace PrintCostCalculator3d.ViewModels
         void InitializePrintServers()
         {
             OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
-            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(ApplicationSettingsKey.OctoPrint_Servers, new());
+            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
             if (OctoPrintServers.Count > 0)
             {
-                OctoPrintServer octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
-                OctoPrintServer.Instance = octo ?? OctoPrintServers[0];
+                OctoPrintClient octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
+                OctoPrintClient.Instance = octo ?? OctoPrintServers[0];
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
@@ -1054,21 +1055,32 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 var updater = new Updater();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
+                updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.Error += Updater_Error;
                 updater.Check();
             }
         }
 
-        static void Updater_Error(object sender, EventArgs e)
+        void Updater_NoUpdateAvailable(object sender, EventArgs e)
         {
-            //logger.ErrorFormat(Strings.EventUpdateErrorFormated, e.ToString());
+#if DEBUG
+            logger.InfoFormat(Strings.EventNoUpdateAvailable, e.ToString());
+#endif
+        }
+
+        void Updater_Error(object sender, EventArgs e)
+        {
+            logger.ErrorFormat(Strings.EventUpdateErrorFormated, e.ToString());
             //  Log
         }
 
         void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
         {
-            UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
-            IsUpdateAvailable = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
+                IsUpdateAvailable = true;
+            });
             if (UseNewUpdateManager && false)
             {
                 NUpdateManager manager = NUpdateManager.Instance;

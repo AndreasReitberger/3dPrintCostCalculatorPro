@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.32112.339
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{37836D59-4A5D-4691-8FBC-C89C94EB7657}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{37836D59-4A5D-4691-8FBC-C89C94EB7657}"
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "3dPrintCostCalculator.SetupWizard", "SetupWizard\SetupWizard.vdproj", "{9AFD76F1-B18C-4302-B357-1C79A0A8545E}"
 EndProject
@@ -12,6 +12,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary", "..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary\3dPrintCalculatorLibrary.csproj", "{1D466E28-7617-45DC-B6AE-AD44D90A38C0}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary.SQLite", "..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj", "{4FE5A729-61AD-4959-889F-F9658466CDEB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GcodeParserSharp", "..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj", "{9DDF7308-5FB5-4BEC-8BC2-64718462483D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -178,6 +180,36 @@ Global
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x64.Build.0 = Release|Any CPU
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x86.ActiveCfg = Release|Any CPU
 		{4FE5A729-61AD-4959-889F-F9658466CDEB}.Release|x86.Build.0 = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|Any CPU.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|ARM.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|ARM.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|ARM64.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|ARM64.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|x64.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|x64.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|x86.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.All|x86.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|ARM.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|x64.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Debug|x86.Build.0 = Debug|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|ARM.ActiveCfg = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|ARM.Build.0 = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|ARM64.Build.0 = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|x64.ActiveCfg = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|x64.Build.0 = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|x86.ActiveCfg = Release|Any CPU
+		{9DDF7308-5FB5-4BEC-8BC2-64718462483D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Models;
-using System;
+﻿using AndreasReitberger.API.OctoPrint.Models;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;

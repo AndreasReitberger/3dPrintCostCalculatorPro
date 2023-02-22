@@ -492,9 +492,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsEdit = printer != null;
             try 
             {
-                LoadItem(printer ?? new Printer3d());
-
                 Task.Run(async () => await OnDialogVisibleAsync());
+                LoadItem(printer ?? new Printer3d());
                 logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)

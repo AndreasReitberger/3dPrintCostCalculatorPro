@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         public string CompanyFax { get; set; }
         public string CompanyMail { get; set; }
         public string CompanyWebsite { get; set; }
-        public byte[] Logo { get; set; }
+        public byte[] Logo { get; set; } = Array.Empty<byte>();
         public int LogoWidth { get; set; } = 250;
         #endregion
 

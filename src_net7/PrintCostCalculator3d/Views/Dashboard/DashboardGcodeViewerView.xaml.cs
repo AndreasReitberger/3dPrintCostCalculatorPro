@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.Wpf.SharpDX;
+using HelixToolkit.SharpDX.Core;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;

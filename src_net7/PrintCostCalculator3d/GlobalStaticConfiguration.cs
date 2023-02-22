@@ -1,5 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using HelixToolkit.Wpf.SharpDX;
+using HelixToolkit.SharpDX.Core;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;

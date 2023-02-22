@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Media.Media3D;
 
 using HelixToolkit.Wpf;
-using HelixToolkit.Wpf.SharpDX;
+using HelixToolkit.SharpDX.Core;
 using PrintCostCalculator3d.Resources.Localization;
 using log4net;
 

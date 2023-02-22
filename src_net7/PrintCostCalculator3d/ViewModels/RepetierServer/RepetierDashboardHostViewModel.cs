@@ -706,7 +706,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     SessionId = JsonConvert.DeserializeObject<EventSession>(message);
                 }
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true));
+                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
                 {
                     logger.DebugFormat(Strings.EventWebSocketMessageReceivedFormated, message);
                 }

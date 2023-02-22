@@ -254,7 +254,8 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     if (!string.IsNullOrEmpty(BackupPath))
                     {
-                        SaveCurrentSessionCalculations(BackupPath);
+                        // Not needed anymore while using database
+                        //SaveCurrentSessionCalculations(BackupPath);
                     }
                 }
             }
@@ -364,6 +365,7 @@ namespace PrintCostCalculator3d.Utilities
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+        [Obsolete("Due to database saving, this became obsolete")]
         public void SaveCurrentSessionCalculations(string filePath)
         {
             try

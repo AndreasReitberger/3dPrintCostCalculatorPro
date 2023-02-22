@@ -1,4 +1,6 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -31,8 +33,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Severs
-        ObservableCollection<OctoPrintServer> _servers = new();
-        public ObservableCollection<OctoPrintServer> Servers
+        ObservableCollection<OctoPrintClient> _servers = new();
+        public ObservableCollection<OctoPrintClient> Servers
         {
             get => _servers;
             set
@@ -43,8 +45,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        OctoPrintServer _selectedServer;
-        public OctoPrintServer SelectedServer
+        OctoPrintClient _selectedServer;
+        public OctoPrintClient SelectedServer
         {
             get => _selectedServer;
             set
@@ -399,7 +401,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintServer>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             SelectedServer = Servers?.FirstOrDefault();
 
                             Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());
@@ -583,7 +585,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         case "folder":
                             SubFolders.Push(info.Name);
-                            CurrentPath = OctoPrintServer.ConvertStackToPath(SubFolders, "/");
+                            CurrentPath = OctoPrintClient.ConvertStackToPath(SubFolders, "/");
                             CreateModelViewInfos();
                             break;
                         case "gcode":
@@ -640,7 +642,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 string p = SubFolders.Pop();
-                CurrentPath = OctoPrintServer.ConvertStackToPath(SubFolders, "/");
+                CurrentPath = OctoPrintClient.ConvertStackToPath(SubFolders, "/");
                 CreateModelViewInfos();
             }
             catch (Exception exc)

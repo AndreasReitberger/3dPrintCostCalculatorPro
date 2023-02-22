@@ -1,17 +1,15 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Enum;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Enum;
+using AndreasReitberger.API.OctoPrint.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Applications;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -265,8 +263,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Server
-        OctoPrintServer _instance; // = RepetierServerPro.Instance;
-        public OctoPrintServer Instance
+        OctoPrintClient _instance;
+        public OctoPrintClient Instance
         {
             get => _instance;
             set
@@ -771,7 +769,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Constructor, LoadSettings
 
-        public OctoPrintControlPanelViewModel(IDialogCoordinator dialog, string printer, OctoPrintServer Server)
+        public OctoPrintControlPanelViewModel(IDialogCoordinator dialog, string printer, OctoPrintClient Server)
         {
             _dialogCoordinator = dialog;
             Printer = printer;
@@ -1481,7 +1479,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         case "folder":
                             SubFolders.Push(info.Name);
-                            CurrentPath = OctoPrintServer.ConvertStackToPath(SubFolders, "/");
+                            CurrentPath = OctoPrintClient.ConvertStackToPath(SubFolders, "/");
                             //Models = await OctoPrint.retrieveAllFilesAsModelAsCollection(Location.Location, CurrentPath = convertStackToPath(SubFolders, "/"));
                             CreateModelViewInfos();
                             break;
@@ -1507,7 +1505,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 string p = SubFolders.Pop();
-                CurrentPath = OctoPrintServer.ConvertStackToPath(SubFolders, "/");
+                CurrentPath = OctoPrintClient.ConvertStackToPath(SubFolders, "/");
                 CreateModelViewInfos();
             }
             catch (Exception exc)
@@ -1617,28 +1615,28 @@ namespace PrintCostCalculator3d.ViewModels
                     switch(direction)
                     {
                         case "Left":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, -DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, -DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false);
                             break;
                         case "Right":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false);
                             break;
                         case "Forward":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, double.PositiveInfinity, DistanceMovement, double.PositiveInfinity, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, DistanceMovement, double.PositiveInfinity, false);
                             break;
                         case "Backward":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, double.PositiveInfinity, -DistanceMovement, double.PositiveInfinity, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, -DistanceMovement, double.PositiveInfinity, false);
                             break;
                         case "Up":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, DistanceMovement, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, DistanceMovement, false);
                             break;
                         case "Down":
-                            _ = await OctoPrintServer.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, -DistanceMovement, false);
+                            _ = await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, -DistanceMovement, false);
                             break;
                         case "Extrude":
-                            _ = await OctoPrintServer.Instance.ExtrudeSelectedToolAsync(speed, DistanceMovement);
+                            _ = await OctoPrintClient.Instance.ExtrudeSelectedToolAsync(speed, DistanceMovement);
                             break;
                         case "Retract":
-                            _ = await OctoPrintServer.Instance.RetractSelectedToolAsync(speed, DistanceMovement);
+                            _ = await OctoPrintClient.Instance.RetractSelectedToolAsync(speed, DistanceMovement);
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(direction);
