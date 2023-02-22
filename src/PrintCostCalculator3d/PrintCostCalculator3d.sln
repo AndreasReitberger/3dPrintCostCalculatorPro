@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GcodeParserSharp", "..\..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj", "{363A6C87-1825-41E3-B083-9E47634AF3AC}"
 EndProject
@@ -12,6 +12,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary.SQLite", "..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj", "{40462055-3DE5-4797-BD61-73004C22E819}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LexOfficeSharpApi", "..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj", "{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "3dPrintCostCalculator.SetupWizard", "SetupWizard\SetupWizard.vdproj", "{EA38C186-5FBB-4782-8E1E-8ED747D7C31F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA38C186-5FBB-4782-8E1E-8ED747D7C31F}.Debug|Any CPU.ActiveCfg = Debug
+		{EA38C186-5FBB-4782-8E1E-8ED747D7C31F}.Debug|Any CPU.Build.0 = Debug
+		{EA38C186-5FBB-4782-8E1E-8ED747D7C31F}.Release|Any CPU.ActiveCfg = Release
+		{EA38C186-5FBB-4782-8E1E-8ED747D7C31F}.Release|Any CPU.Build.0 = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

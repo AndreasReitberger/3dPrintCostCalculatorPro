@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace PrintCostCalculator3d.Properties {
         ///   Gibt die zwischengespeicherte ResourceManager-Instanz zurück, die von dieser Klasse verwendet wird.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("PrintCostCalculator3d.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Properties {
         ///   Ressourcenzuordnungen, die diese stark typisierte Ressourcenklasse verwenden.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://andreas-reitberger.de/en/apps/3d-druckkosten-kalkulator-app/#download ähnelt.
         /// </summary>
-        internal static string AppDownloadUrl {
+        public static string AppDownloadUrl {
             get {
                 return ResourceManager.GetString("AppDownloadUrl", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://github.com/AndreasReitberger/3D-Print-Cost-Calculator ähnelt.
         /// </summary>
-        internal static string GitHubSourceCode {
+        public static string GitHubSourceCode {
             get {
                 return ResourceManager.GetString("GitHubSourceCode", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://shatter-box.com/download/3d-print-cost-calculator-2-0?wpdmdl=51061&amp;masterkey=5d983187cab4d ähnelt.
         /// </summary>
-        internal static string LatestReleaseURL {
+        public static string LatestReleaseURL {
             get {
                 return ResourceManager.GetString("LatestReleaseURL", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die EULA (Framwork released under GNU General Public License v3.0) ähnelt.
         /// </summary>
-        internal static string License {
+        public static string License {
             get {
                 return ResourceManager.GetString("License", resourceCulture);
             }
@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://andreas-reitberger.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf ähnelt.
         /// </summary>
-        internal static string LicenseUrl {
+        public static string LicenseUrl {
             get {
                 return ResourceManager.GetString("LicenseUrl", resourceCulture);
             }
@@ -108,7 +108,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die 3D Print Cost Calculator ähnelt.
         /// </summary>
-        internal static string ProductName {
+        public static string ProductName {
             get {
                 return ResourceManager.GetString("ProductName", resourceCulture);
             }
@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://andreas-reitberger.de/en/3d-druckkosten-kalkulator/ ähnelt.
         /// </summary>
-        internal static string ProjectUrl {
+        public static string ProjectUrl {
             get {
                 return ResourceManager.GetString("ProjectUrl", resourceCulture);
             }
@@ -126,7 +126,7 @@ namespace PrintCostCalculator3d.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die https://andreas-reitberger.de/en/ ähnelt.
         /// </summary>
-        internal static string TranslationUrl {
+        public static string TranslationUrl {
             get {
                 return ResourceManager.GetString("TranslationUrl", resourceCulture);
             }

@@ -7,6 +7,19 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <Title>3D Print Cost Calculator 2.0</Title>
+    <Company>Andreas Reitberger</Company>
+    <Copyright>Andreas Reitberger</Copyright>
+    <Authors>Andreas Reitberger</Authors>
+    <Version>1.3.8</Version>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <Description>A software tool to calculate the best price for your next 3D print job!</Description>
+    <PackageProjectUrl>https://github.com/AndreasReitberger/3dPrintCostCalculatorPro</PackageProjectUrl>
+    <PackageTags>3d, print, cost, calculator, wpf, application, gcode</PackageTags>
+  </PropertyGroup>
+		
   <ItemGroup>
     <None Remove="AppIcon.ico" />
     <None Remove="IconApp.ico" />
@@ -130,7 +143,7 @@
 
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Localization\StaticStrings.resx">
@@ -150,7 +163,8 @@
     </None>
   </ItemGroup>
 
-  <PropertyGroup>
-    <PostBuildEvent>copy $(ProjectDir)log4net.config $(ProjectDir)$(OutDir)</PostBuildEvent><!---->
-  </PropertyGroup>
+	<Target Name="CopyLog4NetConfig" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy &quot;$(ProjectDir)log4net.config&quot; &quot;$(TargetDir)&quot; /Y" />
+	</Target>
+
 </Project>
