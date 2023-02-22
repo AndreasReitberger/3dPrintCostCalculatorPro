@@ -1,0 +1,979 @@
+﻿<UserControl
+    x:Class="PrintCostCalculator3d.Views.Dialogs.NewMaterialDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                
+    xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dialogs"
+    xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+    xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
+    xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"   
+    xmlns:controls="clr-namespace:PrintCostCalculator3d.Controls"
+    
+    xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro" 
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+    dialogs:DialogParticipation.Register="{Binding}"
+    
+    MinWidth="840"  
+    mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:NewMaterialDialogViewModel}"
+    d:DesignHeight="900" d:DesignWidth="800"
+    >
+    <UserControl.Resources>
+        <converters:MaterialFamilyLocalizedNameConverter x:Key="MaterialFamilyLocalizedNameConverter" />
+        <converters:MaterialTypeLocalizedNameConverter x:Key="MaterialTypeLocalizedNameConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="180"/>
+        </Grid.ColumnDefinitions>
+
+        <TabControl 
+            Style="{StaticResource DefaultTabControl}"
+            >
+            <TabItem
+                Header="{x:Static localization:Strings.General}"
+                >
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel
+                        Visibility="{Binding IsEdit, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+                        >
+                        <!-- Select from defaults -->
+                        <DockPanel>
+                            <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=ListStatus}"
+                                        />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <Label
+                                Content="{x:Static localization:Strings.LabelSelectFromList}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                            <Button
+                                Margin="5"
+                                Height="38"
+                                Style="{StaticResource ImageWithTextButton}"
+                                Command="{Binding SelectFromDefaultMaterialsCommand}"
+                                >
+                                <Button.Content>
+                                    <Grid Margin="5,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition  />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle
+                                            Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=Select}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <TextBlock 
+                                            Grid.Column="1" 
+                                            TextAlignment="Center"
+                                            Margin="10,5"
+                                            Text="{x:Static localization:Strings.FindMaterialInPresets}"
+                                            Style="{StaticResource DefaultTextBlock}"
+                                            />
+                                    </Grid>
+                                </Button.Content>
+                            </Button>
+
+                        </DockPanel>
+                        <Separator
+                            Margin="5,2"
+                            Style="{StaticResource DefaultSeparator}"
+                            />
+                    </StackPanel>
+
+                    <ScrollViewer
+                        Grid.Row="1"
+                        HorizontalScrollBarVisibility="Disabled"
+                        >
+                        <StackPanel>
+                            <!-- Material Kind -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:Material Kind=Factory}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelMaterialKindMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+
+                                <ComboBox 
+                                x:Name="cbMaterialKind" 
+                                ItemsSource="{Binding MaterialFamilies}" 
+                                SelectedItem="{Binding MaterialFamily, Mode=TwoWay}" 
+                                Margin="5"
+                                Height="38"
+                                >
+                                    <behaviors:Interaction.Triggers>
+                                        <behaviors:EventTrigger EventName="SelectionChanged" >
+                                            <behaviors:InvokeCommandAction
+                                            Command="{Binding SelectedMaterialTypeChangedCommand}" 
+                                            CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"
+                                            />
+                                        </behaviors:EventTrigger>
+                                    </behaviors:Interaction.Triggers>
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock 
+                                            Text="{Binding Converter={StaticResource MaterialFamilyLocalizedNameConverter}}"
+                                            Style="{StaticResource DefaultTextBlock}"
+                                            />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </DockPanel>
+                            <!-- Material Type -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush 
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:Material Kind=Select}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelMaterialTypeMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <ComboBox 
+                                    x:Name="cbMaterialTypes" 
+                                    SelectedItem="{Binding TypeOfMaterial, Mode=Default}" 
+                                    ItemsSource="{Binding MaterialTypeViews}"
+                                    Height="38"
+                                    Margin="5">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                            Text="{Binding ., Converter={StaticResource MaterialTypeLocalizedNameConverter}}"
+                                            Style="{StaticResource DefaultTextBlock}"
+                                            />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </DockPanel>
+                            <!-- Name -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:Material Kind=RenameBox}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelNameMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <TextBox 
+                                x:Name="tbName" 
+                                Height="38" 
+                                Margin="5"  
+                                mah:TextBoxHelper.Watermark="Prusament PETG Jet Black..."
+                                >
+                                    <TextBox.Text>
+                                        <Binding Path="Name" Mode="TwoWay" UpdateSourceTrigger="LostFocus">
+                                            <Binding.ValidationRules>
+                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DockPanel>
+                            <!-- SKU -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Numeric}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelSKU}"
+                                VerticalAlignment="Center"
+                                Margin="5"
+                                MinWidth="200"
+                                />
+                                <TextBox
+                                x:Name="tbSKU"
+                                Height="38"
+                                Margin="5"
+                                mah:TextBoxHelper.Watermark="PRM-PETG-JET-1000..."
+                                >
+                                    <TextBox.Text>
+                                        <Binding Path="SKU" Mode="TwoWay" UpdateSourceTrigger="LostFocus">
+                                            <Binding.ValidationRules>
+                                                <validators:EmptyValidator ValidatesOnTargetUpdated="False" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DockPanel>
+                            <!-- Density -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Weight}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelDensityMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"/>
+                                <DockPanel
+                                Margin="5"
+                                >
+                                    <Label
+                                    Content="g/cm³"
+                                    DockPanel.Dock="Right"
+                                    VerticalContentAlignment="Center"/>
+                                    <!-- Mahapps 1.6 HasDecimals="True" -->
+                                    <mah:NumericUpDown
+                                    x:Name="nudDensity"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,5,5,5"
+                                    Width="Auto"
+                                    >
+                                        <mah:NumericUpDown.Value>
+                                            <Binding Path="Density" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
+                                </DockPanel>
+                            </DockPanel>
+                            <!-- Refresh Rate -->
+                            <DockPanel>
+                                <DockPanel.Style>
+                                    <Style TargetType="DockPanel">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding MaterialFamily}" Value="Powder">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DockPanel.Style>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=RecycleVariant}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelRefreshRateMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <DockPanel
+                                Margin="5"
+                                >
+                                    <Label
+                                    Content="%"
+                                    DockPanel.Dock="Right"
+                                    />
+                                    <mah:NumericUpDown 
+                                    x:Name="nudRefreshingRate" 
+                                    HorizontalAlignment="Stretch"
+                                    Width="Auto"
+                                    Margin="0,5,5,5"
+                                    Minimum="0">
+                                        <mah:NumericUpDown.Value>
+                                            <Binding Path="RefreshingRate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
+                                </DockPanel>
+                            </DockPanel>
+                            <!-- Package Size -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Package}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label 
+                                Content="{x:Static localization:Strings.LabelPackageMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <DockPanel
+                                Margin="5"
+                                >
+                                    <ComboBox
+                                    DockPanel.Dock="Right"
+                                    ItemsSource="{Binding Units}" 
+                                    Height="38"
+                                    MinWidth="64"
+                                    SelectedItem="{Binding Unit}"
+                                    />
+
+                                    <mah:NumericUpDown
+                                    x:Name="nudSize"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,5,5,5"
+                                    Width="Auto"
+                                    >
+                                        <mah:NumericUpDown.Value>
+                                            <Binding Path="PackageSize" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
+                                </DockPanel>
+                            </DockPanel>
+                            <!-- Factor Liter to kg -->
+                            <DockPanel>
+                                <DockPanel.Style>
+                                    <Style TargetType="DockPanel">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding MaterialFamily}" Value="Powder">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Unit}" Value="l">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Unit}" Value="ml">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DockPanel.Style>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=RecycleVariant}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <!-- Info -->
+                                <Rectangle
+                                DockPanel.Dock="Right"
+                                ToolTip="{x:Static localization:Strings.InfoFactorToCalculateWeightOutOfLiterOrMililiter}" 
+                                Style="{StaticResource HelpImageRectangle}"
+                                Margin="10,5"
+                                >
+                                    <Rectangle.Resources>
+                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                    </Rectangle.Resources>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelFactorLiterToKgMandatory}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <DockPanel
+                                Margin="5"
+                                >
+                                    <Label
+                                    Content="l/kg"
+                                    DockPanel.Dock="Right" 
+                                    VerticalContentAlignment="Center"
+                                    />
+                                    <mah:NumericUpDown 
+                                    x:Name="nudFactorLiterToKg" 
+                                    HorizontalAlignment="Stretch"
+                                    Width="Auto"
+                                    Margin="0,5,5,5"
+                                    Minimum="0">
+                                        <mah:NumericUpDown.Value>
+                                            <Binding Path="FactorLiterToKg" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
+                                </DockPanel>
+                            </DockPanel>
+                            <!-- Unit Price -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Tag}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label 
+                                Content="{x:Static localization:Strings.LabelPriceMandatory}" 
+                                VerticalAlignment="Center"
+                                MinWidth="200" 
+                                Margin="5"
+                                />
+                                <mah:NumericUpDown
+                                x:Name="nudPrice"
+                                StringFormat="C2"
+                                HorizontalAlignment="Stretch"
+                                Margin="5"
+                                Width="Auto"
+                                >
+                                    <mah:NumericUpDown.Value>
+                                        <Binding Path="Price" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                            <Binding.ValidationRules>
+                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </mah:NumericUpDown.Value>
+                                </mah:NumericUpDown>
+                            </DockPanel>
+                            <!-- Manufacturer -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Factory}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelManufacturer}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <DockPanel>
+                                    <Button
+                                    Margin="5"
+                                    VerticalAlignment="Top"
+                                    Height="38"
+                                    Command="{Binding NewManufacturerCommand}"
+                                    DockPanel.Dock="Right" 
+                                    Style="{StaticResource ImageWithTextButton}"
+                                    >
+                                        <Button.Content>
+                                            <Grid Margin="5,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition  />
+                                                </Grid.ColumnDefinitions>
+                                                <Rectangle
+                                                Style="{StaticResource ImageWithTextButtonIconRectangle}"                                              
+                                                >
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush
+                                                        Stretch="Uniform"
+                                                        Visual="{iconPacks:MaterialLight Kind=Plus}"
+                                                        />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <TextBlock
+                                                Grid.Column="1"
+                                                Text="{x:Static localization:Strings.New}"
+                                                TextAlignment="Center"
+                                                Margin="10,5"
+                                                />
+                                            </Grid>
+                                        </Button.Content>
+                                    </Button>
+                                    <ComboBox
+                                    SelectedItem="{Binding Manufacturer, Mode=TwoWay}"
+                                    ItemsSource="{Binding Manufacturers}"
+                                    Margin="5"
+                                    Height="38"
+                                    />
+                                </DockPanel>
+                            </DockPanel>
+
+                            <!-- Shop Link -->
+                            <DockPanel>
+                                <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                        Stretch="Uniform"
+                                        Visual="{iconPacks:Material Kind=Shopping}"
+                                        />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                Content="{x:Static localization:Strings.LabelShopUri}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                                <TextBox
+                                x:Name="tbReorderUri"
+                                Height="38"
+                                Margin="5"
+                                mah:TextBoxHelper.Watermark="https://..."
+                                >
+                                    <TextBox.Text>
+                                        <Binding Path="LinkToReorder" Mode="TwoWay" UpdateSourceTrigger="LostFocus">
+                                            <Binding.ValidationRules>
+                                                <validators:IsLinkOrEmptyValidator ValidatesOnTargetUpdated="True" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </DockPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            <TabItem
+                Header="{x:Static localization:Strings.Datasheets}"
+                >
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    >
+                    <StackPanel>
+                        <!-- Safety -->
+                        <DockPanel>
+                            <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:Material Kind=FilePdfBox}"
+                                        />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <Label
+                                Content="{x:Static localization:Strings.LabelSafetyDatasheet}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                            <TextBox 
+                                Height="38" 
+                                Margin="5"  
+                                mah:TextBoxHelper.Watermark="https://..."
+                                >
+                                <TextBox.Text>
+                                    <Binding Path="SafetyDatasheet" Mode="TwoWay" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <validators:IsLinkOrEmptyValidator ValidatesOnTargetUpdated="True" />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </DockPanel>
+                        <!-- Technical -->
+                        <DockPanel>
+                            <Rectangle
+                                Style="{StaticResource ImageButtonIconRectangle}"
+                                Margin="10,5,0,5"
+                                >
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush
+                                        Stretch="Uniform" 
+                                        Visual="{iconPacks:Material Kind=FilePdfBox}"
+                                        />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <Label
+                                Content="{x:Static localization:Strings.LabelTechnicalDatasheet}"
+                                VerticalAlignment="Center"
+                                MinWidth="200"
+                                Margin="5"
+                                />
+                            <TextBox 
+                                Height="38" 
+                                Margin="5"  
+                                mah:TextBoxHelper.Watermark="https://..."
+                                >
+                                <TextBox.Text>
+                                    <Binding Path="TechnicalDatasheet" Mode="TwoWay" UpdateSourceTrigger="LostFocus">
+                                        <Binding.ValidationRules>
+                                            <validators:IsLinkOrEmptyValidator ValidatesOnTargetUpdated="True" />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </DockPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem
+                Header="{x:Static localization:Strings.Attributes}"
+                >
+                <DockPanel
+                    MinHeight="400"
+                    >
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        
+                        <StackPanel>
+                            <!-- Attributes -->
+                            <DockPanel>
+                                <Rectangle
+                                    Style="{StaticResource ImageButtonIconRectangle}"
+                                    Margin="10,5,0,5"
+                                    >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                            Stretch="Uniform"
+                                            Visual="{iconPacks:Material Kind=Factory}"
+                                            />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                    Content="{x:Static localization:Strings.LabelAttributeMandatory}"
+                                    VerticalAlignment="Center"
+                                    MinWidth="200"
+                                    Margin="5"
+                                    />
+                                <!-- Default attributes -->
+                                <DockPanel>
+                                    <Button 
+                                        Margin="5" 
+                                        VerticalAlignment="Top" 
+                                        Height="38" 
+                                        Command="{Binding NewAttributeCommand}"
+                                        DockPanel.Dock="Right" 
+                                        Style="{StaticResource ImageWithTextButton}"
+                                        >
+                                        <Button.Content>
+                                            <Grid Margin="5,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition  />
+                                                </Grid.ColumnDefinitions>
+                                                <Rectangle
+                                                    Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                                    >
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush
+                                                            Stretch="Uniform"
+                                                            Visual="{iconPacks:MaterialLight Kind=Plus}"
+                                                            />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{x:Static localization:Strings.New}"
+                                                    TextAlignment="Center"
+                                                    Margin="10,5"
+                                                    />
+                                            </Grid>
+                                        </Button.Content>
+                                    </Button>
+                                    <ComboBox 
+                                        x:Name="cbAttributes" 
+                                        SelectedItem="{Binding AttributeName, Mode=TwoWay}" 
+                                        ItemsSource="{Binding DefaultAttributes}" 
+                                        Height="42" 
+                                        Margin="5"
+                                        />
+                                </DockPanel>
+
+                            </DockPanel>
+                            <!-- Value -->
+                            <DockPanel>
+                                <Rectangle
+                                    Style="{StaticResource ImageButtonIconRectangle}"
+                                    Margin="10,5,0,5"
+                                    >
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush
+                                            Stretch="Uniform"
+                                            Visual="{iconPacks:Material Kind=Factory}"
+                                            />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Label
+                                    Content="{x:Static localization:Strings.LabelValueMandatory}"
+                                    VerticalAlignment="Center"
+                                    MinWidth="200"
+                                    Margin="5"
+                                    />
+                                <!-- Default attributes -->
+                                <DockPanel>
+                                    <!-- Value -->
+                                    <mah:NumericUpDown 
+                                        x:Name="nudAttributeValue"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Stretch" 
+                                        Margin="5"
+                                        Width="Auto"
+                                        >
+                                        <mah:NumericUpDown.Value>
+                                            <Binding Path="AttributeValue" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </mah:NumericUpDown.Value>
+                                    </mah:NumericUpDown>
+                                </DockPanel>
+                            </DockPanel>
+
+                            <!-- Add button -->
+                            <Button 
+                                Margin="5"
+                                DockPanel.Dock="Right"
+                                VerticalAlignment="Top" 
+                                Height="42"
+                                Command="{Binding AddAttributeToListCommand}" 
+                                Grid.Column="2"
+                                >
+                                <Button.Content>
+                                    <Grid Margin="5,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition  />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle
+                                            Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:MaterialLight Kind=Plus}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <!-- Add Dialog -->
+                                        <TextBlock 
+                                            Grid.Column="1" 
+                                            Text="{x:Static localization:Strings.Add}" 
+                                            TextAlignment="Center"
+                                            Margin="10,5"
+                                            />
+                                    </Grid>
+                                </Button.Content>
+                                <Button.Style>
+                                    <Style
+                                        TargetType="{x:Type Button}"
+                                        BasedOn="{StaticResource ImageWithTextButton}"
+                                        >
+                                        <Setter Property="IsEnabled" Value="True" />
+                                        <Style.Triggers>
+                                            <!-- Check if both fields are filled -->
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=cbAttributes, Path=SelectedItem}" 
+                                                                Value="{x:Null}"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </MultiDataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding ElementName=nudAttributeValue, Path=(Validation.HasError)}" 
+                                                                Value="True" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="IsEnabled" Value="False" />
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                        <!-- Attributes list -->
+                        <controls:MultiSelectDataGrid 
+                            Style="{StaticResource DefaultDataGrid}"
+                            Margin="4"
+                            Grid.Row="1" 
+                            ItemsSource="{Binding Attributes}" 
+                            SelectedItem="{Binding SelectedAttribute, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            SelectedItemsList="{Binding SelectedAttributes,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            SelectionMode="Extended"
+                            CanUserDeleteRows="True"
+                            IsReadOnly="False"
+                            >
+                            <controls:MultiSelectDataGrid.Columns>
+                                <DataGridTextColumn 
+                                    Header="{x:Static localization:Strings.Attribute}" 
+                                    Binding="{Binding Attribute}"
+                                    Width="Auto"
+                                    />
+                                <mah:DataGridNumericUpDownColumn 
+                                    Header="{x:Static localization:Strings.Value}" 
+                                    Binding="{Binding Value}"
+                                    />
+                            </controls:MultiSelectDataGrid.Columns>
+                        </controls:MultiSelectDataGrid>
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+            
+        </TabControl>
+        
+        <!-- Confirm Button -->
+        <Button 
+            x:Name="btnSave"
+            Margin="5"
+            VerticalAlignment="Top"
+            Height="42"
+            Command="{Binding SaveCommand}"
+            Grid.Row="1"
+            >
+            <Button.Content>
+                <Grid Margin="5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition  />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle
+                        Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                        >
+                        <Rectangle.OpacityMask>
+                            <VisualBrush
+                                Stretch="Uniform"
+                                Visual="{iconPacks:MaterialLight Kind=ContentDuplicate}"
+                                />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <TextBlock 
+                        Grid.Column="1" 
+                        TextAlignment="Center"
+                        Margin="10,5"
+                        >
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
+                                <Setter Property="Text" Value="{x:Static localization:Strings.AddMaterial}"/>
+                                <Style.Triggers>
+                                    <DataTrigger 
+                                        Binding="{Binding IsEdit}"
+                                        Value="True">
+                                        <Setter Property="Text" Value="{x:Static localization:Strings.SaveChanges}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Button.Content>
+            <Button.Style>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
+                    <Setter Property="IsEnabled" Value="False" />
+                    <Style.Triggers>
+                        <!-- Check if all data are valid -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=tbName, Path=(Validation.HasError)}" Value="False" />
+                                <Condition Binding="{Binding ElementName=nudDensity, Path=(Validation.HasError)}" Value="False" />
+                                <Condition Binding="{Binding ElementName=nudSize, Path=(Validation.HasError)}" Value="False" />
+                                <Condition Binding="{Binding ElementName=nudPrice, Path=(Validation.HasError)}" Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="IsEnabled" Value="True" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        <!-- Cancel Button -->
+        <Button
+            x:Name="btnCancel"
+            Content="{x:Static localization:Strings.Cancel}"
+            Margin="5"
+            VerticalAlignment="Top"
+            Height="42"
+            Command="{Binding CancelCommand}"
+            Grid.ColumnSpan="2"
+            Grid.Column="1"
+            Grid.Row="1"
+            />
+        <TextBlock
+            Grid.Column="1"
+            HorizontalAlignment="Center" 
+            Margin="5,15,5,5"
+            TextWrapping="Wrap"
+            Text="{x:Static localization:Strings.MarkedFiledsMandatory}"
+            VerticalAlignment="Top"
+            />
+    </Grid>
+</UserControl>
