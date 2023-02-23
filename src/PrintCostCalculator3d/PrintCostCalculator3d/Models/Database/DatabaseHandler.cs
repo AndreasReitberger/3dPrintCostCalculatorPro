@@ -231,6 +231,7 @@ namespace PrintCostCalculator3d.Models.Database
             DatabaseAsync = new SQLiteAsyncConnection(databasePath);
             Database = new SQLiteConnection(databasePath);
             InitTables();
+            //InitTablesAsync();
             IsInitialized = true;
             if(updateInstance) Instance = this;
         }
@@ -294,49 +295,49 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task InitTablesAsync()
         {
-            await DatabaseAsync?.CreateTableAsync<Manufacturer>();
-            await DatabaseAsync?.CreateTableAsync<Supplier>();
-            await DatabaseAsync?.CreateTableAsync<BuildVolume>();
-            await DatabaseAsync?.CreateTableAsync<Printer3d>();
-            await DatabaseAsync?.CreateTableAsync<Printer3dAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Printer3dSlicerConfig>();
-            await DatabaseAsync?.CreateTableAsync<Maintenance3d>();
-            await DatabaseAsync?.CreateTableAsync<Sparepart>();
-            await DatabaseAsync?.CreateTableAsync<Material3dColor>();
-            await DatabaseAsync?.CreateTableAsync<Material3dType>();
-            await DatabaseAsync?.CreateTableAsync<Material3dAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Material3dProcedureAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Material3d>();
-            await DatabaseAsync?.CreateTableAsync<WorkstepDuration>();
-            await DatabaseAsync?.CreateTableAsync<WorkstepCategory>();
-            await DatabaseAsync?.CreateTableAsync<Workstep>();
-            await DatabaseAsync?.CreateTableAsync<HourlyMachineRate>();
-            await DatabaseAsync?.CreateTableAsync<Customer3d>();
-            await DatabaseAsync?.CreateTableAsync<CustomAddition>();
-            await DatabaseAsync?.CreateTableAsync<CalculationAttribute>();
-            await DatabaseAsync?.CreateTableAsync<CalculationProcedureAttribute>();
-            await DatabaseAsync?.CreateTableAsync<CalculationProcedureParameter>();
-            await DatabaseAsync?.CreateTableAsync<CalculationProcedureParameterAddition>();
-            await DatabaseAsync?.CreateTableAsync<Calculation3d>();
-            await DatabaseAsync?.CreateTableAsync<File3d>();
-            await DatabaseAsync?.CreateTableAsync<ModelWeight>();
-            await DatabaseAsync?.CreateTableAsync<Address>();
-            await DatabaseAsync?.CreateTableAsync<Email>();
-            await DatabaseAsync?.CreateTableAsync<PhoneNumber>();
-            await DatabaseAsync?.CreateTableAsync<ContactPerson>();
-            await DatabaseAsync?.CreateTableAsync<Calculation3dProfile>();
-            await DatabaseAsync?.CreateTableAsync<Printer3dCalculation>();
-            await DatabaseAsync?.CreateTableAsync<Material3dCalculation>();
-            await DatabaseAsync?.CreateTableAsync<WorkstepCalculation>();
-            await DatabaseAsync?.CreateTableAsync<WorkstepDurationCalculation>();
-            await DatabaseAsync?.CreateTableAsync<CustomAdditionCalculation>();
+            await DatabaseAsync.CreateTableAsync<Manufacturer>();
+            await DatabaseAsync.CreateTableAsync<Supplier>();
+            await DatabaseAsync.CreateTableAsync<BuildVolume>();
+            await DatabaseAsync.CreateTableAsync<Printer3d>();
+            await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
+            await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
+            await DatabaseAsync.CreateTableAsync<Maintenance3d>();
+            await DatabaseAsync.CreateTableAsync<Sparepart>();
+            await DatabaseAsync.CreateTableAsync<Material3dColor>();
+            await DatabaseAsync.CreateTableAsync<Material3dType>();
+            await DatabaseAsync.CreateTableAsync<Material3dAttribute>();
+            await DatabaseAsync.CreateTableAsync<Material3dProcedureAttribute>();
+            await DatabaseAsync.CreateTableAsync<Material3d>();
+            await DatabaseAsync.CreateTableAsync<WorkstepDuration>();
+            await DatabaseAsync.CreateTableAsync<WorkstepCategory>();
+            await DatabaseAsync.CreateTableAsync<Workstep>();
+            await DatabaseAsync.CreateTableAsync<HourlyMachineRate>();
+            await DatabaseAsync.CreateTableAsync<Customer3d>();
+            await DatabaseAsync.CreateTableAsync<CustomAddition>();
+            await DatabaseAsync.CreateTableAsync<CalculationAttribute>();
+            await DatabaseAsync.CreateTableAsync<CalculationProcedureAttribute>();
+            await DatabaseAsync.CreateTableAsync<CalculationProcedureParameter>();
+            await DatabaseAsync.CreateTableAsync<CalculationProcedureParameterAddition>();
+            await DatabaseAsync.CreateTableAsync<Calculation3d>();
+            await DatabaseAsync.CreateTableAsync<File3d>();
+            await DatabaseAsync.CreateTableAsync<ModelWeight>();
+            await DatabaseAsync.CreateTableAsync<Address>();
+            await DatabaseAsync.CreateTableAsync<Email>();
+            await DatabaseAsync.CreateTableAsync<PhoneNumber>();
+            await DatabaseAsync.CreateTableAsync<ContactPerson>();
+            await DatabaseAsync.CreateTableAsync<Calculation3dProfile>();
+            await DatabaseAsync.CreateTableAsync<Printer3dCalculation>();
+            await DatabaseAsync.CreateTableAsync<Material3dCalculation>();
+            await DatabaseAsync.CreateTableAsync<WorkstepCalculation>();
+            await DatabaseAsync.CreateTableAsync<WorkstepDurationCalculation>();
+            await DatabaseAsync.CreateTableAsync<CustomAdditionCalculation>();
             await DatabaseAsync.CreateTableAsync<Item3d>();
             await DatabaseAsync.CreateTableAsync<Item3dUsage>();
             await DatabaseAsync.CreateTableAsync<Storage3dItem>();
             await DatabaseAsync.CreateTableAsync<Storage3dTransaction>();
             await DatabaseAsync.CreateTableAsync<Storage3d>();
 
-            await DatabaseAsync?.CreateTableAsync<DatabaseSettingsKeyValuePair>();
+            await DatabaseAsync.CreateTableAsync<DatabaseSettingsKeyValuePair>();
         }
         
         public async Task InsertDefaultContentAsync()

@@ -2,8 +2,6 @@
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.Theming;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -45,7 +43,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
             MetroDialog.CustomResourceDictionary = new ResourceDictionary
             {
-                Source = new Uri("3dPrintCostCalculator2;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
+                Source = new Uri("PrintCostCalculator3d;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
             };
         }
 

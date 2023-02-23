@@ -377,12 +377,13 @@ namespace PrintCostCalculator3d.Models.Settings
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-            using RijndaelManaged rijndaelManaged = new();
-            rijndaelManaged.BlockSize = 256;
-            rijndaelManaged.Mode = CipherMode.CBC;
-            rijndaelManaged.Padding = PaddingMode.PKCS7;
+            //using RijndaelManaged aes = new();
+            using var aes = Aes.Create();
+            aes.BlockSize = 256;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
-            using ICryptoTransform encryptor = rijndaelManaged.CreateEncryptor(key, iv);
+            using ICryptoTransform encryptor = aes.CreateEncryptor(key, iv);
             using MemoryStream memoryStream = new();
             using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
             cryptoStream.Write(text, 0, text.Length);
@@ -407,12 +408,13 @@ namespace PrintCostCalculator3d.Models.Settings
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
-            using RijndaelManaged rijndaelManaged = new();
-            rijndaelManaged.BlockSize = 256;
-            rijndaelManaged.Mode = CipherMode.CBC;
-            rijndaelManaged.Padding = PaddingMode.PKCS7;
+            //using RijndaelManaged aes = new();
+            using var aes = Aes.Create();
+            aes.BlockSize = 256;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
-            using ICryptoTransform decryptor = rijndaelManaged.CreateDecryptor(key, iv);
+            using ICryptoTransform decryptor = aes.CreateDecryptor(key, iv);
             using MemoryStream memoryStream = new(cipher);
             using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
             byte[] text = new byte[cipher.Length];
@@ -995,9 +997,9 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 uuid = Guid.Parse(mo.Properties["UUID"].Value.ToString());
                 break;
-            }
-            */
+            }*/
             return uuid;
+            
         }
 
         public async Task<bool> IsLicenseValidAsync(LicenseInfo License)

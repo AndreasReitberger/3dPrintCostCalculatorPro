@@ -84,6 +84,18 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         #region Settings locations (default, custom, portable)
+        public static string GetDefaultSettingsRootLocation()
+        {
+            try
+            {
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), GetApplicationName());
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                return string.Empty;
+            }
+        }
         public static string GetDefaultSettingsLocation()
         {
             try

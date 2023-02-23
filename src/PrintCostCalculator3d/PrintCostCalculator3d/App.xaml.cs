@@ -102,7 +102,23 @@ namespace PrintCostCalculator3d
                         FileInfo fileInfo = new(database);
                         if (!Directory.Exists(fileInfo.DirectoryName))
                         {
-                            Directory.CreateDirectory(fileInfo.DirectoryName);
+                            string oldPath = Path.Combine(
+                                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                                "3dPrintCostCalculator2",
+                                GlobalStaticConfiguration.Database_FolderName,
+                                $"{GlobalStaticConfiguration.Database_DataStorageFile}.{GlobalStaticConfiguration.Database_FileExtension}");
+                            if (File.Exists(oldPath)) 
+                            {
+                                string target = SettingsManager.GetDefaultSettingsRootLocation();
+
+                                FileHelper.CopyFilesRecursively(Path.Combine(
+                                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                                "3dPrintCostCalculator2"), target);
+                            }
+                            else
+                            {
+                                Directory.CreateDirectory(fileInfo.DirectoryName);
+                            }
                         }
                     }
                     DatabaseHandler.Instance = new DatabaseHandler(database);
