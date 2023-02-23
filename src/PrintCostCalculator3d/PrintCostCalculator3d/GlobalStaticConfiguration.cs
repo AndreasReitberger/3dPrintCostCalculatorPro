@@ -1,5 +1,9 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+#if NETFRAMEWORK
+using HelixToolkit.Wpf.SharpDX;
+#else
 using HelixToolkit.SharpDX.Core;
+#endif
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
@@ -106,31 +110,31 @@ namespace PrintCostCalculator3d
         public static string Firebase_AuthKey = "VYtufjvl7JrSJB9wKO9NZ3R5AzA3Kf5fiXXODreq";
 
         // Helix
-        #region Helix
+#region Helix
 
         public static bool Helix_RotateArountMouseDownPoint = true;
         public static bool Helix_ShowCameraInfo = false;
         public static EffectsManager DefaulftEffectManager = new DefaultEffectsManager();
 
-        #endregion
+#endregion
 
-        #region NewUpdater
+#region NewUpdater
         public static bool Update_UseNewUpdater = false;
-        #endregion
+#endregion
 
-        #region Customers
+#region Customers
 
-        #region LexOffice
+#region LexOffice
         public static string LexOffice_RefUri = "https://tidd.ly/3GyiDmT";
-        #endregion
+#endregion
 
-        #region SevDesk
+#region SevDesk
         public static string SevDesk_RefUri = "https://tidd.ly/3nJe3KH";
-        #endregion
+#endregion
 
-        #endregion
+#endregion
 
-        #region Database
+#region Database
         public static string Database_FolderName = "Database";
         public static string Database_FileExtension = "db";
 
@@ -141,9 +145,9 @@ namespace PrintCostCalculator3d
         public static string Database_SettingsStorageFile = "Settings";
 
         public static string Database_SettingsPresetsFile = "Presets";
-        #endregion
+#endregion
 
-        #region Defaults
+#region Defaults
         public static string DefaultLanguageCode = "en-US";
         public static string DefaultCurrencySymbol = "$";
 
@@ -367,6 +371,6 @@ namespace PrintCostCalculator3d
                 }
             }
         };
-        #endregion
+#endregion
     }
 }

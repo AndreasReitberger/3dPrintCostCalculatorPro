@@ -1,13 +1,15 @@
 ﻿using AndreasReitberger.Models;
 using CommunityToolkit.Mvvm.Messaging;
+#if NETFRAMEWORK
+using HelixToolkit.Wpf.SharpDX;
+using HelixToolkit.Wpf.SharpDX.Animations;
+#else
 using HelixToolkit.SharpDX.Core;
 using HelixToolkit.SharpDX.Core.Animations;
 using HelixToolkit.Wpf.SharpDX;
+#endif
 using MahApps.Metro.Controls.Dialogs;
-using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Database.Settings;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Events;
@@ -15,7 +17,6 @@ using PrintCostCalculator3d.Models.GCode;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

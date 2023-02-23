@@ -42,7 +42,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;NETFRAMEWORK</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
@@ -51,7 +51,7 @@
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
+    <DefineConstants>TRACE;NETFRAMEWORK</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
@@ -513,180 +513,969 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="ApplicationName.cs" />
-    <Compile Include="ApplicationViewInfo.cs" />
-    <Compile Include="ApplicationViewManager.cs" />
-    <Compile Include="CalculationViewInfo.cs" />
-    <Compile Include="CalculationViewManager.cs" />
-    <Compile Include="Controls\DefaultInterLayoutClient.cs" />
-    <Compile Include="Controls\DragablzInterLayoutClient.cs" />
-    <Compile Include="Controls\DragablzInterTabClient.cs" />
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ApplicationName.cs">
+      <Link>ApplicationName.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ApplicationViewInfo.cs">
+      <Link>ApplicationViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ApplicationViewManager.cs">
+      <Link>ApplicationViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\CalculationViewInfo.cs">
+      <Link>CalculationViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\CalculationViewManager.cs">
+      <Link>CalculationViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\DefaultInterLayoutClient.cs">
+      <Link>Controls\DefaultInterLayoutClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\DragablzInterLayoutClient.cs">
+      <Link>Controls\DragablzInterLayoutClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\DragablzInterTabClient.cs">
+      <Link>Controls\DragablzInterTabClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\DragablzTabItem.cs">
+      <Link>Controls\DragablzTabItem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\MultiSelectDataGrid.cs">
+      <Link>Controls\MultiSelectDataGrid.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\MultiSelectListBox.cs">
+      <Link>Controls\MultiSelectListBox.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Controls\MultiSelectScrollingDataGrid.cs">
+      <Link>Controls\MultiSelectScrollingDataGrid.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ApplicationNameToIconConverter.cs">
+      <Link>Converters\ApplicationNameToIconConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ApplicationNameToTranslatedStringConverter.cs">
+      <Link>Converters\ApplicationNameToTranslatedStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\AppThemeToBrushConverter.cs">
+      <Link>Converters\AppThemeToBrushConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\AppThemeToStringConverter.cs">
+      <Link>Converters\AppThemeToStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanReverseConverter.cs">
+      <Link>Converters\BooleanReverseConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanReverseToVisibilityCollapsedConverter.cs">
+      <Link>Converters\BooleanReverseToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanReverseToVisibilityHiddenConverter.cs">
+      <Link>Converters\BooleanReverseToVisibilityHiddenConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleansOrConverter.cs">
+      <Link>Converters\BooleansOrConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanToFreeProConverter.cs">
+      <Link>Converters\BooleanToFreeProConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanToValidInvalidConverter.cs">
+      <Link>Converters\BooleanToValidInvalidConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanToVisibilityCollapsedConverter.cs">
+      <Link>Converters\BooleanToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanToVisibilityCollapsedReverseConverter.cs">
+      <Link>Converters\BooleanToVisibilityCollapsedReverseConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanToVisibilityHiddenConverter.cs">
+      <Link>Converters\BooleanToVisibilityHiddenConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ByteArrayToImageConverter.cs">
+      <Link>Converters\ByteArrayToImageConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\CollectionToCountConverter.cs">
+      <Link>Converters\CollectionToCountConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ColorToStringConverter.cs">
+      <Link>Converters\ColorToStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\CostElementLocalizedNameConverter.cs">
+      <Link>Converters\CostElementLocalizedNameConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\DecimalHoursToTimeSpanConverter.cs">
+      <Link>Converters\DecimalHoursToTimeSpanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\DoubleHoursToTimeSpanConverter.cs">
+      <Link>Converters\DoubleHoursToTimeSpanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\EnumDescriptionConverter.cs">
+      <Link>Converters\EnumDescriptionConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\IsDefaultDatabaseLocationToBooleanConverter.cs">
+      <Link>Converters\IsDefaultDatabaseLocationToBooleanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\IsDefaultSettingsLocationToBooleanConverter.cs">
+      <Link>Converters\IsDefaultSettingsLocationToBooleanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\IsMoreOrEqualThanConverter.cs">
+      <Link>Converters\IsMoreOrEqualThanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\IsObjectNullToBoolConverter.cs">
+      <Link>Converters\IsObjectNullToBoolConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\IsSettingsLocationToBooleanConverter.cs">
+      <Link>Converters\IsSettingsLocationToBooleanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\JobIdToVisibilityCollapsedConverter.cs">
+      <Link>Converters\JobIdToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\JobIdToVisibilityReverseCollapsedConverter.cs">
+      <Link>Converters\JobIdToVisibilityReverseCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\MaterialFamilyLocalizedNameConverter.cs">
+      <Link>Converters\MaterialFamilyLocalizedNameConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\MaterialTypeLocalizedNameConverter.cs">
+      <Link>Converters\MaterialTypeLocalizedNameConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\MoreThanXSelectedConverter.cs">
+      <Link>Converters\MoreThanXSelectedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\NullOrEmptyToBoolConverter.cs">
+      <Link>Converters\NullOrEmptyToBoolConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\NullOrEmptyToStringConverter.cs">
+      <Link>Converters\NullOrEmptyToStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintConnectionStateToVisibilityCollapsedConverter.cs">
+      <Link>Converters\OctoPrintConnectionStateToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintConnectionStateToVisibilityCollapsedReverseConverter.cs">
+      <Link>Converters\OctoPrintConnectionStateToVisibilityCollapsedReverseConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintInt64DateToDateTimeConverter.cs">
+      <Link>Converters\OctoPrintInt64DateToDateTimeConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintInt64TimeToTimeSpanConverter.cs">
+      <Link>Converters\OctoPrintInt64TimeToTimeSpanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintJobToVisibilityCollapsedConverter.cs">
+      <Link>Converters\OctoPrintJobToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintJobToVisibilityCollapsedReverseConverter.cs">
+      <Link>Converters\OctoPrintJobToVisibilityCollapsedReverseConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintModelTypeToVisibilityCollapsedConverter.cs">
+      <Link>Converters\OctoPrintModelTypeToVisibilityCollapsedConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\OctoPrintModelTypeToVisibilityCollapsedReverseConverter.cs">
+      <Link>Converters\OctoPrintModelTypeToVisibilityCollapsedReverseConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\PercentageProgressValueToStringConverter.cs">
+      <Link>Converters\PercentageProgressValueToStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\RepetierDoubleHoursToTimeSpanConverter.cs">
+      <Link>Converters\RepetierDoubleHoursToTimeSpanConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\RepetierIntToDateTimeConverter.cs">
+      <Link>Converters\RepetierIntToDateTimeConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\StringToColorConverter.cs">
+      <Link>Converters\StringToColorConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\TabNameToLocalizedStringConverter.cs">
+      <Link>Converters\TabNameToLocalizedStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\TimeSpanToDecimalHoursConverter.cs">
+      <Link>Converters\TimeSpanToDecimalHoursConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ValidateSettingsExportConverter.cs">
+      <Link>Converters\ValidateSettingsExportConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ValidateSettingsImportConverter.cs">
+      <Link>Converters\ValidateSettingsImportConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\ValidateSettingsResetConverter.cs">
+      <Link>Converters\ValidateSettingsResetConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\VariableProgressValueToStringConverter.cs">
+      <Link>Converters\VariableProgressValueToStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\ApplicationSettingsKey.cs">
+      <Link>Enums\ApplicationSettingsKey.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\CalculationMessagingAction.cs">
+      <Link>Enums\CalculationMessagingAction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\DashboardTabContentType.cs">
+      <Link>Enums\DashboardTabContentType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\DatabaseKind.cs">
+      <Link>Enums\DatabaseKind.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\MessagingAction.cs">
+      <Link>Enums\MessagingAction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Enums\PdfExportType.cs">
+      <Link>Enums\PdfExportType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\GlobalStaticConfiguration.cs">
+      <Link>GlobalStaticConfiguration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\MachineHourRateViewInfo.cs">
+      <Link>MachineHourRateViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\MachineHourRateViewManager.cs">
+      <Link>MachineHourRateViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\MaterialViewInfo.cs">
+      <Link>MaterialViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\MaterialViewManager.cs">
+      <Link>MaterialViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\3dprinting\CostElement.cs">
+      <Link>Models\3dprinting\CostElement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Applications\OctoPrint\OctoPrintModelViewInfo.cs">
+      <Link>Models\Applications\OctoPrint\OctoPrintModelViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Applications\OctoPrint\OctoPrintModelViewManager.cs">
+      <Link>Models\Applications\OctoPrint\OctoPrintModelViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Applications\PrintServer.cs">
+      <Link>Models\Applications\PrintServer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Customer.cs">
+      <Link>Models\Customer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandler.cs">
+      <Link>Models\Database\DatabaseHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandler.Events.cs">
+      <Link>Models\Database\DatabaseHandler.Events.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandler.File.cs">
+      <Link>Models\Database\DatabaseHandler.File.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandler.Library.cs">
+      <Link>Models\Database\DatabaseHandler.Library.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandler.Tool.cs">
+      <Link>Models\Database\DatabaseHandler.Tool.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabaseHandlerBuilder.cs">
+      <Link>Models\Database\DatabaseHandlerBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabasePresetsHandler.cs">
+      <Link>Models\Database\DatabasePresetsHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\DatabasePresetsHandler.Library.cs">
+      <Link>Models\Database\DatabasePresetsHandler.Library.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\CalculationChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\CalculationChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\CustomersChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\CustomersChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\DatabaseEventArgs.cs">
+      <Link>Models\Database\Events\DatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\HourlyMachineRatesChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\HourlyMachineRatesChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\MaterialsChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\MaterialsChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\PrintersChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\PrintersChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Events\WorkstepsChangedDatabaseEventArgs.cs">
+      <Link>Models\Database\Events\WorkstepsChangedDatabaseEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Settings\DatabaseSettingsKeyValuePair.cs">
+      <Link>Models\Database\Settings\DatabaseSettingsKeyValuePair.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Settings\OctoPrintServerDatabase.cs">
+      <Link>Models\Database\Settings\OctoPrintServerDatabase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Database\Settings\RepetierServerProDatabase.cs">
+      <Link>Models\Database\Settings\RepetierServerProDatabase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Dispatch\DispatchManager.cs">
+      <Link>Models\Dispatch\DispatchManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\CommunityManager.cs">
+      <Link>Models\Documentation\CommunityManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\DocumentationIdentifier.cs">
+      <Link>Models\Documentation\DocumentationIdentifier.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\DocumentationInfo.cs">
+      <Link>Models\Documentation\DocumentationInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\DocumentationManager.cs">
+      <Link>Models\Documentation\DocumentationManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\LibraryInfo.cs">
+      <Link>Models\Documentation\LibraryInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\LibraryManager.cs">
+      <Link>Models\Documentation\LibraryManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\ResourceInfo.cs">
+      <Link>Models\Documentation\ResourceInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Documentation\ResourceManager.cs">
+      <Link>Models\Documentation\ResourceManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\CalculationChangedEventArgs.cs">
+      <Link>Models\Events\CalculationChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\CalculationsChangedEventArgs.cs">
+      <Link>Models\Events\CalculationsChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\GcodeChangedEventArgs.cs">
+      <Link>Models\Events\GcodeChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\GcodesChangedEventArgs.cs">
+      <Link>Models\Events\GcodesChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\LicenseInfoChangedEventArgs.cs">
+      <Link>Models\Events\LicenseInfoChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\LicenseStateChangedEventArgs.cs">
+      <Link>Models\Events\LicenseStateChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\SettingsChangedEventArgs.cs">
+      <Link>Models\Events\SettingsChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\StlChangedEventArgs.cs">
+      <Link>Models\Events\StlChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Events\StlsChangedEventArgs.cs">
+      <Link>Models\Events\StlsChangedEventArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Exporter\CalculationExporterSettings.cs">
+      <Link>Models\Exporter\CalculationExporterSettings.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Exporter\CalculationFile.cs">
+      <Link>Models\Exporter\CalculationFile.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Exporter\ExporterTemplate.cs">
+      <Link>Models\Exporter\ExporterTemplate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Files\FileManager.cs">
+      <Link>Models\Files\FileManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Firebase\FirebaseHandler.cs">
+      <Link>Models\Firebase\FirebaseHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Firebase\FirebaseSetup.cs">
+      <Link>Models\Firebase\FirebaseSetup.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\GCode\GcodeChannelWorker.cs">
+      <Link>Models\GCode\GcodeChannelWorker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\GCode\GcodeModelBuilder.cs">
+      <Link>Models\GCode\GcodeModelBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\LocalizedEnumDescription.cs">
+      <Link>Models\LocalizedEnumDescription.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\LogWatcher.cs">
+      <Link>Models\LogWatcher.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\MachineHourRateModel.cs">
+      <Link>Models\MachineHourRateModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\CalculationActionMessage.cs">
+      <Link>Models\Messaging\CalculationActionMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\CalculationsChangedMessage.cs">
+      <Link>Models\Messaging\CalculationsChangedMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\GcodesChangedMessage.cs">
+      <Link>Models\Messaging\GcodesChangedMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\GcodesEditActionMessage.cs">
+      <Link>Models\Messaging\GcodesEditActionMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\GcodesParseMessage.cs">
+      <Link>Models\Messaging\GcodesParseMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\Messages.cs">
+      <Link>Models\Messaging\Messages.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\NotificationMessage.cs">
+      <Link>Models\Messaging\NotificationMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Messaging\SwitchMainTabMessage.cs">
+      <Link>Models\Messaging\SwitchMainTabMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\nUpdate\nUpdateManager.cs">
+      <Link>Models\nUpdate\nUpdateManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\ActivationResponse.cs">
+      <Link>Models\Settings\ActivationResponse.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\AppearanceManager.cs">
+      <Link>Models\Settings\AppearanceManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\AssemblyInfo.cs">
+      <Link>Models\Settings\AssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\AssemblyManager.cs">
+      <Link>Models\Settings\AssemblyManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\ConfigurationInfo.cs">
+      <Link>Models\Settings\ConfigurationInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\ConfigurationManager.cs">
+      <Link>Models\Settings\ConfigurationManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\CredentialInfo.cs">
+      <Link>Models\Settings\CredentialInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\CredentialInfoSerializable.cs">
+      <Link>Models\Settings\CredentialInfoSerializable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\CredentialManager.cs">
+      <Link>Models\Settings\CredentialManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\LicenseInfo.cs">
+      <Link>Models\Settings\LicenseInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\LicenseInfoSerializable.cs">
+      <Link>Models\Settings\LicenseInfoSerializable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\LocalizationInfo.cs">
+      <Link>Models\Settings\LocalizationInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\LocalizationManager.cs">
+      <Link>Models\Settings\LocalizationManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\SettingsInfo.cs">
+      <Link>Models\Settings\SettingsInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\SettingsManager.cs">
+      <Link>Models\Settings\SettingsManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Settings\SharedLicenseManager.cs">
+      <Link>Models\Settings\SharedLicenseManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Slicer\Slicer.cs">
+      <Link>Models\Slicer\Slicer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Slicer\SlicerCommand.cs">
+      <Link>Models\Slicer\SlicerCommand.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Stl.cs">
+      <Link>Models\Stl.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Syncfusion\ChartItem.cs">
+      <Link>Models\Syncfusion\ChartItem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Syncfusion\ExcelHandler.cs">
+      <Link>Models\Syncfusion\ExcelHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Syncfusion\PdfHandler.cs">
+      <Link>Models\Syncfusion\PdfHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\SyntaxHighlighting\AbstractFoldingStrategy.cs">
+      <Link>Models\SyntaxHighlighting\AbstractFoldingStrategy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\SyntaxHighlighting\BraceFoldingStrategy.cs">
+      <Link>Models\SyntaxHighlighting\BraceFoldingStrategy.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\SyntaxHighlighting\MvvmTextEditor.cs">
+      <Link>Models\SyntaxHighlighting\MvvmTextEditor.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\SyntaxHighlighting\MyCompletionData.cs">
+      <Link>Models\SyntaxHighlighting\MyCompletionData.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\SyntaxHighlighting\PaneViewModel.cs">
+      <Link>Models\SyntaxHighlighting\PaneViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Update\UpdateAvailableArgs.cs">
+      <Link>Models\Update\UpdateAvailableArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\Update\Updater.cs">
+      <Link>Models\Update\Updater.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\WooCommerce\WooCommerceSoftwareLicenseAction.cs">
+      <Link>Models\WooCommerce\WooCommerceSoftwareLicenseAction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Models\_File.cs">
+      <Link>Models\_File.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\PrinterViewInfo.cs">
+      <Link>PrinterViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\PrinterViewManager.cs">
+      <Link>PrinterViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\RepetierModelViewInfo.cs">
+      <Link>RepetierModelViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\RepetierModelViewManager.cs">
+      <Link>RepetierModelViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\RepetierPrinterViewInfo.cs">
+      <Link>RepetierPrinterViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\RepetierPrinterViewManager.cs">
+      <Link>RepetierPrinterViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\SettingsViewInfo.cs">
+      <Link>SettingsViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\SettingsViewManager.cs">
+      <Link>SettingsViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\SettingsViewName.cs">
+      <Link>SettingsViewName.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\SlicerViewInfo.cs">
+      <Link>SlicerViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\SlicerViewManager.cs">
+      <Link>SlicerViewManager.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ArrayHelper.cs">
+      <Link>Utilities\ArrayHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ChartElementTranslator.cs">
+      <Link>Utilities\ChartElementTranslator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\CollectionHelper.cs">
+      <Link>Utilities\CollectionHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\CommonMethods.cs">
+      <Link>Utilities\CommonMethods.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ConfirmExternalUriHelper.cs">
+      <Link>Utilities\ConfirmExternalUriHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\EventSystem.cs">
+      <Link>Utilities\EventSystem.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\EventSystemRedirectApplicationArgs.cs">
+      <Link>Utilities\EventSystemRedirectApplicationArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\EventSystemRedirectSettingsArgs.cs">
+      <Link>Utilities\EventSystemRedirectSettingsArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\FileHelper.cs">
+      <Link>Utilities\FileHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\FileSizeConverter.cs">
+      <Link>Utilities\FileSizeConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\HotKeys.cs">
+      <Link>Utilities\HotKeys.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ImageHelper.cs">
+      <Link>Utilities\ImageHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ImageResizer.cs">
+      <Link>Utilities\ImageResizer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\InstanceConverter.cs">
+      <Link>Utilities\InstanceConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\IPv4AddressHelper.cs">
+      <Link>Utilities\IPv4AddressHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\NativeMethods.cs">
+      <Link>Utilities\NativeMethods.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\OverallBusyIndicator.cs">
+      <Link>Utilities\OverallBusyIndicator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\RegexHelper.cs">
+      <Link>Utilities\RegexHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\RelayCommand.cs">
+      <Link>Utilities\RelayCommand.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\SharedCalculatorInstance.cs">
+      <Link>Utilities\SharedCalculatorInstance.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\SingleInstance.cs">
+      <Link>Utilities\SingleInstance.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\TimestampHelper.cs">
+      <Link>Utilities\TimestampHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\ViewModelBase.cs">
+      <Link>Utilities\ViewModelBase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\VisualTreeHelper.cs">
+      <Link>Utilities\VisualTreeHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\CountryCodeValidator.cs">
+      <Link>Validators\CountryCodeValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\DueDateValidator.cs">
+      <Link>Validators\DueDateValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\EmptySelectionValidator.cs">
+      <Link>Validators\EmptySelectionValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\EmptyValidator.cs">
+      <Link>Validators\EmptyValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\ExcelColumnStringValidator.cs">
+      <Link>Validators\ExcelColumnStringValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\FilePathValidator.cs">
+      <Link>Validators\FilePathValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\FileTypeValidator.cs">
+      <Link>Validators\FileTypeValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\FolderExistsValidator.cs">
+      <Link>Validators\FolderExistsValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\GreaterThanZeroValidator.cs">
+      <Link>Validators\GreaterThanZeroValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\IPAddressValidator.cs">
+      <Link>Validators\IPAddressValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\IsCredentialNameUnique.cs">
+      <Link>Validators\IsCredentialNameUnique.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\IsLinkOrEmptyValidator.cs">
+      <Link>Validators\IsLinkOrEmptyValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\LicenseCodeValidator.cs">
+      <Link>Validators\LicenseCodeValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\OctoPrintApiKeyValidator.cs">
+      <Link>Validators\OctoPrintApiKeyValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\OpacityTextboxValidator.cs">
+      <Link>Validators\OpacityTextboxValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\RepetierApiKeyValidator.cs">
+      <Link>Validators\RepetierApiKeyValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\RepetierServerConnectionStringValidator.cs">
+      <Link>Validators\RepetierServerConnectionStringValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\SettingsFolderExistsValidator.cs">
+      <Link>Validators\SettingsFolderExistsValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Validators\UsernameValidator.cs">
+      <Link>Validators\UsernameValidator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\AboutViewModel.cs">
+      <Link>ViewModels\AboutViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\CalculateMachineHourRateViewModel.cs">
+      <Link>ViewModels\CalculateMachineHourRateViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\CodeEditorViewModel.cs">
+      <Link>ViewModels\CodeEditorViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\DashboardHostViewModel.cs">
+      <Link>ViewModels\DashboardHostViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dashboard\DashboardCalculatorViewModel.cs">
+      <Link>ViewModels\Dashboard\DashboardCalculatorViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dashboard\DashboardGcodeEditorViewModel.cs">
+      <Link>ViewModels\Dashboard\DashboardGcodeEditorViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dashboard\DashboardGcodeViewerViewModel.cs">
+      <Link>ViewModels\Dashboard\DashboardGcodeViewerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dashboard\DashboardStlViewerViewModel.cs">
+      <Link>ViewModels\Dashboard\DashboardStlViewerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\CalculateVolumeDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\CalculateVolumeDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\CalculateWeightDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\CalculateWeightDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\CalculationResultsDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\CalculationResultsDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\CredentialsMasterPasswordDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\CredentialsMasterPasswordDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\CredentialsSetMasterPasswordDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\CredentialsSetMasterPasswordDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\DashboardSelectTabContentDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\DashboardSelectTabContentDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\DatabaseMigrationDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\DatabaseMigrationDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\ExportCalculationDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\ExportCalculationDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\GcodeEditorDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\GcodeEditorDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\LicensesMasterPasswordDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\LicensesMasterPasswordDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\LicensesSetMasterPasswordDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\LicensesSetMasterPasswordDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\MaintainPrinterDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\MaintainPrinterDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewAddressDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewAddressDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewCredentialDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewCredentialDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewCustomAdditionDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewCustomAdditionDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewCustomerDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewCustomerDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewExcelExporterSettingDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewExcelExporterSettingDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewExcelTemplateDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewExcelTemplateDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewHourlyMachineRateViewModel.cs">
+      <Link>ViewModels\Dialogs\NewHourlyMachineRateViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewLicenseDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewLicenseDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewManualPrintJobInfoDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewManualPrintJobInfoDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewManufacturerViewModel.cs">
+      <Link>ViewModels\Dialogs\NewManufacturerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewMaterialDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewMaterialDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewMaterialTypeDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewMaterialTypeDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewPrinterDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewPrinterDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewSlicerCommandDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewSlicerCommandDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewSlicerDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewSlicerDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewSupplierViewModel.cs">
+      <Link>ViewModels\Dialogs\NewSupplierViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewWorkstepCategoryDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewWorkstepCategoryDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\NewWorkstepDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\NewWorkstepDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\QuickSettingsDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\QuickSettingsDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectGcodesDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectGcodesDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectHourlyMachineRateDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectHourlyMachineRateDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectManufacturerViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectManufacturerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectMaterialFromPresetsDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectMaterialFromPresetsDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectPrinterFromPresetsDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectPrinterFromPresetsDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectPrinterViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectPrinterViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SelectSupplierViewModel.cs">
+      <Link>ViewModels\Dialogs\SelectSupplierViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Dialogs\SliceStlDialogViewModel.cs">
+      <Link>ViewModels\Dialogs\SliceStlDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Firebase\SearchFirebaseAuthDialogViewModel.cs">
+      <Link>ViewModels\Firebase\SearchFirebaseAuthDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Firebase\SearchFirebaseDataDialogViewModel.cs">
+      <Link>ViewModels\Firebase\SearchFirebaseDataDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Firebase\SelectDefaultsFromFirebaseDialogViewModel.cs">
+      <Link>ViewModels\Firebase\SelectDefaultsFromFirebaseDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Helix\AttachedNodeViewModel.cs">
+      <Link>ViewModels\Helix\AttachedNodeViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\LogWatcherViewModel.cs">
+      <Link>ViewModels\LogWatcherViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\MainAppViewModel.cs">
+      <Link>ViewModels\MainAppViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintControlPanelViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintControlPanelViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintDashboardHostViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintDashboardHostViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintDashboardMultiServerHostViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintDashboardMultiServerHostViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintNewServerDialogViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintNewServerDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintPrinterProfileSelectionDialogViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintPrinterProfileSelectionDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintSelectGcodeFromServerDialogViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintSelectGcodeFromServerDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintServerSelectionDialogViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintServerSelectionDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\OctoPrint\OctoPrintUploadModelDialogViewModel.cs">
+      <Link>ViewModels\OctoPrint\OctoPrintUploadModelDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Printing3d\CalculationViewModel.cs">
+      <Link>ViewModels\Printing3d\CalculationViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Printing3d\CustomerViewModel.cs">
+      <Link>ViewModels\Printing3d\CustomerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Printing3d\MaterialViewModel.cs">
+      <Link>ViewModels\Printing3d\MaterialViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Printing3d\PrinterViewModel.cs">
+      <Link>ViewModels\Printing3d\PrinterViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Printing3d\WorkstepViewModel.cs">
+      <Link>ViewModels\Printing3d\WorkstepViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierControlPanelViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierControlPanelViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierDashboardHostViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierDashboardHostViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierDashboardMultiServerHostViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierDashboardMultiServerHostViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierMessageDialogViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierMessageDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierPrinterSelectionDialogViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierPrinterSelectionDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierServerProNewServerDialogViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierServerProNewServerDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierServerSelectionDialogViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierServerSelectionDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\RepetierServer\RepetierUploadModelDialogViewModel.cs">
+      <Link>ViewModels\RepetierServer\RepetierUploadModelDialogViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\SettingsViewModel.cs">
+      <Link>ViewModels\SettingsViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsAppearanceViewModel.cs">
+      <Link>ViewModels\Settings\SettingsAppearanceViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsCalculationsViewModel.cs">
+      <Link>ViewModels\Settings\SettingsCalculationsViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsCompanyInfoViewModel.cs">
+      <Link>ViewModels\Settings\SettingsCompanyInfoViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsCustomersViewModel.cs">
+      <Link>ViewModels\Settings\SettingsCustomersViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsDatabaseViewModel.cs">
+      <Link>ViewModels\Settings\SettingsDatabaseViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsEULAViewModel.cs">
+      <Link>ViewModels\Settings\SettingsEULAViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsEventLoggerViewModel.cs">
+      <Link>ViewModels\Settings\SettingsEventLoggerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsExcelExporterViewModel.cs">
+      <Link>ViewModels\Settings\SettingsExcelExporterViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsGcodeParserViewModel.cs">
+      <Link>ViewModels\Settings\SettingsGcodeParserViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsGeneralViewModel.cs">
+      <Link>ViewModels\Settings\SettingsGeneralViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsGlobalConfigurationViewModel.cs">
+      <Link>ViewModels\Settings\SettingsGlobalConfigurationViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsLanguageViewModel.cs">
+      <Link>ViewModels\Settings\SettingsLanguageViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsLicenseViewModel.cs">
+      <Link>ViewModels\Settings\SettingsLicenseViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsOctoPrintViewModel.cs">
+      <Link>ViewModels\Settings\SettingsOctoPrintViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsPdfExporterViewModel.cs">
+      <Link>ViewModels\Settings\SettingsPdfExporterViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsPrintersViewModel.cs">
+      <Link>ViewModels\Settings\SettingsPrintersViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsPrivacyPolicyViewModel.cs">
+      <Link>ViewModels\Settings\SettingsPrivacyPolicyViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsRepetierServerViewModel.cs">
+      <Link>ViewModels\Settings\SettingsRepetierServerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsSettingsViewModel.cs">
+      <Link>ViewModels\Settings\SettingsSettingsViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsSlicerViewModel.cs">
+      <Link>ViewModels\Settings\SettingsSlicerViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsUpdateViewModel.cs">
+      <Link>ViewModels\Settings\SettingsUpdateViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Settings\SettingsWindowViewModel.cs">
+      <Link>ViewModels\Settings\SettingsWindowViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Templates\PrinterTemplateViewModel.cs">
+      <Link>ViewModels\Templates\PrinterTemplateViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\ViewModels\Templates\UpgradeProTemplateViewModel.cs">
+      <Link>ViewModels\Templates\UpgradeProTemplateViewModel.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\WorkstepViewInfo.cs">
+      <Link>WorkstepViewInfo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\WorkstepViewManager.cs">
+      <Link>WorkstepViewManager.cs</Link>
+    </Compile>
     <Compile Include="Controls\DragablzTabHostWindow.xaml.cs">
       <DependentUpon>DragablzTabHostWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Controls\DragablzTabItem.cs" />
-    <Compile Include="Controls\MultiSelectDataGrid.cs" />
-    <Compile Include="Controls\MultiSelectListBox.cs" />
-    <Compile Include="Controls\MultiSelectScrollingDataGrid.cs" />
-    <Compile Include="Converters\ApplicationNameToIconConverter.cs" />
-    <Compile Include="Converters\ApplicationNameToTranslatedStringConverter.cs" />
-    <Compile Include="Converters\AppThemeToBrushConverter.cs" />
-    <Compile Include="Converters\AppThemeToStringConverter.cs" />
-    <Compile Include="Converters\CollectionToCountConverter.cs" />
-    <Compile Include="Converters\BooleanReverseConverter.cs" />
-    <Compile Include="Converters\BooleanReverseToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\BooleanReverseToVisibilityHiddenConverter.cs" />
-    <Compile Include="Converters\BooleansOrConverter.cs" />
-    <Compile Include="Converters\BooleanToFreeProConverter.cs" />
-    <Compile Include="Converters\BooleanToValidInvalidConverter.cs" />
-    <Compile Include="Converters\BooleanToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\BooleanToVisibilityCollapsedReverseConverter.cs" />
-    <Compile Include="Converters\BooleanToVisibilityHiddenConverter.cs" />
-    <Compile Include="Converters\ByteArrayToImageConverter.cs" />
-    <Compile Include="Converters\ColorToStringConverter.cs" />
-    <Compile Include="Converters\MaterialFamilyLocalizedNameConverter.cs" />
-    <Compile Include="Converters\MaterialTypeLocalizedNameConverter.cs" />
-    <Compile Include="Converters\CostElementLocalizedNameConverter.cs" />
-    <Compile Include="Converters\DoubleHoursToTimeSpanConverter.cs" />
-    <Compile Include="Converters\DecimalHoursToTimeSpanConverter.cs" />
-    <Compile Include="Converters\EnumDescriptionConverter.cs" />
-    <Compile Include="Converters\IsDefaultDatabaseLocationToBooleanConverter.cs" />
-    <Compile Include="Converters\IsDefaultSettingsLocationToBooleanConverter.cs" />
-    <Compile Include="Converters\IsMoreOrEqualThanConverter.cs" />
-    <Compile Include="Converters\IsObjectNullToBoolConverter.cs" />
-    <Compile Include="Converters\IsSettingsLocationToBooleanConverter.cs" />
-    <Compile Include="Converters\JobIdToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\JobIdToVisibilityReverseCollapsedConverter.cs" />
-    <Compile Include="Converters\MoreThanXSelectedConverter.cs" />
-    <Compile Include="Converters\NullOrEmptyToBoolConverter.cs" />
-    <Compile Include="Converters\NullOrEmptyToStringConverter.cs" />
-    <Compile Include="Converters\OctoPrintConnectionStateToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\OctoPrintConnectionStateToVisibilityCollapsedReverseConverter.cs" />
-    <Compile Include="Converters\OctoPrintInt64DateToDateTimeConverter.cs" />
-    <Compile Include="Converters\OctoPrintInt64TimeToTimeSpanConverter.cs" />
-    <Compile Include="Converters\OctoPrintJobToVisibilityCollapsedReverseConverter.cs" />
-    <Compile Include="Converters\OctoPrintJobToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\OctoPrintModelTypeToVisibilityCollapsedConverter.cs" />
-    <Compile Include="Converters\OctoPrintModelTypeToVisibilityCollapsedReverseConverter.cs" />
-    <Compile Include="Converters\PercentageProgressValueToStringConverter.cs" />
-    <Compile Include="Converters\RepetierDoubleHoursToTimeSpanConverter.cs" />
-    <Compile Include="Converters\RepetierIntToDateTimeConverter.cs" />
-    <Compile Include="Converters\StringToColorConverter.cs" />
-    <Compile Include="Converters\TabNameToLocalizedStringConverter.cs" />
-    <Compile Include="Converters\TimeSpanToDecimalHoursConverter.cs" />
-    <Compile Include="Converters\ValidateSettingsExportConverter.cs" />
-    <Compile Include="Converters\ValidateSettingsImportConverter.cs" />
-    <Compile Include="Converters\ValidateSettingsResetConverter.cs" />
-    <Compile Include="Converters\VariableProgressValueToStringConverter.cs" />
-    <Compile Include="Enums\ApplicationSettingsKey.cs" />
-    <Compile Include="Enums\DashboardTabContentType.cs" />
-    <Compile Include="Enums\CalculationMessagingAction.cs" />
-    <Compile Include="Enums\DatabaseKind.cs" />
-    <Compile Include="Enums\MessagingAction.cs" />
-    <Compile Include="Enums\PdfExportType.cs" />
-    <Compile Include="GlobalStaticConfiguration.cs" />
-    <Compile Include="MachineHourRateViewInfo.cs" />
-    <Compile Include="MachineHourRateViewManager.cs" />
-    <Compile Include="MaterialViewInfo.cs" />
-    <Compile Include="MaterialViewManager.cs" />
-    <Compile Include="Models\3dprinting\CostElement.cs" />
-    <Compile Include="Models\Applications\OctoPrint\OctoPrintModelViewInfo.cs" />
-    <Compile Include="Models\Applications\OctoPrint\OctoPrintModelViewManager.cs" />
-    <Compile Include="Models\Applications\PrintServer.cs" />
-    <Compile Include="Models\Customer.cs" />
-    <Compile Include="Models\Database\DatabaseHandler.File.cs" />
-    <Compile Include="Models\Database\DatabaseHandlerBuilder.cs" />
-    <Compile Include="Models\Database\DatabasePresetsHandler.Library.cs" />
-    <Compile Include="Models\Database\DatabasePresetsHandler.cs" />
-    <Compile Include="Models\Database\DatabaseHandler.cs" />
-    <Compile Include="Models\Database\DatabaseHandler.Library.cs" />
-    <Compile Include="Models\Database\DatabaseHandler.Tool.cs" />
-    <Compile Include="Models\Database\Events\MaterialsChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\CustomersChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\HourlyMachineRatesChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\WorkstepsChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\PrintersChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\CalculationChangedDatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Events\DatabaseEventArgs.cs" />
-    <Compile Include="Models\Database\Settings\DatabaseSettingsKeyValuePair.cs" />
-    <Compile Include="Models\Database\Settings\OctoPrintServerDatabase.cs" />
-    <Compile Include="Models\Database\Settings\RepetierServerProDatabase.cs" />
-    <Compile Include="Models\Dispatch\DispatchManager.cs" />
-    <Compile Include="Models\Documentation\CommunityManager.cs" />
-    <Compile Include="Models\Documentation\DocumentationIdentifier.cs" />
-    <Compile Include="Models\Documentation\DocumentationInfo.cs" />
-    <Compile Include="Models\Documentation\DocumentationManager.cs" />
-    <Compile Include="Models\Documentation\LibraryInfo.cs" />
-    <Compile Include="Models\Documentation\LibraryManager.cs" />
-    <Compile Include="Models\Documentation\ResourceInfo.cs" />
-    <Compile Include="Models\Documentation\ResourceManager.cs" />
-    <Compile Include="Models\Events\SettingsChangedEventArgs.cs" />
-    <Compile Include="Models\Events\LicenseStateChangedEventArgs.cs" />
-    <Compile Include="Models\Events\LicenseInfoChangedEventArgs.cs" />
-    <Compile Include="Models\Events\StlsChangedEventArgs.cs" />
-    <Compile Include="Models\Events\StlChangedEventArgs.cs" />
-    <Compile Include="Models\Events\GcodesChangedEventArgs.cs" />
-    <Compile Include="Models\Events\GcodeChangedEventArgs.cs" />
-    <Compile Include="Models\Events\CalculationChangedEventArgs.cs" />
-    <Compile Include="Models\Events\CalculationsChangedEventArgs.cs" />
-    <Compile Include="Models\Exporter\CalculationExporterSettings.cs" />
-    <Compile Include="Models\Exporter\CalculationFile.cs" />
-    <Compile Include="Models\Exporter\ExporterTemplate.cs" />
-    <Compile Include="Models\Files\FileManager.cs" />
-    <Compile Include="Models\Firebase\FirebaseHandler.cs" />
-    <Compile Include="Models\Firebase\FirebaseSetup.cs" />
-    <Compile Include="Models\GCode\GcodeChannelWorker.cs" />
-    <Compile Include="Models\GCode\GcodeModelBuilder.cs" />
-    <Compile Include="Models\LocalizedEnumDescription.cs" />
-    <Compile Include="Models\LogWatcher.cs" />
-    <Compile Include="Models\MachineHourRateModel.cs" />
-    <Compile Include="Models\Messaging\CalculationsChangedMessage.cs" />
-    <Compile Include="Models\Messaging\CalculationActionMessage.cs" />
-    <Compile Include="Models\Messaging\GcodesEditActionMessage.cs" />
-    <Compile Include="Models\Messaging\NotificationMessage.cs" />
-    <Compile Include="Models\Messaging\SwitchMainTabMessage.cs" />
-    <Compile Include="Models\Messaging\GcodesParseMessage.cs" />
-    <Compile Include="Models\Messaging\GcodesChangedMessage.cs" />
-    <Compile Include="Models\Messaging\Messages.cs" />
-    <Compile Include="Models\nUpdate\NUpdateManager.cs" />
-    <Compile Include="Models\Settings\ActivationResponse.cs" />
-    <Compile Include="Models\Settings\AppearanceManager.cs" />
-    <Compile Include="Models\Settings\AssemblyInfo.cs" />
-    <Compile Include="Models\Settings\AssemblyManager.cs" />
-    <Compile Include="Models\Settings\ConfigurationInfo.cs" />
-    <Compile Include="Models\Settings\ConfigurationManager.cs" />
-    <Compile Include="Models\Settings\CredentialInfo.cs" />
-    <Compile Include="Models\Settings\CredentialInfoSerializable.cs" />
-    <Compile Include="Models\Settings\CredentialManager.cs" />
-    <Compile Include="Models\Settings\LicenseInfo.cs" />
-    <Compile Include="Models\Settings\LicenseInfoSerializable.cs" />
-    <Compile Include="Models\Settings\SharedLicenseManager.cs" />
-    <Compile Include="Models\Settings\LocalizationInfo.cs" />
-    <Compile Include="Models\Settings\LocalizationManager.cs" />
-    <Compile Include="Models\Settings\SettingsInfo.cs" />
-    <Compile Include="Models\Settings\SettingsManager.cs" />
-    <Compile Include="Models\Slicer\Slicer.cs" />
-    <Compile Include="Models\Slicer\SlicerCommand.cs" />
-    <Compile Include="Models\SVN\SVNRepo.cs" />
-    <Compile Include="Models\Syncfusion\ChartItem.cs" />
-    <Compile Include="Models\Syncfusion\ExcelHandler.cs" />
-    <Compile Include="Models\Syncfusion\PdfHandler.cs" />
-    <Compile Include="Models\SyntaxHighlighting\AbstractFoldingStrategy.cs" />
-    <Compile Include="Models\SyntaxHighlighting\BraceFoldingStrategy.cs" />
-    <Compile Include="Models\SyntaxHighlighting\MvvmTextEditor.cs" />
-    <Compile Include="Models\SyntaxHighlighting\MyCompletionData.cs" />
-    <Compile Include="Models\SyntaxHighlighting\PaneViewModel.cs" />
-    <Compile Include="Models\Update\UpdateAvailableArgs.cs" />
-    <Compile Include="Models\Update\Updater.cs" />
-    <Compile Include="Models\WooCommerce\WooCommerceSoftwareLicenseAction.cs" />
-    <Compile Include="Models\_File.cs" />
-    <Compile Include="PrinterViewInfo.cs" />
-    <Compile Include="PrinterViewManager.cs" />
-    <Compile Include="Models\Stl.cs" />
-    <Compile Include="RepetierModelViewInfo.cs" />
-    <Compile Include="RepetierModelViewManager.cs" />
-    <Compile Include="RepetierPrinterViewInfo.cs" />
-    <Compile Include="RepetierPrinterViewManager.cs" />
     <Compile Include="Resources\Localization\StaticStrings.Designer.cs">
       <DependentUpon>StaticStrings.resx</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -732,11 +1521,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
-    <Compile Include="SettingsViewInfo.cs" />
-    <Compile Include="SettingsViewManager.cs" />
-    <Compile Include="SettingsViewName.cs" />
-    <Compile Include="SlicerViewInfo.cs" />
-    <Compile Include="SlicerViewManager.cs" />
     <Compile Include="Templates\CalculationViewListTemplate.xaml.cs">
       <DependentUpon>CalculationViewListTemplate.xaml</DependentUpon>
     </Compile>
@@ -819,147 +1603,6 @@
       <DependentUpon>WorkstepViewInfoCardTemplate.xaml</DependentUpon>
     </Compile>
     <Compile Include="Usings.cs" />
-    <Compile Include="Utilities\ArrayHelper.cs" />
-    <Compile Include="Utilities\ChartElementTranslator.cs" />
-    <Compile Include="Utilities\CollectionHelper.cs" />
-    <Compile Include="Utilities\CommonMethods.cs" />
-    <Compile Include="Utilities\ConfirmExternalUriHelper.cs" />
-    <Compile Include="Utilities\EventSystem.cs" />
-    <Compile Include="Utilities\EventSystemRedirectSettingsArgs.cs" />
-    <Compile Include="Utilities\EventSystemRedirectApplicationArgs.cs" />
-    <Compile Include="Utilities\FileSizeConverter.cs" />
-    <Compile Include="Utilities\HotKeys.cs" />
-    <Compile Include="Utilities\ImageHelper.cs" />
-    <Compile Include="Utilities\ImageResizer.cs" />
-    <Compile Include="Utilities\InstanceConverter.cs" />
-    <Compile Include="Utilities\IPv4AddressHelper.cs" />
-    <Compile Include="Utilities\NativeMethods.cs" />
-    <Compile Include="Utilities\OverallBusyIndicator.cs" />
-    <Compile Include="Utilities\RegexHelper.cs" />
-    <Compile Include="Utilities\RelayCommand.cs" />
-    <Compile Include="Utilities\SharedCalculatorInstance.cs" />
-    <Compile Include="Utilities\SingleInstance.cs" />
-    <Compile Include="Utilities\TimestampHelper.cs" />
-    <Compile Include="Utilities\ViewModelBase.cs" />
-    <Compile Include="Utilities\VisualTreeHelper.cs" />
-    <Compile Include="Validators\CountryCodeValidator.cs" />
-    <Compile Include="Validators\DueDateValidator.cs" />
-    <Compile Include="Validators\EmptySelectionValidator.cs" />
-    <Compile Include="Validators\EmptyValidator.cs" />
-    <Compile Include="Validators\ExcelColumnStringValidator.cs" />
-    <Compile Include="Validators\FilePathValidator.cs" />
-    <Compile Include="Validators\FileTypeValidator.cs" />
-    <Compile Include="Validators\FolderExistsValidator.cs" />
-    <Compile Include="Validators\GreaterThanZeroValidator.cs" />
-    <Compile Include="Validators\IPAddressValidator.cs" />
-    <Compile Include="Validators\IsCredentialNameUnique.cs" />
-    <Compile Include="Validators\IsLinkOrEmptyValidator.cs" />
-    <Compile Include="Validators\LicenseCodeValidator.cs" />
-    <Compile Include="Validators\OctoPrintApiKeyValidator.cs" />
-    <Compile Include="Validators\OpacityTextboxValidator.cs" />
-    <Compile Include="Validators\RepetierApiKeyValidator.cs" />
-    <Compile Include="Validators\RepetierServerConnectionStringValidator.cs" />
-    <Compile Include="Validators\SettingsFolderExistsValidator.cs" />
-    <Compile Include="Validators\UsernameValidator.cs" />
-    <Compile Include="ViewModels\Dialogs\MaintainPrinterDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\DatabaseMigrationDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewCustomerDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewAddressDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewMaterialTypeDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectMaterialFromPresetsDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectPrinterFromPresetsDialogViewModel.cs" />
-    <Compile Include="ViewModels\Firebase\SearchFirebaseAuthDialogViewModel.cs" />
-    <Compile Include="ViewModels\MainAppViewModel.cs" />
-    <Compile Include="ViewModels\Printing3d\CalculationViewModel.cs" />
-    <Compile Include="ViewModels\Printing3d\MaterialViewModel.cs" />
-    <Compile Include="ViewModels\Printing3d\CustomerViewModel.cs" />
-    <Compile Include="ViewModels\Printing3d\PrinterViewModel.cs" />
-    <Compile Include="ViewModels\Printing3d\WorkstepViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectHourlyMachineRateDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\CalculateWeightDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\CalculationResultsDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\CalculateVolumeDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewManualPrintJobInfoDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewPrinterDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewCustomAdditionDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewManufacturerViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewMaterialDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewSupplierViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewWorkstepCategoryDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewWorkstepDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectGcodesDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectManufacturerViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectPrinterViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SelectSupplierViewModel.cs" />
-    <Compile Include="ViewModels\AboutViewModel.cs" />
-    <Compile Include="ViewModels\CalculateMachineHourRateViewModel.cs" />
-    <Compile Include="ViewModels\DashboardHostViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\DashboardSelectTabContentDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dashboard\DashboardCalculatorViewModel.cs" />
-    <Compile Include="ViewModels\Dashboard\DashboardGcodeEditorViewModel.cs" />
-    <Compile Include="ViewModels\Dashboard\DashboardGcodeViewerViewModel.cs" />
-    <Compile Include="ViewModels\Dashboard\DashboardStlViewerViewModel.cs" />
-    <Compile Include="ViewModels\Firebase\SearchFirebaseDataDialogViewModel.cs" />
-    <Compile Include="ViewModels\Firebase\SelectDefaultsFromFirebaseDialogViewModel.cs" />
-    <Compile Include="ViewModels\Helix\AttachedNodeViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintDashboardMultiServerHostViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintNewServerDialogViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintServerSelectionDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\QuickSettingsDialogViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierPrinterSelectionDialogViewModel.cs" />
-    <Compile Include="ViewModels\CodeEditorViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\CredentialsMasterPasswordDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\CredentialsSetMasterPasswordDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewCredentialDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\ExportCalculationDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\GcodeEditorDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\LicensesMasterPasswordDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\LicensesSetMasterPasswordDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewLicenseDialogViewModel.cs" />
-    <Compile Include="ViewModels\LogWatcherViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewExcelExporterSettingDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewExcelTemplateDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewHourlyMachineRateViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintControlPanelViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintDashboardHostViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintPrinterProfileSelectionDialogViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintSelectGcodeFromServerDialogViewModel.cs" />
-    <Compile Include="ViewModels\OctoPrint\OctoPrintUploadModelDialogViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierServerSelectionDialogViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierDashboardMultiServerHostViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierServerProNewServerDialogViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierDashboardHostViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierMessageDialogViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierControlPanelViewModel.cs" />
-    <Compile Include="ViewModels\RepetierServer\RepetierUploadModelDialogViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsAppearanceViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsCalculationsViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsGlobalConfigurationViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsCompanyInfoViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsEULAViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsEventLoggerViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsCustomersViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsPdfExporterViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsExcelExporterViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsGcodeParserViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsDatabaseViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsGeneralViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsLanguageViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsLicenseViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsOctoPrintViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsPrintersViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsPrivacyPolicyViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsRepetierServerViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsSettingsViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsSlicerViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsUpdateViewModel.cs" />
-    <Compile Include="ViewModels\SettingsViewModel.cs" />
-    <Compile Include="ViewModels\Settings\SettingsWindowViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewSlicerCommandDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\NewSlicerDialogViewModel.cs" />
-    <Compile Include="ViewModels\Dialogs\SliceStlDialogViewModel.cs" />
-    <Compile Include="ViewModels\Templates\PrinterTemplateViewModel.cs" />
-    <Compile Include="ViewModels\Templates\UpgradeProTemplateViewModel.cs" />
     <Compile Include="Views\Dialogs\NewAddressDialog.xaml.cs">
       <DependentUpon>NewAddressDialog.xaml</DependentUpon>
     </Compile>
@@ -1239,8 +1882,6 @@
     <Compile Include="Views\Dialogs\SliceStlFilesDialog.xaml.cs">
       <DependentUpon>SliceStlFilesDialog.xaml</DependentUpon>
     </Compile>
-    <Compile Include="WorkstepViewInfo.cs" />
-    <Compile Include="WorkstepViewManager.cs" />
     <Compile Include="WpfHelper\BindingProxy.cs" />
     <Compile Include="WpfHelper\PasswordBoxBindingBehavior.cs" />
     <Page Include="Controls\DragablzTabHostWindow.xaml">
@@ -1693,6 +2334,9 @@
     <Resource Include="Resources\Localization\Flags\fr-FR.png" />
     <Resource Include="Resources\Localization\Flags\ru-RU.png" />
     <Resource Include="IconApp.ico" />
+    <Resource Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\EULA\eula-3d-print-cost-calcualtor-english.txt">
+      <Link>EULA\eula-3d-print-cost-calcualtor-english.txt</Link>
+    </Resource>
     <Content Include="Licenses\AirspaceFixer.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1762,9 +2406,6 @@
     </Resource>
     <Content Include="Licenses\WpfToolkit.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="EULA\eula-3d-print-cost-calcualtor-english.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Resource Include="Resources\Localization\Flags\de-CH.png" />
     <Resource Include="Resources\Localization\Flags\cs-CZ.png" />
@@ -2050,7 +2691,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <None Include="andreas_reitberger.pfx" />
-    <Compile Include="Models\Database\DatabaseHandler.Events.cs" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

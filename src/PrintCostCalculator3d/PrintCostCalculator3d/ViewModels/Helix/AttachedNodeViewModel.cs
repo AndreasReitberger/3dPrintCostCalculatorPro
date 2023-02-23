@@ -1,5 +1,10 @@
-﻿using HelixToolkit.SharpDX.Core;
+﻿#if NETFRAMEWORK
+using HelixToolkit.Wpf.SharpDX;
+using HelixToolkit.Wpf.SharpDX.Model.Scene;
+#else
+using HelixToolkit.SharpDX.Core;
 using HelixToolkit.SharpDX.Core.Model.Scene;
+#endif
 using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.ViewModels.Helix
