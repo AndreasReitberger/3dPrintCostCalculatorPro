@@ -1,0 +1,225 @@
+﻿<UserControl
+    x:Class="PrintCostCalculator3d.Views.Printing3d.WorkstepView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             
+    xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
+    xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Printing3d"
+    xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
+    xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
+    xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+             
+    xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+
+    dialogs:DialogParticipation.Register="{Binding}"
+    mc:Ignorable="d" 
+    d:DesignHeight="450" d:DesignWidth="800"
+    d:DataContext="{d:DesignInstance viewModels:WorkstepViewModel}"
+    >
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <!-- Pro Content -->
+        <Grid 
+            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+            >
+            <TabControl
+                Style="{StaticResource DefaultTabControl}"
+                Margin="5"
+                >
+                <TabItem
+                    Header="{x:Static localization:Strings.Worksteps}"
+                    >
+                    <Grid>
+                        <DockPanel>
+                            <DockPanel
+                                DockPanel.Dock="Top"
+                                >
+                                <!-- Delete Button -->
+                                <Button
+                                    VerticalAlignment="Top"
+                                    Command="{Binding DeleteSelectedWorkstepsCommand}" 
+                                    HorizontalAlignment="Right"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}"
+                                    >
+                                    <Button.Content>
+                                        <Rectangle
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Button.Content>
+                                </Button>
+
+                                <!-- Edit Button -->
+                                <Button
+                                    VerticalAlignment="Top"
+                                    Command="{Binding EditSelectedWorkstepCommand}" 
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}"
+                                    >
+                                    <Button.Content>
+                                        <Rectangle
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=CircleEditOutline}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Button.Content>
+                                </Button>
+
+                                <!-- Add Button -->
+                                <Button
+                                    VerticalAlignment="Top"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}"
+                                    Command="{Binding AddNewWorkstepCommand}"
+                                    >
+                                    <Button.Content>
+                                        <Rectangle
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=Plus}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Button.Content>
+                                </Button>
+
+                                <!-- Add Button (new window)-->
+                                <Button 
+                                    VerticalAlignment="Top"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}"
+                                    Command="{Binding AddNewWorkstepChildWindowCommand}"
+                                    >
+                                    <Button.Content>
+                                        <Rectangle 
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=OpenInNew}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Button.Content>
+                                </Button>
+                                <TextBox
+                                    x:Name="TextBoxSearchWorksteps"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="10"
+                                    Text="{Binding SearchWorksteps, UpdateSourceTrigger=PropertyChanged}"
+                                    Style="{StaticResource SearchTextBox}"
+                                    />
+                            </DockPanel>
+                            <ScrollViewer
+                                DockPanel.Dock="Top">
+                                <StackPanel>
+                                    <CustomControls:MultiSelectListBox 
+                                        x:Name="lbWorksteps" 
+                                        Margin="4"
+                                        ItemsSource="{Binding WorkstepViews}" 
+                                        SelectedItem="{Binding SelectedWorkstepView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                        SelectedItemsList="{Binding SelectedWorkstepsView,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                        SelectionMode="Multiple">
+                                        <CustomControls:MultiSelectListBox.GroupStyle>
+                                            <GroupStyle>
+                                                <GroupStyle.ContainerStyle>
+                                                    <Style TargetType="{x:Type GroupItem}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate>
+                                                                    <Expander
+                                                                        IsExpanded="True"
+                                                                        Style="{StaticResource DefaultExpander}"
+                                                                        >
+                                                                        <Expander.Header>
+                                                                            <TextBlock
+                                                                                Text="{Binding (CollectionViewGroup.Name)}"
+                                                                                Style="{StaticResource DefaultTextBlock}"
+                                                                                Margin="0"
+                                                                                Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                                                                />
+                                                                        </Expander.Header>
+                                                                        <ItemsPresenter />
+                                                                    </Expander>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </GroupStyle.ContainerStyle>
+                                            </GroupStyle>
+                                        </CustomControls:MultiSelectListBox.GroupStyle>
+                                        <CustomControls:MultiSelectListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <templates:WorkstepViewInfoListTemplate />
+                                            </DataTemplate>
+                                        </CustomControls:MultiSelectListBox.ItemTemplate>
+                                        <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="6"/>
+                                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                                <Setter Property="IsSelected" Value="{Binding Selected}"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                            <Border Background="Transparent" BorderThickness="0">
+                                                                <Grid MinHeight="30">
+                                                                    <ContentPresenter />
+                                                                </Grid>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                        <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                                        <CustomControls:MultiSelectListBox.Template>
+                                            <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                                <Border>
+                                                    <ItemsPresenter />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </CustomControls:MultiSelectListBox.Template>
+                                        <CustomControls:MultiSelectListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </CustomControls:MultiSelectListBox.ItemsPanel>
+                                    </CustomControls:MultiSelectListBox>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+        
+        <!-- Go Pro -->
+        <templates:UpgradeProViewTemplate 
+            Visibility="{Binding IsLicenseValid, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+            />
+    </Grid>
+</UserControl>
