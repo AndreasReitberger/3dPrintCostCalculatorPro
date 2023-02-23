@@ -1,0 +1,53 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33213.308
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GcodeParserSharp", "..\..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj", "{363A6C87-1825-41E3-B083-9E47634AF3AC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary", "..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary\3dPrintCalculatorLibrary.csproj", "{02EA2E3B-E42C-4122-A7C2-4E7E6E53852B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "3dPrintCalculatorLibrary.SQLite", "..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj", "{40462055-3DE5-4797-BD61-73004C22E819}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LexOfficeSharpApi", "..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj", "{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "PrintCostCalcualtor3d.SetupWizard", "PrintCostCalcualtor3d.SetupWizard\PrintCostCalcualtor3d.SetupWizard.vdproj", "{C9121235-1D55-4954-8B74-FC5D40FB0E76}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{363A6C87-1825-41E3-B083-9E47634AF3AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{363A6C87-1825-41E3-B083-9E47634AF3AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{363A6C87-1825-41E3-B083-9E47634AF3AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{363A6C87-1825-41E3-B083-9E47634AF3AC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02EA2E3B-E42C-4122-A7C2-4E7E6E53852B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02EA2E3B-E42C-4122-A7C2-4E7E6E53852B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02EA2E3B-E42C-4122-A7C2-4E7E6E53852B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02EA2E3B-E42C-4122-A7C2-4E7E6E53852B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40462055-3DE5-4797-BD61-73004C22E819}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40462055-3DE5-4797-BD61-73004C22E819}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40462055-3DE5-4797-BD61-73004C22E819}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40462055-3DE5-4797-BD61-73004C22E819}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9121235-1D55-4954-8B74-FC5D40FB0E76}.Debug|Any CPU.ActiveCfg = Debug
+		{C9121235-1D55-4954-8B74-FC5D40FB0E76}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7064216A-64A7-4703-A522-92AD806223A5}
+	EndGlobalSection
+EndGlobal

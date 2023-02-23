@@ -1,0 +1,183 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Title>3D Print Cost Calculator 2.0</Title>
+    <Company>Andreas Reitberger</Company>
+    <Copyright>Andreas Reitberger</Copyright>
+    <Authors>Andreas Reitberger</Authors>
+    <Version>1.3.8</Version>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <Description>A software tool to calculate the best price for your next 3D print job!</Description>
+    <PackageProjectUrl>https://github.com/AndreasReitberger/3dPrintCostCalculatorPro</PackageProjectUrl>
+    <PackageTags>3d, print, cost, calculator, wpf, application, gcode</PackageTags>
+    <StartupObject>PrintCostCalculator3d.App</StartupObject>
+	<ApplicationIcon>IconApp.ico</ApplicationIcon>
+  </PropertyGroup>
+		
+  <ItemGroup>
+    <None Remove="IconApp.ico" />
+    <None Remove="log4net.config" />
+    <None Remove="Resources\Images\IconApp.ico" />
+    <None Remove="Resources\Images\IconApp.png" />
+    <None Remove="Resources\Images\Octoprint.png" />
+    <None Remove="Resources\Images\RepetierServer.png" />
+    <None Remove="Resources\Localization\Flags\af-ZA.png" />
+    <None Remove="Resources\Localization\Flags\cs-CZ.png" />
+    <None Remove="Resources\Localization\Flags\de-CH.png" />
+    <None Remove="Resources\Localization\Flags\de-DE.png" />
+    <None Remove="Resources\Localization\Flags\en-US.png" />
+    <None Remove="Resources\Localization\Flags\es-ES.png" />
+    <None Remove="Resources\Localization\Flags\fr-FR.png" />
+    <None Remove="Resources\Localization\Flags\hu-HU.png" />
+    <None Remove="Resources\Localization\Flags\it-IT.png" />
+    <None Remove="Resources\Localization\Flags\ja-JP.png" />
+    <None Remove="Resources\Localization\Flags\nb-NO.png" />
+    <None Remove="Resources\Localization\Flags\nl-NL.png" />
+    <None Remove="Resources\Localization\Flags\pt-BR.png" />
+    <None Remove="Resources\Localization\Flags\ru-RU.png" />
+    <None Remove="Resources\Localization\Flags\sv-SE.png" />
+    <None Remove="Resources\SyntaxHighlighter\GcodeHighlighting.xshd" />
+  </ItemGroup>
+		
+  <ItemGroup>
+    <Page Remove="Themes\Black.Theme.xaml" />
+    <Page Remove="Themes\White.Theme.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <WrapperTool>tlbimp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>1</VersionMajor>
+      <Guid>f935dc20-1cf0-11d0-adb9-00c04fd58a0b</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="log4net.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Themes\Black.Theme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Themes\White.Theme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\SyntaxHighlighter\GcodeHighlighting.xshd" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.2.0.78" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.1.0" />
+    <PackageReference Include="Dragablz" Version="0.0.3.234" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.5.0" />
+    <PackageReference Include="FirebaseDatabase.net" Version="4.2.0" />
+    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.23.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.23.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.23.0" />
+    <PackageReference Include="log4net" Version="2.0.15" />
+    <PackageReference Include="MahApps.Metro" Version="2.4.9" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="4.11.0" />
+    <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="nUpdate" Version="4.0.0" />
+    <PackageReference Include="RepetierServerSharpApi" Version="1.2.6" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="20.4.0.51" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="20.4.0.51" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj" />
+    <ProjectReference Include="..\..\..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj" />
+    <ProjectReference Include="..\..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="IconApp.ico" />
+    <Resource Include="Resources\Images\IconApp.ico" />
+    <Resource Include="Resources\Images\IconApp.png" />
+    <Resource Include="Resources\Images\Octoprint.png" />
+    <Resource Include="Resources\Images\RepetierServer.png" />
+    <Resource Include="Resources\Localization\Flags\af-ZA.png" />
+    <Resource Include="Resources\Localization\Flags\cs-CZ.png" />
+    <Resource Include="Resources\Localization\Flags\de-CH.png" />
+    <Resource Include="Resources\Localization\Flags\de-DE.png" />
+    <Resource Include="Resources\Localization\Flags\en-US.png" />
+    <Resource Include="Resources\Localization\Flags\es-ES.png" />
+    <Resource Include="Resources\Localization\Flags\fr-FR.png" />
+    <Resource Include="Resources\Localization\Flags\hu-HU.png" />
+    <Resource Include="Resources\Localization\Flags\it-IT.png" />
+    <Resource Include="Resources\Localization\Flags\ja-JP.png" />
+    <Resource Include="Resources\Localization\Flags\nb-NO.png" />
+    <Resource Include="Resources\Localization\Flags\nl-NL.png" />
+    <Resource Include="Resources\Localization\Flags\pt-BR.png" />
+    <Resource Include="Resources\Localization\Flags\ru-RU.png" />
+    <Resource Include="Resources\Localization\Flags\sv-SE.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Localization\StaticStrings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>StaticStrings.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Localization\Strings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Localization\StaticStrings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>StaticStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Localization\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+	<Target Name="CopyLog4NetConfig" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy &quot;$(ProjectDir)log4net.config&quot; &quot;$(TargetDir)&quot; /Y" />
+	</Target>
+
+</Project>
