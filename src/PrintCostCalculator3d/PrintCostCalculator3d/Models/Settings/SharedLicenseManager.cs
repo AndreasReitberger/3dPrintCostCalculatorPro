@@ -371,16 +371,15 @@ namespace PrintCostCalculator3d.Models.Settings
         static byte[] Encrypt(byte[] text, string password)
         {
             byte[] salt = Generate256BitsOfRandomEntropy();
-            //byte[] iv = Generate256BitsOfRandomEntropy();
-            byte[] iv = Generate128BitsOfRandomEntropy();
+            byte[] iv = Generate256BitsOfRandomEntropy();
+            //byte[] iv = Generate128BitsOfRandomEntropy();
 
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
             //using RijndaelManaged aes = new();
             using var aes = Aes.Create();
-            //aes.BlockSize = 256;
-            aes.BlockSize = 128;
+            aes.BlockSize = 256;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
 
@@ -403,16 +402,15 @@ namespace PrintCostCalculator3d.Models.Settings
         static byte[] Decrypt(byte[] cipherWithSaltAndIv, string password)
         {
             byte[] salt = cipherWithSaltAndIv.Take(keySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
-            byte[] iv = cipherWithSaltAndIv.Skip(keySize / 2 / 8).Take(keySize / 2 / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
-            byte[] cipher = cipherWithSaltAndIv.Skip((keySize /2 / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize / 2 / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+            byte[] iv = cipherWithSaltAndIv.Skip(keySize / 8).Take(keySize / 2 / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((keySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
 
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
             //using RijndaelManaged aes = new();
             using var aes = Aes.Create();
-            //aes.BlockSize = 256;
-            aes.BlockSize = 128;
+            aes.BlockSize = 256;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
 
