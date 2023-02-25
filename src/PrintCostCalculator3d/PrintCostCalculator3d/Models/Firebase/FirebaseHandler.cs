@@ -9,21 +9,9 @@ namespace PrintCostCalculator3d.Models
 {
     public class FirebaseHandler
     {
-        /*
-         * var firebaseConfig = {
-            apiKey: "AIzaSyClcBzbn7i4O4ki4AwQNL4XxOEgQJFtXD8",
-            authDomain: "d-print-cost-calculator-app.firebaseapp.com",
-            databaseURL: "https://d-print-cost-calculator-app.firebaseio.com",
-            projectId: "d-print-cost-calculator-app",
-            storageBucket: "d-print-cost-calculator-app.appspot.com",
-            messagingSenderId: "1054673104364",
-            appId: "1:1054673104364:web:90a88c873e37920561e4c9"
-          };
-        */
-
         #region Variablse
-        protected string authKey = FirebaseSetup.AuthKey;
-        readonly string baseUri = FirebaseSetup.BaseUri;
+        protected string authKey = FirebaseSetup.AuthKey();
+        readonly string baseUri = FirebaseSetup.BaseUri();
         #endregion
 
         #region Instance
@@ -42,8 +30,8 @@ namespace PrintCostCalculator3d.Models
         #region Constructor
         public FirebaseHandler()
         {
-            authKey = FirebaseSetup.AuthKey;
-            baseUri = FirebaseSetup.BaseUri;
+            authKey = FirebaseSetup.AuthKey();
+            baseUri = FirebaseSetup.BaseUri();
             Instance = this;
         }
         public FirebaseHandler(string authenticationKey)

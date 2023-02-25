@@ -1,10 +1,20 @@
-﻿namespace PrintCostCalculator3d.Models
+﻿using PrintCostCalculator3d.Utilities;
+
+namespace PrintCostCalculator3d.Models
 {
     internal static class FirebaseSetup
     {
         #region Variablse
-        public static string AuthKey = "VYtufjvl7JrSJB9wKO9NZ3R5AzA3Kf5fiXXODreq";
-        public static string BaseUri = "https://d-print-cost-calculator-app.firebaseio.com";
+        public static string AuthKey()
+        {        
+            var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
+            return lic.FirebaseSecret;            
+        }
+        public static string BaseUri()
+        {
+            var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
+            return lic.FirebaseUri;            
+        }
         #endregion
     }
 }
