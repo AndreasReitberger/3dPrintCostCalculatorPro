@@ -14,6 +14,8 @@ namespace PrintCostCalculator3d
 {
     public class GlobalStaticConfiguration
     {
+        // App Secret Manager
+        public static string App_Secret = "PrintCostCalculator3d";
         // Type to search (verage type speed --> 187 chars/min)
         public static TimeSpan SearchDispatcherTimerTimeSpan => new(0, 0, 0, 0, 750);
         public static TimeSpan CredentialsUILockTime => new(0, 0, 120);

@@ -2,6 +2,7 @@
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Properties;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
@@ -23,7 +24,6 @@ namespace PrintCostCalculator3d
     {
         #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
-        readonly string SyncfusionKey = "NjA4MTYzQDMyMzAyZTMxMmUzMFIxazROR3k3U0xXbkhUb3FQOERac0RVdUU5bkZlU0pwUDBWUWRQWGtHTzA9";
 
         Mutex _mutex;
         DispatcherTimer _dispatcherTimer;
@@ -61,7 +61,7 @@ namespace PrintCostCalculator3d
             try
             {
                 // Register Syncfusion license
-                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionKey);
+                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionLicenseManager.LicenseKey());
 
                 ConfigurationManager.Detect();
                 AssemblyManager.Load();
