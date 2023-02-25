@@ -627,7 +627,27 @@ namespace PrintCostCalculator3d.ViewModels
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
                 if (!LicenseManager.IsLoaded)
                 {
-                    LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
+                    string licenseFilePath = LicenseManager.GetLicensesFilePath();
+                    if (File.Exists(licenseFilePath))
+                    {
+                        LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
+                        if(LicenseManager.Licenses.Count > 0)
+                        {
+                            //DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, LicenseManager.Licenses);
+                            LicenseManager.SaveToDatabase();
+#if !DEBUG
+                            File.Delete(licenseFilePath);
+#endif
+                        }
+                    }
+                    else
+                    {
+                        /*
+                        LicenseManager.Licenses = DatabaseHandler.Instance
+                            .GetSettingsObject(ApplicationSettingsKey.Licenses, new ObservableCollection<LicenseInfo>());
+                        */
+                        LicenseManager.LoadFromDatabase();
+                    }
                 }
 
                 await CheckLicenseAsync();
@@ -761,15 +781,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 #if MEF
-        #region Interface
+#region Interface
         public void Show()
         {
             ViewCore.Show();
         }
-        #endregion
+#endregion
 #endif
 
-        #region Checkups
+#region Checkups
         async Task CheckLicenseAsync()
         {
             try
@@ -1032,9 +1052,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             //IsCheckingLicenseInfo = false;
         }
-        #endregion
+#endregion
 
-        #region Update check
+#region Update check
 
         async Task CheckForUpdatesAsync()
         {
@@ -1089,9 +1109,9 @@ namespace PrintCostCalculator3d.ViewModels
             logger.InfoFormat(Strings.EventUpdateAvailableToVersionFormated, e.Version);
         }
 
-        #endregion
+#endregion
 
-        #region Config check
+#region Config check
         async Task CheckForNewConfig()
         {
             try
@@ -1123,9 +1143,9 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        #endregion
+#endregion
 
-        #region Applications
+#region Applications
         void LoadApplicationList()
         {
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
@@ -1332,9 +1352,9 @@ namespace PrintCostCalculator3d.ViewModels
             // Scroll into view
             MainWindow.ListViewApplication.ScrollIntoView(SelectedApplication);
         }
-        #endregion
+#endregion
 
-        #region Settings
+#region Settings
         void OpenSettings()
         {
             // Save current language code
@@ -1434,19 +1454,19 @@ namespace PrintCostCalculator3d.ViewModels
             LoadApplicationList();
             ChangeApplicationView(SelectedApplication.Name, true);
         }
-        #endregion
+#endregion
 
-        #endregion
+#endregion
 
-        #region Commands
+#region Commands
 
 #if MEF
-        #region MEF
+#region MEF
         public ICommand LoadPluginCommand { get; set; }
 
         public ICommand UnloadPluginCommand { get; set; }
 
-        #endregion
+#endregion
 #endif
 
         public ICommand ViewNewUpdateCommand => new RelayCommand(ViewNewUpdateAction);
@@ -1675,6 +1695,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        #endregion
+#endregion
     }
 }
