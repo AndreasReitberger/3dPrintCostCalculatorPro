@@ -271,8 +271,9 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 string encryptedJsonObject = DatabaseHandler.Instance
                             .GetSettingsObject<string>(ApplicationSettingsKey.Licenses);
-                ObservableCollection <LicenseInfo> licenses = JsonConvert
-                    .DeserializeObject<ObservableCollection<LicenseInfo>>(DecryptString(encryptedJsonObject, SecureStringHelper.ConvertToString(_masterPassword)));
+                ObservableCollection <LicenseInfo> licenses = new(FromSerializeableList(JsonConvert
+                    .DeserializeObject<List<LicenseInfoSerializable>>(DecryptString(encryptedJsonObject, SecureStringHelper.ConvertToString(_masterPassword)))));
+                
                 foreach(var license in licenses)
                 {
                     AddLicense(license);
@@ -329,8 +330,7 @@ namespace PrintCostCalculator3d.Models.Settings
             try
             {
                 string encrpytedJsonString = EncryptString(
-                    JsonConvert.SerializeObject(Licenses), SecureStringHelper.ConvertToString(_masterPassword));
-
+                    JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList())), SecureStringHelper.ConvertToString(_masterPassword));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
                 logger.InfoFormat(Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
                 LicensesChanged = false;
@@ -341,6 +341,21 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
+        List<LicenseInfoSerializable> ToSerializeableList(List<LicenseInfo> licenses)
+        {
+            List<LicenseInfoSerializable> list = new();
+            licenses?.ForEach(lic => list.Add(new LicenseInfoSerializable(lic.ID, SecureStringHelper.ConvertToString(lic.License), lic.IsLicenseActive, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        List<LicenseInfo> FromSerializeableList(List<LicenseInfoSerializable> licenses)
+        {
+            List<LicenseInfo> list = new();
+            licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        [Obsolete("Remove in .net7 version")]
         byte[] SerializeToByteArray()
         {
             // Convert CredentialInfo to CredentialInfoSerializable
@@ -429,10 +444,6 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Encryption / Decryption
 
-        static void MigrateLicense()
-        {
-
-        }
         const int keySize = 256;
         // NET7 only supports 128 bits as BlockSize
         const int keySize128 = 128;
@@ -451,6 +462,8 @@ namespace PrintCostCalculator3d.Models.Settings
             Aes encryptor = Aes.Create();
             encryptor.Key = passwordBytes.GetBytes(32);
             encryptor.IV = passwordBytes.GetBytes(16);
+            encryptor.Mode = CipherMode.CBC;
+            encryptor.Padding = PaddingMode.PKCS7;
             using MemoryStream ms = new();
             using (CryptoStream cs = new(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
             {
@@ -472,6 +485,8 @@ namespace PrintCostCalculator3d.Models.Settings
             Aes encryptor = Aes.Create();
             encryptor.Key = passwordBytes.GetBytes(32);
             encryptor.IV = passwordBytes.GetBytes(16);
+            encryptor.Mode = CipherMode.CBC;
+            encryptor.Padding = PaddingMode.PKCS7;
             using MemoryStream ms = new();
             using (CryptoStream cs = new(ms, encryptor.CreateDecryptor(), CryptoStreamMode.Write))
             {
