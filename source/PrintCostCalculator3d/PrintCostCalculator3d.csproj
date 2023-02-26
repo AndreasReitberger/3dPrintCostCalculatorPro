@@ -1104,6 +1104,9 @@
     <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\SingleInstance.cs">
       <Link>Utilities\SingleInstance.cs</Link>
     </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\StringEncryptionService.cs">
+      <Link>Utilities\StringEncryptionService.cs</Link>
+    </Compile>
     <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Utilities\TimestampHelper.cs">
       <Link>Utilities\TimestampHelper.cs</Link>
     </Compile>

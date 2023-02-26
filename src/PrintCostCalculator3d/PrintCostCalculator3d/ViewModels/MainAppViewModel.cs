@@ -637,6 +637,9 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseManager.SaveToDatabase();
 #if !DEBUG
                             File.Delete(licenseFilePath);
+#else
+                            // Try to load to see if encryption / decryption works
+                            LicenseManager.LoadFromDatabase();
 #endif
                         }
                     }

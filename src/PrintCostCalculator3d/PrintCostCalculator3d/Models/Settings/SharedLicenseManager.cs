@@ -8,6 +8,7 @@ using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.WooCommerce;
 using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Utilities;
 using RestSharp;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -160,19 +161,13 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         // List with ID and Name
-        public IEnumerable<LicenseInfo> LicenseInfoList
-        {
-            get { return Licenses.Select(x => new LicenseInfo(x.ID)); }
-        }
-
-        public LicenseInfo GetLicenseByID(Guid id)
-        {
-            return Licenses.FirstOrDefault(x => x.ID == id);
-        }
+        public IEnumerable<LicenseInfo> LicenseInfoList => Licenses.Select(x => new LicenseInfo(x.ID));
+        
+        public LicenseInfo GetLicenseByID(Guid id) => Licenses.FirstOrDefault(x => x.ID == id);
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
-        public bool IsOnline { get => LicenseServerIsAvailable(); }
+        public bool IsOnline => LicenseServerIsAvailable();
         bool LicenseServerIsAvailable()
         {
             try
@@ -269,10 +264,11 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             try
             {
-                string encryptedJsonObject = DatabaseHandler.Instance
-                            .GetSettingsObject<string>(ApplicationSettingsKey.Licenses);
+                StringEncryptionService encryptor = new();
+                byte[] encryptedJsonObject = DatabaseHandler.Instance
+                            .GetSettingsObject<byte[]>(ApplicationSettingsKey.Licenses);
                 ObservableCollection <LicenseInfo> licenses = new(FromSerializeableList(JsonConvert
-                    .DeserializeObject<List<LicenseInfoSerializable>>(DecryptString(encryptedJsonObject, SecureStringHelper.ConvertToString(_masterPassword)))));
+                    .DeserializeObject<List<LicenseInfoSerializable>>(encryptor.Decrypt(encryptedJsonObject, SecureStringHelper.ConvertToString(_masterPassword)))));
                 
                 foreach(var license in licenses)
                 {
@@ -329,9 +325,12 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             try
             {
-                string encrpytedJsonString = EncryptString(
+                StringEncryptionService encryptor = new();
+                byte[] encrpytedJsonString = encryptor.Encrypt(
                     JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList())), SecureStringHelper.ConvertToString(_masterPassword));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
+                var t = encryptor.Decrypt(encrpytedJsonString, SecureStringHelper.ConvertToString(_masterPassword));
+
                 logger.InfoFormat(Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
                 LicensesChanged = false;
             }
@@ -449,6 +448,7 @@ namespace PrintCostCalculator3d.Models.Settings
         const int keySize128 = 128;
         const int iterations = 100000;
 
+        /*
         // Source: https://ianvink.wordpress.com/2022/12/03/a-straightforward-way-in-c-net-to-encrypt-and-decrypt-a-string-using-aes/
         static string EncryptString(string plaintext, string password)
         {
@@ -493,6 +493,64 @@ namespace PrintCostCalculator3d.Models.Settings
                 cs.Write(encryptedBytes, 0, encryptedBytes.Length);
             }
             return System.Text.Encoding.UTF8.GetString(ms.ToArray());
+        }
+        */
+
+        static string EncryptString(string text, string password)
+        {
+            byte[] textBytes = Encoding.UTF8.GetBytes(text);
+            byte[] salt = Generate128BitsOfRandomEntropy();
+            byte[] iv = Generate128BitsOfRandomEntropy();
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
+
+            using var aes = Aes.Create();
+            aes.BlockSize = keySize128;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform encryptor = aes.CreateEncryptor(key, iv);
+            using MemoryStream memoryStream = new();
+            using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
+            cryptoStream.Write(textBytes, 0, textBytes.Length);
+            cryptoStream.FlushFinalBlock();
+
+            byte[] cipher = salt;
+            cipher = cipher.Concat(iv).ToArray();
+            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return Convert.ToBase64String(cipher);
+        }
+        
+        static string DecryptString(string encryptedText, string password)
+        {
+            byte[] cipherWithSaltAndIv = Encoding.UTF8.GetBytes(encryptedText);
+            byte[] salt = cipherWithSaltAndIv.Take(keySize128 / 8).ToArray(); // 128 bits / 8 bits = 16 bytes
+            byte[] iv = cipherWithSaltAndIv.Skip(keySize128 / 8).Take(keySize128 / 8).ToArray(); // Skip 16 bytes, take 16 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((keySize128 / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize128 / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
+
+            using var aes = Aes.Create();
+            aes.BlockSize = keySize128;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform decryptor = aes.CreateDecryptor(key, iv);
+            using MemoryStream memoryStream = new(cipher);
+            using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
+            byte[] text = new byte[cipher.Length];
+            cryptoStream.Read(text, 0, text.Length);
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return Convert.ToBase64String(text);
         }
 
 #if NETFRAMEWORK
