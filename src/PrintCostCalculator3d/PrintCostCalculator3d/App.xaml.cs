@@ -269,7 +269,7 @@ namespace PrintCostCalculator3d
                 CredentialManager.Save();
 
             if (LicenseManager.LicensesChanged)
-                LicenseManager.Save();
+                LicenseManager.SaveToDatabase();
         }
 #endregion
 
