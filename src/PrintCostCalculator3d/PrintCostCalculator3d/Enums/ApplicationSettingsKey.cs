@@ -58,6 +58,7 @@
         #endregion
 
         #region License
+        Licenses,
         License_IsFirstStart,
         #endregion
 

@@ -3,6 +3,7 @@
 using AndreasReitberger.Core.Utilities;
 using log4net;
 using Newtonsoft.Json;
+using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.WooCommerce;
@@ -24,9 +25,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Xml.Serialization;
+using Aes = System.Security.Cryptography.Aes;
 
-namespace PrintCostCalculator3d.Models.Settings
-{
+namespace PrintCostCalculator3d.Models.Settings {
     public class SharedLicenseManager : BaseModel
     {
         #region Variables
@@ -136,8 +137,6 @@ namespace PrintCostCalculator3d.Models.Settings
             restClient = new RestClient($"https://{GlobalStaticConfiguration.LicenseUri}");
             restClientEnvato = new RestClient($"{GlobalStaticConfiguration.AuthorSalesEnpointUri}");
         }
-
-
         #endregion
 
         #region Events
@@ -158,19 +157,13 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         // List with ID and Name
-        public IEnumerable<LicenseInfo> LicenseInfoList
-        {
-            get { return Licenses.Select(x => new LicenseInfo(x.ID)); }
-        }
-
-        public LicenseInfo GetLicenseByID(Guid id)
-        {
-            return Licenses.FirstOrDefault(x => x.ID == id);
-        }
+        public IEnumerable<LicenseInfo> LicenseInfoList => Licenses.Select(x => new LicenseInfo(x.ID));
+        
+        public LicenseInfo GetLicenseByID(Guid id) => Licenses?.FirstOrDefault(x => x?.ID == id);
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
-        public bool IsOnline { get => LicenseServerIsAvailable(); }
+        public bool IsOnline => LicenseServerIsAvailable();
         bool LicenseServerIsAvailable()
         {
             try
@@ -191,11 +184,8 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public bool VerifyMasterPasword(SecureString license) => SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
 
-        public string GetLicensesFileName()
-        {
-            return $"{LicensesFileName}.{LicensesExtension}";
-        }
-
+        public string GetLicensesFileName() => $"{LicensesFileName}.{LicensesExtension}";
+        
         public string GetLicensesFilePath()
         {
             try
@@ -211,16 +201,18 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
+        [Obsolete("Use LoadFromDatabase instead")]
         public bool Load(SecureString pasword)
         {
             try
             {
-                byte[] xml = null;
+                byte[] xml = Array.Empty<byte>();
+                byte[] cipherWithSaltAndIv = Array.Empty<byte>();
 
                 // Decrypt file
                 if (File.Exists(GetLicensesFilePath()))
                 {
-                    var cipherWithSaltAndIv = File.ReadAllBytes(GetLicensesFilePath());
+                    cipherWithSaltAndIv = File.ReadAllBytes(GetLicensesFilePath());
                     xml = Decrypt(cipherWithSaltAndIv, SecureStringHelper.ConvertToString(pasword));
                 }
 
@@ -228,8 +220,29 @@ namespace PrintCostCalculator3d.Models.Settings
                 SetMasterPassword(pasword);
 
                 // Check if array is empty...
-                if (xml != null && xml.Length > 0)
-                    DeserializeFromByteArray(xml);
+                if (xml?.Length > 0)
+                {
+                    try
+                    {
+                        DeserializeFromByteArray(xml);
+                    }
+                    catch(Exception)
+                    {
+                        /*
+                        try
+                        {
+                            //logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                            xml = Decrypt(cipherWithSaltAndIv, SecureStringHelper.ConvertToString(pasword));
+                            DeserializeFromByteArray(xml);
+                            Save();
+                        }
+                        catch(Exception)
+                        {
+
+                        }
+                        */
+                    }
+                }
 
                 Licenses.CollectionChanged += Licenses_CollectionChanged;
 
@@ -243,7 +256,40 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
+        public bool LoadFromDatabase()
+        {
+            try
+            {
+#if EncryptLicense
+                StringEncryptionService encryptor = new();
+                byte[] encryptedJsonObject = DatabaseHandler.Instance
+                            .GetSettingsObject<byte[]>(ApplicationSettingsKey.Licenses);
+                ObservableCollection <LicenseInfo> licenses = new(FromSerializeableList(JsonConvert
+                    .DeserializeObject<List<LicenseInfoSerializable>>(encryptor.Decrypt(encryptedJsonObject, SecureStringHelper.ConvertToString(_masterPassword)))));
+#else
+                string jsonLicense = DatabaseHandler.Instance
+                            .GetSettingsObject<string>(ApplicationSettingsKey.Licenses);
 
+                ObservableCollection<LicenseInfo> licenses = new(FromSerializeableList(JsonConvert
+                    .DeserializeObject<List<LicenseInfoSerializable>>(jsonLicense)));
+#endif
+
+                foreach (var license in licenses)
+                {
+                    AddLicense(license);
+                }
+                Licenses.CollectionChanged += Licenses_CollectionChanged;
+                IsLoaded = true;
+                return true;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                return false;
+            }
+        }
+
+        [Obsolete("Use the database instead of saving as a file")]
         void DeserializeFromByteArray(byte[] xml)
         {
             XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
@@ -253,6 +299,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 AddLicense(new LicenseInfo(license.ID, SecureStringHelper.ConvertToSecureString(license.License), license.isValid, license.LastLicenseCheck)));
         }
 
+        [Obsolete("Use SaveToDatabase instead")]
         public void Save()
         {
             try
@@ -278,6 +325,44 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
+        public void SaveToDatabase()
+        {
+            try
+            {
+#if EncryptLicense
+                StringEncryptionService encryptor = new();
+                byte[] encrpytedJsonString = encryptor.Encrypt(
+                    JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList())), SecureStringHelper.ConvertToString(_masterPassword));
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
+                var t = encryptor.Decrypt(encrpytedJsonString, SecureStringHelper.ConvertToString(_masterPassword));
+#else
+                string JsonString = JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList()));
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, JsonString);
+#endif
+                logger.InfoFormat(Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
+                LicensesChanged = false;
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+            }
+        }
+
+        List<LicenseInfoSerializable> ToSerializeableList(List<LicenseInfo> licenses)
+        {
+            List<LicenseInfoSerializable> list = new();
+            licenses?.ForEach(lic => list.Add(new LicenseInfoSerializable(lic.ID, SecureStringHelper.ConvertToString(lic.License), lic.IsLicenseActive, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        List<LicenseInfo> FromSerializeableList(List<LicenseInfoSerializable> licenses)
+        {
+            List<LicenseInfo> list = new();
+            licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        [Obsolete("Remove in .net7 version")]
         byte[] SerializeToByteArray()
         {
             // Convert CredentialInfo to CredentialInfoSerializable
@@ -315,8 +400,15 @@ namespace PrintCostCalculator3d.Models.Settings
                             $"Started to add new license to the applicaiton."
                             );
 #endif
-                        Licenses.Add(license);
-                        Save();
+                        LicenseInfo lic = Licenses?.FirstOrDefault(l => l.ID == license.ID);
+                        if (lic != null) {
+
+                        lic = license;
+                        }
+                        else {
+                            Licenses.Add(license);
+                        }
+                        SaveToDatabase();
 #if DEBUG
                         logger.InfoFormat(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
@@ -354,7 +446,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
                     Licenses.Remove(license);
-                    Save();
+                    SaveToDatabase();
                     logger.InfoFormat(Strings.EventLicenseRemovedFormated, license.ToString());
                 });
             }
@@ -365,9 +457,173 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         #region Encryption / Decryption
+
         const int keySize = 256;
+        // NET7 only supports 128 bits as BlockSize
+        const int keySize128 = 128;
         const int iterations = 100000;
 
+        /*
+        // Source: https://ianvink.wordpress.com/2022/12/03/a-straightforward-way-in-c-net-to-encrypt-and-decrypt-a-string-using-aes/
+        static string EncryptString(string plaintext, string password)
+        {
+            // Convert the plaintext string to a byte array
+            byte[] plaintextBytes = System.Text.Encoding.UTF8.GetBytes(plaintext);
+
+            // Derive a new password using the PBKDF2 algorithm and a random salt
+            Rfc2898DeriveBytes passwordBytes = new(password, 20);
+
+            // Use the password to encrypt the plaintext
+            Aes encryptor = Aes.Create();
+            encryptor.Key = passwordBytes.GetBytes(32);
+            encryptor.IV = passwordBytes.GetBytes(16);
+            encryptor.Mode = CipherMode.CBC;
+            encryptor.Padding = PaddingMode.PKCS7;
+            using MemoryStream ms = new();
+            using (CryptoStream cs = new(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
+            {
+                cs.Write(plaintextBytes, 0, plaintextBytes.Length);
+            }
+            return Convert.ToBase64String(ms.ToArray());
+        }
+
+        // Source: https://ianvink.wordpress.com/2022/12/03/a-straightforward-way-in-c-net-to-encrypt-and-decrypt-a-string-using-aes/
+        static string DecryptString(string encrypted, string password)
+        {
+            // Convert the encrypted string to a byte array
+            byte[] encryptedBytes = Convert.FromBase64String(encrypted);
+
+            // Derive the password using the PBKDF2 algorithm
+            Rfc2898DeriveBytes passwordBytes = new(password, 20);
+
+            // Use the password to decrypt the encrypted string
+            Aes encryptor = Aes.Create();
+            encryptor.Key = passwordBytes.GetBytes(32);
+            encryptor.IV = passwordBytes.GetBytes(16);
+            encryptor.Mode = CipherMode.CBC;
+            encryptor.Padding = PaddingMode.PKCS7;
+            using MemoryStream ms = new();
+            using (CryptoStream cs = new(ms, encryptor.CreateDecryptor(), CryptoStreamMode.Write))
+            {
+                cs.Write(encryptedBytes, 0, encryptedBytes.Length);
+            }
+            return System.Text.Encoding.UTF8.GetString(ms.ToArray());
+        }
+        */
+
+        static string EncryptString(string text, string password)
+        {
+            byte[] textBytes = Encoding.UTF8.GetBytes(text);
+            byte[] salt = Generate128BitsOfRandomEntropy();
+            byte[] iv = Generate128BitsOfRandomEntropy();
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
+
+            using var aes = Aes.Create();
+            aes.BlockSize = keySize128;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform encryptor = aes.CreateEncryptor(key, iv);
+            using MemoryStream memoryStream = new();
+            using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
+            cryptoStream.Write(textBytes, 0, textBytes.Length);
+            cryptoStream.FlushFinalBlock();
+
+            byte[] cipher = salt;
+            cipher = cipher.Concat(iv).ToArray();
+            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return Convert.ToBase64String(cipher);
+        }
+        
+        static string DecryptString(string encryptedText, string password)
+        {
+            byte[] cipherWithSaltAndIv = Encoding.UTF8.GetBytes(encryptedText);
+            byte[] salt = cipherWithSaltAndIv.Take(keySize128 / 8).ToArray(); // 128 bits / 8 bits = 16 bytes
+            byte[] iv = cipherWithSaltAndIv.Skip(keySize128 / 8).Take(keySize128 / 8).ToArray(); // Skip 16 bytes, take 16 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((keySize128 / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize128 / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
+
+            using var aes = Aes.Create();
+            aes.BlockSize = keySize128;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform decryptor = aes.CreateDecryptor(key, iv);
+            using MemoryStream memoryStream = new(cipher);
+            using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
+            byte[] text = new byte[cipher.Length];
+            cryptoStream.Read(text, 0, text.Length);
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return Convert.ToBase64String(text);
+        }
+
+#if NETFRAMEWORK
+        static byte[] Encrypt(byte[] text, string password)
+        {
+            byte[] salt = Generate256BitsOfRandomEntropy();
+            byte[] iv = Generate256BitsOfRandomEntropy();
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform encryptor = rijndaelManaged.CreateEncryptor(key, iv);
+            using MemoryStream memoryStream = new();
+            using CryptoStream cryptoStream = new(memoryStream, encryptor, CryptoStreamMode.Write);
+            cryptoStream.Write(text, 0, text.Length);
+            cryptoStream.FlushFinalBlock();
+
+            byte[] cipher = salt;
+            cipher = cipher.Concat(iv).ToArray();
+            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return cipher;
+        }
+
+        static byte[] Decrypt(byte[] cipherWithSaltAndIv, string password)
+        {
+            byte[] salt = cipherWithSaltAndIv.Take(keySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
+            byte[] iv = cipherWithSaltAndIv.Skip(keySize / 8).Take(keySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
+            byte[] cipher = cipherWithSaltAndIv.Skip((keySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((keySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+
+            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
+            byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+
+            using RijndaelManaged rijndaelManaged = new();
+            rijndaelManaged.BlockSize = 256;
+            rijndaelManaged.Mode = CipherMode.CBC;
+            rijndaelManaged.Padding = PaddingMode.PKCS7;
+
+            using ICryptoTransform decryptor = rijndaelManaged.CreateDecryptor(key, iv);
+            using MemoryStream memoryStream = new(cipher);
+            using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
+            byte[] text = new byte[cipher.Length];
+            cryptoStream.Read(text, 0, text.Length);
+
+            memoryStream.Close();
+            cryptoStream.Close();
+
+            return text;
+        }
+#else
         static byte[] Encrypt(byte[] text, string password)
         {
             byte[] salt = Generate256BitsOfRandomEntropy();
@@ -425,6 +681,8 @@ namespace PrintCostCalculator3d.Models.Settings
 
             return text;
         }
+#endif
+
         static byte[] Generate256BitsOfRandomEntropy()
         {
             byte[] randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
@@ -808,14 +1066,12 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
                 {
-                    //license is activated.
                     RemoveLicense(lic);
-                    Save();
+                    SaveToDatabase();
                     return new(true, ar[0].ErrorMessage);
                 }
                 else
                 {
-                    //could not activate the license.
                     return new(false, ar[0].ErrorMessage);
                 }
             }
@@ -837,14 +1093,13 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
             RestRequest request = new(command, method);
-            request.RequestFormat = RestSharp.DataFormat.Json;
+            request.RequestFormat = DataFormat.Json;
 
             Uri fullUri = restClient.BuildUri(request);
-
             RestResponse respone = await restClient.ExecuteAsync(request, cts.Token).ConfigureAwait(false);
             if (respone.StatusCode == HttpStatusCode.OK && respone.ResponseStatus == ResponseStatus.Completed)
             {
-                result = respone.Content;
+                result = respone?.Content;
             }
             return result;
         }

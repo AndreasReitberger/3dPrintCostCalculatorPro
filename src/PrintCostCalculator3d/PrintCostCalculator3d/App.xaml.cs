@@ -61,8 +61,12 @@ namespace PrintCostCalculator3d
             try
             {
                 // Register Syncfusion license
+#if NET7_0_OR_GREATER
                 Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionLicenseManager.LicenseKey());
-
+#else
+                // Remove once moved to NET7 completely
+                Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjA4MTYzQDMyMzAyZTMxMmUzMFIxazROR3k3U0xXbkhUb3FQOERac0RVdUU5bkZlU0pwUDBWUWRQWGtHTzA9");
+#endif
                 ConfigurationManager.Detect();
                 AssemblyManager.Load();
 
@@ -265,11 +269,11 @@ namespace PrintCostCalculator3d
                 CredentialManager.Save();
 
             if (LicenseManager.LicensesChanged)
-                LicenseManager.Save();
+                LicenseManager.SaveToDatabase();
         }
-        #endregion
+#endregion
 
-        #region Overrides
+#region Overrides
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -281,6 +285,6 @@ namespace PrintCostCalculator3d
             e.Cancel = true;
             Shutdown();
         }
-        #endregion
+#endregion
     }
 }

@@ -239,8 +239,8 @@ namespace PrintCostCalculator3d.ViewModels
             CredentialsSetMasterPasswordDialogViewModel credentialsSetMasterPasswordViewModel = new(instance =>
             {
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-
-                if (LicenseManager.Load(instance.Password))
+                LicenseManager.SetMasterPassword(instance.Password);
+                if (LicenseManager.LoadFromDatabase())
                 {
                     LicenseManager.LicensesChanged = true;
                 }
@@ -270,7 +270,8 @@ namespace PrintCostCalculator3d.ViewModels
             LicensesMasterPasswordDialogViewModel licensesMasterPasswordViewModel = new(async instance =>
             {
                 await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-                if (!LicenseManager.Load(instance.Password))
+                LicenseManager.SetMasterPassword(instance.Password);
+                if (!LicenseManager.LoadFromDatabase())
                 {
                     _ = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.WrongPassword, Strings.WrongPasswordDecryptionFailedMessage + Environment.NewLine + Environment.NewLine
@@ -350,7 +351,7 @@ namespace PrintCostCalculator3d.ViewModels
                         licenseInfo.LastLicenseCheck = DateTime.Now;
                         License = licenseInfo;
                         LicenseManager.AddLicense(licenseInfo);
-                        LicenseManager.Save();
+                        LicenseManager.SaveToDatabase();
                         await _dialogCoordinator.ShowMessageAsync(
                             this,
                             Strings.DialogLicenseActivationSucceededHeadline,
@@ -366,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         if (LicenseManager.LicensesChanged)
                         {
-                            LicenseManager.Save();
+                            LicenseManager.SaveToDatabase();
                         }
                         _ = _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseActivationFailedHeadline, Strings.DialogLicenseActivationFailedContent);
                     }
@@ -428,7 +429,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }
 
                         License = null;
-                        LicenseManager.Save();
+                        LicenseManager.SaveToDatabase();
 
                         OnPropertyChanged(nameof(HasNoLicense));
                     }
@@ -482,7 +483,7 @@ namespace PrintCostCalculator3d.ViewModels
                     _ = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseCheckSucceededHeadline, Strings.DialogLicenseCheckSucceededContent);
                 }
                 License.LastLicenseCheck = DateTime.Now;
-                LicenseManager.Save();
+                LicenseManager.SaveToDatabase();
                 OnPropertyChanged(nameof(License));
                 OnPropertyChanged(nameof(HasNoLicense));
             }
