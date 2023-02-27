@@ -348,7 +348,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Manufacturer
-        public ICommand AddNewManufacturerCommand => new RelayCommand(async(p) => await AddNewManufacturerAction());
+        public ICommand AddNewManufacturerCommand => new RelayCommand(async (p) => await AddNewManufacturerAction());
         async Task AddNewManufacturerAction()
         {
             try
@@ -485,7 +485,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Manufacturer selection = SelectedManufacturer;
                 CustomDialog _dialog = new() { Title = Strings.EditManufacturer };
-                NewManufacturerViewModel newViewModel = new (async instance =>
+                NewManufacturerViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
@@ -519,7 +519,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         // Template commands
-        public ICommand DeleteManufacturerCommand => new RelayCommand(async(p) => await DeleteManufacturerAction(p));
+        public ICommand DeleteManufacturerCommand => new RelayCommand(async (p) => await DeleteManufacturerAction(p));
         async Task DeleteManufacturerAction(object p)
         {
             try
@@ -548,7 +548,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateManufacturerCommand => new RelayCommand(async(p) => await DuplicateManufacturerAction(p));
+        public ICommand DuplicateManufacturerCommand => new RelayCommand(async (p) => await DuplicateManufacturerAction(p));
         async Task DuplicateManufacturerAction(object p)
         {
             try
@@ -560,7 +560,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Manufacturer newManufacturer = (Manufacturer)manufacturer.Clone();
                     newManufacturer.Id = Guid.NewGuid();
                     newManufacturer.Name = string.Format("{0}_{1}", newManufacturer.Name.Split('_')[0], duplicates.Count());
-                    
+
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(newManufacturer);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newManufacturer.Name));
 
@@ -620,7 +620,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Supplier
-        public ICommand AddNewSupplierCommand => new RelayCommand(async(p) => await AddNewSupplierAction());
+        public ICommand AddNewSupplierCommand => new RelayCommand(async (p) => await AddNewSupplierAction());
         async Task AddNewSupplierAction()
         {
             try
@@ -658,7 +658,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewSupplierChildWindowCommand => new RelayCommand(async(p) => await AddNewSupplierChildWindowAction());
+        public ICommand AddNewSupplierChildWindowCommand => new RelayCommand(async (p) => await AddNewSupplierChildWindowAction());
         async Task AddNewSupplierChildWindowAction()
         {
             try
@@ -705,7 +705,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedSuppliersCommand => new RelayCommand(async(p) => await DeleteSelectedSuppliersAction());
+        public ICommand DeleteSelectedSuppliersCommand => new RelayCommand(async (p) => await DeleteSelectedSuppliersAction());
         async Task DeleteSelectedSuppliersAction()
         {
             try
@@ -810,7 +810,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateSupplierCommand => new RelayCommand(async(p) => await DuplicateSupplierAction(p));
+        public ICommand DuplicateSupplierCommand => new RelayCommand(async (p) => await DuplicateSupplierAction(p));
         async Task DuplicateSupplierAction(object p)
         {
             try
@@ -822,7 +822,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Supplier newSupplier = (Supplier)supplier.Clone();
                     newSupplier.Id = Guid.NewGuid();
                     newSupplier.Name = string.Format("{0}_{1}", newSupplier.Name.Split('_')[0], duplicates.Count());
-                    
+
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(newSupplier);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newSupplier.Name));
 
@@ -836,7 +836,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSupplierCommand => new RelayCommand(async(p) => await EditSupplierAction(p));
+        public ICommand EditSupplierCommand => new RelayCommand(async (p) => await EditSupplierAction(p));
         async Task EditSupplierAction(object supplier)
         {
             try

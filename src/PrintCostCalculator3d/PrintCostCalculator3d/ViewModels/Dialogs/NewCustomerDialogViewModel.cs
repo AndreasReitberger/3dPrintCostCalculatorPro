@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_customerId == value) return;
                 _customerId = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -66,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_salutation == value) return;
                 _salutation = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -79,7 +79,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_isCompany == value) return;
                 _isCompany = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -125,10 +125,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _contactPerson;
             set
             {
-                if (_contactPerson == value) return;        
+                if (_contactPerson == value) return;
                 _contactPerson = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -140,7 +140,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_addresses == value) return;
                 _addresses = value;
-                OnPropertyChanged();           
+                OnPropertyChanged();
             }
         }
 
@@ -149,7 +149,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             get { return _emailAddresses; }
             set
-            {             
+            {
                 if (_emailAddresses == value) return;
                 _emailAddresses = value;
                 OnPropertyChanged();
@@ -162,16 +162,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _phoneNumbers;
             set
             {
-                if (_phoneNumbers == value) return;       
+                if (_phoneNumbers == value) return;
                 _phoneNumbers = value;
-                OnPropertyChanged();                
+                OnPropertyChanged();
             }
         }
 
         #endregion
 
         #region Input
-    
+
         string _phoneNumber = string.Empty;
         public string PhoneNumber
         {
@@ -183,7 +183,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-    
+
         string _email = string.Empty;
         public string Email
         {
@@ -213,9 +213,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public NewCustomerDialogViewModel(
-            Action<NewCustomerDialogViewModel> saveCommand, 
-            Action<NewCustomerDialogViewModel> cancelHandler, 
-            IDialogCoordinator dialogCoordinator, 
+            Action<NewCustomerDialogViewModel> saveCommand,
+            Action<NewCustomerDialogViewModel> cancelHandler,
+            IDialogCoordinator dialogCoordinator,
             Customer3d customer = null
             )
         {
@@ -231,11 +231,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             IsEdit = customer != null;
-            try 
+            try
             {
                 Id = customer?.Id ?? Guid.NewGuid();
                 //LoadItem(customer ?? new Printer3d());
-                if(IsEdit)
+                if (IsEdit)
                 {
                     LoadItem(customer);
                 }
@@ -300,8 +300,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Address address = InstanceConverter.GetAddressFromInstance(instance);
                     //address.CustomerId = Id;
-                    DispatchManager.UpdateUIThreadSave(() => 
-                    { 
+                    DispatchManager.UpdateUIThreadSave(() =>
+                    {
                         Addresses.Add(address);
                         OnPropertyChanged(nameof(Addresses));
                     });

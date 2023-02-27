@@ -61,24 +61,24 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        public static string GetCustomSettingsLocation() => Properties.Settings.Default.Settings_CustomSettingsLocation;     
+        public static string GetCustomSettingsLocation() => Properties.Settings.Default.Settings_CustomSettingsLocation;
 
         public static string GetPortableSettingsLocation() => Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? throw new InvalidOperationException(), SettingsFolderName);
-        
+
         #endregion
 
         #region File paths
         static string GetIsPortableFilePath() => Path.Combine(GetApplicationLocation(), GetIsPortableFileName());
-        
+
         public static string GetSettingsFilePath() => Path.Combine(GetSettingsLocation(), GetSettingsFileName());
-        
+
         #endregion
 
         #region IsPortable, SettingsLocation, SettingsLocationNotPortable
         public static bool GetIsPortable() => File.Exists(GetIsPortableFilePath());
-        
+
         public static string GetSettingsLocation() => GetIsPortable() ? GetPortableSettingsLocation() : GetSettingsLocationNotPortable();
-        
+
         public static string GetSettingsLocationNotPortable()
         {
             string settingsLocation = GetCustomSettingsLocation();
@@ -134,10 +134,10 @@ namespace PrintCostCalculator3d.Models.Settings
                     { "_3dPrintingWorkstep", nameof(ApplicationName.Worksteps)},
                 };
                 string text = File.ReadAllText(settingsFile);
-                foreach(var keypair in outdatedAppNames)
+                foreach (var keypair in outdatedAppNames)
                 {
                     text = text.Replace(keypair.Key, keypair.Value);
-                }               
+                }
                 File.WriteAllText(settingsFile, text);
             }
             catch (Exception exc)
@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         public static Task MoveSettingsAsync(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation) => Task.Run(() => MoveSettings(sourceLocation, targedLocation, overwrite, filesTargedLocation));
-        
+
         static void MoveSettings(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
         {
             string[] sourceFiles = Directory.GetFiles(sourceLocation);

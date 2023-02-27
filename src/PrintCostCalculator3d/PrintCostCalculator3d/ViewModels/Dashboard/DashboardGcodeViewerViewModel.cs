@@ -106,7 +106,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 _gcode = value;
                 if (_gcode != SharedCalculatorInstance.Gcode)
                     SharedCalculatorInstance.Gcode = value;
-                Task.Run(async() => await CreateGcodeModelAction(Gcode));
+                Task.Run(async () => await CreateGcodeModelAction(Gcode));
                 OnPropertyChanged();
             }
         }
@@ -363,7 +363,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             set
             {
                 if (_showCameraInfo == value) return;
-                if(!IsLoading)
+                if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
                 }
@@ -569,7 +569,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 // Check if item has not been added already
                                 var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item != null) continue;
-                                    Gcodes.Add(gc);
+                                Gcodes.Add(gc);
                             }
 
                         }
@@ -663,7 +663,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
             IsBusy = false;
         }
-        
+
         #endregion
 
         #region General
@@ -863,7 +863,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
-            if(viewGcode2d != null)
+            if (viewGcode2d != null)
             {
                 viewGcode2d.ZoomExtents();
             }

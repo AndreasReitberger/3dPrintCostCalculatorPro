@@ -27,5 +27,5 @@ namespace PrintCostCalculator3d.Views
             await _viewModel?.OnViewVisibleAsync();
         }
     }
-    
+
 }

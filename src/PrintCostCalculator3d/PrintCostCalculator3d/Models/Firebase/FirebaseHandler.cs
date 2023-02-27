@@ -153,9 +153,9 @@ namespace PrintCostCalculator3d.Models
                        manufacturers.Select(manufacturer => manufacturer.Object)
                        );
                 }
-                
+
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }
@@ -197,7 +197,7 @@ namespace PrintCostCalculator3d.Models
                        );
                 }
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }
@@ -238,7 +238,7 @@ namespace PrintCostCalculator3d.Models
                        );
                 }
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }

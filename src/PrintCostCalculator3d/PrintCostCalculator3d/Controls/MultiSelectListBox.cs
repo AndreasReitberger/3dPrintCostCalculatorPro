@@ -23,9 +23,9 @@ namespace PrintCostCalculator3d.Controls
             set => SetValue(SelectedItemsListProperty, value);
         }
 
-        public static readonly DependencyProperty SelectedItemsListProperty = DependencyProperty.Register("SelectedItemsList", 
-            typeof(IList), 
-            typeof(MultiSelectListBox), 
+        public static readonly DependencyProperty SelectedItemsListProperty = DependencyProperty.Register("SelectedItemsList",
+            typeof(IList),
+            typeof(MultiSelectListBox),
             new PropertyMetadata(new ArrayList(), new PropertyChangedCallback(OnSelectionChanged)));
         public static void OnSelectionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {

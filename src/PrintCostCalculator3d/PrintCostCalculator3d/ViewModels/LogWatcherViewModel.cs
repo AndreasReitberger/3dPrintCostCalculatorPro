@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _selectedEvent;
             set
             {
-                if(_selectedEvent != value)
+                if (_selectedEvent != value)
                 {
                     _selectedEvent = value;
                     OnPropertyChanged();
@@ -49,7 +49,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         #endregion
-        
+
         #endregion
 
         #region Constructor

@@ -36,10 +36,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _id;
             set
             {
-                if (_id == value) return;               
+                if (_id == value) return;
                 _id = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -63,7 +63,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_debitorNumber == value) return;
                 _debitorNumber = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -88,7 +88,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_shopUri == value) return;
                 _shopUri = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -101,7 +101,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_isActive == value) return;
                 _isActive = value;
                 OnPropertyChanged(nameof(IsActive));
-                
+
             }
         }
         #endregion
@@ -145,7 +145,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Commands & Actions
 
-        public ICommand LoadFromSupplierCommand => new RelayCommand(async(p) => await LoadFromSupplierAction());
+        public ICommand LoadFromSupplierCommand => new RelayCommand(async (p) => await LoadFromSupplierAction());
         async Task LoadFromSupplierAction()
         {
             try
@@ -157,7 +157,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     Name = instance.SelectedSupplier.Name;
                     DebitorNumber = instance.SelectedSupplier.DebitorNumber;
                     IsActive = instance.SelectedSupplier.IsActive;
-                    ShopUri = instance.SelectedSupplier.Website;                  
+                    ShopUri = instance.SelectedSupplier.Website;
 
                 }, instance =>
                 {

@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Converters
     public class OctoPrintModelTypeToVisibilityCollapsedConverter : IValueConverter
     {
         #region Properties
-        public string Type  { get; set; }
+        public string Type { get; set; }
         #endregion
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

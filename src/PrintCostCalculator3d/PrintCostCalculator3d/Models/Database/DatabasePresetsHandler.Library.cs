@@ -32,7 +32,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(manufacturer, recursive: true)
                 ;
         }
-        
+
         public async Task SetManufacturersWithChildrenAsync(List<Manufacturer> manufacturers, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync?.InsertAllWithChildrenAsync(manufacturers);
         }
-        
+
         public async Task<int> DeleteManufacturerAsync(Manufacturer manufacturer)
         {
             return await DatabaseAsync?.DeleteAsync(manufacturer?.Id);
@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.Models.Database
             return await DatabaseAsync?
                 .GetAllWithChildrenAsync<Material3dType>(recursive: true);
         }
-        
+
         public List<Material3dType> GetMaterialTypes()
         {
             return Database?.Table<Material3dType>().ToList();
@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(materialType, recursive: true)
                 ;
         }
-        
+
         public int? SetMaterialType(Material3dType materialType)
         {
             Material3dType item = GetMaterialType(materialType.Id);
@@ -117,21 +117,21 @@ namespace PrintCostCalculator3d.Models.Database
                 .GetAllWithChildrenAsync<Material3d>(recursive: true)
                 ;
         }
-        
+
         public async Task<Material3d> GetMaterialWithChildrenAsync(Guid id)
         {
             return await DatabaseAsync?
                 .GetWithChildrenAsync<Material3d>(id, recursive: true)
                 ;
         }
-        
+
         public async Task SetMaterialWithChildrenAsync(Material3d material)
         {
             await DatabaseAsync?
                 .InsertOrReplaceWithChildrenAsync(material, recursive: true)
                 ;
         }
-        
+
         public async Task SetMaterialsWithChildrenAsync(List<Material3d> materials, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -139,7 +139,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync?.InsertAllWithChildrenAsync(materials);
         }
-        
+
         public async Task<int> DeleteMaterialAsync(Material3d material)
         {
             return await DatabaseAsync?.DeleteAsync(material?.Id);
@@ -169,14 +169,14 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync?.InsertAllWithChildrenAsync(printers);
         }
-        
+
         public async Task SetPrinterWithChildrenAsync(Printer3d printer)
         {
             await DatabaseAsync?
                 .InsertOrReplaceWithChildrenAsync(printer, recursive: true)
                 ;
         }
-        
+
         public async Task<int> DeletePrinterAsync(Printer3d printer)
         {
             return await DatabaseAsync?.DeleteAsync(printer?.Id);

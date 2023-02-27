@@ -88,7 +88,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
-            
+
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -103,7 +103,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            
+
         }
         #endregion
 

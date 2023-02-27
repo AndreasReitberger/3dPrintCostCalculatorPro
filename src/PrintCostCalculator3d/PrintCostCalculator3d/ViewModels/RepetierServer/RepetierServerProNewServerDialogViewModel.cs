@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Constructor
         public RepetierServerProNewServerDialogViewModel(
-            Action<RepetierServerProNewServerDialogViewModel> saveCommand, 
+            Action<RepetierServerProNewServerDialogViewModel> saveCommand,
             Action<RepetierServerProNewServerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             RepetierServerPro server = null

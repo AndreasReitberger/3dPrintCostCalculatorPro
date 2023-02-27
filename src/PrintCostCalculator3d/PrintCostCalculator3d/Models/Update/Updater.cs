@@ -32,7 +32,7 @@ namespace PrintCostCalculator3d.Models.Update
             get => _checksForUpdates;
             set
             {
-                if(_checksForUpdates != value)
+                if (_checksForUpdates != value)
                 {
                     _checksForUpdates = value;
                     OnPropertyChanged();
@@ -74,7 +74,7 @@ namespace PrintCostCalculator3d.Models.Update
         #region Methods
         public void Check()
         {
-            _ = Task.Run(async() =>
+            _ = Task.Run(async () =>
               {
                   try
                   {
@@ -102,7 +102,7 @@ namespace PrintCostCalculator3d.Models.Update
                   }
                   catch (Exception)
                   {
-                    OnError();
+                      OnError();
                   }
               });
         }

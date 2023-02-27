@@ -11,7 +11,7 @@ namespace PrintCostCalculator3d.Models.Dispatch
         #region Properties
         public static void UpdateUIThreadSave(Action action, bool forceUiThread = false)
         {
-            if(Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
+            if (Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
             {
                 Application.Current.Dispatcher.Invoke(() =>
                 {
@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Dispatch
         }
         public static async Task UpdateUIThreadSaveAsync(Action action, bool forceUiThread = false)
         {
-            if(Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
+            if (Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
                 {

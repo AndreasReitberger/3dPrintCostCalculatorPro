@@ -16,13 +16,13 @@ namespace PrintCostCalculator3d.Models.Database.Settings
 
         #region Constructor
         public DatabaseSettingsKeyValuePair() { }
-        public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, string value) 
+        public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, string value)
         {
             Key = key.ToString();
             JsonValue = value;
             ValueType = value?.GetType().Name;
         }
-        public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, object value) 
+        public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, object value)
         {
             Key = key.ToString();
             JsonValue = JsonConvert.SerializeObject(value);

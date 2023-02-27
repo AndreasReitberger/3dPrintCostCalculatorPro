@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
             CancelCommand = new RelayCommand(p => cancelHandler(this));
-            
+
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -134,7 +134,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            
+
         }
         #endregion
 
@@ -157,7 +157,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 IsBusy = true;
                 await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                 // Keep this order!
-                await LoadPrintersAction(); 
+                await LoadPrintersAction();
                 await LoadManufacturersAction();
                 logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectPrinterFromPresetsDialogViewModel));
             }
@@ -187,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
-                        if(SelectedManufacturer == null)
+                        if (SelectedManufacturer == null)
                         {
                             SelectedManufacturer = Manufacturers?.FirstOrDefault();
                             FilterPrinters();
@@ -265,7 +265,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         public ICommand CancelCommand { get; }
- 
+
         #endregion
 
         #region Methods
@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void FilterPrinters()
         {
-            if(PrinterViews == null) CreateViewInfos();
+            if (PrinterViews == null) CreateViewInfos();
             PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);

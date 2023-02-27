@@ -60,9 +60,9 @@ namespace PrintCostCalculator3d.Models.Slicer
         #region Properties
         public Guid Id
         { get; set; }
-        public SlicerName SlicerName { get; set;}
-        
-        public SlicerViewManager.Group Group { get; set;}
+        public SlicerName SlicerName { get; set; }
+
+        public SlicerViewManager.Group Group { get; set; }
 
         public string InstallationPath
         { get; set; }
@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.Models.Slicer
         #region Override
         public override string ToString()
         {
-            return string.Format("{0} ({1})", SlicerName, Group) ;
+            return string.Format("{0} ({1})", SlicerName, Group);
         }
         public override bool Equals(object obj)
         {

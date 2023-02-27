@@ -134,7 +134,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Spareparts
         ObservableCollection<Sparepart> _spareparts = new();
-        public ObservableCollection<Sparepart> Spareparts 
+        public ObservableCollection<Sparepart> Spareparts
         {
             get => _spareparts;
             set
@@ -149,7 +149,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public MaintainPrinterDialogViewModel(
-            Action<MaintainPrinterDialogViewModel> saveCommand, 
+            Action<MaintainPrinterDialogViewModel> saveCommand,
             Action<MaintainPrinterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Printer3d printer,

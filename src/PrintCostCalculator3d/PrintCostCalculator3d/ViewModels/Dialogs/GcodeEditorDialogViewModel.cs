@@ -127,7 +127,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         IHighlightingDefinition _highlightdef = null;
         public IHighlightingDefinition HighlightDef
         {
-            get => _highlightdef; 
+            get => _highlightdef;
             set
             {
                 if (_highlightdef == value)
@@ -219,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions  = new()
+        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 }
                 Gcode = Gcodes[SelectedTabIndex];
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
@@ -309,22 +309,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             GetHighlightingDefinitions();
-            if(gcode != null)
+            if (gcode != null)
             {
                 try
                 {
                     FilePath = gcode.FilePath;
                 }
-                catch(Exception exc)
+                catch (Exception exc)
                 {
                     logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
                 }
             }
         }
-        
+
         public GcodeEditorDialogViewModel(
             Action<GcodeEditorDialogViewModel> saveCommand,
-            Action<GcodeEditorDialogViewModel> cancelHandler, 
+            Action<GcodeEditorDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Gcode gcode = null
             )
@@ -338,7 +338,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             GetHighlightingDefinitions();
-            
+
             if (gcode != null)
             {
                 try
@@ -349,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
                 }
-            }           
+            }
         }
 
         #endregion
@@ -412,7 +412,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     ContentId = _filePath;
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }

@@ -58,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (!IsLoading)
                 {
-                    Task.Run(async() => await MakePortable(value));
+                    Task.Run(async () => await MakePortable(value));
                 }
                 _isPortable = value;
                 OnPropertyChanged();
@@ -408,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels
         public void SaveAndCheckSettings()
         {
             try
-            { 
+            {
                 // Save everything
                 if (SettingsManager.Current.SettingsChanged)
                     SettingsManager.Save();

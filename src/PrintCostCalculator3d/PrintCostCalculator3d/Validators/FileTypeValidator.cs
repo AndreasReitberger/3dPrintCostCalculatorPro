@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.Validators
                 return new ValidationResult(false, string.Format(Strings.FileExtensionFormatedInvalid, fileExtension));
 
             DirectoryInfo dir = new DirectoryInfo(filepath);
-            if(!File.Exists(dir.FullName))
+            if (!File.Exists(dir.FullName))
             {
                 return new ValidationResult(false, string.Format(Strings.FileDoesNotExistsFormated, filepath));
             }

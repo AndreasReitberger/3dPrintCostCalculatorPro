@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     PdfBitmap image = new(memStream);
                     //Stream imageStream = typeof(App).GetTypeInfo().Assembly.GetManifestResourceStream("");
                     //PdfBitmap image = new(memStream);
-                    graphics.DrawImage(image, new PointF(0, currentY));            
+                    graphics.DrawImage(image, new PointF(0, currentY));
                 }
                 // Add company infos
 
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                         graphics.DrawString(string.Format("{0} {1}", address.Zip ?? string.Empty, address.City ?? string.Empty), fontBody, PdfBrushes.Black, 0, currentY);
                         currentY += customerNameSize.Height;
-                        
+
                         graphics.DrawString(address.CountryCode ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                         currentY += customerNameSize.Height;
                     }
@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 {
                     Alignment = PdfTextAlignment.Left,
                 });
-                
+
             }
 
             currentY += 24;
@@ -340,7 +340,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                 float chartHeight = 130;
                 float chartWidth = 130 / (float)chart.ActualHeight * (float)chart.ActualWidth;
-                if(chartWidth == float.NaN)
+                if (chartWidth == float.NaN)
                 {
                     chartWidth = 160;
                 }
@@ -412,7 +412,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         double value = item.Sum(item => item.Value);
                         string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
                         File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
-                        if(file != null)
+                        if (file != null)
                         {
                             // Remove the file name from the attribute
                             name = name?.Replace($"({file.Name})", string.Empty);
@@ -521,7 +521,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             cell.Style.Borders.All = PdfPens.Transparent;
                         }
                     }
-                    
+
                     float gridHeight = CalculateGridHeight(pdfGridDetails);
                     // Detect page overlap
                     if (currentY + gridHeight + detailsStringSize.Height + 24 > bounds.Height)
@@ -551,7 +551,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         {
                             Alignment = PdfTextAlignment.Center,
                         });
-                    
+
                     //int i = 0;
                     //int alternate = i;
                     //PdfGridRow pdfGridRow;
@@ -582,7 +582,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             cell.Style.Borders.All = PdfPens.Transparent;
                         }
                         pdfGridHeader.Style = headerStyle;
-                        
+
 
                         // Fill table
                         List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
@@ -725,7 +725,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 currentY -= bounds.Height;
                 //currentY = currentY - bounds.Height;
             }
-            
+
             // Watermark
             if (currentY < totalHeight - 92 && settings.AddAttribution)
             {
@@ -740,7 +740,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             document.Save(target);
             document.Close(true);
         }
-      
+
         static float CalculateGridHeight(PdfGrid pdfGrid)
         {
             //Create a new document.

@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.ViewModels
                 _ = Process.Start((string)url);
                 logger.Info(string.Format(Strings.EventOpenUri, (string)url));
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }

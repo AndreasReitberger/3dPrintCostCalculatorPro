@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_id == value) return;
                 _id = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -39,9 +39,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             set
             {
                 if (_isEdit == value) return;
-                
+
                 _isEdit = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -60,7 +60,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         string _name = string.Empty;
         public string Name
         {
-            get => _name; 
+            get => _name;
             set
             {
                 if (_name == value) return;
@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CalculateTotalCosts();
             }
         }
-        
+
         double _depreciation = 0;
         public double Depreciation
         {
@@ -133,7 +133,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _depreciation = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CalculateTotalCosts();
             }
         }
-        
+
         double _interest = 0;
         public double Interest
         {
@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         double _replacementCosts = 0;
         public double ReplacementCosts
         {
@@ -186,7 +186,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CalculateTotalCosts();
             }
         }
-        
+
         double _maintenanceCosts = 0;
         public double MaintenanceCosts
         {
@@ -316,10 +316,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _machineHourRate = value;
                 OnPropertyChanged();
-                
+
             }
         }
-        
+
         double _totalCosts = 0;
         public double TotalCosts
         {
@@ -330,7 +330,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _totalCosts = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -340,7 +340,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public NewHourlyMachineRateViewModel(
             Action<NewHourlyMachineRateViewModel> saveCommand,
-            Action<NewHourlyMachineRateViewModel> cancelHandler, 
+            Action<NewHourlyMachineRateViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             HourlyMachineRate hourlyMachineRate = null
             )

@@ -86,7 +86,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         _File _gcode;
         public _File Gcode
         {
@@ -145,8 +145,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Constructor
         public OctoPrintUploadModelDialogViewModel(
-            Action<OctoPrintUploadModelDialogViewModel> saveCommand, 
-            Action<OctoPrintUploadModelDialogViewModel> cancelHandler, 
+            Action<OctoPrintUploadModelDialogViewModel> saveCommand,
+            Action<OctoPrintUploadModelDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             OctoPrintFileLocation location = null,
             string target = "",
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.ViewModels
                     );
                 if (!string.IsNullOrEmpty(result))
                 {
-                    
+
                 }
             }
             catch (Exception exc)
@@ -372,9 +372,9 @@ namespace PrintCostCalculator3d.ViewModels
                     UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count);
 
                     bool res = await Server.UploadFileAsync(Location, Target, f.FilePath, false, false);
-                    if(!res)
+                    if (!res)
                     {
-                        
+
                     }
                     if (prog != null)
                     {
@@ -392,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 Progress = 0;
                 Gcodes.Clear();
-            
+
             }
             catch (Exception exc)
             {

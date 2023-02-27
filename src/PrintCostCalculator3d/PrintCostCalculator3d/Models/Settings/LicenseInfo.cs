@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d.Models.Settings
             ID = id;
         }
 
-        public LicenseInfo(Guid id,  SecureString license)
+        public LicenseInfo(Guid id, SecureString license)
         {
             ID = id;
             License = license;

@@ -17,7 +17,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_name == value) return;
                 _name = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion

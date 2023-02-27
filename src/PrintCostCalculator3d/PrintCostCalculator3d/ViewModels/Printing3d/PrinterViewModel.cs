@@ -203,7 +203,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         }
                     });
                 });
-               
+
             }
             catch (Exception exc)
             {
@@ -461,7 +461,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     logger.Info(string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
-                    
+
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
 
@@ -548,7 +548,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
-                    if(maintenanceRecord != null) 
+                    if (maintenanceRecord != null)
                     {
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
@@ -592,7 +592,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DuplicatePrinterCommand => new RelayCommand(async(p) => await DuplicatePrinterAction(p));
+        public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
         async Task DuplicatePrinterAction(object p)
         {
             try

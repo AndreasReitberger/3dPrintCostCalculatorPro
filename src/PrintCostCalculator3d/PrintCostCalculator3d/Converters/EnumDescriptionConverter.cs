@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.Converters
                 string description = GetEnumDescription(myEnum);
                 return description;
             }
-            catch(Exception)
+            catch (Exception)
             {
                 return string.Empty;
             }

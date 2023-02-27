@@ -118,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands
-        
+
         #region Database
         public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
         async Task LoadDatabaseSettingsAction()
@@ -174,7 +174,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #endregion
-        
+
         #endregion
 
         #region Lifecycle

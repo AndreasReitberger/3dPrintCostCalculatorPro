@@ -270,7 +270,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     HourlyMachineRate newHourlyMachineRate = (HourlyMachineRate)mhr.Clone();
                     newHourlyMachineRate.Id = Guid.NewGuid();
                     newHourlyMachineRate.Name = string.Format("{0}_{1}", newHourlyMachineRate.Name.Split('_')[0], duplicates.Count());
-                    
+
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(newHourlyMachineRate);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newHourlyMachineRate.Name));
 

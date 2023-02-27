@@ -88,7 +88,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
             get => _manager;
             set
             {
-                if(_manager == value) return;
+                if (_manager == value) return;
                 _manager = value;
                 OnPropertyChanged();
             }
@@ -191,7 +191,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
                     OnNoUpdateAvailable();
                 ChecksForUpdates = false;
             }
-            catch(Exception)
+            catch (Exception)
             {
                 OnError();
             }
@@ -227,7 +227,7 @@ namespace PrintCostCalculator3d.Models.nUpdate
                     }
                 }
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }

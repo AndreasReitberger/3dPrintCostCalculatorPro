@@ -61,7 +61,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
         public int Port
         {
@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await InitRepetierServerPro(instance);
             });
 
-            
+
         }
         #endregion
 
@@ -271,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
 
                     Printers = await RepetierServerPro.GetPrintersAsync();
-                    if(Printers != null && Printers.Count > 0)
+                    if (Printers != null && Printers.Count > 0)
                     {
                         SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == Printer) ?? Printers.FirstOrDefault(printer => printer.Online > 0);
                         Printer = SelectedPrinter?.Slug;

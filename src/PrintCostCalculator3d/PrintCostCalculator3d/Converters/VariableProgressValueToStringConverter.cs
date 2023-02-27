@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.Converters
                 long layers = System.Convert.ToInt64(value[1]);
                 return string.Format(Strings.VariableProgressOf, layer, layers, this.VariableName);
             }
-            catch(Exception )
+            catch (Exception)
             {
                 return string.Format(Strings.VariableProgressOf, 0, 0, this.VariableName);
             }

@@ -27,9 +27,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         #endregion
 
         public static bool ExportCaclulations(
-            ObservableCollection<Calculation3d> calcs, 
-            string path, 
-            CultureInfo cultureInfo, 
+            ObservableCollection<Calculation3d> calcs,
+            string path,
+            CultureInfo cultureInfo,
             bool asPdf = false
             )
         {
@@ -178,17 +178,17 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 workbook.Close();
                 return true;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
-        
+
         public static bool ExportCustomers(
-            ObservableCollection<Customer3d> customers, 
-            string path, 
-            CultureInfo cultureInfo, 
+            ObservableCollection<Customer3d> customers,
+            string path,
+            CultureInfo cultureInfo,
             bool asPdf = false)
         {
             try
@@ -204,7 +204,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                 worksheet.PageSetup.Orientation = ExcelPageOrientation.Landscape;
                 worksheet.UsedRange.AutofitColumns();
-                
+
                 // Create Header
 
                 worksheet.Range["A1"].Text = Strings.Customer;
@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     Customer3d currentCustomer = customers[i];
                     bool isCompany = currentCustomer.IsCompany;
                     //Customer Name
-                    worksheet.Range[string.Format("A{0}", currentRow)].Text = 
+                    worksheet.Range[string.Format("A{0}", currentRow)].Text =
                         isCompany ? currentCustomer.Name : $"{currentCustomer.LastName}, {currentCustomer.Name}";
 
                     Address mainAddress = currentCustomer.Addresses?.FirstOrDefault();
@@ -253,13 +253,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     worksheet.Range[string.Format("F{0}", currentRow)].Text = currentCustomer.VAT;
 
                     Email emailAddress = currentCustomer.EmailAddresses?.FirstOrDefault();
-                    if(emailAddress != null)
+                    if (emailAddress != null)
                     {
                         worksheet.Range[string.Format("G{0}", currentRow)].Text = emailAddress.EmailAddress;
                     }
 
                     PhoneNumber phoneNumber = currentCustomer.PhoneNumbers?.FirstOrDefault();
-                    if(phoneNumber != null)
+                    if (phoneNumber != null)
                     {
                         worksheet.Range[string.Format("H{0}", currentRow)].Text = phoneNumber.Phone;
                     }
@@ -289,14 +289,14 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 workbook.Close();
                 return true;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
-        
-        public static bool WriteCalculationsToTemplate(ObservableCollection<Calculation3d> calcs, 
+
+        public static bool WriteCalculationsToTemplate(ObservableCollection<Calculation3d> calcs,
             string template, string path, ExcelWriteTemplateSettings Settings, CultureInfo cultureInfo, bool asPdf = false
             )
         {
@@ -383,14 +383,14 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     workbook.SaveAs(path);
                 return true;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
-        
-        public static bool WriteCalculationsToExporterTemplate(ObservableCollection<Calculation3d> calcs, 
+
+        public static bool WriteCalculationsToExporterTemplate(ObservableCollection<Calculation3d> calcs,
             string path, ExporterTemplate template, CultureInfo cultureInfo, bool asPdf = false
             )
         {
@@ -453,7 +453,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                         // Description
                                         StringBuilder sb = new();
                                         sb.Append(calcs[i].Name);
-      
+
                                         Col = GetNextColumn(Col, 1);
                                         worksheet.Range[string.Format("{0}{1}", Col, Row)].Text = sb.ToString();
 
@@ -513,15 +513,15 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 workbook.Close();
                 return true;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
 
-        
-        public static bool WriteCalculationToExporterTemplate(Calculation3d calculation, 
+
+        public static bool WriteCalculationToExporterTemplate(Calculation3d calculation,
             string path, ExporterTemplate template, CultureInfo cultureInfo, bool asPdf = false
             )
         {
@@ -677,7 +677,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 }
                 return true;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
@@ -689,7 +689,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             string name = string.Empty;
             var parts = targetFileName.Split('_');
             StringBuilder fileName = new();
-            for(int i = 0; i < parts.Count() - 1; i++)
+            for (int i = 0; i < parts.Count() - 1; i++)
             {
                 fileName.Append(parts[i]);
             }
@@ -697,7 +697,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             var duplicates = Directory.GetFiles(path).Where(file => file.StartsWith(fileName.ToString()));
 
 
-            name = string.Format("{0}_{1}{2}", fileName.ToString(), duplicates.Count(), parts[parts.Count() -1]);
+            name = string.Format("{0}_{1}{2}", fileName.ToString(), duplicates.Count(), parts[parts.Count() - 1]);
 
             return name;
         }
@@ -728,11 +728,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             column = column.ToUpper();
 
             int chars = column.Length;
-            for(int i = 0; i < chars; i++)
+            for (int i = 0; i < chars; i++)
             {
                 if (column[i] == 'Z')
                 {
-                    sb.Append(string.Format("A{0}", ((char)((int)'A' + (steps -1))).ToString()));
+                    sb.Append(string.Format("A{0}", ((char)((int)'A' + (steps - 1))).ToString()));
                 }
                 else
                     sb.Append(((char)((int)column[i] + steps)));

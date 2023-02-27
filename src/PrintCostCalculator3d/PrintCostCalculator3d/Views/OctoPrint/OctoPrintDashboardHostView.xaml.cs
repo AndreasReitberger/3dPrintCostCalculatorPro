@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Views
         readonly OctoPrintDashboardHostViewModel _viewModel;
         public OctoPrintDashboardHostView(string server)
         {
-            InitializeComponent(); 
+            InitializeComponent();
             _viewModel = new OctoPrintDashboardHostViewModel(DialogCoordinator.Instance, server);
             DataContext = _viewModel;
 

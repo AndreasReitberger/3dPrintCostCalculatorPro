@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Converters
         /* Convert an MahApps.Metro.Accent (from wpf/xaml-binding) to a Brush to fill rectangle with color in a ComboBox */
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return ThemeManager.Current.Themes.First(x => 
+            return ThemeManager.Current.Themes.First(x =>
             x.Name == ((Theme)System.Convert.ChangeType(value, typeof(Theme))).Name).Resources["MahApps.Brushes.AccentBase"] as Brush;
         }
 

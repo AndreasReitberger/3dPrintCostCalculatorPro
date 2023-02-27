@@ -97,7 +97,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Materials
         ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials 
+        public ObservableCollection<Material3d> Materials
         {
             get => _materials;
             set
@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            
+
         }
         #endregion
 

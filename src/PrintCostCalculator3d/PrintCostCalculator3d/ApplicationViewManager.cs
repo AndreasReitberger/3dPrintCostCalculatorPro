@@ -59,9 +59,9 @@ namespace PrintCostCalculator3d
                     break;
                 case ApplicationName.Calcualtions:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
-                    break;               
+                    break;
                 case ApplicationName.Worksteps:
-                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AccountHardHat});
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AccountHardHat });
                     break;
                 case ApplicationName.MachineHourRateCalc:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.ProgressWrench });
@@ -87,7 +87,7 @@ namespace PrintCostCalculator3d
         public static void InvalidateByName(ApplicationName ApplicationName)
         {
             ApplicationViewInfo app = GetList().Find(x => x.Name == ApplicationName);
-            if(app != null)
+            if (app != null)
             {
 
             }
@@ -95,7 +95,7 @@ namespace PrintCostCalculator3d
         public static void Invalidate(ApplicationViewInfo AppName)
         {
             ApplicationViewInfo app = GetList().Find(x => x.Name == AppName.Name);
-            if(app != null)
+            if (app != null)
             {
 
             }

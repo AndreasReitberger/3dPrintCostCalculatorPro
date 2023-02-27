@@ -49,10 +49,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _id;
             set
             {
-                if (_id == value) return;  
+                if (_id == value) return;
                 _id = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -65,7 +65,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_debitorNumber == value) return;
                 _debitorNumber = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_shopUri == value) return;
                 _shopUri = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -91,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_isActive == value) return;
                 _isActive = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
@@ -129,7 +129,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand LoadFromManufacturerCommand => new RelayCommand(async(p) => await LoadFromManufacturerAction());
+        public ICommand LoadFromManufacturerCommand => new RelayCommand(async (p) => await LoadFromManufacturerAction());
         async Task LoadFromManufacturerAction()
         {
             try

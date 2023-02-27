@@ -70,17 +70,17 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         Guid _id = Guid.NewGuid();
         public Guid Id
         {
             get => _id;
             set
             {
-                if (_id == value) return; 
+                if (_id == value) return;
                 _id = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_name == value) return;
                 _name = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -103,10 +103,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _sku;
             set
             {
-                if (_sku == value) return; 
+                if (_sku == value) return;
                 _sku = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         Unit _unit = Unit.Kilogramm;
         public Unit Unit
         {
@@ -134,14 +134,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             }
         }
-       
+
         double _size = 1;
         public double PackageSize
         {
             get => _size;
             set
             {
-                if(_size != value)
+                if (_size != value)
                 {
                     _size = value;
                     OnPropertyChanged(nameof(PackageSize));
@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_density == value) return;
                 _density = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -171,7 +171,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_typeOfMaterial == value) return;
                 _typeOfMaterial = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -194,12 +194,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _manufacturer;
             set
             {
-                if (_manufacturer == value) return;               
+                if (_manufacturer == value) return;
                 _manufacturer = value;
                 OnPropertyChanged();
             }
         }
-        
+
         Supplier _supplier;
         public Supplier Supplier
         {
@@ -211,7 +211,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         string _linkShop;
         public string LinkToReorder
         {
@@ -281,10 +281,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             set
             {
                 if (_selectedMaterialView == value) return;
-                
+
                 _selectedMaterialView = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -295,10 +295,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             set
             {
                 if (_selectedAttributes == value) return;
-                
+
                 _selectedAttributes = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _refreshingRate = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _factorLiterToKg = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -501,7 +501,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            
+
         }
         #endregion
 
@@ -551,10 +551,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             MaterialFamily = material.MaterialFamily;
             SafetyDatasheet = material.SafetyDatasheet;
             TechnicalDatasheet = material.TechnicalDatasheet;
-            
+
             TypeOfMaterial = material.TypeOfMaterial;
             Attributes = new ObservableCollection<Material3dAttribute>(material.Attributes);
-            if(material.ProcedureAttributes.Count > 0)
+            if (material.ProcedureAttributes.Count > 0)
             {
                 Material3dProcedureAttribute refreshingRatio = material.ProcedureAttributes.FirstOrDefault(attr => attr.Attribute == ProcedureAttribute.MaterialRefreshingRatio);
                 if (refreshingRatio != null)
@@ -615,7 +615,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             DefaultAttributes = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
                             DefaultAttributes.CollectionChanged += DefaultAttributes_CollectionChanged;
 
-                            if(AttributeName == null)
+                            if (AttributeName == null)
                                 AttributeName = DefaultAttributes?.FirstOrDefault();
 
                             IsLoading = false;
@@ -805,7 +805,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         AffirmativeButtonText = Strings.AddAttribute,
                         NegativeButtonText = Strings.Cancel,
                     });
-                if(!string.IsNullOrEmpty(attribute))
+                if (!string.IsNullOrEmpty(attribute))
                 {
                     DefaultAttributes.Add(attribute);
                     AttributeName = attribute;
@@ -826,7 +826,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if(!string.IsNullOrEmpty(AttributeName))
+                if (!string.IsNullOrEmpty(AttributeName))
                 {
                     Material3dAttribute attribute = Attributes.FirstOrDefault(at => at.Attribute == AttributeName);
                     if (attribute == null)
@@ -870,7 +870,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
                     var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
-                    if(typeFound == null)
+                    if (typeFound == null)
                     //if(!filteredItems.Contains(TypeOfMaterial))
                     {
                         TypeOfMaterial = filteredItems.FirstOrDefault();

@@ -51,10 +51,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_errorMessage == value) return;
-                
+
                 _errorMessage = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
         void SelectedServerChangedAction(object p)
         {
-            if(p is RepetierServerPro server)
+            if (p is RepetierServerPro server)
             {
 
             }

@@ -537,7 +537,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep newWorkstep = (Workstep)workstep.Clone();
                     newWorkstep.Id = Guid.NewGuid();
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
-                    
+
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
 
@@ -554,7 +554,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Methods
-        
+
         void CreateViewInfos()
         {
             DispatchManager.UpdateUIThreadSave(() =>

@@ -73,7 +73,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         IList _selectedTemplates = new ArrayList();
         public IList SelectedTemplates
         {
@@ -100,7 +100,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportPath, value);
                 }
                 _exportPath = value;
-                OnPropertyChanged();            
+                OnPropertyChanged();
             }
         }
 
@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, value);
                 }
                 _exportAsPdf = value;
-                OnPropertyChanged();                
+                OnPropertyChanged();
             }
         }
 
@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             ExportPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_LastExportPath);
                             ExportAsPdf = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, false);
-                            
+
                             ObservableCollection<ExporterTemplate> templates = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
                             Templates = new ObservableCollection<ExporterTemplate>(templates
                                 .Where(template => template.ExporterTarget == Target)
@@ -236,7 +236,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             */
         }
-        
+
         public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
         void BrowseFolderAction()
         {

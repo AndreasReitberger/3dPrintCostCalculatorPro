@@ -32,7 +32,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public RepetierMessageDialogViewModel(Action<RepetierMessageDialogViewModel> saveCommand, 
+        public RepetierMessageDialogViewModel(Action<RepetierMessageDialogViewModel> saveCommand,
             Action<RepetierMessageDialogViewModel> cancelHandler, RepetierMessage message, IDialogCoordinator dialogCoordinator = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));

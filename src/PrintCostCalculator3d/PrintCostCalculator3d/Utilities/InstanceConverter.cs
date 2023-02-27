@@ -14,7 +14,7 @@ using System.Linq;
 namespace PrintCostCalculator3d.Utilities
 {
     public static class InstanceConverter
-    {   
+    {
         #region Variables
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
@@ -330,7 +330,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             return temp;
         }
-        
+
         public static RepetierServerPro GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierServerPro server = null)
         {
             RepetierServerPro temp = server ?? new RepetierServerPro();
@@ -349,7 +349,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             return temp;
         }
-        
+
         #endregion
     }
 }

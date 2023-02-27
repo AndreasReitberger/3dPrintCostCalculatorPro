@@ -95,7 +95,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         bool _licenseFormatIsValid;
         public bool LicenseFormatIsValid
         {

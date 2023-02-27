@@ -429,7 +429,7 @@ namespace PrintCostCalculator3d.ViewModels
                 IsLoadingMaterialTypes = true;
                 await Task.Run(async () =>
                 {
-                    List<Material3dType> materialTypes = 
+                    List<Material3dType> materialTypes =
                         await DatabasePresetsHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -468,7 +468,7 @@ namespace PrintCostCalculator3d.ViewModels
                 IsLoadingMaterials = true;
                 await Task.Run(async () =>
                 {
-                    List<Material3d> materials = 
+                    List<Material3d> materials =
                         await DatabasePresetsHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -507,7 +507,7 @@ namespace PrintCostCalculator3d.ViewModels
                 IsLoadingPrinters = true;
                 await Task.Run(async () =>
                 {
-                    List<Printer3d> printers = 
+                    List<Printer3d> printers =
                         await DatabasePresetsHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -573,9 +573,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsBusy = OverallBusyIndicator.IsOverallBusy(new() {
                 IsSyncing,
-                IsLoadingManufacturers, 
-                IsLoadingMaterialTypes, 
-                IsLoadingMaterials, 
+                IsLoadingManufacturers,
+                IsLoadingMaterialTypes,
+                IsLoadingMaterials,
                 IsLoadingPrinters
             });
         }
@@ -669,7 +669,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
         #endregion
-        
+
         #endregion
     }
 

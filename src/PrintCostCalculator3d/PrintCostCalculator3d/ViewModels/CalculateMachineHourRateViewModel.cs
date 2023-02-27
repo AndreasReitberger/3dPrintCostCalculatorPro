@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_hourlyMachineRates == value) return;
                 _hourlyMachineRates = value;
-                OnPropertyChanged();                
+                OnPropertyChanged();
             }
         }
 
@@ -127,10 +127,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             get => _printers;
             set
-            { 
+            {
                 if (_printers == value) return;
                 _printers = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _printer;
             set
             {
-                if(_printer != value)
+                if (_printer != value)
                 {
                     _printer = value;
                     OnPropertyChanged(nameof(Printer));
@@ -155,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _machine;
             set
             {
-                if(_machine != value)
+                if (_machine != value)
                 {
                     _machine = value;
                     OnPropertyChanged(nameof(Machine));
@@ -366,7 +366,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 */
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -420,7 +420,7 @@ namespace PrintCostCalculator3d.ViewModels
                 NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    
+
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, hourlyMachineRate?.Name));
@@ -499,7 +499,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedMachineHourRatesCommand => 
+        public ICommand DeleteSelectedMachineHourRatesCommand =>
             new RelayCommand(async (p) => await DeleteSelectedMachineHourRatesAction(), p => DeleteSelectedMachineHourRatesCommand_CanExcecute());
         bool DeleteSelectedMachineHourRatesCommand_CanExcecute()
         {
@@ -536,7 +536,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedMachineHourRateCommand => 
+        public ICommand EditSelectedMachineHourRateCommand =>
             new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
         bool EditSelectedMachineHourRateCommand_CanExecute()
         {
@@ -551,7 +551,7 @@ namespace PrintCostCalculator3d.ViewModels
                 NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                   
+
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
                     logger.Info(string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate.Name, hourlyMachineRate?.Name));
@@ -612,9 +612,9 @@ namespace PrintCostCalculator3d.ViewModels
                             string.Format(Strings.DialogUpdateMachineHourRateToPrintersFormatedContent, selectedHourlyMachineRate.Name),
                             MessageDialogStyle.AffirmativeAndNegative
                             );
-                        if(res == MessageDialogResult.Affirmative)
+                        if (res == MessageDialogResult.Affirmative)
                         {
-                            for(int i = 0; i < printers.Count(); i++)
+                            for (int i = 0; i < printers.Count(); i++)
                             {
                                 Printer3d printer = printers[i];
                                 printer.HourlyMachineRate = hourlyMachineRate;

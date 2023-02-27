@@ -72,12 +72,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _autoAddFilePath;
             set
             {
-                if (_autoAddFilePath == value) return;            
+                if (_autoAddFilePath == value) return;
                 _autoAddFilePath = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
-        
+
         string _slicerCommand = string.Empty;
         public string SlicerCommand
         {
@@ -122,8 +122,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor
         public NewSlicerCommandDialogViewModel(
-            Action<NewSlicerCommandDialogViewModel> saveCommand, 
-            Action<NewSlicerCommandDialogViewModel> cancelHandler, 
+            Action<NewSlicerCommandDialogViewModel> saveCommand,
+            Action<NewSlicerCommandDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Slicer3dCommand cmd = null
             )

@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.Models.Settings
             new LocalizationInfo("Afrikaans", "Afrikaans", GetImageUri("af-ZA"), "", "af-ZA", 0, false),
             new LocalizationInfo("Hungarian", "Magyar", GetImageUri("hu-HU"), "", "hu-HU", 0, false),
             new LocalizationInfo("Brazilian", "Brasileira", GetImageUri("pt-BR"), "Raphael", "pt-BR", 100, false),
-   
+
         };
 
 

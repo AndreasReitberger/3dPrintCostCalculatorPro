@@ -52,10 +52,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_errorMessage == value) return;
-                
+
                 _errorMessage = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             Servers = ServerList;
-            SelectedServer = Servers?.FirstOrDefault();            
+            SelectedServer = Servers?.FirstOrDefault();
         }
         #endregion
 
@@ -94,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
         void SelectedServerChangedAction(object p)
         {
-            if(p is OctoPrintClient server)
+            if (p is OctoPrintClient server)
             {
 
             }

@@ -27,7 +27,8 @@ using System.Web;
 using System.Xml.Serialization;
 using Aes = System.Security.Cryptography.Aes;
 
-namespace PrintCostCalculator3d.Models.Settings {
+namespace PrintCostCalculator3d.Models.Settings
+{
     public class SharedLicenseManager : BaseModel
     {
         #region Variables
@@ -53,7 +54,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             {
                 if (_licenses == value) return;
                 _licenses = value;
-                if(Licenses != null)
+                if (Licenses != null)
                 {
                     Licenses.CollectionChanged -= Licenses_CollectionChanged;
                     Licenses.CollectionChanged += Licenses_CollectionChanged;
@@ -89,7 +90,7 @@ namespace PrintCostCalculator3d.Models.Settings {
                 OnPropertyChanged();
             }
         }
-        
+
         bool _isLoaded = false;
         public bool IsLoaded
         {
@@ -145,7 +146,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             LicensesChanged = true;
             if (sender is not ObservableCollection<LicenseInfo> col || col.Count == 0)
             {
-                DispatchManager.UpdateUIThreadSave(async() => LicensesIsValid = await IsLicenseValidAsync(null), true);
+                DispatchManager.UpdateUIThreadSave(async () => LicensesIsValid = await IsLicenseValidAsync(null), true);
             }
             else
             {
@@ -158,7 +159,7 @@ namespace PrintCostCalculator3d.Models.Settings {
 
         // List with ID and Name
         public IEnumerable<LicenseInfo> LicenseInfoList => Licenses.Select(x => new LicenseInfo(x.ID));
-        
+
         public LicenseInfo GetLicenseByID(Guid id) => Licenses?.FirstOrDefault(x => x?.ID == id);
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
@@ -185,7 +186,7 @@ namespace PrintCostCalculator3d.Models.Settings {
         public bool VerifyMasterPasword(SecureString license) => SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
 
         public string GetLicensesFileName() => $"{LicensesFileName}.{LicensesExtension}";
-        
+
         public string GetLicensesFilePath()
         {
             try
@@ -226,7 +227,7 @@ namespace PrintCostCalculator3d.Models.Settings {
                     {
                         DeserializeFromByteArray(xml);
                     }
-                    catch(Exception)
+                    catch (Exception)
                     {
                         /*
                         try
@@ -401,11 +402,13 @@ namespace PrintCostCalculator3d.Models.Settings {
                             );
 #endif
                         LicenseInfo lic = Licenses?.FirstOrDefault(l => l.ID == license.ID);
-                        if (lic != null) {
+                        if (lic != null)
+                        {
 
-                        lic = license;
+                            lic = license;
                         }
-                        else {
+                        else
+                        {
                             Licenses.Add(license);
                         }
                         SaveToDatabase();
@@ -540,7 +543,7 @@ namespace PrintCostCalculator3d.Models.Settings {
 
             return Convert.ToBase64String(cipher);
         }
-        
+
         static string DecryptString(string encryptedText, string password)
         {
             byte[] cipherWithSaltAndIv = Encoding.UTF8.GetBytes(encryptedText);
@@ -996,7 +999,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             }
 
         }
-        
+
         /// <summary>
         /// Gets the code version license woo sl.
         /// </summary>
@@ -1028,7 +1031,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             }
 
         }
-        public async Task<Tuple<string,string>> GetCodeVersionWooSlAsync()
+        public async Task<Tuple<string, string>> GetCodeVersionWooSlAsync()
         {
             CodeVersionResponseWooSl[] ar = await CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction.CodeVersion);
             try
@@ -1081,7 +1084,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             }
 
         }
-#endregion
+        #endregion
 
         #region Private
         async Task<string> BaseRestApiCallAsync(string command, Method method = Method.Get, CancellationTokenSource cts = default)
@@ -1103,7 +1106,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             }
             return result;
         }
-        
+
         async Task<string> BaseEnvatoRestApiCallAsync(string command, Method method = Method.Get, CancellationTokenSource cts = default)
         {
             string result = string.Empty;
@@ -1135,7 +1138,7 @@ namespace PrintCostCalculator3d.Models.Settings {
         {
             var query = HttpUtility.ParseQueryString(builder.Query);
             query["woo_sl_action"] = action.Value;
-            if(lic != null)
+            if (lic != null)
                 query["licence_key"] = SecureStringHelper.ConvertToString(lic.License);
             query["product_unique_id"] = GlobalStaticConfiguration.LicenseProductName;
             if (action == WooCommerceSoftwareLicenseAction.PluginUpdate || action == WooCommerceSoftwareLicenseAction.ThemeUpdate)
@@ -1143,7 +1146,7 @@ namespace PrintCostCalculator3d.Models.Settings {
             if (lic != null && action != WooCommerceSoftwareLicenseAction.DeleteKey)
                 query["domain"] = lic.ID.ToString();
             builder.Query = query.ToString();
-            
+
             if (exludeBaseUri)
                 return builder.Query;
             else
@@ -1265,7 +1268,7 @@ namespace PrintCostCalculator3d.Models.Settings {
                 break;
             }*/
             return uuid;
-            
+
         }
 
         public async Task<bool> IsLicenseValidAsync(LicenseInfo License)
@@ -1313,6 +1316,6 @@ namespace PrintCostCalculator3d.Models.Settings {
                 return false;
             }
         }
-#endregion
+        #endregion
     }
 }

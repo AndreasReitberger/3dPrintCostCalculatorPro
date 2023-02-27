@@ -374,8 +374,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public QuickSettingsDialogViewModel(
-            Action<QuickSettingsDialogViewModel> saveCommand, 
-            Action<QuickSettingsDialogViewModel> cancelHandler, 
+            Action<QuickSettingsDialogViewModel> saveCommand,
+            Action<QuickSettingsDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             int selectedTabIndex = 0
             )

@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.Models
             get => _stlFilePath;
             set
             {
-                if(_stlFilePath != value)
+                if (_stlFilePath != value)
                 {
                     _stlFilePath = value;
                     OnPropertyChanged();
@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.Models
         #endregion
 
         /// <summary>Initializes a new instance of the <see cref="Stl"/> class.</summary>
-        public Stl() 
+        public Stl()
         {
             Id = Guid.NewGuid();
         }
@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.Models
                 mod = new ModelVisual3D() { Content = Model };
                 return mod;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return mod;
@@ -248,7 +248,8 @@ namespace PrintCostCalculator3d.Models
         [XmlArray]
         public byte[] Default
         {
-            get {
+            get
+            {
                 return m_value.ToArray();
             }
             set { m_value = new MemoryStream(value, true); }

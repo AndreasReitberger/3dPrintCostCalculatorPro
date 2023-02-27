@@ -185,7 +185,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_UpdateInterval, value);
                 }
                 _websocketInterval = value;
-                if(_dispatcherTimer != null)
+                if (_dispatcherTimer != null)
                 {
                     _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, _websocketInterval);
                 }
@@ -495,7 +495,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 _expandProfileView = value;
                 if (_canProfileWidthChange)
-                    ResizeProfile(false);               
+                    ResizeProfile(false);
                 OnPropertyChanged();
             }
         }
@@ -519,7 +519,7 @@ namespace PrintCostCalculator3d.ViewModels
                 _profileWidth = value;
                 if (_canProfileWidthChange)
                     ResizeProfile(true);
-                    
+
                 OnPropertyChanged();
             }
         }
@@ -602,7 +602,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-       
+
         void RegisterMessages()
         {
             #region Timer
@@ -685,7 +685,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         void Server_JobFinished(object sender, RepetierJobFinishedEventArgs e)
         {
-            
+
         }
         void Server_SessionChanged(object sender, RepetierEventSessionChangedEventArgs e)
         {
@@ -819,7 +819,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 await Instance.CheckOnlineAsync();
                 //await CheckConnectionAction();
-                
+
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnCheckServerConnection)));
             }
             catch (Exception exc)
@@ -996,7 +996,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
                 var state = await Instance.GetStateObjectAsync();
-                if(state != null)
+                if (state != null)
                     CurrentPrinterState = state.Printer;
             }
             catch (Exception exc)
@@ -1113,7 +1113,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand RefreshDashboardCommand => new RelayCommand(async(p) => await Task.Run(async() => await RefreshAction()), (p) => RefreshCommand_CanExecute());
+        public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshAction()), (p) => RefreshCommand_CanExecute());
         bool RefreshCommand_CanExecute()
         {
             // Do nothing if no Pro license was found
@@ -1140,7 +1140,7 @@ namespace PrintCostCalculator3d.ViewModels
                         RepetierPrinter defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
                         if (defaultPrinter != null)
                         {
-                            await Application.Current.Dispatcher.InvokeAsync(async() =>
+                            await Application.Current.Dispatcher.InvokeAsync(async () =>
                             {
                                 SelectedTabIndex = await AddTabByNameAsync(defaultPrinter.Slug);
                             });
@@ -1465,7 +1465,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             _dispatcherTimer?.Stop();
         }
-        
+
         #endregion
     }
 }

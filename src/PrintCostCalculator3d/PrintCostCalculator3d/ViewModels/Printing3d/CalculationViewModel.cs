@@ -44,7 +44,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 if (_calculations == value) return;
                 _calculations = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -233,7 +233,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();                       
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
                         CreateViewInfos();
                     });
                     IsLoadingCalculations = false;
@@ -252,7 +252,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #endregion
 
-        public ICommand ShowCalculationCommand => new RelayCommand(async(p) => await ShowCalculationResult(p));
+        public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p));
         async Task ShowCalculationResult(object parameter)
         {
             try
@@ -305,7 +305,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         AffirmativeButtonText = Strings.Export,
                         NegativeButtonText = Strings.Cancel,
                     });
-                if(result == MessageDialogResult.Affirmative)
+                if (result == MessageDialogResult.Affirmative)
                 {
                     string path = FileManager.SaveFile(StaticStrings.FilterExcelFile);
                     if (!string.IsNullOrEmpty(path))
@@ -349,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 if (parameter is Calculation3d calculation)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogDeleteHeadline, 
+                        Strings.DialogDeleteHeadline,
                         string.Format(Strings.DialogDeleteSelectionFormatedContent, calculation),
                         MessageDialogStyle.AffirmativeAndNegative
                         );
@@ -614,7 +614,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand(async(p) => await LoadCalculationIntoCalculatorFromTemplateAction(p));
+        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand(async (p) => await LoadCalculationIntoCalculatorFromTemplateAction(p));
         async Task LoadCalculationIntoCalculatorFromTemplateAction(object parameter)
         {
             try

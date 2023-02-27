@@ -58,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         IList _selectedServersList = new ArrayList();
         public IList SelectedServersList
         {
@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         int _updateMaxInterval = GlobalStaticConfiguration.OctoPrint_MaxUpdateInterval;
         public int UpdateMaxInterval
         {
@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Address, value);
                 }
                 _address = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -186,7 +186,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_API, value);
                 }
                 _api = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -202,7 +202,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_LastUsedPrinter, value);
                 }
                 _printerSlug = value;
-                OnPropertyChanged();             
+                OnPropertyChanged();
             }
         }
 
@@ -212,7 +212,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _EnableLogging;
             set
             {
-                if (_EnableLogging == value)return;            
+                if (_EnableLogging == value) return;
                 if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableLogging, value);
@@ -461,7 +461,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 PrinterSlug = SelectedPrinterProfile.Id;
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -479,7 +479,8 @@ namespace PrintCostCalculator3d.ViewModels
                     OctoPrintClient server = InstanceConverter.GetServerFromInstance(instance);
                     if (server.IsReady)
                     {
-                        _ = Task.Run(async () => {
+                        _ = Task.Run(async () =>
+                        {
                             await server.CheckOnlineAsync();
                             OnPropertyChanged(nameof(server));
                         });
@@ -533,7 +534,8 @@ namespace PrintCostCalculator3d.ViewModels
                     OctoPrintClient server = InstanceConverter.GetServerFromInstance(instance);
                     if (server.IsReady)
                     {
-                        _ = Task.Run(async () => {
+                        _ = Task.Run(async () =>
+                        {
                             await server.CheckOnlineAsync();
                             OnPropertyChanged(nameof(server));
                         });
@@ -574,7 +576,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                       string.Format(Strings.DialogDeleteSelectionFormatedHeadline, Strings.Servers), 
+                       string.Format(Strings.DialogDeleteSelectionFormatedHeadline, Strings.Servers),
                        string.Format(Strings.DialogDeleteSelectionFormatedContent, Strings.Servers),
                        MessageDialogStyle.AffirmativeAndNegative
                        );
@@ -775,7 +777,8 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintClient newServer = InstanceConverter.GetServerFromInstance(instance, server);
                 if (newServer.IsReady)
                 {
-                    _ = Task.Run(async () => {
+                    _ = Task.Run(async () =>
+                    {
                         await server.CheckOnlineAsync();
                         OnPropertyChanged(nameof(server));
                     });
@@ -800,7 +803,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await server.CheckOnlineAsync();
                         OnPropertyChanged(nameof(server));
                     }
-                    catch(Exception exc)
+                    catch (Exception exc)
                     {
                         logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }

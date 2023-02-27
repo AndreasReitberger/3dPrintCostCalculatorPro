@@ -8,8 +8,8 @@ namespace PrintCostCalculator3d.Validators
     {
         bool _allowZero = false;
         public bool AllowZero
-        {   
-            get => _allowZero; 
+        {
+            get => _allowZero;
             set
             {
                 if (_allowZero == value)
@@ -22,10 +22,10 @@ namespace PrintCostCalculator3d.Validators
         {
             if (value is null)
                 return new ValidationResult(false, Strings.ValueCannotBeEmpty);
-            switch(value)
+            switch (value)
             {
                 case double d:
-                    if(d > 0 || (d >= 0 && AllowZero))
+                    if (d > 0 || (d >= 0 && AllowZero))
                         return ValidationResult.ValidResult;
                     else
                         return new ValidationResult(false, string.Format(Strings.EnterValueGreaterThanFormated, "0.00"));

@@ -64,7 +64,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         ObservableCollection<Material3d> _materials = new();
         public ObservableCollection<Material3d> Materials
         {
@@ -107,8 +107,8 @@ namespace PrintCostCalculator3d.ViewModels
                 _SelectedMaterials = value;
                 OnPropertyChanged();
             }
-        }     
-        
+        }
+
         ObservableCollection<Workstep> _worksteps = new();
         public ObservableCollection<Workstep> Worksteps
         {
@@ -151,7 +151,7 @@ namespace PrintCostCalculator3d.ViewModels
                 _SelectedWorksteps = value;
                 OnPropertyChanged();
             }
-        }     
+        }
 
         bool _openCalculationResultView;
         public bool OpenCalculationResultView
@@ -170,7 +170,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _useVolumeForCalculation = true;
         public bool UseVolumeForCalculation
         {
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        
+
         #region Database
         public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
         async Task LoadDatabaseSettingsAction()

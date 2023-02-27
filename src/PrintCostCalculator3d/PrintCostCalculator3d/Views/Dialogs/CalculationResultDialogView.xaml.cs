@@ -24,7 +24,7 @@ namespace PrintCostCalculator3d.Views.Dialogs
             }
             catch
             {
-            
+
             }
         }
     }

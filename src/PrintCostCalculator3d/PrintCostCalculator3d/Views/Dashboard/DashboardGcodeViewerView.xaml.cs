@@ -81,7 +81,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
 
         public void OnViewVisible()
         {
-            DispatchManager.UpdateUIThreadSave(async() =>
+            DispatchManager.UpdateUIThreadSave(async () =>
             {
                 view2dGcode.ZoomExtents();
                 //view2dGcode.Camera.ZoomExtents(view2dGcode, 1);

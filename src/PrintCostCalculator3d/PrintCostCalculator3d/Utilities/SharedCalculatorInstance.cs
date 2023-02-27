@@ -24,7 +24,8 @@ namespace PrintCostCalculator3d.Utilities
         static SharedCalculatorInstance _instance;
         public static SharedCalculatorInstance Instance
         {
-            get {
+            get
+            {
                 if (_instance == null)
                     _instance = new SharedCalculatorInstance();
                 return _instance;
@@ -102,7 +103,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 if (_calculations == value) return;
                 _calculations = value;
-                if(Calculations != null)
+                if (Calculations != null)
                 {
                     Calculations.CollectionChanged -= Calculations_CollectionChanged;
                     Calculations.CollectionChanged += Calculations_CollectionChanged;
@@ -228,7 +229,8 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region Constructor
-        public SharedCalculatorInstance() {
+        public SharedCalculatorInstance()
+        {
 
             Calculations.CollectionChanged += Calculations_CollectionChanged;
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
@@ -250,7 +252,7 @@ namespace PrintCostCalculator3d.Utilities
                     OldItems = e.OldItems != null ? e.OldItems.Cast<Calculation3d>().ToList() : new List<Calculation3d>(),
                     Action = e.Action,
                 });
-                if(AutoBackupOnChange)
+                if (AutoBackupOnChange)
                 {
                     if (!string.IsNullOrEmpty(BackupPath))
                     {
@@ -259,7 +261,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -277,7 +279,7 @@ namespace PrintCostCalculator3d.Utilities
                     Action = e.Action,
                 });
                 // Set first item in collection to selected
-                if(SetFirstGcodeAsSelected && Gcode == null && e.Action == NotifyCollectionChangedAction.Add)
+                if (SetFirstGcodeAsSelected && Gcode == null && e.Action == NotifyCollectionChangedAction.Add)
                 {
                     if (e.NewItems != null)
                     {
@@ -360,7 +362,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -378,7 +380,7 @@ namespace PrintCostCalculator3d.Utilities
                         File.Delete(filePath);
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -398,7 +400,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -411,7 +413,7 @@ namespace PrintCostCalculator3d.Utilities
                 if (item == null)
                     Calculations.Add(calculation);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -432,7 +434,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -445,7 +447,7 @@ namespace PrintCostCalculator3d.Utilities
                 if (item == null)
                     Gcodes.Add(gcode);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -466,7 +468,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -479,7 +481,7 @@ namespace PrintCostCalculator3d.Utilities
                 if (item == null)
                     StlFiles.Add(stl);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }

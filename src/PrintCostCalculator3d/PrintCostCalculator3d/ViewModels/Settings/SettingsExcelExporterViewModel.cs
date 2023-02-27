@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         ObservableCollection<ExporterTemplate> _templates = new();
         public ObservableCollection<ExporterTemplate> Templates
         {
@@ -62,7 +62,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         string _Name;
         public string Name
         {
@@ -71,7 +71,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _Name)
                     return;
-                
+
                 _Name = value;
                 OnPropertyChanged();
             }
@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _showTemplateParameters = true;
         public bool ShowTemplateParameters
         {
@@ -248,7 +248,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand DeleteSelectedTemplateCommand => new RelayCommand(async(p) => await DeleteSelectedTemplateAction());
+        public ICommand DeleteSelectedTemplateCommand => new RelayCommand(async (p) => await DeleteSelectedTemplateAction());
         async Task DeleteSelectedTemplateAction()
         {
             try
@@ -260,19 +260,19 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogDeleteExportTemplateFormatContent, SelectedTemplateView.Name),
                     MessageDialogStyle.AffirmativeAndNegative
                     );
-                if(res == MessageDialogResult.Affirmative)
+                if (res == MessageDialogResult.Affirmative)
                 {
                     _ = Templates.Remove(SelectedTemplateView);
                     //createTemplateViewSource();
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
-        public ICommand AddExcelCoordinateCommand => new RelayCommand(async(p) => await AddExcelCoordinateAction());
+        public ICommand AddExcelCoordinateCommand => new RelayCommand(async (p) => await AddExcelCoordinateAction());
         async Task AddExcelCoordinateAction()
         {
             try
@@ -311,7 +311,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddExcelTemplateCommand => new RelayCommand(async(p) => await AddExcelTemplateAction());
+        public ICommand AddExcelTemplateCommand => new RelayCommand(async (p) => await AddExcelTemplateAction());
         async Task AddExcelTemplateAction()
         {
             try

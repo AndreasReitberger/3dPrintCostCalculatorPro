@@ -115,7 +115,7 @@ namespace PrintCostCalculator3d.Models.Files
             }
             return new();
         }
-        
+
         public static bool OpenFileOrParentFolder(string path, bool openFolder = false)
         {
             if (!openFolder)

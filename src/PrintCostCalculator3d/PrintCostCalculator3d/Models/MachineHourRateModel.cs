@@ -34,7 +34,7 @@ namespace PrintCostCalculator3d.Models
             get => _name;
             set
             {
-                if(_name != value)
+                if (_name != value)
                 {
                     _name = value;
                     OnPropertyChanged();
@@ -310,10 +310,10 @@ namespace PrintCostCalculator3d.Models
             try
             {
                 res = (CalcDepreciation + CalcInterest + (MaintenanceCosts + LocationCosts + EnergyCosts + AdditionalCosts) * (PerYear ? 1 : 12)
-                    + (MaintenanceCostsVariable + EnergyCostsVariable + AdditionalCostsVariable) * (PerYear ? 1 : 12))  / (MachineHours * (PerYear ? 1 : 12));
+                    + (MaintenanceCostsVariable + EnergyCostsVariable + AdditionalCostsVariable) * (PerYear ? 1 : 12)) / (MachineHours * (PerYear ? 1 : 12));
                 return res;
             }
-            catch(Exception)
+            catch (Exception)
             {
                 return 0;
             }
@@ -323,13 +323,13 @@ namespace PrintCostCalculator3d.Models
             decimal res = 0;
             try
             {
-                res = (ReplacementCosts + (CalcInterest + 
+                res = (ReplacementCosts + (CalcInterest +
                     ((MaintenanceCosts + LocationCosts + EnergyCosts + AdditionalCosts)
-                    + (MaintenanceCostsVariable + EnergyCostsVariable + AdditionalCostsVariable)) * (PerYear ? 1 : 12)) 
-                    * UsefulLifeYears) ;
+                    + (MaintenanceCostsVariable + EnergyCostsVariable + AdditionalCostsVariable)) * (PerYear ? 1 : 12))
+                    * UsefulLifeYears);
                 return res;
             }
-            catch(Exception)
+            catch (Exception)
             {
                 return 0;
             }
