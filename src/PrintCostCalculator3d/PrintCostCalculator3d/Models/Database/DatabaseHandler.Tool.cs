@@ -29,24 +29,7 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Migrate
-        /*
-        public async Task<List<DatabaseSettingsKeyValuePair>> MigrateSettingsAsync(SettingsInfo settingsInfo)
-        {
-            List<DatabaseSettingsKeyValuePair> pairs = settingsInfo.GetType()
-                .GetProperties()
-                .Where(pi =>
-                     !typeof(IEnumerable).IsAssignableFrom(pi.PropertyType) &&
-                    pi.GetGetMethod() != null)
-                .Select(pi => new DatabaseSettingsKeyValuePair()
-                {
-                    Key = pi.Name,
-                    JsonValue = JsonConvert.SerializeObject(pi.GetGetMethod().Invoke(settingsInfo, null)),
-                    ValueType = pi.GetGetMethod().ReturnType.Name,
-                }).ToList() ?? new();
-            return pairs;
-        }
-        */
-
+#if SettingsManager
         public List<DatabaseSettingsKeyValuePair> MigrateSettings(SettingsInfo settingsInfo)
         {
             List<DatabaseSettingsKeyValuePair> pairs = settingsInfo.GetType()
@@ -62,27 +45,28 @@ namespace PrintCostCalculator3d.Models.Database
                 }).ToList() ?? new();
             return pairs;
         }
+#endif
         #endregion
 
         #region Settings
         public async Task<List<DatabaseSettingsKeyValuePair>> GetSettingsAsync()
         {
-            return await DatabaseAsync?.Table<DatabaseSettingsKeyValuePair>().ToListAsync();
+            return await DatabaseAsync.Table<DatabaseSettingsKeyValuePair>().ToListAsync();
         }
         public List<DatabaseSettingsKeyValuePair> GetSettings()
         {
-            return Database?.Table<DatabaseSettingsKeyValuePair>().ToList();
+            return Database.Table<DatabaseSettingsKeyValuePair>().ToList();
         }
 
         public async Task<DatabaseSettingsKeyValuePair> GetSettingAsync(string key)
         {
-            return await DatabaseAsync?.Table<DatabaseSettingsKeyValuePair>()
+            return await DatabaseAsync.Table<DatabaseSettingsKeyValuePair>()
                             .Where(i => i.Key == key)
                             .FirstOrDefaultAsync();
         }
         public DatabaseSettingsKeyValuePair GetSetting(string key)
         {
-            return Database?.Table<DatabaseSettingsKeyValuePair>()
+            return Database.Table<DatabaseSettingsKeyValuePair>()
                             .Where(i => i.Key == key)
                             .FirstOrDefault();
         }
@@ -91,25 +75,16 @@ namespace PrintCostCalculator3d.Models.Database
         {
             string keyName = key.ToString();
             return await GetSettingAsync(keyName);
-            /*
-            return await DatabaseAsync?.Table<DatabaseSettingsKeyValuePair>()
-                            .Where(i => i.Key == keyName)
-                            .FirstOrDefaultAsync();
-            */
         }
         public DatabaseSettingsKeyValuePair GetSetting(ApplicationSettingsKey key)
         {
             string keyName = key.ToString();
             return GetSetting(keyName);
-            /*
-            return Database?.Table<DatabaseSettingsKeyValuePair>()
-                            .Where(i => i.Key == keyName).FirstOrDefault();
-            */
         }
 
         public async Task<List<DatabaseSettingsKeyValuePair>> GetSettingsAsync(List<string> keyNames)
         {
-            return await DatabaseAsync?
+            return await DatabaseAsync
                 .Table<DatabaseSettingsKeyValuePair>()
                 .Where(i => keyNames.Contains(i.Key))
                 .ToListAsync()
@@ -123,7 +98,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public List<DatabaseSettingsKeyValuePair> GetSettings(List<string> keyNames)
         {
-            return Database?
+            return Database
                 .Table<DatabaseSettingsKeyValuePair>()
                 .Where(i => keyNames.Contains(i.Key))
                 .ToList()
@@ -137,7 +112,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task<List<DatabaseSettingsKeyValuePair>> GetSettingsAsync(string wildcard)
         {
-            return await DatabaseAsync?
+            return await DatabaseAsync
                 .Table<DatabaseSettingsKeyValuePair>()
                 .Where(i => i.Key.StartsWith(wildcard, StringComparison.OrdinalIgnoreCase))
                 .ToListAsync()
@@ -145,7 +120,7 @@ namespace PrintCostCalculator3d.Models.Database
         }
         public List<DatabaseSettingsKeyValuePair> GetSettings(string wildcard)
         {
-            return Database?
+            return Database
                 .Table<DatabaseSettingsKeyValuePair>()
                 .Where(i => i.Key.StartsWith(wildcard, StringComparison.OrdinalIgnoreCase))
                 .ToList()
@@ -161,7 +136,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 if (!Enum.TryParse(settings[i].Key, out ApplicationSettingsKey enumValue))
                     continue;
-                object settingsObject = null;
+                object settingsObject;
                 settingsObject = settings[i].ValueType.ToLower() switch
                 {
                     "boolean" => GetSettingsObject<bool>(settings[i].JsonValue),
@@ -185,7 +160,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 if (!Enum.TryParse(settings[i].Key, out ApplicationSettingsKey enumValue))
                     continue;
-                object settingsObject = null;
+                object settingsObject;
                 settingsObject = settings[i].ValueType.ToLower() switch
                 {
                     "boolean" => GetSettingsObject<bool>(settings[i].JsonValue),
@@ -231,8 +206,8 @@ namespace PrintCostCalculator3d.Models.Database
         {
             DatabaseSettingsKeyValuePair item = await GetSettingAsync(setting.Key);
             return item != null ?
-                await DatabaseAsync?.UpdateAsync(setting) :
-                await DatabaseAsync?.InsertAsync(setting);
+                await DatabaseAsync.UpdateAsync(setting) :
+                await DatabaseAsync.InsertAsync(setting);
         }
         public int? SetSettings(DatabaseSettingsKeyValuePair setting)
         {

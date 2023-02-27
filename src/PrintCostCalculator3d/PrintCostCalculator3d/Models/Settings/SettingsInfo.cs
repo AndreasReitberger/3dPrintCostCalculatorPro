@@ -1,12 +1,14 @@
-﻿using AndreasReitberger;
+﻿#if SettingsManager
+using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Models;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
-using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Slicer;
+#endif
+using PrintCostCalculator3d.Enums;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -45,6 +47,8 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
+        // Delete with final release
+#if SettingsManager
         #region License
         bool _lic_IsFirstStart = true;
         public bool License_IsFirstStart
@@ -60,52 +64,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
-        #endregion
-
-        #region EULA
-        /*
-        bool _showEULAOnStartup = true;
-        public bool ShowEULAOnStartup
-        {
-            get => _showEULAOnStartup;
-            set
-            {
-                if (value == _showEULAOnStartup)
-                    return;
-
-                _showEULAOnStartup = value;
-                SettingsChanged = true;
-            }
-        }
-        
-        bool _agreedEULA = false;
-        public bool AgreedEULA
-        {
-            get => _agreedEULA;
-            set
-            {
-                if (value == _agreedEULA)
-                    return;
-
-                _agreedEULA = value;
-                SettingsChanged = true;
-            }
-        }
-        
-        DateTime _agreedEULAOn;
-        public DateTime AgreedEULAOn
-        {
-            get => _agreedEULAOn;
-            set
-            {
-                if (value == _agreedEULAOn)
-                    return;
-
-                _agreedEULAOn = value;
-                SettingsChanged = true;
-            }
-        }
-        */
         #endregion
 
         #region Dashboard
@@ -128,7 +86,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #endregion
-
+        
         #region ThirdParty
 
         #region OctoPrint
@@ -941,7 +899,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #endregion
-
+   
         #region Printing3dLibrary
 
         #region Printers
@@ -1147,130 +1105,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #endregion
-
-        #region 3dPrinting DELETE COLLECTIONS LATER
-        /*
-        ObservableCollection<MachineHourRate> _machineHourRateCalculations = new ObservableCollection<MachineHourRate>();
-        public ObservableCollection<MachineHourRate> MachineHourRateCalculations
-        {
-            get => _machineHourRateCalculations;
-            set
-            {
-                if (value == _machineHourRateCalculations)
-                    return;
-
-                _machineHourRateCalculations = value;
-                OnPropertyChanged();
-                SettingsChanged = true;
-            }
-        }
-        */
-        double _energyCosts = 0.25f;
-        public double EnergyCosts
-        {
-            get => _energyCosts;
-            set
-            {
-                if(_energyCosts != value)
-                {
-                    _energyCosts = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-
-        double _handlingFee = 5.00f;
-        public double HandlingFee
-        {
-            get => _handlingFee;
-            set
-            {
-                if(_handlingFee != value)
-                {
-                    _handlingFee = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-
-        bool _applyTaxRate = true;
-        public bool ApplyTaxRate
-        {
-            get => _applyTaxRate;
-            set
-            {
-                if (_applyTaxRate != value)
-                {
-                    _applyTaxRate = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-        
-        bool _applyEnergyCosts = true;
-        public bool ApplyEnergyCosts
-        {
-            get => _applyEnergyCosts;
-            set
-            {
-                if (_applyEnergyCosts != value)
-                {
-                    _applyEnergyCosts = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-
-        bool _applyProcedureSpecificAdditions = true;
-        public bool ApplyProcedureSpecificAdditions
-        {
-            get => _applyProcedureSpecificAdditions;
-            set
-            {
-                if (_applyProcedureSpecificAdditions != value)
-                {
-                    _applyProcedureSpecificAdditions = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-
-        int _powerLevel = 50;
-        public int PowerLevel
-        {
-            get => _powerLevel;
-            set
-            {
-                if (_powerLevel != value)
-                {
-                    _powerLevel = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-
-        double _taxRate = 19;
-        public double TaxRate
-        {
-            get => _taxRate;
-            set
-            {
-                if (_taxRate != value)
-                {
-                    _taxRate = value;
-                    OnPropertyChanged();
-                    SettingsChanged = true;
-                }
-            }
-        }
-        #endregion
-
+   
         #region Calculation
         bool _Calculation_ListViewItemTemplate = true;
         public bool Calculation_ListViewItemTemplate
@@ -1498,7 +1333,7 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         #endregion
-
+        
         #region Procedure Additions
 
         Material3dFamily _calculation_LastProcedure = Material3dFamily.Filament;
@@ -1853,7 +1688,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #endregion
-
+        
         #region EventLogger
         // Overall Logging
         bool _EventLogger_enableLogging = true;
@@ -1887,9 +1722,8 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
-
+        
         #region General 
-
 
         // General        
         PrintServer _general_PrintServer = PrintServer.RepetierServerPro;
@@ -2052,21 +1886,6 @@ namespace PrintCostCalculator3d.Models.Settings
                     return;
 
                 _general_OverwriteCultureCode = value;
-                OnPropertyChanged();
-                SettingsChanged = true;
-            }
-        }
-
-        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = new();
-        public ObservableCollection<ApplicationViewInfo> General_ApplicationList
-        {
-            get => _general_ApplicationList;
-            set
-            {
-                if (value == _general_ApplicationList)
-                    return;
-
-                _general_ApplicationList = value;
                 OnPropertyChanged();
                 SettingsChanged = true;
             }
@@ -2245,7 +2064,6 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-
         // Update
         bool _update_CheckForUpdatesAtStartup = true;
         public bool Update_CheckForUpdatesAtStartup
@@ -2307,7 +2125,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
-
+        
         #region Exporters
         ObservableCollection<ExporterTemplate> _exporterTemplates = new();
         public ObservableCollection<ExporterTemplate> ExporterExcel_Templates
@@ -2414,7 +2232,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
-
+        
         #region GcodeParser
         SlicerPrinterConfiguration _gcodeParser_PrinterConfig;
         public SlicerPrinterConfiguration GcodeParser_PrinterConfig
@@ -2444,7 +2262,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
-
+        
         #region Others
         // Application view       
         bool _expandApplicationView;
@@ -2462,7 +2280,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
-
+        
         #region Customers
         bool _customers_EnableLexOfficeSync = false;
         public bool Customers_EnableLexOfficeSync
@@ -2528,8 +2346,28 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
         #endregion
+#endif
+
+        #region Applications
+
+        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = new();
+        public ObservableCollection<ApplicationViewInfo> General_ApplicationList
+        {
+            get => _general_ApplicationList;
+            set
+            {
+                if (value == _general_ApplicationList)
+                    return;
+
+                _general_ApplicationList = value;
+                OnPropertyChanged();
+                SettingsChanged = true;
+            }
+        }
+        #endregion
 
         #region Database Migration
+#if SettingsManager
         bool _database_Migrate = true;
         public bool Database_Migrate
         {
@@ -2545,7 +2383,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
-
+#endif
         bool _storeDataInDatabase = true;
         public bool Database_StoreDataInDatabase
         {
