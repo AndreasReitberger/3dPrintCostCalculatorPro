@@ -159,6 +159,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         #region Migration
+
+#if SettingsManager
         public ICommand PreparteMigrationCommand => new RelayCommand(async (p) => await PrepareMigrationAction());
         [Obsolete("Migration should be done for most clients, so remove this in later release")]
         async Task PrepareMigrationAction()
@@ -441,7 +443,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             IsBusy = false;
         }
-
+#endif
         #endregion
 
         #endregion
@@ -449,7 +451,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region LifeCycle
         async Task OnDialogVisibleAsync()
         {
+#if SettingsManager
             await PrepareMigrationAction();
+#else
+            await Task.Delay(10);
+#endif
         }
         #endregion
     }

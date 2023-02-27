@@ -1,7 +1,5 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using log4net;
+﻿using log4net;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -13,7 +11,7 @@ namespace PrintCostCalculator3d.Models.Exporter
     {
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static DESCryptoServiceProvider key = new();
+        public static DESCryptoServiceProvider key = new ();
         static string secString = "U4fRwU^K#.fA+$8y";
         public static bool Save(Calculation3d calc, string path)
         {

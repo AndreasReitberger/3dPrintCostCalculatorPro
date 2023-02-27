@@ -1,8 +1,5 @@
-﻿using AndreasReitberger.Models;
-using AndreasReitberger.Print3d.SQLite;
-using log4net;
+﻿using log4net;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -13,7 +10,6 @@ using System.Xml.Serialization;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
-    [Obsolete]
     public static class SettingsManager
     {
         #region Logger
@@ -26,62 +22,18 @@ namespace PrintCostCalculator3d.Models.Settings
         const string IsPortableFileName = "IsPortable";
         const string IsPortableExtension = "settings";
 
-        public static SettingsInfo Current { get; set; }
+        public static SettingsInfo? Current { get; set; }
 
         public static bool ForceRestart { get; set; }
         public static bool HotKeysChanged { get; set; }
 
-        public static string GetApplicationName()
-        {
-            try
-            {
-                return Assembly.GetEntryAssembly().GetName().Name;
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                return string.Empty;
-            }
-        }
+        public static string GetApplicationName() => Assembly.GetEntryAssembly()?.GetName()?.Name ?? string.Empty;
 
-        public static string GetApplicationLocation()
-        {
-            try
-            {
-                return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                return string.Empty;
-            }
-        }
+        public static string? GetApplicationLocation() => Path.GetDirectoryName(Assembly.GetExecutingAssembly()?.Location ?? string.Empty);
 
-        public static string GetSettingsFileName()
-        {
-            try
-            {
-                return $"{SettingsFileName}.{SettingsFileExtension}";
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                return string.Empty;
-            }
-        }
+        public static string GetSettingsFileName() => $"{SettingsFileName}.{SettingsFileExtension}";
 
-        public static string GetIsPortableFileName()
-        {
-            try
-            {
-                return $"{IsPortableFileName}.{IsPortableExtension}";
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                return string.Empty;
-            }
-        }
+        public static string GetIsPortableFileName() => $"{IsPortableFileName}.{IsPortableExtension}";
 
         #region Settings locations (default, custom, portable)
         public static string GetDefaultSettingsRootLocation()
@@ -109,40 +61,24 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        public static string GetCustomSettingsLocation()
-        {
-            return Properties.Settings.Default.Settings_CustomSettingsLocation;
-        }
+        public static string GetCustomSettingsLocation() => Properties.Settings.Default.Settings_CustomSettingsLocation;     
 
-        public static string GetPortableSettingsLocation()
-        {
-            return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? throw new InvalidOperationException(), SettingsFolderName);
-        }
+        public static string GetPortableSettingsLocation() => Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? throw new InvalidOperationException(), SettingsFolderName);
+        
         #endregion
 
         #region File paths
-        static string GetIsPortableFilePath()
-        {
-            return Path.Combine(GetApplicationLocation(), GetIsPortableFileName());
-        }
-
-        public static string GetSettingsFilePath()
-        {
-            return Path.Combine(GetSettingsLocation(), GetSettingsFileName());
-        }
+        static string GetIsPortableFilePath() => Path.Combine(GetApplicationLocation(), GetIsPortableFileName());
+        
+        public static string GetSettingsFilePath() => Path.Combine(GetSettingsLocation(), GetSettingsFileName());
+        
         #endregion
 
         #region IsPortable, SettingsLocation, SettingsLocationNotPortable
-        public static bool GetIsPortable()
-        {
-            return File.Exists(GetIsPortableFilePath());
-        }
-
-        public static string GetSettingsLocation()
-        {
-            return GetIsPortable() ? GetPortableSettingsLocation() : GetSettingsLocationNotPortable();
-        }
-
+        public static bool GetIsPortable() => File.Exists(GetIsPortableFilePath());
+        
+        public static string GetSettingsLocation() => GetIsPortable() ? GetPortableSettingsLocation() : GetSettingsLocationNotPortable();
+        
         public static string GetSettingsLocationNotPortable()
         {
             string settingsLocation = GetCustomSettingsLocation();
@@ -186,7 +122,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        private static void UpdateOutdatedApplicationNames(string settingsFile)
+        static void UpdateOutdatedApplicationNames(string settingsFile)
         {
             try
             {
@@ -232,11 +168,8 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        public static Task MoveSettingsAsync(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation)
-        {
-            return Task.Run(() => MoveSettings(sourceLocation, targedLocation, overwrite, filesTargedLocation));
-        }
-
+        public static Task MoveSettingsAsync(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation) => Task.Run(() => MoveSettings(sourceLocation, targedLocation, overwrite, filesTargedLocation));
+        
         static void MoveSettings(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
         {
             string[] sourceFiles = Directory.GetFiles(sourceLocation);
@@ -265,10 +198,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        public static Task MakePortableAsync(bool isPortable, bool overwrite)
-        {
-            return Task.Run(() => MakePortable(isPortable, overwrite));
-        }
+        public static Task MakePortableAsync(bool isPortable, bool overwrite) => Task.Run(() => MakePortable(isPortable, overwrite));
 
         public static void MakePortable(bool isPortable, bool overwrite)
         {
@@ -300,7 +230,6 @@ namespace PrintCostCalculator3d.Models.Settings
         public static void Reset()
         {
             InitDefault();
-
             ForceRestart = true;
         }
 
@@ -312,7 +241,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 if (settingsVersion > new Version("0.0.0.0"))
                 {
                     bool reorderApplications = false;
-
+#if SettingsManager
                     if (Current.GcodeParser_PrinterConfigs.Count == 0)
                     {
                         Current.GcodeParser_PrinterConfigs.Add(new SlicerPrinterConfiguration()
@@ -326,21 +255,10 @@ namespace PrintCostCalculator3d.Models.Settings
                             PrintDurationCorrection = 1,
                         });
                     }
-
+#endif
                     // Features added in 1.2.10.0
                     if (settingsVersion < new Version("1.2.10.0"))
                     {
-                        if(Current.Slicers?.Count > 0)
-                        {
-                            // Migrate slicer, if any
-                            Current.Slicer_Slicers = new(Current.Slicers.Select(slicer => new Slicer3d()
-                            {
-                                Id = slicer.Id,
-                                SlicerName = (AndreasReitberger.Print3d.Enums.Slicer)Enum.Parse(typeof(AndreasReitberger.Print3d.Enums.Slicer), slicer.SlicerName.ToString()),
-                                DownloadUri = slicer.DownloadUri,
-                                InstallationPath = slicer.InstallationPath,                              
-                            }));
-                        }
                         reorderApplications = true;
                     }
 
@@ -349,11 +267,6 @@ namespace PrintCostCalculator3d.Models.Settings
                     {
                         Current.General_ApplicationList = new ObservableCollection<ApplicationViewInfo>(Current.General_ApplicationList.OrderBy(info => info.Name));
                     }
-                }
-                // Set material types if missing
-                if (Current.MaterialTypes.Count == 0)
-                {
-                    Current.MaterialTypes = new(GlobalStaticConfiguration.DefaultMaterialTypes);
                 }
                 // Update settings version
                 Current.SettingsVersion = programmVersion.ToString();

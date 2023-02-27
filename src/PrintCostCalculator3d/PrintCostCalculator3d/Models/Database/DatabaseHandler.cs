@@ -250,7 +250,7 @@ namespace PrintCostCalculator3d.Models.Database
         {
             Database?.CreateTable<Manufacturer>();
             Database?.CreateTable<Supplier>();
-            Database?.CreateTable<BuildVolume>();
+            //Database?.CreateTable<BuildVolume>();
             Database?.CreateTable<Printer3d>();
             Database?.CreateTable<Printer3dAttribute>();
             Database?.CreateTable<Printer3dSlicerConfig>();
@@ -297,7 +297,7 @@ namespace PrintCostCalculator3d.Models.Database
         {
             await DatabaseAsync.CreateTableAsync<Manufacturer>();
             await DatabaseAsync.CreateTableAsync<Supplier>();
-            await DatabaseAsync.CreateTableAsync<BuildVolume>();
+            //await DatabaseAsync.CreateTableAsync<BuildVolume>();
             await DatabaseAsync.CreateTableAsync<Printer3d>();
             await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
             await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
