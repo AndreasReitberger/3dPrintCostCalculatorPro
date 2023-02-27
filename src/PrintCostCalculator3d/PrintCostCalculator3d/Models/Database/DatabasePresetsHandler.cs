@@ -120,7 +120,7 @@ namespace PrintCostCalculator3d.Models.Database
             Database = new SQLiteConnection(databasePath);
             InitTables();
             IsInitialized = true;
-            if(updateInstance) Instance = this;
+            if (updateInstance) Instance = this;
         }
         #endregion
 
@@ -164,7 +164,7 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync?.CreateTableAsync<Material3dProcedureAttribute>();
             await DatabaseAsync?.CreateTableAsync<Material3d>();
         }
-        
+
         public async Task SyncWithFirebaseAsync()
         {
             try
@@ -182,7 +182,7 @@ namespace PrintCostCalculator3d.Models.Database
                 ObservableCollection<Printer3d> printers = await FirebaseHandler.Instance.GetDefaultPrinters();
                 await SetPrintersWithChildrenAsync(printers?.ToList());
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -220,7 +220,7 @@ namespace PrintCostCalculator3d.Models.Database
         {
             try
             {
-                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), 
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                     SettingsManager.GetApplicationName(), GlobalStaticConfiguration.Database_FolderName);
             }
             catch (Exception exc)
@@ -302,7 +302,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
         {
-            
+
             string[] sourceFiles = Directory.GetFiles(sourceLocation);
             // Create the dircetory and copy the files to the new location
             _ = Directory.CreateDirectory(targedLocation);
@@ -394,7 +394,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public List<TableMapping> GetTableMappings(string databasePath = "")
         {
-            if(DatabaseAsync == null && !string.IsNullOrWhiteSpace(databasePath))
+            if (DatabaseAsync == null && !string.IsNullOrWhiteSpace(databasePath))
             {
                 InitDatabase(databasePath);
             }
@@ -443,7 +443,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 return false;
             }
-            
+
         }
 
         public async Task ClearAllTableAsync()

@@ -150,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels
                 string search = regex.Replace(Search, "");
                 // Search by TranslatedName and Name
                 return
-                    regex.Replace(info.TranslatedName, "").IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1 
+                    regex.Replace(info.TranslatedName, "").IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1
                     || (regex.Replace(info.Name.ToString(), "").IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1);
             };
         }
@@ -219,21 +219,21 @@ namespace PrintCostCalculator3d.ViewModels
                     Task.Run(async () => await _settingsGerneralView?.OnViewVisibleAsync());
                     SettingsContent = _settingsGerneralView;
                     break;
-                
+
                 case SettingsViewName.Window:
-                if (_settingsWindowView == null)
-                    _settingsWindowView = new();
+                    if (_settingsWindowView == null)
+                        _settingsWindowView = new();
                     Task.Run(async () => await _settingsWindowView?.OnViewVisibleAsync());
                     SettingsContent = _settingsWindowView;
-                break;
-                
+                    break;
+
                 case SettingsViewName.Appearance:
                     if (_settingsApperanceView == null)
                         _settingsApperanceView = new();
                     Task.Run(async () => await _settingsApperanceView?.OnViewVisibleAsync());
                     SettingsContent = _settingsApperanceView;
                     break;
-                    
+
                 case SettingsViewName.Language:
                     if (_settingsLanguageView == null)
                         _settingsLanguageView = new();
@@ -267,15 +267,15 @@ namespace PrintCostCalculator3d.ViewModels
                 case SettingsViewName.Printer:
                     if (_settingsPrintersView == null)
                         _settingsPrintersView = new();
-                    Task.Run(async () => await _settingsPrintersView.OnViewVisibleAsync());               
+                    Task.Run(async () => await _settingsPrintersView.OnViewVisibleAsync());
                     SettingsContent = _settingsPrintersView;
-                    break;    
+                    break;
                 case SettingsViewName.Customer:
                     if (_settingsCustomersView == null)
                         _settingsCustomersView = new();
-                    Task.Run(async() => await _settingsCustomersView.OnViewVisibleAsync());
+                    Task.Run(async () => await _settingsCustomersView.OnViewVisibleAsync());
                     SettingsContent = _settingsCustomersView;
-                    break;                   
+                    break;
                 case SettingsViewName.Repetier:
                     if (_settingsRepetier == null)
                         _settingsRepetier = new();
@@ -339,7 +339,7 @@ namespace PrintCostCalculator3d.ViewModels
                 case SettingsViewName.Company:
                     if (_settingsCompany == null)
                         _settingsCompany = new();
-                    Task.Run(async() => await _settingsCompany.OnViewVisibleAsync());
+                    Task.Run(async () => await _settingsCompany.OnViewVisibleAsync());
                     SettingsContent = _settingsCompany;
                     break;
                 case SettingsViewName.Database:
@@ -351,7 +351,7 @@ namespace PrintCostCalculator3d.ViewModels
                 default:
                     throw new ArgumentOutOfRangeException($"Settings item '{settingsViewInfo.Name} not found!");
                     //break;
-                
+
             }
         }
         #endregion

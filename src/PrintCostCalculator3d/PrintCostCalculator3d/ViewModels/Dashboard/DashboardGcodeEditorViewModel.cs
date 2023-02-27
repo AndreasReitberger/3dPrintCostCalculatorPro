@@ -489,8 +489,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                                 // Add Tab
                                 TabItems.Add(new DragablzTabItem(
-                                    gc.FileName, 
-                                    new CodeEditorViewTemplate(_tabId, gc), 
+                                    gc.FileName,
+                                    new CodeEditorViewTemplate(_tabId, gc),
                                     _tabId++)
                                     );
                                 SelectedTabIndex = TabItems.Count - 1;
@@ -656,7 +656,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             {
                                 try
                                 {
-                                    
+
                                     logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
                                 }
                                 catch (Exception exc)

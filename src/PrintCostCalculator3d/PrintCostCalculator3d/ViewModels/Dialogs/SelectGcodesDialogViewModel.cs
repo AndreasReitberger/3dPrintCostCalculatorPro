@@ -120,7 +120,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            
+
         }
         #endregion
 

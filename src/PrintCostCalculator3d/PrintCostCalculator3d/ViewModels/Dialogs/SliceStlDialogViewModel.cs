@@ -53,7 +53,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         #region Commands 
-        
+
 
         ObservableCollection<Slicer3dCommand> _commands = new();
         public ObservableCollection<Slicer3dCommand> Commands
@@ -95,7 +95,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_selectedSlicerCommand == value)
                     return;
                 _selectedSlicerCommand = value;
-                
+
                 OnPropertyChanged();
             }
         }
@@ -138,7 +138,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_outputFileFormat == value) return;
                 _outputFileFormat = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -148,9 +148,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _isWorking;
             set
             {
-                if (_isWorking == value) return;                
+                if (_isWorking == value) return;
                 _isWorking = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -175,13 +175,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             set
             {
                 if (_includeFilePathAutomatically == value) return;
-                
+
                 _includeFilePathAutomatically = value;
                 UpdateExecutionString();
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
-        
+
         bool _multipleInstances = true;
         public bool MultipleInstances
         {
@@ -380,7 +380,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if(File.Exists(SlicerName.InstallationPath))
+                if (File.Exists(SlicerName.InstallationPath))
                 {
                     string filePathPlacehoder = "[filepath]";
 
@@ -392,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     {
                         if (SlicerName.ExecutionType == SlicerExecutionType.GUI)
                         {
-                            
+
                             if (MultipleInstances)
                             {
                                 Process slicerGui = new()
@@ -400,7 +400,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     StartInfo = new ProcessStartInfo
                                     {
                                         FileName = SlicerName.InstallationPath,
-                                        Arguments = string.IsNullOrEmpty(SlicerCommand) ? string.Format("\"{0}\"", file.StlFilePath) :  SlicerCommand.Replace(filePathPlacehoder, string.Format("\"{0}\"", file.StlFilePath)), //string.Format("{0} \"{1}\"", SlicerCommand, file.StlFilePath),
+                                        Arguments = string.IsNullOrEmpty(SlicerCommand) ? string.Format("\"{0}\"", file.StlFilePath) : SlicerCommand.Replace(filePathPlacehoder, string.Format("\"{0}\"", file.StlFilePath)), //string.Format("{0} \"{1}\"", SlicerCommand, file.StlFilePath),
                                         UseShellExecute = false,
                                         RedirectStandardOutput = true,
                                         CreateNoWindow = false,
@@ -412,7 +412,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             }
                             else
                                 multileFiles.AppendFormat("{0} ", string.Format("\"{0}\"", file.StlFilePath));
-                            
+
                         }
                         else if (SlicerName.ExecutionType == SlicerExecutionType.CLI)
                         {
@@ -442,7 +442,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             // 1 min timeout
                             slicer.WaitForExit(1000 * 60 * 1);
                             Console += string.Format("{0}\n", slicer.StandardOutput.ReadToEnd());
-                            if(ImportGcode)
+                            if (ImportGcode)
                             {
                                 string filename = Path.GetFileNameWithoutExtension(file.StlFilePath);
                                 string path = Path.GetDirectoryName(file.StlFilePath);
@@ -463,8 +463,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     {
                                         if (File.Exists(f))
                                         {
-                                            if(!FilesForImport.Contains(f))
-                                            FilesForImport.Add(f);
+                                            if (!FilesForImport.Contains(f))
+                                                FilesForImport.Add(f);
                                             Console += string.Format("{0}: {1}\n", Strings.Import, f);
                                         }
                                         else
@@ -480,7 +480,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             }
                         }
                     }
-                    if(!MultipleInstances && multileFiles.Length > 0)
+                    if (!MultipleInstances && multileFiles.Length > 0)
                     {
                         Process slicerGuiSingle = new()
                         {
@@ -509,7 +509,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         );
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 IsWorking = false;
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
@@ -561,7 +561,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveSlicerCommandStringCommand => new RelayCommand(async(p) => await SaveSlicerCommandStringAction(p));
+        public ICommand SaveSlicerCommandStringCommand => new RelayCommand(async (p) => await SaveSlicerCommandStringAction(p));
         async Task SaveSlicerCommandStringAction(object obj)
         {
             try
@@ -594,7 +594,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Commands = new(Commands);
                             CreateSlicerCommandViewInfos();
                             SelectedSlicerCommand = Commands[Commands.Count - 1];
-                            
+
                         }
                         else
                         {
@@ -636,7 +636,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         }
                     }
                     else
-                    { 
+                    {
                         string name = await _dialogCoordinator.ShowInputAsync(this,
                             Strings.AddAndSaveSliceCommandToList,
                             Strings.EnterANameForTheSlicerCommand
@@ -646,7 +646,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Slicer3dCommand command = Commands.FirstOrDefault(cmd => cmd.Command == SlicerCommand);
                             if (command == null)
                             {
-                                Commands.Add(new Slicer3dCommand() {
+                                Commands.Add(new Slicer3dCommand()
+                                {
                                     Command = SlicerCommand,
                                     Slicer = SlicerName,
                                     Name = name,

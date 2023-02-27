@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Models
         {
             get
             {
-                switch(State)
+                switch (State)
                 {
                     case FileState.Fresh:
                         return _iconNew;

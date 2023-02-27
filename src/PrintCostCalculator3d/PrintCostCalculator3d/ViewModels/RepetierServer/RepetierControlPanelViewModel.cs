@@ -1115,7 +1115,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _ShowCurrentConnectionInfos = true;
         public bool ShowCurrentConnectionInfos
         {
@@ -1132,7 +1132,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _ShowWebCam = true;
         public bool ShowWebCam
         {
@@ -1171,7 +1171,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _printers;
             set
             {
-                if(_printers != value)
+                if (_printers != value)
                 {
                     _printers = value;
                     OnPropertyChanged();
@@ -1237,7 +1237,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ModelViews 
-        
+
         RepetierModelViewInfo _modelView;
         public RepetierModelViewInfo ModelView
         {
@@ -1356,7 +1356,7 @@ namespace PrintCostCalculator3d.ViewModels
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             Server = server;
-            
+
             _dispatcherTimer.Tick += DispatcherTimer_Tick;
             _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, 2);
 
@@ -1709,7 +1709,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
-                if(state != null)
+                if (state != null)
                 {
                     OnPrinterStateChanged(state.Printer);
                 }
@@ -1820,7 +1820,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region HostView
-        public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async() => await RefreshDashboardAction()));
+        public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshDashboardAction()));
         async Task RefreshDashboardAction()
         {
             IsBusy = true;
@@ -1838,7 +1838,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await Task.WhenAll(tasks);
 
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
@@ -1899,7 +1899,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
                             }
-                        });                       
+                        });
                     }
                 }
             }
@@ -1920,7 +1920,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Server.IsOnline)
                     {
                         RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
-                        if(state != null)
+                        if (state != null)
                         {
                             await Application.Current.Dispatcher.InvokeAsync(() =>
                             {
@@ -1974,7 +1974,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsRefreshing = false;
         }
-        public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async() => await RefreshModelListAction()));
+        public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelListAction()));
         async Task RefreshModelListAction()
         {
             try
@@ -2075,13 +2075,13 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand EmergencyStopPrintCommand => new RelayCommand(async (p) => await EmergencyStopPrintAction());
         async Task EmergencyStopPrintAction()
         {
-            if(Server.IsReady)
+            if (Server.IsReady)
             {
                 _ = await Server.SendEmergencyStop();
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this, 
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -2092,7 +2092,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SetSpeedCommand => new RelayCommand(async (p) => await SetSpeedAction());
         async Task SetSpeedAction()
         {
-            if(Server.IsReady)
+            if (Server.IsReady)
             {
                 if (SpeedMultiplier == SetSpeedMultiplier)
                 {
@@ -2107,7 +2107,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this, 
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -2117,7 +2117,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SetFlowCommand => new RelayCommand(async (p) => await SetFlowAction());
         async Task SetFlowAction()
         {
-            if(Server.IsReady)
+            if (Server.IsReady)
             {
                 if (FlowMultiplier == SetFlowMultiplier)
                 {
@@ -2132,7 +2132,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this, 
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -2143,7 +2143,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SetExtruderTempCommand => new RelayCommand(async (p) => await SetExtruderTempAction(p));
         async Task SetExtruderTempAction(object parameter)
         {
-            if(Server.IsReady)
+            if (Server.IsReady)
             {
                 string extruder = parameter as string;
                 _ = int.TryParse(extruder, out int extruderNumber);
@@ -2367,7 +2367,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
 
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
@@ -2408,12 +2408,13 @@ namespace PrintCostCalculator3d.ViewModels
                     Strings.DialogDownloadWebCamVersionHeadline,
                     Strings.DialogDownloadWebCamVersionContent,
                     MessageDialogStyle.AffirmativeAndNegative,
-                    new MetroDialogSettings() { 
+                    new MetroDialogSettings()
+                    {
                         AffirmativeButtonText = Strings.Download,
                         NegativeButtonText = Strings.Cancel
                     }
                     );
-                if(res == MessageDialogResult.Affirmative)
+                if (res == MessageDialogResult.Affirmative)
                 {
                     _ = Process.Start(GlobalStaticConfiguration.downloadWebCamVersionUri);
                 }
@@ -2601,7 +2602,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }

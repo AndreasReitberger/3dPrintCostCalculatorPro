@@ -61,10 +61,10 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     ThemeManager.Current.ChangeTheme(Application.Current, name);
                 }
-                catch(Exception)
+                catch (Exception)
                 {
                     ReadOnlyObservableCollection<Theme> themes = ThemeManager.Current.Themes;
-                    if(themes.Count > 0)
+                    if (themes.Count > 0)
                     {
                         ThemeManager.Current.ChangeTheme(Application.Current, themes[0]);
                     }

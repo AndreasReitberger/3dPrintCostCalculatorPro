@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.Models
                 }
                 DebugLogFile = Path.Combine(path, "debug.log");
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }

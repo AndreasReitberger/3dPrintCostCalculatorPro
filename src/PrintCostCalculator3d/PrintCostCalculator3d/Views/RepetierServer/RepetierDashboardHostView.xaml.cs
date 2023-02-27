@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Views
         readonly RepetierDashboardHostViewModel _viewModel;
         public RepetierDashboardHostView(string server)
         {
-            InitializeComponent(); 
+            InitializeComponent();
             _viewModel = new RepetierDashboardHostViewModel(DialogCoordinator.Instance, server);
             DataContext = _viewModel;
 

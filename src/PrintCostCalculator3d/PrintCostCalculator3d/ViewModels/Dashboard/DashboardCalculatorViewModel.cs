@@ -216,7 +216,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (_calculation == value) return;
                 _calculation = value;
-                if(_calculation != SharedCalculatorInstance.Calculation)
+                if (_calculation != SharedCalculatorInstance.Calculation)
                     SharedCalculatorInstance.Calculation = value;
                 OnPropertyChanged();
             }
@@ -931,7 +931,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 OnPropertyChanged();
             }
         }
-        
+
         bool _multiMaterialAllSelectetMaterialsAreUsed = false;
         public bool MultiMaterialAllSelectetMaterialsAreUsed
         {
@@ -1674,7 +1674,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 OnPropertyChanged();
             }
         }
-        
+
         double _handlingFee = 5;
         public double HandlingFee
         {
@@ -2080,14 +2080,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         async Task CalculationReceivedAsync(Calculation3d msg)
         {
-            if(msg != null)
+            if (msg != null)
             {
                 await LoadCalculation(msg);
             }
         }
         async Task GcodeParseActionAsync(GcodesParseMessage msg)
         {
-            if(msg != null)
+            if (msg != null)
             {
                 cts = new CancellationTokenSource();
                 foreach (List<string> files in msg.GcodeFiles)
@@ -2189,7 +2189,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         return;
                     }
-                    if(!calc.IsCalculated)
+                    if (!calc.IsCalculated)
                     {
                         calc.CalculateCosts();
                     }
@@ -2224,7 +2224,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -2432,7 +2432,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
         #endregion
-        
+
         #endregion
 
         #region Command & Actions
@@ -2541,7 +2541,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         try
                         {
                             IsLoading = true;
-                            
+
                             // General
                             NewCalculationWhenCalculate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_NewCalculationWhenCalculate);
                             ShowCalculationResultPopup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView);
@@ -2838,7 +2838,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? new();
-                        if(CalculationProfile == null)
+                        if (CalculationProfile == null)
                         {
                             CalculationProfile = CalculationProfiles?.FirstOrDefault();
                         }
@@ -2877,7 +2877,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             NegativeButtonText = Strings.Cancel
                         }
                         );
-                    if(overwrite == MessageDialogResult.Affirmative)
+                    if (overwrite == MessageDialogResult.Affirmative)
                     {
                         newProfile = profile;
 
@@ -2933,14 +2933,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         newProfile.ApplySLSRefreshing = ApplySLSRefreshing;
                         newProfile.PowderInBuildArea = PowderInBuildArea;
                     }
-                    else if(overwrite == MessageDialogResult.FirstAuxiliary)
+                    else if (overwrite == MessageDialogResult.FirstAuxiliary)
                     {
 
                     }
                     else
                     {
                         return;
-                    }                  
+                    }
                 }
 
                 // New profile
@@ -3015,7 +3015,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplySLSRefreshing = ApplySLSRefreshing,
                         PowderInBuildArea = PowderInBuildArea,
                     };
-                    if(SelectedCustomer != null)
+                    if (SelectedCustomer != null)
                     {
                         newProfile.Customers = new() { SelectedCustomer };
                     }
@@ -3033,7 +3033,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
             IsBusy = false;
         }
-        
+
         public ICommand LoadFromCalculationProfileCommand => new RelayCommand(async (p) => await LoadFromCalculationProfileAction(p), p => LoadFromCalculationProfileCommand_CanExecute());
         bool LoadFromCalculationProfileCommand_CanExecute()
         {
@@ -3044,7 +3044,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 IsBusy = true;
-                if(parameter is Calculation3dProfile profile)
+                if (parameter is Calculation3dProfile profile)
                 {
                     MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogLoadCalculationPresetsFromProfileHeadline,
@@ -3109,7 +3109,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             PowderInBuildArea = profile.PowderInBuildArea;
                         });
                     }
-                } 
+                }
             }
             catch (Exception exc)
             {
@@ -3132,7 +3132,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 IsBusy = true;
-                if(parameter is Calculation3dProfile profile)
+                if (parameter is Calculation3dProfile profile)
                 {
                     string name = await _dialogCoordinator.ShowInputAsync(this,
                         Strings.DialogInputValueHeadline,
@@ -3147,7 +3147,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(profile);
                         await LoadCalculationProfilesAction();
                     }
-                } 
+                }
             }
             catch (Exception exc)
             {
@@ -3169,7 +3169,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IsRefreshing = true;
             try
             {
-                
+
 
             }
             catch (Exception exc)
@@ -3854,7 +3854,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                CustomDialog _dialog = new() 
+                CustomDialog _dialog = new()
                 {
                     Title = Strings.NewCustomAddition
                 };
@@ -4180,7 +4180,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         foreach (Gcode file in SelectedGcodeFiles)
                         {
                             string path = Path.GetDirectoryName(file.FilePath);
-                            _ =  Process.Start(path);
+                            _ = Process.Start(path);
                             logger.InfoFormat(Strings.EventOpenFolderFormated, path);
                         }
                     }
@@ -4437,7 +4437,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 string folder = instance.ExportPath;
                                 if (Directory.Exists(folder))
                                 {
-                                    _ =Process.Start(folder);
+                                    _ = Process.Start(folder);
                                 }
                             }
                         }
@@ -4732,7 +4732,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Weight = weight,
                         Quantity = instance.Quantity,
                     });
-                    if(Files.Count > 0)
+                    if (Files.Count > 0)
                     {
                         logger.Info(string.Format(Strings.EventAddedItemFormated, Files[Files.Count - 1].Name));
                     }
@@ -5118,7 +5118,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                         await DatabaseHandler.Instance.DeleteCalculationAsync(obj.Calculation);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Calculation.Name));                      
+                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Calculation.Name));
                     }
                     OnPropertyChanged(nameof(Calculations));
                     // Refresh customers
@@ -5483,7 +5483,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         .Where(workstepview => Calculation.WorkSteps.Contains(workstepview.Workstep))
                         .ToList());
                     bool updateWorksteps = false;
-                    foreach(Workstep ws in Worksteps)
+                    foreach (Workstep ws in Worksteps)
                     {
                         WorkstepDuration workstepDuration = Calculation.WorkStepDurations?.FirstOrDefault(wsd => wsd.WorkstepId == ws.Id);
                         if (workstepDuration != null)
@@ -5492,7 +5492,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             updateWorksteps = true;
                         }
                     }
-                    if(updateWorksteps)
+                    if (updateWorksteps)
                         CreateWorkstepViewInfos();
                     Files = new(Calculation.Files);
 
@@ -5502,7 +5502,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     logger.Info(string.Format(Strings.EventCalculationLoadedFormated, Calculation.Name, calculation.Name));
                     if (ShowCalculationResultPopup)
                     {
-                        if (!Calculation.IsCalculated) 
+                        if (!Calculation.IsCalculated)
                             Calculation.CalculateCosts();
                         await ShowCalculationResult(Calculation);
                     }

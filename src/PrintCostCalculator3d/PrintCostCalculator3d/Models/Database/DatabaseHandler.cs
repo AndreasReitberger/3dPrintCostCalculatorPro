@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.Models.Database
                 OnPropertyChanged();
             }
         }
-        
+
         List<Printer3d> _printers = new();
         public List<Printer3d> Printers
         {
@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.Models.Database
                 });
             }
         }
-        
+
         List<Material3d> _materials = new();
         public List<Material3d> Materials
         {
@@ -174,7 +174,7 @@ namespace PrintCostCalculator3d.Models.Database
                 });
             }
         }
-        
+
         List<Customer3d> _customers = new();
         public List<Customer3d> Customers
         {
@@ -190,7 +190,7 @@ namespace PrintCostCalculator3d.Models.Database
                 });
             }
         }
-        
+
         List<Workstep> _worksteps = new();
         public List<Workstep> Worksteps
         {
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.Models.Database
                 });
             }
         }
-        
+
         List<HourlyMachineRate> _hourlyMachineRates = new();
         public List<HourlyMachineRate> HourlyMachineRates
         {
@@ -233,7 +233,7 @@ namespace PrintCostCalculator3d.Models.Database
             InitTables();
             //InitTablesAsync();
             IsInitialized = true;
-            if(updateInstance) Instance = this;
+            if (updateInstance) Instance = this;
         }
         #endregion
 
@@ -339,7 +339,7 @@ namespace PrintCostCalculator3d.Models.Database
 
             await DatabaseAsync.CreateTableAsync<DatabaseSettingsKeyValuePair>();
         }
-        
+
         public async Task InsertDefaultContentAsync()
         {
             // Fills the table with default datas
@@ -420,7 +420,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public List<TableMapping> GetTableMappings(string databasePath = "")
         {
-            if(DatabaseAsync == null && !string.IsNullOrWhiteSpace(databasePath))
+            if (DatabaseAsync == null && !string.IsNullOrWhiteSpace(databasePath))
             {
                 InitDatabase(databasePath);
             }
@@ -469,7 +469,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 return false;
             }
-            
+
         }
 
         public async Task ClearAllTableAsync()
@@ -551,8 +551,8 @@ namespace PrintCostCalculator3d.Models.Database
         {
             Stopwatch timer = new();
             timer.Start();
-            T result = Task.Run(async() => await action()).Result;
-            
+            T result = Task.Run(async () => await action()).Result;
+
             timer.Stop();
             duration = timer?.Elapsed;
 
@@ -564,7 +564,7 @@ namespace PrintCostCalculator3d.Models.Database
             Stopwatch timer = new();
             timer.Start();
             action?.Invoke();
-            
+
             timer.Stop();
             return timer?.Elapsed;
         }

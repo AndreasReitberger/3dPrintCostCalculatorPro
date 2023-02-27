@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _isStartup = true;
         public bool IsStartup
         {
@@ -53,7 +53,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _hasServers = false;
         public bool HasServers
         {
@@ -67,7 +67,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         int _pingCounter = 0;
         public int pingCounter
         {
@@ -159,7 +159,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, value);
                 }
                 _servers = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
         #endregion
@@ -284,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels
                     */
                 }, async instance =>
                 {
-                   await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , Servers
                 , _dialogCoordinator
@@ -354,7 +354,7 @@ namespace PrintCostCalculator3d.ViewModels
                             HasServers = Servers?.Count > 0;
 
                             LastUsedServerId = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
-                            
+
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
@@ -382,7 +382,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async(p) => await GoProAction());
+        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
         async Task GoProAction()
         {
             try
@@ -470,7 +470,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
@@ -483,15 +483,15 @@ namespace PrintCostCalculator3d.ViewModels
             await Task.Run(async () =>
             {
                 await LoadDatabaseSettingsAction();
-                await DispatchManager.UpdateUIThreadSaveAsync(async() =>
+                await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));
                     string serverName = string.Empty;
                     if (LastUsedServerId != Guid.Empty)
                     {
-                        serverName = Servers?.FirstOrDefault(server => server.Id == LastUsedServerId)?.ServerName;                         
+                        serverName = Servers?.FirstOrDefault(server => server.Id == LastUsedServerId)?.ServerName;
                     }
-                    else if(Servers.Count > 0)
+                    else if (Servers.Count > 0)
                     {
                         serverName = Servers?.FirstOrDefault()?.ServerName;
                     }

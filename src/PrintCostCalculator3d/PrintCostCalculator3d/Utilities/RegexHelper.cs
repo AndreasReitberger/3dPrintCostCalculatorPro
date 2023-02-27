@@ -7,7 +7,7 @@ namespace PrintCostCalculator3d.Utilities
     {
         // Repetier Server Pro API Key
         public const string OctoPrintApiKey = @"([A-Z]|[0-9])*";
-        
+
         // Repetier Server Pro API Key
         public const string RepetierServerProApiKey = @"(\w{8}-\w{4}-\w{4}-\w{4}-\w{12})";
         public const string Fqdn = @"(?=^.{4,253}$)(^((?!-)[a-zA-Z0-9-]{1,63}(?<!-)\.)+[a-zA-Z]{2,63}$)";

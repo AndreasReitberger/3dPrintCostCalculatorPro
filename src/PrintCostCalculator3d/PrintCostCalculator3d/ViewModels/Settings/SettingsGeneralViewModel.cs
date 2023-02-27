@@ -192,7 +192,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _overwriteCurrencySymbol;
         public bool OverwriteCurrencySymbol
         {
@@ -212,7 +212,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _overwriteNumberFormats;
         public bool OverwriteNumberFormats
         {
@@ -231,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         string _CurrencySymbol;
         public string CurrencySymbol
         {
@@ -249,7 +249,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         string _OverwriteCultureCode;
         public string OverwriteCultureCode
         {
@@ -281,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
 
         double _exampleValue = 5;
         public double ExampleValue
@@ -310,7 +310,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         CultureInfo _currentCulture = LocalizationManager.GetInstance().Culture;
         public CultureInfo CurrentCulture
         {
@@ -324,7 +324,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         CultureInfo _selectedCulture = LocalizationManager.GetInstance().Culture;
         public CultureInfo SelectedCulture
         {
@@ -456,7 +456,7 @@ namespace PrintCostCalculator3d.ViewModels
                             AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
 
                             DefaultApplicationSelectedName = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard);
-                            DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);                           
+                            DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);
 
                             BackgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_BackgroundJobInterval);
                             HistoryListEntries = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_HistoryListEntries);

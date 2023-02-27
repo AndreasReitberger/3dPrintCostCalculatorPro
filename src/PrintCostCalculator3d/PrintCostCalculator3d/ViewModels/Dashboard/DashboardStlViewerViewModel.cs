@@ -138,7 +138,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             UpDirection = new Vector3D(0, 1, 0),
             FarPlaneDistance = 5000,
             NearPlaneDistance = 0.1f,
-            
+
         };
         public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Stl3dCamera
         {
@@ -191,7 +191,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     Clear3dViewer();
                 }
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 _stlFiles = value;
                 SharedCalculatorInstance.StlFiles = _stlFiles;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -680,7 +680,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     GroupModel.Clear();
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }

@@ -188,8 +188,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Constructor
         public RepetierUploadModelDialogViewModel(
-            Action<RepetierUploadModelDialogViewModel> saveCommand, 
-            Action<RepetierUploadModelDialogViewModel> cancelHandler, 
+            Action<RepetierUploadModelDialogViewModel> saveCommand,
+            Action<RepetierUploadModelDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             string printerName = "",
             ObservableCollection<_File> files = null
@@ -207,7 +207,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Gcodes = files ?? new ObservableCollection<_File>();
                 Server = RepetierServerPro.Instance;
-                Task.Run(async() => await RefreshPrinterListAction());
+                Task.Run(async () => await RefreshPrinterListAction());
             }
             catch (Exception exc)
             {
@@ -241,15 +241,15 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         AffirmativeButtonText = Strings.Add,
                         NegativeButtonText = Strings.Cancel,
-                            
+
                     }
                 );
-                if(!string.IsNullOrEmpty(result))
+                if (!string.IsNullOrEmpty(result))
                 {
-                    if(!ModelGroups.Contains(result))
+                    if (!ModelGroups.Contains(result))
                     {
                         bool res = await Server.AddModelGroupAsync(PrinterName, result);
-                        if(res)
+                        if (res)
                         {
                             ModelGroups = await Server.GetModelGroupsAsync();
                         }
@@ -276,7 +276,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
-                    foreach(string file in openFileDialog.FileNames)
+                    foreach (string file in openFileDialog.FileNames)
                     {
                         string ext = Path.GetExtension(file);
                         if (ext.ToLower() is not ".gcode" and not ".gc" and not ".gco")
@@ -346,7 +346,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
         async Task SelectedPrinterChangedAction(object p)
         {
@@ -450,7 +450,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsUploading = false;
         }
-        
+
         public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
         async Task RefreshPrinterListAction()
         {
@@ -483,7 +483,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsBusy = false;
         }
-        
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

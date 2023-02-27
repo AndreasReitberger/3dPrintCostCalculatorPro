@@ -77,7 +77,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-      
+
         bool _closeApplication;
         public bool CloseApplication
         {
@@ -634,7 +634,7 @@ namespace PrintCostCalculator3d.ViewModels
                         DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, "[]");
 #endif
                         LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
-                        if(LicenseManager.Licenses.Count > 0)
+                        if (LicenseManager.Licenses.Count > 0)
                         {
                             //DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, LicenseManager.Licenses);
                             LicenseManager.SaveToDatabase();
@@ -645,7 +645,8 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseManager.LoadFromDatabase();
 #endif
                         }
-                        else {
+                        else
+                        {
                             LicenseManager.LoadFromDatabase();
                         }
                     }
@@ -744,7 +745,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             // Hide the application to tray
-            if (!CloseApplication && 
+            if (!CloseApplication &&
                 (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false) &&
                 MainWindow.WindowState != WindowState.Minimized)
                 )
@@ -790,15 +791,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 #if MEF
-#region Interface
+        #region Interface
         public void Show()
         {
             ViewCore.Show();
         }
-#endregion
+        #endregion
 #endif
 
-#region Checkups
+        #region Checkups
         async Task CheckLicenseAsync()
         {
             try
@@ -902,7 +903,7 @@ namespace PrintCostCalculator3d.ViewModels
                     // Get license
                     info = LicenseManager.Licenses.FirstOrDefault();
                     //bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(info.License));
-                    
+
                     info.IsLicenseActive = await LicenseManager.IsLicenseValidAsync(info);
                     info.LastLicenseCheck = DateTime.Now;
                     return info;
@@ -915,7 +916,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsCheckingLicenseInfo = false;
             return info;
         }
-        
+
         async Task CheckDatabaseMigration()
         {
             try
@@ -923,7 +924,7 @@ namespace PrintCostCalculator3d.ViewModels
 #if HIDE_MIGRATION_DIALOG
                 return;
 #endif
-                bool migrated = 
+                bool migrated =
                     DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false);
                 // Don't migrate if the settings.xml file doesn't exist (indicates fresh installation)
                 if (!migrated)
@@ -972,9 +973,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             //IsCheckingLicenseInfo = false;
         }
-#endregion
+        #endregion
 
-#region Update check
+        #region Update check
 
         async Task CheckForUpdatesAsync()
         {
@@ -1029,9 +1030,9 @@ namespace PrintCostCalculator3d.ViewModels
             logger.InfoFormat(Strings.EventUpdateAvailableToVersionFormated, e.Version);
         }
 
-#endregion
+        #endregion
 
-#region Config check
+        #region Config check
         async Task CheckForNewConfig()
         {
             try
@@ -1058,14 +1059,14 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-#endregion
+        #endregion
 
-#region Applications
+        #region Applications
         void LoadApplicationList()
         {
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
@@ -1078,12 +1079,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                foreach(ApplicationViewInfo info in ApplicationViewManager.GetList())
+                foreach (ApplicationViewInfo info in ApplicationViewManager.GetList())
                 {
                     bool isInList = false;
-                    foreach(ApplicationViewInfo app in _availableApplications)
+                    foreach (ApplicationViewInfo app in _availableApplications)
                     {
-                        if(info.Name == app.Name)
+                        if (info.Name == app.Name)
                         {
                             isInList = true;
                             break;
@@ -1161,7 +1162,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _dashboardView = new();
                     }
-                     
+
                     Task.Run(async () => await _dashboardView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _dashboardView;
                     break;
@@ -1170,7 +1171,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _materialView = new();
                     }
-                    
+
                     Task.Run(async () => await _materialView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _materialView;
                     break;
@@ -1179,7 +1180,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _customerView = new();
                     }
-                    
+
                     Task.Run(async () => await _customerView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _customerView;
                     break;
@@ -1188,7 +1189,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _calculationView = new();
                     }
-                    
+
                     Task.Run(async () => await _calculationView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _calculationView;
                     break;
@@ -1198,7 +1199,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _printerView = new();
                     }
-                    
+
                     Task.Run(async () => await _printerView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _printerView;
                     break;
@@ -1208,7 +1209,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _workstepView = new();
                     }
-                    
+
                     Task.Run(async () => await _workstepView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _workstepView;
                     break;
@@ -1217,7 +1218,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _machineHourView = new();
                     }
-                    
+
                     Task.Run(async () => await _machineHourView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _machineHourView;
                     break;
@@ -1226,7 +1227,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _repetierDashboardView = new();
                     }
-                    
+
                     Task.Run(async () => await _repetierDashboardView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _repetierDashboardView;
                     break;
@@ -1235,7 +1236,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         _octoPrintDashboardView = new();
                     }
-                    
+
                     Task.Run(async () => await _octoPrintDashboardView.OnViewVisibleAsync());
                     MainWindow.ContentControlApplication.Content = _octoPrintDashboardView;
                     break;
@@ -1272,9 +1273,9 @@ namespace PrintCostCalculator3d.ViewModels
             // Scroll into view
             MainWindow.ListViewApplication.ScrollIntoView(SelectedApplication);
         }
-#endregion
+        #endregion
 
-#region Settings
+        #region Settings
         void OpenSettings()
         {
             // Save current language code
@@ -1283,7 +1284,7 @@ namespace PrintCostCalculator3d.ViewModels
                 CultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
             }
             OverwriteCurrency = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
-            
+
             // Init settings view
             if (_settingsView == null)
             {
@@ -1365,28 +1366,28 @@ namespace PrintCostCalculator3d.ViewModels
                 || MainWindow.Opacity != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
                 )
             {
-                MainWindow.Opacity = !MainWindow.AllowsTransparency || 
+                MainWindow.Opacity = !MainWindow.AllowsTransparency ||
                     !DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false) ?
-                    1 : 
+                    1 :
                     DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
                     ;
             }
             LoadApplicationList();
             ChangeApplicationView(SelectedApplication.Name, true);
         }
-#endregion
+        #endregion
 
-#endregion
+        #endregion
 
-#region Commands
+        #region Commands
 
 #if MEF
-#region MEF
+        #region MEF
         public ICommand LoadPluginCommand { get; set; }
 
         public ICommand UnloadPluginCommand { get; set; }
 
-#endregion
+        #endregion
 #endif
 
         public ICommand ViewNewUpdateCommand => new RelayCommand(ViewNewUpdateAction);
@@ -1564,7 +1565,7 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
             await customDialog.WaitUntilUnloadedAsync();
         }
-        
+
         public ICommand OpenApplicationListCommand => new RelayCommand(p => OpenApplicationListAction());
         void OpenApplicationListAction()
         {
@@ -1614,6 +1615,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-#endregion
+        #endregion
     }
 }

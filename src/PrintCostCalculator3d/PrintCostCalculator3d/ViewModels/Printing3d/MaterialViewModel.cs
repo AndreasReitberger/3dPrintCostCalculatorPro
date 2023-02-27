@@ -132,7 +132,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     {
                         MaterialViewInfo m = o as MaterialViewInfo;
                         string[] patterns = _searchMaterial.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if(patterns.Length == 1 || patterns.Length == 0)
+                        if (patterns.Length == 1 || patterns.Length == 0)
                             return m.Name.ToLower().Contains(_searchMaterial.ToLower()) || m.Material.SKU.ToLower().Contains(_searchMaterial.ToLower());
                         else
                         {
@@ -284,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 //await _dialog.WaitForLoadAsync();
                 //newViewModel.OnInitialized();
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 _ = await _dialogCoordinator.ShowMessageAsync(this,
@@ -333,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
                 //newMaterialViewModel.OnInitialized();
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -379,7 +379,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Material3d newMaterial = (Material3d)material.Clone();
                     newMaterial.Id = Guid.NewGuid();
                     newMaterial.Name = string.Format("{0}_{1}", newMaterial.Name.Split('_')[0], duplicates.Count());
-                    
+
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(newMaterial);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
@@ -403,7 +403,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 }
                 CustomDialog _dialog = new() { Title = Strings.EditMaterial };
-                NewMaterialDialogViewModel newMaterialViewModel = new (async instance =>
+                NewMaterialDialogViewModel newMaterialViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadMaterialsAction());
                 }, instance =>
                 {
-                   _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                     _dialogCoordinator,
                     selectedMaterial
@@ -443,7 +443,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 string uri = parameter as string;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -480,7 +480,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadMaterialsAction());
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }

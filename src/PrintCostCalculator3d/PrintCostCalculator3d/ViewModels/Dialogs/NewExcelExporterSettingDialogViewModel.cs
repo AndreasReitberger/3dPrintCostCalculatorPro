@@ -158,8 +158,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor
         public NewExcelExporterSettingDialogViewModel(
-            Action<NewExcelExporterSettingDialogViewModel> saveCommand, 
-            Action<NewExcelExporterSettingDialogViewModel> cancelHandler, 
+            Action<NewExcelExporterSettingDialogViewModel> saveCommand,
+            Action<NewExcelExporterSettingDialogViewModel> cancelHandler,
             List<string> excelSheets,
             ExporterTarget target,
             ExporterSettings settings = null,
@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));          
+            CancelCommand = new RelayCommand(p => cancelHandler(this));
 
             ExcelSheets = excelSheets;
             if (ExcelSheets.Count > 0)
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         void LoadSettings()
         {
             Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == this.Target).ToList();

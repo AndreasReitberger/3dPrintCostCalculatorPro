@@ -10,6 +10,6 @@ namespace PrintCostCalculator3d.Models.Events
         public List<Stl> NewItems { get; set; } = new List<Stl>();
         public List<Stl> OldItems { get; set; } = new List<Stl>();
         public NotifyCollectionChangedAction Action { get; set; } = NotifyCollectionChangedAction.Add;
-        public ObservableCollection<Stl> Stls { get; set; } = new ObservableCollection<Stl>();     
+        public ObservableCollection<Stl> Stls { get; set; } = new ObservableCollection<Stl>();
     }
 }

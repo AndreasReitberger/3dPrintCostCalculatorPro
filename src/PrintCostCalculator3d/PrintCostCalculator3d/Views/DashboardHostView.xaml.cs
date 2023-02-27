@@ -17,7 +17,7 @@ namespace PrintCostCalculator3d.Views
 
         public DashboardHostView()
         {
-            InitializeComponent(); 
+            InitializeComponent();
             _viewModel = new(DialogCoordinator.Instance);
             _viewModel.mainDropGrid = mainGrid;
             DataContext = _viewModel;
@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.Views
         }
 
         public async Task OnViewVisibleAsync()
-        
+
         {
             await _viewModel.OnViewVisibleAsync();
         }

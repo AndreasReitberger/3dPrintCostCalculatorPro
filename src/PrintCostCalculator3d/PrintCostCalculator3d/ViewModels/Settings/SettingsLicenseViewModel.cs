@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _licensesFileExists;
         public bool LicensesFileExists
         {
@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return !License.IsLicenseActive;
                 }
             }
-            
+
         }
 
         LicenseInfo _license;
@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLoading = true;
             InitLicenseInfo();
             IsLoading = false;
-            
+
             //Task.Run(async () => await OnViewVisibleAsync());
         }
 
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.ViewModels
                     AffirmativeButtonText = Strings.DeleteLicense,
                     NegativeButtonText = Strings.Cancel,
                 });
-            if(result == MessageDialogResult.Affirmative)
+            if (result == MessageDialogResult.Affirmative)
             {
                 try
                 {
@@ -447,11 +447,11 @@ namespace PrintCostCalculator3d.ViewModels
                 }
             }
         }
-        
-        public ICommand CheckLicenseCommand => new RelayCommand(async(p) => await CheckLicenseAction());
+
+        public ICommand CheckLicenseCommand => new RelayCommand(async (p) => await CheckLicenseAction());
         async Task CheckLicenseAction()
         {
-            try 
+            try
             {
                 Tuple<bool, string> check = await LicenseManager.StatusLicenseWooSlAsync(License);
                 if (!check.Item1)
@@ -487,44 +487,44 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged(nameof(License));
                 OnPropertyChanged(nameof(HasNoLicense));
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
-        public ICommand GetSupportCommand => new RelayCommand(async(p) => await GetSupportAction());
+
+        public ICommand GetSupportCommand => new RelayCommand(async (p) => await GetSupportAction());
         async Task GetSupportAction()
         {
-            try 
+            try
             {
                 await ConfirmExternalUriHelper
                     .OpenExternalUriAsync(GlobalStaticConfiguration.SupportUri, this, _dialogCoordinator);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
-        public ICommand ViewDashboardCommand => new RelayCommand(async(p) => await ViewDashboardAction());
+
+        public ICommand ViewDashboardCommand => new RelayCommand(async (p) => await ViewDashboardAction());
         async Task ViewDashboardAction()
         {
-            try 
+            try
             {
                 await ConfirmExternalUriHelper
                     .OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
-        public ICommand ViewLicenseCommand => new RelayCommand(async(p) => await ViewLicenseAction());
+
+        public ICommand ViewLicenseCommand => new RelayCommand(async (p) => await ViewLicenseAction());
         async Task ViewLicenseAction()
         {
-            try 
+            try
             {
                 LoginDialogData input = await _dialogCoordinator.ShowLoginAsync(this,
                                             Strings.DialogViewLicenseHeadline,
@@ -538,7 +538,7 @@ namespace PrintCostCalculator3d.ViewModels
                                                 InitialPassword = SecureStringHelper.ConvertToString(LicenseKey),
                                             });
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }

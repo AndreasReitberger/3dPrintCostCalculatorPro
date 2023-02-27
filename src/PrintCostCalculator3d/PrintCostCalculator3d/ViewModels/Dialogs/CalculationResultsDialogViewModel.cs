@@ -39,9 +39,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _name;
             set
             {
-                if (_name == value) return;               
+                if (_name == value) return;
                 _name = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -51,9 +51,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _selectedCalculation;
             set
             {
-                if (_selectedCalculation == value) return;               
+                if (_selectedCalculation == value) return;
                 _selectedCalculation = value;
-                OnPropertyChanged();                
+                OnPropertyChanged();
             }
         }
 
@@ -713,8 +713,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor
         public CalculationResultsDialogViewModel(
-            Action<CalculationResultsDialogViewModel> saveCommand, 
-            Action<CalculationResultsDialogViewModel> cancelHandler, 
+            Action<CalculationResultsDialogViewModel> saveCommand,
+            Action<CalculationResultsDialogViewModel> cancelHandler,
             Calculation3d Calculation,
             IDialogCoordinator dialogCoordinator
             )
@@ -851,10 +851,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.Settings };
                 QuickSettingsDialogViewModel viewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);                   
-                    if(instance?.SettingsChanged ?? false)
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    if (instance?.SettingsChanged ?? false)
                     {
-                        await Task.Run(async() => await LoadDatabaseSettingsAction());
+                        await Task.Run(async () => await LoadDatabaseSettingsAction());
                         WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     }
                     //LoadSettings();
@@ -1001,8 +1001,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 logger.Info(string.Format(Strings.EventCalculationSavedFormated, SelectedCalculation.Name, filePath));
                             }
                             break;
-                    }                      
-                    if(!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
+                    }
+                    if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
                     {
                         MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogExportToFileSucceededHeadline,
@@ -1013,29 +1013,29 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 FirstAuxiliaryButtonText = Strings.OpenFolder,
                                 NegativeButtonText = Strings.Close,
                             });
-                        if(openFile == MessageDialogResult.Affirmative)
+                        if (openFile == MessageDialogResult.Affirmative)
                         {
                             FileManager.OpenFileOrParentFolder(filePath);
                         }
-                        else if(openFile == MessageDialogResult.SecondAuxiliary)
+                        else if (openFile == MessageDialogResult.SecondAuxiliary)
                         {
                             FileManager.OpenFileOrParentFolder(filePath, true);
                         }
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction());
         void SelectedPrinterChangedAction()
         {
             try
             {
-                if(SelectedCalculation != null)
+                if (SelectedCalculation != null)
                 {
                     // Reload details
                     if (SelectedCalculation.Printer != null)
@@ -1044,18 +1044,18 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public ICommand SelectedMaterialChangedCommand => new RelayCommand((p) => SelectedMaterialChangedAction());
         void SelectedMaterialChangedAction()
         {
             try
             {
-                if(SelectedCalculation != null)
+                if (SelectedCalculation != null)
                 {
                     // Reload details
                     if (SelectedCalculation.Material != null)
@@ -1065,7 +1065,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -1105,7 +1105,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             TotalCustomAdditionsCosts = CustomAdditionsCosts.Sum(i => i.Value);
 
             RatesCosts = PrintCalculator3d.GetRatesCosts(SelectedCalculation);
-            TotalRatesCosts = RatesCosts.Sum(i => i.Value);        
+            TotalRatesCosts = RatesCosts.Sum(i => i.Value);
         }
         #endregion
 

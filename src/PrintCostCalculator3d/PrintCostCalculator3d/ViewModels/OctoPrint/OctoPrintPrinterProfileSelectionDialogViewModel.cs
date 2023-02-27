@@ -97,10 +97,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_errorMessage == value) return;
-                
+
                 _errorMessage = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
@@ -108,7 +108,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Constructor
 
         public OctoPrintPrinterProfileSelectionDialogViewModel(
-            Action<OctoPrintPrinterProfileSelectionDialogViewModel> saveCommand, 
+            Action<OctoPrintPrinterProfileSelectionDialogViewModel> saveCommand,
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler,
             OctoPrintClient instance,
             IDialogCoordinator dialogCoordinator
@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Task.Run(async() => await InitOctoPrintAsync(instance));
+            Task.Run(async () => await InitOctoPrintAsync(instance));
         }
         #endregion
 
@@ -165,7 +165,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Printer = printer.Id;
             }
         }
-        
+
         public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction());
         async Task LoadPrinterListAction()
         {

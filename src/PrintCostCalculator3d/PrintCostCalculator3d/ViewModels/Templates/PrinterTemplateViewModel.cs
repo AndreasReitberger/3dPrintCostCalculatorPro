@@ -126,7 +126,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
-                    if(maintenanceRecord != null) 
+                    if (maintenanceRecord != null)
                     {
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
@@ -185,7 +185,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             }
         }
 
-        public ICommand DuplicatePrinterCommand => new RelayCommand(async(p) => await DuplicatePrinterAction(p));
+        public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
         async Task DuplicatePrinterAction(object p)
         {
             try

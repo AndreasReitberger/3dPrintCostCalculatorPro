@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
     public partial class DashboardStlViewerView : UserControl
     {
         #region ViewModel
-        readonly DashboardStlViewerViewModel _viewModel; 
+        readonly DashboardStlViewerViewModel _viewModel;
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         public DashboardTabContentType TabContentType { get; set; }
         #endregion
@@ -32,7 +32,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
             TabContentType = Name;
             DataContext = _viewModel = new DashboardStlViewerViewModel(DialogCoordinator.Instance, Name);
 
-            WeakReferenceMessenger.Default.Register<DashboardStlViewerView, NotificationMessage >(this, static (r, m) => r.NotificationMessageReceived(m));
+            WeakReferenceMessenger.Default.Register<DashboardStlViewerView, NotificationMessage>(this, static (r, m) => r.NotificationMessageReceived(m));
         }
 
         #region Messages

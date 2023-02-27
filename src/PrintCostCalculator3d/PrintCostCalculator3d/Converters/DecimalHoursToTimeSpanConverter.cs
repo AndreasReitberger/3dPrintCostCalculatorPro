@@ -17,7 +17,7 @@ namespace PrintCostCalculator3d.Converters
             {
                 TimeSpan ts = TimeSpan.FromHours(System.Convert.ToDouble(value));
                 // remove ms for displaying
-                ts  = ts.Subtract(new TimeSpan(0, 0, 0, 0, ts.Milliseconds));
+                ts = ts.Subtract(new TimeSpan(0, 0, 0, 0, ts.Milliseconds));
                 return ts;
             }
             catch (Exception)

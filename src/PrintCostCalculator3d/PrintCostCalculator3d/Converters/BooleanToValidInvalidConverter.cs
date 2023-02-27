@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return value is bool valid && valid ? 
+            return value is bool valid && valid ?
                 PrintCostCalculator3d.Resources.Localization.Strings.Valid : PrintCostCalculator3d.Resources.Localization.Strings.Invalid;
         }
 

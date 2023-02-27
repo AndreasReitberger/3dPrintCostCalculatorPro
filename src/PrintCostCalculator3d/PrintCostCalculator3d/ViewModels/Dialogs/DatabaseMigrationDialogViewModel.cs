@@ -112,8 +112,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public DatabaseMigrationDialogViewModel(
-            Action<DatabaseMigrationDialogViewModel> saveCommand, 
-            Action<DatabaseMigrationDialogViewModel> cancelHandler, 
+            Action<DatabaseMigrationDialogViewModel> saveCommand,
+            Action<DatabaseMigrationDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
             )
         {

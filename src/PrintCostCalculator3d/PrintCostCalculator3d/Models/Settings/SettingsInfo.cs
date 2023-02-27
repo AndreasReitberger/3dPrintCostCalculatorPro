@@ -2447,7 +2447,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 SettingsChanged = true;
             }
         }
-        
+
         #endregion
 
         #endregion

@@ -97,7 +97,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _testfile;
             set
             {
-                if(_testfile == value) return;
+                if (_testfile == value) return;
                 _testfile = value;
                 OnPropertyChanged();
             }
@@ -118,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
         public int Port
         {
@@ -330,10 +330,10 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 
-        public ICommand SendTestFileCommand => new RelayCommand(async(p) => await SendTestFileAction());
+        public ICommand SendTestFileCommand => new RelayCommand(async (p) => await SendTestFileAction());
         async Task SendTestFileAction()
-        {           
-            if(string.IsNullOrEmpty(Testfile))
+        {
+            if (string.IsNullOrEmpty(Testfile))
             {
                 await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogGcodeFileSentSuccessfullyHeadline,
@@ -343,17 +343,17 @@ namespace PrintCostCalculator3d.ViewModels
             }
             InitRepetierServerPro();
             var res = await RepetierServerPro.SendGcodeAsync(PrinterSlug, Testfile);
-            if ( res == RepetierErrorCodes.SUCCESS)
+            if (res == RepetierErrorCodes.SUCCESS)
             {
-                await _dialogCoordinator.ShowMessageAsync(this, 
-                    Strings.DialogGcodeFileSentSuccessfullyHeadline, 
+                await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogGcodeFileSentSuccessfullyHeadline,
                     string.Format(Strings.DialogGcodeFileSentSuccessfullyFormatedContent, Testfile)
                     , MessageDialogStyle.Affirmative);
             }
             else
             {
-                await _dialogCoordinator.ShowMessageAsync(this, 
-                    Strings.DialogGcodeFileSentFailedHeadline, 
+                await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogGcodeFileSentFailedHeadline,
                     string.Format(Strings.DialogGcodeFileSentFailedFormatedContent, Testfile)
                     , MessageDialogStyle.Affirmative);
             }
@@ -367,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels
                 PrinterSlug = printer.Slug;
             }
         }
-        
+
         public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction(p));
         async Task LoadPrinterListAction(object p)
         {
@@ -383,7 +383,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         SelectedPrinter = Printers[0];
                         PrinterSlug = SelectedPrinter.Slug;
-                    }                   
+                    }
                 }
                 else
                 {
@@ -687,7 +687,8 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierServerPro newServer = InstanceConverter.GetServerFromInstance(instance, server);
                 if (newServer.IsReady)
                 {
-                    _ = Task.Run(async () => {
+                    _ = Task.Run(async () =>
+                    {
                         await server.CheckOnlineAsync();
                         OnPropertyChanged(nameof(server));
                     });

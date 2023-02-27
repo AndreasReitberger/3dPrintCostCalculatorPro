@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _isStartup = true;
         public bool IsStartup
         {
@@ -55,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _hasServers = false;
         public bool HasServers
         {
@@ -69,7 +69,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         int _pingCounter = 0;
         public int pingCounter
         {
@@ -145,7 +145,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
                 }
                 _octoPrintServers = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
         #endregion
@@ -259,7 +259,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }, async instance =>
                 {
-                   await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , Servers
                 , _dialogCoordinator
@@ -336,7 +336,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async(p) => await GoProAction());
+        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
         async Task GoProAction()
         {
             try
@@ -418,7 +418,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

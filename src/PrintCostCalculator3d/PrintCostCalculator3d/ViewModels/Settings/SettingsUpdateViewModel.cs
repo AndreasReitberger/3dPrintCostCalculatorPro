@@ -94,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Constructor, LoadSettings
         public SettingsUpdateViewModel(IDialogCoordinator dialogCoordinator)
         {
-            _dialogCoordinator = dialogCoordinator; 
+            _dialogCoordinator = dialogCoordinator;
         }
         #endregion
 

@@ -155,8 +155,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Methods
         public void HasCredentialInfoChanged()
         {
-            CredentialInfoChanged = (_credentialInfo.Name != Name) 
-                || (_credentialInfo.Username != Username) 
+            CredentialInfoChanged = (_credentialInfo.Name != Name)
+                || (_credentialInfo.Username != Username)
                 || (SecureStringHelper.ConvertToString(_credentialInfo.Password) != SecureStringHelper.ConvertToString(Password)
                 );
         }

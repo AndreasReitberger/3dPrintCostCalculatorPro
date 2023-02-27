@@ -46,7 +46,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_id == value) return;
                 _id = value;
-                OnPropertyChanged();           
+                OnPropertyChanged();
             }
         }
 
@@ -68,9 +68,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _calcType;
             set
             {
-                if (_calcType == value) return;              
+                if (_calcType == value) return;
                 _calcType = value;
-                OnPropertyChanged();  
+                OnPropertyChanged();
             }
         }
 
@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_type == value) return;
                 _type = value;
-                OnPropertyChanged();                
+                OnPropertyChanged();
             }
         }
 
@@ -101,7 +101,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         double _amount = 0;
         public double Amount
         {
-            get => _amount; 
+            get => _amount;
             set
             {
                 if (_amount == value) return;
@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_duration == value) return;
                 _duration = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
@@ -180,8 +180,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public NewWorkstepDialogViewModel(
-            Action<NewWorkstepDialogViewModel> saveCommand, 
-            Action<NewWorkstepDialogViewModel> cancelHandler, 
+            Action<NewWorkstepDialogViewModel> saveCommand,
+            Action<NewWorkstepDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Workstep workstep = null
             )

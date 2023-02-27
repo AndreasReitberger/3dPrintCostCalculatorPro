@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Models.Exporter
     {
         #region Properties
         public Guid Id { get; set; }
-        public bool IsDefault { get;set; }
+        public bool IsDefault { get; set; }
         public string Name { get; set; }
         public ExporterTarget ExporterTarget { get; set; }
         public string TemplatePath { get; set; }
@@ -29,7 +29,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Overrides
         public override string ToString()
         {
-            return string.Format("{0}{1}", this.Name, this.IsDefault ?  string.Format(" [{0}]", Strings.Default) : string.Empty);
+            return string.Format("{0}{1}", this.Name, this.IsDefault ? string.Format(" [{0}]", Strings.Default) : string.Empty);
         }
         #endregion
     }
@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         [LocalizedDescription("List", typeof(Strings))]
         List,
     }
-    
+
     public class ExporterAttribute
     {
         #region Properties
@@ -190,7 +190,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         CalculationMaterial,
         [LocalizedDescription("CalculationPrintTime", typeof(Strings))]
         CalculationPrintTime,
-        
+
         [LocalizedDescription("CompanyName", typeof(Strings))]
         CompanyName,
         [LocalizedDescription("UstId", typeof(Strings))]
@@ -210,7 +210,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         [LocalizedDescription("CustomerCountry", typeof(Strings))]
         CustomerCountry,
         [LocalizedDescription("OfferId", typeof(Strings))]
-        OfferId, 
+        OfferId,
         /**/
     }
     #endregion

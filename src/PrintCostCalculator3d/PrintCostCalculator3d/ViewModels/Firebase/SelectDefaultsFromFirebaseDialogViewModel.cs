@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region Constructors
         public SelectDefaultsFromFirebaseDialogViewModel(
-            Action<SelectDefaultsFromFirebaseDialogViewModel> saveCommand, Action<SelectDefaultsFromFirebaseDialogViewModel> cancelHandler, 
+            Action<SelectDefaultsFromFirebaseDialogViewModel> saveCommand, Action<SelectDefaultsFromFirebaseDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));

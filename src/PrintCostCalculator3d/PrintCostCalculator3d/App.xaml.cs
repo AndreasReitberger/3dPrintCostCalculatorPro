@@ -111,7 +111,7 @@ namespace PrintCostCalculator3d
                                 "3dPrintCostCalculator2",
                                 GlobalStaticConfiguration.Database_FolderName,
                                 $"{GlobalStaticConfiguration.Database_DataStorageFile}.{GlobalStaticConfiguration.Database_FileExtension}");
-                            if (File.Exists(oldPath)) 
+                            if (File.Exists(oldPath))
                             {
                                 string target = SettingsManager.GetDefaultSettingsRootLocation();
 
@@ -271,9 +271,9 @@ namespace PrintCostCalculator3d
             if (LicenseManager.LicensesChanged)
                 LicenseManager.SaveToDatabase();
         }
-#endregion
+        #endregion
 
-#region Overrides
+        #region Overrides
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -285,6 +285,6 @@ namespace PrintCostCalculator3d
             e.Cancel = true;
             Shutdown();
         }
-#endregion
+        #endregion
     }
 }

@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Converters
             System.Collections.IList items = (System.Collections.IList)value;
             //var collection = items.Cast<ListBoxItem>();
             int limit = System.Convert.ToInt32(parameter);
-           
+
             return (items.Count >= limit);
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

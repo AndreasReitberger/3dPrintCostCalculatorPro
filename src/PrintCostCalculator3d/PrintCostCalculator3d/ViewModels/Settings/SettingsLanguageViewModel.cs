@@ -180,7 +180,7 @@ namespace PrintCostCalculator3d.ViewModels
             Search = string.Empty;
         }
 
-        public ICommand OpenWebsiteCommand => new RelayCommand(async(p) => await OpenWebsiteAction(p));
+        public ICommand OpenWebsiteCommand => new RelayCommand(async (p) => await OpenWebsiteAction(p));
 
         async Task OpenWebsiteAction(object url)
         {

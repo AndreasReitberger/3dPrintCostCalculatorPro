@@ -26,7 +26,7 @@ namespace PrintCostCalculator3d.Validators
                 else
                     return ValidationResult.ValidResult;
             }
-            else if(!CheckIfFileExists)
+            else if (!CheckIfFileExists)
             {
                 if (!string.IsNullOrEmpty(FileExtension))
                     return ext == FileExtension ? ValidationResult.ValidResult : new ValidationResult(false, Resources.Localization.Strings.FIlePathIsInvalid);
@@ -38,7 +38,7 @@ namespace PrintCostCalculator3d.Validators
                 return new ValidationResult(false, Resources.Localization.Strings.FIlePathIsInvalid);
             }
 
-            
+
         }
     }
 }

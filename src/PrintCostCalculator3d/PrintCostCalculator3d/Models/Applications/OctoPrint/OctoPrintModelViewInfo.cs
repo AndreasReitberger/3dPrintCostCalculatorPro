@@ -33,7 +33,8 @@ namespace PrintCostCalculator3d.Models.Applications
 
         #region Constructor
         public OctoPrintFileLocationOld() { }
-        public OctoPrintFileLocationOld(PackIconMaterial icon) {
+        public OctoPrintFileLocationOld(PackIconMaterial icon)
+        {
             Icon = new Canvas();
             Icon.Children.Add(icon);
         }

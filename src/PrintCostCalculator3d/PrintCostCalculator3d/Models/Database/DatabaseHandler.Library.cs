@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Models.Database
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Manufacturer>(recursive: true)
                 ;
-            
+
         }
 
         public async Task<Manufacturer> GetManufacturerWithChildrenAsync(Guid id)
@@ -46,7 +46,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(manufacturer, recursive: true)
                 ;
         }
-        
+
         public async Task SetManufacturersWithChildrenAsync(List<Manufacturer> manufacturers, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync.InsertAllWithChildrenAsync(manufacturers);
         }
-        
+
         public async Task<int> DeleteManufacturerAsync(Manufacturer manufacturer)
         {
             return await DatabaseAsync.DeleteAsync<Manufacturer>(manufacturer?.Id);
@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.Models.Database
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Supplier>(recursive: true)
                 ;
-            
+
         }
 
         public async Task<Supplier> GetSupplierWithChildrenAsync(Guid id)
@@ -94,7 +94,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(supplier, recursive: true)
                 ;
         }
-        
+
         public async Task SetSuppliersWithChildrenAsync(List<Supplier> suppliers, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -102,7 +102,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync.InsertAllWithChildrenAsync(suppliers);
         }
-        
+
         public async Task<int> DeleteSupplierAsync(Supplier supplier)
         {
             return await DatabaseAsync.DeleteAsync<Supplier>(supplier?.Id);
@@ -125,9 +125,9 @@ namespace PrintCostCalculator3d.Models.Database
             /**/
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Material3dType>(recursive: true);
-            
+
         }
-        
+
         public List<Material3dType> GetMaterialTypes()
         {
             return Database?.Table<Material3dType>().ToList();
@@ -153,7 +153,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(materialType, recursive: true)
                 ;
         }
-        
+
         public int? SetMaterialType(Material3dType materialType)
         {
             Material3dType item = GetMaterialType(materialType.Id);
@@ -217,14 +217,14 @@ namespace PrintCostCalculator3d.Models.Database
                 .GetWithChildrenAsync<Material3d>(id, recursive: true)
                 ;
         }
-        
+
         public async Task SetMaterialWithChildrenAsync(Material3d material)
         {
             await DatabaseAsync
                 .InsertOrReplaceWithChildrenAsync(material, recursive: true)
                 ;
         }
-        
+
         public async Task SetMaterialsWithChildrenAsync(List<Material3d> materials, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync.InsertAllWithChildrenAsync(materials);
         }
-        
+
         public async Task<int> DeleteMaterialAsync(Material3d material)
         {
             return await DatabaseAsync.DeleteAsync<Material3d>(material?.Id);
@@ -283,14 +283,14 @@ namespace PrintCostCalculator3d.Models.Database
             else
                 await DatabaseAsync.InsertAllWithChildrenAsync(printers);
         }
-        
+
         public async Task SetPrinterWithChildrenAsync(Printer3d printer)
         {
             await DatabaseAsync
                 .InsertOrReplaceWithChildrenAsync(printer, recursive: true)
                 ;
         }
-        
+
         public async Task<int> DeletePrinterAsync(Printer3d printer)
         {
             return await DatabaseAsync.DeleteAsync<Printer3d>(printer?.Id);
@@ -362,7 +362,7 @@ namespace PrintCostCalculator3d.Models.Database
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Customer3d>(recursive: true)
                 ;
-            
+
             //return Customers;
         }
         public async Task RerfreshCustomersAsync()
@@ -406,7 +406,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int[]> DeleteCustomersAsync(List<Customer3d> customers)
         {
             Stack<int> results = new();
-            for(int i = 0; i < customers?.Count; i++)
+            for (int i = 0; i < customers?.Count; i++)
             {
                 results.Push(await DatabaseAsync.DeleteAsync<Customer3d>(customers[i]?.Id));
             }
@@ -421,7 +421,7 @@ namespace PrintCostCalculator3d.Models.Database
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Address>(recursive: true)
                 ;
-            
+
         }
 
         public async Task<Address> GetAddressWithChildrenAsync(Guid id)
@@ -454,7 +454,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int[]> DeleteAddressesAsync(List<Address> addresses)
         {
             Stack<int> results = new();
-            for(int i = 0; i < addresses?.Count; i++)
+            for (int i = 0; i < addresses?.Count; i++)
             {
                 int rowId = await DatabaseAsync.DeleteAsync<Address>(addresses[i]?.Id);
                 results.Push(rowId);
@@ -477,10 +477,10 @@ namespace PrintCostCalculator3d.Models.Database
                 ;
             // Workaround, because the foreign keys from the printer / materials are not loaded somehow...
             /**/
-            for(int i = 0; i < calculations?.Count; i++)
+            for (int i = 0; i < calculations?.Count; i++)
             {
                 Calculation3d calculation = calculations[i];
-                for(int j = 0; j < calculation.Printers?.Count; j++)
+                for (int j = 0; j < calculation.Printers?.Count; j++)
                 {
                     Printer3d printer = calculation.Printers[j];
                     calculation.Printers[j] = await GetPrinterWithChildrenAsync(printer.Id);
@@ -571,7 +571,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int[]> DeleteCalculationsAsync(List<Calculation3d> calculations, bool updateList = true)
         {
             Stack<int> results = new();
-            for(int i = 0; i < calculations?.Count; i++)
+            for (int i = 0; i < calculations?.Count; i++)
             {
                 int rowId = await DatabaseAsync.DeleteAsync<Calculation3d>(calculations[i]?.Id);
                 results.Push(rowId);
@@ -634,7 +634,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int[]> DeleteCalculationProfilesAsync(List<Calculation3dProfile> profiles)
         {
             Stack<int> results = new();
-            for(int i = 0; i < profiles?.Count; i++)
+            for (int i = 0; i < profiles?.Count; i++)
             {
                 int rowId = await DatabaseAsync.DeleteAsync<Calculation3dProfile>(profiles[i]?.Id);
                 results.Push(rowId);
@@ -673,7 +673,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .InsertOrReplaceWithChildrenAsync(workstep, recursive: true)
                 ;
         }
-        
+
         public async Task SetMWorkstepsWithChildrenAsync(List<Workstep> worksteps, bool replaceExisting = true)
         {
             if (replaceExisting)
@@ -723,7 +723,7 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         #endregion
-        
+
         #region Workstep Categories
         public async Task<List<WorkstepCategory>> GetWorkstepCategoriesWithChildrenAsync()
         {

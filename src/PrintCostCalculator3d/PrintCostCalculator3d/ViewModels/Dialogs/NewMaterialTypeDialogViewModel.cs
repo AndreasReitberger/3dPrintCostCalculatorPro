@@ -32,17 +32,17 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         Guid _id = Guid.NewGuid();
         public Guid Id
         {
             get => _id;
             set
             {
-                if (_id == value) return; 
+                if (_id == value) return;
                 _id = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -55,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_material == value) return;
                 _material = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -65,9 +65,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _polymer;
             set
             {
-                if (_polymer == value) return; 
+                if (_polymer == value) return;
                 _polymer = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 

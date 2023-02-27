@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_type == value) return;
                 _type = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -69,7 +69,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_materialFamily == value) return;
                 _materialFamily = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -117,10 +117,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _model;
             set
             {
-                if (_model == value) return;        
+                if (_model == value) return;
                 _model = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -132,7 +132,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_powerConsumption == value) return;
                 _powerConsumption = value;
-                OnPropertyChanged();           
+                OnPropertyChanged();
             }
         }
 
@@ -153,9 +153,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _linkShop;
             set
             {
-                if (_linkShop == value) return;       
+                if (_linkShop == value) return;
                 _linkShop = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -224,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _useFixedMachineHourRating = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -405,7 +405,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         #endregion
-        
+
         #region PrinterTypes
         ObservableCollection<Printer3dType> _printerTypes = new(
             Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
@@ -474,7 +474,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Constructor, LoadSettings
-        
+
         public NewPrinterDialogViewModel(
             Action<NewPrinterDialogViewModel> saveCommand,
             Action<NewPrinterDialogViewModel> cancelHandler,
@@ -490,7 +490,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             IsEdit = printer != null;
-            try 
+            try
             {
                 Task.Run(async () => await OnDialogVisibleAsync());
                 LoadItem(printer ?? new Printer3d());
@@ -537,12 +537,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 MachineHourRate = printer.HourlyMachineRate.FixMachineHourRate;
             MachineHourRateCalculation = printer.HourlyMachineRate;
             Attributes = new ObservableCollection<Printer3dAttribute>(printer.Attributes);
-            
+
             Width = printer.Width;
             Depth = printer.Depth;
             Height = printer.Height;
-            
-            if(printer.SlicerConfig != null)
+
+            if (printer.SlicerConfig != null)
             {
                 AMax_xy = printer.SlicerConfig.AMax_xy;
                 AMax_z = printer.SlicerConfig.AMax_z;
@@ -586,7 +586,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             if (AttributeName == null)
                                 AttributeName = DefaultAttributes?.FirstOrDefault();
-                            
+
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewPrinterDialogViewModel));
                         }
@@ -669,9 +669,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                CustomDialog _dialog = new() 
-                { 
-                    Title = Strings.AssignMHR 
+                CustomDialog _dialog = new()
+                {
+                    Title = Strings.AssignMHR
                 };
                 SelectHourlyMachineRateDialogViewModel assignMHRViewModel = new(async instance =>
                 {
@@ -705,7 +705,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 NewManufacturerViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    
+
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
@@ -719,11 +719,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 _dialogCoordinator
                 );
 
-            _dialog.Content = new NewManufacturerDialog()
-            {
-                DataContext = newViewModel
-            };
-            await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                _dialog.Content = new NewManufacturerDialog()
+                {
+                    DataContext = newViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -836,7 +836,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     // Make sure that the manufacturer is available
                     Manufacturer manufacturer = Manufacturers
                         .FirstOrDefault(item => item.Id == instance.SelectedManufacturer.Id);
-                    if(manufacturer == null)
+                    if (manufacturer == null)
                     {
                         await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
                         await LoadManufacturersAction();

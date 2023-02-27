@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        int _maxLogoWidth =  250;
+        int _maxLogoWidth = 250;
         public int MaxLogoWidth
         {
             get => _maxLogoWidth;
@@ -443,7 +443,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
         #endregion
-        
+
         #endregion
     }
 

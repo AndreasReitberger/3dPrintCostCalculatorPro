@@ -16,7 +16,7 @@ namespace PrintCostCalculator3d.Converters
         {
             try
             {
-                DateTime dt = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc); 
+                DateTime dt = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
                 dt = dt.AddSeconds(System.Convert.ToInt64(value)).ToLocalTime();
 
                 return dt;
@@ -43,6 +43,6 @@ namespace PrintCostCalculator3d.Converters
             {
                 return 0;
             }
-}
+        }
     }
 }

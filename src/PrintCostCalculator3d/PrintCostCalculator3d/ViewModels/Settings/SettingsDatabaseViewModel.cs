@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        string _databasePathData  = "";
+        string _databasePathData = "";
         public string DatabasePathData
         {
             get => _databasePathData;
@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        string _databasePathSettings  = "";
+        string _databasePathSettings = "";
         public string DatabasePathSettings
         {
             get => _databasePathSettings;
@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _storeDataInDatabase;
         public bool StoreDataInDatabase
         {
@@ -290,7 +290,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DatabaseKind kind = DatabaseKind.Data;
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     kind = target == "data" ? DatabaseKind.Data : DatabaseKind.Settings;
                 }
@@ -302,7 +302,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ChangeDatabaseCommand => new RelayCommand(async(p) => await ChangeDatabaseAction(p));
+        public ICommand ChangeDatabaseCommand => new RelayCommand(async (p) => await ChangeDatabaseAction(p));
 
         // Check if a file(name) is a settings file
         static bool FilesContainsDatabaseFiles(IEnumerable<string> files)
@@ -331,7 +331,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DatabaseKind kind = DatabaseKind.Data;
-                if(parameter is string d)
+                if (parameter is string d)
                 {
                     kind = d == "data" ? DatabaseKind.Data : DatabaseKind.Settings;
                 }
@@ -432,7 +432,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     switch (target)
                     {
@@ -453,7 +453,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ResetDatabaseCommand => new RelayCommand(async(p) => await ResetDatabaseAction(p));
+        public ICommand ResetDatabaseCommand => new RelayCommand(async (p) => await ResetDatabaseAction(p));
         public async Task ResetDatabaseAction(object parameter)
         {
             try
@@ -517,7 +517,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async(p) => await BackupRestoreDatabaseAction(p));
+        public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
         public async Task BackupRestoreDatabaseAction(object parameter)
         {
             try

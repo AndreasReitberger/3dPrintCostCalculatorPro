@@ -196,7 +196,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Sync
 
-        public ICommand SyncCustomersCommand => new RelayCommand(async(p) => await SyncCustomersAction(p), p => SyncCustomersCommand_CanExecute());
+        public ICommand SyncCustomersCommand => new RelayCommand(async (p) => await SyncCustomersAction(p), p => SyncCustomersCommand_CanExecute());
         bool SyncCustomersCommand_CanExecute()
         {
             return EnableLexOfficeSync && !string.IsNullOrEmpty(LexOfficeToken) && !IsSyncing && !IsBusy;
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     IsBusy = true;
                     Progress<int> progress = new(percent => OnProgressUpdateAction(percent));
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels
                     switch (target)
                     {
                         case "lexoffice":
-                            await Task.Run(async() =>
+                            await Task.Run(async () =>
                             {
                                 try
                                 {
@@ -254,20 +254,20 @@ namespace PrintCostCalculator3d.ViewModels
                                     int count = parsedCustomers?.Count ?? 0;
                                     //DispatchManager.UpdateUIThreadSave(() => { IsSyncing = true; });
                                     int lastProgress = -1;
-                                    for(int i = 0; i < count; i++)
+                                    for (int i = 0; i < count; i++)
                                     {
                                         Customer3d customer = parsedCustomers[i];
                                         await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
 
                                         double currentProgress = i / (double)count * 100f;
                                         int roundedProgress = Convert.ToInt32(currentProgress);
-                                        if(roundedProgress > lastProgress)
+                                        if (roundedProgress > lastProgress)
                                         {
                                             lastProgress = roundedProgress;
                                             report.Report(lastProgress);
                                         }
                                     }
-                                    await DispatchManager.UpdateUIThreadSaveAsync(async() =>
+                                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                                     {
                                         await _dialogCoordinator.ShowMessageAsync(this,
                                             Strings.DialogSyncCompletedHeadline,
@@ -278,10 +278,10 @@ namespace PrintCostCalculator3d.ViewModels
                                             {
                                                 AffirmativeButtonText = Strings.OK,
                                             });
-                                    
+
                                     });
                                 }
-                                catch(Exception exc)
+                                catch (Exception exc)
                                 {
                                     logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                                 }
@@ -292,14 +292,14 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             IsBusy = false;
         }
 
-        public ICommand GetAccessTokenCommand => new RelayCommand(async(p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
+        public ICommand GetAccessTokenCommand => new RelayCommand(async (p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
         bool GetAccessTokenCommand_CanExecute()
         {
             return EnableLexOfficeSync && !IsSyncing && !IsBusy;
@@ -308,7 +308,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     // https://app.lexoffice.de/settings/#/public-api
                     //IsBusy = true;
@@ -322,19 +322,19 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             //IsBusy = false;
         }
 
-        public ICommand AddAccessTokenCommand => new RelayCommand(async(p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
+        public ICommand AddAccessTokenCommand => new RelayCommand(async (p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
         async Task AddAccessTokenAction(object parameter)
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     // https://app.lexoffice.de/settings/#/public-api
                     //IsBusy = true;
@@ -353,7 +353,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     InitialPassword = LexOfficeToken,
                                 });
 
-                            if(input != null)
+                            if (input != null)
                             {
                                 LexOfficeToken = input.Password;
                             }
@@ -363,19 +363,19 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             //IsBusy = false;
         }
 
-        public ICommand CreateNewAccountCommand => new RelayCommand(async(p) => await CreateNewAccountAction(p));
+        public ICommand CreateNewAccountCommand => new RelayCommand(async (p) => await CreateNewAccountAction(p));
         async Task CreateNewAccountAction(object parameter)
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
                     string uri = string.Empty;
                     uri = target switch
@@ -388,9 +388,9 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
                     }
-                }   
+                }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }

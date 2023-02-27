@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_supplement == value) return;
                 _supplement = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -66,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (_street == value) return;
                 _street = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -111,9 +111,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor, LoadSettings
         public NewAddressDialogViewModel(
-            Action<NewAddressDialogViewModel> saveCommand, 
-            Action<NewAddressDialogViewModel> cancelHandler, 
-            IDialogCoordinator dialogCoordinator, 
+            Action<NewAddressDialogViewModel> saveCommand,
+            Action<NewAddressDialogViewModel> cancelHandler,
+            IDialogCoordinator dialogCoordinator,
             Address address = null
             )
         {
@@ -129,10 +129,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             IsEdit = address != null;
-            try 
+            try
             {
                 Id = address?.Id ?? Guid.NewGuid();
-                if(IsEdit)
+                if (IsEdit)
                 {
                     LoadItem(address);
                 }

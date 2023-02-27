@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 if (_customers == value) return;
                 _customers = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -208,7 +208,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? new();                       
+                        Customers = new ObservableCollection<Customer3d>(customers) ?? new();
                         CreateViewInfos();
                     });
                 });
@@ -241,7 +241,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     logger.Info(string.Format(Strings.EventAddedItemFormated, customer?.Name));
 
                     // Refresh list
-                    await Task.Run(async() => await LoadCustomersAction());
+                    await Task.Run(async () => await LoadCustomersAction());
 
                 }, instance =>
                 {
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         AffirmativeButtonText = Strings.Export,
                         NegativeButtonText = Strings.Cancel,
                     });
-                if(result == MessageDialogResult.Affirmative)
+                if (result == MessageDialogResult.Affirmative)
                 {
                     string path = FileManager.SaveFile(StaticStrings.FilterExcelFile);
                     if (!string.IsNullOrEmpty(path))
@@ -389,7 +389,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 if (parameter is Customer3d customer)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogDeleteHeadline, 
+                        Strings.DialogDeleteHeadline,
                         string.Format(Strings.DialogDeleteSelectionFormatedContent, customer),
                         MessageDialogStyle.AffirmativeAndNegative
                         );

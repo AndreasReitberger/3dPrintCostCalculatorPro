@@ -186,7 +186,7 @@
         Company_Address,
         Company_City,
         Company_ZipCode,
-        Company_Country,    
+        Company_Country,
         Company_Phone,
         Company_VatId,
         Company_Logo,

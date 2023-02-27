@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d
         public static double OctoPrint_WidthCollapsed => 40;
         public static double OctoPrint_DefaultWidthExpanded => 450;
         public static double OctoPrint_MaxWidthExpanded => 550;
-        
+
         public static double OctoPrint_Panel_WidthCollapsed => 40;
         public static double OctoPrint_Panel_DefaultWidthExpanded => 250;
         public static double OctoPrint_Panel_MaxWidthExpanded => 550;
@@ -112,31 +112,31 @@ namespace PrintCostCalculator3d
         public static string Firebase_AuthKey = "VYtufjvl7JrSJB9wKO9NZ3R5AzA3Kf5fiXXODreq";
 
         // Helix
-#region Helix
+        #region Helix
 
         public static bool Helix_RotateArountMouseDownPoint = true;
         public static bool Helix_ShowCameraInfo = false;
         public static EffectsManager DefaulftEffectManager = new DefaultEffectsManager();
 
-#endregion
+        #endregion
 
-#region NewUpdater
+        #region NewUpdater
         public static bool Update_UseNewUpdater = false;
-#endregion
+        #endregion
 
-#region Customers
+        #region Customers
 
-#region LexOffice
+        #region LexOffice
         public static string LexOffice_RefUri = "https://tidd.ly/3GyiDmT";
-#endregion
+        #endregion
 
-#region SevDesk
+        #region SevDesk
         public static string SevDesk_RefUri = "https://tidd.ly/3nJe3KH";
-#endregion
+        #endregion
 
-#endregion
+        #endregion
 
-#region Database
+        #region Database
         public static string Database_FolderName = "Database";
         public static string Database_FileExtension = "db";
 
@@ -147,9 +147,9 @@ namespace PrintCostCalculator3d
         public static string Database_SettingsStorageFile = "Settings";
 
         public static string Database_SettingsPresetsFile = "Presets";
-#endregion
+        #endregion
 
-#region Defaults
+        #region Defaults
         public static string DefaultLanguageCode = "en-US";
         public static string DefaultCurrencySymbol = "$";
 
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d
             // Misc 
             new Material3dType(Guid.Parse("349e42d7-b475-4862-a3ba-76c7dd1a1be6"), Material3dFamily.Misc, "MISC"),
         };
-        
+
         public static List<string> MaterialAttributes = new()
         {
             // Filaments
@@ -228,28 +228,28 @@ namespace PrintCostCalculator3d
 
         public static List<Manufacturer> DefaultManufacturers = new()
         {
-            new Manufacturer() 
+            new Manufacturer()
             {
                 Id = Guid.Parse("7a6cf9b5-d45f-4a85-93f9-501ba27c1063"),
                 Name = "Prusa Research",
                 Website = "http://www.prusa3d.com/#a_aid=AndreasReitberger",
                 CountryCode = "CZ"
             },
-            new Manufacturer() 
+            new Manufacturer()
             {
                 Id = Guid.Parse("ce7f0e1d-ff6e-450a-9191-91c4758f2084"),
                 Name = "Anycubic",
                 Website = "https://www.anycubic.com/",
                 CountryCode = "CN"
             },
-            new Manufacturer() 
+            new Manufacturer()
             {
                 Id = Guid.Parse("c235af99-3b16-470a-b2cf-16e0a8c9c88d"),
                 Name = "Snapmaker",
                 Website = "https://snapmaker.com/",
                 CountryCode = "CN"
             },
-            new Manufacturer() 
+            new Manufacturer()
             {
                 Id = Guid.Parse("1661b6d7-88b0-41fd-8295-54103c4df102"),
                 Name = "Elegoo",
@@ -292,7 +292,7 @@ namespace PrintCostCalculator3d
                 CountryCode = "DE"
             },
             new Manufacturer()
-            { 
+            {
                 Id = Guid.Parse("304a2d9c-5bd7-4018-9b3d-ecdcb2ba0130"),
                 Name = "Zortrax",
                 Website = "https://zortrax.com/",
@@ -373,6 +373,6 @@ namespace PrintCostCalculator3d
                 }
             }
         };
-#endregion
+        #endregion
     }
 }

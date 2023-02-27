@@ -47,7 +47,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, value);
                 }
                 _slicers = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -64,7 +64,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
             }
         }
-        
+
 
         SlicerViewInfo _selectedSlicerView;
         public SlicerViewInfo SelectedSlicerView
@@ -118,10 +118,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_SlicerCommandViews == value) return;
-                
+
                 _SlicerCommandViews = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -131,9 +131,9 @@ namespace PrintCostCalculator3d.ViewModels
             get => _selectedSlicerCommandView;
             set
             {
-                if (_selectedSlicerCommandView == value) return;                
+                if (_selectedSlicerCommandView == value) return;
                 _selectedSlicerCommandView = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -201,14 +201,14 @@ namespace PrintCostCalculator3d.ViewModels
 
                             string[] patterns = _searchSlicerCommand.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                             if (patterns.Length == 1 || patterns.Length == 0)
-                                return scmd.Name.ToLower().Contains(_searchSlicerCommand.ToLower());                           
+                                return scmd.Name.ToLower().Contains(_searchSlicerCommand.ToLower());
                             else
                             {
-                                return (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Name.ToLower().Contains)) || 
+                                return (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Name.ToLower().Contains)) ||
                                        (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Slicer.SlicerName.ToString().ToLower().Contains));
                             }
                         }
-                        catch(Exception)
+                        catch (Exception)
                         { return false; }
                     };
                     OnPropertyChanged();
@@ -266,7 +266,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
                             Slicers.CollectionChanged += Slicers_CollectionChanged;
                             CreateSlicerViewInfos();
-                            
+
                             SlicerCommands = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
                             SlicerCommands.CollectionChanged += SlicerCommands_CollectionChanged;
                             CreateSlicerCommandViewInfos();
@@ -306,7 +306,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        
+
                         if (files.Count() > 0)
                         {
                             foreach (string file in files)
@@ -374,7 +374,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand AddNewSlicerCommand
         {
-            get { return new RelayCommand(async(p) => await AddNewSlicerAction()); }
+            get { return new RelayCommand(async (p) => await AddNewSlicerAction()); }
         }
         async Task AddNewSlicerAction()
         {
@@ -414,7 +414,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand AddNewSlicerChildWindowCommand
         {
-            get { return new RelayCommand(async(p) => await AddNewSlicerChildWindowAction()); }
+            get { return new RelayCommand(async (p) => await AddNewSlicerChildWindowAction()); }
         }
         async Task AddNewSlicerChildWindowAction()
         {
@@ -463,7 +463,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand DeleteSlicerCommand
         {
-            get => new RelayCommand(async(p) => await DeleteSlicerAction(p));
+            get => new RelayCommand(async (p) => await DeleteSlicerAction(p));
         }
         async Task DeleteSlicerAction(object p)
         {
@@ -491,7 +491,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand DeleteSlicersCommand
         {
-            get => new RelayCommand(async(p) => await DeleteSlicersAction(p));
+            get => new RelayCommand(async (p) => await DeleteSlicersAction(p));
         }
         async Task DeleteSlicersAction(object items)
         {
@@ -524,7 +524,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand DeleteSelectedSlicersCommand
         {
-            get => new RelayCommand(async(p) => await DeleteSelectedSlicersAction());
+            get => new RelayCommand(async (p) => await DeleteSelectedSlicersAction());
         }
         async Task DeleteSelectedSlicersAction()
         {
@@ -555,7 +555,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand EditSelectedSlicerCommand
         {
-            get => new RelayCommand(async(p) => await EditSelectedSlicerAction());
+            get => new RelayCommand(async (p) => await EditSelectedSlicerAction());
         }
         async Task EditSelectedSlicerAction()
         {
@@ -599,7 +599,7 @@ namespace PrintCostCalculator3d.ViewModels
         // Edit Action from Template
         public ICommand EditSlicerCommand
         {
-            get => new RelayCommand(async(p) => await EditSlicerAction(p));
+            get => new RelayCommand(async (p) => await EditSlicerAction(p));
         }
         async Task EditSlicerAction(object slicer)
         {
@@ -642,7 +642,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public ICommand RunSlicerFromTemplateCommand
         {
             get => new RelayCommand((p) => RunSlicerFromTemplateAction(p));
@@ -664,7 +664,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         public ICommand DeleteSlicerFromTemplateCommand
         {
-            get => new RelayCommand(async(p) => await DeleteSlicerFromTemplateAction(p));
+            get => new RelayCommand(async (p) => await DeleteSlicerFromTemplateAction(p));
         }
         async Task DeleteSlicerFromTemplateAction(object obj)
         {
@@ -867,7 +867,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand EditSelectedSlicerCommandCommand
         {
-            get => new RelayCommand(async(p) => await EditSelectedSlicerCommandAction());
+            get => new RelayCommand(async (p) => await EditSelectedSlicerCommandAction());
         }
         async Task EditSelectedSlicerCommandAction()
         {
@@ -911,7 +911,7 @@ namespace PrintCostCalculator3d.ViewModels
         // Edit Action from Template
         public ICommand EditSlicerCommandCommand
         {
-            get => new RelayCommand(async(p) => await EditSlicerCommandAction(p));
+            get => new RelayCommand(async (p) => await EditSlicerCommandAction(p));
         }
         async Task EditSlicerCommandAction(object slicerCommand)
         {
@@ -957,7 +957,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand DeleteSlicerCommandFromTemplateCommand
         {
-            get => new RelayCommand(async(p) => await DeleteSlicerCommandFromTemplateAction(p));
+            get => new RelayCommand(async (p) => await DeleteSlicerCommandFromTemplateAction(p));
         }
         async Task DeleteSlicerCommandFromTemplateAction(object obj)
         {
@@ -1007,7 +1007,7 @@ namespace PrintCostCalculator3d.ViewModels
                 SlicerViews.GroupDescriptions.Add(new PropertyGroupDescription(nameof(SlicerViewManager.Group)));
             });
         }
-        
+
         void CreateSlicerCommandViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>

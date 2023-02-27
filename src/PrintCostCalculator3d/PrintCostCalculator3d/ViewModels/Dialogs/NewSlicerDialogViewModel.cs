@@ -58,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _slicerName;
             set
             {
-                if(_slicerName != value)
+                if (_slicerName != value)
                 {
                     _slicerName = value;
                     OnPropertyChanged();
@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _slicergroup;
             set
             {
-                if(_slicergroup != value)
+                if (_slicergroup != value)
                 {
                     _slicergroup = value;
                     OnPropertyChanged();
@@ -86,7 +86,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _slicerPath;
             set
             {
-                if(_slicerPath != value)
+                if (_slicerPath != value)
                 {
                     _slicerPath = value;
                     OnPropertyChanged();
@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             get => _downloadUri;
             set
             {
-                if(_downloadUri != value)
+                if (_downloadUri != value)
                 {
                     _downloadUri = value;
                     OnPropertyChanged();
@@ -153,14 +153,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, value);
                 }
                 _slicers = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
 
         }
         #endregion
 
         #region Constructor
-       
+
         public NewSlicerDialogViewModel(
             Action<NewSlicerDialogViewModel> saveCommand,
             Action<NewSlicerDialogViewModel> cancelHandler,
@@ -195,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public NewSlicerDialogViewModel(
             Action<NewSlicerDialogViewModel> saveCommand,
             Action<NewSlicerDialogViewModel> cancelHandler,
@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand BrowseSlicerAppCommand => new RelayCommand(async(p) => await BrowseSlicerAppAction());
+        public ICommand BrowseSlicerAppCommand => new RelayCommand(async (p) => await BrowseSlicerAppAction());
         async Task BrowseSlicerAppAction()
         {
             try
@@ -300,7 +300,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     file = Path.GetFileName(SlicerPath);
                 }
                 string path = FileManager.BrowseFile(Strings.FilterApplicationFile, root, file);
-                if(!string.IsNullOrEmpty(path))
+                if (!string.IsNullOrEmpty(path))
                 {
                     string ext = Path.GetExtension(path);
                     if (ext == ".exe")
@@ -345,7 +345,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
 
         }
-        
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

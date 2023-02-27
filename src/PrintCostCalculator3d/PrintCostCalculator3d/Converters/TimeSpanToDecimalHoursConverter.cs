@@ -26,7 +26,7 @@ namespace PrintCostCalculator3d.Converters
                 TimeSpan ts = TimeSpan.FromHours(System.Convert.ToDouble(value));
                 return ts;
             }
-            catch(Exception)
+            catch (Exception)
             {
                 return TimeSpan.Zero;
             }

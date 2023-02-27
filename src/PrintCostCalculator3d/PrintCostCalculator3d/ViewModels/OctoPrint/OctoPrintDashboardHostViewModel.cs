@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _isStartup = true;
         public bool IsStartup
         {
@@ -115,7 +115,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         bool _isConnecting = false;
         public bool IsConnecting
         {
@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_servers == value) return;
                 _servers = value;
-                OnPropertyChanged();             
+                OnPropertyChanged();
             }
         }
 
@@ -197,7 +197,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _showConnectionInfos = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -211,7 +211,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _showCurrentConnectionInfos = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -222,12 +222,12 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_saveConnectionSettings == value) return;
-                if(!IsLoading)
+                if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, value);
                 }
                 _saveConnectionSettings = value;
-                OnPropertyChanged();           
+                OnPropertyChanged();
             }
         }
 
@@ -238,12 +238,12 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_autoconnectOnStartup == value) return;
-                if(!IsLoading)
+                if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, value);
                 }
                 _autoconnectOnStartup = value;
-                OnPropertyChanged();              
+                OnPropertyChanged();
             }
         }
 
@@ -255,7 +255,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_isConnectingPrinter == value) return;
                 _isConnectingPrinter = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -269,7 +269,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _updateInterval = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -280,10 +280,10 @@ namespace PrintCostCalculator3d.ViewModels
             set
             {
                 if (_versionInfo == value) return;
-                
+
                 _versionInfo = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -311,7 +311,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (_connectionSettings == value) return;
                 _connectionSettings = value;
-                OnPropertyChanged();               
+                OnPropertyChanged();
             }
         }
 
@@ -339,7 +339,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _selectedSerialPort = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -353,7 +353,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _printerProfiles = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -367,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _selectedPrinterProfile = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -395,7 +395,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _selectedBaudrate = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -502,7 +502,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 _dispatcherTimer.Tick += DispatcherTimer_Tick;
                 _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, UpdateInterval);
-  
+
                 InterTabClient = new DragablzInterTabClient(ApplicationName.OctoPrintDashboard);
                 InitTabs();
             }
@@ -545,7 +545,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     ConnectionSettings = await Instance.GetConnectionSettingsAsync();
                     ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
-                    if(ConnectionState != OctoPrintConnectionStates.Connecting)
+                    if (ConnectionState != OctoPrintConnectionStates.Connecting)
                     {
                         IsConnectingPrinter = false;
                         _dispatcherTimer.Stop();
@@ -558,7 +558,7 @@ namespace PrintCostCalculator3d.ViewModels
                         else if (ConnectionState == OctoPrintConnectionStates.Operational)
                         {
 
-                        }                        
+                        }
                     }
                 }
             }
@@ -585,8 +585,8 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (ExpandProfileView)
                 {
-                    ProfileWidth = Math.Abs(_tempProfileWidth - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) < GlobalStaticConfiguration.FloatPointFix ? 
-                        new GridLength(GlobalStaticConfiguration.OctoPrint_DefaultWidthExpanded) : 
+                    ProfileWidth = Math.Abs(_tempProfileWidth - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) < GlobalStaticConfiguration.FloatPointFix ?
+                        new GridLength(GlobalStaticConfiguration.OctoPrint_DefaultWidthExpanded) :
                         new GridLength(_tempProfileWidth);
                 }
                 else
@@ -696,7 +696,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
-                            
+
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
 
@@ -708,7 +708,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                             AutoconnectOnStartup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, true);
                             SaveConnectionSettings = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, true);
-  
+
                             UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
 
                             IsLoading = false;
@@ -741,7 +741,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator); 
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
             {
@@ -1006,7 +1006,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
             }
         }
-        
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

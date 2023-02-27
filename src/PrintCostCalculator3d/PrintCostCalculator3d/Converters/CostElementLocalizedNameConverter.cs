@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Converters
             if ((string.IsNullOrEmpty(str)))
                 return "No valid string passed!";
 
-            switch(str.ToLower().Trim())
+            switch (str.ToLower().Trim())
             {
                 case "margin":
                     return Strings.Margin;

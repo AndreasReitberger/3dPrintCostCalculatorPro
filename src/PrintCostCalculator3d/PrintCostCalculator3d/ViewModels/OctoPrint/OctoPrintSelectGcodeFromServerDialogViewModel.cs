@@ -285,11 +285,11 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = dialogCoordinator;
 
             try
-            {             
+            {
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-                Task.Run(async() => await OnViewVisibleAsync());
+                Task.Run(async () => await OnViewVisibleAsync());
             }
             catch (Exception exc)
             {

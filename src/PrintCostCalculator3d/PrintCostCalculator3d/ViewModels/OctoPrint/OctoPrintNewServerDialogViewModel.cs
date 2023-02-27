@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Constructor
 
         public OctoPrintNewServerDialogViewModel(
-            Action<OctoPrintNewServerDialogViewModel> saveCommand, 
+            Action<OctoPrintNewServerDialogViewModel> saveCommand,
             Action<OctoPrintNewServerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             OctoPrintClient server = null

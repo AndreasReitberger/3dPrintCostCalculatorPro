@@ -254,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             this.Gcode = file;
-            if(Gcode != null)
+            if (Gcode != null)
             {
                 ReadFile(Gcode.FilePath);
             }
@@ -302,7 +302,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         public void OnClose()
         {
-            
+
         }
         #endregion
 

@@ -35,7 +35,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         Guid _id = Guid.NewGuid();
         public Guid Id
         {
@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 }
             }
         }
-        
+
         ExporterTarget _target;
         public ExporterTarget Target
         {
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Constructor
-        public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler, 
+        public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler,
             ExporterTemplate template = null)
         {
 
@@ -242,7 +242,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler, 
+        public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator, ExporterTemplate template = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -281,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand NewExporterSettingCommand => new RelayCommand(async(p) => await NewExporterSettingAction());
+        public ICommand NewExporterSettingCommand => new RelayCommand(async (p) => await NewExporterSettingAction());
         async Task NewExporterSettingAction()
         {
             try
@@ -319,7 +319,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand EditExporterSettingCommand => new RelayCommand(async(p) => await EditExporterSettingAction());
+        public ICommand EditExporterSettingCommand => new RelayCommand(async (p) => await EditExporterSettingAction());
         async Task EditExporterSettingAction()
         {
             try
@@ -363,7 +363,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand DeleteExporterSettingsCommand => new RelayCommand(async(p) => await DeleteExporterSettingsAction());
+        public ICommand DeleteExporterSettingsCommand => new RelayCommand(async (p) => await DeleteExporterSettingsAction());
         async Task DeleteExporterSettingsAction()
         {
             try

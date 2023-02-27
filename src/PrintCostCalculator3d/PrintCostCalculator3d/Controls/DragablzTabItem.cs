@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Controls
         public DragablzTabItem(string header, UserControl view)
         {
             Header = header;
-            View = view;         
+            View = view;
         }
 
         public DragablzTabItem(string header, UserControl view, int id)

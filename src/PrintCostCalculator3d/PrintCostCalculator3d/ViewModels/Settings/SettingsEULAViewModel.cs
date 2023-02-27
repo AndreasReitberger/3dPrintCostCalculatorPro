@@ -29,7 +29,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _eula_Agreed;
             set
             {
-                if(_eula_Agreed == value) return;
+                if (_eula_Agreed == value) return;
                 if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_Agreed, value);
@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d.ViewModels
             get => _eula_DateOfAgreement;
             set
             {
-                if(_eula_DateOfAgreement == value) return;
+                if (_eula_DateOfAgreement == value) return;
                 if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_DateOfAgreement, value);
@@ -65,7 +65,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         #endregion
 
         #region Constructor, Load Settings
@@ -87,7 +87,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath)
                     );
             }
-            catch(Exception)
+            catch (Exception)
             {
                 EULAContent = "";
             }
@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels
                 string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath);
                 _ = Process.Start(path);
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }

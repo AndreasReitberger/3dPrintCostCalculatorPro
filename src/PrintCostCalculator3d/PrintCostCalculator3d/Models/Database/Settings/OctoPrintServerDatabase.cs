@@ -6,7 +6,7 @@ namespace AndreasReitberger
     public partial class OctoPrintServerDatabase
     {
         #region Id
-        [ PrimaryKey]
+        [PrimaryKey]
         public Guid Id { get; set; }
         #endregion
 

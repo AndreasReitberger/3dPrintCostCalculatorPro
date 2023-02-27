@@ -66,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _order = value;
                 OnPropertyChanged();
-               
+
             }
         }
 
@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 _percentage = value;
                 OnPropertyChanged();
-                
+
             }
         }
 
@@ -120,7 +120,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor
 
-        public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand, 
+        public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand,
             Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition addition = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));

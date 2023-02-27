@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 
 namespace PrintCostCalculator3d.Utilities
-{    
+{
     [SuppressMessage("ReSharper", "InconsistentNaming")]
     internal class SingleInstance
     {

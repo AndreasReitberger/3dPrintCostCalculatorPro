@@ -90,7 +90,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         string _name = "";
         public string Name
         {
@@ -103,7 +103,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
-        
+
         double _aMax_xy = 1000;
         public double AMax_xy
         {
@@ -265,7 +265,7 @@ namespace PrintCostCalculator3d.ViewModels
                     AMax_eRetract = config.AMax_eRetract;
                 }
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
@@ -277,7 +277,7 @@ namespace PrintCostCalculator3d.ViewModels
             _ = PrinterConfigs.Remove(PrinterConfig);
             PrinterConfig = PrinterConfigs.Count > 0 ? PrinterConfigs[0] : null;
         }
-        
+
         public ICommand AddCommand => new RelayCommand((p) => AddAction(), p => AddCommand_CanExecute());
         bool AddCommand_CanExecute()
         {

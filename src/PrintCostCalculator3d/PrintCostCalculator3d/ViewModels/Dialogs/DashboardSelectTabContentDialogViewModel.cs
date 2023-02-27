@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_tabContent == value) return;
                 _tabContent = value;
                 OnPropertyChanged();
-                
+
             }
         }
         #endregion
