@@ -14,9 +14,8 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using System.Management;
 using System.Net;
-using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
@@ -401,7 +400,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             $"Started to add new license to the applicaiton."
                             );
 #endif
-                        LicenseInfo lic = Licenses?.FirstOrDefault(l => l.ID == license.ID);
+                        LicenseInfo? lic = Licenses?.FirstOrDefault(l => l?.ID == license?.ID);
                         if (lic != null)
                         {
 
@@ -409,14 +408,14 @@ namespace PrintCostCalculator3d.Models.Settings
                         }
                         else
                         {
-                            Licenses.Add(license);
+                            Licenses?.Add(license);
                         }
                         SaveToDatabase();
 #if DEBUG
                         logger.InfoFormat(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
-                            $"License added successfully to the applicaiton."
+                            $"License added successfully to the application."
                             );
 #else
                         logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
@@ -711,26 +710,14 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Verify / Check
-        public bool VerifyLicenseFormat(string PurchaseCode)
-        {
-            return PurchaseCode.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
-        }
-
+        public bool VerifyLicenseFormat(string PurchaseCode) => PurchaseCode?.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
+        
         public async Task<Tuple<bool, string>> StatusLicenseEnvatoAsync(LicenseInfo license)
         {
-            /*
-            UriBuilder builder = new(GlobalStaticConfiguration.AuthorSalesEnpointUri);
-            WebClient syncClient = new();
-            syncClient.Headers.Add("Authorization", $"Bearer {GlobalStaticConfiguration.AccessToken}");
-            syncClient.Headers.Add("User-Agent", "A software tool to calculate prices for 3D Prints.");
-
-            ServicePointManager.Expect100Continue = true;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-            */
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.AuthorSalesEnpointUri);
-                string command = QueryString(builder, SecureStringHelper.ConvertToString(license.License), true);
+                string command = string.Empty; // QueryString(builder, SecureStringHelper.ConvertToString(license.License), true);
 #if DEBUG
                 logger.InfoFormat(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
@@ -738,8 +725,11 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"Query license state from Envato: uri = '{builder.Uri}', command = '{command}'."
                     );
 #endif
-
-                string jsonResult = await BaseEnvatoRestApiCallAsync(command, Method.Get, new(10000));
+                Dictionary<string, string> parameters = new()
+                {
+                    {"code", SecureStringHelper.ConvertToString(license.License) },
+                };
+                string jsonResult = await BaseEnvatoRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
 #if DEBUG
                 logger.InfoFormat(
@@ -748,20 +738,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"JSON result received from Envato verification: json = '{jsonResult}'."
                     );
 #endif
-
                 VerifyPurchaseCodeRespone result = JsonConvert.DeserializeObject<VerifyPurchaseCodeRespone>(jsonResult);
-
-                //GET DATA FROM PURCHASE CODE
-                /*
-                string data = QueryString(builder, SecureStringHelper.ConvertToString(License.License));
-                string responseStream = syncClient.DownloadString(data);
-
-                DataContractJsonSerializer js = new(typeof(VerifyPurchaseCodeRespone));
-                MemoryStream ms = new(Encoding.ASCII.GetBytes(responseStream));
-
-                VerifyPurchaseCodeRespone ar = (VerifyPurchaseCodeRespone)js.ReadObject(ms);
-                */
-
 #if DEBUG
                 logger.InfoFormat(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
@@ -769,7 +746,6 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"Verification result received from Envato: => {result}"
                     );
 #endif
-
                 //CHECK IF TE ITEM ID IS THE SAME AS SET FOR THIS TOOL
                 if (result?.Item?.Id == GlobalStaticConfiguration.ItemId)
                 {
@@ -922,12 +898,12 @@ namespace PrintCostCalculator3d.Models.Settings
                 }
                 if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205" || ar[0].ErrorCode == "s215"))
                 {
-                    return new(true, ar[0].ErrorMessage);
+                    return new(true, $"{ar[0].ErrorCode}|{ar[0].ErrorMessage}");
                 }
                 else
                 {
                     //could not activate the license.
-                    return new(false, ar[0].ErrorMessage);
+                    return new(false, $"{ar[0].ErrorCode}|{ar[0].ErrorMessage}");
                 }
             }
             catch (Exception exc)
@@ -1022,12 +998,12 @@ namespace PrintCostCalculator3d.Models.Settings
                 else
                 {
                     //could not activate the license.
-                    return new("", "Error while getting the version");
+                    return new(ar[0].Status, "Error while getting the version");
                 }
             }
             catch (Exception ex)
             {
-                return new("", ex.Message);
+                return new(ar[0].Status, ex.Message);
             }
 
         }
@@ -1048,12 +1024,12 @@ namespace PrintCostCalculator3d.Models.Settings
                 else
                 {
                     //could not activate the license.
-                    return new("", "Error while getting the version");
+                    return new(ar[0].Status, "Error while getting the version");
                 }
             }
             catch (Exception ex)
             {
-                return new("", ex.Message);
+                return new(ar[0].Status, ex.Message);
             }
 
         }
@@ -1087,7 +1063,12 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Private
-        async Task<string> BaseRestApiCallAsync(string command, Method method = Method.Get, CancellationTokenSource cts = default)
+        async Task<string> BaseRestApiCallAsync(
+            string command,
+            Method method = Method.Get,
+            Dictionary<string, string> parameters = null,
+            CancellationTokenSource cts = default
+            )
         {
             string result = string.Empty;
             if (cts == default)
@@ -1095,8 +1076,16 @@ namespace PrintCostCalculator3d.Models.Settings
                 cts = new(10000);
             }
 
-            RestRequest request = new(command, method);
-            request.RequestFormat = DataFormat.Json;
+            RestRequest request = new(command, method)
+            {
+                RequestFormat = DataFormat.Json
+            };
+            if (parameters?.Count > 0)
+            {
+                foreach (var pair in parameters) {
+                    request.AddQueryParameter(pair.Key, pair.Value);
+                }
+            }
 
             Uri fullUri = restClient.BuildUri(request);
             RestResponse respone = await restClient.ExecuteAsync(request, cts.Token).ConfigureAwait(false);
@@ -1107,7 +1096,11 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        async Task<string> BaseEnvatoRestApiCallAsync(string command, Method method = Method.Get, CancellationTokenSource cts = default)
+        async Task<string> BaseEnvatoRestApiCallAsync(
+            string command,
+            Method method = Method.Get,
+            Dictionary<string, string> parameters = null,
+            CancellationTokenSource cts = default)
         {
             string result = string.Empty;
             if (cts == default)
@@ -1115,17 +1108,22 @@ namespace PrintCostCalculator3d.Models.Settings
                 cts = new(10000);
             }
 
-            RestRequest request = new(command, method);
-            request.RequestFormat = RestSharp.DataFormat.Json;
-
+            RestRequest request = new(command, method)
+            {
+                RequestFormat = DataFormat.Json
+            };
             ServicePointManager.Expect100Continue = true;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 
             request.AddHeader("Authorization", $"Bearer {GlobalStaticConfiguration.AccessToken}");
-            //request.AddHeader("User-Agent", "A software tool to calculate prices for 3D Prints.");
-
+            if (parameters?.Count > 0)
+            {
+                foreach (var pair in parameters)
+                {
+                    request.AddQueryParameter(pair.Key, pair.Value);
+                }
+            }
             Uri fullUri = restClientEnvato.BuildUri(request);
-
             RestResponse respone = await restClientEnvato.ExecuteAsync(request, cts.Token).ConfigureAwait(false);
             if (respone.StatusCode == HttpStatusCode.OK && respone.ResponseStatus == ResponseStatus.Completed)
             {
@@ -1134,7 +1132,8 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        static string QueryStringWooCommerceSl(UriBuilder builder, WooCommerceSoftwareLicenseAction action, LicenseInfo lic = null, string version = "", bool exludeBaseUri = false)
+        [Obsolete("Use QueryParameters from RestSharp instead")]
+        internal static string QueryStringWooCommerceSl(UriBuilder builder, WooCommerceSoftwareLicenseAction action, LicenseInfo lic = null, string version = "", bool exludeBaseUri = false)
         {
             var query = HttpUtility.ParseQueryString(builder.Query);
             query["woo_sl_action"] = action.Value;
@@ -1152,7 +1151,8 @@ namespace PrintCostCalculator3d.Models.Settings
             else
                 return builder.ToString();
         }
-        static string QueryString(UriBuilder builder, string PurchaseCode, bool exludeBaseUri = false)
+        [Obsolete("Use QueryParameters from RestSharp instead")]
+        internal static string QueryString(UriBuilder builder, string PurchaseCode, bool exludeBaseUri = false)
         {
             //build the query string.
             NameValueCollection query = HttpUtility.ParseQueryString(builder.Query);
@@ -1164,12 +1164,13 @@ namespace PrintCostCalculator3d.Models.Settings
             else
                 return builder.ToString();
         }
+        
         async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
-                string command = QueryStringWooCommerceSl(builder, action, license, "", true);
+                string command = string.Empty; //QueryStringWooCommerceSl(builder, action, license, "", true);
 
 #if DEBUG
                 logger.InfoFormat(
@@ -1178,8 +1179,15 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"WooCommerce: Query action = '{action.Value}', uri = '{builder.Uri}', command = '{command}' ."
                     );
 #endif
-
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, new(10000));
+                Dictionary<string, string> parameters = new() {
+                    { "woo_sl_action", action.Value },
+                    { "product_unique_id", GlobalStaticConfiguration.LicenseProductName },
+                    { "licence_key", SecureStringHelper.ConvertToString(license.License) },
+                };  
+                if(action != WooCommerceSoftwareLicenseAction.DeleteKey) {
+                    parameters.Add("domain", license.ID.ToString());
+                }
+                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
 #if DEBUG
                 logger.InfoFormat(
@@ -1191,17 +1199,6 @@ namespace PrintCostCalculator3d.Models.Settings
 
                 ActivationResponseWooSl[] result = JsonConvert.DeserializeObject<ActivationResponseWooSl[]>(jsonResult);
                 return result;
-                /*
-                WebClient syncClient = new();
-                ServicePointManager.Expect100Continue = true;
-                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                string query;
-            
-                string responseStream = syncClient.DownloadString(query = QueryStringWooCommerceSl(builder, action, lic));
-                using MemoryStream ms = new(Encoding.Unicode.GetBytes(responseStream));
-                DataContractJsonSerializer js = new(typeof(ActivationResponseWooSl[]));
-                return (ActivationResponseWooSl[])js.ReadObject(ms);
-                */
             }
             catch (Exception exc)
             {
@@ -1217,6 +1214,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return null;
             }
         }
+        
         /// <summary>
         /// Codes the version woo sl.
         /// </summary>
@@ -1224,27 +1222,26 @@ namespace PrintCostCalculator3d.Models.Settings
         /// <returns></returns>
         async Task<CodeVersionResponseWooSl[]> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license = null)
         {
-            /*
-            UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
-            WebClient syncClient = new();
-            ServicePointManager.Expect100Continue = true;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-            */
             try
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
-                string command = QueryStringWooCommerceSl(builder, action, license, "", true);
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, new(10000));
-                //CodeVersionResponseWooSl resultTest = JsonConvert.DeserializeObject<CodeVersionResponseWooSl>(jsonResult);
+                string command = string.Empty; // QueryStringWooCommerceSl(builder, action, license, "", true);
+                Dictionary<string, string> parameters = new() {
+                    { "woo_sl_action", action.Value },
+                    { "product_unique_id", GlobalStaticConfiguration.LicenseProductName },
+                };
+                if (license?.License != null)
+                {
+                    parameters.Add(
+                    "licence_key", SecureStringHelper.ConvertToString(license.License));
+                    if (action != WooCommerceSoftwareLicenseAction.DeleteKey)
+                    {
+                        parameters.Add("domain", license.ID.ToString());
+                    }
+                }
+                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
                 CodeVersionResponseWooSl[] result = JsonConvert.DeserializeObject<CodeVersionResponseWooSl[]>(jsonResult);
                 return result;
-                /*
-                string query;
-                string responseStream = syncClient.DownloadString(query = QueryStringWooCommerceSl(builder, action, lic));
-                using MemoryStream ms = new(Encoding.Unicode.GetBytes(responseStream));
-                DataContractJsonSerializer js = new(typeof(CodeVersionResponseWooSl[]));
-                return (CodeVersionResponseWooSl[])js.ReadObject(ms);
-                */
             }
             catch (Exception exc)
             {
@@ -1256,9 +1253,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public Guid GetCurrentGUID()
         {
             Guid uuid = Guid.NewGuid();
-            string? AssemblyID = Assembly.GetEntryAssembly()?.GetCustomAttribute<GuidAttribute>()?.Value;
-            _ = Guid.TryParse(AssemblyID, out uuid);
-            /*
+
             ManagementClass mc = new("Win32_ComputerSystemProduct");
             ManagementObjectCollection moc = mc.GetInstances();
 
@@ -1266,9 +1261,9 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 uuid = Guid.Parse(mo.Properties["UUID"].Value.ToString());
                 break;
-            }*/
-            return uuid;
+            }
 
+            return uuid;
         }
 
         public async Task<bool> IsLicenseValidAsync(LicenseInfo License)
@@ -1290,6 +1285,14 @@ namespace PrintCostCalculator3d.Models.Settings
                     else
                     {
                         Tuple<bool, string> result = await StatusLicenseWooSlAsync(License);
+                        /*
+                        if(result?.Item2?.Split('|')?.FirstOrDefault() == "e204")
+                        {
+                            // If it is a multi-license, check first if a activation is still free.
+                            result = await ActivateLicenseWooSlAsync(License);
+                            result = await StatusLicenseWooSlAsync(License);
+                        }
+                        */
                         License.IsLicenseActive = result.Item1;
                         logger.Info(string.Format(Strings.EventLicenseCheckMessageFormated, result.Item2));
                         License.LastLicenseCheck = DateTime.Now;
@@ -1316,6 +1319,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
-        #endregion
+#endregion
     }
 }

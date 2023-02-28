@@ -331,7 +331,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 LicenseInfo licenseInfo = new()
                 {
-                    ID = instance.Id,
+                    ID = Guid.NewGuid(), // instance.Id,
                     License = instance.License,
                     IsLicenseActive = false,
                 };
