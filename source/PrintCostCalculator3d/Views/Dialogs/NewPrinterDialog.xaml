@@ -530,6 +530,8 @@
                     <DockPanel
                         IsEnabled="{Binding IsLicenseValid}"
                         >
+
+                        <!-- Input for fix machine hour rate 
                         <DockPanel
                             DockPanel.Dock="Top"
                             >
@@ -576,8 +578,6 @@
                             </CheckBox>
 
                         </DockPanel>
-
-                        <!-- Input for fix machine hour rate -->
                         <DockPanel
                             DockPanel.Dock="Top"
                             Visibility="{Binding UseFixedMachineHourRating, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
@@ -615,11 +615,11 @@
                                 </mah:NumericUpDown.Value>
                             </mah:NumericUpDown>
                         </DockPanel>
+                        -->
 
                         <!-- Selection button for machine rate calculation -->
                         <DockPanel
                             DockPanel.Dock="Top"
-                            Visibility="{Binding UseFixedMachineHourRating, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
                             >
                             <Button 
                                 Margin="5" 

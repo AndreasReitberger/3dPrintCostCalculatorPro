@@ -195,29 +195,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public double CalculateVolume
-        {
-            get => Math.Round(Width * Depth * Height, 2);
-        }
-
-        /*
-        BuildVolume _volume = new(1,1,1);
-        public BuildVolume BuildVolume
-        {
-            get => _volume;
-            set
-            {
-                if (_volume == value) return;
-                _volume = value;
-                OnPropertyChanged();
-            }
-        }
-        */
-
+        public double CalculateVolume => Math.Round(Width * Depth * Height, 2);
+        
         bool _useFixedMachineHourRating = false;
+        [Obsolete("Fixed hourly machine rates will be removed")]
         public bool UseFixedMachineHourRating
         {
             get => _useFixedMachineHourRating;
+            /*
             set
             {
                 if (_useFixedMachineHourRating == value) return;
@@ -226,6 +211,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
 
             }
+            */
         }
 
         double _machineHourRate = 0;
@@ -532,8 +518,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Model = printer.Model;
             PowerConsumption = printer.PowerConsumption;
             LinkToReorder = printer.Uri;
-            UseFixedMachineHourRating = printer.UseFixedMachineHourRating;
-            if (UseFixedMachineHourRating && printer.HourlyMachineRate != null)
+            //UseFixedMachineHourRating = printer.UseFixedMachineHourRating;
+            if (printer.HourlyMachineRate != null)
                 MachineHourRate = printer.HourlyMachineRate.FixMachineHourRate;
             MachineHourRateCalculation = printer.HourlyMachineRate;
             Attributes = new ObservableCollection<Printer3dAttribute>(printer.Attributes);

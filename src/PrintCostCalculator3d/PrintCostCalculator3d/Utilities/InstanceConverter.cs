@@ -143,7 +143,11 @@ namespace PrintCostCalculator3d.Utilities
                 temp.Model = instance.Model;
                 temp.UseFixedMachineHourRating = instance.UseFixedMachineHourRating;
                 temp.HourlyMachineRate = temp.UseFixedMachineHourRating
-                    ? new HourlyMachineRate() { FixMachineHourRate = instance.MachineHourRate }
+                    ? new HourlyMachineRate() 
+                    {
+                        PrinterId = instance.Id,
+                        FixMachineHourRate = instance.MachineHourRate,
+                    }
                     : instance.MachineHourRateCalculation;
                 temp.Width = instance.Width;
                 temp.Depth = instance.Depth;

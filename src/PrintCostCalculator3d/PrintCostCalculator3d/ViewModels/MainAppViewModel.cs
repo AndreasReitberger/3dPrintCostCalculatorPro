@@ -909,6 +909,17 @@ namespace PrintCostCalculator3d.ViewModels
                     info.LastLicenseCheck = DateTime.Now;
                     return info;
                 }
+#if NET7_0_OR_GREATER && DEBUG
+                else
+                {
+                    info = new()
+                    {
+                        LastLicenseCheck = DateTime.Now,
+                        License = SecureStringHelper.ConvertToSecureString("DEMO"),
+                        IsLicenseActive = true,
+                    };
+                }
+#endif
             }
             catch (Exception exc)
             {
