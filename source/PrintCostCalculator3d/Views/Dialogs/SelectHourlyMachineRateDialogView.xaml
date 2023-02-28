@@ -107,7 +107,7 @@
                         </CustomControls:MultiSelectListBox.Template>
                         <CustomControls:MultiSelectListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <WrapPanel />
+                                <VirtualizingStackPanel />
                             </ItemsPanelTemplate>
                         </CustomControls:MultiSelectListBox.ItemsPanel>
                     </CustomControls:MultiSelectListBox>

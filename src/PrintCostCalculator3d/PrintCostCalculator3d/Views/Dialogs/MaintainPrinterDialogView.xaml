@@ -183,8 +183,11 @@
             </TabItem>
             
             <!-- Spareparts -->
+            <!-- Not Ready yet -->
             <TabItem 
-                Header="{x:Static localization:Strings.Spareparts}">
+                Header="{x:Static localization:Strings.Spareparts}"
+                Visibility="Collapsed"
+                >
                 <Grid
                     MinHeight="400"
                     >
