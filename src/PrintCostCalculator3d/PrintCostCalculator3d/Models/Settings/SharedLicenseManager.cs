@@ -711,7 +711,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Verify / Check
         public bool VerifyLicenseFormat(string PurchaseCode) => PurchaseCode?.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
-        
+
         public async Task<Tuple<bool, string>> StatusLicenseEnvatoAsync(LicenseInfo license)
         {
             try
@@ -1082,7 +1082,8 @@ namespace PrintCostCalculator3d.Models.Settings
             };
             if (parameters?.Count > 0)
             {
-                foreach (var pair in parameters) {
+                foreach (var pair in parameters)
+                {
                     request.AddQueryParameter(pair.Key, pair.Value);
                 }
             }
@@ -1164,7 +1165,7 @@ namespace PrintCostCalculator3d.Models.Settings
             else
                 return builder.ToString();
         }
-        
+
         async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
             try
@@ -1183,8 +1184,9 @@ namespace PrintCostCalculator3d.Models.Settings
                     { "woo_sl_action", action.Value },
                     { "product_unique_id", GlobalStaticConfiguration.LicenseProductName },
                     { "licence_key", SecureStringHelper.ConvertToString(license.License) },
-                };  
-                if(action != WooCommerceSoftwareLicenseAction.DeleteKey) {
+                };
+                if (action != WooCommerceSoftwareLicenseAction.DeleteKey)
+                {
                     parameters.Add("domain", license.ID.ToString());
                 }
                 string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
@@ -1214,7 +1216,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return null;
             }
         }
-        
+
         /// <summary>
         /// Codes the version woo sl.
         /// </summary>
@@ -1319,6 +1321,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
-#endregion
+        #endregion
     }
 }

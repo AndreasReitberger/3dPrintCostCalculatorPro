@@ -681,7 +681,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         string GetMainViewTitle() => $"{(ConfigurationManager.Current.IsAdmin ? "[{Strings.Administrator}] " : "")}{(IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName)}";
-        
+
         void InitializePrintServers()
         {
             OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
@@ -792,15 +792,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 #if MEF
-#region Interface
+        #region Interface
         public void Show()
         {
             ViewCore.Show();
         }
-#endregion
+        #endregion
 #endif
 
-#region Checkups
+        #region Checkups
         async Task CheckLicenseAsync()
         {
             try
@@ -974,9 +974,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             //IsCheckingLicenseInfo = false;
         }
-#endregion
+        #endregion
 
-#region Update check
+        #region Update check
 
         async Task CheckForUpdatesAsync()
         {
@@ -1031,9 +1031,9 @@ namespace PrintCostCalculator3d.ViewModels
             logger.InfoFormat(Strings.EventUpdateAvailableToVersionFormated, e.Version);
         }
 
-#endregion
+        #endregion
 
-#region Config check
+        #region Config check
         async Task CheckForNewConfig()
         {
             try
@@ -1065,9 +1065,9 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-#endregion
+        #endregion
 
-#region Applications
+        #region Applications
         void LoadApplicationList()
         {
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
@@ -1274,9 +1274,9 @@ namespace PrintCostCalculator3d.ViewModels
             // Scroll into view
             MainWindow.ListViewApplication.ScrollIntoView(SelectedApplication);
         }
-#endregion
+        #endregion
 
-#region Settings
+        #region Settings
         void OpenSettings()
         {
             // Save current language code
@@ -1376,19 +1376,19 @@ namespace PrintCostCalculator3d.ViewModels
             LoadApplicationList();
             ChangeApplicationView(SelectedApplication.Name, true);
         }
-#endregion
+        #endregion
 
-#endregion
+        #endregion
 
-#region Commands
+        #region Commands
 
 #if MEF
-#region MEF
+        #region MEF
         public ICommand LoadPluginCommand { get; set; }
 
         public ICommand UnloadPluginCommand { get; set; }
 
-#endregion
+        #endregion
 #endif
 
         public ICommand ViewNewUpdateCommand => new RelayCommand(ViewNewUpdateAction);
@@ -1616,6 +1616,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-#endregion
+        #endregion
     }
 }
