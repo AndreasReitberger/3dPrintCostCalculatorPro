@@ -3355,9 +3355,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (NozzleWearFactorPerPrintJob > 0 && NozzleReplacementCosts > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new();
-                            additionalInfo.Add(new("replacementcosts", NozzleReplacementCosts));
-                            additionalInfo.Add(new("wearfactor", NozzleWearFactorPerPrintJob));
+                            additionalInfo = new() {
+                                new("replacementcosts", NozzleReplacementCosts),
+                                new("wearfactor", NozzleWearFactorPerPrintJob)
+                            };
 
                             //List<CalculationProcedureParameter> paramters = new List<CalculationProcedureParameter>();
                             parameters = new List<CalculationProcedureParameter>
