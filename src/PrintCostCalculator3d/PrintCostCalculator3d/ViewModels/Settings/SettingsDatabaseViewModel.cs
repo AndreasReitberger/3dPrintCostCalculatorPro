@@ -294,7 +294,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     kind = target == "data" ? DatabaseKind.Data : DatabaseKind.Settings;
                 }
-                Process.Start("explorer.exe", DatabaseHandler.GetDatabaseLocation(kind));
+                FileManager.OpenFileOrParentFolder(DatabaseHandler.GetDatabaseLocation(kind), openFolder: true);
             }
             catch (Exception exc)
             {

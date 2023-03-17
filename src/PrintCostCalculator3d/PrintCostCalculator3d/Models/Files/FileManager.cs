@@ -1,4 +1,5 @@
-﻿using log4net;
+﻿//using IWshRuntimeLibrary;
+using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
 using System.Collections.Generic;
@@ -118,20 +119,44 @@ namespace PrintCostCalculator3d.Models.Files
 
         public static bool OpenFileOrParentFolder(string path, bool openFolder = false)
         {
+            // Check first if the passed path is already a folder or not
+            FileInfo fileInfo = new(path);
             if (!openFolder)
             {
-                if (File.Exists(path))
+                if (File.Exists(path) || fileInfo.Extension == string.Empty)
                 {
+#if NET7_0_OR_GREATER
+                    // Source: https://stackoverflow.com/a/54763978/10083577
+                    new Process
+                    {
+                        StartInfo = new ProcessStartInfo(path)
+                        {
+                            UseShellExecute = true
+                        }
+                    }.Start();
+#else
                     _ = Process.Start(path);
+#endif
                     return true;
                 }
             }
             else
-            {
-                string folder = Path.GetDirectoryName(path);
+            {            
+                string folder = fileInfo.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
                 if (Directory.Exists(folder))
                 {
+#if NET7_0_OR_GREATER
+                    // Source: https://stackoverflow.com/a/54763978/10083577
+                    new Process
+                    {
+                        StartInfo = new ProcessStartInfo(folder)
+                        {
+                            UseShellExecute = true
+                        }
+                    }.Start();
+#else
                     _ = Process.Start(folder);
+#endif
                     return true;
                 }
             }

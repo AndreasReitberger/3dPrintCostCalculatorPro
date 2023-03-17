@@ -163,21 +163,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             {
                 string uri = parameter as string;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
-                /*
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogOpenExternalUriHeadline,
-                        string.Format(Strings.DialogOpenExternalUriFormatedContent, uri),
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        _ = Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }
-                */
             }
             catch (Exception exc)
             {

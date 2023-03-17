@@ -185,7 +185,6 @@ namespace PrintCostCalculator3d.ViewModels
         async Task OpenWebsiteAction(object url)
         {
             await ConfirmExternalUriHelper.OpenExternalUriAsync((string)url, this, _dialogCoordinator, false);
-            //Process.Start((string)url);
         }
         #endregion
 

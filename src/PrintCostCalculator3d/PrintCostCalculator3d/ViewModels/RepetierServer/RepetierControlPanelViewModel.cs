@@ -2416,7 +2416,7 @@ namespace PrintCostCalculator3d.ViewModels
                     );
                 if (res == MessageDialogResult.Affirmative)
                 {
-                    _ = Process.Start(GlobalStaticConfiguration.downloadWebCamVersionUri);
+                    ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.downloadWebCamVersionUri);
                 }
             }
             catch (Exception exc)
@@ -2478,7 +2478,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     try
                     {
-                        Process.Start(Server.FullWebAddress);
+                        ConfirmExternalUriHelper.OpenExternalUri(Server.FullWebAddress);
                     }
                     catch (Exception)
                     {

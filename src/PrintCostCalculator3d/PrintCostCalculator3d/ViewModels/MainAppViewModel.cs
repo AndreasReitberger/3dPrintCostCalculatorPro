@@ -26,6 +26,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
@@ -1414,8 +1415,9 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = Process.Start((string)url);
-                    logger.InfoFormat(Strings.EventOpenUri, (string)url);
+                    string uri = (string)url;
+                    ConfirmExternalUriHelper.OpenExternalUri(uri);
+                    logger.InfoFormat(Strings.EventOpenUri, uri);
                 }
 
             }
@@ -1430,8 +1432,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start((string)url);
-                logger.InfoFormat(Strings.EventOpenUri, (string)url);
+                string uri = (string)url;
+                ConfirmExternalUriHelper.OpenExternalUri(uri);
+                logger.InfoFormat(Strings.EventOpenUri, uri);
             }
             catch (Exception exc)
             {
@@ -1468,8 +1471,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start(GlobalStaticConfiguration.DocumentationUri);
-                logger.Info(string.Format(Strings.EventOpenUri, GlobalStaticConfiguration.DocumentationUri));
+                string uri = GlobalStaticConfiguration.DocumentationUri;
+                ConfirmExternalUriHelper.OpenExternalUri(uri);
+                logger.Info(string.Format(Strings.EventOpenUri, uri));
             }
             catch (Exception exc)
             {

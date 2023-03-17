@@ -2,6 +2,7 @@
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System;
@@ -153,28 +154,14 @@ namespace PrintCostCalculator3d.ViewModels
 
         void ShowEULAOnlineAction()
         {
-            try
-            {
-                string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath);
-                _ = Process.Start(path);
-            }
-            catch (Exception)
-            {
-
-            }
+            string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath);
+            FileManager.OpenFileOrParentFolder(path);
         }
         public ICommand ShowEULACommand => new RelayCommand(p => ShowEULAAction());
 
         void ShowEULAAction()
         {
-            try
-            {
-                _ = Process.Start(GlobalStaticConfiguration.EulaOnlinePath);
-            }
-            catch (Exception)
-            {
-
-            }
+            ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.EulaOnlinePath);
         }
 
         #endregion
