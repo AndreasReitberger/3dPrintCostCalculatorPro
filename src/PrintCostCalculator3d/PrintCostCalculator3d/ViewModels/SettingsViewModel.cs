@@ -1,4 +1,5 @@
-﻿using PrintCostCalculator3d.Models.Settings;
+﻿using PrintCostCalculator3d.Models.Files;
+using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
@@ -177,7 +178,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Process.Start(SettingsManager.GetSettingsLocation());
+                FileManager.OpenFileOrParentFolder(SettingsManager.GetSettingsLocation(), openFolder: true);
                 logger.InfoFormat(Strings.EventOpenUri, SettingsManager.GetSettingsLocation());
             }
             catch (Exception exc)

@@ -3,6 +3,7 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.nUpdate;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Update;
@@ -222,8 +223,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start((string)url);
-                logger.Info(string.Format(Strings.EventOpenUri, (string)url));
+                string uri = (string)url;
+                ConfirmExternalUriHelper.OpenExternalUri(uri);
+                logger.Info(string.Format(Strings.EventOpenUri, uri));
             }
             catch (Exception exc)
             {
@@ -271,7 +273,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                _ = Process.Start(LibraryManager.GetLicenseLocation());
+                FileManager.OpenFileOrParentFolder(LibraryManager.GetLicenseLocation(), openFolder: true);
             }
             catch (Exception exc)
             {

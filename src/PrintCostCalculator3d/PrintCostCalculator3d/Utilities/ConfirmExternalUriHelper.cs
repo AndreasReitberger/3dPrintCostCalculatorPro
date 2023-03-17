@@ -1,5 +1,6 @@
 ﻿using log4net;
 using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
 using System.Diagnostics;
@@ -13,7 +14,36 @@ namespace PrintCostCalculator3d.Utilities
         public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
 
-        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true)
+        public static bool OpenExternalUri(string uri)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(uri))
+                {
+#if NET7_0_OR_GREATER
+                    // Source: https://stackoverflow.com/a/54763978/10083577
+                    new Process
+                    {
+                        StartInfo = new ProcessStartInfo(uri)
+                        {
+                            UseShellExecute = true
+                        }
+                    }.Start();
+#else
+                    _ = Process.Start(uri);
+#endif
+                    logger.Info(string.Format(Strings.EventOpenUri, uri));
+                    return true;                   
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+            return false;
+        }
+
+        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string title = null, string content = null )
         {
             try
             {
@@ -23,14 +53,25 @@ namespace PrintCostCalculator3d.Utilities
                     if (confirm)
                     {
                         res = await dialogCoordinator.ShowMessageAsync(context,
-                            Strings.DialogOpenExternalUriHeadline,
-                            string.Format(Strings.DialogOpenExternalUriFormatedContent, uri),
+                            title == null ? Strings.DialogOpenExternalUriHeadline : title,
+                            content == null ? string.Format(Strings.DialogOpenExternalUriFormatedContent, uri) : content,
                             MessageDialogStyle.AffirmativeAndNegative
                             );
                     }
                     if (res == MessageDialogResult.Affirmative)
                     {
+#if NET7_0_OR_GREATER
+                        // Source: https://stackoverflow.com/a/54763978/10083577
+                        new Process
+                        {
+                            StartInfo = new ProcessStartInfo(uri)
+                            {
+                                UseShellExecute = true
+                            }
+                        }.Start();
+#else
                         _ = Process.Start(uri);
+#endif
                         logger.Info(string.Format(Strings.EventOpenUri, uri));
                         return true;
                     }
@@ -46,6 +87,11 @@ namespace PrintCostCalculator3d.Utilities
         public static async Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true)
         {
             return await OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm);
+        }
+
+        public static async Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, string title, string content, bool confirm = true)
+        {
+            return await OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm, title: title, content: content);
         }
     }
 }

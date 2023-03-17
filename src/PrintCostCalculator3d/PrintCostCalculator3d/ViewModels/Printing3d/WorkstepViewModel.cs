@@ -269,21 +269,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
-                /*
-                if (!string.IsNullOrEmpty(uri))
-                {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogGoProHeadline,
-                        Strings.DialogGoProContent,
-                        MessageDialogStyle.AffirmativeAndNegative
-                        );
-                    if (res == MessageDialogResult.Affirmative)
-                    {
-                        _ = Process.Start(uri);
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    }
-                }*/
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
             }
             catch (Exception exc)
             {

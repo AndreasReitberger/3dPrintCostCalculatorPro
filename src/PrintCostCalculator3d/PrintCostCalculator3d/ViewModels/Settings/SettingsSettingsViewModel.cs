@@ -1,4 +1,5 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
@@ -198,7 +199,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Process.Start("explorer.exe", SettingsManager.GetSettingsLocation());
+                FileManager.OpenFileOrParentFolder(SettingsManager.GetSettingsLocation());
             }
             catch (Exception exc)
             {

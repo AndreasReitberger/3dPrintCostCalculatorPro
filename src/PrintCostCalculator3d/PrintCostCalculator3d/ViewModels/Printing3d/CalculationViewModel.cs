@@ -406,10 +406,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             if (res == MessageDialogResult.Affirmative)
                             {
                                 string folder = Path.GetDirectoryName(instance.ExportPath);
-                                if (Directory.Exists(folder))
-                                {
-                                    _ = Process.Start(folder);
-                                }
+                                FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                             }
                         }
                     }, instance =>
@@ -449,18 +446,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    if (File.Exists(filePath))
-                                    {
-                                        _ = Process.Start(filePath);
-                                    }
+                                    FileManager.OpenFileOrParentFolder(filePath);
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
                                     string folder = Path.GetDirectoryName(filePath);
-                                    if (Directory.Exists(folder))
-                                    {
-                                        _ = Process.Start(folder);
-                                    }
+                                    FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
                         }
@@ -515,10 +506,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             if (res == MessageDialogResult.Affirmative)
                             {
                                 string folder = instance.ExportPath;
-                                if (Directory.Exists(folder))
-                                {
-                                    _ = Process.Start(folder);
-                                }
+                                FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                             }
                         }
                     }, instance =>
@@ -561,18 +549,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    if (File.Exists(filePath))
-                                    {
-                                        _ = Process.Start(filePath);
-                                    }
+                                    FileManager.OpenFileOrParentFolder(filePath);
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
                                     string folder = Path.GetDirectoryName(filePath);
-                                    if (Directory.Exists(folder))
-                                    {
-                                        _ = Process.Start(folder);
-                                    }
+                                    FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
                             //logger.Info(string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));

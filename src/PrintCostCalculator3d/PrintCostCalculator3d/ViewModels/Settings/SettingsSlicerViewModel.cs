@@ -5,6 +5,7 @@ using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
@@ -643,10 +644,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand RunSlicerFromTemplateCommand
-        {
-            get => new RelayCommand((p) => RunSlicerFromTemplateAction(p));
-        }
+        public ICommand RunSlicerFromTemplateCommand => new RelayCommand((p) => RunSlicerFromTemplateAction(p));       
         void RunSlicerFromTemplateAction(object slicer)
         {
             try
@@ -655,17 +653,14 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-                Process.Start(selectedSlicer.InstallationPath);
+                FileManager.OpenFileOrParentFolder(selectedSlicer.InstallationPath);
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand DeleteSlicerFromTemplateCommand
-        {
-            get => new RelayCommand(async (p) => await DeleteSlicerFromTemplateAction(p));
-        }
+        public ICommand DeleteSlicerFromTemplateCommand => new RelayCommand(async (p) => await DeleteSlicerFromTemplateAction(p));
         async Task DeleteSlicerFromTemplateAction(object obj)
         {
             try

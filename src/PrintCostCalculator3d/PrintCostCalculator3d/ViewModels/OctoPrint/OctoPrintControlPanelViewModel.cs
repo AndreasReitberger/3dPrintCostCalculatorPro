@@ -7,9 +7,11 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,6 +19,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -1304,7 +1307,7 @@ namespace PrintCostCalculator3d.ViewModels
                                         if (result == MessageDialogResult.Affirmative)
                                         {
                                             FileInfo fileInfo = new(dialog.FileName);
-                                            Process.Start(fileInfo?.Directory.FullName);
+                                            FileManager.OpenFileOrParentFolder(fileInfo?.Directory.FullName, openFolder: true);
                                         }
                                     }
                                     catch (Exception exc)
@@ -1374,7 +1377,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 try
                 {
-                    _ = Process.Start(Instance.FullWebAddress);
+                    ConfirmExternalUriHelper.OpenExternalUri(Instance.FullWebAddress);
                 }
                 catch (Exception)
                 {
@@ -1668,7 +1671,7 @@ namespace PrintCostCalculator3d.ViewModels
                     );
                 if (res == MessageDialogResult.Affirmative)
                 {
-                    _ = Process.Start(GlobalStaticConfiguration.downloadWebCamVersionUri);
+                    ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.downloadWebCamVersionUri);
                 }
             }
             catch (Exception exc)
