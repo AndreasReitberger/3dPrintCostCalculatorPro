@@ -417,7 +417,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             // Remove the file name from the attribute
                             name = name?.Replace($"({file.Name})", string.Empty);
                         }
-                        
+
                         if (curItem?.AttributeType == CalculationAttributeType.Workstep)
                         {
                             // Combine worsteps of same name

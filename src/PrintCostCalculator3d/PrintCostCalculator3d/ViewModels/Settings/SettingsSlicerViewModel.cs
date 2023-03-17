@@ -644,7 +644,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand RunSlicerFromTemplateCommand => new RelayCommand((p) => RunSlicerFromTemplateAction(p));       
+        public ICommand RunSlicerFromTemplateCommand => new RelayCommand((p) => RunSlicerFromTemplateAction(p));
         void RunSlicerFromTemplateAction(object slicer)
         {
             try
