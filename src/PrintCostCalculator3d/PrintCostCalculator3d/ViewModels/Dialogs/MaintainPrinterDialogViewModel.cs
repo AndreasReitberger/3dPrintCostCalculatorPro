@@ -94,8 +94,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        DateTime _dateTime = DateTime.Now;
-        public DateTime DateTime
+        DateTimeOffset _dateTime = DateTimeOffset.Now;
+        public DateTimeOffset DateTime
         {
             get => _dateTime;
             set

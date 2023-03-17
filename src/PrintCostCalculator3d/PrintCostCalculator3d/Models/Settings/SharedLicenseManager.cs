@@ -403,13 +403,13 @@ namespace PrintCostCalculator3d.Models.Settings
                         LicenseInfo? lic = Licenses?.FirstOrDefault(l => l?.ID == license?.ID);
                         if (lic != null)
                         {
-
-                            lic = license;
+                            Licenses?.Remove(lic);
+                            //lic = license;
                         }
-                        else
-                        {
-                            Licenses?.Add(license);
-                        }
+                        //else
+                        //{
+                        Licenses?.Add(license);
+                        //}
                         SaveToDatabase();
 #if DEBUG
                         logger.InfoFormat(

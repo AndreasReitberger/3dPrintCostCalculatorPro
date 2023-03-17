@@ -307,8 +307,8 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                 pdfGridRow.Cells[0].Value = calculation.Name;
                 pdfGridRow.Cells[1].Value = calculation.TotalQuantity.ToString();
-                pdfGridRow.Cells[2].Value = string.Format("{0} h", calculation.TotalPrintTime);
-                pdfGridRow.Cells[3].Value = string.Format("{0:C}", calculation.TotalCosts);
+                pdfGridRow.Cells[2].Value = string.Format("{0:N2} h", calculation.TotalPrintTime);
+                pdfGridRow.Cells[3].Value = string.Format("{0:C2}", calculation.TotalCosts);
 
                 foreach (PdfGridRow row in pdfGrid.Rows)
                 {
@@ -409,22 +409,47 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     foreach (IGrouping<CalculationAttributeType, Calculation3dChartItem> item in additionalCosts)
                     {
                         var curItem = item.FirstOrDefault();
-                        double value = item.Sum(item => item.Value);
                         string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
+                        double value = item.Sum(item => item.Value);
                         File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
                         if (file != null)
                         {
                             // Remove the file name from the attribute
                             name = name?.Replace($"({file.Name})", string.Empty);
                         }
-                        int alternate = i % 2;
-                        PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
-                        pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
-                        pdfGridRow.Height = 20;
+                        
+                        if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                        {
+                            // Combine worsteps of same name
+                            List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                            // For worksteps, don't sum the costs, print it individually.
+                            foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                            {
+                                Calculation3dChartItem workstep = worksteps.First();
+                                int alternate = i % 2;
+                                name = workstep.Name;
+                                value = worksteps.Sum(ws => ws.Value);
 
-                        pdfGridRow.Cells[0].Value = name;
-                        pdfGridRow.Cells[1].Value = string.Format("{0:C}", value);
-                        i++;
+                                PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                                pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                                pdfGridRow.Height = 20;
+
+                                pdfGridRow.Cells[0].Value = name;
+                                pdfGridRow.Cells[1].Value = string.Format("{0:C2}", value);
+                                i++;
+                            }
+                        }
+                        else
+                        {
+                            int alternate = i % 2;
+                            PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                            pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                            pdfGridRow.Height = 20;
+
+                            pdfGridRow.Cells[0].Value = name;
+                            pdfGridRow.Cells[1].Value = string.Format("{0:C2}", value);
+                            i++;
+                        }
                     }
 
                     foreach (PdfGridRow row in pdfGridDetails.Rows)
@@ -596,6 +621,44 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         int i = 0;
                         foreach (IGrouping<CalculationAttributeType, Calculation3dChartItem> item in additionalCosts)
                         {
+                            var curItem = item.FirstOrDefault();
+                            //string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
+                            string name = curItem?.Name?.Replace($"({file.Name})", string.Empty);
+                            double value = item.Sum(item => item.Value);
+
+                            if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                            {
+                                // Combine worsteps of same name
+                                List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                                // For worksteps, don't sum the costs, print it individually.
+                                foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                                {
+                                    Calculation3dChartItem workstep = worksteps.First();
+                                    int alternate = i % 2;
+                                    name = workstep.Name;
+                                    value = worksteps.Sum(ws => ws.Value);
+
+                                    PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                                    pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                                    pdfGridRow.Height = 20;
+
+                                    pdfGridRow.Cells[0].Value = name;
+                                    pdfGridRow.Cells[1].Value = string.Format("{0:C2}", value);
+                                    i++;
+                                }
+                            }
+                            else
+                            {
+                                int alternate = i % 2;
+                                PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                                pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                                pdfGridRow.Height = 20;
+
+                                pdfGridRow.Cells[0].Value = name;
+                                pdfGridRow.Cells[1].Value = string.Format("{0:C2}", value);
+                                i++;
+                            }
+                            /*
                             double value = item.Sum(item => item.Value);
                             string name = item.FirstOrDefault()?.Name?.Replace($"({file.Name})", string.Empty);
                             int alternate = i % 2;
@@ -605,6 +668,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             pdfGridRow.Cells[0].Value = name;
                             pdfGridRow.Cells[1].Value = string.Format("{0:C}", value);
                             i++;
+                            */
                         }
 
                         foreach (PdfGridRow row in pdfGridDetails.Rows)
