@@ -349,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);                
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
             }
             catch (Exception exc)
             {

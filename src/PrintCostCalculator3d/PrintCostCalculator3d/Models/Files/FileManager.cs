@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.Models.Files
                 }
             }
             else
-            {            
+            {
                 string folder = fileInfo.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
                 if (Directory.Exists(folder))
                 {

@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.Utilities
                     _ = Process.Start(uri);
 #endif
                     logger.Info(string.Format(Strings.EventOpenUri, uri));
-                    return true;                   
+                    return true;
                 }
             }
             catch (Exception exc)
@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Utilities
             return false;
         }
 
-        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string title = null, string content = null )
+        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string title = null, string content = null)
         {
             try
             {
