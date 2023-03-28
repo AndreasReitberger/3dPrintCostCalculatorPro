@@ -5,21 +5,24 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-             xmlns:Models="clr-namespace:PrintCostCalculator3d.Models"
+             xmlns:print="clr-namespace:AndreasReitberger.Print3d.Utilities;assembly=3dPrintCalculatorLibrary"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              
              mc:Ignorable="d" 
-             d:DataContext="{d:DesignInstance Models:Stl}"
+             d:DataContext="{d:DesignInstance print:Calculation3dChartItem}"
              d:DesignHeight="100" d:DesignWidth="800">
     <UserControl.Resources>
         <converters:CostElementLocalizedNameConverter x:Key="CostElementLocalizedNameConverter"/>
+        <converters:AttributeItemToLocalizedStringConverter x:Key="AttributeItemToLocalizedStringConverter"/>
+        <converters:AttributeTypeToLocalizedStringConverter x:Key="AttributeTypeToLocalizedStringConverter"/>
     </UserControl.Resources>
-    
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="50" />
             <ColumnDefinition />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="80" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition />
@@ -34,7 +37,15 @@
             </Rectangle.OpacityMask>
         </Rectangle>
         <!-- Name -->
-        <TextBlock Grid.Column="1" Text="{Binding Name, Converter={StaticResource CostElementLocalizedNameConverter}}" Margin="5,16,0,15" VerticalAlignment="Center" HorizontalAlignment="Left">
+        <TextBlock
+            Grid.Column="1"
+            Text="{Binding Name,
+            Converter={StaticResource CostElementLocalizedNameConverter}}"
+            Margin="5,16,0,15"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"
+            TextWrapping="WrapWithOverflow"
+            >
             <TextBlock.Style>
                 <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockItemTemplate}">
                     <Setter Property="Margin" Value="0,0,10,0" />
@@ -42,8 +53,39 @@
                 </Style>
             </TextBlock.Style>
         </TextBlock>
+        <Border
+            Margin="8,4"
+            Grid.Column="2"
+            Background="{DynamicResource MahApps.Brushes.Accent}"
+            CornerRadius="16"
+            Height="32"
+            >
+            <StackPanel
+                Orientation="Horizontal"
+                >
+                <Label
+                    Margin="10,2,2,0"
+                    Content="{Binding AttributeType, Converter={StaticResource AttributeTypeToLocalizedStringConverter}}"
+                    Style="{StaticResource MahApps.Styles.Label}"
+                    VerticalContentAlignment="Center"
+                    />
+                <Label
+                    Margin="0"
+                    Content=" / "
+                    Style="{StaticResource MahApps.Styles.Label}"
+                    VerticalContentAlignment="Center"
+                    />
+                <Label
+                    Margin="0,2,10,0"
+                    Content="{Binding AttributeItem, Converter={StaticResource AttributeItemToLocalizedStringConverter}}"
+                    Style="{StaticResource MahApps.Styles.Label}"
+                    VerticalContentAlignment="Center"
+                    />
+            </StackPanel>
+        </Border>
+
         <!-- Value -->
-        <TextBlock Grid.Column="2" Text="{Binding Value, StringFormat={}{0:C2}}" Margin="5,16,0,15" VerticalAlignment="Center" HorizontalAlignment="Left">
+        <TextBlock Grid.Column="3" Text="{Binding Value, StringFormat={}{0:C2}}" Margin="5,16,0,15" VerticalAlignment="Center" HorizontalAlignment="Left">
             <TextBlock.Style>
                 <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockItemTemplate}">
                     <Setter Property="Margin" Value="0,0,10,0" />

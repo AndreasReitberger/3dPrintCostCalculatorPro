@@ -17,6 +17,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -398,6 +399,73 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+        #endregion
+
+        #region Expander
+
+        bool _expandProfileView;
+        public bool ExpandProfileView
+        {
+            get => _expandProfileView;
+            set
+            {
+                if (value == _expandProfileView)
+                    return;
+                _expandProfileView = value;
+                if (_canProfileWidthChange)
+                {
+                    ResizeProfile(false);
+                }
+                OnPropertyChanged();
+                //ShowLegend = !ExpandProfileView;
+            }
+        }
+
+        bool _canProfileWidthChange = true;
+        double _tempProfileWidth;
+
+        GridLength _profileWidth = new(1, GridUnitType.Star);
+        public GridLength ProfileWidth
+        {
+            get => _profileWidth;
+            set
+            {
+                if (value == _profileWidth)
+                    return;
+                _profileWidth = value;
+                if (_canProfileWidthChange)
+                    ResizeProfile(true);
+                OnPropertyChanged();
+            }
+        }
+        #endregion
+
+        #region Visual
+
+        bool _showLegend = false;
+        public bool ShowLegend
+        {
+            get => _showLegend;
+            set
+            {
+                if (_showLegend == value) return;
+                _showLegend = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _showFileNames = true;
+        public bool ShowFileNames
+        {
+            get => _showFileNames;
+            set
+            {
+                if (_showFileNames == value) return;
+                _showFileNames = value;
+                OnPropertyChanged();
+            }
+        }
+
         #endregion
 
         #endregion
@@ -1107,6 +1175,35 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             RatesCosts = PrintCalculator3d.GetRatesCosts(SelectedCalculation);
             TotalRatesCosts = RatesCosts.Sum(i => i.Value);
         }
+
+        #region Expander
+        void ResizeProfile(bool dueToChangedSize)
+        {
+            _canProfileWidthChange = false;
+
+            if (dueToChangedSize)
+            {
+                ExpandProfileView = Math.Abs(ProfileWidth.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix;
+            }
+            else
+            {
+                if (ExpandProfileView)
+                {
+                    ProfileWidth = Math.Abs(_tempProfileWidth - GlobalStaticConfiguration.CalculationView_WidthCollapsed) < GlobalStaticConfiguration.FloatPointFix ?
+                        new GridLength(GlobalStaticConfiguration.CalculationView_DefaultWidthExpanded) :
+                        new GridLength(_tempProfileWidth);
+                }
+                else
+                {
+                    _tempProfileWidth = ProfileWidth.Value;
+                    ProfileWidth = new GridLength(GlobalStaticConfiguration.Repetier_WidthCollapsed);
+                }
+            }
+
+            _canProfileWidthChange = true;
+        }
+        #endregion
+
         #endregion
 
         #region LifeCycle

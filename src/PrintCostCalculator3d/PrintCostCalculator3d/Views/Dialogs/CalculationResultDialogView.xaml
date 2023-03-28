@@ -15,10 +15,10 @@
     xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
     xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
     xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
-             
+      
     dialogs:DialogParticipation.Register="{Binding}"
     mc:Ignorable="d"  d:DataContext="{d:DesignInstance viewModels:CalculationResultsDialogViewModel}"
-    d:DesignHeight="600" d:DesignWidth="920"
+    d:DesignHeight="800" d:DesignWidth="920"
     >
     <UserControl.Resources>
         <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
@@ -27,8 +27,14 @@
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+
+        <ItemsPanelTemplate x:Key="ChartWrapPanelTemplate">
+            <WrapPanel/>
+        </ItemsPanelTemplate>
     </UserControl.Resources>
-    <Grid>
+    <Grid
+        Margin="20,40"
+        >
         <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition Height="Auto"/>
@@ -41,7 +47,7 @@
 
         <!-- Calculation result -->
         <TabControl 
-            Style="{StaticResource CalculationResultTabControl}" 
+            Style="{StaticResource DefaultTabControl}" 
             >
             <!-- Overview -->
             <TabItem 
@@ -57,13 +63,22 @@
                     <charts:SfChart
                         x:Name="costbreakdownChart"
                         AreaBorderThickness="0"
-                        MaxHeight="300"
                         Palette="Metro"
+                        Margin="10"
                         >
+                        <charts:SfChart.Legend>
+                            <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                        </charts:SfChart.Legend>
                         <!-- Costs -->
                         <charts:DoughnutSeries 
                             EnableAnimation="True"
                             EnableSmartLabels="True"
+                            ShowTooltip="True"
                             ItemsSource="{Binding Costs, Mode=TwoWay}"  
                             XBindingPath="Name" YBindingPath="Value"   
                             IsStackedDoughnut="False" 
@@ -73,20 +88,30 @@
                                     ShowLabel="True"
                                     ShowMarker="True" 
                                     Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                    LabelPosition="Outer"/>
+                                    LabelPosition="Outer"
+                                    ShowConnectorLine="True"
+                                    />
                             </charts:DoughnutSeries.AdornmentsInfo>
                         </charts:DoughnutSeries>
                     </charts:SfChart>
 
+                    <!--
+                    <GridSplitter 
+                        Grid.Column="1" 
+                        Width="8" 
+                        HorizontalAlignment="Stretch" 
+                        Style="{StaticResource ProfileGridSplitter}"
+                        />
+                    -->
+
                     <!-- Details grid -->
                     <Border
-                        Grid.Column="1"
-                        Margin="10"
+                        Grid.Column="2"
                         CornerRadius="10"
                         Background="{DynamicResource MahApps.Brushes.Gray10}"
+                        Margin="0,10"
                         >
                         <Grid
-                            Margin="10"
                             >
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -104,6 +129,7 @@
                                 VerticalScrollBarVisibility="Hidden"
                                 >
                                 <CustomControls:MultiSelectListBox  
+                                Grid.Row="1"
                                     Margin="4"
                                     ItemsSource="{Binding Costs}"                                            
                                     SelectionMode="Single"
@@ -184,13 +210,22 @@
                     <!-- Chart -->
                     <charts:SfChart
                         AreaBorderThickness="0"
-                        MaxHeight="300"
                         Palette="Metro"
+                        Margin="10"
                         >
+                        <charts:SfChart.Legend>
+                            <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                        </charts:SfChart.Legend>
                         <!-- Costs -->
                         <charts:DoughnutSeries 
                             EnableAnimation="True"
                             EnableSmartLabels="True"
+                            ShowTooltip="True"
                             ItemsSource="{Binding MachineCosts, Mode=TwoWay}"  
                             XBindingPath="Name"
                             YBindingPath="Value"   
@@ -201,7 +236,9 @@
                                     ShowLabel="True"
                                     ShowMarker="True" 
                                     Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
-                                    LabelPosition="Outer"/>
+                                    LabelPosition="Outer"
+                                    ShowConnectorLine="True"
+                                    />
                             </charts:DoughnutSeries.AdornmentsInfo>
                         </charts:DoughnutSeries>
                     </charts:SfChart>
@@ -351,13 +388,22 @@
                     <!-- Chart -->
                     <charts:SfChart
                         AreaBorderThickness="0"
-                        MaxHeight="300"
                         Palette="Metro"
+                        Margin="10"
                         >
+                        <charts:SfChart.Legend>
+                            <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                        </charts:SfChart.Legend>
                         <!-- Material usage -->
                         <charts:DoughnutSeries 
                             EnableAnimation="True"
                             EnableSmartLabels="True"
+                            ShowTooltip="True"
                             ItemsSource="{Binding MaterialCosts, Mode=TwoWay}"  
                             XBindingPath="Name"
                             YBindingPath="Value"   
@@ -369,6 +415,7 @@
                                     ShowMarker="True" 
                                     Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                     LabelPosition="Outer"
+                                    ShowConnectorLine="True"
                                     />
                             </charts:DoughnutSeries.AdornmentsInfo>
                         </charts:DoughnutSeries>
@@ -534,13 +581,22 @@
                     <!-- Chart -->
                     <charts:SfChart
                         AreaBorderThickness="0"
-                        MaxHeight="300"
                         Palette="Metro"
+                        Margin="10"
                         >
+                        <charts:SfChart.Legend>
+                            <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                        </charts:SfChart.Legend>
                         <!-- Material usage -->
                         <charts:DoughnutSeries 
                             EnableAnimation="True"
                             EnableSmartLabels="True"
+                            ShowTooltip="True"
                             ItemsSource="{Binding RatesCosts, Mode=TwoWay}"  
                             XBindingPath="Name"
                             YBindingPath="Value"   
@@ -552,6 +608,7 @@
                                     ShowMarker="True" 
                                     Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                     LabelPosition="Outer"
+                                    ShowConnectorLine="True"
                                     />
                             </charts:DoughnutSeries.AdornmentsInfo>
                         </charts:DoughnutSeries>
@@ -678,89 +735,87 @@
             <!-- Files -->
             <TabItem 
                 Header="{x:Static localization:Strings.Files}"
+                HorizontalAlignment="Stretch"
                 >
-                <Grid>
+                <DockPanel>
                     <!-- Details grid -->
                     <Border
-                        Grid.Column="1"
                         Margin="10"
                         CornerRadius="10"
                         Background="{DynamicResource MahApps.Brushes.Gray10}"
                         >
-                        <Grid
+                        <ScrollViewer 
                             Margin="10"
+                            VerticalScrollBarVisibility="Hidden"
                             >
-                            <ScrollViewer 
-                                Grid.Row="2"
-                                VerticalScrollBarVisibility="Hidden"
+                            <CustomControls:MultiSelectListBox  
+                                Margin="4"
+                                ItemsSource="{Binding SelectedCalculation.Files}"                                            
+                                SelectionMode="Single"
+                                HorizontalContentAlignment="Stretch"
+                                HorizontalAlignment="Stretch"
                                 >
-                                <CustomControls:MultiSelectListBox  
-                                    Margin="4"
-                                    ItemsSource="{Binding SelectedCalculation.Files}"                                            
-                                    SelectionMode="Single"
-                                    >
-                                    <CustomControls:MultiSelectListBox.GroupStyle>
-                                        <GroupStyle>
-                                            <GroupStyle.ContainerStyle>
-                                                <Style TargetType="{x:Type GroupItem}">
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate>
-                                                                <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
-                                                                    <Expander.Header>
-                                                                        <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
-                                                                    </Expander.Header>
-                                                                    <ItemsPresenter />
-                                                                </Expander>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </Style>
-                                            </GroupStyle.ContainerStyle>
-                                        </GroupStyle>
-                                    </CustomControls:MultiSelectListBox.GroupStyle>
-                                    <CustomControls:MultiSelectListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <templates:GCodeFileViewInfoTemplate/>
-                                        </DataTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemTemplate>
-                                    <CustomControls:MultiSelectListBox.ItemContainerStyle>
-                                        <Style TargetType="{x:Type ListBoxItem}">
-                                            <Setter Property="Padding" Value="0"/>
-                                            <Setter Property="Margin" Value="0"/>
-                                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                            <CustomControls:MultiSelectListBox.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.ContainerStyle>
+                                        <Style TargetType="{x:Type GroupItem}">
                                             <Setter Property="Template">
                                                 <Setter.Value>
-                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                        <Border Background="Transparent" BorderThickness="0">
-                                                            <Grid>
-                                                                <ContentPresenter />
-                                                            </Grid>
-                                                        </Border>
+                                                    <ControlTemplate>
+                                                        <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
+                                                            <Expander.Header>
+                                                                <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                                            </Expander.Header>
+                                                            <ItemsPresenter />
+                                                        </Expander>
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
                                         </Style>
-                                    </CustomControls:MultiSelectListBox.ItemContainerStyle>
-                                    <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                                    <CustomControls:MultiSelectListBox.Template>
-                                        <ControlTemplate TargetType="{x:Type ItemsControl}">
-                                            <Border>
-                                                <ItemsPresenter />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </CustomControls:MultiSelectListBox.Template>
-                                    <CustomControls:MultiSelectListBox.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <VirtualizingStackPanel />
-                                        </ItemsPanelTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemsPanel>
-                                </CustomControls:MultiSelectListBox>
-                            </ScrollViewer>
-                        </Grid>
+                                    </GroupStyle.ContainerStyle>
+                                </GroupStyle>
+                            </CustomControls:MultiSelectListBox.GroupStyle>
+                            <CustomControls:MultiSelectListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <templates:GCodeFileViewInfoTemplate/>
+                                </DataTemplate>
+                            </CustomControls:MultiSelectListBox.ItemTemplate>
+                            <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                <Style TargetType="{x:Type ListBoxItem}">
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                    <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                <Border Background="Transparent" BorderThickness="0">
+                                                    <Grid>
+                                                        <ContentPresenter />
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                            <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                            <CustomControls:MultiSelectListBox.Template>
+                                <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                    <Border>
+                                        <ItemsPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </CustomControls:MultiSelectListBox.Template>
+                            <CustomControls:MultiSelectListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </CustomControls:MultiSelectListBox.ItemsPanel>
+                        </CustomControls:MultiSelectListBox>
+                        </ScrollViewer>
                     </Border>
-                </Grid>
+                </DockPanel>
             </TabItem>
             <!-- Custom Additions -->
             <TabItem 
@@ -768,16 +823,17 @@
                 Header="{x:Static localization:Strings.Additional}"
                 >
                 <Grid>
-                    <Grid 
+                    <DockPanel 
                         MinHeight="300"
-                        Visibility="{Binding HasWorksteps, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}">
+                        Visibility="{Binding HasWorksteps, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+                        >
                         <TextBlock 
                             TextAlignment="Center"
                             Style="{StaticResource CenterTextBlock}"
                             Foreground="{DynamicResource MahApps.Brushes.Accent}"
                             Text="{x:Static localization:Strings.NoWorkstepsAddedToThisCalculationDots}"
                             />
-                    </Grid>
+                    </DockPanel>
                     <!-- If worksteps have been selected -->
                     <Grid
                         Visibility="{Binding HasWorksteps, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
@@ -790,9 +846,16 @@
                         <!-- Chart -->
                         <charts:SfChart
                             AreaBorderThickness="0"
-                            MaxHeight="300"
                             Palette="Metro"
                             >
+                            <charts:SfChart.Legend>
+                                <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                            </charts:SfChart.Legend>
                             <!-- Material usage -->
                             <charts:DoughnutSeries 
                                 EnableAnimation="True"
@@ -820,19 +883,43 @@
                             CornerRadius="10"
                             Background="{DynamicResource MahApps.Brushes.Gray10}"
                             >
-                            <StackPanel
+                            <DockPanel
                                 Margin="10"
                                 >
                                 <TextBlock 
+                                    DockPanel.Dock="Top"
                                     Text="{x:Static localization:Strings.HeaderPriceConsistsOf}"
                                     Style="{StaticResource HeaderTextBlock}"
                                     Foreground="{DynamicResource MahApps.Brushes.Accent}"
                                     TextAlignment="Center"
                                     Margin="0,8"
                                     />
+                                
+                                <!-- Sub total -->
+                                <Separator 
+                                    DockPanel.Dock="Bottom"
+                                    Style="{StaticResource MahApps.Styles.Separator.Clean}"
+                                    Background="{DynamicResource MahApps.Brushes.Accent}"
+                                    />
+                                <DockPanel
+                                    DockPanel.Dock="Bottom"
+                                    >
+                                    <TextBlock
+                                        Text="{Binding TotalCustomAdditionsCosts, StringFormat={}{0:C2}}"
+                                        Style="{StaticResource HeaderTextBlock}"
+                                        Foreground="{DynamicResource MahApps.Brushes.Accent}"
+                                        DockPanel.Dock="Right"
+                                        />
+                                    <TextBlock 
+                                        Text="{x:Static localization:Strings.LabelSubTotal}"
+                                        Style="{StaticResource BoldTextBlock}"
+                                        DockPanel.Dock="Left"
+                                        />
+                                </DockPanel>
 
                                 <CustomControls:MultiSelectListBox  
-                                    Margin="4" Grid.Column="1" 
+                                    DockPanel.Dock="Top"
+                                    Margin="4"
                                     ItemsSource="{Binding CustomAdditionsCosts}"                                            
                                     SelectionMode="Single"
                                     >
@@ -894,26 +981,7 @@
                                         </ItemsPanelTemplate>
                                     </CustomControls:MultiSelectListBox.ItemsPanel>
                                 </CustomControls:MultiSelectListBox>
-                                
-                                <!-- Sub total -->
-                                <Separator 
-                                    Style="{StaticResource MahApps.Styles.Separator.Clean}"
-                                    Background="{DynamicResource MahApps.Brushes.Accent}"
-                                    />
-                                <DockPanel>
-                                    <TextBlock
-                                        Text="{Binding TotalCustomAdditionsCosts, StringFormat={}{0:C2}}"
-                                        Style="{StaticResource HeaderTextBlock}"
-                                        Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                        DockPanel.Dock="Right"
-                                        />
-                                    <TextBlock 
-                                        Text="{x:Static localization:Strings.LabelSubTotal}"
-                                        Style="{StaticResource BoldTextBlock}"
-                                        DockPanel.Dock="Left"
-                                        />
-                                </DockPanel>
-                            </StackPanel>
+                            </DockPanel>
                         </Border>
                     </Grid>
                 </Grid>
@@ -922,8 +990,9 @@
             <TabItem
                 Header="{x:Static localization:Strings.Worksteps}"
                 >
-                <Grid>
-                    <Grid 
+                <Grid
+                    >
+                    <DockPanel 
                         MinHeight="300"
                         Visibility="{Binding HasWorksteps, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
                         >
@@ -933,7 +1002,7 @@
                             Foreground="{DynamicResource MahApps.Brushes.Accent}"
                             Text="{x:Static localization:Strings.NoWorkstepsAddedToThisCalculationDots}"
                             />
-                    </Grid>
+                    </DockPanel>
                     <!-- If worksteps have been selected -->
                     <Grid
                         Visibility="{Binding HasWorksteps, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
@@ -946,13 +1015,21 @@
                         <!-- Chart -->
                         <charts:SfChart
                             AreaBorderThickness="0"
-                            MaxHeight="300"
                             Palette="Metro"
                             >
+                            <charts:SfChart.Legend>
+                                <charts:ChartLegend 
+                                Visibility="{Binding ShowLegend, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                CheckBoxVisibility="Visible"
+                                DockPosition="Top"
+                                ItemsPanel="{StaticResource ChartWrapPanelTemplate}"
+                                />
+                            </charts:SfChart.Legend>
                             <!-- Material usage -->
                             <charts:DoughnutSeries 
                                 EnableAnimation="True"
                                 EnableSmartLabels="True"
+                                ShowTooltip="True"
                                 ItemsSource="{Binding WorkstepCosts, Mode=TwoWay}"  
                                 XBindingPath="Name"
                                 YBindingPath="Value"   
@@ -964,6 +1041,7 @@
                                         ShowMarker="True" 
                                         Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
                                         LabelPosition="Outer"
+                                        ShowConnectorLine="True"
                                         />
                                 </charts:DoughnutSeries.AdornmentsInfo>
                             </charts:DoughnutSeries>
@@ -976,10 +1054,11 @@
                             CornerRadius="10"
                             Background="{DynamicResource MahApps.Brushes.Gray10}"
                             >
-                            <StackPanel
+                            <DockPanel
                                 Margin="10"
                                 >
                                 <TextBlock 
+                                    DockPanel.Dock="Top"
                                     Text="{x:Static localization:Strings.HeaderPriceConsistsOf}"
                                     Style="{StaticResource HeaderTextBlock}"
                                     Foreground="{DynamicResource MahApps.Brushes.Accent}"
@@ -987,8 +1066,9 @@
                                     Margin="0,8"
                                     />
 
-                                <CustomControls:MultiSelectListBox  
-                                    Margin="4" Grid.Column="1" 
+                                <CustomControls:MultiSelectListBox                                 
+                                    DockPanel.Dock="Top"
+                                    Margin="4"
                                     ItemsSource="{Binding WorkstepCosts}"                                            
                                     SelectionMode="Single"
                                     >
@@ -1053,10 +1133,13 @@
                                 
                                 <!-- Sub total -->
                                 <Separator 
+                                    DockPanel.Dock="Bottom"
                                     Style="{StaticResource MahApps.Styles.Separator.Clean}"
                                     Background="{DynamicResource MahApps.Brushes.Accent}"
                                     />
-                                <DockPanel>
+                                <DockPanel
+                                    DockPanel.Dock="Bottom"
+                                    >
                                     <TextBlock
                                         Text="{Binding TotalWorkstepCosts, StringFormat={}{0:C2}}"
                                         Style="{StaticResource HeaderTextBlock}"
@@ -1069,7 +1152,7 @@
                                         DockPanel.Dock="Left"
                                         />
                                 </DockPanel>
-                            </StackPanel>
+                            </DockPanel>
                         </Border>
                     </Grid>
                 </Grid>
@@ -1344,6 +1427,15 @@
                 </mah:DropDownButton.Items>
             </mah:DropDownButton>
 
+            <DockPanel
+                DockPanel.Dock="Left"
+                >
+                <CheckBox
+                    IsChecked="{Binding ShowLegend}"
+                    Content="{x:Static localization:Strings.ShowDiagramLegend}"
+                    />
+            </DockPanel>
+            
             <!-- Recommended price-->
             <StackPanel
                 DockPanel.Dock="Left"

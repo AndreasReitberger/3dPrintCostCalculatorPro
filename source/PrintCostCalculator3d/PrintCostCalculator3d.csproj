@@ -561,6 +561,12 @@
     <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\AppThemeToStringConverter.cs">
       <Link>Converters\AppThemeToStringConverter.cs</Link>
     </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\AttributeItemToLocalizedStringConverter.cs">
+      <Link>Converters\AttributeItemToLocalizedStringConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\AttributeTypeToLocalizedStringConverter.cs">
+      <Link>Converters\AttributeTypeToLocalizedStringConverter.cs</Link>
+    </Compile>
     <Compile Include="..\..\src\PrintCostCalculator3d\PrintCostCalculator3d\Converters\BooleanReverseConverter.cs">
       <Link>Converters\BooleanReverseConverter.cs</Link>
     </Compile>
