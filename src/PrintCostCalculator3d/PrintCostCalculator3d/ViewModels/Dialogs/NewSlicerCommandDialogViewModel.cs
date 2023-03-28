@@ -148,7 +148,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         Slicer = tempCMD.Slicer;
                         SlicerCommand = tempCMD.Command;
                         AutoAddFilePath = tempCMD.AutoAddFilePath;
-                        OutputFileFormat = tempCMD.OutputFilePatternString;
+                        OutputFileFormat = tempCMD.OutputFilePatternString ?? "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
                     }
                     Task.Run(async () => await OnViewVisibleAsync());
                 }

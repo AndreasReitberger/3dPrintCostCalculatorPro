@@ -40,7 +40,7 @@
             <ColumnDefinition Width="2*" MinWidth="250"/>
         </Grid.ColumnDefinitions>
         <!-- Slicing -->
-        
+
         <Grid>
             <ScrollViewer>
                 <DockPanel>
@@ -125,6 +125,7 @@
                             x:Name="cbSlicer"
                             ItemsSource="{Binding Slicers, Mode=OneWay}"
                             SelectedItem="{Binding SlicerName}"
+                            DisplayMemberPath="DisplayName"
                             Margin="5"
                             Height="38"
                             IsEnabled="{Binding IsWorking, Converter={StaticResource BooleanReverseConverter}, UpdateSourceTrigger=PropertyChanged}"
@@ -143,19 +144,21 @@
                     <DockPanel
                         DockPanel.Dock="Top"
                         >
+                        <!--
                         <DockPanel.Style>
                             <Style TargetType="{x:Type DockPanel}">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </DockPanel.Style>
+                        -->
                         <DockPanel
                             DockPanel.Dock="Top"
                             >
@@ -208,7 +211,7 @@
                             </ComboBox>
                         </DockPanel>
                     </DockPanel>
-                
+
                     <!-- Exproted filename format -->
                     <DockPanel
                         DockPanel.Dock="Top"
@@ -219,7 +222,7 @@
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
@@ -269,25 +272,26 @@
                             </TextBox.Text>
                         </TextBox>
                     </DockPanel>
-                
+
                     <!-- Slicer CLI Options -->
                     <DockPanel
                         DockPanel.Dock="Bottom"
                         >
+                        <!--
                         <DockPanel.Style>
                             <Style TargetType="{x:Type DockPanel}">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </DockPanel.Style>
-                        
+                        -->
                         <CheckBox
                             IsChecked="{Binding ImportGcode}"
                             Content="{x:Static localization:Strings.ImportGcodeAfterSlicingCLI}"
@@ -322,7 +326,7 @@
                             DockPanel.Dock="Bottom"
                             />
                     </DockPanel>
-                               
+
                     <!-- Slicer GUI Options -->
                     <DockPanel
                         DockPanel.Dock="Top"
@@ -333,7 +337,7 @@
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="GUI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="GUI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
@@ -386,29 +390,30 @@
                             </CheckBox>
                         </DockPanel>
                     </DockPanel>
-                
+
                     <!-- Slicer General Options -->
                     <DockPanel
                         DockPanel.Dock="Top"
                         >
+                        <!--
                         <DockPanel.Style>
                             <Style TargetType="{x:Type DockPanel}">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </DockPanel.Style>
+                        -->
                         <!-- Include File path automatically -->
                         <DockPanel
                             DockPanel.Dock="Top"
                             >
-
                             <CheckBox
                                 x:Name="cbIncludeFilePath"
                                 Style="{StaticResource DefaultCheckBox}"
@@ -430,19 +435,21 @@
                     <DockPanel
                         DockPanel.Dock="Bottom"
                         >
+                        <!--
                         <DockPanel.Style>
                             <Style TargetType="{x:Type DockPanel}">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                            <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </DockPanel.Style>
+                        -->
                         <TextBox
                             x:Name="tbAdditionalCommand"
                             DockPanel.Dock="Top"
@@ -471,7 +478,7 @@
         <DockPanel
             Grid.Column="2"
             >
-            
+
             <TextBlock
                 DockPanel.Dock="Top" 
                 HorizontalAlignment="Center"
@@ -563,7 +570,7 @@
                 </TextBox.Text>
             </TextBox>
         </DockPanel>
-      
+
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
@@ -616,7 +623,7 @@
                                         <Style.Triggers>
                                             <MultiDataTrigger>
                                                 <MultiDataTrigger.Conditions>
-                                                    <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                                    <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                                 </MultiDataTrigger.Conditions>
                                                 <Setter Property="Text" Value="{x:Static localization:Strings.ExecuteCommand}" />
                                             </MultiDataTrigger>
@@ -671,14 +678,14 @@
                         <Style.Triggers>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding SlicerName.Group}" Value="CLI"/>
+                                    <Condition Binding="{Binding SlicerName.ExecutionType}" Value="CLI"/>
                                     <Condition Binding="{Binding FilesForImport.Count}" Value="0"/>
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="IsEnabled" Value="False" />
                             </MultiDataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding SlicerName.Group}" Value="GUI"/>
+                                    <Condition Binding="{Binding SlicerName.ExecutionType}" Value="GUI"/>
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="Visibility" Value="Visible" />
                             </MultiDataTrigger>

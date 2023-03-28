@@ -2195,7 +2195,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 foreach (string file in openFileDialog.FileNames)
                                 {
 
-                                    bool result = true;//await readFileInformation(file);
+                                    bool result = await ReadFileInformation(file);
                                     if (result)
                                     {
                                         logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
@@ -2205,7 +2205,6 @@ namespace PrintCostCalculator3d.ViewModels
                                         logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, file));
                                     }
                                 }
-
                             }
                         }
                     }

@@ -6576,6 +6576,10 @@
     <value>Kilogram</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="LabelFileFormatMandatory" xml:space="preserve">
+    <value>File format:*</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="Ton" xml:space="preserve">
     <value>Ton</value>
     <comment>v1.3.8</comment>

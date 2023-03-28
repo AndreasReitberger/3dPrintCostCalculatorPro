@@ -1,13 +1,9 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -305,7 +301,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string ext = Path.GetExtension(path);
                     if (ext == ".exe")
                     {
-                        SlicerPath = Path.GetFileName(path);
+                        //SlicerPath = Path.GetFileName(path);
+                        SlicerPath = Path.GetFullPath(path);
                     }
                     else
                     {

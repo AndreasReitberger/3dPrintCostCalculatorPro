@@ -399,7 +399,7 @@ namespace PrintCostCalculator3d.ViewModels
                     ShowCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
-                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["Gray2"] },
+                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
                 NewManufacturerViewModel newViewModel = new(async instance =>
@@ -670,7 +670,7 @@ namespace PrintCostCalculator3d.ViewModels
                     ShowCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
-                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["Gray2"] },
+                    OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
                     Padding = new Thickness(50),
                 };
                 NewSupplierViewModel newViewModel = new(async instance =>

@@ -7387,6 +7387,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die File format:* ähnelt.
+        /// </summary>
+        public static string LabelFileFormatMandatory {
+            get {
+                return ResourceManager.GetString("LabelFileFormatMandatory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die File name: ähnelt.
         /// </summary>
         public static string LabelFileName {

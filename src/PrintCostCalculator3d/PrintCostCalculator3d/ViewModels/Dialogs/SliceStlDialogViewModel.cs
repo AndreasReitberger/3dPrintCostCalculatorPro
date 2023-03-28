@@ -1,15 +1,12 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
+using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -95,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (_selectedSlicerCommand == value)
                     return;
                 _selectedSlicerCommand = value;
-
+                SlicerCommand = value?.Command;
                 OnPropertyChanged();
             }
         }
@@ -108,7 +105,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (Equals(value, _SelectedSlicerCommands))
                     return;
-
                 _SelectedSlicerCommands = value;
                 OnPropertyChanged();
             }
@@ -126,6 +122,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     _slicerCommand = value;
                     OnPropertyChanged();
                     UpdateExecutionString();
+                    if(SelectedSlicerCommand?.Command != value)
+                    {
+                        SelectedSlicerCommand = null;
+                    }
                 }
             }
         }
@@ -286,7 +286,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 StlFiles = stlFiles ?? new();
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
                 FilesForImport.CollectionChanged += FilesForImport_CollectionChanged;
-
+                Task.Run(async () =>
+                {
+                    await OnDialogVisibleAsync();
+                });
                 logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
@@ -343,6 +346,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             IsLoading = true;
 
                             Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            SlicerName = Slicers?.FirstOrDefault();
                             Commands = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
@@ -422,6 +426,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     Strings.DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline,
                                     Strings.DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent
                                     );
+                                IsWorking = false;
                                 return;
                             }
                             Process slicer = new()
@@ -514,6 +519,47 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 IsWorking = false;
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
+            finally
+            {
+                IsWorking = false;
+            }
+        }
+
+        public ICommand AddNewSlicerCommandCommand => new RelayCommand(async (p) => await AddNewSlicerCommandAction());
+        async Task AddNewSlicerCommandAction()
+        {
+            try
+            {
+                CustomDialog _dialog = new() { Title = Strings.AddSlicerCommand };
+                NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    Commands.Add(new Slicer3dCommand()
+                    {
+                        Name = instance.Name,
+                        Slicer = instance.Slicer,
+                        Command = instance.SlicerCommand,
+                        AutoAddFilePath = instance.AutoAddFilePath,
+                        OutputFilePatternString = instance.OutputFileFormat
+                    });
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                }, instance =>
+                {
+                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                },
+                _dialogCoordinator
+                );
+
+                _dialog.Content = new NewSlicerCommandDialogView()
+                {
+                    DataContext = newViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
 
         public ICommand ClearConsoleCommand => new RelayCommand(p => ClearConsoleAction());
@@ -552,8 +598,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-
-                //slicer
+                SlicerCommand = SelectedSlicerCommand?.Command ?? string.Empty;
             }
             catch (Exception exc)
             {
@@ -719,15 +764,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Slicer3dCommand cmd = o as Slicer3dCommand;
-                return cmd.Slicer.Equals(SlicerName);
+                Slicer3dCommand? cmd = o as Slicer3dCommand;
+                return cmd.Slicer.SlicerName == SlicerName.SlicerName;
             };
         }
 
         #endregion
 
         #region Lifecycle
-        public async Task OnViewVisibleAsync()
+        public async Task OnDialogVisibleAsync()
         {
             await Task.Run(async () =>
             {
