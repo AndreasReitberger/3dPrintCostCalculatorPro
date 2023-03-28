@@ -98,7 +98,7 @@
     <PackageReference Include="MahApps.Metro" Version="2.4.9" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="4.11.0" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="nUpdate" Version="4.0.0" />
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.6" />
     <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="20.4.0.51" />

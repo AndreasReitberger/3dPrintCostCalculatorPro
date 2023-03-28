@@ -55,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        Unit _unit = Unit.Gramm;
+        Unit _unit = Unit.Gram;
         public Unit Unit
         {
             get => _unit;

@@ -2760,6 +2760,10 @@
     <value>Go to settings</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Gram</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="Greece" xml:space="preserve">
     <value>Greece</value>
     <comment>0.0.0_Country</comment>
@@ -2956,9 +2960,33 @@
     <value>This factor is needed if you add liter / milliliter instead of g or kg. The tool needs to know how much liter a kg has. For instance your powder is 2kg and the volume in liter is 4l, enter 2 (1kg = 2l)</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>This takes the costs for the needed filters into account. Mostly you would specify 1 filter per print job to filter your resin afterwards.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>This takes the needed gloves into account. You can specify the amount of gloves needed, as well as the costs for it. Mostly you would add 2 gloves for a print job.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>This takes the needed isopropanol (or any other cleaning material) into account. You can specify the needed amount per print job here, as well as the container costs.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>This takes changes for multi material prints into account. You can specify an amount you want to calculate for each material change here.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>This takes the nozzle wear into account. Here, you can specify the amount per print job. For instance, your nozzle costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here.</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="InfoPowderRefreshing" xml:space="preserve">
     <value>This takes the powder needed for refreshing, additionally to the powder needed for the object to print, into account. Add the minimum needed powder for the print job. The tool will calculate the refreshed material like: (min. powder in printer - powder for object) * refresh rate set for the material used.</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>This takes the print sheet wear into account. Here, you can specify the amount per print job. For instance, your print sheet costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here.</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="InfoPrivacyPolicy" xml:space="preserve">
     <value>We care about your privacy! Therefore we do not collect and share any of your precious information at all! The tool works completely offline. Only, if you are a pro user, the application checks your license ocassionally.</value>
@@ -3051,6 +3079,10 @@
   <data name="Key" xml:space="preserve">
     <value>Key</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Kilogram</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Kind" xml:space="preserve">
     <value>Kind</value>
@@ -5951,6 +5983,10 @@
   <data name="Togo" xml:space="preserve">
     <value>Togo</value>
     <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Ton</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Tonga" xml:space="preserve">
     <value>Tonga</value>
