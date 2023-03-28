@@ -2906,6 +2906,10 @@
     <value>Filamentgewicht:</value>
     <comment>0.1.2-RC</comment>
   </data>
+  <data name="LabelFileFormatMandatory" xml:space="preserve">
+    <value>Dateiformat:*</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="LabelFileName" xml:space="preserve">
     <value>Dateiname:</value>
     <comment>0.0.3-beta</comment>

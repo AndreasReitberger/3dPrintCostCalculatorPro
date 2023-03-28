@@ -97,6 +97,7 @@
                         x:Name="cbSlicer"
                         ItemsSource="{Binding Slicers, Mode=OneWay}"
                         SelectedItem="{Binding Slicer}"
+                        DisplayMemberPath="DisplayName"
                         Margin="5"
                         Height="38"
                         />
@@ -118,7 +119,7 @@
                         </Rectangle.OpacityMask>
                     </Rectangle>
                     <Label
-                        Content="{x:Static localization:Strings.LabelNameMandatory}"
+                        Content="{x:Static localization:Strings.LabelFileFormatMandatory}"
                         MinWidth="120"
                         VerticalAlignment="Center"
                         Margin="5"

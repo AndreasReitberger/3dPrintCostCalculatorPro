@@ -49,16 +49,16 @@
                 <hdx:Viewport3DX 
                     x:Name="view3d"
                     Camera="{Binding Stl3dCamera}"
-                    BackgroundColor="{StaticResource MahApps.Colors.ThemeBackground}"
+                    BackgroundColor="{DynamicResource MahApps.Colors.ThemeBackground}"
                     CameraMode="Inspect"
                     CameraRotationMode="Trackball"
-                    EnableCurrentPosition="True"
+                    EnableCursorPosition="True"
                     RotateAroundMouseDownPoint="{Binding ViewerRotateAroundMouseDownPoint}"
                     EffectsManager="{Binding EffectsManager, Mode=TwoWay}"
                     FXAALevel="Low"
                     BelongsToParentWindow="False"
                     ShowCameraInfo="{Binding ShowCameraInfo}"
-                    EnableSwapChainRendering="False"
+                    EnableSwapChainRendering="False" ZoomRectangleCursor="" ZoomCursor="" RotateCursor="" PanCursor="" ChangeFieldOfViewCursor=""
                     >
                     <hdx:Viewport3DX.InputBindings>
                         <KeyBinding Key="B" Command="hdx:ViewportCommands.BackView" />
@@ -72,12 +72,13 @@
                         <MouseBinding Command="hdx:ViewportCommands.Zoom" Gesture="MiddleClick" />
                         <MouseBinding Command="hdx:ViewportCommands.Pan" Gesture="LeftClick" />
                     </hdx:Viewport3DX.InputBindings>
-                    <hdx:AmbientLight3D Color="#363636" />
+                    <!-- Color="{DynamicResource MahApps.Colors.Accent}" -->
+                    <hdx:AmbientLight3D Color="{DynamicResource MahApps.Colors.ThemeForeground}" />
+                    <hdx:Element3DPresenter Content="{Binding GroupModel}" />
                     <hdx:DirectionalLight3D 
                         Direction="{Binding Stl3dCamera.LookDirection}" 
                         Color="{DynamicResource MahApps.Colors.Accent}" 
                         />
-                    <hdx:Element3DPresenter Content="{Binding GroupModel}" />
                     <hdx:PostEffectMeshBorderHighlight EffectName="highlight" />
                 </hdx:Viewport3DX>
                 <StackPanel Grid.Row="1">
