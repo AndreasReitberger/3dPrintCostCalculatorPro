@@ -2045,6 +2045,10 @@
     <value>Lizenzprüfung ausgeführt =&gt; Zurückgegebene Nachricht: {0}</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Lizenz-Manager: Lizenz = '{0}' / Domäne = '{1}' =&gt; Nachricht {2}</value>
+    <comment>v1.3.7-beta</comment>
+  </data>
   <data name="EventLicenseLastCheckValidFormated" xml:space="preserve">
     <value>Die letzte Lizenzprüfung war gültig, keine Lizenzprüfung ausgeführt: Zuletzt geprüft am {0}</value>
     <comment>0.0.4-beta</comment>
@@ -2445,6 +2449,10 @@
     <value>Einstellungen öffnen</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Gramm</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="GUI" xml:space="preserve">
     <value>GUI (Grafische Benutzeroberfläche)</value>
     <comment>0.0.7-beta</comment>
@@ -2573,9 +2581,33 @@
     <value>Dieser Faktor ist nötig, wenn du Liter / Milliliter anstatt von Gramm oder Kilogramm wählst. Die Software muss wissen, wie viel Liter einem Kilogramm entsprechen. Zum Beispiel, wenn das Pulver 2kg wiegt und 4l Volumen hat, dann gibst du 2 ein (1kg = 2l)</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für die benötigten Filter. Meistens gibst du hier einen Filter pro Druckauftrag an, um dein restliches Resin zu filtern.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für die benötigten Handschuhe. Du kannst hier die benötigte Menge an Handschuhen für einen Druckauftrag angeben, sowie die Kosten für diese.  Meistens wirst du zwei Handschuhe pro Druckauftrag benötigen.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für das benötigte Isopropanol (oder jedes andere Reinigungsmedium). Du kannst hier die benötigte Menge pro Druckauftrag, sowie die Kosten für das Behältnis angeben.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für das Wechseln des Materials. Du kannst hier den Betrag angeben, welchen du pro Materialwechsel berücksichtigen möchtest.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>Berücksichtigt die Düsen-Abnutzung. Du kannst hier den Betrag pro Druckauftrag angeben. Zum Beispiel, wenn deine Düse 50€ kostet, und 1.000 Drucke hält, würdest du hier 0.05€ angeben.</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="InfoPowderRefreshing" xml:space="preserve">
     <value>Dies berücksichtigt das zum Auffrischen benötigte Pulver zusätzlich zu dem Pulver, das zum Drucken des Objekts benötigt wird. Gib das für den Druckauftrag mindestens benötigte Pulver an. Das Tool berechnet das aufgefrischte Material wie folgt: (Min. Pulver im Drucker - Pulver für Objekt) * Aktualisierungsrate für das verwendete Material eingestellt.</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>Berücksichtigt die Druckplatten-Abnutzung. Du kannst hier den Betrag pro Druckauftrag angeben. Zum Beispiel, wenn deine Druckplatte 50€ kostet, und 1.000 Drucke hält, würdest du hier 0.05€ angeben.</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="InfoPrivacyPolicy" xml:space="preserve">
     <value>Deine Privatsphäre ist uns wichtig! Daher sammeln und teilen wir keine deiner wertvollen Informationen! Das Tool arbeitet komplett offline. Nur wenn du ein Pro-Benutzer bist, überprüft die Anwendung deine Lizenz gelegentlich.</value>
@@ -2620,6 +2652,10 @@
   <data name="Key" xml:space="preserve">
     <value>Schlüssel</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Kilogramm</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Kind" xml:space="preserve">
     <value>Art</value>
@@ -4972,6 +5008,10 @@
   <data name="Timestamp" xml:space="preserve">
     <value>Zeitstempel</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Tone</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="TooltipApiKeyRepetier" xml:space="preserve">
     <value>Der API-Schlüssel...</value>

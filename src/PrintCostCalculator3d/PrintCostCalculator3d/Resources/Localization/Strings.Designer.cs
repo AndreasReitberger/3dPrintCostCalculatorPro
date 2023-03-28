@@ -6010,6 +6010,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Gram ähnelt.
+        /// </summary>
+        public static string Gram {
+            get {
+                return ResourceManager.GetString("Gram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Greece ähnelt.
         /// </summary>
         public static string Greece {
@@ -6451,11 +6460,65 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the costs for the needed filters into account. Mostly you would specify 1 filter per print job to filter your resin afterwards. ähnelt.
+        /// </summary>
+        public static string InfoFilterUsage {
+            get {
+                return ResourceManager.GetString("InfoFilterUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the needed gloves into account. You can specify the amount of gloves needed, as well as the costs for it. Mostly you would add 2 gloves for a print job. ähnelt.
+        /// </summary>
+        public static string InfoGlovesWear {
+            get {
+                return ResourceManager.GetString("InfoGlovesWear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the needed isopropanol (or any other cleaning material) into account. You can specify the needed amount per print job here, as well as the container costs. ähnelt.
+        /// </summary>
+        public static string InfoIsopropanolUsage {
+            get {
+                return ResourceManager.GetString("InfoIsopropanolUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes changes for multi material prints into account. You can specify an amount you want to calculate for each material change here. ähnelt.
+        /// </summary>
+        public static string InfoMultiMaterialCosts {
+            get {
+                return ResourceManager.GetString("InfoMultiMaterialCosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the nozzle wear into account. Here, you can specify the amount per print job. For instance, your nozzle costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here. ähnelt.
+        /// </summary>
+        public static string InfoNozzleWear {
+            get {
+                return ResourceManager.GetString("InfoNozzleWear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die This takes the powder needed for refreshing, additionally to the powder needed for the object to print, into account. Add the minimum needed powder for the print job. The tool will calculate the refreshed material like: (min. powder in printer - powder for object) * refresh rate set for the material used. ähnelt.
         /// </summary>
         public static string InfoPowderRefreshing {
             get {
                 return ResourceManager.GetString("InfoPowderRefreshing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the print sheet wear into account. Here, you can specify the amount per print job. For instance, your print sheet costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here. ähnelt.
+        /// </summary>
+        public static string InfoPrintSheetWear {
+            get {
+                return ResourceManager.GetString("InfoPrintSheetWear", resourceCulture);
             }
         }
         
@@ -6663,6 +6726,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Key {
             get {
                 return ResourceManager.GetString("Key", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Kilogram ähnelt.
+        /// </summary>
+        public static string Kilogram {
+            get {
+                return ResourceManager.GetString("Kilogram", resourceCulture);
             }
         }
         
@@ -13188,6 +13260,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Togo {
             get {
                 return ResourceManager.GetString("Togo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ton ähnelt.
+        /// </summary>
+        public static string Ton {
+            get {
+                return ResourceManager.GetString("Ton", resourceCulture);
             }
         }
         

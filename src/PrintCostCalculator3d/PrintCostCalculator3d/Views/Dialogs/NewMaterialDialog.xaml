@@ -25,6 +25,7 @@
         <converters:MaterialFamilyLocalizedNameConverter x:Key="MaterialFamilyLocalizedNameConverter" />
         <converters:MaterialTypeLocalizedNameConverter x:Key="MaterialTypeLocalizedNameConverter" />
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+        <converters:UnitToLocalizedStringConverter x:Key="UnitToLocalizedStringConverter" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -380,13 +381,20 @@
                                 Margin="5"
                                 >
                                     <ComboBox
-                                    DockPanel.Dock="Right"
-                                    ItemsSource="{Binding Units}" 
-                                    Height="38"
-                                    MinWidth="64"
-                                    SelectedItem="{Binding Unit}"
-                                    />
-
+                                        DockPanel.Dock="Right"
+                                        ItemsSource="{Binding Units}" 
+                                        Height="38"
+                                        MinWidth="64"
+                                        SelectedItem="{Binding Unit}"
+                                        >
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock
+                                        Text="{Binding ., Converter={StaticResource UnitToLocalizedStringConverter}}"
+                                        />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
                                     <mah:NumericUpDown
                                     x:Name="nudSize"
                                     HorizontalAlignment="Stretch"

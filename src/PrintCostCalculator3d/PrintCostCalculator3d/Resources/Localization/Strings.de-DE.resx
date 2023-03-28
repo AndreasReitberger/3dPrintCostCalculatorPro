@@ -5460,9 +5460,45 @@
   <data name="CustomerPdfFile" xml:space="preserve">
     <value>PDF (Kunde)</value>
     <comment>v1.3.7</comment>
-	</data>
+  </data>
   <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
     <value>Lizenz-Manager: Lizenz = '{0}' / Domäne = '{1}' =&gt; Nachricht {2}</value>
     <comment>v1.3.7-beta</comment>
+  </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Gramm</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für die benötigten Filter. Meistens gibst du hier einen Filter pro Druckauftrag an, um dein restliches Resin zu filtern.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für die benötigten Handschuhe. Du kannst hier die benötigte Menge an Handschuhen für einen Druckauftrag angeben, sowie die Kosten für diese.  Meistens wirst du zwei Handschuhe pro Druckauftrag benötigen.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für das benötigte Isopropanol (oder jedes andere Reinigungsmedium). Du kannst hier die benötigte Menge pro Druckauftrag, sowie die Kosten für das Behältnis angeben.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für das Wechseln des Materials. Du kannst hier den Betrag angeben, welchen du pro Materialwechsel berücksichtigen möchtest.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>Berücksichtigt die Düsen-Abnutzung. Du kannst hier den Betrag pro Druckauftrag angeben. Zum Beispiel, wenn deine Düse 50€ kostet, und 1.000 Drucke hält, würdest du hier 0.05€ angeben.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>Berücksichtigt die Druckplatten-Abnutzung. Du kannst hier den Betrag pro Druckauftrag angeben. Zum Beispiel, wenn deine Druckplatte 50€ kostet, und 1.000 Drucke hält, würdest du hier 0.05€ angeben.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Kilogramm</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Tone</value>
+    <comment>v1.3.8</comment>
   </data>
 </root>
