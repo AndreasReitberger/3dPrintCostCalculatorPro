@@ -1164,11 +1164,12 @@
                                         DockPanel.Dock="Bottom"
                                         >
                                         <!-- Button Slice Selection -->
+                                        <!-- Command="{Binding SliceSelectedStlFilesChildWindowCommand}" -->
                                         <Button                                          
                                             Margin="5"
                                             VerticalAlignment="Top"
-                                            Height="38"
-                                            Command="{Binding SliceSelectedStlFilesChildWindowCommand}"
+                                            Height="38"                                           
+                                            Command="{Binding SliceSelectedStlFilesCommand}"
                                             Grid.Row="2"
                                             >
                                             <Button.Content>

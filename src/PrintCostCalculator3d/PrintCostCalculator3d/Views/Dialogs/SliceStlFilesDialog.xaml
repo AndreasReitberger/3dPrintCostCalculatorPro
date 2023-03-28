@@ -125,6 +125,7 @@
                             x:Name="cbSlicer"
                             ItemsSource="{Binding Slicers, Mode=OneWay}"
                             SelectedItem="{Binding SlicerName}"
+                            DisplayMemberPath="SlicerName"
                             Margin="5"
                             Height="38"
                             IsEnabled="{Binding IsWorking, Converter={StaticResource BooleanReverseConverter}, UpdateSourceTrigger=PropertyChanged}"

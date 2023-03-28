@@ -1,15 +1,11 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -286,7 +282,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 StlFiles = stlFiles ?? new();
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
                 FilesForImport.CollectionChanged += FilesForImport_CollectionChanged;
-
+                Task.Run(async () =>
+                {
+                    await OnDialogVisibleAsync();
+                });
                 logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
@@ -343,6 +342,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             IsLoading = true;
 
                             Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            SlicerName = Slicers?.FirstOrDefault();
                             Commands = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
@@ -719,7 +719,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Slicer3dCommand cmd = o as Slicer3dCommand;
+                Slicer3dCommand? cmd = o as Slicer3dCommand;
                 return cmd.Slicer.Equals(SlicerName);
             };
         }
@@ -727,7 +727,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Lifecycle
-        public async Task OnViewVisibleAsync()
+        public async Task OnDialogVisibleAsync()
         {
             await Task.Run(async () =>
             {
