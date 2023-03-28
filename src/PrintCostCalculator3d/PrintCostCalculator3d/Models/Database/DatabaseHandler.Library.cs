@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.Models.Database.Events;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using SQLiteNetExtensionsAsync.Extensions;
 using System.Collections.Generic;
 using System.Linq;
@@ -286,6 +287,10 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetPrinterWithChildrenAsync(Printer3d printer)
         {
+            if(printer?.SlicerConfig != null)
+            {
+                await SetSlicerConfigWithChildrenAsync(printer.SlicerConfig).ConfigureAwait(false);
+            }
             await DatabaseAsync
                 .InsertOrReplaceWithChildrenAsync(printer, recursive: true)
                 ;
@@ -829,6 +834,42 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int> DeleteCustomAdditionAsync(CustomAddition customAddition)
         {
             return await DatabaseAsync.DeleteAsync<CustomAddition>(customAddition?.Id);
+        }
+
+        #endregion
+
+        #region SlicerConfigs
+
+        public async Task<List<Printer3dSlicerConfig>> GetSlicerConfigWithChildrenAsync()
+        {
+            return await DatabaseAsync
+                .GetAllWithChildrenAsync<Printer3dSlicerConfig>(recursive: true)
+                ;
+        }
+
+        public async Task<Printer3dSlicerConfig> GetSlicerConfigWithChildrenAsync(Guid id)
+        {
+            return await DatabaseAsync
+                .GetWithChildrenAsync<Printer3dSlicerConfig>(id, recursive: true)
+                ;
+        }
+
+        public async Task SetSlicerConfigWithChildrenAsync(Printer3dSlicerConfig config)
+        {
+            await DatabaseAsync.InsertOrReplaceWithChildrenAsync(config, recursive: true);
+        }
+
+        public async Task SetSlicerConfigsWithChildrenAsync(List<Printer3dSlicerConfig> configs, bool replaceExisting = true)
+        {
+            if (replaceExisting)
+                await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(configs);
+            else
+                await DatabaseAsync.InsertAllWithChildrenAsync(configs);
+        }
+
+        public async Task<int> DeleteSlicerConfigAsync(Printer3dSlicerConfig configs)
+        {
+            return await DatabaseAsync.DeleteAsync<Printer3dSlicerConfig>(configs?.Id);
         }
 
         #endregion
