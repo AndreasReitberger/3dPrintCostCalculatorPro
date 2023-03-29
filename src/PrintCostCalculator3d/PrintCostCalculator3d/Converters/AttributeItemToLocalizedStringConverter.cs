@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Converters
         {
             if (value is not CalculationAttributeItem type)
             {
-                return "-/-";
+                return "n.a.";
             }
 
             string tabName = type switch

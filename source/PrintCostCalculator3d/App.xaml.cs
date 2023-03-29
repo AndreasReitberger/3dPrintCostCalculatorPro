@@ -20,7 +20,7 @@ namespace PrintCostCalculator3d
     {
         #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
-        readonly string SyncfusionKey = "MTE1NzkyOUAzMjMwMmUzNDJlMzBZVmM2ZmxxMFI1dEM4NDZVR1FDVzNLZVpjcWZrbnlLajFwdHR3THdoOWZVPQ==";
+        readonly string SyncfusionKey = "MTUyNjgxM0AzMjMxMmUzMTJlMzMzNWFQTWJoSER4RWwyU2o0SlB6RjVITXpzMk00b3BsR2xqRDVKOGFGR0dPTTA9";
         
         Mutex _mutex;
         DispatcherTimer _dispatcherTimer;
