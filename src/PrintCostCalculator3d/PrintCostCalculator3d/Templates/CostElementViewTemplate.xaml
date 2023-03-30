@@ -16,7 +16,6 @@
         <converters:AttributeItemToLocalizedStringConverter x:Key="AttributeItemToLocalizedStringConverter"/>
         <converters:AttributeTypeToLocalizedStringConverter x:Key="AttributeTypeToLocalizedStringConverter"/>
     </UserControl.Resources>
-
     <Border
         BorderBrush="{DynamicResource MahApps.Brushes.Gray9}"
         BorderThickness="1"
@@ -31,13 +30,13 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition />
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <!-- Checkbox -->
             <!-- Icon -->
             <Rectangle
-                Margin="0,15" 
+                Margin="0,5" 
                 Style="{StaticResource RectangleItemTemplate}"
                 Grid.RowSpan="2"
                 >
@@ -57,7 +56,7 @@
                 >
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockItemTemplate}">
-                        <Setter Property="Margin" Value="0,0,0,0" />
+                        <Setter Property="Margin" Value="0" />
                         <Setter Property="FontSize" Value="12" />
                         <Setter Property="FontWeight" Value="Bold" />
                     </Style>
@@ -65,7 +64,7 @@
             </TextBlock>
             <!---->
             <Border
-                Margin="8,4"
+                Margin="0,4"
                 Grid.Row="1"
                 Grid.Column="1"
                 Background="{DynamicResource MahApps.Brushes.Accent3}"
