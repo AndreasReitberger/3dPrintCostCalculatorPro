@@ -3685,6 +3685,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new()
                 {
                     Title = Strings.CalculationResult,
+                    //Style = Application.Current.Resources["FullWidthCustomDialogStyle"] as Style
                 };
                 CalculationResultsDialogViewModel calcResultViewModel = new(async instance =>
                 {

@@ -6584,4 +6584,8 @@
     <value>Ton</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="ShowDiagramLegend" xml:space="preserve">
+    <value>Show diagram legend?</value>
+    <comment>v1.3.8</comment>
+  </data>
 </root>

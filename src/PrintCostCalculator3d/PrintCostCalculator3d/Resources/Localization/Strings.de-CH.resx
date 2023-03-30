@@ -4768,6 +4768,10 @@
     <value>Zeige Kamerainfos an?</value>
     <comment>0.0.2-beta</comment>
   </data>
+  <data name="ShowDiagramLegend" xml:space="preserve">
+    <value>Zeige Diagramm-Legende?</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ShowEdit" xml:space="preserve">
     <value>Anzeigen oder bearbeiten</value>
     <comment>v1.2.10</comment>
