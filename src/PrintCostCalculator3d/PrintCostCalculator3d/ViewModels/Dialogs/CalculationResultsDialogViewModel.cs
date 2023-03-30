@@ -6,6 +6,7 @@ using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
+using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
@@ -961,6 +962,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (paramter is string target)
                 {
+                    string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
+                    CultureInfo currentCulture = LocalizationManager.GetInstance(currencyCulture).Culture;
                     string filePath = string.Empty;
                     switch (target)
                     {
@@ -996,7 +999,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                                 Date = Date,
                             };
-                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart);
+                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart, currentCulture);
                             break;
                         case "PdfCustomer":
                             filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, SelectedCalculation?.Name);
@@ -1016,6 +1019,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 AddFileList = AddFileList,
                                 AddChart = AddChart,
                                 AddAttribution = AddAttributionLineToExportedFile,
+                                ShowMarginOnCustomerExports = true,
 
                                 CompanyName = CompanyName,
                                 CompanyAddress = CompanyAddress,
@@ -1030,7 +1034,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                                 Date = Date,
                             };
-                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart);
+                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, currentCulture);
                             break;
                         case "Excel":
                             filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
