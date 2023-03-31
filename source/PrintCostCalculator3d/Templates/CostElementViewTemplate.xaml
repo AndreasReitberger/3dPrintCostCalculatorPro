@@ -16,8 +16,6 @@
         <converters:AttributeItemToLocalizedStringConverter x:Key="AttributeItemToLocalizedStringConverter"/>
         <converters:AttributeTypeToLocalizedStringConverter x:Key="AttributeTypeToLocalizedStringConverter"/>
     </UserControl.Resources>
-
-
     <Border
         BorderBrush="{DynamicResource MahApps.Brushes.Gray9}"
         BorderThickness="1"
