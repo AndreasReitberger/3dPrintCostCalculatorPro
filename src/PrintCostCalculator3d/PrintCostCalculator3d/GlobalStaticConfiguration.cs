@@ -35,7 +35,7 @@ namespace PrintCostCalculator3d
         // Support
         public static string SupportEmail = "kontakt@andreas-reitberger.de";
         public static string SupportUri = "https://andreas-reitberger.de/en/kontaktiere-uns/";
-        public static string AccountUri = "https://andreas-reitberger.de/en/my-account/orders/";
+        public static string AccountUri = "https://andreas-reitberger.de/mein-konto/license-manage/";
         public static string DocumentationUri = "https://andreas-reitberger.de/en/docs/3d-druckkosten-kalkulator/";
 
         // License
