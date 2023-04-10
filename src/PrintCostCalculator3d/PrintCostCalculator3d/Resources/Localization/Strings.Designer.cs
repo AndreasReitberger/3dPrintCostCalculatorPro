@@ -13354,6 +13354,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The cost for a kW/h..
+        /// </summary>
+        public static string ToolTip_EnergyPrice {
+            get {
+                return ResourceManager.GetString("ToolTip_EnergyPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter the min. powder needed here (liter).
         /// </summary>
         public static string ToolTip_EnterMinimumPowderNeededInBuildArea {
@@ -13431,6 +13440,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ToolTip_OpenGCodeEditor {
             get {
                 return ResourceManager.GetString("ToolTip_OpenGCodeEditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here you can define an average value for the powerlevel through out your print. For instance, if you printer has 100 W max. power consumption, and the power level is set to 75%, the power for the energy price will be calculated as: 0.1[kW] * 0.75 * PrintDuration[h] * EnergyPrice[CUR/kWh]..
+        /// </summary>
+        public static string ToolTip_PowerLevel {
+            get {
+                return ResourceManager.GetString("ToolTip_PowerLevel", resourceCulture);
             }
         }
         

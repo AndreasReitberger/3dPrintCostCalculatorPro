@@ -5513,4 +5513,12 @@
     <value>Als Kunden-Pdf-Datei exportieren</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="ToolTip_EnergyPrice" xml:space="preserve">
+    <value>Der Preis für eine kW/h.</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="ToolTip_PowerLevel" xml:space="preserve">
+    <value>Hier kannst du einen Durchschnittswert für die Leistungsstufe deines Druckes definieren. Wenn dein Drucker beispielsweise 100 W max. Leistung und die Leistungsstufe auf 75 % eingestellt ist, wird die Leistung für die Energiepreisberechnung so berechnet: 0,1[kW] * 0,75 * Druckdauer[h] * Energiepreis[CUR/kWh].</value>
+    <comment>v1.3.8</comment>
+  </data>
 </root>

@@ -6112,6 +6112,10 @@
     <value>Edit profile</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="ToolTip_EnergyPrice" xml:space="preserve">
+    <value>The cost for a kW/h.</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
     <value>Enter the min. powder needed here (liter)</value>
     <comment>1.1.7-beta</comment>
@@ -6147,6 +6151,10 @@
   <data name="ToolTip_OpenGCodeEditor" xml:space="preserve">
     <value>Open gcode editor</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="ToolTip_PowerLevel" xml:space="preserve">
+    <value>Here you can define an average value for the powerlevel through out your print. For instance, if you printer has 100 W max. power consumption, and the power level is set to 75%, the power for the energy price will be calculated as: 0.1[kW] * 0.75 * PrintDuration[h] * EnergyPrice[CUR/kWh].</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_Reload" xml:space="preserve">
     <value>Reload</value>
