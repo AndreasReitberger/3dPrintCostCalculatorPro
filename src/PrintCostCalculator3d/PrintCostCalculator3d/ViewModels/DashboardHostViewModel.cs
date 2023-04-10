@@ -3070,6 +3070,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+        
         public ICommand AddSelectedGcodesToCalculationCommand => new RelayCommand(async (p) => await AddSelectedGcodesToCalculationAction());
         async Task AddSelectedGcodesToCalculationAction()
         {

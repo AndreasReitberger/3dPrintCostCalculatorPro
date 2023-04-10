@@ -228,15 +228,6 @@
 
                             <!-- Selected Gcodes -->
                             <DockPanel>
-                                <!-- Help info 
-                                <Rectangle 
-                                    VerticalAlignment="Top"
-                                    DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.HelpTextNewGcodeSelectionMethod}" 
-                                    Style="{StaticResource HelpImageRectangle}" Margin="10">
-                                    <Rectangle.Resources>
-                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
-                                    </Rectangle.Resources>
-                                </Rectangle>-->
                                 <!-- Icon -->
                                 <Rectangle 
                                     VerticalAlignment="Top"
@@ -250,58 +241,71 @@
                                 <Label 
                                     VerticalAlignment="Top"
                                     Content="{x:Static localization:Strings.LabelGcodeOrPrintInformation}" 
-                                    Margin="2,10" MinWidth="160"/>
+                                    Margin="2,10" MinWidth="160"
+                                    />
+
+                                <!-- Delete Button -->
+                                <Button 
+                                    VerticalAlignment="Top"
+                                    Command="{Binding DeleteSelectedFilesCommand}" 
+                                    HorizontalAlignment="Right"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ImageButton}"
+                                    >
+                                    <Button.Content>
+                                        <Rectangle
+                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </Button.Content>
+                                </Button>
+
                                 <!-- Add manual file information -->
                                 <Button 
                                     Margin="5" 
-                                    VerticalAlignment="Top" Height="35" Width="45"
+                                    VerticalAlignment="Top"
                                     DockPanel.Dock="Right"
                                     Command="{Binding AddPrintInformationManuallyCommand}" 
+                                    Style="{StaticResource ImageButton}"
                                     ToolTip="{x:Static localization:Strings.AddManuelPrintFileInformation}"
                                     >
-                                    <Button.Style>
-                                        <Style TargetType="Button" BasedOn="{StaticResource ImageButton}">
-                                            <Setter Property="IsEnabled" Value="True"/>
-                                        </Style>
-                                    </Button.Style>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition  />
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                                            <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PlaylistPlus}" />
-                                            </Rectangle.OpacityMask>
-                                        </Rectangle>
-
-                                    </Grid>
+                                    <Rectangle
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=PlaylistPlus}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
                                 </Button>
+                                
                                 <!-- Select from list -->
                                 <Button 
                                     Margin="5" 
-                                    VerticalAlignment="Top" Height="35" Width="45"
+                                    VerticalAlignment="Top"
                                     DockPanel.Dock="Right"
                                     Command="{Binding SelectGcodeFromListCommand}" 
+                                    Style="{StaticResource ImageButton}"
                                     ToolTip="{x:Static localization:Strings.ToolTip_AddGcodeFromList}"
                                     >
-                                    <Button.Style>
-                                        <Style TargetType="Button" BasedOn="{StaticResource ImageButton}">
-                                            <Setter Property="IsEnabled" Value="True"/>
-                                        </Style>
-                                    </Button.Style>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition  />
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                                            <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=ListAdd}" />
-                                            </Rectangle.OpacityMask>
-                                        </Rectangle>
-
-                                    </Grid>
+                                    <Rectangle
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Modern Kind=ListAdd}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
                                 </Button>
 
                                 <!-- Collapse / Expand button -->
@@ -365,11 +369,13 @@
                                     <!-- SelectedItemsList="{Binding SelectedFilesList}" -->
                                     <controls:MultiSelectDataGrid
                                         ItemsSource="{Binding Files}"
+                                        SelectedItemsList="{Binding SelectedFiles, Mode=TwoWay}"
                                         Style="{StaticResource DefaultDataGrid}"
                                         CanUserAddRows="False"
                                         CanUserDeleteRows="True"
                                         AutoGenerateColumns="False"
                                         IsReadOnly="False"
+                                        SelectionMode="Extended"
                                         >
                                         <controls:MultiSelectDataGrid.Columns>
                                             <DataGridTextColumn 
@@ -410,6 +416,37 @@
                                                 Binding="{Binding Quantity}"
                                                 Minimum="1"
                                                 />
+                                            <!-- Delete File Action -->
+                                            <DataGridTemplateColumn
+                                                Header="{x:Static localization:Strings.FileAction}"
+                                                >
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button 
+                                                            VerticalAlignment="Top"
+                                                            Command="{Binding DataContext.DeleteSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
+                                                                AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
+                                                            CommandParameter="{Binding .}"
+                                                            HorizontalAlignment="Right"
+                                                            DockPanel.Dock="Right"
+                                                            Style="{StaticResource ImageButton}"
+                                                            >
+                                                            <Button.Content>
+                                                                <Rectangle
+                                                                    Style="{StaticResource ImageButtonIconRectangle}"
+                                                                    >
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush
+                                                                            Stretch="Uniform"
+                                                                            Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                                            />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                            </Button.Content>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
                                         </controls:MultiSelectDataGrid.Columns>
                                     </controls:MultiSelectDataGrid>
                                 </ScrollViewer>
