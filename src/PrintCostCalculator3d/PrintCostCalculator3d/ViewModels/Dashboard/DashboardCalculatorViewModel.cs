@@ -3370,7 +3370,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     new CalculationAttribute() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = Taxrate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
                     new CalculationAttribute() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true},
-                    new CalculationAttribute() { 
+                    new CalculationAttribute() {
                         Attribute = "HandlingFee",
                         Type = CalculationAttributeType.FixCost,
                         Value = HandlingFee,
@@ -4288,7 +4288,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async(p) => await DeleteSelectedGCodeFilesAction(), p => DeleteSelectedGCodeFilesCommand_CanExecute());
+        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction(), p => DeleteSelectedGCodeFilesCommand_CanExecute());
         bool DeleteSelectedGCodeFilesCommand_CanExecute() => SelectedGcodeFiles?.Count > 0;
         async Task DeleteSelectedGCodeFilesAction()
         {
@@ -4328,7 +4328,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async(p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
+        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
         bool DeleteSelectedFilesCommand_CanExecute() => SelectedFiles?.Count > 0;
         async Task DeleteSelectedFilesAction()
         {
@@ -4373,7 +4373,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if(parameter is File3d file)
+                if (parameter is File3d file)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogDeleteSelectionFormatedHeadline,
@@ -4384,7 +4384,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         try
                         {
-                            if(Files.Remove(file))                       
+                            if (Files.Remove(file))
                                 OnPropertyChanged(nameof(Files));
                         }
                         catch (Exception exc)

@@ -611,7 +611,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             string name = curItem?.Name?.Replace($"({file.Name})", string.Empty);
                             double value = item.Sum(item => item.Value);
 
-                            if(settings?.ShowMarginOnCustomerExports == false)
+                            if (settings?.ShowMarginOnCustomerExports == false)
                             {
                                 if (curItem?.AttributeType == CalculationAttributeType.Margin)
                                 {
@@ -619,13 +619,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                     continue;
                                 }
                                 // Don't apply the margin on a fix cost item
-                                else if( curItem?.AttributeType != CalculationAttributeType.FixCost)
+                                else if (curItem?.AttributeType != CalculationAttributeType.FixCost)
                                 {
                                     // Add the margin
                                     value += margin;
                                 }
                             }
-                            
+
                             if (curItem?.AttributeType == CalculationAttributeType.Workstep)
                             {
                                 // Combine worsteps of same name
@@ -678,7 +678,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             currentY = 0;
                         }
 
-                        if(j == 0)
+                        if (j == 0)
                         {
                             // Draw the overall headline after size check, otherwise the headline can land on the previous page
                             graphics.DrawString(additions, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - additionsStringSize.Width) / 2), // - leftMargin,
@@ -702,11 +702,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     // Unlinked, common costs
                     List<IGrouping<string, Calculation3dChartItem>> commonCosts = costs
                         .Where(f => f?.FileId == Guid.Empty &&
-                        f.AttributeType != CalculationAttributeType.Margin && 
+                        f.AttributeType != CalculationAttributeType.Margin &&
                         f.AttributeType != CalculationAttributeType.Workstep)
                         .GroupBy(ws => ws.Name)
                         .ToList();
-                    if(commonCosts?.Count > 0)
+                    if (commonCosts?.Count > 0)
                     {
                         string common = Strings.CommonCosts;
                         SizeF commonStringSize = fontBodyBold.MeasureString(common);
@@ -799,7 +799,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         //.GroupBy(cost => cost.AttributeType)
                         .GroupBy(ws => ws.Name)
                         .ToList();
-                    if(workstepCosts?.Count > 0)
+                    if (workstepCosts?.Count > 0)
                     {
                         string worksteps = Strings.Worksteps;
                         SizeF workstepsStringSize = fontBodyBold.MeasureString(worksteps);

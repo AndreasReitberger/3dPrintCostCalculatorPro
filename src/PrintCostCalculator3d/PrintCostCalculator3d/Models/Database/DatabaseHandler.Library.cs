@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetPrinterWithChildrenAsync(Printer3d printer)
         {
-            if(printer?.SlicerConfig != null)
+            if (printer?.SlicerConfig != null)
             {
                 await SetSlicerConfigWithChildrenAsync(printer.SlicerConfig).ConfigureAwait(false);
             }
