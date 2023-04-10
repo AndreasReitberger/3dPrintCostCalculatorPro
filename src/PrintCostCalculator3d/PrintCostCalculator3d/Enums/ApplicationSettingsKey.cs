@@ -126,6 +126,8 @@
         Calculation_ExcludeWorkstepsFromMarginCalculation,
         Calculation_ExcludePrinterCostsFromMarginCalculation,
         Calculation_ExcludeMaterialCostsFromMarginCalculation,
+        Calculation_ExcludeHandlingFeeFromMarginCalculation,
+        Calculation_ApplyHandlingFeePerFile,
         Calculation_FailRate,
         Calculation_Filament_ApplyNozzleWearCosts,
         Calculation_Filament_NozzleReplacementCosts,

@@ -389,6 +389,10 @@
     <value>Erweiterete Gewinnberechnungs-Einstellungen anwenden</value>
     <comment>v1.2.3</comment>
   </data>
+  <data name="ApplyHandlingFeePerFile" xml:space="preserve">
+    <value>Handlungspauschale pro Datei anwenden?</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ApplyManualPrintInformation" xml:space="preserve">
     <value>Manuelle Druck-Informationen anwenden</value>
     <comment>1.1.4-beta</comment>
@@ -704,6 +708,10 @@
   <data name="CommandExportGcodeExample" xml:space="preserve">
     <value>-export-gcode...</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="CommonCosts" xml:space="preserve">
+    <value>Gemeinsame Kosten</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Community" xml:space="preserve">
     <value>Community</value>
@@ -2192,6 +2200,10 @@
   <data name="ExcludeFromMarginCalculation" xml:space="preserve">
     <value>Aus Gewinnberechnung ausnehmen?</value>
     <comment>v1.2.3</comment>
+  </data>
+  <data name="ExcludeHandlingFeeFromMarginCalculation" xml:space="preserve">
+    <value>Handlungspauschale aus der Gewinnberechnung ausnehmen?</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="ExcludeMaterialCostsFromMarginCalculation" xml:space="preserve">
     <value>Materialkosten aus der Gewinnberechnung ausnehmen?</value>
@@ -3874,6 +3886,10 @@
     <value>Neuer Arbeitsschritt (neues Fenster)</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
     <value>Du hast noch kein Konto? Klicke unten, um einen neuen Account zu erstellen [Partner-Link, wir verdienen Provision, wenn du über diesen Link ein Konto erstellst].</value>
     <comment>v1.2.10</comment>
@@ -5139,6 +5155,10 @@
     <value>Bitte beachte, dass beim Parsen einer Gcode-Datei nur das Volume genommen wird. Das Gewicht wird später anhand der Dichte des/der ausgewählten Materials/Materialien berechnet.</value>
     <comment>1.2.10</comment>
   </data>
+  <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
+    <value>Ob die Bearbeitungsgebühr für jede Datei oder nur einmal pro Berechnungsauftrag festgelegt werden soll.</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ToolTip_LexOfficeSync" xml:space="preserve">
     <value>Dadurch wird die Kundensynchronisierung von LexOffice aktiviert. Nach der Aktivierung werden alle bestehenden Kunden aus LexOffice abgerufen und in die lokale Datenbank eingefügt.</value>
     <comment>v1.2.10</comment>
@@ -5462,6 +5482,10 @@
   </data>
   <data name="Years" xml:space="preserve">
     <value>Jahre</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="YesOverwrite" xml:space="preserve">
     <value>Ja, überschreiben</value>

@@ -745,6 +745,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Apply the handling fee for each file?.
+        /// </summary>
+        public static string ApplyHandlingFeePerFile {
+            get {
+                return ResourceManager.GetString("ApplyHandlingFeePerFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Apply manual print job infos.
         /// </summary>
         public static string ApplyManualPrintInformation {
@@ -1767,6 +1776,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string CommandExportGcodeExample {
             get {
                 return ResourceManager.GetString("CommandExportGcodeExample", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Common costs.
+        /// </summary>
+        public static string CommonCosts {
+            get {
+                return ResourceManager.GetString("CommonCosts", resourceCulture);
             }
         }
         
@@ -5304,6 +5322,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ExcludeFromMarginCalculation {
             get {
                 return ResourceManager.GetString("ExcludeFromMarginCalculation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exclude handling fee from margin calculation?.
+        /// </summary>
+        public static string ExcludeHandlingFeeFromMarginCalculation {
+            get {
+                return ResourceManager.GetString("ExcludeHandlingFeeFromMarginCalculation", resourceCulture);
             }
         }
         
@@ -10141,6 +10168,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No.
+        /// </summary>
+        public static string No {
+            get {
+                return ResourceManager.GetString("No", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You don&apos;t have an account yet? Click below to create a new one [Affiliate Link, wo earn commission if you create an account over this link]..
         /// </summary>
         public static string NoAccountCreateNewOneAffiliateLink {
@@ -13399,6 +13435,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Whether to set the handling fee for each file or only once per calculation job..
+        /// </summary>
+        public static string ToolTip_HandlingFeeSettings {
+            get {
+                return ResourceManager.GetString("ToolTip_HandlingFeeSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This will enable the customer sync from LexOffice. Once enabled, it will fetch all existing customers from LexOffice and insert it in the local database..
         /// </summary>
         public static string ToolTip_LexOfficeSync {
@@ -14556,6 +14601,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Yemen {
             get {
                 return ResourceManager.GetString("Yemen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yes.
+        /// </summary>
+        public static string Yes {
+            get {
+                return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
         

@@ -651,6 +651,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
+        public bool _excludeHandlingFeeFromMarginCalculation = true;
+        public bool ExcludeHandlingFeeFromMarginCalculation
+        {
+            get => _excludeHandlingFeeFromMarginCalculation;
+            set
+            {
+                if (_excludeHandlingFeeFromMarginCalculation == value) return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, value);
+                }
+                _excludeHandlingFeeFromMarginCalculation = value;
+                OnPropertyChanged();
+            }
+        }
+
         public bool _excludePrinterCostsFromMarginCalculation = false;
         public bool ExcludePrinterCostsFromMarginCalculation
         {
@@ -679,6 +695,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation, value);
                 }
                 _excludeMaterialCostsFromMarginCalculation = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public bool _applyHandlingFeePerFile = false;
+        public bool ApplyHandlingFeePerFile
+        {
+            get => _applyHandlingFeePerFile;
+            set
+            {
+                if (_applyHandlingFeePerFile == value) return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, value);
+                }
+                _applyHandlingFeePerFile = value;
                 OnPropertyChanged();
             }
         }
@@ -2505,8 +2537,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                         ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings,
                         ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation,
+                        ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation,
                         ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation,
                         ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation,
+                        ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile,
 
                         ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions,
                         ApplicationSettingsKey.Calculation_LastProcedure,
@@ -2594,8 +2628,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             ApplyEnhancedMarginSettings = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings);
                             ExcludeWorkstepsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation);
+                            ExcludeHandlingFeeFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, true);
                             ExcludePrinterCostsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation);
                             ExcludeMaterialCostsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation);
+                            ApplyHandlingFeePerFile = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, false);
 
                             ApplyProcedureSpecificAdditions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions);
                             Procedure = DatabaseHandler.Instance.GetSettingsObject<Material3dFamily>(settings, ApplicationSettingsKey.Calculation_LastProcedure);
@@ -3334,7 +3370,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     new CalculationAttribute() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = Taxrate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
                     new CalculationAttribute() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true},
-                    new CalculationAttribute() { Attribute = "HandlingFee", Type = CalculationAttributeType.FixCost, Value = HandlingFee},
+                    new CalculationAttribute() { 
+                        Attribute = "HandlingFee",
+                        Type = CalculationAttributeType.FixCost,
+                        Value = HandlingFee,
+                        SkipForMargin = ExcludeHandlingFeeFromMarginCalculation,
+                        ApplyPerFile = ApplyHandlingFeePerFile,
+                    },
                 };
                 /*
                 calculation.FixCosts = new ObservableCollection<CalculationAttribute>()

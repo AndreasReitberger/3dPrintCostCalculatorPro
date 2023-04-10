@@ -699,6 +699,100 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         j++;
                     }
 
+                    // Unlinked, common costs
+                    List<IGrouping<string, Calculation3dChartItem>> commonCosts = costs
+                        .Where(f => f?.FileId == Guid.Empty &&
+                        f.AttributeType != CalculationAttributeType.Margin && 
+                        f.AttributeType != CalculationAttributeType.Workstep)
+                        .GroupBy(ws => ws.Name)
+                        .ToList();
+                    if(commonCosts?.Count > 0)
+                    {
+                        string common = Strings.CommonCosts;
+                        SizeF commonStringSize = fontBodyBold.MeasureString(common);
+
+                        // Create table
+                        PdfGrid pdfGridDetails = new()
+                        {
+                            Style = gridStyle
+                        };
+                        // Prepare header
+                        pdfGridDetails.Columns.Add(2);
+                        _ = pdfGridDetails.Headers.Add(1);
+                        PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                        pdfGridHeader.Height = 24;
+
+                        pdfGridHeader.Cells[0].Value = Strings.Additional;
+                        pdfGridHeader.Cells[1].Value = Strings.Costs;
+                        //pdfGridHeader.Cells[2].Value = Strings.Margin;
+                        foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                        pdfGridHeader.Style = headerStyle;
+
+                        int i = 0;
+                        j = 0;
+                        foreach (IGrouping<string, Calculation3dChartItem> cost in commonCosts)
+                        {
+                            Calculation3dChartItem? curItem = cost.FirstOrDefault();
+                            //string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
+                            string name = curItem?.Name ?? string.Empty;
+                            double value = cost.Sum(item => item.Value);
+
+                            // Combine worsteps of same name
+                            List<IGrouping<string, Calculation3dChartItem>> combinedCosts = cost.GroupBy(ws => ws.Name).ToList();
+                            // For worksteps, don't sum the costs, print it individually.
+                            foreach (IGrouping<string, Calculation3dChartItem> workstepsGroup in combinedCosts)
+                            {
+                                Calculation3dChartItem workstepItem = workstepsGroup.First();
+                                int alternate = i % 2;
+                                name = workstepItem.Name;
+                                value = workstepsGroup.Sum(ws => ws.Value);
+
+                                PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                                pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                                pdfGridRow.Height = 20;
+
+                                pdfGridRow.Cells[0].Value = name;
+                                pdfGridRow.Cells[1].Value = value.ToString("C", culture);
+                                i++;
+                            }
+                        }
+
+                        foreach (PdfGridRow row in pdfGridDetails.Rows)
+                        {
+                            foreach (PdfGridCell cell in row.Cells)
+                            {
+                                cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                                cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                                cell.Style.Borders.All = PdfPens.Transparent;
+                            }
+                        }
+                        float gridHeight = CalculateGridHeight(pdfGridDetails);
+                        // Detect page overlap
+                        if (currentY + gridHeight + additionsStringSize.Height + (j == 0 ? commonStringSize.Height + 24 : 0) + 24 * 2 > bounds.Height) // * document.Pages.Count)
+                        {
+                            page = document.Pages.Add();
+                            graphics = page.Graphics;
+                            currentY = 0;
+                        }
+
+                        if (j == 0)
+                        {
+                            // Draw the overall headline after size check, otherwise the headline can land on the previous page
+                            graphics.DrawString(common, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - commonStringSize.Width) / 2), // - leftMargin,
+                            currentY += 24 + commonStringSize.Height, commonStringSize.Width, commonStringSize.Height), new PdfStringFormat()
+                            {
+                                Alignment = PdfTextAlignment.Center,
+                            });
+                        }
+                        _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                        currentY += gridHeight;
+                    }
+
                     // Worksteps
                     List<IGrouping<string, Calculation3dChartItem>> workstepCosts = costs
                         .Where(f => f?.FileId == Guid.Empty && f?.AttributeType == CalculationAttributeType.Workstep)
