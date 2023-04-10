@@ -1037,7 +1037,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, currentCulture);
                             break;
                         case "Excel":
-                            filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                            string fileName = SelectedCalculation.Name;
+                            if (SelectedCalculation.Customer != null)
+                            {
+                                fileName += $"_{SelectedCalculation.Customer?.FullName}";
+                            }
+                            filePath = FileManager.SaveFile(filter: StaticStrings.FilterExcelFile, file: fileName);
                             if (!string.IsNullOrEmpty(filePath))
                             {
                                 try
@@ -1089,7 +1094,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             FileManager.OpenFileOrParentFolder(filePath);
                         }
-                        else if (openFile == MessageDialogResult.SecondAuxiliary)
+                        else if (openFile == MessageDialogResult.FirstAuxiliary)
                         {
                             FileManager.OpenFileOrParentFolder(filePath, true);
                         }

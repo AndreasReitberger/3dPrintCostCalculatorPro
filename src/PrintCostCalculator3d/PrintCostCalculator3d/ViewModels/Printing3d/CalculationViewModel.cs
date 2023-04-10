@@ -307,7 +307,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     });
                 if (result == MessageDialogResult.Affirmative)
                 {
-                    string path = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    string path = FileManager.SaveFile(StaticStrings.FilterExcelFile, file: Strings.Calculations);
                     if (!string.IsNullOrEmpty(path))
                     {
                         bool completed = ExcelHandler.ExportCaclulations(Calculations, path, CultureInfo.CurrentCulture, asPdf);
@@ -427,7 +427,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 //
                 else
                 {
-                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile, Strings.Calculations);
                     if (!string.IsNullOrEmpty(filePath))
                     {
                         try
@@ -527,7 +527,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 //
                 else
                 {
-                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile, file: Strings.Calculations);
                     if (!string.IsNullOrEmpty(filePath))
                     {
                         try

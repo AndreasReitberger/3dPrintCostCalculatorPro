@@ -4329,20 +4329,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 //
                 else
                 {
-                    System.Windows.Forms.SaveFileDialog saveFileDialog = new()
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile, file: Strings.Calculations);
+                    if (!string.IsNullOrEmpty(filePath))
                     {
-                        Filter = StaticStrings.FilterExcelFile,
-                    };
-                    if (saveFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                    {
-
+                        FileInfo info = new(filePath);
                         try
                         {
-                            bool result = ExcelHandler.ExportCaclulations(calculations, saveFileDialog.FileName, CultureInfo.CurrentCulture, false);
+                            bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
                                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
-                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, saveFileDialog.FileName),
+                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, info.Name),
                                     MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                     {
                                         AffirmativeButtonText = Strings.OpenFile,
@@ -4351,11 +4348,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    FileManager.OpenFileOrParentFolder(saveFileDialog.FileName);
+                                    FileManager.OpenFileOrParentFolder(filePath);
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(saveFileDialog.FileName);
+                                    string folder = Path.GetDirectoryName(filePath);
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
@@ -4434,22 +4431,19 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 //
                 else
                 {
-                    System.Windows.Forms.SaveFileDialog saveFileDialog = new()
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile, file: Strings.Calculations);
+                    if (!string.IsNullOrEmpty(filePath))
                     {
-                        Filter = StaticStrings.FilterExcelFile,
-                    };
-                    if (saveFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                    {
-
+                        FileInfo info = new(filePath);
                         try
                         {
                             ObservableCollection<Calculation3d> calculations = new();
                             calculations.Add(currentCalculation);
-                            bool result = ExcelHandler.ExportCaclulations(calculations, saveFileDialog.FileName, CultureInfo.CurrentCulture, false);
+                            bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
                                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
-                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, saveFileDialog.FileName),
+                                    string.Format(Strings.DialogExportToFileSucceededForamtedContent, info.Name),
                                     MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                     {
                                         AffirmativeButtonText = Strings.OpenFile,
@@ -4458,11 +4452,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    FileManager.OpenFileOrParentFolder(saveFileDialog.FileName);
+                                    FileManager.OpenFileOrParentFolder(filePath);
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(saveFileDialog.FileName);
+                                    string folder = Path.GetDirectoryName(filePath);
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }

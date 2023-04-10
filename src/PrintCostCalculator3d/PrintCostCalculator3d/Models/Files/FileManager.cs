@@ -1,6 +1,7 @@
 ﻿//using IWshRuntimeLibrary;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,6 +24,7 @@ namespace PrintCostCalculator3d.Models.Files
                 string root = string.Empty, filename = string.Empty;
                 if (!string.IsNullOrEmpty(file))
                 {
+                    file = StringHelper.ReplaceInvalidChars(file);
                     FileInfo fileInfo = new(file);
                     root = fileInfo.DirectoryName;
                     filename = fileInfo.Name;

@@ -2745,7 +2745,7 @@ namespace PrintCostCalculator3d.ViewModels
                 //
                 else
                 {
-                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile, file: Strings.Calculations);
                     if (!string.IsNullOrEmpty(filePath))
                     {
                         try
@@ -2845,7 +2845,12 @@ namespace PrintCostCalculator3d.ViewModels
                 //
                 else
                 {
-                    string filePath = FileManager.SaveFile(StaticStrings.FilterExcelFile);
+                    string fileName = currentCalculation.Name;
+                    if(currentCalculation.Customer != null)
+                    {
+                        fileName += $"_{currentCalculation.Customer?.FullName}";
+                    }
+                    string filePath = FileManager.SaveFile(filter: StaticStrings.FilterExcelFile, file: StringHelper.ReplaceInvalidChars(fileName));
                     if (!string.IsNullOrEmpty(filePath))
                     {
                         try
