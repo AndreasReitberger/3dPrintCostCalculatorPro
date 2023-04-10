@@ -374,7 +374,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         public ICommand AddNewSlicerCommand => new RelayCommand(async (p) => await AddNewSlicerAction());
-        
+
         async Task AddNewSlicerAction()
         {
             try

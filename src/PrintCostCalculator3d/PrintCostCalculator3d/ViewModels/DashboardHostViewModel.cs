@@ -3070,7 +3070,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        
+
         public ICommand AddSelectedGcodesToCalculationCommand => new RelayCommand(async (p) => await AddSelectedGcodesToCalculationAction());
         async Task AddSelectedGcodesToCalculationAction()
         {
@@ -3353,7 +3353,7 @@ namespace PrintCostCalculator3d.ViewModels
                 else
                 {
                     string fileName = currentCalculation.Name;
-                    if(currentCalculation.Customer != null)
+                    if (currentCalculation.Customer != null)
                     {
                         fileName += $"_{currentCalculation.Customer?.FullName}";
                     }
@@ -3457,7 +3457,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Date = Date,
                     };
                     PdfHandler.ExportToPdf(currentCalculation, filePath, settings, null, currentCulture);
-                        
+
                     if (File.Exists(filePath))
                     {
                         MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,
@@ -3478,7 +3478,7 @@ namespace PrintCostCalculator3d.ViewModels
                             FileManager.OpenFileOrParentFolder(filePath, true);
                         }
                     }
-                }           
+                }
             }
             catch (Exception exc)
             {
@@ -3558,7 +3558,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             FileManager.OpenFileOrParentFolder(filePath, true);
                         }
-                    }                       
+                    }
                 }
             }
             catch (Exception exc)

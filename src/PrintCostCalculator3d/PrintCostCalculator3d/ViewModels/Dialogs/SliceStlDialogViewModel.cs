@@ -122,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     _slicerCommand = value;
                     OnPropertyChanged();
                     UpdateExecutionString();
-                    if(SelectedSlicerCommand?.Command != value)
+                    if (SelectedSlicerCommand?.Command != value)
                     {
                         SelectedSlicerCommand = null;
                     }
