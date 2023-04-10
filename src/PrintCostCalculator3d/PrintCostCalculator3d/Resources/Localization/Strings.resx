@@ -421,6 +421,10 @@
     <value>Apply enhanced margin calculation settings</value>
     <comment>v1.2.3</comment>
   </data>
+  <data name="ApplyHandlingFeePerFile" xml:space="preserve">
+    <value>Apply the handling fee for each file?</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ApplyManualPrintInformation" xml:space="preserve">
     <value>Apply manual print job infos</value>
     <comment>1.1.4-beta</comment>
@@ -876,6 +880,10 @@
   <data name="CommandExportGcodeExample" xml:space="preserve">
     <value>-export-gcode...</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="CommonCosts" xml:space="preserve">
+    <value>Common costs</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Community" xml:space="preserve">
     <value>Community</value>
@@ -2447,6 +2455,10 @@
   <data name="ExcludeFromMarginCalculation" xml:space="preserve">
     <value>Exclude from margin calculation</value>
     <comment>v1.2.3</comment>
+  </data>
+  <data name="ExcludeHandlingFeeFromMarginCalculation" xml:space="preserve">
+    <value>Exclude handling fee from margin calculation?</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="ExcludeMaterialCostsFromMarginCalculation" xml:space="preserve">
     <value>Exclude material costs from margin calculation?</value>
@@ -4596,6 +4608,10 @@
     <value>N. Mariana Islands</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
     <value>You don't have an account yet? Click below to create a new one [Affiliate Link, wo earn commission if you create an account over this link].</value>
     <comment>v1.2.10</comment>
@@ -6132,6 +6148,10 @@
     <value>Please note, if you parse a gcode file, only the volume is taken. The weight will be calculated after using the density of the selected material(s).</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
+    <value>Whether to set the handling fee for each file or only once per calculation job.</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="ToolTip_LexOfficeSync" xml:space="preserve">
     <value>This will enable the customer sync from LexOffice. Once enabled, it will fetch all existing customers from LexOffice and insert it in the local database.</value>
     <comment>v1.2.10</comment>
@@ -6559,6 +6579,10 @@
   <data name="Yemen" xml:space="preserve">
     <value>Yemen</value>
     <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="YesOverwrite" xml:space="preserve">
     <value>Yes, overwrite!</value>

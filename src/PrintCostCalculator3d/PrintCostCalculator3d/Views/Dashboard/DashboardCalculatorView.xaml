@@ -684,7 +684,6 @@
                                     </StackPanel>
                                 </GroupBox>
 
-
                                 <!-- Margins -->
                                 <DockPanel>
                                     <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
@@ -717,6 +716,7 @@
                                         ToolTip="{x:Static localization:Strings.TooltipMargin}"
                                         />
                                 </DockPanel>
+                                
                                 <!-- Enahnced margin settings -->
                                 <GroupBox
                                     Margin="0,2">
@@ -768,30 +768,36 @@
                                                 />
                                             <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludePrinterCostsFromMarginCalculation}" 
-                                                OnContent="{x:Static localization:Strings.On}" 
-                                                OffContent="{x:Static localization:Strings.Off}" 
+                                                OnContent="{x:Static localization:Strings.Yes}" 
+                                                OffContent="{x:Static localization:Strings.No}" 
                                                 IsOn="{Binding ExcludePrinterCostsFromMarginCalculation}" 
                                                 Margin="0,0,0,10"
                                                 />
                                             <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludeMaterialCostsFromMarginCalculation}" 
-                                                OnContent="{x:Static localization:Strings.On}" 
-                                                OffContent="{x:Static localization:Strings.Off}" 
+                                                OnContent="{x:Static localization:Strings.Yes}" 
+                                                OffContent="{x:Static localization:Strings.No}" 
                                                 IsOn="{Binding ExcludeMaterialCostsFromMarginCalculation}" 
                                                 Margin="0,0,0,10"
                                                 />
                                             <mah:ToggleSwitch 
                                                 Header="{x:Static localization:Strings.ExcludeWorkstepsFromMarginCalculation}" 
-                                                OnContent="{x:Static localization:Strings.On}" 
-                                                OffContent="{x:Static localization:Strings.Off}" 
+                                                OnContent="{x:Static localization:Strings.Yes}" 
+                                                OffContent="{x:Static localization:Strings.No}" 
                                                 IsOn="{Binding ExcludeWorkstepsFromMarginCalculation}" 
+                                                Margin="0,0,0,10"
+                                                />
+                                            <mah:ToggleSwitch 
+                                                Header="{x:Static localization:Strings.ExcludeHandlingFeeFromMarginCalculation}" 
+                                                OnContent="{x:Static localization:Strings.Yes}" 
+                                                OffContent="{x:Static localization:Strings.No}" 
+                                                IsOn="{Binding ExcludeHandlingFeeFromMarginCalculation}" 
                                                 Margin="0,0,0,10"
                                                 />
                                         </StackPanel>
                                     </StackPanel>
                                 </GroupBox>
-                                
-                                
+                                                          
                                 <!-- Fail Rate -->
                                 <DockPanel>
                                     <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
@@ -823,7 +829,7 @@
                                         />
                                 </DockPanel>
 
-                                <!-- Handling Fee -->
+                                <!-- Handling Fee (old)
                                 <DockPanel>
                                     <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                         <Rectangle.OpacityMask>
@@ -832,7 +838,6 @@
                                     </Rectangle>
                                     <Label Content="{x:Static localization:Strings.LabelHandlingFee}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                     <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
-                                    <!-- Mahapps 1.6 HasDecimals="False" -->
                                     <mah:NumericUpDown Minimum="0" StringFormat="C2" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                             ToolTip="{x:Static localization:Strings.TooltipHandlingFee}"
                                                             >
@@ -844,6 +849,97 @@
                                         </mah:NumericUpDown.Value>
                                     </mah:NumericUpDown>
                                 </DockPanel>
+                                -->
+                                <!-- Handlings Fee Settings -->
+                                <GroupBox
+                                    Margin="0,2">
+                                    <GroupBox.Style>
+                                        <Style TargetType="GroupBox" BasedOn="{StaticResource WithoutHeaderGroupBox}">
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Style.Triggers>
+                                                <DataTrigger 
+                                                    Binding="{Binding ElementName=tglAdvancedHandlingFeeSettings, Path=IsChecked }"
+                                                    Value="True"
+                                                    >
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </GroupBox.Style>
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Rectangle 
+                                                DockPanel.Dock="Right" Width="24" Height="24" 
+                                                ToolTip="{x:Static localization:Strings.ToolTip_HandlingFeeSettings}" 
+                                                Style="{StaticResource HelpImageRectangle}" Margin="10,5">
+                                                <Rectangle.Resources>
+                                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                </Rectangle.Resources>
+                                            </Rectangle>
+                                            <ToggleButton 
+                                                x:Name="tglAdvancedHandlingFeeSettings"
+                                                DockPanel.Dock="Right"
+                                                Style="{StaticResource EditToggleButton}"/>
+                                            <DockPanel
+                                                >
+                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="0,5,0,5">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialDesign Kind=PlayForWork}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <Label Content="{x:Static localization:Strings.LabelHandlingFee}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
+
+                                                <!-- Mahapps 1.6 HasDecimals="False" -->
+                                                <mah:NumericUpDown 
+                                                    Minimum="0"
+                                                    StringFormat="C2"
+                                                    Margin="10,5,15,5" 
+                                                    Width="Auto" HorizontalAlignment="Stretch"
+                                                    ToolTip="{x:Static localization:Strings.TooltipHandlingFee}"
+                                                    DockPanel.Dock="Right"                                                   
+                                                    >
+                                                    <mah:NumericUpDown.Value>
+                                                        <Binding Path="HandlingFee" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </mah:NumericUpDown.Value>
+                                                </mah:NumericUpDown>
+                                            </DockPanel>
+                                            <!--
+                                            <Label
+                                                Content="{x:Static localization:Strings.AdvancedView}"
+                                                Margin="2,5,5,5" MinHeight="32"
+                                                />
+                                            
+                                            <CheckBox 
+                                                x:Name="ckbApplyAdvancedMarginSettings" 
+                                                Content="{x:Static localization:Strings.ApplyEnhancedMarginCalculationSettings}" 
+                                                IsChecked="{Binding ApplyEnhancedMarginSettings}" Margin="2,5,5,5" MinHeight="32"/>
+                                            -->
+                                        </DockPanel>
+                                        <!-- Settings -->
+                                        <StackPanel
+                                            Visibility="{Binding ElementName=tglAdvancedHandlingFeeSettings, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                            >
+                                            <!-- Exclude -->
+                                            <!-- Open Calculation -->
+                                            <TextBlock 
+                                                Style="{StaticResource HeaderTextBlock}" 
+                                                Text="{x:Static localization:Strings.HandlingFee}" 
+                                                />
+                                            <mah:ToggleSwitch 
+                                                Header="{x:Static localization:Strings.ApplyHandlingFeePerFile}" 
+                                                OnContent="{x:Static localization:Strings.Yes}" 
+                                                OffContent="{x:Static localization:Strings.No}" 
+                                                IsOn="{Binding ApplyHandlingFeePerFile}" 
+                                                ToolTip="{x:Static localization:Strings.ToolTip_HandlingFeeSettings}"
+                                                Margin="0,0,0,10"
+                                                />
+
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
