@@ -965,83 +965,89 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
                     CultureInfo currentCulture = LocalizationManager.GetInstance(currencyCulture).Culture;
                     string filePath = string.Empty;
+                    string fileName = SelectedCalculation?.Name;
+                    if (SelectedCalculation.Customer != null)
+                    {
+                        fileName += $"_{SelectedCalculation.Customer?.FullName}";
+                    }
                     switch (target)
                     {
                         case "Pdf":
-                            filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, SelectedCalculation?.Name);
-                            CalculationExporterSettings settings = new()
+                            filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, file: fileName);
+                            if (!string.IsNullOrEmpty(filePath))
                             {
-                                Type = PdfExportType.Default,
-                                AddCompanyInfo = AddCompanyInfo,
-                                AddLogo = AddLogo,
-                                AddVatId = AddVatId,
-                                AddPhoneNumber = AddPhoneNumber,
-                                AddFaxNumber = AddFaxNumber,
-                                AddEmail = AddEmail,
-                                AddWebsite = AddWebsite,
-                                AddCustomer = AddCustomer,
-                                AddDate = AddDate,
-                                AddDetailedCostBreakdown = AddDetailedCostBreakdown,
-                                AddFileList = AddFileList,
-                                AddChart = AddChart,
-                                AddAttribution = AddAttributionLineToExportedFile,
+                                CalculationExporterSettings settings = new()
+                                {
+                                    Type = PdfExportType.Default,
+                                    AddCompanyInfo = AddCompanyInfo,
+                                    AddLogo = AddLogo,
+                                    AddVatId = AddVatId,
+                                    AddPhoneNumber = AddPhoneNumber,
+                                    AddFaxNumber = AddFaxNumber,
+                                    AddEmail = AddEmail,
+                                    AddWebsite = AddWebsite,
+                                    AddCustomer = AddCustomer,
+                                    AddDate = AddDate,
+                                    AddDetailedCostBreakdown = AddDetailedCostBreakdown,
+                                    AddFileList = AddFileList,
+                                    AddChart = AddChart,
+                                    AddAttribution = AddAttributionLineToExportedFile,
 
-                                CompanyName = CompanyName,
-                                CompanyAddress = CompanyAddress,
-                                CompanyZip = CompanyZipCode,
-                                CompanyCity = CompanyCity,
-                                CompanyFax = CompanyFaxNumber,
-                                CompanyPhone = CompanyPhoneNumber,
-                                CompanyMail = CompanyEmail,
-                                CompanyWebsite = CompanyWebsite,
-                                Logo = CompanyLogo,
-                                LogoWidth = CompanyLogoWidth,
+                                    CompanyName = CompanyName,
+                                    CompanyAddress = CompanyAddress,
+                                    CompanyZip = CompanyZipCode,
+                                    CompanyCity = CompanyCity,
+                                    CompanyFax = CompanyFaxNumber,
+                                    CompanyPhone = CompanyPhoneNumber,
+                                    CompanyMail = CompanyEmail,
+                                    CompanyWebsite = CompanyWebsite,
+                                    Logo = CompanyLogo,
+                                    LogoWidth = CompanyLogoWidth,
 
-                                Date = Date,
-                            };
-                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart, currentCulture);
+                                    Date = Date,
+                                };
+                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart, currentCulture);
+                            }
                             break;
                         case "PdfCustomer":
-                            filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, SelectedCalculation?.Name);
-                            CalculationExporterSettings settingsCustomer = new()
+                            filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, file: $"{Strings.Customer}_{fileName}");
+                            if (!string.IsNullOrEmpty(filePath))
                             {
-                                Type = PdfExportType.Customer,
-                                AddCompanyInfo = AddCompanyInfo,
-                                AddLogo = AddLogo,
-                                AddVatId = AddVatId,
-                                AddPhoneNumber = AddPhoneNumber,
-                                AddFaxNumber = AddFaxNumber,
-                                AddEmail = AddEmail,
-                                AddWebsite = AddWebsite,
-                                AddCustomer = AddCustomer,
-                                AddDate = AddDate,
-                                AddDetailedCostBreakdown = AddDetailedCostBreakdown,
-                                AddFileList = AddFileList,
-                                AddChart = AddChart,
-                                AddAttribution = AddAttributionLineToExportedFile,
-                                ShowMarginOnCustomerExports = true,
+                                CalculationExporterSettings settingsCustomer = new()
+                                {
+                                    Type = PdfExportType.Customer,
+                                    AddCompanyInfo = AddCompanyInfo,
+                                    AddLogo = AddLogo,
+                                    AddVatId = AddVatId,
+                                    AddPhoneNumber = AddPhoneNumber,
+                                    AddFaxNumber = AddFaxNumber,
+                                    AddEmail = AddEmail,
+                                    AddWebsite = AddWebsite,
+                                    AddCustomer = AddCustomer,
+                                    AddDate = AddDate,
+                                    AddDetailedCostBreakdown = AddDetailedCostBreakdown,
+                                    AddFileList = AddFileList,
+                                    AddChart = AddChart,
+                                    AddAttribution = AddAttributionLineToExportedFile,
+                                    ShowMarginOnCustomerExports = true,
 
-                                CompanyName = CompanyName,
-                                CompanyAddress = CompanyAddress,
-                                CompanyZip = CompanyZipCode,
-                                CompanyCity = CompanyCity,
-                                CompanyFax = CompanyFaxNumber,
-                                CompanyPhone = CompanyPhoneNumber,
-                                CompanyMail = CompanyEmail,
-                                CompanyWebsite = CompanyWebsite,
-                                Logo = CompanyLogo,
-                                LogoWidth = CompanyLogoWidth,
+                                    CompanyName = CompanyName,
+                                    CompanyAddress = CompanyAddress,
+                                    CompanyZip = CompanyZipCode,
+                                    CompanyCity = CompanyCity,
+                                    CompanyFax = CompanyFaxNumber,
+                                    CompanyPhone = CompanyPhoneNumber,
+                                    CompanyMail = CompanyEmail,
+                                    CompanyWebsite = CompanyWebsite,
+                                    Logo = CompanyLogo,
+                                    LogoWidth = CompanyLogoWidth,
 
-                                Date = Date,
-                            };
-                            PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, currentCulture);
+                                    Date = Date,
+                                };
+                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, currentCulture);
+                            }
                             break;
                         case "Excel":
-                            string fileName = SelectedCalculation.Name;
-                            if (SelectedCalculation.Customer != null)
-                            {
-                                fileName += $"_{SelectedCalculation.Customer?.FullName}";
-                            }
                             filePath = FileManager.SaveFile(filter: StaticStrings.FilterExcelFile, file: fileName);
                             if (!string.IsNullOrEmpty(filePath))
                             {
