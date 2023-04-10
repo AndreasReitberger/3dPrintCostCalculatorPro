@@ -43,7 +43,11 @@ namespace PrintCostCalculator3d.Models.Settings
 
             MetroDialog.CustomResourceDictionary = new ResourceDictionary
             {
+#if NET7_0_OR_GREATER
                 Source = new Uri("PrintCostCalculator3d;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
+#else
+                Source = new Uri("3dPrintCostCalculator2;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
+#endif
             };
         }
 
