@@ -5398,6 +5398,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export to customer PDF.
+        /// </summary>
+        public static string ExportPdfForCustomer {
+            get {
+                return ResourceManager.GetString("ExportPdfForCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Extruder.
         /// </summary>
         public static string Extruder {

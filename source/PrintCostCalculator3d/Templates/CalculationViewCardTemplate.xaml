@@ -7,10 +7,10 @@
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-             xmlns:calculator="clr-namespace:AndreasReitberger.Models;assembly=3dPrintCalculatorLibrary"
+             xmlns:library="clr-namespace:AndreasReitberger.Print3d.SQLite;assembly=3dPrintCalculatorLibrary.SQLite"
              
              mc:Ignorable="d" 
-             d:DataContext="{d:DesignInstance calculator:Calculation3d}"
+             d:DataContext="{d:DesignInstance library:Calculation3d}"
              d:DesignHeight="350" d:DesignWidth="450">
     <UserControl.Resources>
         <converters:DecimalHoursToTimeSpanConverter x:Key="DecimalHoursToTimeSpanConverter" />
@@ -137,16 +137,90 @@
                                     </MenuItem.Style>
                                 </MenuItem>
 
-                                <!-- Export -->
-                                <MenuItem Header="{x:Static localization:Strings.ExportExcel}"
-                                  Command="{Binding DataContext.ExportCalculationCommand, 
+                                <!-- Export (Excel) -->
+                                <MenuItem
+                                    Header="{x:Static localization:Strings.ExportExcel}"
+                                    Command="{Binding DataContext.ExportCalculationCommand, 
                                                     RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
-                                  CommandParameter="{Binding Calculation}" 
-                                  >
+                                    CommandParameter="{Binding Calculation}" 
+                                    >
                                     <MenuItem.Icon>
-                                        <Rectangle Style="{StaticResource ContextMenuButtonIconRectangle}">
+                                        <Rectangle
+                                            Style="{StaticResource ContextMenuButtonIconRectangle}"
+                                            >
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileExport}" />
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=FileExport}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </MenuItem.Icon>
+                                    <MenuItem.Style>
+                                        <Style TargetType="MenuItem" BasedOn="{StaticResource MahApps.Styles.MenuItem}">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding DataContext.IsLicenseValid, RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="IsEnabled" Value="True" />
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </MenuItem.Style>
+                                </MenuItem>
+
+                                <!-- Export (PDF) -->
+                                <MenuItem
+                                    Header="{x:Static localization:Strings.ExportPdf}"
+                                    Command="{Binding DataContext.ExportCalculationAsPdfCommand, 
+                                                    RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                                    CommandParameter="{Binding Calculation}" 
+                                    >
+                                    <MenuItem.Icon>
+                                        <Rectangle
+                                            Style="{StaticResource ContextMenuButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=FileExport}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </MenuItem.Icon>
+                                    <MenuItem.Style>
+                                        <Style TargetType="MenuItem" BasedOn="{StaticResource MahApps.Styles.MenuItem}">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding DataContext.IsLicenseValid, RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="IsEnabled" Value="True" />
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </MenuItem.Style>
+                                </MenuItem>
+
+                                <!-- Export (PDF) -->
+                                <MenuItem
+                                    Header="{x:Static localization:Strings.ExportPdfForCustomer}"
+                                    Command="{Binding DataContext.ExportCalculationAsPdfCustomerCommand, 
+                                                    RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
+                                    CommandParameter="{Binding Calculation}" 
+                                    >
+                                    <MenuItem.Icon>
+                                        <Rectangle
+                                            Style="{StaticResource ContextMenuButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:Material Kind=FileExport}"
+                                                    />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
                                     </MenuItem.Icon>

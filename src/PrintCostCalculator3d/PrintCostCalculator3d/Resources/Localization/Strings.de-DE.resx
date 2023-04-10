@@ -5463,7 +5463,7 @@
   </data>
   <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
     <value>Lizenz-Manager: Lizenz = '{0}' / Domäne = '{1}' =&gt; Nachricht {2}</value>
-    <comment>v1.3.7-beta</comment>
+    <comment>v1.3.7</comment>
   </data>
   <data name="Gram" xml:space="preserve">
     <value>Gramm</value>
@@ -5507,6 +5507,10 @@
   </data>
   <data name="ShowDiagramLegend" xml:space="preserve">
     <value>Zeige Diagramm-Legende?</value>
+    <comment>v1.3.8</comment>
+  </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Als Kunden-Pdf-Datei exportieren</value>
     <comment>v1.3.8</comment>
   </data>
 </root>

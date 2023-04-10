@@ -908,7 +908,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             FileInfo info = new(target);
-            string fileName = $"{Strings.CalculationReport}_{calculation.Name}.pdf";
             document.Save(target);
             document.Close(true);
         }
