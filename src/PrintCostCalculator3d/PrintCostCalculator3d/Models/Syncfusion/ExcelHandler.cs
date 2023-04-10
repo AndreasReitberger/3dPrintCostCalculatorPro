@@ -46,39 +46,25 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                 worksheet.PageSetup.Orientation = ExcelPageOrientation.Landscape;
                 worksheet.UsedRange.AutofitColumns();
-                // Create Header
 
+                // Create Header
                 worksheet.Range["A1"].Text = Strings.Printer;
                 //worksheet.Range["A1"].ColumnWidth = 80;
-
                 worksheet.Range["B1"].Text = Strings.Material;
                 //worksheet.Range["B1"].ColumnWidth = 80;
-
                 worksheet.Range["C1"].Text = Strings.Name;
                 //worksheet.Range["C1"].ColumnWidth = 80;
-
                 worksheet.Range["D1"].Text = $"{Strings.Volume} [cm³]";
-
                 worksheet.Range["E1"].Text = $"{Strings.Weight} [{Strings.Gram}]";
-
                 worksheet.Range["F1"].Text = Strings.Quantity;
-
                 worksheet.Range["G1"].Text = $"{Strings.PrintTime} [h]";
-
                 worksheet.Range["H1"].Text = Strings.PrintCosts;
-
                 worksheet.Range["I1"].Text = Strings.MaterialCosts;
-
                 worksheet.Range["J1"].Text = Strings.EnergyCosts;
-
                 worksheet.Range["K1"].Text = Strings.Worksteps;
-
                 worksheet.Range["L1"].Text = Strings.HandlingFee;
-
                 worksheet.Range["M1"].Text = Strings.Margin;
-
                 worksheet.Range["N1"].Text = Strings.Tax;
-
                 worksheet.Range["O1"].Text = Strings.Total;
 
                 worksheet.Range["A1:O1"].CellStyle.Color = Color.LightGray;
@@ -95,7 +81,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     Calculation3d currentCalculation = calcs[i];
                     if (!currentCalculation.IsCalculated)
                     {
-                        // Ensure that the 
+                        // Ensure that the data is refreshed
                         currentCalculation.CalculateCosts();
                     }
                     foreach (Printer3d printer in currentCalculation.Printers)
