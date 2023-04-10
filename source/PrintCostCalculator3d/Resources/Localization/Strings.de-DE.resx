@@ -5521,4 +5521,8 @@
     <value>Hier kannst du einen Durchschnittswert für die Leistungsstufe deines Druckes definieren. Wenn dein Drucker beispielsweise 100 W max. Leistung und die Leistungsstufe auf 75 % eingestellt ist, wird die Leistung für die Energiepreisberechnung so berechnet: 0,1[kW] * 0,75 * Druckdauer[h] * Energiepreis[CUR/kWh].</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="File" xml:space="preserve">
+    <value>Datei</value>
+    <comment>v1.3.8</comment>
+  </data>
 </root>

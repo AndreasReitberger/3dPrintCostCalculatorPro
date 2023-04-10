@@ -1361,6 +1361,20 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
+        IList _selectedFiles = new ArrayList();
+        public IList SelectedFiles
+        {
+            get => _selectedFiles;
+            set
+            {
+                if (Equals(value, _selectedFiles))
+                    return;
+
+                _selectedFiles = value;
+                OnPropertyChanged();
+            }
+        }
+
         IList _selectedGcodeFiles = new ArrayList();
         public IList SelectedGcodeFiles
         {
@@ -4232,7 +4246,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction());
+        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async(p) => await DeleteSelectedGCodeFilesAction(), p => DeleteSelectedGCodeFilesCommand_CanExecute());
+        bool DeleteSelectedGCodeFilesCommand_CanExecute() => SelectedGcodeFiles?.Count > 0;
         async Task DeleteSelectedGCodeFilesAction()
         {
             try
@@ -4262,6 +4277,78 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     catch (Exception exc)
                     {
                         logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async(p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
+        bool DeleteSelectedFilesCommand_CanExecute() => SelectedFiles?.Count > 0;
+        async Task DeleteSelectedFilesAction()
+        {
+            try
+            {
+                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogRemoveSelectedFilesFromListHeadline,
+                    Strings.DialogRemoveSelectedFilesFromListContent,
+                    MessageDialogStyle.AffirmativeAndNegative
+                    );
+                if (res == MessageDialogResult.Affirmative)
+                {
+                    try
+                    {
+                        IList collection = new ArrayList(SelectedFiles);
+                        for (int i = 0; i < collection.Count; i++)
+                        {
+                            if (collection[i] is not File3d file)
+                            {
+                                continue;
+                            }
+                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = file, Action = MessagingAction.Remove });
+                            _ = Files.Remove(file);
+                        }
+                        OnPropertyChanged(nameof(Files));
+                    }
+                    catch (Exception exc)
+                    {
+                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand DeleteSelectedFileCommand => new RelayCommand(async (p) => await DeleteSelectedFileAction(p));
+        async Task DeleteSelectedFileAction(object parameter)
+        {
+            try
+            {
+                if(parameter is File3d file)
+                {
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogDeleteSelectionFormatedHeadline,
+                    string.Format(Strings.DialogDeleteSelectionFormatedContent, file.FileName),
+                    MessageDialogStyle.AffirmativeAndNegative
+                    );
+                    if (res == MessageDialogResult.Affirmative)
+                    {
+                        try
+                        {
+                            if(Files.Remove(file))                       
+                                OnPropertyChanged(nameof(Files));
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
                     }
                 }
             }
