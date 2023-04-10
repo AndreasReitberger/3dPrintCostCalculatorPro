@@ -492,11 +492,26 @@
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerPlug}" />
                                                     </Rectangle.OpacityMask>
                                                 </Rectangle>
+
+                                                <!-- Tooltip -->
+                                                <Rectangle 
+                                                    DockPanel.Dock="Right"
+                                                    Width="24"
+                                                    Height="24"
+                                                    ToolTip="{x:Static localization:Strings.ToolTip_EnergyPrice}" 
+                                                    Style="{StaticResource SmallHelpImageRectangle}"
+                                                    Margin="2,5">
+                                                    <Rectangle.Resources>
+                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                    </Rectangle.Resources>
+                                                </Rectangle>
+
                                                 <Label Content="{x:Static localization:Strings.LabelEnergyCostsMandatory}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
-                                                <Label Content="ct/kWh" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
+                                                <Label Content="/kWh" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
+
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
                                                 <mah:NumericUpDown StringFormat="C2" Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
-                                                                    ToolTip="{x:Static localization:Strings.TooltipEnergyCosts}"
+                                                                    ToolTip="{x:Static localization:Strings.ToolTip_EnergyPrice}"
                                                                     >
                                                     <mah:NumericUpDown.Value>
                                                         <Binding Path="EnergyCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -514,6 +529,20 @@
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerSettings}" />
                                                     </Rectangle.OpacityMask>
                                                 </Rectangle>
+
+                                                <!-- Tooltip -->
+                                                <Rectangle 
+                                                    DockPanel.Dock="Right"
+                                                    Width="24"
+                                                    Height="24"
+                                                    ToolTip="{x:Static localization:Strings.ToolTip_PowerLevel}" 
+                                                    Style="{StaticResource SmallHelpImageRectangle}"
+                                                    Margin="2,5">
+                                                    <Rectangle.Resources>
+                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                    </Rectangle.Resources>
+                                                </Rectangle>
+
                                                 <Label Content="{x:Static localization:Strings.LabelPowerLevel}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                 <Label Content="{x:Static localization:StaticStrings.Percent}" Margin="5" DockPanel.Dock="Right" MinWidth="92"/>
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->

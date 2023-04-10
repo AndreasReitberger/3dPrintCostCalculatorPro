@@ -1,25 +1,26 @@
-﻿<UserControl x:Class="PrintCostCalculator3d.Views.Dashboard.DashboardCalculatorView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+﻿<UserControl
+    x:Class="PrintCostCalculator3d.Views.Dashboard.DashboardCalculatorView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              
-             xmlns:controls="clr-namespace:PrintCostCalculator3d.Controls"       
-             xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"       
-             xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-             xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dashboard"
-             xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
-             xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
-             xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
-             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
-             xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
+    xmlns:controls="clr-namespace:PrintCostCalculator3d.Controls"       
+    xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"       
+    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dashboard"
+    xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+    xmlns:validators="clr-namespace:PrintCostCalculator3d.Validators"
+    xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
+    xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
              
-             dialogs:DialogParticipation.Register="{Binding}"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:DashboardCalculatorViewModel}"
-             >
+    dialogs:DialogParticipation.Register="{Binding}"
+    mc:Ignorable="d" 
+    d:DesignHeight="450" d:DesignWidth="800"
+    d:DataContext="{d:DesignInstance viewModels:DashboardCalculatorViewModel}"
+    >
     <UserControl.Resources>
         <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
         <converters:StringToColorConverter x:Key="StringToColorConverter" />
@@ -493,11 +494,26 @@
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerPlug}" />
                                                     </Rectangle.OpacityMask>
                                                 </Rectangle>
+
+                                                <!-- Tooltip -->
+                                                <Rectangle 
+                                                    DockPanel.Dock="Right"
+                                                    Width="24"
+                                                    Height="24"
+                                                    ToolTip="{x:Static localization:Strings.ToolTip_EnergyPrice}" 
+                                                    Style="{StaticResource SmallHelpImageRectangle}"
+                                                    Margin="2,5">
+                                                    <Rectangle.Resources>
+                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                    </Rectangle.Resources>
+                                                </Rectangle>
+
                                                 <Label Content="{x:Static localization:Strings.LabelEnergyCostsMandatory}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
-                                                <Label Content="ct/kWh" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
+                                                <Label Content="/kWh" DockPanel.Dock="Right" Margin="5" MinWidth="92"/>
+
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
                                                 <mah:NumericUpDown StringFormat="C2" Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
-                                                                    ToolTip="{x:Static localization:Strings.TooltipEnergyCosts}"
+                                                                    ToolTip="{x:Static localization:Strings.ToolTip_EnergyPrice}"
                                                                     >
                                                     <mah:NumericUpDown.Value>
                                                         <Binding Path="EnergyCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -515,6 +531,20 @@
                                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerSettings}" />
                                                     </Rectangle.OpacityMask>
                                                 </Rectangle>
+
+                                                <!-- Tooltip -->
+                                                <Rectangle 
+                                                    DockPanel.Dock="Right"
+                                                    Width="24"
+                                                    Height="24"
+                                                    ToolTip="{x:Static localization:Strings.ToolTip_PowerLevel}" 
+                                                    Style="{StaticResource SmallHelpImageRectangle}"
+                                                    Margin="2,5">
+                                                    <Rectangle.Resources>
+                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                    </Rectangle.Resources>
+                                                </Rectangle>
+                                                
                                                 <Label Content="{x:Static localization:Strings.LabelPowerLevel}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
                                                 <Label Content="{x:Static localization:StaticStrings.Percent}" Margin="5" DockPanel.Dock="Right" MinWidth="92"/>
                                                 <!-- Mahapps 1.6 HasDecimals="False" -->
