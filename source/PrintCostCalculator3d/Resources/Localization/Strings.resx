@@ -6588,4 +6588,8 @@
     <value>Show diagram legend?</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Export to customer PDF</value>
+    <comment>v1.3.8</comment>
+  </data>
 </root>

@@ -2233,6 +2233,10 @@
     <value>Als Pdf-Datei exportieren</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Als Kunden-Pdf-Datei exportieren</value>
+    <comment>v1.3.8</comment>
+  </data>
   <data name="Extruder" xml:space="preserve">
     <value>Extruder</value>
     <comment>0.0.3-beta</comment>

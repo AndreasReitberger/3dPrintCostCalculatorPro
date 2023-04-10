@@ -2302,7 +2302,7 @@
   </data>
   <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
     <value>License Manager: License = '{0}' / Domain = '{1}' =&gt; Message: {2}</value>
-    <comment>v1.3.7-beta</comment>
+    <comment>v1.3.7</comment>
   </data>
   <data name="EventLicenseLastCheckValidFormated" xml:space="preserve">
     <value>The last license check was valid, no license check performed: Last check on {0}</value>
@@ -2487,6 +2487,10 @@
   <data name="ExportPdf" xml:space="preserve">
     <value>Export to Pdf</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Export to customer PDF</value>
+    <comment>v1.3.8</comment>
   </data>
   <data name="Extruder" xml:space="preserve">
     <value>Extruder</value>

@@ -28,7 +28,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -652,6 +651,461 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        bool _addCompanyInfo = false;
+        public bool AddCompanyInfo
+        {
+            get => _addCompanyInfo;
+            set
+            {
+                if (_addCompanyInfo == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
+                }
+                _addCompanyInfo = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addLogo = false;
+        public bool AddLogo
+        {
+            get => _addLogo;
+            set
+            {
+                if (_addLogo == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddLogo, value);
+                }
+                _addLogo = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addVatId = false;
+        public bool AddVatId
+        {
+            get => _addVatId;
+            set
+            {
+                if (_addVatId == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddVatId, value);
+                }
+                _addVatId = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addPhoneNumber = false;
+        public bool AddPhoneNumber
+        {
+            get => _addPhoneNumber;
+            set
+            {
+                if (_addPhoneNumber == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddPhoneNumber, value);
+                }
+                _addPhoneNumber = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addFaxNumber = false;
+        public bool AddFaxNumber
+        {
+            get => _addFaxNumber;
+            set
+            {
+                if (_addFaxNumber == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFaxNumber, value);
+                }
+                _addFaxNumber = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addEmail = false;
+        public bool AddEmail
+        {
+            get => _addEmail;
+            set
+            {
+                if (_addEmail == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddEmail, value);
+                }
+                _addEmail = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addWebsite = false;
+        public bool AddWebsite
+        {
+            get => _addWebsite;
+            set
+            {
+                if (_addWebsite == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddWebsite, value);
+                }
+                _addWebsite = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addCustomer = false;
+        public bool AddCustomer
+        {
+            get => _addCustomer;
+            set
+            {
+                if (_addCustomer == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCustomer, value);
+                }
+                _addCustomer = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addDate = false;
+        public bool AddDate
+        {
+            get => _addDate;
+            set
+            {
+                if (_addDate == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDate, value);
+                }
+                _addDate = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addDetailedCostBreakdown = false;
+        public bool AddDetailedCostBreakdown
+        {
+            get => _addDetailedCostBreakdown;
+            set
+            {
+                if (_addDetailedCostBreakdown == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, value);
+                }
+                _addDetailedCostBreakdown = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addFileList = false;
+        public bool AddFileList
+        {
+            get => _addFileList;
+            set
+            {
+                if (_addFileList == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFileList, value);
+                }
+                _addFileList = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addAttributionLineToExportedFile = true;
+        public bool AddAttributionLineToExportedFile
+        {
+            get => _addAttributionLineToExportedFile;
+            set
+            {
+                if (_addAttributionLineToExportedFile == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
+                }
+                _addAttributionLineToExportedFile = value;
+                OnPropertyChanged();
+            }
+        }
+
+        bool _addChart = false;
+        public bool AddChart
+        {
+            get => _addChart;
+            set
+            {
+                if (_addChart == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
+                }
+                _addChart = value;
+                OnPropertyChanged();
+            }
+        }
+        DateTime _date = DateTime.Now;
+        public DateTime Date
+        {
+            get => _date;
+            set
+            {
+                if (value == _date)
+                    return;
+                _date = value;
+                OnPropertyChanged();
+            }
+        }
+
+        #region CompanyInfos
+        string _companyName = string.Empty;
+        public string CompanyName
+        {
+            get => _companyName;
+            set
+            {
+                if (value == _companyName)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Name, value);
+                }
+                _companyName = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyAddress = string.Empty;
+        public string CompanyAddress
+        {
+            get => _companyAddress;
+            set
+            {
+                if (value == _companyAddress)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Address, value);
+                }
+                _companyAddress = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyCity = string.Empty;
+        public string CompanyCity
+        {
+            get => _companyCity;
+            set
+            {
+                if (value == _companyCity)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_City, value);
+                }
+                _companyCity = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyZipCode = string.Empty;
+        public string CompanyZipCode
+        {
+            get => _companyZipCode;
+            set
+            {
+                if (value == _companyZipCode)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_ZipCode, value);
+                }
+                _companyZipCode = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyCountry = string.Empty;
+        public string CompanyCountry
+        {
+            get => _companyCountry;
+            set
+            {
+                if (value == _companyCountry)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Country, value);
+                }
+                _companyCountry = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyVatId = string.Empty;
+        public string CompanyVatId
+        {
+            get => _companyVatId;
+            set
+            {
+                if (value == _companyVatId)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_VatId, value);
+                }
+                _companyVatId = value;
+                OnPropertyChanged();
+            }
+        }
+        string _companyPhoneNumber = string.Empty;
+        public string CompanyPhoneNumber
+        {
+            get => _companyPhoneNumber;
+            set
+            {
+                if (value == _companyPhoneNumber)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Phone, value);
+                }
+                _companyPhoneNumber = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyFaxNumber = string.Empty;
+        public string CompanyFaxNumber
+        {
+            get => _companyFaxNumber;
+            set
+            {
+                if (value == _companyFaxNumber)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Fax, value);
+                }
+                _companyFaxNumber = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyWebsite = string.Empty;
+        public string CompanyWebsite
+        {
+            get => _companyWebsite;
+            set
+            {
+                if (value == _companyWebsite)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Website, value);
+                }
+                _companyWebsite = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyEmail = string.Empty;
+        public string CompanyEmail
+        {
+            get => _companyEmail;
+            set
+            {
+                if (value == _companyEmail)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Email, value);
+                }
+                _companyEmail = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string _companyLogoPath = string.Empty;
+        public string CompanyLogoPath
+        {
+            get => _companyLogoPath;
+            set
+            {
+                if (value == _companyLogoPath)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoPath, value);
+                }
+                _companyLogoPath = value;
+                OnPropertyChanged();
+            }
+        }
+
+        byte[] _companyLogo = new byte[0];
+        public byte[] CompanyLogo
+        {
+            get => _companyLogo;
+            set
+            {
+                if (value == _companyLogo)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Logo, value);
+                }
+                _companyLogo = value;
+                OnPropertyChanged();
+            }
+        }
+
+        int _companyLogoWidth = 250;
+        public int CompanyLogoWidth
+        {
+            get => _companyLogoWidth;
+            set
+            {
+                if (value == _companyLogoWidth)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
+                }
+                _companyLogoWidth = value;
+                OnPropertyChanged();
+            }
+        }
+        #endregion
         #endregion
 
         #endregion
@@ -1500,6 +1954,33 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.RepetierServerPro_ShowFunctions,
 
                         ApplicationSettingsKey.ExporterExcel_WriteToTemplate,
+                        ApplicationSettingsKey.Exporter_AddCompanyInfo,
+                        ApplicationSettingsKey.Exporter_AddLogo,
+                        ApplicationSettingsKey.Exporter_AddVatId,
+                        ApplicationSettingsKey.Exporter_AddPhoneNumber,
+                        ApplicationSettingsKey.Exporter_AddFaxNumber,
+                        ApplicationSettingsKey.Exporter_AddEmail,
+                        ApplicationSettingsKey.Exporter_AddWebsite,
+                        ApplicationSettingsKey.Exporter_AddCustomer,
+                        ApplicationSettingsKey.Exporter_AddDate,
+                        ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown,
+                        ApplicationSettingsKey.Exporter_AddFileList,
+                        ApplicationSettingsKey.Exporter_AddAttributionLine,
+                        ApplicationSettingsKey.Exporter_AddChart,
+
+                        ApplicationSettingsKey.Company_Name,
+                        ApplicationSettingsKey.Company_Address,
+                        ApplicationSettingsKey.Company_City,
+                        ApplicationSettingsKey.Company_ZipCode,
+                        ApplicationSettingsKey.Company_Country,
+                        ApplicationSettingsKey.Company_VatId,
+                        ApplicationSettingsKey.Company_Phone,
+                        ApplicationSettingsKey.Company_Fax,
+                        ApplicationSettingsKey.Company_Website,
+                        ApplicationSettingsKey.Company_Email,
+                        ApplicationSettingsKey.Company_LogoPath,
+                        ApplicationSettingsKey.Company_Logo,
+                        ApplicationSettingsKey.Company_LogoWidth,
 
                     });
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -1533,6 +2014,33 @@ namespace PrintCostCalculator3d.ViewModels
 
                             // Exporter
                             WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
+                            AddCompanyInfo = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddCompanyInfo, false);
+                            AddLogo = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddLogo, false);
+                            AddVatId = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddVatId, false);
+                            AddPhoneNumber = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddPhoneNumber, false);
+                            AddFaxNumber = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFaxNumber, false);
+                            AddEmail = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddEmail, false);
+                            AddWebsite = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddWebsite, false);
+                            AddCustomer = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddCustomer, false);
+                            AddDate = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDate, false);
+                            AddDetailedCostBreakdown = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, true);
+                            AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
+                            AddAttributionLineToExportedFile = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddAttributionLine, true);
+                            AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
+
+                            CompanyName = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Name);
+                            CompanyAddress = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Address);
+                            CompanyCity = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_City);
+                            CompanyZipCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_ZipCode);
+                            CompanyCountry = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Country);
+                            CompanyVatId = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_VatId);
+                            CompanyPhoneNumber = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Phone);
+                            CompanyFaxNumber = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Fax);
+                            CompanyWebsite = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
+                            CompanyEmail = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
+                            CompanyLogoPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
+                            CompanyLogo = DatabaseHandler.Instance.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            CompanyLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardHostViewModel));
@@ -2796,7 +3304,6 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 if (calc is not Calculation3d currentCalculation) return;
-
                 if (WriteToTemplate)
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
@@ -2842,7 +3349,6 @@ namespace PrintCostCalculator3d.ViewModels
                     };
                     await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                 }
-                //
                 else
                 {
                     string fileName = currentCalculation.Name;
@@ -2890,6 +3396,168 @@ namespace PrintCostCalculator3d.ViewModels
                             logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand ExportCalculationAsPdfCommand => new RelayCommand(async (p) => await ExportCalculationAsPdfAction(p));
+        async Task ExportCalculationAsPdfAction(object paramter)
+        {
+            try
+            {
+                if (paramter is not Calculation3d currentCalculation) return;
+
+                // Ensure that the settings are loaded
+                await LoadDatabaseSettingsAction();
+
+                string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
+                CultureInfo currentCulture = LocalizationManager.GetInstance(currencyCulture).Culture;
+                string filePath = string.Empty;
+                string fileName = currentCalculation?.Name;
+                if (currentCalculation.Customer != null)
+                {
+                    fileName += $"_{currentCalculation.Customer?.FullName}";
+                }
+                filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, file: fileName);
+                if (!string.IsNullOrEmpty(filePath))
+                {
+                    CalculationExporterSettings settings = new()
+                    {
+                        Type = PdfExportType.Default,
+                        AddCompanyInfo = AddCompanyInfo,
+                        AddLogo = AddLogo,
+                        AddVatId = AddVatId,
+                        AddPhoneNumber = AddPhoneNumber,
+                        AddFaxNumber = AddFaxNumber,
+                        AddEmail = AddEmail,
+                        AddWebsite = AddWebsite,
+                        AddCustomer = AddCustomer,
+                        AddDate = AddDate,
+                        AddDetailedCostBreakdown = AddDetailedCostBreakdown,
+                        AddFileList = AddFileList,
+                        AddChart = false,
+                        AddAttribution = AddAttributionLineToExportedFile,
+
+                        CompanyName = CompanyName,
+                        CompanyAddress = CompanyAddress,
+                        CompanyZip = CompanyZipCode,
+                        CompanyCity = CompanyCity,
+                        CompanyFax = CompanyFaxNumber,
+                        CompanyPhone = CompanyPhoneNumber,
+                        CompanyMail = CompanyEmail,
+                        CompanyWebsite = CompanyWebsite,
+                        Logo = CompanyLogo,
+                        LogoWidth = CompanyLogoWidth,
+
+                        Date = Date,
+                    };
+                    PdfHandler.ExportToPdf(currentCalculation, filePath, settings, null, currentCulture);
+                        
+                    if (File.Exists(filePath))
+                    {
+                        MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,
+                            Strings.DialogExportToFileSucceededHeadline,
+                            string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
+                            MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
+                            {
+                                AffirmativeButtonText = Strings.OpenFile,
+                                FirstAuxiliaryButtonText = Strings.OpenFolder,
+                                NegativeButtonText = Strings.Close,
+                            });
+                        if (openFile == MessageDialogResult.Affirmative)
+                        {
+                            FileManager.OpenFileOrParentFolder(filePath);
+                        }
+                        else if (openFile == MessageDialogResult.FirstAuxiliary)
+                        {
+                            FileManager.OpenFileOrParentFolder(filePath, true);
+                        }
+                    }
+                }           
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand ExportCalculationAsPdfCustomerCommand => new RelayCommand(async (p) => await ExportCalculationAsPdfCustomerAction(p));
+        async Task ExportCalculationAsPdfCustomerAction(object paramter)
+        {
+            try
+            {
+                if (paramter is not Calculation3d currentCalculation) return;
+
+                // Ensure that the settings are loaded
+                await LoadDatabaseSettingsAction();
+
+                string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
+                CultureInfo currentCulture = LocalizationManager.GetInstance(currencyCulture).Culture;
+                string filePath = string.Empty;
+                string fileName = currentCalculation?.Name;
+                if (currentCalculation.Customer != null)
+                {
+                    fileName += $"_{currentCalculation.Customer?.FullName}";
+                }
+                filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, file: $"{Strings.Customer}_{fileName}");
+                if (!string.IsNullOrEmpty(filePath))
+                {
+                    CalculationExporterSettings settingsCustomer = new()
+                    {
+                        Type = PdfExportType.Customer,
+                        AddCompanyInfo = AddCompanyInfo,
+                        AddLogo = AddLogo,
+                        AddVatId = AddVatId,
+                        AddPhoneNumber = AddPhoneNumber,
+                        AddFaxNumber = AddFaxNumber,
+                        AddEmail = AddEmail,
+                        AddWebsite = AddWebsite,
+                        AddCustomer = AddCustomer,
+                        AddDate = AddDate,
+                        AddDetailedCostBreakdown = AddDetailedCostBreakdown,
+                        AddFileList = AddFileList,
+                        AddChart = false,
+                        AddAttribution = AddAttributionLineToExportedFile,
+                        ShowMarginOnCustomerExports = true,
+
+                        CompanyName = CompanyName,
+                        CompanyAddress = CompanyAddress,
+                        CompanyZip = CompanyZipCode,
+                        CompanyCity = CompanyCity,
+                        CompanyFax = CompanyFaxNumber,
+                        CompanyPhone = CompanyPhoneNumber,
+                        CompanyMail = CompanyEmail,
+                        CompanyWebsite = CompanyWebsite,
+                        Logo = CompanyLogo,
+                        LogoWidth = CompanyLogoWidth,
+
+                        Date = Date,
+                    };
+                    PdfHandler.ExportToPdf(currentCalculation, filePath, settingsCustomer, null, currentCulture);
+                    if (File.Exists(filePath))
+                    {
+                        MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,
+                            Strings.DialogExportToFileSucceededHeadline,
+                            string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
+                            MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
+                            {
+                                AffirmativeButtonText = Strings.OpenFile,
+                                FirstAuxiliaryButtonText = Strings.OpenFolder,
+                                NegativeButtonText = Strings.Close,
+                            });
+                        if (openFile == MessageDialogResult.Affirmative)
+                        {
+                            FileManager.OpenFileOrParentFolder(filePath);
+                        }
+                        else if (openFile == MessageDialogResult.FirstAuxiliary)
+                        {
+                            FileManager.OpenFileOrParentFolder(filePath, true);
+                        }
+                    }                       
                 }
             }
             catch (Exception exc)
