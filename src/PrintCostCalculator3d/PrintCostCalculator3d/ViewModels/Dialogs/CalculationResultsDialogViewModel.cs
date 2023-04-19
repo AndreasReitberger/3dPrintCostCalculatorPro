@@ -963,7 +963,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (paramter is string target)
                 {
                     string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
-                    CultureInfo currentCulture = LocalizationManager.GetInstance(currencyCulture).Culture;
+                    CultureInfo currentCulture = new CultureInfo(currencyCulture);
                     string filePath = string.Empty;
                     string fileName = SelectedCalculation?.Name;
                     if (SelectedCalculation.Customer != null)

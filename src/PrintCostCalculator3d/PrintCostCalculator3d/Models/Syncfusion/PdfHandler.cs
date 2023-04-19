@@ -40,10 +40,18 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             layoutFormat.PaginateBounds = bounds;
 
             //Create a new PdfTrueTypeFont instance
+            /*
             PdfStandardFont fontUniBody = new(PdfFontFamily.Helvetica, 8);
             PdfStandardFont fontUniBodyUnderlined = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Underline);
             PdfStandardFont fontUniBodyBold = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Bold);
             PdfStandardFont fontUniTableContent = new(PdfFontFamily.Helvetica, 8);
+            */
+            //new PdfTrueTypeFont(new Font("Arial", 14));
+            string robotoFont = @"\Resources\Fonts\Roboto-Regular.ttf";
+            PdfTrueTypeFont fontUniBody = new(new Font(robotoFont, 8));
+            PdfTrueTypeFont fontUniBodyUnderlined = new(new Font(robotoFont, 8, FontStyle.Underline));
+            PdfTrueTypeFont fontUniBodyBold = new(new Font(robotoFont, 8, FontStyle.Bold));
+            PdfTrueTypeFont fontUniTableContent = new(new Font(robotoFont, 8));
 
             PdfFont fontBody = fontUniBody; //new PdfStandardFont(PdfFontFamily.Helvetica, 12);
             PdfFont fontBodyBold = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 14, PdfFontStyle.Bold);
