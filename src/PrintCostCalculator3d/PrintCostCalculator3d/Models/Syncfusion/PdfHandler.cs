@@ -40,11 +40,20 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             layoutFormat.PaginateBounds = bounds;
 
             //Create a new PdfTrueTypeFont instance
+            /*
             PdfStandardFont fontUniBody = new(PdfFontFamily.Helvetica, 8);
             PdfStandardFont fontUniBodyUnderlined = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Underline);
             PdfStandardFont fontUniBodyBold = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Bold);
             PdfStandardFont fontUniTableContent = new(PdfFontFamily.Helvetica, 8);
-
+            */
+            //new PdfTrueTypeFont(new Font("Arial", 14));
+            /**/
+            string robotoFont = @"\Resources\Fonts\Roboto-Regular.ttf";
+            PdfTrueTypeFont fontUniBody = new(new Font(robotoFont, 8), true);
+            PdfTrueTypeFont fontUniBodyUnderlined = new(new Font(robotoFont, 8, FontStyle.Underline), true);
+            PdfTrueTypeFont fontUniBodyBold = new(new Font(robotoFont, 8, FontStyle.Bold), true);
+            PdfTrueTypeFont fontUniTableContent = new(new Font(robotoFont, 8), true);
+            
             PdfFont fontBody = fontUniBody; //new PdfStandardFont(PdfFontFamily.Helvetica, 12);
             PdfFont fontBodyBold = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 14, PdfFontStyle.Bold);
             PdfFont fontTableHeader = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
@@ -999,6 +1008,15 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 string watermarkString = "Created with the 3D Print Cost Calculator App";
                 SizeF watermarkStringSize = fontBody.MeasureString(watermarkString);
                 graphics.DrawString(watermarkString, fontBody, PdfBrushes.Black, new PointF((totalWidth - watermarkStringSize.Width) / 2, bounds.Height - watermarkStringSize.Height));
+            }
+
+            // Google Font Attribution
+            // Added to About => Resources
+            if (false)
+            {
+                string attributionString = "Roboto Google Font - License APACHE LICENSE, VERSION 2.0";
+                SizeF attributionStringSize = fontBody.MeasureString(attributionString);
+                graphics.DrawString(attributionString, fontBody, PdfBrushes.Black, new PointF((totalWidth - attributionStringSize.Width) / 2, bounds.Height - attributionStringSize.Height));
             }
 
             FileInfo info = new(target);

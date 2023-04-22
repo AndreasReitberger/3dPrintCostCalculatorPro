@@ -41,6 +41,7 @@ namespace PrintCostCalculator3d.Models.Documentation
             new LibraryInfo("nUpdate", "https://github.com/dbforge/nUpdate", "nUpdate is a modern update system for .NET applications", "MIT" , "https://github.com/dbforge/nUpdate/blob/master/LICENSE"),
             new LibraryInfo("sqlite-net-pcl", "https://github.com/praeclarum/sqlite-net", "SQLite-net is an open source, minimal library to allow .NET, .NET Core, and Mono applications to store data in SQLite 3 databases", "MIT" , "https://github.com/praeclarum/sqlite-net/blob/master/LICENSE.txt"),
             new LibraryInfo("SQLiteNetExtensions", "https://bitbucket.org/twincoders/sqlite-net-extensions/src", "SQLite-Net Extensions is a very simple ORM that provides one-to-one, one-to-many, many-to-one, many-to-many, inverse and text-blobbed relationships on top of the sqlite-net library.", "Copyright (C) 2013 TwinCoders S.L." , "https://bitbucket.org/twincoders/sqlite-net-extensions/src/master/#license"),
+            new LibraryInfo("Roboto (Google Font)", "https://fonts.google.com/specimen/Roboto", "A free Google Font designed by Christian Robertson.", "Copyright (C) Christian Robertson / Apache 2.0" , "https://www.apache.org/licenses/LICENSE-2.0.html"),
         };
     }
 }
