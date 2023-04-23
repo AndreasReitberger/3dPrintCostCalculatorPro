@@ -3415,8 +3415,9 @@ namespace PrintCostCalculator3d.ViewModels
                 // Ensure that the settings are loaded
                 await LoadDatabaseSettingsAction();
 
-                string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
-                CultureInfo currentCulture = new CultureInfo(currencyCulture);
+                //string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
+                //CultureInfo currentCulture = CultureInfo.CurrentCulture; //new CultureInfo(currencyCulture);
+                
                 string filePath = string.Empty;
                 string fileName = currentCalculation?.Name;
                 if (currentCalculation.Customer != null)
@@ -3456,7 +3457,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                         Date = Date,
                     };
-                    PdfHandler.ExportToPdf(currentCalculation, filePath, settings, null, currentCulture);
+                    PdfHandler.ExportToPdf(currentCalculation, filePath, settings, null, CultureInfo.CurrentCulture);
 
                     if (File.Exists(filePath))
                     {

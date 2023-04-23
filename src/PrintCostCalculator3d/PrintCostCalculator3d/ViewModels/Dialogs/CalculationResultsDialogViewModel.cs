@@ -962,8 +962,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (paramter is string target)
                 {
-                    string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
-                    CultureInfo currentCulture = new CultureInfo(currencyCulture);
+                    //string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
+                    //CultureInfo currentCulture = CultureInfo.CurrentCulture; //new CultureInfo(currencyCulture);
+
                     string filePath = string.Empty;
                     string fileName = SelectedCalculation?.Name;
                     if (SelectedCalculation.Customer != null)
@@ -1006,7 +1007,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                                     Date = Date,
                                 };
-                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart, currentCulture);
+                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settings, chart, CultureInfo.CurrentCulture);
                             }
                             break;
                         case "PdfCustomer":
@@ -1044,7 +1045,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                                     Date = Date,
                                 };
-                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, currentCulture);
+                                PdfHandler.ExportToPdf(SelectedCalculation, filePath, settingsCustomer, chart, CultureInfo.CurrentCulture);
                             }
                             break;
                         case "Excel":

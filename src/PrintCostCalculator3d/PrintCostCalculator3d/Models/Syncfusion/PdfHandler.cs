@@ -32,12 +32,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             // Get bounds of the page
             RectangleF bounds = new(PointF.Empty, page.Graphics.ClientSize);
 
-            PdfLayoutFormat layoutFormat = new();
-            //layoutFormat.Break = PdfLayoutBreakType.FitPage;
-            layoutFormat.Layout = PdfLayoutType.Paginate;
-            // Save space for the total line
-            //bounds.Height -= 100;
-            layoutFormat.PaginateBounds = bounds;
+            PdfLayoutFormat layoutFormat = new()
+            {
+                Layout = PdfLayoutType.Paginate,
+                PaginateBounds = bounds
+            };
 
             //Create a new PdfTrueTypeFont instance
             /*
