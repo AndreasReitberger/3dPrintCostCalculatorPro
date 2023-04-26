@@ -1,7 +1,6 @@
 ﻿using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -16,20 +15,12 @@ namespace PrintCostCalculator3d.Models.Database
         #region Public
 
         #region File paths
-        static string GetIsPortableFilePath(DatabaseKind kind)
-        {
-            return Path.Combine(SettingsManager.GetApplicationLocation(), GetIsPortableFileName(kind));
-        }
-
-        public static string GetDatabaseFilePath(DatabaseKind kind)
-        {
-            return Path.Combine(GetDatabaseLocation(kind), GetDatabaseFileName(kind));
-        }
-
-        public static string GetCustomSettingsLocation()
-        {
-            return Properties.Settings.Default.Database_CustomDatabaseLocation;
-        }
+        static string GetIsPortableFilePath(DatabaseKind kind) => Path.Combine(SettingsManager.GetApplicationLocation(), GetIsPortableFileName(kind));
+        
+        public static string GetDatabaseFilePath(DatabaseKind kind) => Path.Combine(GetDatabaseLocation(kind), GetDatabaseFileName(kind));
+        
+        public static string GetCustomSettingsLocation() => Properties.Settings.Default.Database_CustomDatabaseLocation;
+        
         #endregion
 
         #region Database File Storage
@@ -92,16 +83,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public static bool GetIsPortable(DatabaseKind kind)
-        {
-            return File.Exists(GetIsPortableFilePath(kind));
-        }
-
-        public static string GetDatabaseLocation(DatabaseKind kind)
-        {
-            return GetIsPortable(kind) ? GetPortableSettingsLocation() : GetDatabaseLocationNotPortable();
-        }
-
+        public static bool GetIsPortable(DatabaseKind kind) => File.Exists(GetIsPortableFilePath(kind));
+        
+        public static string GetDatabaseLocation(DatabaseKind kind) => GetIsPortable(kind) ? GetPortableSettingsLocation() : GetDatabaseLocationNotPortable();
+        
         public static string GetDatabaseLocationNotPortable()
         {
             var settingsLocation = GetCustomSettingsLocation();
@@ -119,7 +104,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
         {
-
+            if (!Directory.Exists(sourceLocation)) return;
             string[] sourceFiles = Directory.GetFiles(sourceLocation);
             // Create the dircetory and copy the files to the new location
             _ = Directory.CreateDirectory(targedLocation);
@@ -136,7 +121,10 @@ namespace PrintCostCalculator3d.Models.Database
             // Delete the old files
             foreach (string file in sourceFiles)
             {
-                File.Delete(file);
+                // Try to delete the file
+                try { File.Delete(file); }
+                catch(Exception)
+                { continue; }
             }
 
             // Delete the folder, if it is not the default settings locations and does not contain any files or directories
@@ -165,7 +153,7 @@ namespace PrintCostCalculator3d.Models.Database
                 MoveDatabase(GetPortableSettingsLocation(), GetDatabaseLocationNotPortable(), overwrite);
 
                 // Remove the indicator after moving the files...
-                File.Delete(GetIsPortableFilePath(kind));
+                try { File.Delete(GetIsPortableFilePath(kind)); } catch (Exception) {  }             
             }
         }
 

@@ -271,7 +271,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             .GetSettingsObject<string>(ApplicationSettingsKey.Licenses);
 
                 ObservableCollection<LicenseInfo> licenses = new(FromSerializeableList(JsonConvert
-                    .DeserializeObject<List<LicenseInfoSerializable>>(jsonLicense)));
+                    .DeserializeObject<List<LicenseInfoSerializable>>(jsonLicense ?? string.Empty)));
 #endif
 
                 foreach (var license in licenses)

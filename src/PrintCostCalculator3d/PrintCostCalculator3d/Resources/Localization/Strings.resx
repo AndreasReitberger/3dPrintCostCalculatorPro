@@ -5044,6 +5044,10 @@
     <value>Prepare slicing</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Presets</value>
+    <comment>v1.3.9</comment>
+  </data>
   <data name="Price" xml:space="preserve">
     <value>Price</value>
     <comment>AppBaseTemplate</comment>
