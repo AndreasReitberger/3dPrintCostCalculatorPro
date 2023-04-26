@@ -122,7 +122,9 @@ namespace PrintCostCalculator3d.Models.Database
             foreach (string file in sourceFiles)
             {
                 // Try to delete the file
-                try { File.Delete(file); } catch(Exception) { continue; }
+                try { File.Delete(file); }
+                catch(Exception)
+                { continue; }
             }
 
             // Delete the folder, if it is not the default settings locations and does not contain any files or directories
