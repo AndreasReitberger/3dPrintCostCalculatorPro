@@ -275,14 +275,21 @@
                 </Style>
             </GroupBox.Style>
             <StackPanel>
-                <!---->
+                <!--
                 <CheckBox 
                     Content="{x:Static localization:Strings.Settings}" 
                     IsEnabled="{Binding SettingsExists}" 
                     IsChecked="{Binding ResetSettings}"
                     Margin="0,0,0,10" 
+                    />-->
+
+                <CheckBox 
+                    Content="{x:Static localization:Strings.Presets}" 
+                    IsEnabled="{Binding PresetsExists}" 
+                    IsChecked="{Binding ResetPresets}"
+                    Margin="0,0,0,10" 
                     />
-                
+
                 <CheckBox 
                     Content="{x:Static localization:Strings.SettingsDatabase}" 
                     IsEnabled="{Binding DataExists}" 

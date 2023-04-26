@@ -277,9 +277,9 @@
             <StackPanel>
                 <!---->
                 <CheckBox 
-                    Content="{x:Static localization:Strings.Settings}" 
-                    IsEnabled="{Binding SettingsExists}" 
-                    IsChecked="{Binding ResetSettings}"
+                    Content="{x:Static localization:Strings.Presets}" 
+                    IsEnabled="{Binding PresetsExists}" 
+                    IsChecked="{Binding ResetPresets}"
                     Margin="0,0,0,10" 
                     />
                 

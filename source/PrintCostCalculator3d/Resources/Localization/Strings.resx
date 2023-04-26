@@ -6628,4 +6628,8 @@
     <value>Yes</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Presets</value>
+    <comment>v1.3.9</comment>
+  </data>
 </root>

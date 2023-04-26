@@ -5549,4 +5549,8 @@
     <value>Ja</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Voreinstellungen</value>
+    <comment>v1.3.9</comment>
+  </data>
 </root>

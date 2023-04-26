@@ -387,8 +387,17 @@ namespace PrintCostCalculator3d.Models.Database
             Instance = this;
         }
 
+        public void OpenDatabase(string databasePath = null)
+        {
+            if (!string.IsNullOrEmpty(databasePath))
+                DatabasePath = databasePath;
+            DatabaseAsync = new SQLiteAsyncConnection(databasePath ?? DatabasePath);
+            Database = new SQLiteConnection(databasePath ?? DatabasePath);
+        }
+
         public async Task CloseDatabaseAsync()
         {
+            Database.Close();
             await DatabaseAsync?.CloseAsync();
         }
 

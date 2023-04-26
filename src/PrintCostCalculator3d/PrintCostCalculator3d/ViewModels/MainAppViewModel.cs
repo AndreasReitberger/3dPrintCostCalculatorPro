@@ -666,7 +666,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
 
                 await CheckLicenseAsync();
-                await CheckDatabaseMigration();
+                //await CheckDatabaseMigration();
 
                 /*
                 DatabaseHandler.Instance.QueryFinished += (sender, args) =>
@@ -929,7 +929,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsCheckingLicenseInfo = false;
             return info;
         }
-
+        [Obsolete("Migration should be already done, so this method is not needed anymore.")]
         async Task CheckDatabaseMigration()
         {
             try
