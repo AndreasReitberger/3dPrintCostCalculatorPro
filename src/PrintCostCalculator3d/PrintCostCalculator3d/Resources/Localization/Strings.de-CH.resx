@@ -4813,6 +4813,10 @@
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>Zeige lokale Lizenzadateien</value>
   </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Zeige den Gewinn als Einzelposition auf dem Kundenexport?</value>
+    <comment>v1.3.9</comment>
+  </data>
   <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
     <value>Zeige OctoPrint-Funktionen in der Software</value>
     <comment>0.1.1-beta</comment>

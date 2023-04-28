@@ -856,30 +856,37 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 Material3dFamily materialKind = (Material3dFamily)Enum.Parse(typeof(Material3dFamily), p.ToString());
-
-                MaterialTypeViews.Refresh();
-                ICollectionView view = CollectionViewSource.GetDefaultView(MaterialTypeViews);
-                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                view.Filter = o =>
+                // Possible to be called on a background task
+                DispatchManager.UpdateUIThreadSave(() =>
                 {
-                    Material3dType type = o as Material3dType;
-                    return type.Family == materialKind;
-                };
-                List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
-                if (filteredItems.Count > 0)
-                {
-                    //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
-                    var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
-                    if (typeFound == null)
-                    //if(!filteredItems.Contains(TypeOfMaterial))
+                    MaterialTypeViews.Refresh();
+                    ICollectionView view = CollectionViewSource.GetDefaultView(MaterialTypeViews);
+                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+                
+                    view.Filter = o =>
                     {
-                        TypeOfMaterial = filteredItems.FirstOrDefault();
+                        Material3dType type = o as Material3dType;
+                        return type.Family == materialKind;
+                    };
+                
+                    List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
+                    if (filteredItems.Count > 0)
+                    {
+                        //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
+                        var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
+                        if (typeFound == null)
+                        //if(!filteredItems.Contains(TypeOfMaterial))
+                        {
+                           TypeOfMaterial = filteredItems.FirstOrDefault();
+                           //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = filteredItems.FirstOrDefault());
+                        }
                     }
-                }
-                else
-                {
-                    TypeOfMaterial = null;
-                }
+                    else
+                    {
+                        TypeOfMaterial = null;
+                        //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = null);
+                    }
+                });
             }
             catch (Exception exc)
             {

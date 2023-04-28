@@ -6632,4 +6632,8 @@
     <value>Presets</value>
     <comment>v1.3.9</comment>
   </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Show the margin as single position on the customer export?</value>
+    <comment>v1.3.9</comment>
+  </data>
 </root>

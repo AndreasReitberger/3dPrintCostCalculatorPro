@@ -12625,6 +12625,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Show the margin as single position on the customer export? ähnelt.
+        /// </summary>
+        public static string ShowMarginOnCustomerExports {
+            get {
+                return ResourceManager.GetString("ShowMarginOnCustomerExports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Show OctoPrint functions in the tool ähnelt.
         /// </summary>
         public static string ShowOctoPrintFeaturesInTool {

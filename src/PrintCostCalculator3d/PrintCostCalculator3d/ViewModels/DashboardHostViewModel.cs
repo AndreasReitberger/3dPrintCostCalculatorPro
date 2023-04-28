@@ -856,6 +856,23 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        bool _showMarginOnCustomerExports = false;
+        public bool ShowMarginOnCustomerExports
+        {
+            get => _showMarginOnCustomerExports;
+            set
+            {
+                if (_showMarginOnCustomerExports == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, value);
+                }
+                _showMarginOnCustomerExports = value;
+                OnPropertyChanged();
+            }
+        }
+
         bool _addChart = false;
         public bool AddChart
         {
@@ -1966,6 +1983,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown,
                         ApplicationSettingsKey.Exporter_AddFileList,
                         ApplicationSettingsKey.Exporter_AddAttributionLine,
+                        ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports,
                         ApplicationSettingsKey.Exporter_AddChart,
 
                         ApplicationSettingsKey.Company_Name,
@@ -2026,6 +2044,7 @@ namespace PrintCostCalculator3d.ViewModels
                             AddDetailedCostBreakdown = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, true);
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
                             AddAttributionLineToExportedFile = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddAttributionLine, true);
+                            ShowMarginOnCustomerExports = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, false);
                             AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
 
                             CompanyName = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Name);
@@ -3443,6 +3462,7 @@ namespace PrintCostCalculator3d.ViewModels
                         AddFileList = AddFileList,
                         AddChart = false,
                         AddAttribution = AddAttributionLineToExportedFile,
+                        ShowMarginOnCustomerExports = ShowMarginOnCustomerExports,
 
                         CompanyName = CompanyName,
                         CompanyAddress = CompanyAddress,
@@ -3524,7 +3544,7 @@ namespace PrintCostCalculator3d.ViewModels
                         AddFileList = AddFileList,
                         AddChart = false,
                         AddAttribution = AddAttributionLineToExportedFile,
-                        ShowMarginOnCustomerExports = true,
+                        ShowMarginOnCustomerExports = ShowMarginOnCustomerExports,
 
                         CompanyName = CompanyName,
                         CompanyAddress = CompanyAddress,

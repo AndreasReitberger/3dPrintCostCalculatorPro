@@ -295,7 +295,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             view.Filter = o =>
             {
                 if (o is not Material3d p) return false;
-                return (p.Manufacturer?.Equals(SelectedManufacturer) ?? false || p.Manufacturer.Name == SelectedManufacturer?.Name);
+                return (p.Manufacturer?.Equals(SelectedManufacturer) ?? false || p.Manufacturer?.Name == SelectedManufacturer?.Name);
             };
         }
         #endregion
