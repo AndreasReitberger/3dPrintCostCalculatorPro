@@ -86,6 +86,7 @@
         Exporter_AddDetailedCostBreakdown,
         Exporter_AddFileList,
         Exporter_AddAttributionLine,
+        Exporter_ShowMarginOnCustomerExports,
         Exporter_AddChart,
         #endregion
 

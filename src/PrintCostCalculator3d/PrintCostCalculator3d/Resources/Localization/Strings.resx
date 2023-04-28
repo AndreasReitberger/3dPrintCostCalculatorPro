@@ -5700,6 +5700,10 @@
     <value>Show local Licenses</value>
     <comment>AppBaseTemplate</comment>
   </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Show the margin as single position on the customer export?</value>
+    <comment>v1.3.9</comment>
+  </data>
   <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
     <value>Show OctoPrint functions in the tool</value>
     <comment>0.1.1-beta</comment>

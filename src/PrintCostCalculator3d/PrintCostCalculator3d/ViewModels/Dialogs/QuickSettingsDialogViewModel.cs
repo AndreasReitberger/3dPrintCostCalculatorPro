@@ -1,10 +1,8 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -352,6 +350,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
+        bool _showMarginOnCustomerExports = true;
+        public bool ShowMarginOnCustomerExports
+        {
+            get => _showMarginOnCustomerExports;
+            set
+            {
+                if (_showMarginOnCustomerExports == value)
+                    return;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, value);
+                }
+                _showMarginOnCustomerExports = value;
+                OnPropertyChanged();
+            }
+        }
+
         bool _addChart = false;
         public bool AddChart
         {
@@ -433,6 +448,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown,
                         ApplicationSettingsKey.Exporter_AddFileList,
                         ApplicationSettingsKey.Exporter_AddAttributionLine,
+                        ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports,
                         ApplicationSettingsKey.Exporter_AddChart,
 
                     });
@@ -462,6 +478,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             AddDetailedCostBreakdown = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, true);
                             AddFileList = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddFileList, true);
                             AddAttributionLineToExportedFile = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddAttributionLine, true);
+                            ShowMarginOnCustomerExports = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, false);
                             AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
 
                             IsLoading = false;

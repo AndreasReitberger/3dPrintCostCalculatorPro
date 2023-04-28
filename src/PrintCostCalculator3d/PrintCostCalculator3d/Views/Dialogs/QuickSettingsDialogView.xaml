@@ -261,7 +261,7 @@
                                     VerticalAlignment="Center"
                                     />
                             </DockPanel>
-                            
+                            <!-- Add file list to export -->
                             <DockPanel>
                                 <mah:ToggleSwitch 
                                     DockPanel.Dock="Right"
@@ -272,6 +272,21 @@
                                     />
                                 <TextBlock 
                                     Text="{x:Static localization:Strings.AddFileListToExport}"
+                                    Style="{StaticResource DefaultTextBlock}"
+                                    VerticalAlignment="Center"
+                                    />
+                            </DockPanel>
+                            <!-- Add margin to customer pdf export -->
+                            <DockPanel>
+                                <mah:ToggleSwitch 
+                                    DockPanel.Dock="Right"
+                                    OnContent="{x:Static localization:Strings.On}"
+                                    OffContent="{x:Static localization:Strings.Off}"
+                                    IsOn="{Binding ShowMarginOnCustomerExports}"
+                                    Margin="10,4"
+                                    />
+                                <TextBlock 
+                                    Text="{x:Static localization:Strings.ShowMarginOnCustomerExports}"
                                     Style="{StaticResource DefaultTextBlock}"
                                     VerticalAlignment="Center"
                                     />
