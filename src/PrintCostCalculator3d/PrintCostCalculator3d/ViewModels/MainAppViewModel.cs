@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using HelixToolkit.Wpf.SharpDX.Utilities;
@@ -395,14 +396,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierServerPro> __repetierServerServers = new();
-        public ObservableCollection<RepetierServerPro> RepetierServerServers
+        ObservableCollection<RepetierClient> _repetierServerServers = new();
+        public ObservableCollection<RepetierClient> RepetierServerServers
         {
-            get => __repetierServerServers;
+            get => _repetierServerServers;
             set
             {
-                if (__repetierServerServers == value) return;
-                __repetierServerServers = value;
+                if (_repetierServerServers == value) return;
+                _repetierServerServers = value;
                 OnPropertyChanged();
             }
         }
@@ -694,11 +695,11 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
-            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
+            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
             if (RepetierServerServers.Count > 0)
             {
-                RepetierServerPro repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
-                RepetierServerPro.Instance = repetier ?? RepetierServerServers[0];
+                RepetierClient repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
+                RepetierClient.Instance = repetier ?? RepetierServerServers[0];
             }
         }
 

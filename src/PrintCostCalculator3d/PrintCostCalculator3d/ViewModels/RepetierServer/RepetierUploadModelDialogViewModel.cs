@@ -1,11 +1,10 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Enum;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Enum;
+using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -20,7 +19,7 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        readonly RepetierServerPro Server;
+        readonly RepetierClient Server;
         #endregion
 
         #region Properties
@@ -206,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Gcodes = files ?? new ObservableCollection<_File>();
-                Server = RepetierServerPro.Instance;
+                Server = RepetierClient.Instance;
                 Task.Run(async () => await RefreshPrinterListAction());
             }
             catch (Exception exc)

@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Models;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
@@ -1231,8 +1232,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierServerPro _repetierServerPro;
-        public RepetierServerPro RepetierServerPro
+        RepetierClient _repetierServerPro;
+        public RepetierClient RepetierServerPro
         {
             get => _repetierServerPro;
             set
@@ -3734,7 +3735,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro = RepetierServerPro.Instance;
+                RepetierServerPro = RepetierClient.Instance;
                 RepetierServerProValid = RepetierServerPro.IsReady;
                 logger.Info(string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
             }

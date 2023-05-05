@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.Repetier;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.ViewModels;
 using System.Threading.Tasks;
@@ -15,7 +16,7 @@ namespace PrintCostCalculator3d.Views
         readonly RepetierControlPanelViewModel _viewModel;
         #endregion
 
-        public RepetierServerProControlPanelView(string printer, RepetierServerPro server)
+        public RepetierServerProControlPanelView(string printer, RepetierClient server)
         {
             InitializeComponent();
             DataContext = _viewModel = new RepetierControlPanelViewModel(DialogCoordinator.Instance, printer, server);

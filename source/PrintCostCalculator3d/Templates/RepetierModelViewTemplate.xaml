@@ -7,7 +7,7 @@
              
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
-    xmlns:RepetierServer="clr-namespace:AndreasReitberger.Models;assembly=RepetierServerSharpApi"
+    xmlns:RepetierServer="clr-namespace:AndreasReitberger.API.Repetier.Models;assembly=RepetierServerSharpApi"
              
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance RepetierServer:RepetierModel}"

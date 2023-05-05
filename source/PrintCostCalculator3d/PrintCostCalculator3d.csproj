@@ -282,8 +282,8 @@
       <HintPath>..\packages\RCoreSharp.1.0.9\lib\net472\RCoreSharp.dll</HintPath>
     </Reference>
     <Reference Include="ReachFramework" />
-    <Reference Include="RepetierServerSharpApi, Version=1.2.6.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\RepetierServerSharpApi.1.2.6\lib\net472\RepetierServerSharpApi.dll</HintPath>
+    <Reference Include="RepetierServerSharpApi, Version=1.2.8.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\RepetierServerSharpApi.1.2.8\lib\net472\RepetierServerSharpApi.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=108.0.3.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.108.0.3\lib\netstandard2.0\RestSharp.dll</HintPath>

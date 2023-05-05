@@ -1,15 +1,13 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Enum;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Enum;
+using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -29,8 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Servers
-        ObservableCollection<RepetierServerPro> _servers = new();
-        public ObservableCollection<RepetierServerPro> Servers
+        ObservableCollection<RepetierClient> _servers = new();
+        public ObservableCollection<RepetierClient> Servers
         {
             get => _servers;
             set
@@ -45,8 +43,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierServerPro _selectedServer;
-        public RepetierServerPro SelectedServer
+        RepetierClient _selectedServer;
+        public RepetierClient SelectedServer
         {
             get => _selectedServer;
             set
@@ -72,7 +70,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Instance
-        RepetierServerPro RepetierServerPro;
+        RepetierClient RepetierServerPro;
 
         bool _showRepetierServerFunctions = true;
         public bool ShowRepetierServerFunctions
@@ -249,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void InitRepetierServerPro()
         {
-            RepetierServerPro = new RepetierServerPro(Address, API, Port, EnableSecureConnection);
+            RepetierServerPro = new(Address, API, Port, EnableSecureConnection);
         }
         #endregion
 
@@ -282,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
                             Servers.CollectionChanged += Servers_CollectionChanged;
 
                             ShowRepetierServerFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowFunctions, true);
@@ -405,7 +403,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro server = new(Address, API, Port, EnableSecureConnection);
+                RepetierClient server = new(Address, API, Port, EnableSecureConnection);
                 Servers.Add(server);
             }
             catch (Exception exc)
@@ -423,7 +421,7 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierServerProNewServerDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    RepetierServerPro server = InstanceConverter.GetServerFromInstance(instance);
+                    RepetierClient server = InstanceConverter.GetServerFromInstance(instance);
                     Servers.Add(server);
                     logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
@@ -469,7 +467,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     _ = _childWindow.Close();
 
-                    RepetierServerPro server = InstanceConverter.GetServerFromInstance(instance);
+                    RepetierClient server = InstanceConverter.GetServerFromInstance(instance);
                     Servers.Add(server);
 
                     logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
@@ -516,7 +514,7 @@ namespace PrintCostCalculator3d.ViewModels
                     IList collection = new ArrayList(SelectedServersList);
                     for (int i = 0; i < collection.Count; i++)
                     {
-                        if (collection[i] is not RepetierServerPro obj)
+                        if (collection[i] is not RepetierClient obj)
                         {
                             continue;
                         }
@@ -541,7 +539,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro server = SelectedServer;
+                RepetierClient server = SelectedServer;
                 CustomDialog _dialog = new() { Title = Strings.EditServer };
                 RepetierServerProNewServerDialogViewModel newViewModel = new(async instance =>
                 {
@@ -571,7 +569,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-
         #region TemplateCommands
 
         public ICommand DeleteServerCommand => new RelayCommand(async (p) => await DeleteServerAction(p));
@@ -579,7 +576,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is RepetierServerPro instance)
+                if (parameter is RepetierClient instance)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteMaterialHeadline, Strings.DialogDeleteMaterialContent,
@@ -603,7 +600,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is not RepetierServerPro server)
+                if (parameter is not RepetierClient server)
                 {
                     return;
                 }
@@ -614,7 +611,7 @@ namespace PrintCostCalculator3d.ViewModels
                     UpdateServerFromInstance(instance, server);
 
                     await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.RepetierServerPro_Servers, Servers);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, (RepetierServerPro)parameter));
+                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, (RepetierClient)parameter));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -640,7 +637,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is RepetierServerPro instance)
+                if (parameter is RepetierClient instance)
                 {
                     instance.Error += (s, e) =>
                     {
@@ -660,7 +657,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (parameter is not RepetierServerPro instance)
+                if (parameter is not RepetierClient instance)
                 {
                     return;
                 }
@@ -675,16 +672,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-
         #endregion
 
         #region Methods
 
-        void UpdateServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierServerPro server)
+        void UpdateServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierClient server)
         {
             try
             {
-                RepetierServerPro newServer = InstanceConverter.GetServerFromInstance(instance, server);
+                RepetierClient newServer = InstanceConverter.GetServerFromInstance(instance, server);
                 if (newServer.IsReady)
                 {
                     _ = Task.Run(async () =>
@@ -704,7 +700,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
 
             List<Task> tasks = new();
-            foreach (RepetierServerPro server in Servers)
+            foreach (RepetierClient server in Servers)
             {
                 tasks.Add(Task.Run(async () =>
                 {

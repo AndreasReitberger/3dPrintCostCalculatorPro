@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.Repetier;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
@@ -147,8 +148,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierServerPro> _servers = new();
-        public ObservableCollection<RepetierServerPro> Servers
+        ObservableCollection<RepetierClient> _servers = new();
+        public ObservableCollection<RepetierClient> Servers
         {
             get => _servers;
             set
@@ -350,7 +351,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
                             HasServers = Servers?.Count > 0;
 
                             LastUsedServerId = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);

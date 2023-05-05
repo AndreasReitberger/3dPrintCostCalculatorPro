@@ -1,12 +1,10 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -23,7 +21,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        RepetierServerPro RepetierServerPro;
+        RepetierClient RepetierServerPro;
 
         bool _isReady = false;
         public bool IsReady
@@ -149,7 +147,7 @@ namespace PrintCostCalculator3d.ViewModels
         public RepetierPrinterSelectionDialogViewModel(
             Action<RepetierPrinterSelectionDialogViewModel> saveCommand,
             Action<RepetierPrinterSelectionDialogViewModel> cancelHandler,
-            RepetierServerPro instance,
+            RepetierClient instance,
             IDialogCoordinator dialogCoordinator
             )
         {
@@ -180,7 +178,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        async Task InitRepetierServerPro(RepetierServerPro instance)
+        async Task InitRepetierServerPro(RepetierClient instance)
         {
             try
             {

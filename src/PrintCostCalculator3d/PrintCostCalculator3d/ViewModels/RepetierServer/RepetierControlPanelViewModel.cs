@@ -1,19 +1,15 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Messaging;
-using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -176,8 +172,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Server
-        RepetierServerPro _server; // = RepetierServerPro.Instance;
-        public RepetierServerPro Server
+        RepetierClient _server; // = RepetierServerPro.Instance;
+        public RepetierClient Server
         {
             get => _server;
             set
@@ -288,8 +284,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierPrinterExtruder _selectedExtruder;
-        public RepetierPrinterExtruder SelectedExtruder
+        RepetierPrinterHeaterComponent _selectedExtruder;
+        public RepetierPrinterHeaterComponent SelectedExtruder
         {
             get => _selectedExtruder;
             set
@@ -300,8 +296,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierPrinterExtruder> _extruders = new();
-        public ObservableCollection<RepetierPrinterExtruder> Extruders
+        ObservableCollection<RepetierPrinterHeaterComponent> _extruders = new();
+        public ObservableCollection<RepetierPrinterHeaterComponent> Extruders
         {
             get => _extruders;
             set
@@ -325,8 +321,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierPrinterHeatbed _selectedHeatedbed;
-        public RepetierPrinterHeatbed SelectedHeatedBed
+        RepetierPrinterHeaterComponent _selectedHeatedbed;
+        public RepetierPrinterHeaterComponent SelectedHeatedBed
         {
             get => _selectedHeatedbed;
             set
@@ -337,8 +333,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierPrinterHeatbed> _heatbeds = new();
-        public ObservableCollection<RepetierPrinterHeatbed> HeatedBeds
+        ObservableCollection<RepetierPrinterHeaterComponent> _heatbeds = new();
+        public ObservableCollection<RepetierPrinterHeaterComponent> HeatedBeds
         {
             get => _heatbeds;
             set
@@ -364,8 +360,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierPrinterHeatchamber _selectedHeatedChamber;
-        public RepetierPrinterHeatchamber SelectedHeatedChamber
+        RepetierPrinterHeaterComponent _selectedHeatedChamber;
+        public RepetierPrinterHeaterComponent SelectedHeatedChamber
         {
             get => _selectedHeatedChamber;
             set
@@ -376,8 +372,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierPrinterHeatchamber> _heatchambers = new();
-        public ObservableCollection<RepetierPrinterHeatchamber> HeatedChambers
+        ObservableCollection<RepetierPrinterHeaterComponent> _heatchambers = new();
+        public ObservableCollection<RepetierPrinterHeaterComponent> HeatedChambers
         {
             get => _heatchambers;
             set
@@ -1347,7 +1343,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public RepetierControlPanelViewModel(IDialogCoordinator dialog, string printer, RepetierServerPro server)
+        public RepetierControlPanelViewModel(IDialogCoordinator dialog, string printer, RepetierClient server)
         {
             _dialogCoordinator = dialog;
             Printer = printer;
@@ -1395,10 +1391,10 @@ namespace PrintCostCalculator3d.ViewModels
             static (r, m) => r.OnSessionIdChanged(m));
 
             // Actions
-            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierServerPro, string>(this, Messages.OnRefreshData.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierClient, string>(this, Messages.OnRefreshData.ToString(),
             static async (r, m) => await r.OnRefreshData(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierServerPro, string>(this, Messages.OnRefreshSettings.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierClient, string>(this, Messages.OnRefreshSettings.ToString(),
             static (r, m) => r.OnRefreshSettings(m));
         }
 
@@ -1434,12 +1430,12 @@ namespace PrintCostCalculator3d.ViewModels
                 Debug.WriteLine(string.Format("Messaging: Exception => {0}", exc.Message));
             }
         }
-        async Task OnRefreshData(RepetierServerPro instance)
+        async Task OnRefreshData(RepetierClient instance)
         {
             try
             {
                 Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
-                Server = RepetierServerPro.Instance;
+                Server = RepetierClient.Instance;
                 await RefreshDashboardAction();
                 Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
             }
@@ -1474,7 +1470,7 @@ namespace PrintCostCalculator3d.ViewModels
 
 
                         Progress = CurrentJobInfo.Done;
-                        RemainingPrintTime = CurrentJobInfo.RemainingPrintTime;
+                        RemainingPrintTime = CurrentJobInfo.RemainingPrintTime ?? 0;
                         IsPaused = CurrentJobInfo.Paused;
                     }
                     OnPropertyChanged(nameof(IsPrinting));
@@ -1497,9 +1493,9 @@ namespace PrintCostCalculator3d.ViewModels
                 PrintersState = stateObject;
                 if (PrintersState != null)
                 {
-                    Extruders = new ObservableCollection<RepetierPrinterExtruder>(PrintersState.Extruder);
-                    HeatedBeds = new ObservableCollection<RepetierPrinterHeatbed>(PrintersState.HeatedBeds);
-                    HeatedChambers = new ObservableCollection<RepetierPrinterHeatchamber>(PrintersState.HeatedChambers);
+                    Extruders = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.Extruder);
+                    HeatedBeds = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedBeds);
+                    HeatedChambers = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedChambers);
                     Fans = new ObservableCollection<RepetierPrinterFan>(PrintersState.Fans);
                     //HasFan = Fans != null && Fans.Count > 0;
 
@@ -1622,7 +1618,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (SessionId != null)
                 {
                     Server.SessionId = SessionId.Session;
-                    RepetierServerPro.Instance = Server;
+                    RepetierClient.Instance = Server;
                 }
             }
             catch (Exception exc)
@@ -2728,7 +2724,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 else if (Extruders.Count == 0)
-                    SelectedExtruder = new RepetierPrinterExtruder() { TempRead = 0, TempSet = 0 };
+                    SelectedExtruder = new RepetierPrinterHeaterComponent() { TempRead = 0, TempSet = 0 };
             }
             catch (Exception exc)
             {
@@ -2753,7 +2749,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 else if (HeatedBeds.Count == 0)
-                    SelectedHeatedBed = new RepetierPrinterHeatbed() { TempRead = 0, TempSet = 0 };
+                    SelectedHeatedBed = new RepetierPrinterHeaterComponent() { TempRead = 0, TempSet = 0 };
             }
             catch (Exception exc)
             {
@@ -2778,7 +2774,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 else if (HeatedChambers.Count == 0)
-                    SelectedHeatedChamber = new RepetierPrinterHeatchamber() { TempRead = 0, TempSet = 0 };
+                    SelectedHeatedChamber = new RepetierPrinterHeaterComponent() { TempRead = 0, TempSet = 0 };
             }
             catch (Exception exc)
             {

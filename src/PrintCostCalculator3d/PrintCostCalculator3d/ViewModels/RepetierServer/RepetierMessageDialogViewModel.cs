@@ -1,8 +1,7 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels

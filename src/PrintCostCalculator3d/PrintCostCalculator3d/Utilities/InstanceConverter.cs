@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
@@ -335,16 +336,16 @@ namespace PrintCostCalculator3d.Utilities
             return temp;
         }
 
-        public static RepetierServerPro GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierServerPro server = null)
+        public static RepetierClient GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierClient server = null)
         {
-            RepetierServerPro temp = server ?? new RepetierServerPro();
+            RepetierClient temp = server ?? new RepetierClient();
             try
             {
                 temp.Id = instance.Id;
                 temp.ServerName = instance.ServerName;
                 temp.ServerAddress = instance.Address;
                 temp.Port = instance.Port;
-                temp.API = instance.API;
+                temp.ApiKey = instance.API;
                 temp.IsSecure = instance.SSL;
             }
             catch (Exception exc)
