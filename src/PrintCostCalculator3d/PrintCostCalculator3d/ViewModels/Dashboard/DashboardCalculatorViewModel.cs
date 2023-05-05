@@ -2052,9 +2052,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Units
-        ObservableCollection<Unit> _units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
+        ObservableCollection<Unit> _units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
         public ObservableCollection<Unit> Units
         {
             get => _units;
@@ -4994,6 +4992,50 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
+        async Task MaintainPrinterAction(object parameter)
+        {
+            try
+            {
+                if (parameter is not Printer3d selectedPrinter)
+                {
+                    return;
+                }
+                CustomDialog _dialog = new() { Title = Strings.MaintainPrinter };
+                MaintainPrinterDialogViewModel newViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
+                    if (maintenanceRecord != null)
+                    {
+                        selectedPrinter.Maintenances.Add(maintenanceRecord);
+                        await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
+                    }
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
+                }, instance =>
+                {
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                },
+                _dialogCoordinator,
+                selectedPrinter
+                );
+
+                _dialog.Content = new MaintainPrinterDialogView()
+                {
+                    DataContext = newViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
             }
         }
         #endregion

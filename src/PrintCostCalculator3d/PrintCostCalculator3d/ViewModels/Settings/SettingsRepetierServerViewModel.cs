@@ -11,6 +11,7 @@ using PrintCostCalculator3d.Views;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -670,6 +671,33 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+
+        /* Not supported yet
+        public ICommand DuplicateServerCommand => new RelayCommand(async (p) => await DuplicateServerAction(p));
+        async Task DuplicateServerAction(object parameter)
+        {
+            try
+            {
+                if (parameter is RepetierClient server)
+                {
+                    IEnumerable<RepetierClient> duplicates = Servers.Where(m => m.ServerName.StartsWith(m.ServerName.Split('_')[0]));
+
+                    RepetierClient newServer = (RepetierClient)server.Clone();
+                    newServer.Id = Guid.NewGuid();
+                    newServer.ServerName = string.Format("{0}_{1}", newServer.ServerName.Split('_')[0], duplicates.Count());
+
+                    await newServer.CheckOnlineAsync();
+                    Servers.Add(newServer);
+
+                    logger.Info(string.Format(Strings.EventAddedItemFormated, newServer.ServerName));
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+        */
         #endregion
 
         #endregion

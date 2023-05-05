@@ -1,14 +1,15 @@
-﻿using log4net;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using log4net;
 using PrintCostCalculator3d.Models.Settings;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace PrintCostCalculator3d.Utilities
 {
-    public abstract class ViewModelBase : INotifyPropertyChanged
+    public partial class ViewModelBase : ObservableObject//, INotifyPropertyChanged
     {
         #region OnPropertyChanged
-
+        /*
         public event PropertyChangedEventHandler PropertyChanged;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -27,6 +28,7 @@ namespace PrintCostCalculator3d.Utilities
             this.OnPropertyChanged(propertyName);
             return true;
         }
+        */
         #endregion
 
         #region Logger
@@ -36,104 +38,47 @@ namespace PrintCostCalculator3d.Utilities
         #region GlobalProperties
         public SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 
+        [ObservableProperty]
         bool _isLicenseValid = false;
-        public bool IsLicenseValid
-        {
-            get => _isLicenseValid;
-            set => SetValue(ref _isLicenseValid, value);
-        }
 
+        [ObservableProperty]
         bool _isBeta = true;
-        public bool IsBeta
-        {
-            get => _isBeta;
-            set => SetValue(ref _isBeta, value);
-        }
 
+        [ObservableProperty]
         bool _isInitialVisit = true;
-        public bool IsInitialVisit
-        {
-            get => _isInitialVisit;
-            set => SetValue(ref _isInitialVisit, value);
-        }
 
+        [ObservableProperty]
         bool _isBusy = false;
-        public bool IsBusy
-        {
-            get => _isBusy;
-            set => SetValue(ref _isBusy, value);
-        }
 
+        [ObservableProperty]
         bool _isLoading = false;
-        public bool IsLoading
-        {
-            get => _isLoading;
-            set => SetValue(ref _isLoading, value);
-        }
 
+        [ObservableProperty]
         bool _isSyncing = false;
-        public bool IsSyncing
-        {
-            get => _isSyncing;
-            set => SetValue(ref _isSyncing, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingCalculations = false;
-        public bool IsLoadingCalculations
-        {
-            get => _isLoadingCalculations;
-            set => SetValue(ref _isLoadingCalculations, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingPrinters = false;
-        public bool IsLoadingPrinters
-        {
-            get => _isLoadingPrinters;
-            set => SetValue(ref _isLoadingPrinters, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingMaterials = false;
-        public bool IsLoadingMaterials
-        {
-            get => _isLoadingMaterials;
-            set => SetValue(ref _isLoadingMaterials, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingMaterialTypes = false;
-        public bool IsLoadingMaterialTypes
-        {
-            get => _isLoadingMaterialTypes;
-            set => SetValue(ref _isLoadingMaterialTypes, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingManufacturers = false;
-        public bool IsLoadingManufacturers
-        {
-            get => _isLoadingManufacturers;
-            set => SetValue(ref _isLoadingManufacturers, value);
-        }
 
+        [ObservableProperty]
         bool _isLoadingWorksteps = false;
-        public bool IsLoadingWorksteps
-        {
-            get => _isLoadingWorksteps;
-            set => SetValue(ref _isLoadingWorksteps, value);
-        }
 
+        [ObservableProperty]
         bool _isRefreshing = false;
-        public bool IsRefreshing
-        {
-            get => _isRefreshing;
-            set => SetValue(ref _isRefreshing, value);
-        }
 
+        [ObservableProperty]
         bool _isLocked = false;
-        public bool IsLocked
-        {
-            get => _isLocked;
-            set => SetValue(ref _isLocked, value);
-        }
-
 
         #endregion
     }

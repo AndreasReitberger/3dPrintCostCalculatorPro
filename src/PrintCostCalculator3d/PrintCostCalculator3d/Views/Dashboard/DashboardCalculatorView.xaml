@@ -20,6 +20,7 @@
     mc:Ignorable="d" 
     d:DesignHeight="450" d:DesignWidth="800"
     d:DataContext="{d:DesignInstance viewModels:DashboardCalculatorViewModel}"
+    d:Name="root"
     >
     <UserControl.Resources>
         <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
@@ -401,9 +402,18 @@
                                             <!-- ItemsSource="{Binding Source={StaticResource Units}}" -->
                                             <DataGridComboBoxColumn
                                                 Header="{x:Static localization:Strings.Unit}"
-                                                SelectedItemBinding="{Binding Weight.Unit}"
-                                                ItemsSource="{Binding Units}"
+                                                SelectedItemBinding="{Binding Weight.Unit, Mode=TwoWay}"
                                                 >
+                                                <DataGridComboBoxColumn.ElementStyle>
+                                                    <Style TargetType="{x:Type ComboBox}">
+                                                        <Setter Property="ItemsSource" Value="{Binding Units}" />
+                                                    </Style>
+                                                </DataGridComboBoxColumn.ElementStyle>
+                                                <DataGridComboBoxColumn.EditingElementStyle>
+                                                    <Style TargetType="{x:Type ComboBox}">
+                                                        <Setter Property="ItemsSource" Value="{Binding Units}" />
+                                                    </Style>
+                                                </DataGridComboBoxColumn.EditingElementStyle>
                                             </DataGridComboBoxColumn>
                                             <DataGridTextColumn 
                                                 Header="{x:Static localization:Strings.WeightInGramm}"
@@ -2282,7 +2292,6 @@
                 >
                 <Label
                     Content="{x:Static localization:Strings.LabelProfile}"
-                    Style="{StaticResource LabelItemTemplate}"
                     VerticalContentAlignment="Center"
                     />
                 <Grid>

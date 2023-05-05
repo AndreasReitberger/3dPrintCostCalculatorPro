@@ -26,7 +26,7 @@
                     </Rectangle.OpacityMask>
                 </Rectangle>
                 <controls:ToggleSwitch 
-                    IsOn="{Binding EULA, Mode=OneWay}" Margin="0,0,0,10" VerticalAlignment="Center" DockPanel.Dock="Right" IsEnabled="False" 
+                    IsOn="{Binding EULA_Agreed, Mode=OneWay}" Margin="0,0,0,10" VerticalAlignment="Center" DockPanel.Dock="Right" IsEnabled="False" 
                     OnContent="{x:Static localization:Strings.Agreed}" 
                     OffContent="{x:Static localization:Strings.Declined}"/>
                 <TextBlock Text="{x:Static localization:Strings.UserAgreedToEULA}" Style="{StaticResource DefaultTextBlock}" VerticalAlignment="Center"/>

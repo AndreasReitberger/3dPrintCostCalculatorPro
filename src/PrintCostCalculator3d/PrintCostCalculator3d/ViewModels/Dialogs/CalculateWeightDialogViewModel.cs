@@ -1,12 +1,6 @@
-﻿using AndreasReitberger.Enums;
-using AndreasReitberger.Models;
-using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.Utilities;
-using PrintCostCalculator3d.Models.Database;
+﻿using AndreasReitberger.Print3d.Utilities;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;

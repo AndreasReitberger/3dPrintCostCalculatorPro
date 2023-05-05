@@ -95,7 +95,7 @@
                                 </MenuItem.Icon>
                             </MenuItem>
 
-                            <!-- Duplicate -->
+                            <!-- Duplicate (not supported yet)
                             <MenuItem 
                                 Header="{x:Static localization:Strings.Duplicate}" 
                                 Style="{StaticResource MahApps.Styles.MenuItem}"
@@ -116,6 +116,7 @@
                                     </Rectangle>
                                 </MenuItem.Icon>
                             </MenuItem>
+                            -->
 
                             <!-- Delete -->
                             <MenuItem 

@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
@@ -14,7 +15,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewPrinterDialogViewModel : ViewModelBase
+    public partial class NewPrinterDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -159,43 +160,31 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
+        [ObservableProperty]
         double _width = 0;
-        public double Width
+        partial void OnWidthChanged(double value)
         {
-            get => _width;
-            set
-            {
-                if (_width == value) return;
-                _width = value;
-                OnPropertyChanged();
-            }
+            Volume = Math.Round(Width * Depth * Height, 2);
         }
 
+        [ObservableProperty]
         double _height = 0;
-        public double Height
+        partial void OnHeightChanged(double value)
         {
-            get => _height;
-            set
-            {
-                if (_height == value) return;
-                _height = value;
-                OnPropertyChanged();
-            }
+            Volume = Math.Round(Width * Depth * Height, 2);
         }
 
+        [ObservableProperty]
         double _depth = 0;
-        public double Depth
+        partial void OnDepthChanged(double value)
         {
-            get => _depth;
-            set
-            {
-                if (_depth == value) return;
-                _depth = value;
-                OnPropertyChanged();
-            }
+            Volume = Math.Round(Width * Depth * Height, 2);
         }
 
-        public double CalculateVolume => Math.Round(Width * Depth * Height, 2);
+        [ObservableProperty]
+        double volume = 0;
+
+        //public double CalculateVolume => Math.Round(Width * Depth * Height, 2);
 
         bool _useFixedMachineHourRating = false;
         [Obsolete("Fixed hourly machine rates will be removed")]

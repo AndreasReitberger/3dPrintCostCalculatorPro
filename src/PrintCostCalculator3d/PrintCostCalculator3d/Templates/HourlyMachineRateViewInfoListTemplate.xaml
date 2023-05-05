@@ -115,7 +115,7 @@
                             <MenuItem 
                                 Header="{x:Static localization:Strings.Delete}" 
                                 Style="{StaticResource MahApps.Styles.MenuItem}"
-                                Command="{Binding DataContext.DeleteHourlyMachineCommand, RelativeSource={RelativeSource FindAncestor, 
+                                Command="{Binding DataContext.DeleteHourlyMachineRateCommand, RelativeSource={RelativeSource FindAncestor, 
                                             AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
                                 CommandParameter="{Binding MachineHourRate}" 
                                 >
