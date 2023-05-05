@@ -1,7 +1,6 @@
-﻿using AndreasReitberger;
+﻿using AndreasReitberger.API.Repetier;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -16,8 +15,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        RepetierServerPro _selectedServer;
-        public RepetierServerPro SelectedServer
+        RepetierClient _selectedServer;
+        public RepetierClient SelectedServer
         {
             get => _selectedServer;
             set
@@ -30,8 +29,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierServerPro> _servers = new();
-        public ObservableCollection<RepetierServerPro> Servers
+        ObservableCollection<RepetierClient> _servers = new();
+        public ObservableCollection<RepetierClient> Servers
         {
             get => _servers;
             set
@@ -64,7 +63,7 @@ namespace PrintCostCalculator3d.ViewModels
         public RepetierServerSelectionDialogViewModel(
             Action<RepetierServerSelectionDialogViewModel> saveCommand,
             Action<RepetierServerSelectionDialogViewModel> cancelHandler,
-            ObservableCollection<RepetierServerPro> ServerList,
+            ObservableCollection<RepetierClient> ServerList,
             IDialogCoordinator dialogCoordinator
             )
         {
@@ -93,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
         void SelectedServerChangedAction(object p)
         {
-            if (p is RepetierServerPro server)
+            if (p is RepetierClient server)
             {
 
             }

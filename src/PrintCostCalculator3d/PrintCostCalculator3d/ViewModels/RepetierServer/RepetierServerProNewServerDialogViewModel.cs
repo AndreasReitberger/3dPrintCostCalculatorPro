@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger;
+using AndreasReitberger.API.Repetier;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
@@ -122,7 +123,7 @@ namespace PrintCostCalculator3d.ViewModels
             Action<RepetierServerProNewServerDialogViewModel> saveCommand,
             Action<RepetierServerProNewServerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            RepetierServerPro server = null
+            RepetierClient server = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -139,7 +140,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsEdit = server != null;
             try
             {
-                LoadItem(server ?? new RepetierServerPro() { Port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort });
+                LoadItem(server ?? new RepetierClient() { Port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort });
                 logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
@@ -163,7 +164,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        void LoadItem(RepetierServerPro server)
+        void LoadItem(RepetierClient server)
         {
             // Load Id if material is not null
             if (server != null && server.Id != Guid.Empty)
@@ -172,7 +173,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             ServerName = server.ServerName;
             Address = server.ServerAddress;
-            API = server.API;
+            API = server.ApiKey;
             SSL = server.IsSecure;
             Port = server.Port;
         }

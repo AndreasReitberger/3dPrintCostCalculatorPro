@@ -23,6 +23,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Models;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -249,8 +251,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ObservableCollection<RepetierServerPro> _servers = new();
-        public ObservableCollection<RepetierServerPro> Servers
+        ObservableCollection<RepetierClient> _servers = new();
+        public ObservableCollection<RepetierClient> Servers
         {
             get => _servers;
             set
@@ -261,8 +263,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        RepetierServerPro _instance = RepetierServerPro.Instance;
-        public RepetierServerPro Instance
+        RepetierClient _instance = RepetierClient.Instance;
+        public RepetierClient Instance
         {
             get => _instance;
             set
@@ -576,7 +578,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
 
-                RepetierServerPro server = Servers?.FirstOrDefault(s => s.ServerName == Server);
+                RepetierClient server = Servers?.FirstOrDefault(s => s.ServerName == Server);
                 if (server != null)
                 {
                     Instance = server;
@@ -614,10 +616,10 @@ namespace PrintCostCalculator3d.ViewModels
 
             #endregion
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnCheckServerConnection.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierClient, string>(this, Messages.OnCheckServerConnection.ToString(),
                 static async (r, m) => await r.OnCheckServerConnection(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnServerSettingsChanged.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnServerSettingsChanged.ToString(),
                 static (r, m) => r.OnServerSettingsChanged(m));
 
             WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, object, string>(this, Messages.OnRefreshSettings.ToString(),
@@ -627,35 +629,35 @@ namespace PrintCostCalculator3d.ViewModels
                 static async (r, m) => await r.OnRefreshData(m));
 
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshPrinterState.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshPrinterState.ToString(),
                 static async (r, m) => await r.OnRefreshPrinterState(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshMessages.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshMessages.ToString(),
                 static async (r, m) => await r.OnRefreshMessages(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshWebCalls.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshWebCalls.ToString(),
                 static async (r, m) => await r.OnRefreshWebCalls(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshCurrentJobInfo.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshCurrentJobInfo.ToString(),
                 static async (r, m) => await r.OnRefreshCurrentJobInfo(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshFiles.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshFiles.ToString(),
                 static async (r, m) => await r.OnRefreshFiles(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierServerPro, string>, string>(this, Messages.OnRefreshPrintServerSettings.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, Tuple<RepetierClient, string>, string>(this, Messages.OnRefreshPrintServerSettings.ToString(),
                 static async (r, m) => await r.OnRefreshPrintServerSettings(m));
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnRefreshConnectionSettings.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierClient, string>(this, Messages.OnRefreshConnectionSettings.ToString(),
                static async (r, m) => await r.OnRefreshConnectionSettings(m));
 
             // Repetier Server
             #region WebSocket
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnWebSocketReconnect.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierClient, string>(this, Messages.OnWebSocketReconnect.ToString(),
             static (r, m) => r.OnWebSocketReconnect(m));
 
             #endregion
 
-            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierServerPro, string>(this, Messages.OnRefreshExternalCommands.ToString(),
+            WeakReferenceMessenger.Default.Register<RepetierDashboardHostViewModel, RepetierClient, string>(this, Messages.OnRefreshExternalCommands.ToString(),
                static async (r, m) => await r.OnRefreshExternalCommands(m));
         }
 
@@ -675,13 +677,13 @@ namespace PrintCostCalculator3d.ViewModels
         void Server_MessagesChanged(object sender, RepetierMessagesChangedEventArgs e)
         {
             // Update messages
-            WeakReferenceMessenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
+            WeakReferenceMessenger.Default.Send(new Tuple<RepetierClient, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
 
         void Server_JobsChanged(object sender, RepetierJobsChangedEventArgs e)
         {
             // Update jobstates
-            WeakReferenceMessenger.Default.Send(new Tuple<RepetierServerPro, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
+            WeakReferenceMessenger.Default.Send(new Tuple<RepetierClient, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
         void Server_JobFinished(object sender, RepetierJobFinishedEventArgs e)
         {
@@ -693,7 +695,7 @@ namespace PrintCostCalculator3d.ViewModels
                 SessionId = e.Sesson;
         }
 
-        void Server_WebSocketDataReceived(object sender, RepetierEventArgs e)
+        void Server_WebSocketDataReceived(object? sender, RepetierWebsocketEventArgs e)
         {
             try
             {
@@ -736,8 +738,8 @@ namespace PrintCostCalculator3d.ViewModels
 
                         foreach (DragablzTabItem tab in TabItems)
                         {
-                            tasks.Add(OnRefreshPrinterState(new Tuple<RepetierServerPro, string>(Instance, tab.Header)));
-                            tasks.Add(OnRefreshCurrentJobInfo(new Tuple<RepetierServerPro, string>(Instance, tab.Header)));
+                            tasks.Add(OnRefreshPrinterState(new Tuple<RepetierClient, string>(Instance, tab.Header)));
+                            tasks.Add(OnRefreshCurrentJobInfo(new Tuple<RepetierClient, string>(Instance, tab.Header)));
                         }
                         await Task.WhenAll(tasks);
                     }
@@ -829,7 +831,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OnServerSettingsChanged(Tuple<RepetierServerPro, string> instance)
+        void OnServerSettingsChanged(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -881,7 +883,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshFiles(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshFiles(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -902,7 +904,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshExternalCommands(RepetierServerPro instance)
+        async Task OnRefreshExternalCommands(RepetierClient instance)
         {
             try
             {
@@ -921,7 +923,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshPrintServerSettings(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshPrintServerSettings(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -942,7 +944,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshConnectionSettings(RepetierServerPro instance)
+        async Task OnRefreshConnectionSettings(RepetierClient instance)
         {
             try
             {
@@ -960,7 +962,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Debug.WriteLine(string.Format("Messaging: Exception => {0}", exc.Message));
             }
         }
-        async Task OnRefreshMessages(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshMessages(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -975,7 +977,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshWebCalls(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshWebCalls(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -989,7 +991,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        async Task OnRefreshPrinterState(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshPrinterState(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -1006,7 +1008,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        async Task OnRefreshCurrentJobInfo(Tuple<RepetierServerPro, string> instance)
+        async Task OnRefreshCurrentJobInfo(Tuple<RepetierClient, string> instance)
         {
             try
             {
@@ -1074,7 +1076,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierServerPro>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
 
                             ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
@@ -1340,7 +1342,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region RepetierServer
         void InitRepetierServerPro(string Printer = "")
         {
-            Instance = RepetierServerPro.Instance;
+            Instance = RepetierClient.Instance;
         }
         #endregion
 
