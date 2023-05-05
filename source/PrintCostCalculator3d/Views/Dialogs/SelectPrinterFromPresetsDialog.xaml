@@ -47,13 +47,13 @@
             Style="{StaticResource WithoutHeaderGroupBox}"
             IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
             >
-            <StackPanel>
+            <ScrollViewer>
+                <StackPanel>
                 <TextBlock
                     Text="{x:Static localization:Strings.Manufacturers}" 
                     TextWrapping="WrapWithOverflow" 
                     Style="{StaticResource AccentTextBlock}"
                     />
-                <ScrollViewer>
                     <ListBox
                         x:Name="lbPrinters"
                         Margin="4"
@@ -133,8 +133,8 @@
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
                     </ListBox>
-                </ScrollViewer>
-            </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
         </GroupBox>
 
         <!-- Printers -->
