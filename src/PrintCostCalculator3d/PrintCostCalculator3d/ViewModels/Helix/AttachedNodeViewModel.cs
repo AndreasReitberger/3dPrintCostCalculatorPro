@@ -16,7 +16,11 @@ namespace PrintCostCalculator3d.ViewModels.Helix
         {
             set
             {
+#if NET6_0_OR_GREATER
                 if (SetProperty(ref selected, value))
+#else
+                if (SetValue(ref selected, value))
+#endif
                 {
                     if (node is MeshNode m)
                     {
@@ -37,7 +41,11 @@ namespace PrintCostCalculator3d.ViewModels.Helix
         bool expanded = false;
         public bool Expanded
         {
+#if NET6_0_OR_GREATER
             set => SetProperty(ref expanded, value);
+#else
+            set => SetValue(ref expanded, value);
+#endif
             get => expanded;
         }
 

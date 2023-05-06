@@ -791,7 +791,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     //Application.Current.Dispatcher.Invoke(() =>
                     Application.Current.Dispatcher.Invoke(() =>
                     {
-                        Gcode.Model3D = model3d;
+                        Gcode.Model3d = model3d;
                         Gcode.LayerModelGenerated = true;
                     });
                 }
@@ -811,11 +811,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     IsWorking = true;
                     // Created layer model if needed
-                    if (gcode.Model3D.Count == 0 && !gcode.LayerModelGenerated)
+                    if (gcode.Model3d.Count == 0 && !gcode.LayerModelGenerated)
                     {
                         await Create3dGcodeLayerModelAction();
                     }
-                    GcodeMaxLayer = Gcode.Model3D.Count - 1;
+                    GcodeMaxLayer = Gcode.Model3d.Count - 1;
                     GcodeLayer = 0;
                     GcodeLayer = 1;
                     GcodeColor = (Color)Application.Current.Resources["MahApps.Colors.Accent"];
@@ -835,11 +835,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     Application.Current.Dispatcher.Invoke(() =>
                     {
                         ObservableElement3DCollection collection = new();
-                        foreach (LineBuilder builder in gcode.Model3D)
+                        foreach (LineBuilder builder in gcode.Model3d)
                         {
-                            LineGeometryModel3D layer = new();
-                            layer.Color = GcodeColor;
-                            layer.Geometry = builder.ToLineGeometry3D();
+                            LineGeometryModel3D layer = new()
+                            {
+                                Color = GcodeColor,
+                                Geometry = builder.ToLineGeometry3D()
+                            };
                             layer.Transform = new TranslateTransform3D(new Vector3D(0, 0, layer.Bounds.Depth));
                             collection.Add(layer);
                         }

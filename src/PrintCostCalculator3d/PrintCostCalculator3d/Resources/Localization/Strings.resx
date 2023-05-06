@@ -689,6 +689,10 @@
     <value>Calculation - Material</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Calculation name</value>
+    <comment>v1.3.9</comment>
+  </data>
   <data name="CalculationPriceEnergy" xml:space="preserve">
     <value>Calculation - Energy costs</value>
     <comment>0.0.9-beta</comment>

@@ -159,23 +159,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-
+#if NET6_0_OR_GREATER
         [ObservableProperty]
-        double _width = 0;
+        double width = 0;
         partial void OnWidthChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
         }
 
         [ObservableProperty]
-        double _height = 0;
+        double height = 0;
         partial void OnHeightChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
         }
 
         [ObservableProperty]
-        double _depth = 0;
+        double depth = 0;
         partial void OnDepthChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
@@ -183,6 +183,58 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         double volume = 0;
+#else 
+        double width = 0;
+        public double Width
+        {
+            get => width;
+            set
+            {
+                if (width == value) return;
+                width = value;
+                OnPropertyChanged();
+                Volume = Math.Round(Width * Depth * Height, 2);
+            }
+        }
+
+        double height = 0;
+        public double Height
+        {
+            get => height;
+            set
+            {
+                if (height == value) return;
+                height = value;
+                OnPropertyChanged();
+                Volume = Math.Round(Width * Depth * Height, 2);
+            }
+        }
+
+        double depth = 0;
+        public double Depth
+        {
+            get => depth;
+            set
+            {
+                if (depth == value) return;
+                depth = value;
+                OnPropertyChanged();
+                Volume = Math.Round(Width * Depth * Height, 2);
+            }
+        }
+
+        double volume = 0;
+        public double Volume
+        {
+            get => volume;
+            set
+            {
+                if (volume == value) return;
+                volume = value;
+                OnPropertyChanged();
+            }
+        }
+#endif
 
         //public double CalculateVolume => Math.Round(Width * Depth * Height, 2);
 

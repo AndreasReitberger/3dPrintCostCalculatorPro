@@ -6636,4 +6636,8 @@
     <value>Show the margin as single position on the customer export?</value>
     <comment>v1.3.9</comment>
   </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Calculation name</value>
+    <comment>v1.3.9</comment>
+  </data>
 </root>
