@@ -5557,4 +5557,8 @@
     <value>Zeige den Gewinn als Einzelposition auf dem Kundenexport?</value>
     <comment>v1.3.9</comment>
   </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Kalkulationsname</value>
+    <comment>v1.3.9</comment>
+  </data>
 </root>

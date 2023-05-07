@@ -15,6 +15,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LexOfficeSharpApi", "..\..\
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "PrintCostCalcualtor3d.SetupWizard", "PrintCostCalcualtor3d.SetupWizard\PrintCostCalcualtor3d.SetupWizard.vdproj", "{C9121235-1D55-4954-8B74-FC5D40FB0E76}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HelixToolkit.SharpDX.Core.Assimp.Wrapper", "..\..\..\GcodeParserSharp\source\GcodeParserSharp\HelixToolkit.SharpDX.Core.Assimp.Wrapper\HelixToolkit.SharpDX.Core.Assimp.Wrapper.csproj", "{6042CBD7-23D2-46AB-9A47-861EA9897C19}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,10 @@ Global
 		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C9121235-1D55-4954-8B74-FC5D40FB0E76}.Debug|Any CPU.ActiveCfg = Debug
 		{C9121235-1D55-4954-8B74-FC5D40FB0E76}.Release|Any CPU.ActiveCfg = Release
+		{6042CBD7-23D2-46AB-9A47-861EA9897C19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6042CBD7-23D2-46AB-9A47-861EA9897C19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6042CBD7-23D2-46AB-9A47-861EA9897C19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6042CBD7-23D2-46AB-9A47-861EA9897C19}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

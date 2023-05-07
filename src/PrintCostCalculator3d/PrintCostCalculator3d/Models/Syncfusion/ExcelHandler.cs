@@ -1,9 +1,12 @@
 ﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
+using AndreasReitberger.Print3d.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Utilities;
 using Syncfusion.ExcelToPdfConverter;
 using Syncfusion.Pdf;
+using Syncfusion.Pdf.Grid;
 using Syncfusion.XlsIO;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,6 +16,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Windows.Forms;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
 {
@@ -52,30 +56,33 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 //worksheet.Range["A1"].ColumnWidth = 80;
                 worksheet.Range["B1"].Text = Strings.Material;
                 //worksheet.Range["B1"].ColumnWidth = 80;
-                worksheet.Range["C1"].Text = Strings.Name;
+                worksheet.Range["C1"].Text = Strings.CalculationName;
                 //worksheet.Range["C1"].ColumnWidth = 80;
-                worksheet.Range["D1"].Text = $"{Strings.Volume} [cm³]";
-                worksheet.Range["E1"].Text = $"{Strings.Weight} [{Strings.Gram}]";
-                worksheet.Range["F1"].Text = Strings.Quantity;
-                worksheet.Range["G1"].Text = $"{Strings.PrintTime} [h]";
-                worksheet.Range["H1"].Text = Strings.PrintCosts;
-                worksheet.Range["I1"].Text = Strings.MaterialCosts;
-                worksheet.Range["J1"].Text = Strings.EnergyCosts;
-                worksheet.Range["K1"].Text = Strings.Worksteps;
-                worksheet.Range["L1"].Text = Strings.HandlingFee;
-                worksheet.Range["M1"].Text = Strings.Margin;
-                worksheet.Range["N1"].Text = Strings.Tax;
-                worksheet.Range["O1"].Text = Strings.Total;
 
-                worksheet.Range["A1:O1"].CellStyle.Color = Color.LightGray;
-                worksheet.Range["A1:O1"].CellStyle.Font.Color = ExcelKnownColors.White;
-                worksheet.Range["A1:O1"].RowHeight = 25;
-                worksheet.Range["A1:O1"].CellStyle.Font.Bold = true;
+                worksheet.Range["D1"].Text = Strings.FileName;
+                worksheet.Range["E1"].Text = $"{Strings.Volume} [cm³]";
+                worksheet.Range["F1"].Text = $"{Strings.Weight} [{Strings.Gram}]";
+                worksheet.Range["G1"].Text = Strings.Quantity;
+                worksheet.Range["H1"].Text = $"{Strings.PrintTime} [h]";
+                worksheet.Range["I1"].Text = Strings.PrintCosts;
+                worksheet.Range["J1"].Text = Strings.MaterialCosts;
+                worksheet.Range["K1"].Text = Strings.EnergyCosts;
+                worksheet.Range["L1"].Text = Strings.Worksteps;
+                worksheet.Range["M1"].Text = Strings.HandlingFee;
+                worksheet.Range["N1"].Text = Strings.Margin;
+                worksheet.Range["O1"].Text = Strings.Tax;
+                worksheet.Range["P1"].Text = Strings.Total;
+
+                worksheet.Range["A1:P1"].CellStyle.Color = Color.LightGray;
+                worksheet.Range["A1:P1"].CellStyle.Font.Color = ExcelKnownColors.White;
+                worksheet.Range["A1:P1"].RowHeight = 25;
+                worksheet.Range["A1:P1"].CellStyle.Font.Bold = true;
 
                 //string currencySymbol = CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol;
                 string currencySymbol = cultureInfo.NumberFormat.CurrencySymbol;
                 //Go to list
                 int currentRow = 2;
+                bool perFile = true;
                 for (int i = 0; i < calcs.Count; i++)
                 {
                     Calculation3d currentCalculation = calcs[i];
@@ -91,60 +98,241 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             // do not export not matching material families
                             if (printer.MaterialType != material.MaterialFamily)
                                 continue;
+
+                            currentCalculation.Material = material;
+                            currentCalculation.Printer = printer;
+                            // Needed if material or printer is switched
+                            currentCalculation.CalculateCosts();
+
+                            if (perFile)
+                            {
+                                // Fill table
+                                List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(currentCalculation))?.ToList();
+                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(currentCalculation)));
+                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(currentCalculation)));
+
+                                foreach (File3d file in currentCalculation.Files)
+                                {
+
+                                    //Printer Name
+                                    worksheet.Range[string.Format("A{0}", currentRow)].Text = printer.Name;
+                                    //Material name
+                                    worksheet.Range[string.Format("B{0}", currentRow)].Text = material.Name;
+                                    //Name
+                                    worksheet.Range[string.Format("C{0}", currentRow)].Text = currentCalculation.Name;
+
+                                    // FileName
+                                    worksheet.Range[string.Format("D{0}", currentRow)].Text = file.FileName;
+                                    //Volume
+                                    worksheet.Range[string.Format("E{0}", currentRow)].Number = file.Volume;
+                                    worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";
+                                    //Weight
+                                    double fileMaterialUsed = currentCalculation.MaterialUsage
+                                        .Where(mu => mu.FileId == file.Id)
+                                        .Select(mu => mu.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("F{0}", currentRow)].Number = fileMaterialUsed;
+                                    worksheet.Range[string.Format("F{0}", currentRow)].NumberFormat = "0.00";// + Strings.Gram;
+
+                                    //Quantity
+                                    worksheet.Range[string.Format("G{0}", currentRow)].Number = file.Quantity;
+                                    worksheet.Range[string.Format("G{0}", currentRow)].NumberFormat = "0";
+
+                                    //Print time
+                                    double fielPrintTime = currentCalculation.PrintTimes
+                                        .Where(pt => pt.FileId == file.Id)
+                                        .Select(pt => pt.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("H{0}", currentRow)].Number = fielPrintTime;
+                                    worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = "0.000";
+
+                                    // Print costs
+                                    double filePrintCosts = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Machine && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("I{0}", currentRow)].Number = filePrintCosts;
+                                    worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                    //Material costs
+                                    double fileMaterialCosts = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Material && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("J{0}", currentRow)].Number = fileMaterialCosts;
+                                    worksheet.Range[string.Format("J{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                    //Energy costs
+                                    double fileEnergyCosts = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Energy && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("K{0}", currentRow)].Number = fileEnergyCosts;
+                                    worksheet.Range[string.Format("K{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                    // Worksteps (linked to a file)
+                                    double fileWorkstepCosts = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Workstep && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("L{0}", currentRow)].Number = fileWorkstepCosts;
+                                    worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                    // Handling costs
+                                    double fileHandlingCosts = costs
+                                        .Where(c => c.FileId == file.Id && c.AttributeType == CalculationAttributeType.FixCost)
+                                        .Select(hc => hc.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("M{0}", currentRow)].Number = fileHandlingCosts;
+                                    worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    // Margin
+                                    double fileMargin = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Margin && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("N{0}", currentRow)].Number = fileMargin;
+                                    worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    //Tax
+                                    double fileTax = costs
+                                        .Where(cost => cost.AttributeType == CalculationAttributeType.Tax && cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("O{0}", currentRow)].Number = fileTax;
+                                    worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    //Total
+
+                                    double fileTotal = costs
+                                        .Where(cost => cost.FileId == file.Id)
+                                        .Select(cost => cost.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("P{0}", currentRow)].Number = fileTotal;
+                                    worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    currentRow++;
+                                    /*
+                                    List<Calculation3dChartItem> printCosts = costs.Where(c => c.FileId == file.Id).ToList();
+                                    double fileCosts =
+                                        (printCosts?.Sum(printCost => printCost.Value) ?? 0) +
+                                        (((commonCosts?.Sum(commonCosts => commonCosts.Value) / totalFilesCount) ?? 0) * file.Quantity);
+                                    */
+                                }
+
+                                // General stuff
+                                //Printer Name
+                                worksheet.Range[string.Format("A{0}", currentRow)].Text = printer.Name;
+                                //Material name
+                                worksheet.Range[string.Format("B{0}", currentRow)].Text = material.Name;
+                                //Name
+                                worksheet.Range[string.Format("C{0}", currentRow)].Text = currentCalculation.Name;
+                                //Volume
+                                worksheet.Range[string.Format("E{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";
+                                //Weight
+                                worksheet.Range[string.Format("F{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("F{0}", currentRow)].NumberFormat = "0.00";// + Strings.Gram;
+                                //Quantity
+                                worksheet.Range[string.Format("G{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("G{0}", currentRow)].NumberFormat = "0";
+                                //Print time
+                                worksheet.Range[string.Format("H{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = "0.000";
+
+                                worksheet.Range[string.Format("I{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                //Material costs
+                                worksheet.Range[string.Format("J{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("J{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                //Energy costs
+                                worksheet.Range[string.Format("K{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("K{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                // FileName
+                                worksheet.Range[string.Format("D{0}", currentRow)].Text = Strings.General;
+                                // Unlinked handling costs
+                                double handlingCosts = costs
+                                    .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.FixCost)
+                                    .Select(hc => hc.Value)
+                                    .Sum();
+                                worksheet.Range[string.Format("M{0}", currentRow)].Number = handlingCosts;
+                                worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                // Margin
+                                worksheet.Range[string.Format("N{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                // Unlinked workstep costs
+                                double unlinkedWorkstepCosts = costs
+                                    .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.Workstep)
+                                    .Select(wc => wc.Value)
+                                    .Sum();
+                                worksheet.Range[string.Format("L{0}", currentRow)].Number = unlinkedWorkstepCosts;
+                                worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                //Tax
+                                worksheet.Range[string.Format("O{0}", currentRow)].Number = 0;
+                                worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                //Total
+                                worksheet.Range[string.Format("P{0}", currentRow)].Number = handlingCosts + unlinkedWorkstepCosts;
+                                worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                currentRow++;
+                            }
+
                             //Printer Name
                             worksheet.Range[string.Format("A{0}", currentRow)].Text = printer.Name;
                             //Material name
                             worksheet.Range[string.Format("B{0}", currentRow)].Text = material.Name;
                             //Name
                             worksheet.Range[string.Format("C{0}", currentRow)].Text = currentCalculation.Name;
+
+                            // FileName
+                            worksheet.Range[string.Format("D{0}", currentRow)].Text = perFile ? Strings.Total : string.Join(";", currentCalculation.Files.Select(f => f?.FileName));
                             //Volume
-                            worksheet.Range[string.Format("D{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalVolume);
-                            worksheet.Range[string.Format("D{0}", currentRow)].NumberFormat = "0.00";
+                            worksheet.Range[string.Format("E{0}", currentRow)].Number = currentCalculation.TotalVolume;
+                            worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";
                             //Weight
-                            var materialUsed = currentCalculation.TotalMaterialUsed;
-                            worksheet.Range[string.Format("E{0}", currentRow)].Number = Convert.ToDouble(materialUsed);
-                            worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";// + Strings.Gram;
+                            double materialUsed = currentCalculation.TotalMaterialUsed;
+                            worksheet.Range[string.Format("F{0}", currentRow)].Number = materialUsed;
+                            worksheet.Range[string.Format("F{0}", currentRow)].NumberFormat = "0.00";// + Strings.Gram;
                             //Quantity
-                            worksheet.Range[string.Format("F{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalQuantity);
-                            worksheet.Range[string.Format("F{0}", currentRow)].NumberFormat = "0";
+                            worksheet.Range[string.Format("G{0}", currentRow)].Number = currentCalculation.TotalQuantity;
+                            worksheet.Range[string.Format("G{0}", currentRow)].NumberFormat = "0";
                             //Print time
-                            worksheet.Range[string.Format("G{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalPrintTime);
-                            worksheet.Range[string.Format("G{0}", currentRow)].NumberFormat = "0.000";
-                            //Print Costs
-                            currentCalculation.Material = material;
-                            currentCalculation.Printer = printer;
-                            // Needed if material or printer is switched
-                            currentCalculation.CalculateCosts();
+                            worksheet.Range[string.Format("H{0}", currentRow)].Number = currentCalculation.TotalPrintTime;
+                            worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = "0.000";
 
-                            var printCosts = currentCalculation.MachineCosts;
-                            worksheet.Range[string.Format("H{0}", currentRow)].Number = Convert.ToDouble(printCosts);
-                            worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Material costs
-                            var materialCosts = currentCalculation.MaterialCosts;
-                            worksheet.Range[string.Format("I{0}", currentRow)].Number = Convert.ToDouble(materialCosts);
+                            double printCosts = currentCalculation.MachineCosts;
+                            worksheet.Range[string.Format("I{0}", currentRow)].Number = printCosts;
                             worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Energy costs
-                            var energyCosts = currentCalculation.EnergyCosts;
-                            worksheet.Range[string.Format("J{0}", currentRow)].Number = Convert.ToDouble(energyCosts);
+                            //Material costs
+                            double materialCosts = currentCalculation.MaterialCosts;
+                            worksheet.Range[string.Format("J{0}", currentRow)].Number = materialCosts;
                             worksheet.Range[string.Format("J{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            // Worksteps
-                            var workstepCosts = currentCalculation.WorkstepCosts;
-                            worksheet.Range[string.Format("K{0}", currentRow)].Number = Convert.ToDouble(workstepCosts);
+                            //Energy costs
+                            double energyCosts = currentCalculation.EnergyCosts;
+                            worksheet.Range[string.Format("K{0}", currentRow)].Number = energyCosts;
                             worksheet.Range[string.Format("K{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            // Handling fee
-                            worksheet.Range[string.Format("L{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.GetTotalCosts(CalculationAttributeType.FixCost));
+                            // Worksteps
+                            double workstepCosts = currentCalculation.WorkstepCosts;
+                            worksheet.Range[string.Format("L{0}", currentRow)].Number = workstepCosts;
                             worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            // Margin
-                            worksheet.Range[string.Format("M{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.CalculatedMargin);
+                            // Handling fee
+                            worksheet.Range[string.Format("M{0}", currentRow)].Number = currentCalculation.GetTotalCosts(CalculationAttributeType.FixCost);
                             worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Tax
-                            worksheet.Range[string.Format("N{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.CalculatedTax);
+                            // Margin
+                            worksheet.Range[string.Format("N{0}", currentRow)].Number = currentCalculation.CalculatedMargin;
                             worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Total
-                            worksheet.Range[string.Format("O{0}", currentRow)].Number = Convert.ToDouble(currentCalculation.TotalCosts);
+                            //Tax
+                            worksheet.Range[string.Format("O{0}", currentRow)].Number = currentCalculation.CalculatedTax;
                             worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-
-                            currentRow++;
+                            //Total
+                            worksheet.Range[string.Format("P{0}", currentRow)].Number = currentCalculation.TotalCosts;
+                            worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                            if (perFile)
+                            {
+                                // Make last row a total row
+                                worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Borders[ExcelBordersIndex.EdgeTop].LineStyle = ExcelLineStyle.Medium;
+                                //worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Color = Color.LightGray;
+                                //worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Font.Color = ExcelKnownColors.White;
+                                worksheet.Range[$"A{currentRow}:P{currentRow}"].RowHeight = 25;
+                                worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Font.Bold = true;
+                            }
+                            currentRow++;                  
                         }
                     }
                 }
