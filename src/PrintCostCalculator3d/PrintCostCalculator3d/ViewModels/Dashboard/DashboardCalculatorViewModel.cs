@@ -3083,6 +3083,46 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IsBusy = false;
         }
 
+        public ICommand DeleteCalculationProfileCommand => new RelayCommand(async (p) => await DeleteCalculationProfileAction(p));
+        async Task DeleteCalculationProfileAction(object parameter)
+        {
+            try
+            {
+                IsBusy = true;
+                if (parameter is Calculation3dProfile profile)
+                {
+                    MessageDialogResult delete = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogDeleteHeadline,
+                        string.Format(Strings.DialogDeleteContent, profile.Name),
+                        MessageDialogStyle.AffirmativeAndNegative,
+                        new MetroDialogSettings()
+                        {
+                            AffirmativeButtonText = Strings.Delete,
+                            NegativeButtonText = Strings.Cancel
+                        }
+                        );
+                    if (delete == MessageDialogResult.Affirmative)
+                    {
+                       await DatabaseHandler.Instance.DeleteCalculationProfileAsync(profile);
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+                await LoadCalculationProfilesAction();
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
+
         public ICommand LoadFromCalculationProfileCommand => new RelayCommand(async (p) => await LoadFromCalculationProfileAction(p), p => LoadFromCalculationProfileCommand_CanExecute());
         bool LoadFromCalculationProfileCommand_CanExecute()
         {

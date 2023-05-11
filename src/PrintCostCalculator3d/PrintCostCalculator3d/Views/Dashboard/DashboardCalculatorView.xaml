@@ -2350,18 +2350,36 @@
 
                         <!-- Save profile -->
                         <Button 
-                    Margin="5,10,5,0" 
-                    VerticalAlignment="Top"
-                    Height="38"
-                    Command="{Binding SaveAsCalculationProfileCommand}" 
-                    CommandParameter="{Binding CalculationProfile}"
-                    Style="{StaticResource ImageButton}"
-                    ToolTip="{x:Static localization:Strings.ToolTip_SaveSettingsAsProfile}"
-                    >
+                            Margin="5,10,5,0" 
+                            VerticalAlignment="Top"
+                            Height="38"
+                            Command="{Binding SaveAsCalculationProfileCommand}" 
+                            CommandParameter="{Binding CalculationProfile}"
+                            Style="{StaticResource ImageButton}"
+                            ToolTip="{x:Static localization:Strings.ToolTip_SaveSettingsAsProfile}"
+                            >
                             <Grid>
                                 <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ContentSaveCheckOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </Grid>
+                        </Button>
+
+                        <!-- Delete profile -->
+                        <Button 
+                            Margin="5,10,5,0" 
+                            VerticalAlignment="Top"
+                            Height="38"
+                            Command="{Binding DeleteCalculationProfileCommand}" 
+                            CommandParameter="{Binding CalculationProfile}"
+                            Style="{StaticResource ImageButton}"
+                            >
+                            <Grid>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DeleteOutline}" />
                                     </Rectangle.OpacityMask>
                                 </Rectangle>
                             </Grid>
