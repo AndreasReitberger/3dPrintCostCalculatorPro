@@ -2930,7 +2930,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         newProfile = profile;
 
-                        if (newProfile?.Customers?.Contains(SelectedCustomer) == false)
+                        if (SelectedCustomer is not null && newProfile?.Customers?.Contains(SelectedCustomer) == false)
                         {
                             newProfile.Customers.Add(SelectedCustomer);
                         }
@@ -3070,7 +3070,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }
                 await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(newProfile);
-                await LoadCalculationProfilesAction();
+                await LoadCalculationProfilesAction();             
+                await DispatchManager.UpdateUIThreadSaveAsync(() => CalculationProfile = CalculationProfiles?.FirstOrDefault(profile => profile?.Id == newProfile?.Id));
             }
             catch (Exception exc)
             {

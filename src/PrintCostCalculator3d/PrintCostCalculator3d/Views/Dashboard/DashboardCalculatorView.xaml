@@ -2300,26 +2300,26 @@
                         >
                         <!-- Profiles -->
                         <ComboBox
-                    Width="200"
-                    DockPanel.Dock="Left"
-                    IsEditable="False"
-                    Style="{StaticResource EditableVirtualizedComboBox}"
-                    Margin="5"
-                    ItemsSource="{Binding CalculationProfiles}"
-                    SelectedItem="{Binding CalculationProfile}"
-                    Height="38"
-                    />
+                            Width="200"
+                            DockPanel.Dock="Left"
+                            IsEditable="False"
+                            Style="{StaticResource EditableVirtualizedComboBox}"
+                            Margin="5"
+                            ItemsSource="{Binding CalculationProfiles}"
+                            SelectedItem="{Binding CalculationProfile}"
+                            Height="38"
+                            />
 
                         <!-- Load profile -->
                         <Button 
-                    Margin="5,10,5,0" 
-                    VerticalAlignment="Top"
-                    Height="38"
-                    Command="{Binding LoadFromCalculationProfileCommand}"
-                    CommandParameter="{Binding CalculationProfile}"
-                    Style="{StaticResource ImageButton}"
-                    ToolTip="{x:Static localization:Strings.ToolTip_LoadProfile}"
-                    >
+                            Margin="5,10,5,0" 
+                            VerticalAlignment="Top"
+                            Height="38"
+                            Command="{Binding LoadFromCalculationProfileCommand}"
+                            CommandParameter="{Binding CalculationProfile}"
+                            Style="{StaticResource ImageButton}"
+                            ToolTip="{x:Static localization:Strings.ToolTip_LoadProfile}"
+                            >
                             <Grid>
                                 <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
                                     <Rectangle.OpacityMask>
@@ -2331,14 +2331,14 @@
 
                         <!-- Edit profile -->
                         <Button 
-                    Margin="5,10,5,0" 
-                    VerticalAlignment="Top"
-                    Height="38"
-                    Command="{Binding EditCalculationProfileCommand}" 
-                    CommandParameter="{Binding CalculationProfile}"
-                    Style="{StaticResource ImageButton}"
-                    ToolTip="{x:Static localization:Strings.ToolTip_EditProfile}"
-                    >
+                            Margin="5,10,5,0" 
+                            VerticalAlignment="Top"
+                            Height="38"
+                            Command="{Binding EditCalculationProfileCommand}" 
+                            CommandParameter="{Binding CalculationProfile}"
+                            Style="{StaticResource ImageButton}"
+                            ToolTip="{x:Static localization:Strings.ToolTip_EditProfile}"
+                            >
                             <Grid>
                                 <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="2">
                                     <Rectangle.OpacityMask>
