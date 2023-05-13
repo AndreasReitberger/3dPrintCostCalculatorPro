@@ -2,9 +2,13 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net7.0-windows</TargetFramework>
+    <TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>
+	<RuntimeIdentifier>win10-x64</RuntimeIdentifier>
+	<PlatformTarget>x64</PlatformTarget>
+	<SelfContained>false</SelfContained>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
+	<CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -174,6 +178,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="EULA\eula-3d-print-cost-calcualtor-english.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Licenses\AirspaceFixer.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -213,6 +220,9 @@
     <None Update="Licenses\MahApps.Metro.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Licenses\3dPrintCostCalculator.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Licenses\NETworkManager.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -246,8 +256,12 @@
     </None>
   </ItemGroup>
 
-	<Target Name="CopyLog4NetConfig" AfterTargets="PostBuildEvent">
-		<Exec Command="xcopy &quot;$(ProjectDir)log4net.config&quot; &quot;$(TargetDir)&quot; /Y" />
-	</Target>
-
+    <Target Name="CopyLog4NetConfig" AfterTargets="PostBuildEvent">
+	    <Exec Command="xcopy &quot;$(ProjectDir)log4net.config&quot; &quot;$(TargetDir)&quot; /Y" />
+    </Target>
+    <!--
+    <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
+    </Target>
+	-->
 </Project>
