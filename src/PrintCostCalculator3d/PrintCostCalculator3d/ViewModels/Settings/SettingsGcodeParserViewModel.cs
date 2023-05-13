@@ -1,191 +1,117 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Print3d.SQLite;
+using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsGcodeParserViewModel : ViewModelBase
+    public partial class SettingsGcodeParserViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _PreferValuesInCommentsFromKnownSlicers;
-        public bool PreferValuesInCommentsFromKnownSlicers
+        [ObservableProperty]
+        bool isEdit = false;
+
+        [ObservableProperty]
+        bool preferValuesInCommentsFromKnownSlicers;
+        partial void OnPreferValuesInCommentsFromKnownSlicersChanged(bool value)
         {
-            get => _PreferValuesInCommentsFromKnownSlicers;
-            set
+            if (!IsLoading)
             {
-                if (value == _PreferValuesInCommentsFromKnownSlicers)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
-                }
-                _PreferValuesInCommentsFromKnownSlicers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
             }
         }
 
-        int _backgroundJobInterval;
-        public int BackgroundJobInterval
+        [ObservableProperty]
+        int backgroundJobInterval;
+        partial void OnBackgroundJobIntervalChanged(int value)
         {
-            get => _backgroundJobInterval;
-            set
+            if (!IsLoading)
             {
-                if (value == _backgroundJobInterval)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
-                }
-                _backgroundJobInterval = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
             }
         }
 
-        SlicerPrinterConfiguration _printerConfig;
-        public SlicerPrinterConfiguration PrinterConfig
+        [ObservableProperty]
+        Printer3dSlicerConfig printerConfig;
+        partial void OnPrinterConfigChanged(Printer3dSlicerConfig value)
         {
-            get => _printerConfig;
-            set
+            if (!IsLoading)
             {
-                if (value == _printerConfig)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
-                }
-                _printerConfig = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
             }
+            IsEdit = value != null;
         }
 
-        ObservableCollection<SlicerPrinterConfiguration> _printerConfigs = new();
-        public ObservableCollection<SlicerPrinterConfiguration> PrinterConfigs
+        [ObservableProperty]
+        ObservableCollection<Printer3dSlicerConfig> printerConfigs = new();
+        /*
+        public ObservableCollection<Printer3dSlicerConfig> PrinterConfigs
         {
-            get => _printerConfigs;
+            get => printerConfigs;
             set
             {
-                if (value == _printerConfigs)
+                if (value == printerConfigs)
                 {
                     return;
                 }
+                
                 if (!IsLoading)
                 {
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
-                }
-                _printerConfigs = value;
+                
+                printerConfigs = value;
                 OnPropertyChanged();
             }
         }
+        */
 
-        string _name = "";
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (value == _name)
-                    return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string name = "";
 
-        double _aMax_xy = 1000;
-        public double AMax_xy
-        {
-            get => _aMax_xy;
-            set
-            {
-                if (value == _aMax_xy)
-                    return;
-                _aMax_xy = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_xy = 1000;
 
-        double _aMax_z = 1000;
-        public double AMax_z
-        {
-            get => _aMax_z;
-            set
-            {
-                if (value == _aMax_z)
-                    return;
-                _aMax_z = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_z = 1000;
 
-        double _aMax_e = 5000;
-        public double AMax_e
-        {
-            get => _aMax_e;
-            set
-            {
-                if (value == _aMax_e)
-                    return;
-                _aMax_e = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_e = 5000;
 
-        double _aMax_eExtrude = 1250;
-        public double AMax_eExtrude
-        {
-            get => _aMax_eExtrude;
-            set
-            {
-                if (value == _aMax_eExtrude)
-                    return;
-                _aMax_eExtrude = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_eExtrude = 1250;
 
-        double _aMax_eRetract = 1250;
-        public double AMax_eRetract
-        {
-            get => _aMax_eRetract;
-            set
-            {
-                if (value == _aMax_eRetract)
-                    return;
-                _aMax_eRetract = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_eRetract = 1250;
 
-        double _printDurationCorrection = 1;
-        public double PrintDurationCorrection
-        {
-            get => _printDurationCorrection;
-            set
-            {
-                if (value == _printDurationCorrection)
-                    return;
-                _printDurationCorrection = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double printDurationCorrection = 1;
 
-        public List<Models.Slicer.Slicer> KnownSlicers
+        [ObservableProperty]
+        ObservableCollection<Slicer3d> knownSlicers = new()
         {
-            get => Models.Slicer.Slicer.SupportedSlicers;
-        }
+            new Slicer3d() { SlicerName = Slicer.Slic3r, RepoUri = "https://github.com/slic3r/Slic3r" },
+            new Slicer3d() { SlicerName = Slicer.PrusaSlicer, RepoUri = "https://github.com/prusa3d/PrusaSlicer" },
+            new Slicer3d() { SlicerName = Slicer.Simplify3D },
+            new Slicer3d() { SlicerName = Slicer.Voxelizer2 },
+            new Slicer3d() { SlicerName = Slicer.CraftWare },
+            new Slicer3d() { SlicerName = Slicer.IdeaMaker, RepoUri = "https://github.com/Raise3D/ideaMaker" },
+            new Slicer3d() { SlicerName = Slicer.Cura, RepoUri = "https://github.com/Ultimaker/Cura" },
+            new Slicer3d() { SlicerName = Slicer.OrcaSlicer, RepoUri = "https://github.com/SoftFever/OrcaSlicer" },
+            new Slicer3d() { SlicerName = Slicer.BambuStudio, RepoUri = "https://github.com/bambulab/BambuStudio" },
+        };
         #endregion   
 
         #region Constructor, LoadSettings
@@ -210,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers,
-                        ApplicationSettingsKey.GcodeParser_PrinterConfigs,
+                        //ApplicationSettingsKey.GcodeParser_PrinterConfigs,
                         ApplicationSettingsKey.GcodeParser_PrinterConfig,
 
                     });
@@ -222,8 +148,8 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
-                            PrinterConfigs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
-                            PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<SlicerPrinterConfiguration>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
+                            //PrinterConfigs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
+                            PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<Printer3dSlicerConfig>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGcodeParserViewModel));
@@ -246,15 +172,43 @@ namespace PrintCostCalculator3d.ViewModels
             IsBusy = false;
         }
 
+        public ICommand LoadSlicerConfigsCommand => new RelayCommand(async (p) => await LoadSlicerConfigsAction());
+        async Task LoadSlicerConfigsAction()
+        {
+            try
+            {
+                IsBusy = true;
+                await Task.Run(async () =>
+                {
+                    List<Printer3dSlicerConfig> configs = await DatabaseHandler.Instance.GetSlicerConfigsWithChildrenAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        PrinterConfigs = new ObservableCollection<Printer3dSlicerConfig>(configs) ?? new();
+                        if(PrinterConfig == null)
+                        {
+                            PrinterConfig = PrinterConfigs.FirstOrDefault();
+                        }
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            IsBusy = false;
+        }
         #endregion
 
         public ICommand SelectedPrinterConfigChangedCommand => new RelayCommand((p) => SelectedPrinterConfigChangedAction(p));
-
         void SelectedPrinterConfigChangedAction(object parameter)
         {
             try
             {
-                if (parameter is SlicerPrinterConfiguration config)
+                if (parameter is Printer3dSlicerConfig config)
                 {
                     Name = config.PrinterName;
                     PrintDurationCorrection = config.PrintDurationCorrection;
@@ -270,15 +224,35 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand DeleteCommand => new RelayCommand((p) => DeleteAction());
+        public ICommand DeleteCommand => new RelayCommand(async(p) =>  await DeleteAction(p));
 
-        void DeleteAction()
+        async Task DeleteAction(object parameter)
         {
-            _ = PrinterConfigs.Remove(PrinterConfig);
-            PrinterConfig = PrinterConfigs.Count > 0 ? PrinterConfigs[0] : null;
+            try
+            {
+                if (parameter is Printer3dSlicerConfig config)
+                {
+                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogDeleteHeadline, Strings.DialogDeleteContent,
+                        MessageDialogStyle.AffirmativeAndNegative
+                        );
+                    if (res == MessageDialogResult.Affirmative)
+                    {
+                        await DatabaseHandler.Instance.DeleteSlicerConfigAsync(config);
+                        logger.Info(string.Format(Strings.EventDeletedItemFormated, config.PrinterName));
+
+                        // Refresh list
+                        await Task.Run(LoadSlicerConfigsAction);
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
 
-        public ICommand AddCommand => new RelayCommand((p) => AddAction(), p => AddCommand_CanExecute());
+        public ICommand AddCommand => new RelayCommand(async(p) => await AddAction(), p => AddCommand_CanExecute());
         bool AddCommand_CanExecute()
         {
             bool execute =
@@ -289,19 +263,72 @@ namespace PrintCostCalculator3d.ViewModels
                 AMax_eRetract > 0;
             return execute;
         }
-        void AddAction()
+        async Task AddAction()
         {
-            PrinterConfig = new SlicerPrinterConfiguration()
+            try
             {
-                PrinterName = Name,
-                PrintDurationCorrection = PrintDurationCorrection,
-                AMax_z = AMax_z,
-                AMax_xy = AMax_xy,
-                AMax_e = AMax_e,
-                AMax_eExtrude = AMax_eExtrude,
-                AMax_eRetract = AMax_eRetract,
-            };
-            PrinterConfigs.Add(PrinterConfig);
+                Printer3dSlicerConfig printerConfig = new()
+                {
+                    PrinterName = Name,
+                    PrintDurationCorrection = PrintDurationCorrection,
+                    AMax_z = AMax_z,
+                    AMax_xy = AMax_xy,
+                    AMax_e = AMax_e,
+                    AMax_eExtrude = AMax_eExtrude,
+                    AMax_eRetract = AMax_eRetract,
+                };
+                await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(printerConfig);
+                logger.Info(string.Format(Strings.EventAddedItemFormated, printerConfig?.PrinterName));
+                
+                // Refresh list
+                await Task.Run(LoadSlicerConfigsAction);
+                await Task.Delay(50);
+                await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == printerConfig?.Id));
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand ReplaceCommand => new RelayCommand(async(p) => await ReplaceAction(p), p => ReplaceCommand_CanExecute());
+        bool ReplaceCommand_CanExecute()
+        {
+            bool execute =
+                PrinterConfig != null &&
+                AMax_z > 0 &&
+                AMax_xy > 0 &&
+                AMax_e > 0 &&
+                AMax_eExtrude > 0 &&
+                AMax_eRetract > 0;
+            return execute;
+        }
+        async Task ReplaceAction(object parameter)
+        {
+            try
+            {
+                if (parameter is Printer3dSlicerConfig selectedConfig)
+                {
+                    selectedConfig.PrinterName = Name;
+                    selectedConfig.PrintDurationCorrection = PrintDurationCorrection;
+                    selectedConfig.AMax_z = AMax_z;
+                    selectedConfig.AMax_xy = AMax_xy;
+                    selectedConfig.AMax_e = AMax_e;
+                    selectedConfig.AMax_eExtrude = AMax_eExtrude;
+                    selectedConfig.AMax_eRetract = AMax_eRetract;
+
+                    await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(selectedConfig);
+               
+                    // Refresh list
+                    await Task.Run(LoadSlicerConfigsAction);
+                    await Task.Delay(50);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == printerConfig?.Id));
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
         #endregion
 
@@ -311,6 +338,7 @@ namespace PrintCostCalculator3d.ViewModels
             await Task.Run(async () =>
             {
                 await LoadDatabaseSettingsAction();
+                await LoadSlicerConfigsAction();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.Utilities
                 temp.Attributes = instance.Attributes.ToList();
                 // Not implemented yet
                 temp.Maintenances = new ObservableCollection<Maintenance3d>();
-                temp.SlicerConfig = new Printer3dSlicerConfig()
+                temp.SlicerConfig = instance.SlicerConfig ?? new Printer3dSlicerConfig()
                 {
                     AMax_e = instance.AMax_e,
                     AMax_xy = instance.AMax_xy,

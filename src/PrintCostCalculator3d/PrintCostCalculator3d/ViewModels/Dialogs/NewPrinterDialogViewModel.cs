@@ -22,143 +22,39 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        Printer3dType type = Printer3dType.FDM;
 
-            }
-        }
+        [ObservableProperty]
+        Material3dFamily materialFamily = Material3dFamily.Filament;
 
-        Printer3dType _type = Printer3dType.FDM;
-        public Printer3dType Type
-        {
-            get => _type;
-            set
-            {
-                if (_type == value) return;
-                _type = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Manufacturer manufacturer;
 
-        Material3dFamily _materialFamily = Material3dFamily.Filament;
-        public Material3dFamily MaterialFamily
-        {
-            get => _materialFamily;
-            set
-            {
-                if (_materialFamily == value) return;
-                _materialFamily = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        Supplier supplier;
 
-            }
-        }
+        [ObservableProperty]
+        HourlyMachineRate machineHourRateCalculation;
 
-        Manufacturer _manufacturer;
-        public Manufacturer Manufacturer
-        {
-            get => _manufacturer;
-            set
-            {
-                if (_manufacturer == value) return;
+        [ObservableProperty]
+        string model;
 
-                _manufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double powerConsumption = 100;
 
-        Supplier _supplier;
-        public Supplier Supplier
-        {
-            get => _supplier;
-            set
-            {
-                if (_supplier == value) return;
-                _supplier = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double price = 0;
 
-        HourlyMachineRate _machineHourRateCalculation;
-        public HourlyMachineRate MachineHourRateCalculation
-        {
-            get => _machineHourRateCalculation;
-            set
-            {
-                if (_machineHourRateCalculation == value) return;
-                _machineHourRateCalculation = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string linkToReorder;
 
-            }
-        }
-
-        string _model;
-        public string Model
-        {
-            get => _model;
-            set
-            {
-                if (_model == value) return;
-                _model = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        double _powerConsumption = 100;
-        public double PowerConsumption
-        {
-            get => _powerConsumption;
-            set
-            {
-                if (_powerConsumption == value) return;
-                _powerConsumption = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _price = 0;
-        public double Price
-        {
-            get { return _price; }
-            set
-            {
-                _price = value;
-                OnPropertyChanged(nameof(Price));
-            }
-        }
-
-        string _linkShop;
-        public string LinkToReorder
-        {
-            get => _linkShop;
-            set
-            {
-                if (_linkShop == value) return;
-                _linkShop = value;
-                OnPropertyChanged();
-            }
-        }
 #if NET6_0_OR_GREATER
         [ObservableProperty]
         double width = 0;
@@ -255,159 +151,47 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             */
         }
 
-        double _machineHourRate = 0;
-        public double MachineHourRate
-        {
-            get => _machineHourRate;
-            set
-            {
-                if (_machineHourRate == value) return;
-                _machineHourRate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double machineHourRate = 0;
 
-            }
-        }
+        [ObservableProperty]
+        string attributeName = "";
 
-        string _attributeName = "";
-        public string AttributeName
-        {
-            get => _attributeName;
-            set
-            {
-                if (_attributeName == value) return;
-                _attributeName = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double attributeValue = 0;
 
-        double _attributeValue = 0;
-        public double AttributeValue
-        {
-            get => _attributeValue;
-            set
-            {
-                if (_attributeValue == value) return;
-                _attributeValue = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Printer3dAttribute> attributes = new();
 
-        ObservableCollection<Printer3dAttribute> _attributes = new();
-        public ObservableCollection<Printer3dAttribute> Attributes
-        {
-            get => _attributes;
-            set
-            {
-                if (_attributes == value) return;
-                _attributes = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Printer3dAttribute selectedAttribute;
 
-        Printer3dAttribute _selectedMaterialView;
-        public Printer3dAttribute SelectedAttribute
-        {
-            get => _selectedMaterialView;
-            set
-            {
-                if (_selectedMaterialView == value) return;
-
-                _selectedMaterialView = value;
-                OnPropertyChanged();
-            }
-        }
-
-        IList _selectedAttributes = new ArrayList();
-        public IList SelectedAttributes
-        {
-            get => _selectedAttributes;
-            set
-            {
-                if (_selectedAttributes == value) return;
-
-                _selectedAttributes = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedAttributes = new ArrayList();
 
         #region SlicerConfig
-        double _aMax_xy = 1000;
-        public double AMax_xy
-        {
-            get => _aMax_xy;
-            set
-            {
-                if (value == _aMax_xy)
-                    return;
-                _aMax_xy = value;
-                OnPropertyChanged();
-            }
-        }
 
-        double _aMax_z = 1000;
-        public double AMax_z
-        {
-            get => _aMax_z;
-            set
-            {
-                if (value == _aMax_z)
-                    return;
-                _aMax_z = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Printer3dSlicerConfig slicerConfig;
 
-        double _aMax_e = 5000;
-        public double AMax_e
-        {
-            get => _aMax_e;
-            set
-            {
-                if (value == _aMax_e)
-                    return;
-                _aMax_e = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_xy = 1000;
 
-        double _aMax_eExtrude = 1250;
-        public double AMax_eExtrude
-        {
-            get => _aMax_eExtrude;
-            set
-            {
-                if (value == _aMax_eExtrude)
-                    return;
-                _aMax_eExtrude = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_z = 1000;
 
-        double _aMax_eRetract = 1250;
-        public double AMax_eRetract
-        {
-            get => _aMax_eRetract;
-            set
-            {
-                if (value == _aMax_eRetract)
-                    return;
-                _aMax_eRetract = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_e = 5000;
 
-        double _printDurationCorrection = 1;
-        public double PrintDurationCorrection
-        {
-            get => _printDurationCorrection;
-            set
-            {
-                if (value == _printDurationCorrection)
-                    return;
-                _printDurationCorrection = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double aMax_eExtrude = 1250;
+
+        [ObservableProperty]
+        double aMax_eRetract = 1250;
+
+        [ObservableProperty]
+        double printDurationCorrection = 1;
+
         #endregion
 
         #endregion
@@ -714,6 +498,50 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 _dialog.Content = new SelectHourlyMachineRateDialogView()
                 {
                     DataContext = assignMHRViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand SelectSlicerConfigCommand => new RelayCommand(async (p) => await SelectSlicerConfigAction());
+        async Task SelectSlicerConfigAction()
+        {
+            try
+            {
+                CustomDialog _dialog = new()
+                {
+                    Title = Strings.SlicerConfig
+                };
+                SelectSlicerConfigViewModel dialogViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        SlicerConfig = instance.SelectedConfig;
+                        if(SlicerConfig != null)
+                        {
+                            PrintDurationCorrection = SlicerConfig.PrintDurationCorrection;
+                            AMax_z = SlicerConfig.AMax_z;
+                            AMax_xy = SlicerConfig.AMax_xy;
+                            AMax_e = SlicerConfig.AMax_e;
+                            AMax_eExtrude = SlicerConfig.AMax_eExtrude;
+                            AMax_eRetract = SlicerConfig.AMax_eRetract;
+                        }
+                    });
+                }, instance =>
+                {
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                }
+                , _dialogCoordinator
+                );
+
+                _dialog.Content = new SelectSlicerConfigDialog()
+                {
+                    DataContext = dialogViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }

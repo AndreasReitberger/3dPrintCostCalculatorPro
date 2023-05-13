@@ -840,7 +840,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         #region SlicerConfigs
 
-        public async Task<List<Printer3dSlicerConfig>> GetSlicerConfigWithChildrenAsync()
+        public async Task<List<Printer3dSlicerConfig>> GetSlicerConfigsWithChildrenAsync()
         {
             return await DatabaseAsync
                 .GetAllWithChildrenAsync<Printer3dSlicerConfig>(recursive: true)

@@ -5561,4 +5561,16 @@
     <value>Kalkulationsname</value>
     <comment>v1.3.9</comment>
   </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Slicer-Konfig auswählen</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Slicer-Konfig aus Liste auswählen</value>
+    <comment>v1.4.0</comment>
+  </data>
 </root>
