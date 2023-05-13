@@ -91,9 +91,9 @@
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
     <PackageReference Include="Extended.Wpf.Toolkit" Version="4.5.0" />
     <PackageReference Include="FirebaseDatabase.net" Version="4.2.0" />
-    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.23.0" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.23.0" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.23.0" />
+    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.24.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.24.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.24.0" />
     <PackageReference Include="log4net" Version="2.0.15" />
     <PackageReference Include="MahApps.Metro" Version="2.4.9" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="4.11.0" />
@@ -101,8 +101,8 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="nUpdate" Version="4.0.0" />
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.8" />
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="21.1.35" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="21.1.35" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="21.2.4" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="21.2.4" />
     <PackageReference Include="System.Management" Version="7.0.1" />
   </ItemGroup>
 
