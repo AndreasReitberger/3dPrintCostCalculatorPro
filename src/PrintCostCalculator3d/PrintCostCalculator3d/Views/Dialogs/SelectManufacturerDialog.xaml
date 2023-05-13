@@ -67,6 +67,7 @@
                                                     <Setter Property="VerticalAlignment" Value="Center" />
                                                     <Setter Property="FontSize" Value="14" />
                                                     <Setter Property="FontWeight" Value="Bold" />
+                                                    <!---->
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
@@ -75,6 +76,7 @@
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
+                                                    
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
@@ -158,13 +160,6 @@
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
                                 <Setter Property="Text" Value="{x:Static localization:Strings.UseSelectedManufacturer}"/>
-                                <Style.Triggers>
-                                    <DataTrigger 
-                                        Binding="{Binding IsEdit}"
-                                        Value="True">
-                                        <Setter Property="Text" Value="{x:Static localization:Strings.SaveChanges}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>

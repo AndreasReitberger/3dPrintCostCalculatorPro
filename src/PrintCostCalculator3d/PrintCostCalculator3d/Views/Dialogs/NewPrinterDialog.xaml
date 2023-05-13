@@ -677,13 +677,73 @@
                     MinHeight="400"
                     >
                     <GroupBox
-                        Margin="20,0,0,10"
+                        Margin="20"
                         DockPanel.Dock="Top"
                         Style="{StaticResource WithoutHeaderGroupBox}"
                         >
                         <DockPanel
                             LastChildFill="False"
                             >
+                            <StackPanel
+                                DockPanel.Dock="Top"
+                                >
+                                <!-- Select from defaults -->
+                                <DockPanel>
+                                    <Rectangle
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        Margin="10,5,0,5"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=ListStatus}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                    <Label
+                                        Content="{x:Static localization:Strings.LabelSelectFromList}"
+                                        VerticalAlignment="Center"
+                                        MinWidth="290"
+                                        Margin="5"
+                                        />
+                                    <Button
+                                        Margin="5"
+                                        Height="38"
+                                        Style="{StaticResource ImageWithTextButton}"
+                                        Command="{Binding SelectSlicerConfigCommand}"
+                                        >
+                                        <Button.Content>
+                                            <Grid Margin="5,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition  />
+                                                </Grid.ColumnDefinitions>
+                                                <Rectangle
+                                                    Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                                    >
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush
+                                                            Stretch="Uniform"
+                                                            Visual="{iconPacks:Material Kind=Select}"
+                                                            />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <TextBlock 
+                                                    Grid.Column="1" 
+                                                    TextAlignment="Center"
+                                                    Margin="10,5"
+                                                    Text="{x:Static localization:Strings.SelectSlicerConfigFromList}"
+                                                    Style="{StaticResource DefaultTextBlock}"
+                                                    />
+                                            </Grid>
+                                        </Button.Content>
+                                    </Button>
+                                </DockPanel>
+                                <Separator
+                                Margin="5,2"
+                                Style="{StaticResource DefaultSeparator}"
+                                />
+                            </StackPanel>
                             <!-- Acc XY -->
                             <DockPanel
                                 DockPanel.Dock="Top"

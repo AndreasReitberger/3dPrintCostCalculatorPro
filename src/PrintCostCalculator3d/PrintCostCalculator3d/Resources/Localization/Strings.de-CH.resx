@@ -4421,6 +4421,10 @@
     <value>Es scheint als ob dein Repetier Server Pro entweder offline oder nicht richtig konfiguriert ist in deinen Einstellungen.</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="ReplacementCosts" xml:space="preserve">
     <value>Wiederbeschaffungswert</value>
   </data>
@@ -4572,6 +4576,14 @@
   <data name="SelectSlicerAppPath" xml:space="preserve">
     <value>Wähle den Slicer-Installationspfad...</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Slicer-Konfig auswählen</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Slicer-Konfig aus Liste auswählen</value>
+    <comment>v1.4.0</comment>
   </data>
   <data name="SelectTabContent" xml:space="preserve">
     <value>Tab-Inhalt auswählen</value>

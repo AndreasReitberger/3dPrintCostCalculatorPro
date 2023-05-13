@@ -12,11 +12,10 @@
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
-             
-             xmlns:CSMS="clr-namespace:PrintCostCalculator3d"
+
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800"
+             d:DesignHeight="850" d:DesignWidth="800"
              d:DataContext="{d:DesignInstance viewModels:SettingsGcodeParserViewModel}"
              >
     <UserControl.Resources>
@@ -304,15 +303,60 @@
                             </Grid>
                         </DockPanel>
                         <Button 
-                            DockPanel.Dock="Bottom"
-                            Content="{x:Static localization:Strings.Add}" Margin="5" 
-                            HorizontalAlignment="Right" Height="42"
-                            Command="{Binding AddCommand}" 
+                            DockPanel.Dock="Right"
+                            Margin="5" 
+                            HorizontalAlignment="Right"
+                            Height="42"
+                            Command="{Binding AddCommand}"
                             >
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource DefaultButton}">
                                     <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Content" Value="{x:Static localization:Strings.Add}" />
                                     <Style.Triggers>
+                                        <!--
+                                        <DataTrigger 
+                                            Binding="{Binding IsEdit}"
+                                            Value="True">
+                                            <Setter Property="Content" Value="{x:Static localization:Strings.SaveChanges}"/>
+                                        </DataTrigger>
+                                        -->
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=tbName, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudXY, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudZ, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudExtruder, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudExtrude, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudRetract, Path=(Validation.HasError)}" Value="False" />
+                                                <Condition Binding="{Binding ElementName=nudCorrection, Path=(Validation.HasError)}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+
+                                            <Setter Property="IsEnabled" Value="True" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button 
+                            DockPanel.Dock="Right"
+                            Margin="5" 
+                            HorizontalAlignment="Right" Height="42"
+                            Command="{Binding ReplaceCommand}" 
+                            CommandParameter="{Binding PrinterConfig}"
+                            >
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource DefaultButton}">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Content" Value="{x:Static localization:Strings.Replace}" />
+                                    <Style.Triggers>
+                                        <!--
+                                        <DataTrigger 
+                                            Binding="{Binding IsEdit}"
+                                            Value="True">
+                                            <Setter Property="Content" Value="{x:Static localization:Strings.SaveChanges}"/>
+                                        </DataTrigger>
+                                        -->
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding ElementName=tbName, Path=(Validation.HasError)}" Value="False" />
@@ -333,10 +377,25 @@
                     </DockPanel>
                 </GroupBox>
                 <!-- Known Slicer -->
-                <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.KnownSlicersForCommentRead}" DockPanel.Dock="Top"/>
-                <ListBox ItemsSource="{Binding KnownSlicers, Mode=OneWay}" DockPanel.Dock="Top" Margin="5">
-
-                </ListBox>
+                <TextBlock
+                    Style="{StaticResource HeaderTextBlock}"
+                    Text="{x:Static localization:Strings.KnownSlicersForCommentRead}"
+                    DockPanel.Dock="Top"
+                    />
+                <ScrollViewer                   
+                    DockPanel.Dock="Top"
+                    >
+                    <ListBox
+                        ItemsSource="{Binding KnownSlicers, Mode=OneWay}"
+                        Margin="5"
+                        >
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
             </DockPanel>
         </ScrollViewer>
     </Grid>

@@ -11518,6 +11518,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Replace.
+        /// </summary>
+        public static string Replace {
+            get {
+                return ResourceManager.GetString("Replace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Replacement Costs.
         /// </summary>
         public static string ReplacementCosts {
@@ -12000,6 +12009,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SelectSlicerAppPath {
             get {
                 return ResourceManager.GetString("SelectSlicerAppPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select slicer config.
+        /// </summary>
+        public static string SelectSlicerConfig {
+            get {
+                return ResourceManager.GetString("SelectSlicerConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select slicer config from list.
+        /// </summary>
+        public static string SelectSlicerConfigFromList {
+            get {
+                return ResourceManager.GetString("SelectSlicerConfigFromList", resourceCulture);
             }
         }
         

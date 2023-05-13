@@ -5208,6 +5208,10 @@
     <value>It seems that either your Repetier Server Pro is offline or not configured probably in your settings.</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="ReplacementCosts" xml:space="preserve">
     <value>Replacement Costs</value>
     <comment>0.0.1-beta</comment>
@@ -5423,6 +5427,14 @@
   <data name="SelectSlicerAppPath" xml:space="preserve">
     <value>Select slicer application path...</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Select slicer config</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Select slicer config from list</value>
+    <comment>v1.4.0</comment>
   </data>
   <data name="SelectTabContent" xml:space="preserve">
     <value>Select tab content</value>

@@ -22,8 +22,8 @@ namespace PrintCostCalculator3d.Models.Database
             return new()
             {
                 Key = key.ToString(),
-                JsonValue = JsonConvert.SerializeObject(value),
-                ValueType = value.GetType().Name,
+                JsonValue = JsonConvert.SerializeObject(value ?? string.Empty),
+                ValueType = value?.GetType()?.Name ?? string.Empty,
             };
         }
         #endregion
