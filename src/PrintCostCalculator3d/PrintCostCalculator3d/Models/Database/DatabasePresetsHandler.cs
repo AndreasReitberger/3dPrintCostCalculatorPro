@@ -170,16 +170,16 @@ namespace PrintCostCalculator3d.Models.Database
             try
             {
                 FirebaseHandler.Instance = new();
-                ObservableCollection<Manufacturer> manufacturers = await FirebaseHandler.Instance.GetDefaultManufacturers();
+                ObservableCollection<Manufacturer> manufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
                 await SetManufacturersWithChildrenAsync(manufacturers?.ToList());
 
-                ObservableCollection<Material3dType> materialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypes();
+                ObservableCollection<Material3dType> materialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
                 await SetMaterialTypesWithChildrenAsync(materialTypes?.ToList());
 
-                ObservableCollection<Material3d> materials = await FirebaseHandler.Instance.GetDefaultMaterials();
+                ObservableCollection<Material3d> materials = await FirebaseHandler.Instance.GetDefaultMaterialsAsync();
                 await SetMaterialsWithChildrenAsync(materials?.ToList());
 
-                ObservableCollection<Printer3d> printers = await FirebaseHandler.Instance.GetDefaultPrinters();
+                ObservableCollection<Printer3d> printers = await FirebaseHandler.Instance.GetDefaultPrintersAsync();
                 await SetPrintersWithChildrenAsync(printers?.ToList());
             }
             catch (Exception exc)
