@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using Firebase.Database;
 using Firebase.Database.Query;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -57,7 +58,7 @@ namespace PrintCostCalculator3d.Models
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
-                ObservableCollection<Material3dType> materialTypes = await GetDefaultMaterialTypes();
+                ObservableCollection<Material3dType> materialTypes = await GetDefaultMaterialTypesAsync();
             }
             catch (Exception)
             {
@@ -65,7 +66,7 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        public async Task<ObservableCollection<Material3dType>> GetDefaultMaterialTypes()
+        public async Task<ObservableCollection<Material3dType>> GetDefaultMaterialTypesAsync()
         {
             ObservableCollection<Material3dType> result = new();
             try
@@ -74,12 +75,10 @@ namespace PrintCostCalculator3d.Models
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
-                var t = client.Child("MaterialTypes");
-                var list = await t.OnceAsListAsync<Material3dType>();
-                //IReadOnlyCollection<FirebaseObject<Material3dType>> config = await client.Child("MaterialTypes").Child("MaterialTypes").OrderByKey().OnceAsync<Material3dType>();
+                ChildQuery t = client.Child("MaterialTypes");
+                IReadOnlyCollection<FirebaseObject<Material3dType>> list = await t.OnceAsListAsync<Material3dType>();
                 if (list != null)
                 {
-                    /**/
                     result = new ObservableCollection<Material3dType>(
                         list.Select(item => item.Object)
                         );
@@ -91,12 +90,11 @@ namespace PrintCostCalculator3d.Models
             }
             return result;
         }
-
-        public async Task AddMaterialTypes(ObservableCollection<Material3dType> materialTypes)
+        public async Task AddMaterialTypesAsync(ObservableCollection<Material3dType> materialTypes)
         {
             try
             {
-                using Firebase.Database.FirebaseClient client = new(baseUri, new FirebaseOptions
+                using FirebaseClient client = new(baseUri, new FirebaseOptions
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
@@ -119,11 +117,11 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        public async Task AddDefaultManufacturer(Manufacturer manufacturer)
+        public async Task AddDefaultManufacturerAsync(Manufacturer manufacturer)
         {
             try
             {
-                using Firebase.Database.FirebaseClient client = new(baseUri, new FirebaseOptions
+                using FirebaseClient client = new(baseUri, new FirebaseOptions
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
@@ -134,7 +132,7 @@ namespace PrintCostCalculator3d.Models
 
             }
         }
-        public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturers()
+        public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturersAsync()
         {
             ObservableCollection<Manufacturer> result = new();
             try
@@ -143,10 +141,8 @@ namespace PrintCostCalculator3d.Models
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
-                var t = client.Child("Manufacturers");
-                var manufacturers = await t.OnceAsListAsync<Manufacturer>();
-
-                /**/
+                ChildQuery t = client.Child("Manufacturers");
+                IReadOnlyCollection<FirebaseObject<Manufacturer>> manufacturers = await t.OnceAsListAsync<Manufacturer>();
                 if (manufacturers != null)
                 {
                     result = new ObservableCollection<Manufacturer>(
@@ -162,7 +158,7 @@ namespace PrintCostCalculator3d.Models
             return result;
         }
 
-        public async Task AddDefaultMaterial(Material3d material)
+        public async Task AddDefaultMaterialAsync(Material3d material)
         {
             try
             {
@@ -177,7 +173,7 @@ namespace PrintCostCalculator3d.Models
 
             }
         }
-        public async Task<ObservableCollection<Material3d>> GetDefaultMaterials()
+        public async Task<ObservableCollection<Material3d>> GetDefaultMaterialsAsync()
         {
             ObservableCollection<Material3d> result = new();
             try
@@ -187,9 +183,8 @@ namespace PrintCostCalculator3d.Models
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
 
-                var t = client.Child("Materials");
-                var list = await t.OnceAsListAsync<Material3d>();
-                //IReadOnlyCollection<FirebaseObject<Material3d>> list = await client.Child("Materials").OrderByKey().OnceAsync<Material3d>();
+                ChildQuery t = client.Child("Materials");
+                IReadOnlyCollection<FirebaseObject<Material3d>> list = await t.OnceAsListAsync<Material3d>();
                 if (list != null)
                 {
                     result = new ObservableCollection<Material3d>(
@@ -204,11 +199,11 @@ namespace PrintCostCalculator3d.Models
             return result;
         }
 
-        public async Task AddDefaultPrinter(Printer3d printer)
+        public async Task AddDefaultPrinterAsync(Printer3d printer)
         {
             try
             {
-                using Firebase.Database.FirebaseClient client = new(baseUri, new FirebaseOptions
+                using FirebaseClient client = new(baseUri, new FirebaseOptions
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
@@ -219,7 +214,7 @@ namespace PrintCostCalculator3d.Models
 
             }
         }
-        public async Task<ObservableCollection<Printer3d>> GetDefaultPrinters()
+        public async Task<ObservableCollection<Printer3d>> GetDefaultPrintersAsync()
         {
             ObservableCollection<Printer3d> result = new();
             try
@@ -228,9 +223,8 @@ namespace PrintCostCalculator3d.Models
                 {
                     AuthTokenAsyncFactory = () => Task.FromResult(authKey)
                 });
-                var t = client.Child("Printers");
-                var list = await t.OnceAsListAsync<Printer3d>();
-                //IReadOnlyCollection<FirebaseObject<Printer3d>> list = await client.Child("Printers").OrderByKey().OnceAsync<Printer3d>();
+                ChildQuery t = client.Child("Printers");
+                IReadOnlyCollection<FirebaseObject<Printer3d>> list = await t.OnceAsListAsync<Printer3d>();
                 if (list != null)
                 {
                     result = new ObservableCollection<Printer3d>(

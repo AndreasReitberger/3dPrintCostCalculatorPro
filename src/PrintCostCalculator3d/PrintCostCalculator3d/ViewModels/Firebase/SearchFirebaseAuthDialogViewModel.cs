@@ -302,8 +302,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         {
             try
             {
-                Printers = await Firebase.GetDefaultPrinters();
-                Materials = await Firebase.GetDefaultMaterials();
+                Printers = await Firebase.GetDefaultPrintersAsync();
+                Materials = await Firebase.GetDefaultMaterialsAsync();
             }
             catch (Exception exc)
             {
