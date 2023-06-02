@@ -2,13 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>
+	<TargetFramework>net6.0-windows10.0.17763.0</TargetFramework>
+    <!--<TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>-->
 	<RuntimeIdentifier>win10-x64</RuntimeIdentifier>
 	<PlatformTarget>x64</PlatformTarget>
 	<SelfContained>false</SelfContained>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
 	<CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>
+	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -26,8 +30,25 @@
 	<ApplicationIcon>IconApp.ico</ApplicationIcon>
 	<UserSecretsId>0576aa23-d121-4889-aeb4-ef64f5dbb984</UserSecretsId>
   </PropertyGroup>
-		
-  <ItemGroup>
+
+<PropertyGroup>
+	<BeautySharedRuntimeMode>False</BeautySharedRuntimeMode>
+	<BeautyLibsDir Condition="$(BeautySharedRuntimeMode) == 'True'">../lib</BeautyLibsDir>
+	<BeautyLibsDir Condition="$(BeautySharedRuntimeMode) != 'True'">./lib</BeautyLibsDir>
+	<!-- Exclude files if necessary
+	<BeautyExcludes>NETworkManager.Models.dll</BeautyExcludes>
+	-->
+	<!-- Hidden files are not supported by Compress-Archive (Portable, Archive) and InnoSetup (Installer)
+	<BeautyHiddens>*.deps.json;*.runtimeconfig.json;*.dll.config</BeautyHiddens>
+	-->
+	<DisableBeauty>False</DisableBeauty>
+	<BeautyOnPublishOnly>False</BeautyOnPublishOnly>
+	<BeautyEnableDebugging>False</BeautyEnableDebugging>
+	<BeautyUsePatch>False</BeautyUsePatch>
+	<BeautyLogLevel>Info</BeautyLogLevel>
+</PropertyGroup>
+
+	<ItemGroup>
     <None Remove="IconApp.ico" />
     <None Remove="log4net.config" />
     <None Remove="Resources\Images\IconApp.ico" />
@@ -55,6 +76,10 @@
   <ItemGroup>
     <Page Remove="Themes\Black.Theme.xaml" />
     <Page Remove="Themes\White.Theme.xaml" />
+  </ItemGroup>
+		
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -108,6 +133,7 @@
     <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="21.2.4" />
     <PackageReference Include="Syncfusion.SfChart.WPF" Version="21.2.4" />
     <PackageReference Include="System.Management" Version="7.0.1" />
+	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4-beta.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -259,9 +285,9 @@
     <Target Name="CopyLog4NetConfig" AfterTargets="PostBuildEvent">
 	    <Exec Command="xcopy &quot;$(ProjectDir)log4net.config&quot; &quot;$(TargetDir)&quot; /Y" />
     </Target>
-    <!--
+    <!---->
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
+	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
     </Target>
-	-->
+	
 </Project>
