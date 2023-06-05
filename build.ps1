@@ -9,7 +9,8 @@ $BuildPath = "$PSScriptRoot\Build"
 
 # Target framework and runtime identifier
 # win10-x64 is required - don't use win-x64 because of: https://github.com/PowerShell/PowerShell/issues/7909
-$TargetFramework = "net7.0-windows10.0.19041.0"
+#$TargetFramework = "net7.0-windows10.0.19041.0"
+$TargetFramework = "net6.0-windows10.0.17763.0"
 $RuntimeIdentifier = "win10-x64"
 
 # Remove old build and generated files
@@ -30,7 +31,8 @@ $VersionString = "1.4.0.$Patch"
 $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
 $PatternFileVersion = '\[assembly: AssemblyFileVersion\("(.*)"\)\]'
 
-$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\Properties\AssemblyInfo.cs"
+#$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\Properties\AssemblyInfo.cs"
+$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\GlobalAssemblyInfo.cs"
 
 $AssemlbyContent = Get-Content -Path $AssemblyFile -Encoding utf8
 $AssemlbyContent = $AssemlbyContent -replace $PatternVersion,"[assembly: AssemblyVersion(""$($VersionString)"")]"
