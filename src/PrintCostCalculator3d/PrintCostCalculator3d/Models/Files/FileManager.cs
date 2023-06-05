@@ -126,7 +126,7 @@ namespace PrintCostCalculator3d.Models.Files
             {
                 if (File.Exists(path) || fileInfo.Extension == string.Empty)
                 {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {
@@ -146,7 +146,7 @@ namespace PrintCostCalculator3d.Models.Files
                 string folder = fileInfo.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
                 if (Directory.Exists(folder))
                 {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {

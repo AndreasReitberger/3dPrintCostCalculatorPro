@@ -61,7 +61,7 @@ namespace PrintCostCalculator3d
             try
             {
                 // Register Syncfusion license
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                 Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionLicenseManager.LicenseKey());
 #else
                 // Remove once moved to NET7 completely

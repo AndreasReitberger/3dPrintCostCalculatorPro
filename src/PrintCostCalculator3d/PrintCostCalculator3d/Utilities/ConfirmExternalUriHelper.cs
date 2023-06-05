@@ -20,7 +20,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 if (!string.IsNullOrEmpty(uri))
                 {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {
@@ -60,7 +60,7 @@ namespace PrintCostCalculator3d.Utilities
                     }
                     if (res == MessageDialogResult.Affirmative)
                     {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
                         // Source: https://stackoverflow.com/a/54763978/10083577
                         new Process
                         {

@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Models.Documentation
 
         public static void OpenDocumentation(DocumentationIdentifier documentationIdentifier)
         {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
             // Source: https://stackoverflow.com/a/54763978/10083577
             new Process
             {
