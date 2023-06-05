@@ -3,7 +3,6 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Files;
-using PrintCostCalculator3d.Models.nUpdate;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
@@ -248,12 +247,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             if (UseNewUpdateManager)
             {
-                NUpdateManager nUpdater = new();
-                nUpdater.UpdateAvailable += Updater_UpdateAvailable;
-                nUpdater.NoUpdateAvailable += Updater_NoUpdateAvailable;
-                //updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion; ;
-                nUpdater.Error += Updater_Error;
-                await nUpdater.SearchForUpdatesAsync();
+                throw new NotSupportedException("This is not supported yet!");
             }
             else
             {
