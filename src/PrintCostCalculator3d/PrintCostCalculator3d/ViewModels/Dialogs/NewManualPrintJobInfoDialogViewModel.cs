@@ -6,6 +6,7 @@ using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
+using SharpDX.Direct3D9;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -167,7 +168,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public NewManualPrintJobInfoDialogViewModel(
             Action<NewManualPrintJobInfoDialogViewModel> saveCommand,
             Action<NewManualPrintJobInfoDialogViewModel> cancelHandler,
-            IDialogCoordinator dialogCoordinator
+            IDialogCoordinator dialogCoordinator,
+            File3d file = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -178,7 +180,18 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Task.Run(async () => await OnDialogVisibleAsync());
+            IsEdit = file != null;
+            try
+            {
+                LoadItem(file ?? new File3d());
+                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+
+            Task.Run(OnDialogVisibleAsync);
             logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
@@ -309,6 +322,26 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
+        #endregion
+
+        #region Methods
+        void LoadItem(File3d file)
+        {
+            // Load Id if material is not null
+            if (file != null && file.Id != Guid.Empty)
+                Id = file.Id;
+
+            Name = file.Name;
+            //Name = file.FileName;
+            Duration = file.PrintTime;
+            Volume = file.Volume;
+            if (file.Weight != null)
+            {
+                Weight = file.Weight.Weight;
+                Unit = Units.FirstOrDefault(unit => unit == file.Weight.Unit);
+            }
+            Quantity = file.Quantity;
+        }
         #endregion
 
         #region LifeCycle

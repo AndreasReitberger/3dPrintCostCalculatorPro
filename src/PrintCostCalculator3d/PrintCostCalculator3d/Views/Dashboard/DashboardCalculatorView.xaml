@@ -295,7 +295,7 @@
                                     DockPanel.Dock="Right"
                                     Command="{Binding SelectGcodeFromListCommand}" 
                                     Style="{StaticResource ImageButton}"
-                                    ToolTip="{x:Static localization:Strings.ToolTip_AddGcodeFromList}"
+                                    ToolTip="{x:Static localization:Strings.ToolTip_AddGcodeOrStlFileFromList}"
                                     >
                                     <Rectangle
                                         Style="{StaticResource ImageButtonIconRectangle}"
@@ -432,28 +432,58 @@
                                                 >
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button 
-                                                            VerticalAlignment="Top"
-                                                            Command="{Binding DataContext.DeleteSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
-                                                                AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
-                                                            CommandParameter="{Binding .}"
-                                                            HorizontalAlignment="Right"
-                                                            DockPanel.Dock="Right"
-                                                            Style="{StaticResource ImageButton}"
+                                                        <Grid
                                                             >
-                                                            <Button.Content>
-                                                                <Rectangle
-                                                                    Style="{StaticResource ImageButtonIconRectangle}"
-                                                                    >
-                                                                    <Rectangle.OpacityMask>
-                                                                        <VisualBrush
-                                                                            Stretch="Uniform"
-                                                                            Visual="{iconPacks:Material Kind=DeleteOutline}"
-                                                                            />
-                                                                    </Rectangle.OpacityMask>
-                                                                </Rectangle>
-                                                            </Button.Content>
-                                                        </Button>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition />
+                                                                <ColumnDefinition />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Button 
+                                                                VerticalAlignment="Top"
+                                                                Command="{Binding DataContext.EditSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
+                                                                    AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
+                                                                CommandParameter="{Binding .}"
+                                                                HorizontalAlignment="Right"
+                                                                DockPanel.Dock="Right"
+                                                                Style="{StaticResource ImageButton}"
+                                                                >
+                                                                <Button.Content>
+                                                                    <Rectangle
+                                                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                                                        >
+                                                                        <Rectangle.OpacityMask>
+                                                                            <VisualBrush
+                                                                                Stretch="Uniform"
+                                                                                Visual="{iconPacks:Material Kind=FileEditOutline}"
+                                                                                />
+                                                                        </Rectangle.OpacityMask>
+                                                                    </Rectangle>
+                                                                </Button.Content>
+                                                            </Button>
+                                                            <Button 
+                                                                Grid.Column="1"
+                                                                VerticalAlignment="Top"
+                                                                Command="{Binding DataContext.DeleteSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
+                                                                    AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
+                                                                CommandParameter="{Binding .}"
+                                                                HorizontalAlignment="Right"
+                                                                DockPanel.Dock="Right"
+                                                                Style="{StaticResource ImageButton}"
+                                                                >
+                                                                <Button.Content>
+                                                                    <Rectangle
+                                                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                                                        >
+                                                                        <Rectangle.OpacityMask>
+                                                                            <VisualBrush
+                                                                                Stretch="Uniform"
+                                                                                Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                                                />
+                                                                        </Rectangle.OpacityMask>
+                                                                    </Rectangle>
+                                                                </Button.Content>
+                                                            </Button>
+                                                        </Grid>
                                                     </DataTemplate>
                                                 </DataGridTemplateColumn.CellTemplate>
                                             </DataGridTemplateColumn>

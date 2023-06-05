@@ -4415,7 +4415,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (parameter is File3d file)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogDeleteSelectionFormatedHeadline,
+                    string.Format(Strings.DialogDeleteSelectionFormatedHeadline, Strings.File),
                     string.Format(Strings.DialogDeleteSelectionFormatedContent, file.FileName),
                     MessageDialogStyle.AffirmativeAndNegative
                     );
@@ -4431,6 +4431,61 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFileAction(p));
+        async Task EditSelectedFileAction(object parameter)
+        {
+            try
+            {
+                if (parameter is File3d file)
+                {
+                    CustomDialog _dialog = new() { Title = Strings.ManualPrintJobInformation };
+                    NewManualPrintJobInfoDialogViewModel newViewModel = new(async instance =>
+                    {
+                        await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        // Either use the volume or the weight
+                        double volume = -1;
+                        ModelWeight weight = null;
+                        if (instance.UseVolumeForCalculation)
+                        {
+                            volume = instance.Volume;
+                        }
+                        else
+                        {
+                            weight = new ModelWeight()
+                            {
+                                Weight = instance.Weight,
+                                Unit = instance.Unit
+                            };
+                        }
+
+                        file.Name = instance.Name;
+                        file.FileName = instance.Name;
+                        file.PrintTime = instance.Duration;
+                        file.Volume = volume;
+                        file.Weight = weight;
+                        file.Quantity = instance.Quantity;
+                    }, instance =>
+                    {
+                        _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    }
+                    , _dialogCoordinator
+                    , file
+                    );
+
+                    _dialog.Content = new NewManualPrintJobInfoDialog()
+                    {
+                        DataContext = newViewModel
+                    };
+
+                    await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                 }
             }
             catch (Exception exc)
@@ -4890,23 +4945,31 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                CustomDialog _dialog = new() { Title = Strings.SelectedGcode };
+                CustomDialog _dialog = new() { Title = Strings.SelectFiles };
                 SelectGcodesDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    foreach (Gcode file in instance.Gcodes)
+                    foreach (Gcode file in instance.SelectedGcodeFiles)
                     {
                         try
                         {
-                            Files.Add(new File3d()
+                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile != null)
                             {
-                                Id = file.Id,
-                                FileName = file.FileName,
-                                Name = file.FileName,
-                                FilePath = file.FilePath,
-                                PrintTime = file.PrintTime,
-                                Volume = file.ExtrudedFilamentVolume,
-                            });
+                                existingFile.Quantity += 1;
+                            }
+                            else
+                            {
+                                Files.Add(new File3d()
+                                {
+                                    Id = file.Id,
+                                    FileName = file.FileName,
+                                    Name = file.FileName,
+                                    FilePath = file.FilePath,
+                                    PrintTime = file.PrintTime,
+                                    Volume = file.ExtrudedFilamentVolume,
+                                });
+                            }
                         }
                         catch (Exception exc)
                         {
@@ -4914,34 +4977,52 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                     }
-                    foreach (Stl file in instance.StlFiles)
+                    foreach (Stl file in instance.SelectedStleFiles)
                     {
                         try
                         {
-                            string printTime = null;
-                            do
+                            string? printTime = null;
+                            bool retry = false;
+                            // If the file already exists, just update the quantity
+                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile != null)
                             {
-                                printTime = await _dialogCoordinator.ShowInputAsync(this,
-                                    Strings.DialogAddPrintTimeToFileHeadline,
-                                    string.Format(Strings.DialogAddPrintTimeToFileFormatContent, file.FileName),
-                                    new MetroDialogSettings()
-                                    {
-                                        AffirmativeButtonText = Strings.OK
-                                    });
-                                if (double.TryParse(printTime, out double pt))
-                                {
-                                    Files.Add(new File3d()
-                                    {
-                                        Id = file.Id,
-                                        FileName = file.FileName,
-                                        Name = file.FileName,
-                                        FilePath = file.StlFilePath,
-                                        PrintTime = pt,
-                                        Volume = file.Volume,
-                                    });
-                                }
+                                existingFile.Quantity += 1;
                             }
-                            while (string.IsNullOrEmpty(printTime));
+                            else
+                            {
+                                do
+                                {
+                                    printTime = await _dialogCoordinator.ShowInputAsync(this,
+                                        Strings.DialogAddPrintTimeToFileHeadline,
+                                        string.Format(Strings.DialogAddPrintTimeToFileFormatContent, file.FileName),
+                                        new MetroDialogSettings()
+                                        {
+                                            AffirmativeButtonText = Strings.OK
+                                        });
+                                    if (double.TryParse(printTime, out double pt))
+                                    {
+
+                                        Files.Add(new File3d()
+                                        {
+                                            Id = file.Id,
+                                            FileName = file.FileName,
+                                            Name = file.FileName,
+                                            FilePath = file.StlFilePath,
+                                            PrintTime = pt,
+                                            Volume = file.Volume,
+                                        });
+
+                                        retry = false;
+                                    }
+                                    else
+                                    {
+                                        retry = true;
+                                        //printTime = null;
+                                    }
+                                }
+                                while (retry && printTime != null);
+                            }
                         }
                         catch (Exception exc)
                         {
@@ -5322,6 +5403,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
+
 
         #endregion
 

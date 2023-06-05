@@ -6148,6 +6148,10 @@
     <value>Add gcode from list</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Select a gcode or stl file from the list</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
     <value>Add selection to calculation</value>
     <comment>1.1.8-beta</comment>

@@ -13435,6 +13435,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a gcode or stl file from the list.
+        /// </summary>
+        public static string ToolTip_AddGcodeOrStlFileFromList {
+            get {
+                return ResourceManager.GetString("ToolTip_AddGcodeOrStlFileFromList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add selection to calculation.
         /// </summary>
         public static string ToolTip_AddSelectedGcodesToCalculation {
