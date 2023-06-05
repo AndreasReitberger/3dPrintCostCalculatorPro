@@ -28,6 +28,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml;
+using PrintCostCalculator3d.Models;
+using PrintCostCalculator3d.Views.Dashboard;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
@@ -599,6 +601,19 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (tab == null)
                         {
                             TabItems.Add(new DragablzTabItem(file.FileName, new CodeEditorViewTemplate(_tabId, file), _tabId++));
+                            SelectedTabIndex = TabItems.Count - 1;
+                        }
+                        else
+                        {
+                            SelectedTabIndex = tab.Id;
+                        }
+                    }
+                    foreach (Stl file in instance.StlFiles)
+                    {
+                        DragablzTabItem tab = TabItems.FirstOrDefault(tabItem => tabItem.Header == file.FileName);
+                        if (tab == null)
+                        {
+                            TabItems.Add(new DragablzTabItem(file.FileName, new DashboardStlViewerView(DashboardTabContentType.StlViewer, file), _tabId++));
                             SelectedTabIndex = TabItems.Count - 1;
                         }
                         else

@@ -10,6 +10,7 @@ using PrintCostCalculator3d.ViewModels.Dashboard;
 using System;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using PrintCostCalculator3d.Models;
 
 namespace PrintCostCalculator3d.Views.Dashboard
 {
@@ -31,6 +32,14 @@ namespace PrintCostCalculator3d.Views.Dashboard
             InitializeComponent();
             TabContentType = Name;
             DataContext = _viewModel = new DashboardStlViewerViewModel(DialogCoordinator.Instance, Name);
+
+            WeakReferenceMessenger.Default.Register<DashboardStlViewerView, NotificationMessage>(this, static (r, m) => r.NotificationMessageReceived(m));
+        }
+        public DashboardStlViewerView(DashboardTabContentType Name, Stl stlFile)
+        {
+            InitializeComponent();
+            TabContentType = Name;
+            DataContext = _viewModel = new DashboardStlViewerViewModel(DialogCoordinator.Instance, Name, stlFile);
 
             WeakReferenceMessenger.Default.Register<DashboardStlViewerView, NotificationMessage>(this, static (r, m) => r.NotificationMessageReceived(m));
         }

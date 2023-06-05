@@ -4914,6 +4914,41 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                     }
+                    foreach (Stl file in instance.StlFiles)
+                    {
+                        try
+                        {
+                            string printTime = null;
+                            do
+                            {
+                                printTime = await _dialogCoordinator.ShowInputAsync(this,
+                                    Strings.DialogAddPrintTimeToFileHeadline,
+                                    string.Format(Strings.DialogAddPrintTimeToFileFormatContent, file.FileName),
+                                    new MetroDialogSettings()
+                                    {
+                                        AffirmativeButtonText = Strings.OK
+                                    });
+                                if (double.TryParse(printTime, out double pt))
+                                {
+                                    Files.Add(new File3d()
+                                    {
+                                        Id = file.Id,
+                                        FileName = file.FileName,
+                                        Name = file.FileName,
+                                        FilePath = file.StlFilePath,
+                                        PrintTime = pt,
+                                        Volume = file.Volume,
+                                    });
+                                }
+                            }
+                            while (string.IsNullOrEmpty(printTime));
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            continue;
+                        }
+                    }
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
