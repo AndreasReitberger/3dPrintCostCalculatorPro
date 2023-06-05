@@ -1221,6 +1221,14 @@
     <value>Add new attribute</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Please add the print time for the file `{0}` in industrial hours.</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Add a print time</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="DialogBackupFailedFormatContent" xml:space="preserve">
     <value>The backup process of '{0}' failed!</value>
     <comment>v1.2.10</comment>

@@ -2545,6 +2545,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please add the print time for the file `{0}` in industrial hours..
+        /// </summary>
+        public static string DialogAddPrintTimeToFileFormatContent {
+            get {
+                return ResourceManager.GetString("DialogAddPrintTimeToFileFormatContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a print time.
+        /// </summary>
+        public static string DialogAddPrintTimeToFileHeadline {
+            get {
+                return ResourceManager.GetString("DialogAddPrintTimeToFileHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The backup process of &apos;{0}&apos; failed!.
         /// </summary>
         public static string DialogBackupFailedFormatContent {

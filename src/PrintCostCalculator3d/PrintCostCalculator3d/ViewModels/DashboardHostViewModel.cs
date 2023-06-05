@@ -2149,7 +2149,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
-                    var filename = openFileDialog.FileName;
+                    string filename = openFileDialog.FileName;
                     var res = await ReadFileInformation(filename);
                     if (res)
                     {
@@ -3892,20 +3892,18 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         else
                         {
-
                             List<List<string>> filesList = CollectionHelper.Split(
                                 new List<string>() { filePath }
                                 , 4).ToList();
-                            Progress<int> overallProg = new(percent => OnProgressUpdateAction(percent));
-
+                            Progress<int> overallProg = new(OnProgressUpdateAction);
                             await ParseGcodeFiles(filesList, overallProg);
-
                         }
                         break;
                     case ".stl":
                         Stl Stl = CreateStlModel(filePath);
                         if (Stl != null)
                         {
+                            Stl.Volume = StlFileHelper.CalculateVolume(filePath);
                             StlFiles.Add(Stl);
                             StlFile = Stl;
                         }
@@ -3914,10 +3912,10 @@ namespace PrintCostCalculator3d.ViewModels
                         Calculation3d calc = Calculator3dExporter.DecryptAndDeserialize(filePath);
                         if (calc != null)
                         {
-                            Calculation3d item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                            Calculation3d item = Calculations?.FirstOrDefault(c => c.Id == calc.Id);
                             if (item == null)
                             {
-                                Calculations.Add(calc);
+                                Calculations?.Add(calc);
                             }
                             else
                             {

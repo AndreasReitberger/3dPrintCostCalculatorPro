@@ -313,7 +313,25 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             StlFile = SharedCalculatorInstance.StlFile;
             StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+        }
+        public DashboardStlViewerViewModel(IDialogCoordinator dialog, DashboardTabContentType TabName, Stl stlFile)
+        {
+            TabContentType = TabName;
+
+            _dialogCoordinator = dialog;
+            RegisterMessages();
+
+            IsLicenseValid = LicenseManager.LicensesIsValid;
+            LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+
+            SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged;
+            SharedCalculatorInstance.OnSelectedStlChanged += SharedCalculatorInstance_OnSelectedStlChanged;
+
+            StlFile = SharedCalculatorInstance.StlFile = stlFile;
+            StlFiles.CollectionChanged += StlFiles_CollectionChanged;
+
+            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void RegisterMessages()

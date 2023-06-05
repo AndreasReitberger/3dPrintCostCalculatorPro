@@ -35,101 +35,219 @@
             <ColumnDefinition Width="180"/>
         </Grid.ColumnDefinitions>
 
-        <ScrollViewer
+        <TabControl 
+            Style="{StaticResource DefaultTabControl}"
+            Grid.ColumnSpan="2"
+            >
+            <TabItem
+                Header="{x:Static localization:Strings.GCode}"
+                >
+                <ScrollViewer
             HorizontalScrollBarVisibility="Disabled"
             >
-            <DockPanel>
-                <!-- Gcodes -->
-                <GroupBox
+                    <DockPanel>
+                        <!-- Gcodes -->
+                        <GroupBox
                     Margin="20"
                     Style="{StaticResource WithoutHeaderGroupBox}"
                     >
-                    <StackPanel>
-                        <TextBlock
+                            <StackPanel>
+                                <TextBlock
                             Text="{x:Static localization:Strings.LabelSelectFilesFromList}" 
                             TextWrapping="WrapWithOverflow" 
                             Style="{StaticResource AccentTextBlock}"
                             />
-                        <CustomControls:MultiSelectListBox
+                                <CustomControls:MultiSelectListBox
                             x:Name="lbFiles"
                             Margin="4"
                             ItemsSource="{Binding Gcodes}" 
                             SelectedItemsList="{Binding SelectedGcodeFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                             SelectionMode="Multiple"
                             >
-                            <CustomControls:MultiSelectListBox.ItemTemplate>
-                                <DataTemplate>
-                                    <DockPanel>
-                                        <TextBlock
-                                            Text="{Binding FileName}"
-                                            Margin="5"
-                                            VerticalAlignment="Center"
-                                            HorizontalAlignment="Left"
-                                            >
-                                            <TextBlock.Style>
-                                                <Style TargetType="{x:Type TextBlock}">
-                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                    <Setter Property="Margin" Value="0,0,10,0" />
-                                                    <Setter Property="VerticalAlignment" Value="Center" />
-                                                    <Setter Property="FontSize" Value="14" />
-                                                    <Setter Property="FontWeight" Value="Bold" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
-                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
-                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </DockPanel>
-                                </DataTemplate>
-                            </CustomControls:MultiSelectListBox.ItemTemplate>
-                            <CustomControls:MultiSelectListBox.ItemContainerStyle>
-                                <Style TargetType="{x:Type ListBoxItem}">
-                                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                    <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                <Border Background="Transparent" BorderThickness="0">
-                                                    <Grid MinHeight="30">
-                                                        <!--
+                                    <CustomControls:MultiSelectListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <TextBlock
+                                                    Text="{Binding FileName}"
+                                                    Margin="5"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left"
+                                                    >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Setter Property="Margin" Value="0,0,10,0" />
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="FontSize" Value="14" />
+                                                            <Setter Property="FontWeight" Value="Bold" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                </DataTrigger>
+                                                                <!---->
+                                                                <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                </DataTrigger>
+                                                                
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemTemplate>
+                                    <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListBoxItem}">
+                                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                        <Border Background="Transparent" BorderThickness="0">
+                                                            <Grid MinHeight="30">
+                                                                <!--
                                                             <ContentPresenter />
                                                             -->
-                                                        <DockPanel>
-                                                            <CheckBox Margin="5,2" IsEnabled="False"
-                                                                    IsChecked="{TemplateBinding IsSelected}">
-                                                            </CheckBox>
+                                                                <DockPanel>
+                                                                    <!-- IsChecked="{TemplateBinding IsSelected}" -->
+                                                                    <CheckBox
+                                                                        Margin="5,2"
+                                                                        IsEnabled="False"
+                                                                        IsChecked="{TemplateBinding IsSelected}"
+                                                                        >
+                                                                    </CheckBox>
+                                                                    <ContentPresenter />
+                                                                </DockPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                                    <CustomControls:MultiSelectListBox.Template>
+                                        <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                            <Border>
+                                                <ItemsPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </CustomControls:MultiSelectListBox.Template>
+                                    <CustomControls:MultiSelectListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemsPanel>
+                                </CustomControls:MultiSelectListBox>
+                            </StackPanel>
+                        </GroupBox>
+                    </DockPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem
+                Header="{x:Static localization:Strings.Stl}"
+                >
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    >
+                    <DockPanel>
+                        <!-- Gcodes -->
+                        <GroupBox
+                            Margin="20"
+                            Style="{StaticResource WithoutHeaderGroupBox}"
+                            >
+                            <StackPanel>
+                                <TextBlock
+                                    Text="{x:Static localization:Strings.LabelSelectFilesFromList}" 
+                                    TextWrapping="WrapWithOverflow" 
+                                    Style="{StaticResource AccentTextBlock}"
+                                    />
+                                <CustomControls:MultiSelectListBox
+                                    x:Name="lbStlFiles"
+                                    Margin="4"
+                                    ItemsSource="{Binding StlFiles}" 
+                                    SelectedItemsList="{Binding SelectedStleFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectionMode="Multiple"
+                                    >
+                                    <CustomControls:MultiSelectListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <TextBlock
+                                                    Text="{Binding FileName}"
+                                                    Margin="5"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left"
+                                                    >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Setter Property="Margin" Value="0,0,10,0" />
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="FontSize" Value="14" />
+                                                            <Setter Property="FontWeight" Value="Bold" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemTemplate>
+                                    <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListBoxItem}">
+                                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                        <Border Background="Transparent" BorderThickness="0">
+                                                            <Grid MinHeight="30">
+                                                                <!--
                                                             <ContentPresenter />
-                                                        </DockPanel>
-                                                    </Grid>
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </CustomControls:MultiSelectListBox.ItemContainerStyle>
-                            <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                            <CustomControls:MultiSelectListBox.Template>
-                                <ControlTemplate TargetType="{x:Type ItemsControl}">
-                                    <Border>
-                                        <ItemsPresenter />
-                                    </Border>
-                                </ControlTemplate>
-                            </CustomControls:MultiSelectListBox.Template>
-                            <CustomControls:MultiSelectListBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel />
-                                </ItemsPanelTemplate>
-                            </CustomControls:MultiSelectListBox.ItemsPanel>
-                        </CustomControls:MultiSelectListBox>
-                    </StackPanel>
-                </GroupBox>
-            </DockPanel>
-        </ScrollViewer>
+                                                            -->
+                                                                <DockPanel>
+                                                                    <!-- IsChecked="{TemplateBinding IsSelected}" -->
+                                                                    <CheckBox
+                                                                        Margin="5,2"
+                                                                        IsEnabled="False"
+                                                                        IsChecked="{TemplateBinding IsSelected}"
+                                                                        >
+                                                                    </CheckBox>
+                                                                    <ContentPresenter />
+                                                                </DockPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                                    <CustomControls:MultiSelectListBox.Template>
+                                        <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                            <Border>
+                                                <ItemsPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </CustomControls:MultiSelectListBox.Template>
+                                    <CustomControls:MultiSelectListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemsPanel>
+                                </CustomControls:MultiSelectListBox>
+                            </StackPanel>
+                        </GroupBox>
+                    </DockPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
         
         <!-- Confirm Button -->
         <Button
@@ -161,7 +279,10 @@
                         Grid.Column="1" 
                         TextAlignment="Center"
                         Margin="10,5"
+                        Style="{StaticResource DefaultTextBlock}"
+                        Text="{x:Static localization:Strings.UseSelection}"
                         >
+                        <!--
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
                                 <Setter Property="Text" Value="{x:Static localization:Strings.UseSelection}"/>
@@ -174,6 +295,7 @@
                                 </Style.Triggers>
                             </Style>
                         </TextBlock.Style>
+                        -->
                     </TextBlock>
                 </Grid>
             </Button.Content>
@@ -184,6 +306,7 @@
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
                                 <Condition Binding="{Binding ElementName=lbFiles, Path=SelectedItem}" Value="{x:Null}" />
+                                <Condition Binding="{Binding ElementName=lbStlFiles, Path=SelectedItem}" Value="{x:Null}" />
                             </MultiDataTrigger.Conditions>
                             <Setter Property="IsEnabled" Value="False" />
                         </MultiDataTrigger>
@@ -201,14 +324,6 @@
             Command="{Binding CancelCommand}"
             Grid.Column="1"
             Grid.Row="1"
-            />
-        <TextBlock
-            Grid.Column="1"
-            HorizontalAlignment="Center"
-            Margin="5,15,5,5"
-            TextWrapping="Wrap" 
-            Text="{x:Static localization:Strings.MarkedFiledsMandatory}"
-            VerticalAlignment="Top"
             />
     </Grid>
 </UserControl>
