@@ -1,13 +1,13 @@
 ﻿using AndreasReitberger.Models;
-using Dragablz;
 using CommunityToolkit.Mvvm.Messaging;
+using Dragablz;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Highlighting;
 using ICSharpCode.AvalonEdit.Utils;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
+using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Models.SyntaxHighlighting;
@@ -15,8 +15,8 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Templates;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.Views.Dashboard;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -28,8 +28,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Xml;
-using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Views.Dashboard;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {

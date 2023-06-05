@@ -5573,4 +5573,16 @@
     <value>Slicer-Konfig aus Liste auswählen</value>
     <comment>v1.4.0</comment>
   </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Bitte füge die Druckzeit für die Datei `{0}` in Industriestunden hinzu.</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Druckzeit hinzufügen</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Wähle Gcode oder Stl-Dateien aus der Liste</value>
+    <comment>v1.4.0</comment>
+  </data>
 </root>
