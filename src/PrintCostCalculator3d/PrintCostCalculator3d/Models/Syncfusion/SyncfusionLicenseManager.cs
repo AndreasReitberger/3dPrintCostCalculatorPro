@@ -7,7 +7,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         #region Properties
         public static string LicenseKey()
         {
-#if NET7_0_OR_GREATER
+#if NET6_0_OR_GREATER
             var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
             return lic.SyncfusionApiKey;
 #else

@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-	<TargetFramework>net6.0-windows10.0.17763.0</TargetFramework>
-    <!--<TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>-->
+	<!--<TargetFramework>net6.0-windows10.0.17763.0</TargetFramework>-->
+    <TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>
 	<RuntimeIdentifier>win10-x64</RuntimeIdentifier>
 	<PlatformTarget>x64</PlatformTarget>
 	<SelfContained>false</SelfContained>
@@ -41,7 +41,7 @@
 	<!-- Hidden files are not supported by Compress-Archive (Portable, Archive) and InnoSetup (Installer)
 	<BeautyHiddens>*.deps.json;*.runtimeconfig.json;*.dll.config</BeautyHiddens>
 	-->
-	<DisableBeauty>False</DisableBeauty>
+	<DisableBeauty>True</DisableBeauty>
 	<BeautyOnPublishOnly>False</BeautyOnPublishOnly>
 	<BeautyEnableDebugging>False</BeautyEnableDebugging>
 	<BeautyUsePatch>False</BeautyUsePatch>

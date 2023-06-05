@@ -1,17 +1,13 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using HelixToolkit.Wpf.SharpDX.Utilities;
-using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
-using PrintCostCalculator3d.Models.nUpdate;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
@@ -20,14 +16,12 @@ using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dialogs;
 using PrintCostCalculator3d.Views.Printing3d;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Security.Policy;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
@@ -632,7 +626,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string licenseFilePath = LicenseManager.GetLicensesFilePath();
                     if (File.Exists(licenseFilePath))
                     {
-#if !NET7_0_OR_GREATER
+#if !NET6_0_OR_GREATER
                         LicenseManager.Load(SecureStringHelper.ConvertToSecureString(":-CjWu6g8smE ^< h@"));
                         if (LicenseManager.Licenses.Count > 0)
                         {
@@ -911,7 +905,7 @@ namespace PrintCostCalculator3d.ViewModels
                     info.LastLicenseCheck = DateTime.Now;
                     return info;
                 }
-#if NET7_0_OR_GREATER && DEBUG
+#if NET6_0_OR_GREATER && DEBUG
                 else
                 {
                     info = new()
@@ -996,19 +990,11 @@ namespace PrintCostCalculator3d.ViewModels
             logger.Info(Strings.EventCheckForUpdates);
             if (UseNewUpdateManager)
             {
-                var nUpdater = NUpdateManager.Instance;
-                nUpdater.IncludeAlphaVersions = IncludeAlphaVersions;
-                nUpdater.IncludeBetaVersions = IncludeBetaVersions;
-
-                nUpdater.UpdateAvailable += Updater_UpdateAvailable;
-                nUpdater.Error += Updater_Error;
-                await nUpdater.SearchForUpdatesAsync();
-                //var nUpdater = new nUpdateManager();
-                //nUpdater.ShowUpdateUi();
+                throw new NotSupportedException("This is not supported yet!");
             }
             else
             {
-                var updater = new Updater();
+                Updater updater = new();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
                 updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.Error += Updater_Error;
@@ -1036,11 +1022,6 @@ namespace PrintCostCalculator3d.ViewModels
                 UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
                 IsUpdateAvailable = true;
             });
-            if (UseNewUpdateManager && false)
-            {
-                NUpdateManager manager = NUpdateManager.Instance;
-                manager.ShowUpdateUi();
-            }
             logger.InfoFormat(Strings.EventUpdateAvailableToVersionFormated, e.Version);
         }
 
@@ -1411,8 +1392,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (UseNewUpdateManager)
                 {
-                    NUpdateManager nUpdater = NUpdateManager.Instance;
-                    nUpdater.ShowUpdateUi();
+                    throw new NotSupportedException("This is not supported yet!");
                 }
                 else
                 {
