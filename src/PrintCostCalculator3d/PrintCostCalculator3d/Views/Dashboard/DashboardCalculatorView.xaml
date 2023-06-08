@@ -15,7 +15,8 @@
     xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
     xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-             
+    xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+    
     dialogs:DialogParticipation.Register="{Binding}"
     mc:Ignorable="d" 
     d:DesignHeight="450" d:DesignWidth="800"
@@ -267,7 +268,34 @@
                                     </Button.Content>
                                 </Button>
 
-                                <!-- Add manual file information -->
+                                <!-- Input / Select files -->
+                                <mah:DropDownButton 
+                                    DockPanel.Dock="Right"
+                                    Height="38"
+                                    Content="{x:Static localization:Strings.FileAction}"
+                                    Style="{StaticResource DefaultDropdownButton}"
+                                    ItemsSource="{Binding FileActions, Mode=OneWay}"
+                                    >
+                                    <mah:DropDownButton.ItemContainerStyle>
+                                        <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="{x:Type MenuItem}">
+                                            <Setter Property="Command" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:DropDownButton}}, Path=DataContext.FileInfoDropDownCommand}" />
+                                            <Setter Property="CommandParameter" Value="{Binding .}" />
+                                        </Style>
+                                    </mah:DropDownButton.ItemContainerStyle>
+                                    <mah:DropDownButton.Icon>
+                                        <iconPacks:PackIconMaterial Margin="6" Kind="FilePlusOutline" />
+                                    </mah:DropDownButton.Icon>
+                                </mah:DropDownButton>
+                                <!--
+                                <syncfusion:DropDownButtonAdv
+                                    DockPanel.Dock="Right"
+                                    SmallIcon="{iconPacks:MaterialImage FilePlusOutline}"
+                                    Style="{StaticResource DefaultDropdownButton}"
+                                    >
+                                </syncfusion:DropDownButtonAdv>
+                                -->
+
+                                <!-- Add manual file information
                                 <Button 
                                     Margin="5" 
                                     VerticalAlignment="Top"
@@ -286,9 +314,9 @@
                                                 />
                                         </Rectangle.OpacityMask>
                                     </Rectangle>
-                                </Button>
+                                </Button> -->
                                 
-                                <!-- Select from list -->
+                                <!-- Select from list 
                                 <Button 
                                     Margin="5" 
                                     VerticalAlignment="Top"
@@ -307,7 +335,7 @@
                                                 />
                                         </Rectangle.OpacityMask>
                                     </Rectangle>
-                                </Button>
+                                </Button>-->
 
                                 <!-- Collapse / Expand button -->
                                 <DockPanel DockPanel.Dock="Top" >
@@ -406,12 +434,14 @@
                                                 >
                                                 <DataGridComboBoxColumn.ElementStyle>
                                                     <Style TargetType="{x:Type ComboBox}">
-                                                        <Setter Property="ItemsSource" Value="{Binding Units}" />
+                                                        <Setter Property="ItemsSource" Value="{Binding DataContext.Units, RelativeSource={RelativeSource FindAncestor, 
+                                                                    AncestorLevel=1, AncestorType={x:Type UserControl}}}" />
                                                     </Style>
                                                 </DataGridComboBoxColumn.ElementStyle>
                                                 <DataGridComboBoxColumn.EditingElementStyle>
                                                     <Style TargetType="{x:Type ComboBox}">
-                                                        <Setter Property="ItemsSource" Value="{Binding Units}" />
+                                                        <Setter Property="ItemsSource" Value="{Binding DataContext.Units, RelativeSource={RelativeSource FindAncestor, 
+                                                                    AncestorLevel=1, AncestorType={x:Type UserControl}}}" />
                                                     </Style>
                                                 </DataGridComboBoxColumn.EditingElementStyle>
                                             </DataGridComboBoxColumn>
