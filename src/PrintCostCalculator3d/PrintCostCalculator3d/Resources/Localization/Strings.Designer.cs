@@ -1249,6 +1249,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bulk file input.
+        /// </summary>
+        public static string BulkFileInput {
+            get {
+                return ResourceManager.GetString("BulkFileInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Burkina Faso.
         /// </summary>
         public static string BurkinaFaso {

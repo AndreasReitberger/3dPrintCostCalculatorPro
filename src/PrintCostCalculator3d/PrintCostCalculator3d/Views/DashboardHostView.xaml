@@ -996,7 +996,7 @@
                                                     <MenuItem
                                                         Header="{x:Static localization:Strings.Delete}"
                                                         Command="{Binding DeletePrinterCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItem}">
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItem}">
                                                         <MenuItem.Icon>
                                                             <Rectangle
                                                                 Style="{StaticResource ContextMenuButtonIconRectangle}"
@@ -1019,7 +1019,7 @@
                                                     <MenuItem
                                                         Header="{x:Static localization:Strings.DeleteSelected}"
                                                         Command="{Binding DeletePrintersCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItems}"
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItems}"
                                                         >
                                                         <MenuItem.Icon>
                                                             <Rectangle
@@ -1037,7 +1037,7 @@
                                                     <MenuItem
                                                         Header="Upload .gcode(s)"
                                                         Command="{Binding UploadGcodeFilesCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItem}"
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItem}"
                                                         >
                                                         <MenuItem.Icon>
                                                             <Rectangle
@@ -1321,7 +1321,7 @@
                                                     <MenuItem
                                                         Header="{x:Static localization:Strings.Delete}"
                                                         Command="{Binding DeletePrinterCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItem}">
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItem}">
                                                         <MenuItem.Icon>
                                                             <Rectangle
                                                                 Style="{StaticResource ContextMenuButtonIconRectangle}"
@@ -1344,7 +1344,7 @@
                                                     <MenuItem
                                                         Header="{x:Static localization:Strings.DeleteSelected}"
                                                         Command="{Binding DeletePrintersCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItems}"
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItems}"
                                                         >
                                                         <MenuItem.Icon>
                                                             <Rectangle
@@ -1362,7 +1362,7 @@
                                                     <MenuItem
                                                         Header="Upload .gcode(s)"
                                                         Command="{Binding UploadGcodeFilesCommand}" 
-                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=SelectedItem}"
+                                                        CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type CustomControls:MultiSelectListBox}}, Path=SelectedItem}"
                                                         >
                                                         <MenuItem.Icon>
                                                             <Rectangle

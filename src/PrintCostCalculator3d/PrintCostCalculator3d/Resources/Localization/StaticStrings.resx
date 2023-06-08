@@ -186,4 +186,7 @@
   <data name="FilterPdfFile" xml:space="preserve">
     <value>Pdf (*.pdf)|*.pdf</value>
   </data>
+  <data name="FilterCsvFile" xml:space="preserve">
+    <value>csv (*.csv)|*.csv</value>
+  </data>
 </root>

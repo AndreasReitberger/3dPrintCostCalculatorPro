@@ -5585,4 +5585,8 @@
     <value>Wähle Gcode oder Stl-Dateien aus der Liste</value>
     <comment>v1.4.0</comment>
   </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Massendateneingabe</value>
+    <comment>v1.4.0</comment>
+  </data>
 </root>

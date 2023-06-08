@@ -1,12 +1,15 @@
 ﻿using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -123,6 +126,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
+
+        public ICommand OpenCsvFileCommand => new RelayCommand(p => OpenCsvFileAction());
+
+        void OpenCsvFileAction()
+        {
+            try
+            {
+                string filePath = FileManager.BrowseFile(StaticStrings.FilterCsvFile);
+                List<File3d> files = FileHelper.CsvToFiles(filePath);
+                files?.ForEach(file => Files?.Add(file));
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
         #endregion
     }
 }

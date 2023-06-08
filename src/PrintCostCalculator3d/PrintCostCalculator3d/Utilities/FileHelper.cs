@@ -1,4 +1,9 @@
-﻿using System.IO;
+﻿using CsvHelper;
+using CsvHelper.Configuration;
+using PrintCostCalculator3d.Models.Files;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 
 namespace PrintCostCalculator3d.Utilities
 {
@@ -22,6 +27,26 @@ namespace PrintCostCalculator3d.Utilities
             {
                 File.Copy(newPath, newPath.Replace(sourcePath, targetPath), true);
             }
+        }
+
+        public static List<File3d> CsvToFiles(string fileName)
+        {
+            List<File3d> files = new();
+            CsvConfiguration config = new(CultureInfo.InvariantCulture)
+            {
+                NewLine = Environment.NewLine,
+                Delimiter =";",
+                
+            };
+            using (var reader = new StreamReader(fileName))
+            using (var csv = new CsvReader(reader, config))
+            {
+                csv.Context.RegisterClassMap<File3dCsvMapper>();
+                IEnumerable<File3d> records = csv.GetRecords<File3d>();
+                files = new(records);
+            }
+
+            return files;
         }
     }
 }

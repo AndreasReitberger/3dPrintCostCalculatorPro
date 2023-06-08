@@ -645,6 +645,10 @@
     <value>Bulgaria</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Bulk file input</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="BurkinaFaso" xml:space="preserve">
     <value>Burkina Faso</value>
     <comment>0.0.0_Country</comment>

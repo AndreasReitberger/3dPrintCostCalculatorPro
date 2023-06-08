@@ -22,7 +22,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -47,6 +46,26 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Properties
+
+        #region FileActions
+
+        List<string> fileActions = new()
+        {
+            Strings.SelectFromList,
+            Strings.ManualPrintJobInformation,
+            Strings.BulkFileInput,
+        };
+        public List<string> FileActions
+        {
+            get => fileActions;
+            set
+            {
+                if (fileActions == value) return;
+                fileActions = value;
+                OnPropertyChanged();
+            }
+        }
+        #endregion
 
         #region ModulState
         public DashboardTabContentType TabContentType { get; set; }
@@ -4924,6 +4943,74 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 );
 
                 _dialog.Content = new NewManualPrintJobInfoDialog()
+                {
+                    DataContext = newViewModel
+                };
+
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogExceptionHeadline,
+                        string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                        );
+            }
+        }
+
+        public ICommand FileInfoDropDownCommand => new RelayCommand(async (p) => await FileInfoDropDownAction(p));
+        async Task FileInfoDropDownAction(object parameter)
+        {
+            try
+            {
+                if(parameter is string target)
+                {
+                    if(target == Strings.BulkFileInput)
+                    {
+                        await AddBulkPrintInformationAction();
+                    }
+                    else if (target == Strings.ManualPrintJobInformation)
+                    {
+                        await AddPrintInformationManuallyAction();
+                    }
+                    else if (target == Strings.SelectFromList)
+                    {
+                        await SelectGcodeFromListAction();
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogExceptionHeadline,
+                        string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                        );
+            }
+        }
+
+        public ICommand AddBulkPrintInformationCommand => new RelayCommand(async (p) => await AddBulkPrintInformationAction());
+        async Task AddBulkPrintInformationAction()
+        {
+            try
+            {
+                CustomDialog _dialog = new() { Title = Strings.BulkFileInput };
+                BulkFileInfoInputDialogViewModel newViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    foreach(File3d file in instance.Files)
+                    {
+                        Files.Add(file);
+                    }
+                }, instance =>
+                {
+                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                }
+                , _dialogCoordinator
+                );
+
+                _dialog.Content = new BulkFileInfoInputDialogView()
                 {
                     DataContext = newViewModel
                 };
