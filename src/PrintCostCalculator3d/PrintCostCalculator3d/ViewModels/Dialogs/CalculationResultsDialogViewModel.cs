@@ -675,7 +675,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-        
+
         bool _showMarginOnCustomerExports = false;
         public bool ShowMarginOnCustomerExports
         {

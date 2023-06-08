@@ -87,7 +87,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         ObservableCollection<Stl> stlFiles = new();
         public ObservableCollection<Stl> StlFiles
-        { 
+        {
             get => stlFiles;
             set
             {

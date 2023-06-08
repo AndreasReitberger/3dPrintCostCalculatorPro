@@ -52,7 +52,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             PdfTrueTypeFont fontUniBodyUnderlined = new(new Font(robotoFont, 8, FontStyle.Underline), true);
             PdfTrueTypeFont fontUniBodyBold = new(new Font(robotoFont, 8, FontStyle.Bold), true);
             PdfTrueTypeFont fontUniTableContent = new(new Font(robotoFont, 8), true);
-            
+
             PdfFont fontBody = fontUniBody; //new PdfStandardFont(PdfFontFamily.Helvetica, 12);
             PdfFont fontBodyBold = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 14, PdfFontStyle.Bold);
             PdfFont fontTableHeader = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);

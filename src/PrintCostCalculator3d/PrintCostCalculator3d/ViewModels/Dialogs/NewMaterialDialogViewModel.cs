@@ -862,13 +862,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     MaterialTypeViews.Refresh();
                     ICollectionView view = CollectionViewSource.GetDefaultView(MaterialTypeViews);
                     IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                
+
                     view.Filter = o =>
                     {
                         Material3dType type = o as Material3dType;
                         return type.Family == materialKind;
                     };
-                
+
                     List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
                     if (filteredItems.Count > 0)
                     {
@@ -877,8 +877,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         if (typeFound == null)
                         //if(!filteredItems.Contains(TypeOfMaterial))
                         {
-                           TypeOfMaterial = filteredItems.FirstOrDefault();
-                           //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = filteredItems.FirstOrDefault());
+                            TypeOfMaterial = filteredItems.FirstOrDefault();
+                            //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = filteredItems.FirstOrDefault());
                         }
                     }
                     else
