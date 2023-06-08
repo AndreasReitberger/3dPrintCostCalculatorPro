@@ -1,5 +1,4 @@
-﻿//using nUpdate;
-using System.Reflection;
+﻿using System.Reflection;
 
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andreas Reitberger Kleinunternehmen")]
@@ -7,6 +6,5 @@ using System.Reflection;
 [assembly: AssemblyTrademark("Andreas Reitberger")]
 [assembly: AssemblyCulture("")]
 
-//[assembly: nUpdateVersion("1.4.0.0")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyFileVersion("1.4.1.0")]
