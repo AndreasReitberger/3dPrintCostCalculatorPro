@@ -3089,7 +3089,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }
                 await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(newProfile);
-                await LoadCalculationProfilesAction();             
+                await LoadCalculationProfilesAction();
                 await DispatchManager.UpdateUIThreadSaveAsync(() => CalculationProfile = CalculationProfiles?.FirstOrDefault(profile => profile?.Id == newProfile?.Id));
             }
             catch (Exception exc)
@@ -3123,7 +3123,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         );
                     if (delete == MessageDialogResult.Affirmative)
                     {
-                       await DatabaseHandler.Instance.DeleteCalculationProfileAsync(profile);
+                        await DatabaseHandler.Instance.DeleteCalculationProfileAsync(profile);
                     }
                     else
                     {
@@ -4964,9 +4964,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if(parameter is string target)
+                if (parameter is string target)
                 {
-                    if(target == Strings.BulkFileInput)
+                    if (target == Strings.BulkFileInput)
                     {
                         await AddBulkPrintInformationAction();
                     }
@@ -4999,7 +4999,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 BulkFileInfoInputDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    foreach(File3d file in instance.Files)
+                    foreach (File3d file in instance.Files)
                     {
                         Files.Add(file);
                     }

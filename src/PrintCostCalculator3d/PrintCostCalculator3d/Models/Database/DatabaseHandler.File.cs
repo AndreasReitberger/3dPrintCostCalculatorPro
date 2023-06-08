@@ -16,11 +16,11 @@ namespace PrintCostCalculator3d.Models.Database
 
         #region File paths
         static string GetIsPortableFilePath(DatabaseKind kind) => Path.Combine(SettingsManager.GetApplicationLocation(), GetIsPortableFileName(kind));
-        
+
         public static string GetDatabaseFilePath(DatabaseKind kind) => Path.Combine(GetDatabaseLocation(kind), GetDatabaseFileName(kind));
-        
+
         public static string GetCustomSettingsLocation() => Properties.Settings.Default.Database_CustomDatabaseLocation;
-        
+
         #endregion
 
         #region Database File Storage
@@ -84,9 +84,9 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         public static bool GetIsPortable(DatabaseKind kind) => File.Exists(GetIsPortableFilePath(kind));
-        
+
         public static string GetDatabaseLocation(DatabaseKind kind) => GetIsPortable(kind) ? GetPortableSettingsLocation() : GetDatabaseLocationNotPortable();
-        
+
         public static string GetDatabaseLocationNotPortable()
         {
             var settingsLocation = GetCustomSettingsLocation();
@@ -123,7 +123,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 // Try to delete the file
                 try { File.Delete(file); }
-                catch(Exception)
+                catch (Exception)
                 { continue; }
             }
 
@@ -153,7 +153,7 @@ namespace PrintCostCalculator3d.Models.Database
                 MoveDatabase(GetPortableSettingsLocation(), GetDatabaseLocationNotPortable(), overwrite);
 
                 // Remove the indicator after moving the files...
-                try { File.Delete(GetIsPortableFilePath(kind)); } catch (Exception) {  }             
+                try { File.Delete(GetIsPortableFilePath(kind)); } catch (Exception) { }
             }
         }
 

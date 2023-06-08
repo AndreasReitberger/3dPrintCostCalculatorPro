@@ -35,8 +35,8 @@ namespace PrintCostCalculator3d.Utilities
             CsvConfiguration config = new(CultureInfo.InvariantCulture)
             {
                 NewLine = Environment.NewLine,
-                Delimiter =";",
-                
+                Delimiter = ";",
+
             };
             using (var reader = new StreamReader(fileName))
             using (var csv = new CsvReader(reader, config))

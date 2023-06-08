@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         PrinterConfigs = new ObservableCollection<Printer3dSlicerConfig>(configs) ?? new();
-                        if(PrinterConfig == null)
+                        if (PrinterConfig == null)
                         {
                             PrinterConfig = PrinterConfigs.FirstOrDefault();
                         }
@@ -224,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public ICommand DeleteCommand => new RelayCommand(async(p) =>  await DeleteAction(p));
+        public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction(p));
 
         async Task DeleteAction(object parameter)
         {
@@ -252,7 +252,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddCommand => new RelayCommand(async(p) => await AddAction(), p => AddCommand_CanExecute());
+        public ICommand AddCommand => new RelayCommand(async (p) => await AddAction(), p => AddCommand_CanExecute());
         bool AddCommand_CanExecute()
         {
             bool execute =
@@ -279,7 +279,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(printerConfig);
                 logger.Info(string.Format(Strings.EventAddedItemFormated, printerConfig?.PrinterName));
-                
+
                 // Refresh list
                 await Task.Run(LoadSlicerConfigsAction);
                 await Task.Delay(50);
@@ -291,7 +291,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ReplaceCommand => new RelayCommand(async(p) => await ReplaceAction(p), p => ReplaceCommand_CanExecute());
+        public ICommand ReplaceCommand => new RelayCommand(async (p) => await ReplaceAction(p), p => ReplaceCommand_CanExecute());
         bool ReplaceCommand_CanExecute()
         {
             bool execute =
@@ -318,7 +318,7 @@ namespace PrintCostCalculator3d.ViewModels
                     selectedConfig.AMax_eRetract = AMax_eRetract;
 
                     await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(selectedConfig);
-               
+
                     // Refresh list
                     await Task.Run(LoadSlicerConfigsAction);
                     await Task.Delay(50);

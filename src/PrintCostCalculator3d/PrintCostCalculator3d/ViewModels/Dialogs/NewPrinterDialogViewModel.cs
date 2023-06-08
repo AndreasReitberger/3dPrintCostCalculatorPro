@@ -522,7 +522,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         SlicerConfig = instance.SelectedConfig;
-                        if(SlicerConfig != null)
+                        if (SlicerConfig != null)
                         {
                             PrintDurationCorrection = SlicerConfig.PrintDurationCorrection;
                             AMax_z = SlicerConfig.AMax_z;

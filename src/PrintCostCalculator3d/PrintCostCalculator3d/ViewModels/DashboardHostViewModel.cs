@@ -3437,7 +3437,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 //string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
                 //CultureInfo currentCulture = CultureInfo.CurrentCulture; //new CultureInfo(currencyCulture);
-                
+
                 string filePath = string.Empty;
                 string fileName = currentCalculation?.Name;
                 if (currentCalculation.Customer != null)

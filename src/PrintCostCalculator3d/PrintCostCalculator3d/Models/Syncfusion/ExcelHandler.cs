@@ -332,7 +332,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                 worksheet.Range[$"A{currentRow}:P{currentRow}"].RowHeight = 25;
                                 worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Font.Bold = true;
                             }
-                            currentRow++;                  
+                            currentRow++;
                         }
                     }
                 }
