@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
+using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;

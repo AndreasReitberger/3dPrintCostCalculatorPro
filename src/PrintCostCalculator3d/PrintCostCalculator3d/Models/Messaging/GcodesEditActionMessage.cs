@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Parser.Gcode;
 using System.Collections.Generic;
 
 namespace PrintCostCalculator3d.Models.Messaging

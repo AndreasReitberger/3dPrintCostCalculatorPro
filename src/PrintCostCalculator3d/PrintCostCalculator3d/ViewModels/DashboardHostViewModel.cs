@@ -1,8 +1,8 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Repetier;
-using AndreasReitberger.Models;
+using AndreasReitberger.Parser.Gcode;
+using AndreasReitberger.Parser.Gcode.Slicer;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;

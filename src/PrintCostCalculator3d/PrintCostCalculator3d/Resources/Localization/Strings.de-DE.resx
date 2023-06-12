@@ -4973,10 +4973,6 @@
     <value>LexOffice</value>
     <comment>v1.2.10</comment>
   </data>
-  <data name="ListView1" xml:space="preserve">
-    <value>Listenansicht</value>
-    <comment>v1.2.10</comment>
-  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
     <comment>v1.2.10</comment>

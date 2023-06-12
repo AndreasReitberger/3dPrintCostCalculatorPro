@@ -1602,7 +1602,7 @@
                                                             <DockPanel>
                                                                 <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
                                                                     <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BoxingGlove}" />
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=BottleTonicOutline}" />
                                                                     </Rectangle.OpacityMask>
                                                                 </Rectangle>
                                                                 <Label Content="{x:Static localization:Strings.LabelUsedIsopropanol}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>

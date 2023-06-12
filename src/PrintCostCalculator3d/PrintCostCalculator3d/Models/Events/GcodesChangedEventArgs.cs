@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Models;
-using System;
+﻿using AndreasReitberger.Parser.Gcode;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
