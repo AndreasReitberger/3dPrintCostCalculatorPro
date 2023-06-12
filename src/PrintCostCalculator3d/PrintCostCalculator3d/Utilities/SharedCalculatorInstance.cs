@@ -1,5 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Models;
+using AndreasReitberger.Parser.Gcode;
 using log4net;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Events;

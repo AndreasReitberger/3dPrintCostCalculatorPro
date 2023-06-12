@@ -1,11 +1,9 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Parser.Gcode;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Highlighting;
 using ICSharpCode.AvalonEdit.Utils;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.SyntaxHighlighting;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
