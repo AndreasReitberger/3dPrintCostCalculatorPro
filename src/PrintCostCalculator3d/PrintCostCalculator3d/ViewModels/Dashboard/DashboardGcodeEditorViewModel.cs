@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Models;
+using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using ICSharpCode.AvalonEdit.Document;

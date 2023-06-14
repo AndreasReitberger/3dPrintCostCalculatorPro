@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.Models;
+using AndreasReitberger.Parser.Gcode;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
