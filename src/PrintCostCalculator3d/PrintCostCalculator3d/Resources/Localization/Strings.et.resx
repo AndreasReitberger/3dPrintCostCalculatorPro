@@ -1,0 +1,4338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Accent" xml:space="preserve">
+    <value>Aksent</value>
+  </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Ligipääsu token</value>
+  </data>
+  <data name="AccumulatedOffers" xml:space="preserve">
+    <value>Kumuleeritud pakkumised</value>
+  </data>
+  <data name="AccumulatedOffersInfo" xml:space="preserve">
+    <value>Kumuleeritud pakkumised summeeritakse kokku. Nii et saate koostada ühe pakkumise mitmest arvutusest.</value>
+  </data>
+  <data name="AccumulatedPriceLabel" xml:space="preserve">
+    <value>Kumuleeritud hind:</value>
+  </data>
+  <data name="AccumulatedPrintTimeLabel" xml:space="preserve">
+    <value>Akumuleeritud kestus:</value>
+  </data>
+  <data name="ActivateLicense" xml:space="preserve">
+    <value>Aktiveeri litsents</value>
+  </data>
+  <data name="ActivateLoggingForOctoPrint" xml:space="preserve">
+    <value>OctoPrindi ühenduse logimise aktiveerimine</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiivne</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Lisa</value>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Lisa ligipääsu token</value>
+  </data>
+  <data name="AddAddress" xml:space="preserve">
+    <value>Lisa aadress</value>
+  </data>
+  <data name="AddAndSaveSliceCommandToList" xml:space="preserve">
+    <value>Lisage slicer käsk loetellu ja salvestage</value>
+  </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Lisa täiend</value>
+  </data>
+  <data name="AddAttributionLineToExportedFile" xml:space="preserve">
+    <value>Lisa omaduste rida eksporditud PDF'le</value>
+  </data>
+  <data name="AddCategory" xml:space="preserve">
+    <value>Lisa kategooria</value>
+  </data>
+  <data name="AddChart" xml:space="preserve">
+    <value>Lisa diagrammile</value>
+  </data>
+  <data name="AddCompanyEmailAddressToExport" xml:space="preserve">
+    <value>Lisa ettevõtte email?</value>
+  </data>
+  <data name="AddCompanyFaxNumberToExport" xml:space="preserve">
+    <value>Lisa ettevõtte faxi number?</value>
+  </data>
+  <data name="AddCompanyInfoToExport" xml:space="preserve">
+    <value>Lisa ettevõtte info?</value>
+  </data>
+  <data name="AddCompanyLogoToExport" xml:space="preserve">
+    <value>Lisa ettevõtte logo?</value>
+  </data>
+  <data name="AddCompanyPhoneNumberToExport" xml:space="preserve">
+    <value>Lisa ettevõtte tel. number?</value>
+  </data>
+  <data name="AddCompanyVatIdToExport" xml:space="preserve">
+    <value>Lisa ettevõtte KMKR?</value>
+  </data>
+  <data name="AddCompanyWebsiteToExport" xml:space="preserve">
+    <value>Lisa ettevõtte koduleht?</value>
+  </data>
+  <data name="AddCustomAddition" xml:space="preserve">
+    <value>Lisa kohandatud lisand</value>
+  </data>
+  <data name="AddCustomer" xml:space="preserve">
+    <value>Lisa klient</value>
+  </data>
+  <data name="AddCustomerToExport" xml:space="preserve">
+    <value>Lisa kliendi andmed?</value>
+  </data>
+  <data name="AddDateToExport" xml:space="preserve">
+    <value>Lisa kuupäev?</value>
+  </data>
+  <data name="AddDetailedCostBreakdownToExport" xml:space="preserve">
+    <value>Lisa detailne kulu aruanne?</value>
+  </data>
+  <data name="AddExcelTemplate" xml:space="preserve">
+    <value>Lisa Excel malli</value>
+  </data>
+  <data name="AddExcelTemplateSettings" xml:space="preserve">
+    <value>Lisa Exceli malli seaded</value>
+  </data>
+  <data name="AddFileListToExport" xml:space="preserve">
+    <value>Lisa failide nimekiri?</value>
+  </data>
+  <data name="Additional" xml:space="preserve">
+    <value>Lisatud</value>
+  </data>
+  <data name="AdditionalMaterialAttributes" xml:space="preserve">
+    <value>Lisa materjali täiendid</value>
+  </data>
+  <data name="Additons" xml:space="preserve">
+    <value>Lisad</value>
+  </data>
+  <data name="AddLicense" xml:space="preserve">
+    <value>Lisa litsents</value>
+  </data>
+  <data name="AddMachineHourRate" xml:space="preserve">
+    <value>Lisage masina tunnitasu</value>
+  </data>
+  <data name="AddMaintenanceRecord" xml:space="preserve">
+    <value>Lisa hoolduse kirje</value>
+  </data>
+  <data name="AddManuelPrintFileInformation" xml:space="preserve">
+    <value>Lisa käsitsi lisatud faili andmed</value>
+  </data>
+  <data name="AddManufacturer" xml:space="preserve">
+    <value>Lisa tootja</value>
+  </data>
+  <data name="AddMaterial" xml:space="preserve">
+    <value>Lisa materjal</value>
+  </data>
+  <data name="AddPrinter" xml:space="preserve">
+    <value>Lisa printer</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Aadress</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Aadressid</value>
+  </data>
+  <data name="AddServer" xml:space="preserve">
+    <value>Lisa server</value>
+  </data>
+  <data name="AddSlicer" xml:space="preserve">
+    <value>Lisa slicer</value>
+  </data>
+  <data name="AddSlicerCommand" xml:space="preserve">
+    <value>Lisa slicer käsk</value>
+  </data>
+  <data name="AddSupplier" xml:space="preserve">
+    <value>Lisa tarnija</value>
+  </data>
+  <data name="AddWorkstep" xml:space="preserve">
+    <value>Lisa tööetapp</value>
+  </data>
+  <data name="AddWorkstepCategory" xml:space="preserve">
+    <value>Lisa tööetapi kategooria</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>Administraator</value>
+  </data>
+  <data name="AdvancedView" xml:space="preserve">
+    <value>Täiendav vaade</value>
+  </data>
+  <data name="Agreed" xml:space="preserve">
+    <value>Kokkulepitud</value>
+  </data>
+  <data name="AgreeToEULA" xml:space="preserve">
+    <value>Nõustun</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="AllAxis" xml:space="preserve">
+    <value>Kõik teljed</value>
+  </data>
+  <data name="AllInformationPerMonth" xml:space="preserve">
+    <value>Kalkuleerida kuu kaupa:</value>
+  </data>
+  <data name="AllSelectedMaterialsAreUsedInMultiMaterialPrint" xml:space="preserve">
+    <value>Kõik valitud materjalid on kasutusel mitme materjaliga prindi puhul</value>
+  </data>
+  <data name="AlwaysShowIconInTray" xml:space="preserve">
+    <value>Näita alati ikooni tegumireal</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Kogus</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>ja</value>
+  </data>
+  <data name="ApplicationIsRestartedAfterwards" xml:space="preserve">
+    <value>Rakendus käivitatakse pärast seda uuesti</value>
+  </data>
+  <data name="ApplyCustomAdditionsToResult" xml:space="preserve">
+    <value>Kas sa tahad lisada kohandatud lisandeid oma kalkulatsiooni?</value>
+  </data>
+  <data name="ApplyCustomerForCalculation" xml:space="preserve">
+    <value>Määra kasutaja sellele kalkulatsioonile?</value>
+  </data>
+  <data name="ApplyEnergyCostsNote" xml:space="preserve">
+    <value>See rakendab energiakulu, mis on arvutatud printimise kestuse, printeri energiatarbimise ja määratud energiahinna alusel. Kui olete juba arvutanud ja määranud masina töötundide määra, ei ole vaja energiakulusid täiendavalt arvutada, kuna need on juba kaetud masina töötundide määra arvutamisega!</value>
+  </data>
+  <data name="ApplyEnergyCostsToCalculation" xml:space="preserve">
+    <value>Kasuta energiakulu arvutamisel?</value>
+  </data>
+  <data name="ApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Määra täiustatud marginaali arvutamise seaded</value>
+  </data>
+  <data name="ApplyManualPrintInformation" xml:space="preserve">
+    <value>Rakenda käsitsi lisatud prindi andmed</value>
+  </data>
+  <data name="ApplyProcedureSpecificAdditions" xml:space="preserve">
+    <value>Kaasa protseduuri spetsiifilised lisad?</value>
+  </data>
+  <data name="ApplyTaxRateToResult" xml:space="preserve">
+    <value>Kas soovite lisada makse kalkuleeritud hinnale?</value>
+  </data>
+  <data name="ApplyVolume" xml:space="preserve">
+    <value>Rakenda ruumala</value>
+  </data>
+  <data name="ApplyWeight" xml:space="preserve">
+    <value>Rakenda kaal</value>
+  </data>
+  <data name="AppName3dPrintCostCalculator" xml:space="preserve">
+    <value>3D Prindi Kalkulaator</value>
+  </data>
+  <data name="AppName3dPrinterMaterialOverview" xml:space="preserve">
+    <value>3D Printeri Materjalid</value>
+  </data>
+  <data name="AppName3dPrinterOverview" xml:space="preserve">
+    <value>3D Printerid</value>
+  </data>
+  <data name="AppName3dPrinterWorkstep" xml:space="preserve">
+    <value>Lisa tööetapid</value>
+  </data>
+  <data name="AppNameCalculations" xml:space="preserve">
+    <value>Kalkulatsioonid</value>
+  </data>
+  <data name="AppNameCustomers" xml:space="preserve">
+    <value>Kliendid</value>
+  </data>
+  <data name="AppNameDashboard" xml:space="preserve">
+    <value>Töölaud</value>
+  </data>
+  <data name="AppNameEventLog" xml:space="preserve">
+    <value>Sündmuse logi</value>
+  </data>
+  <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
+    <value>Printeri töötunni kalkulaator</value>
+  </data>
+  <data name="AppNameMassSearchAndReplace" xml:space="preserve">
+    <value>Massiline otsi ja asenda</value>
+  </data>
+  <data name="AppNameNotFound" xml:space="preserve">
+    <value>Seda appi ei eksisteeri!</value>
+  </data>
+  <data name="AppNameOctoPrintDashboard" xml:space="preserve">
+    <value>OctoPrint</value>
+  </data>
+  <data name="AppNameRepetierServerProDashboard" xml:space="preserve">
+    <value>Repetier Server Pro töölaud</value>
+  </data>
+  <data name="AreYouSure" xml:space="preserve">
+    <value>Kas oled kindel?</value>
+  </data>
+  <data name="AssignMachineHourRateCalculation" xml:space="preserve">
+    <value>Määra printeri tunni tariif</value>
+  </data>
+  <data name="AssignMHR" xml:space="preserve">
+    <value>Määra printeri tunni tariif</value>
+  </data>
+  <data name="AssignSelectedMHR" xml:space="preserve">
+    <value>Määra valitud tunni tariif printerile</value>
+  </data>
+  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
+    <value>Vähemalt üks App peab olema nähtav</value>
+  </data>
+  <data name="Attribute" xml:space="preserve">
+    <value>Täiend</value>
+  </data>
+  <data name="Attributes" xml:space="preserve">
+    <value>Täiendid</value>
+  </data>
+  <data name="AutoconnectOnStart" xml:space="preserve">
+    <value>Automaatne ühendus serveri käivitamisel</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Tagasi</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Varukoopia</value>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Varundus ja taastamine</value>
+  </data>
+  <data name="BJ" xml:space="preserve">
+    <value>BJ (Binder Jetting)®</value>
+  </data>
+  <data name="BrowseGcodeFiles" xml:space="preserve">
+    <value>Sirvi Gcode faile...</value>
+  </data>
+  <data name="BuildVolume" xml:space="preserve">
+    <value>Prindi ala</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>Kalkuleeri</value>
+  </data>
+  <data name="CalculateVolume" xml:space="preserve">
+    <value>Kalkuleeri ruumala</value>
+  </data>
+  <data name="CalculateWeight" xml:space="preserve">
+    <value>Kalkuleeri kaal</value>
+  </data>
+  <data name="CalculationFailrate" xml:space="preserve">
+    <value>Kalkulatsioon - veamäär </value>
+  </data>
+  <data name="CalculationFile" xml:space="preserve">
+    <value>Kalkulatsiooni fail</value>
+  </data>
+  <data name="CalculationList" xml:space="preserve">
+    <value>Kalkulatsioon - nimekiri</value>
+  </data>
+  <data name="CalculationMargin" xml:space="preserve">
+    <value>Kalkulatsioon - marginaal</value>
+  </data>
+  <data name="CalculationMaterial" xml:space="preserve">
+    <value>Kalkulatsioon - materjal</value>
+  </data>
+  <data name="CalculationPriceEnergy" xml:space="preserve">
+    <value>Kalkulatsioon - energiakulud</value>
+  </data>
+  <data name="CalculationPriceHandling" xml:space="preserve">
+    <value>Kalkulatsioon - käitlemine</value>
+  </data>
+  <data name="CalculationPriceMaterial" xml:space="preserve">
+    <value>Kalkulatsioon - materjalikulud</value>
+  </data>
+  <data name="CalculationPricePrinter" xml:space="preserve">
+    <value>Kalkulatsioon - Printeri kulud</value>
+  </data>
+  <data name="CalculationPriceTax" xml:space="preserve">
+    <value>Kalkulatsioon - Maks</value>
+  </data>
+  <data name="CalculationPriceTotal" xml:space="preserve">
+    <value>Kalkulatsioon - Kokku</value>
+  </data>
+  <data name="CalculationPriceWorksteps" xml:space="preserve">
+    <value>Kalkulatsioon - Tööetapi kulud</value>
+  </data>
+  <data name="CalculationPrinter" xml:space="preserve">
+    <value>Kalkulatsioon - Printer</value>
+  </data>
+  <data name="CalculationPrintTime" xml:space="preserve">
+    <value>Kalkulatsioon - Trüki aeg</value>
+  </data>
+  <data name="CalculationQuantity" xml:space="preserve">
+    <value>Kalkulatsioon - kogus</value>
+  </data>
+  <data name="CalculationReport" xml:space="preserve">
+    <value>Kalkulatsiooni aruanne</value>
+  </data>
+  <data name="CalculationResult" xml:space="preserve">
+    <value>Kalkulatsiooni tulemus(ed)</value>
+  </data>
+  <data name="Calculations" xml:space="preserve">
+    <value>Kalkulatsioonid</value>
+  </data>
+  <data name="CalculationType" xml:space="preserve">
+    <value>Kalkulatsiooni tüüp</value>
+  </data>
+  <data name="Calculator" xml:space="preserve">
+    <value>Kalkulaator</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Katkesta</value>
+  </data>
+  <data name="CardView" xml:space="preserve">
+    <value>Näita kaardina</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategooria</value>
+  </data>
+  <data name="CDLP" xml:space="preserve">
+    <value>cDLP (continuous Digital Light Processing)®</value>
+  </data>
+  <data name="Chamber" xml:space="preserve">
+    <value>Koda</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Vaheta</value>
+  </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Muda ligipääsu token</value>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Diagramm</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Kontrolli tarkvara uuendusi</value>
+  </data>
+  <data name="CheckForUpdatesAtStartup" xml:space="preserve">
+    <value>Kontrollige uuendusi käivitamisel?</value>
+  </data>
+  <data name="CheckLicense" xml:space="preserve">
+    <value>Kontrolli litsentsi</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Linn</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Tühjenda</value>
+  </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value>Sündmuste kustutamine</value>
+  </data>
+  <data name="ClearFilter" xml:space="preserve">
+    <value>Tühjenda filter</value>
+  </data>
+  <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
+    <value>Kustuta kõik eelseadistused enne sünkroneerimist?</value>
+  </data>
+  <data name="CLI" xml:space="preserve">
+    <value>CLI (Command Line Interface)</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulge</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Suletud</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Kollektsioonid</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Värv</value>
+  </data>
+  <data name="Column" xml:space="preserve">
+    <value>Veerg</value>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Käsk</value>
+  </data>
+  <data name="CommandExportGcodeExample" xml:space="preserve">
+    <value>-export-gcode...</value>
+  </data>
+  <data name="Community" xml:space="preserve">
+    <value>Kogukond</value>
+  </data>
+  <data name="CompanyName" xml:space="preserve">
+    <value>Firma nimi</value>
+  </data>
+  <data name="ConfirmClose" xml:space="preserve">
+    <value>Kinnita sulgemisel</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Ühendatud</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Ühendamine</value>
+  </data>
+  <data name="ConnectingToPrinterDots" xml:space="preserve">
+    <value>Printeri ühendamine...</value>
+  </data>
+  <data name="ConnectionInformation" xml:space="preserve">
+    <value>Teave ühenduse kohta</value>
+  </data>
+  <data name="ConnectionSettings" xml:space="preserve">
+    <value>Ühenduse seaded</value>
+  </data>
+  <data name="ConnectPrinter" xml:space="preserve">
+    <value>Printeri ühendamine</value>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Võta ühendust kasutaja toega</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Jätka</value>
+  </data>
+  <data name="ContinueAnyway" xml:space="preserve">
+    <value>Jätka ikkagi</value>
+  </data>
+  <data name="ControlIsDisabledDuringPrint" xml:space="preserve">
+    <value>Printeri juhtimine on välja lülitatud seni, kuni te trükite!</value>
+  </data>
+  <data name="CoordinatesExcelTemplate" xml:space="preserve">
+    <value>Alguskoordinaadid Exceli malli jaoks</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopeeri</value>
+  </data>
+  <data name="CopyEventInformationToClipboard" xml:space="preserve">
+    <value>Kopeeri lõikelauale</value>
+  </data>
+  <data name="Costs" xml:space="preserve">
+    <value>Kulud</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Riik</value>
+  </data>
+  <data name="CountryCode" xml:space="preserve">
+    <value>Riigi kood</value>
+  </data>
+  <data name="CraftWare" xml:space="preserve">
+    <value>CraftWare</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Loo konto</value>
+  </data>
+  <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
+    <value>Loo uus kalkulatsioon peale kalkuleeri nupule vajutamist</value>
+  </data>
+  <data name="CredentialWithThisNameAlreadyExists" xml:space="preserve">
+    <value>Sisselogimis andmed selle nimega juba eksisteerib</value>
+  </data>
+  <data name="Cura" xml:space="preserve">
+    <value>Ultimaker Cura</value>
+  </data>
+  <data name="CuringCosts" xml:space="preserve">
+    <value>Kuivatamise kulu</value>
+  </data>
+  <data name="CurrencySymbol" xml:space="preserve">
+    <value>Valuuta sümbol</value>
+  </data>
+  <data name="CurrentConnection" xml:space="preserve">
+    <value>Praegune ühendus</value>
+  </data>
+  <data name="CurrentPrint" xml:space="preserve">
+    <value>Praegune Print</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Kohandatud</value>
+  </data>
+  <data name="CustomAddition" xml:space="preserve">
+    <value>Kohandatud lisa</value>
+  </data>
+  <data name="CustomAdditions" xml:space="preserve">
+    <value>Lisad</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Klient</value>
+  </data>
+  <data name="CustomerAddressCity" xml:space="preserve">
+    <value>Klient - aadress - linn</value>
+  </data>
+  <data name="CustomerAddressNumber" xml:space="preserve">
+    <value>Klient - aadress - number</value>
+  </data>
+  <data name="CustomerAddressStreet" xml:space="preserve">
+    <value>Klient - aadress - tänav</value>
+  </data>
+  <data name="CustomerCountry" xml:space="preserve">
+    <value>Klient - Riik</value>
+  </data>
+  <data name="CustomerFirstName" xml:space="preserve">
+    <value>Klient - eesnimi</value>
+  </data>
+  <data name="CustomerId" xml:space="preserve">
+    <value>Klient - Id</value>
+  </data>
+  <data name="CustomerLastName" xml:space="preserve">
+    <value>Klient - Perekonnanimi</value>
+  </data>
+  <data name="CustomerPdfFile" xml:space="preserve">
+    <value>PDF (klient)</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Kliendid</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Lõika</value>
+  </data>
+  <data name="DatabaseMigration" xml:space="preserve">
+    <value>Andmebaasi ülekanne</value>
+  </data>
+  <data name="DatagridView" xml:space="preserve">
+    <value>Näita andmeväljana</value>
+  </data>
+  <data name="Datasheet" xml:space="preserve">
+    <value>Andmeleht</value>
+  </data>
+  <data name="Datasheets" xml:space="preserve">
+    <value>Andmelehed</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Kuupäev</value>
+  </data>
+  <data name="DeactivateLicense" xml:space="preserve">
+    <value>Desaktiveeri litsents</value>
+  </data>
+  <data name="Declined" xml:space="preserve">
+    <value>Tagasi lükatud</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Vaikimisi</value>
+  </data>
+  <data name="DefaultExcelOfferExporterTemplate" xml:space="preserve">
+    <value>Exceli hinnangu mall</value>
+  </data>
+  <data name="DefaultExcelSingleCalculationTemplate" xml:space="preserve">
+    <value>Excel ühe arvutuse mall</value>
+  </data>
+  <data name="DefaultPrintServer" xml:space="preserve">
+    <value>Vaikimisi printimisserver</value>
+  </data>
+  <data name="DefaultSelectionInfo" xml:space="preserve">
+    <value>Uue arvutuse alustamisel kontrollitakse siin valitud elemendid vaikimisi.</value>
+  </data>
+  <data name="DefaultSettings" xml:space="preserve">
+    <value>Vaikimisi seaded</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="DeleteAll" xml:space="preserve">
+    <value>Kustuta kõik</value>
+  </data>
+  <data name="DeleteLicense" xml:space="preserve">
+    <value>Kustuta litsents</value>
+  </data>
+  <data name="DeleteLicenseMessage" xml:space="preserve">
+    <value>Oled sa kindel, et soovid praegust litsentsi eemaldada sellest programmist? Selleks, et aktiveerida Pro omadusi pead sa tarkvara uuesti aktiveerima. </value>
+  </data>
+  <data name="DeleteLicenses" xml:space="preserve">
+    <value>Kustuta litsentsid</value>
+  </data>
+  <data name="DeleteMessage" xml:space="preserve">
+    <value>Kustuta sõnum</value>
+  </data>
+  <data name="DeleteSelected" xml:space="preserve">
+    <value>Kustuta sektsioon</value>
+  </data>
+  <data name="Density" xml:space="preserve">
+    <value>Tihedus</value>
+  </data>
+  <data name="Depth" xml:space="preserve">
+    <value>Sügavus</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Kirjeldus</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Lisainfo</value>
+  </data>
+  <data name="DialogActionNotAllowedHereContent" xml:space="preserve">
+    <value>Teie sooritatud tegevus ei ole lubatud siin. </value>
+  </data>
+  <data name="DialogActionNotAllowedHereHeadline" xml:space="preserve">
+    <value>Tegevus ei ole siin lubatud</value>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Lisa  '{0}' ligipääsu token.</value>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Sisesta ligipääsu token</value>
+  </data>
+  <data name="DialogAddNewAttributeContent" xml:space="preserve">
+    <value>Palun sisesta uue täiendi nimi allpool.</value>
+  </data>
+  <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
+    <value>Lisa uus täiend</value>
+  </data>
+  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
+    <value>{0}' varukoopia ebaõnnestus!</value>
+  </data>
+  <data name="DialogBackupFailedHeadline" xml:space="preserve">
+    <value>Varundus ebaõnnestus</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
+    <value>Varundusprotsess ebaõnnestus või tühistati! Veenduge, et varundamine õnnestub. Vastasel juhul pole migratsioon soovitatav!</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
+    <value>Varundamine nurjus või katkestati</value>
+  </data>
+  <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
+    <value>Kalkulatsioon edukalt salvestatud</value>
+  </data>
+  <data name="DialogCalculationSaveSuccessHeadline" xml:space="preserve">
+    <value>Salvestamine õnnestus</value>
+  </data>
+  <data name="DialogCancelPrintConent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite praeguse printimise tühistada? Seda ei saa tühistada ja väljatrükk läheb kaduma!</value>
+  </data>
+  <data name="DialogCancelPrintHeadline" xml:space="preserve">
+    <value>Tühista printimine</value>
+  </data>
+  <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent" xml:space="preserve">
+    <value>Käsk ei tohi olla tühi või failipostitus puudub. Lisage vähemalt väljend '[filepath]'. Palun kontrollige oma käsku ja proovige uuesti.</value>
+  </data>
+  <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline" xml:space="preserve">
+    <value>Käsk tühi või kehtetu</value>
+  </data>
+  <data name="DialogConfirmCloseContent" xml:space="preserve">
+    <value>Oled sa kindel, et soovid programmi sulgeda?</value>
+  </data>
+  <data name="DialogConfirmCloseHeadline" xml:space="preserve">
+    <value>Sulge </value>
+  </data>
+  <data name="DialogConnectionFailedFormatContent" xml:space="preserve">
+    <value>Ühendus printeriga '{0}' ebaõnnestus või aegus. Palun kontrollige, kas printer on korralikult sisse lülitatud ja serveriga ühendatud.</value>
+  </data>
+  <data name="DialogConnectionFailedHeadline" xml:space="preserve">
+    <value>Ühendus ebaõnnestus</value>
+  </data>
+  <data name="DialogDeleteCalculationContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite selle arvutuse nimekirjast kustutada?</value>
+  </data>
+  <data name="DialogDeleteCalculationHeadline" xml:space="preserve">
+    <value>Kalkulatsiooni kustutamine</value>
+  </data>
+  <data name="DialogDeleteContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite oma valikut kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteExportTemplateFormatContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite kustutada ekspordimalli '{0}'? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteExportTemplateHeadline" xml:space="preserve">
+    <value>Kustuta ekspordimall</value>
+  </data>
+  <data name="DialogDeleteHeadline" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="DialogDeleteLicenseFailedContent" xml:space="preserve">
+    <value>Litsentsi ei õnnestunud eemaldada. Palun proovi uuesti või võta ühendust kasutaja toega.</value>
+  </data>
+  <data name="DialogDeleteLicenseFailedHeadline" xml:space="preserve">
+    <value>Litsentsi eemaldamine ebaõnnestus</value>
+  </data>
+  <data name="DialogDeleteMachineHourRateContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud masina tunnikiiruse arvutust kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteMachineHourRateHeadline" xml:space="preserve">
+    <value>Kustuta masina tunnitasu</value>
+  </data>
+  <data name="DialogDeleteManufacturerFormatedContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite tootja "{0}" kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteManufacturerHeadline" xml:space="preserve">
+    <value>Tootja kustutamine</value>
+  </data>
+  <data name="DialogDeleteMaterialContent" xml:space="preserve">
+    <value>Oled sa kindel, et soovid seda materjali eemaldada? Kustutatud materjali ei saa taastada.</value>
+  </data>
+  <data name="DialogDeleteMaterialHeadline" xml:space="preserve">
+    <value>Kustutan selle materjali?</value>
+  </data>
+  <data name="DialogDeletePrinterContent" xml:space="preserve">
+    <value>Oled sa kindel, et tahad seda printerit kustutada? Kustutatud printerit ei saa taastada.</value>
+  </data>
+  <data name="DialogDeletePrinterHeadline" xml:space="preserve">
+    <value>Kustutan selle printeri?</value>
+  </data>
+  <data name="DialogDeleteSelectedCalculationsContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud arvutused nimekirjast kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectedCalculationsHeadline" xml:space="preserve">
+    <value>Kustuta valitud kalkulatsioonid</value>
+  </data>
+  <data name="DialogDeleteSelectedFilesContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud faile kustutada?</value>
+  </data>
+  <data name="DialogDeleteSelectedFilesHeadline" xml:space="preserve">
+    <value>Kustuta valitud failid</value>
+  </data>
+  <data name="DialogDeleteSelectedMaterialsContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud materjali(d) kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectedMaterialsHeadline" xml:space="preserve">
+    <value>Kustuta valitud materjal(id)</value>
+  </data>
+  <data name="DialogDeleteSelectedMHRsContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud masina-tundide arvu(d) kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectedMHRsHeadline" xml:space="preserve">
+    <value>Kustuta valitud masinatööaja hinnang(ud)</value>
+  </data>
+  <data name="DialogDeleteSelectedPrintersContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud printer(id) kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectedPrintersHeadline" xml:space="preserve">
+    <value>Kustuta valitud printer(id)</value>
+  </data>
+  <data name="DialogDeleteSelectedWorkstepsContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud tööetapi(d) kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectedWorkstepsHeadline" xml:space="preserve">
+    <value>Kustuta valitud tööetapp(id)</value>
+  </data>
+  <data name="DialogDeleteSelectionFormatedContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud {0} kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSelectionFormatedHeadline" xml:space="preserve">
+    <value>Kustuta valitud {0}</value>
+  </data>
+  <data name="DialogDeleteSlicerFormatedContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite slicer '{0}' slicerite nimekirjast kustutada?</value>
+  </data>
+  <data name="DialogDeleteSlicerHeadline" xml:space="preserve">
+    <value>Kustuta slicer</value>
+  </data>
+  <data name="DialogDeleteSlicersContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud slicerid nimekirjast kustutada?</value>
+  </data>
+  <data name="DialogDeleteSlicersHeadline" xml:space="preserve">
+    <value>Kustuta slicerid</value>
+  </data>
+  <data name="DialogDeleteSupplierFormatedContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite kustutada tarnija "{0}"? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteSupplierHeadline" xml:space="preserve">
+    <value>Tarnija kustutamine</value>
+  </data>
+  <data name="DialogDeleteWorkstepContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite selle tööetapi kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogDeleteWorkstepHeadline" xml:space="preserve">
+    <value>Kustuta see tööetapp?</value>
+  </data>
+  <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
+    <value>Faili '{0}' allalaadimine ebaõnnestus!! Palun proovi uuesti.</value>
+  </data>
+  <data name="DialogDownloadFailedHeadline" xml:space="preserve">
+    <value>Allalaadimine ebaõnnestus</value>
+  </data>
+  <data name="DialogDownloadSucceededFormatContent" xml:space="preserve">
+    <value>Faili '{0}'  allalaadimine õnnestus!</value>
+  </data>
+  <data name="DialogDownloadSucceededHeadline" xml:space="preserve">
+    <value>Allalaadimine õnnestus</value>
+  </data>
+  <data name="DialogDownloadWebCamVersionContent" xml:space="preserve">
+    <value>WebCam-funktsioon lisab projektile umbes 130 MB andmeid. Seetõttu otsustasime teha sellest kaks versiooni. Nii et kui soovite kasutada WebCam featuere, palun laadige alla WebCam versioon allpool.</value>
+  </data>
+  <data name="DialogDownloadWebCamVersionHeadline" xml:space="preserve">
+    <value>Lae alla teine versioon</value>
+  </data>
+  <data name="DialogEnterNewFolderNameContent" xml:space="preserve">
+    <value>Sisestage uue kausta nimi allpool.</value>
+  </data>
+  <data name="DialogEnterNewFolderNameHeadline" xml:space="preserve">
+    <value>Uus kaust</value>
+  </data>
+  <data name="DialogErrorWhileExportingContent" xml:space="preserve">
+    <value>Ekspordi andmete töötlemisel tekkis viga. Palun proovige uuesti või võtke ühendust meie klienditoega.</value>
+  </data>
+  <data name="DialogErrorWhileExportingHeadline" xml:space="preserve">
+    <value>Eksportimisel tekkis viga</value>
+  </data>
+  <data name="DialogExceptionFormatedContent" xml:space="preserve">
+    <value>Selle tegevuse sooritamisel on kahjuks ilmnenud ootamatu viga. Täiendavad üksikasjad: \n{0}</value>
+  </data>
+  <data name="DialogExceptionHeadline" xml:space="preserve">
+    <value>Ilmnes ootamatu viga</value>
+  </data>
+  <data name="DialogExportCustomersFormatContent" xml:space="preserve">
+    <value>Ekspordin kõik kliendid kui '{0}'.</value>
+  </data>
+  <data name="DialogExportCustomersHeadline" xml:space="preserve">
+    <value>Ekspordi kõik kliendid</value>
+  </data>
+  <data name="DialogExportToFileSucceededForamtedContent" xml:space="preserve">
+    <value>Andmed on edukalt eksporditud '{0}'.</value>
+  </data>
+  <data name="DialogExportToFileSucceededHeadline" xml:space="preserve">
+    <value>Andmed edukalt eksporditud</value>
+  </data>
+  <data name="DialogFileLoadedContent" xml:space="preserve">
+    <value>Faili laaditi edukalt. Parameetriks määrati arvutusvorm.</value>
+  </data>
+  <data name="DialogFileLoadedHeadline" xml:space="preserve">
+    <value>Faili laaditud edukalt</value>
+  </data>
+  <data name="DialogFilesToImportFormatedContent" xml:space="preserve">
+    <value>Failid ({0}) on valmis importimiseks. Kas soovite importimist nüüd alustada?</value>
+  </data>
+  <data name="DialogFilesToImportHeadline" xml:space="preserve">
+    <value>Failid valmis importimiseks</value>
+  </data>
+  <data name="DialogFileTypeNotSupportedFormatedContent" xml:space="preserve">
+    <value>Failitüüp '{0}' failist '{1}' ei ole toetatud!</value>
+  </data>
+  <data name="DialogFileTypeNotSupportedHeadline" xml:space="preserve">
+    <value>Failitüüp ei ole toetatud</value>
+  </data>
+  <data name="DialogFolderNameCannotBeEmptyContent" xml:space="preserve">
+    <value>Kausta nimi ei tohi olla tühi.</value>
+  </data>
+  <data name="DialogFolderNameCannotBeEmptyHeadline" xml:space="preserve">
+    <value>Vale kausta nimi</value>
+  </data>
+  <data name="DialogGcodeCannotBeSentFormatContent" xml:space="preserve">
+    <value>Hetkel valitud gkoodi '{0}' ei saa saata, kuna tegemist on ainult OctoPrint gkoodi analüüsiga ja fail on juba serveris.</value>
+  </data>
+  <data name="DialogGcodeCannotBeSentHeadline" xml:space="preserve">
+    <value>G-koodi ei saa saata</value>
+  </data>
+  <data name="DialogGcodeFileSentFailedFormatedContent" xml:space="preserve">
+    <value>Gcode faili '{0}' ei õnnestunud saata teie Repetier Server Pro'le! Palun kontrollige oma Repetier Server Pro seadeid ja proovige uuesti või võtke ühendust meie klienditoega.</value>
+  </data>
+  <data name="DialogGcodeFileSentFailedHeadline" xml:space="preserve">
+    <value>Gcode saatmine ebaõnnestus</value>
+  </data>
+  <data name="DialogGcodeFileSentSuccessfullyFormatedContent" xml:space="preserve">
+    <value>Gcode fail '{0}' on edukalt saadetud teie Repetier Server Pro'le!</value>
+  </data>
+  <data name="DialogGcodeFileSentSuccessfullyHeadline" xml:space="preserve">
+    <value>Gkood on edukalt saadetud</value>
+  </data>
+  <data name="DialogGcodeReadErrorFormatedContent" xml:space="preserve">
+    <value>Teie gcode-faili lugemisel tekkis ootamatu viga. Kui viga püsib, võtke palun ühendust meie klienditoega ja saatke oma gcode-faili aadressile '{0}'.</value>
+  </data>
+  <data name="DialogGcodeReadErrorHeadline" xml:space="preserve">
+    <value>Viga gcode faili lugemisel</value>
+  </data>
+  <data name="DialogGcodeSlicerInvalidContentFormated" xml:space="preserve">
+    <value>Tundub, et fail on kehtiv gcode-fail, kuid teie kasutatav slicer ei ole veel toetatud. Toetuse saamiseks saatke meile gcode-fail valideerimiseks aadressile {0}</value>
+  </data>
+  <data name="DialogGcodeSlicerInvalidHeadline" xml:space="preserve">
+    <value>Toetamata Slicer</value>
+  </data>
+  <data name="DialogGoProContent" xml:space="preserve">
+    <value>Me suuname teid uuesti meie kauplusesse... Aitäh, et kaalute uuendamist!</value>
+  </data>
+  <data name="DialogGoProHeadline" xml:space="preserve">
+    <value>Saage nüüd Pro versioon!</value>
+  </data>
+  <data name="DialogImportedSlicedGcodeFilesContent" xml:space="preserve">
+    <value>Kuidas soovite genereeritud gcode-faile nüüd importimiseks valida?</value>
+  </data>
+  <data name="DialogImportedSlicedGcodeFilesHeadline" xml:space="preserve">
+    <value>Importida gcode-faile?</value>
+  </data>
+  <data name="DialogInputValueFormatContent" xml:space="preserve">
+    <value>Lisa väärtus '{0}'. </value>
+  </data>
+  <data name="DialogInputValueHeadline" xml:space="preserve">
+    <value>Sisesta väärtus</value>
+  </data>
+  <data name="DialogInvalidFileTypeSelectedFormatContent" xml:space="preserve">
+    <value>Te valisite vale failitüübi '{0}'. Palun valige ainult järgmise(te) laiendiga fail: {1}</value>
+  </data>
+  <data name="DialogInvalidFileTypeSelectedHeadline" xml:space="preserve">
+    <value>Valitud vale failitüüp</value>
+  </data>
+  <data name="DialogLicenseActivationFailedContent" xml:space="preserve">
+    <value>Sinu litsentsivõti on kas kehtetu või aktiveerimisserver on võrguühenduseta. Kui teil on probleeme litsentsi aktiveerimisega, võtke palun ühendust meie klienditoega!</value>
+  </data>
+  <data name="DialogLicenseActivationFailedHeadline" xml:space="preserve">
+    <value>Litsentsi aktiveerimine ebaõnnestus</value>
+  </data>
+  <data name="DialogLicenseActivationSucceededContent" xml:space="preserve">
+    <value>Sinu litsentsi võti on kehtiv ja aktiveeritud selle instantsi jaoks.</value>
+  </data>
+  <data name="DialogLicenseActivationSucceededHeadline" xml:space="preserve">
+    <value>Litsents on edukalt aktiveeritud</value>
+  </data>
+  <data name="DialogLicenseCheckFailedContent" xml:space="preserve">
+    <value>Sinu litsentsivõti on deaktiveeritud või selle instantsi jaoks aegunud. Pro-funktsioonid on deaktiveeritud.</value>
+  </data>
+  <data name="DialogLicenseCheckFailedHeadline" xml:space="preserve">
+    <value>Litsentsikontroll ebaõnnestus</value>
+  </data>
+  <data name="DialogLicenseCheckSucceededContent" xml:space="preserve">
+    <value>Sinu litsentsi võti on kehtiv ja aktiivne selle instantsi jaoks.</value>
+  </data>
+  <data name="DialogLicenseCheckSucceededHeadline" xml:space="preserve">
+    <value>Litsentsikontroll õnnestus</value>
+  </data>
+  <data name="DialogLicenseDeactivatedRemoteConfirm" xml:space="preserve">
+    <value>Aktiveeri nüüd</value>
+  </data>
+  <data name="DialogLicenseDeactivatedRemoteContent" xml:space="preserve">
+    <value>Sinu litsents deaktiveeriti sinu kontolt. Kas soovite selle nüüd uuesti aktiveerida?</value>
+  </data>
+  <data name="DialogLicenseDeactivatedRemoteDecline" xml:space="preserve">
+    <value>Ei, sisestage uus litsents</value>
+  </data>
+  <data name="DialogLicenseDeactivatedRemoteHeadline" xml:space="preserve">
+    <value>Litsentsi deaktiveerimine eemalt</value>
+  </data>
+  <data name="DialogLicenseFormatInvalidFormatedContent" xml:space="preserve">
+    <value>Eesitatud litsentsiformaat on kehtetu! Sisestage kas litsents {0} või ostukood {1}!</value>
+  </data>
+  <data name="DialogLicenseFormatInvalidHeadline" xml:space="preserve">
+    <value>Vale litsentsivorming</value>
+  </data>
+  <data name="DialogLoadCalculationFailedContent" xml:space="preserve">
+    <value>Survaliselt ei õnnestunud teie valitud arvutuste faili laadimine. Palun proovige uuesti või võtke abi saamiseks ühendust meie klienditoega!</value>
+  </data>
+  <data name="DialogLoadCalculationFailedHeadline" xml:space="preserve">
+    <value>Laadimine ebaõnnestus</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileFormatContent" xml:space="preserve">
+    <value>Kas soovid importida sätted valitud profiililt '{0}'? See kirjutab üle praeguse seadistuse sellele kalkulatsioonile.</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
+    <value>Lae sätted profiililt?</value>
+  </data>
+  <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
+    <value>Masinatunni hind salvestati edukalt. Nüüd saate selle oma printeritele määrata.</value>
+  </data>
+  <data name="DialogMHRSavedSuccessfullyHeadline" xml:space="preserve">
+    <value>Masinatundide arv salvestatud edukalt</value>
+  </data>
+  <data name="DialogNoFileSelectedContent" xml:space="preserve">
+    <value>Palun valige kõigepealt fail!</value>
+  </data>
+  <data name="DialogNoFileSelectedHeadline" xml:space="preserve">
+    <value>Faili pole valitud</value>
+  </data>
+  <data name="DialogNoPrinterProfileFoundContent" xml:space="preserve">
+    <value>Tööriist ei leidnud ühtegi printeri profiili teie OctoPrint serveris. Palun kontrolliga, et teil oleks vähemalt üks printeri profiil loodud OctoPrint serveris. Palun võtke ühendust kasutaja toega kui see probleem püsib.</value>
+  </data>
+  <data name="DialogNoPrinterProfileFoundHeadline" xml:space="preserve">
+    <value>Ühtegi printeri profiili ei leitud</value>
+  </data>
+  <data name="DialogOctoPrintServerNotConfiguredContent" xml:space="preserve">
+    <value>Tundub, et te ei ole veel sisestanud mingit teavet oma OctoPrint-serveri kohta. Palun minge seadete lehele ja tehke seda. </value>
+  </data>
+  <data name="DialogOctoPrintServerNotConfiguredHeadline" xml:space="preserve">
+    <value>OctoPrint server ei ole konfigureeritud</value>
+  </data>
+  <data name="DialogOctoPrintServerOfflineContent" xml:space="preserve">
+    <value>Tundub, et teie OctoPrint-serveri seaded on õiged, kuid server ei vasta. Palun kontrollige, kas teie server töötab ja kas sisestatud IP-aadress on õige!</value>
+  </data>
+  <data name="DialogOctoPrintServerOfflineHeadline" xml:space="preserve">
+    <value>Valige printer, et käivitada OctoPrint armatuurlaud</value>
+  </data>
+  <data name="DialogOpenExternalUriFormatedContent" xml:space="preserve">
+    <value>See avab välise lingi '{0}'. Me ei saa mõjutada välisel lehel esitatud sisu. Jätka?</value>
+  </data>
+  <data name="DialogOpenExternalUriHeadline" xml:space="preserve">
+    <value>Avage väline link</value>
+  </data>
+  <data name="DialogOpenMultipleFileLocationsContent" xml:space="preserve">
+    <value>Sina kavatsed avada mitu failikohta. Kas soovite jätkata?</value>
+  </data>
+  <data name="DialogOpenMultipleFileLocationsHeadline" xml:space="preserve">
+    <value>Avatakse mitu failikohta</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
+    <value>Profiil '{0}' on valitud. Kas sa tahad seda profiili üle kirjutada uute seadetega?</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileHeadline" xml:space="preserve">
+    <value>Kirjuta profiil üle?</value>
+  </data>
+  <data name="DialogOverwriteExistingSettingsFormatedContent" xml:space="preserve">
+    <value>Tundub, et teie valitud sihttasandil '{0}' on juba olemas mõni seadistusfail. Kuidas soovite jätkata?</value>
+  </data>
+  <data name="DialogOverwriteExistingSettingsHeadline" xml:space="preserve">
+    <value>Kas leitud seadete ülekirjutamine?</value>
+  </data>
+  <data name="DialogOverwriteSlicerCommandOrSaveAsNewFormatedContent" xml:space="preserve">
+    <value>Kas soovite hetkel valitud sliceri käsu '{0}' üle kirjutada?</value>
+  </data>
+  <data name="DialogOverwriteSlicerCommandOrSaveAsNewHeadline" xml:space="preserve">
+    <value>Slicer käsu ülekirjutamine?</value>
+  </data>
+  <data name="DialogPausePrintContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite praeguse printimise peatada? Pange tähele, et seda toimingut ei tohiks teha järelevalveta!</value>
+  </data>
+  <data name="DialogPausePrintHeadline" xml:space="preserve">
+    <value>Printimise peatamine</value>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataFormatedContent" xml:space="preserve">
+    <value>You selected procedure specific additions for the material family '{0}', however you have not selected a printer and / or a material specified with this material family. Please select a matching printer / material or deactivate the procedure specific additions in the 'Procedure' tab.</value>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataHeadline" xml:space="preserve">
+    <value>Protseduuri spetsiifilistes lisades on andmeid puudu</value>
+  </data>
+  <data name="DialogRemoteControlPrintersFormatContent" xml:space="preserve">
+    <value>Tere tulemast {0} juhtpaneelile! Palun kontrollige alati, et printer oleks vaba ja kasutusvalmis, kui alustate printimist eemalt. Samuti olge teadlik, kui liigutate oma printeri telge, et seda saab teha ilma printerit kahjustamata. Meie ja meie tarkvara ei vastuta järelevalveta juhtimisest põhjustatud kahjustuste eest!</value>
+  </data>
+  <data name="DialogRemoteControlPrintersHeadline" xml:space="preserve">
+    <value>Oluline kasutamisjuhend (lugege hoolikalt)</value>
+  </data>
+  <data name="DialogRemoveSelectedFilesFromListContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud failid nimekirjast eemaldada?</value>
+  </data>
+  <data name="DialogRemoveSelectedFilesFromListHeadline" xml:space="preserve">
+    <value>Eemalda valitud failid</value>
+  </data>
+  <data name="DialogRepetierCreateNewGroupContent" xml:space="preserve">
+    <value>Palun sisestage uus grupi nimi:</value>
+  </data>
+  <data name="DialogRepetierCreateNewGroupHeadline" xml:space="preserve">
+    <value>Uue grupi loomine</value>
+  </data>
+  <data name="DialogRepetierDeleteMessageContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite selle sõnumi kustutada?</value>
+  </data>
+  <data name="DialogRepetierDeleteMessageHeadline" xml:space="preserve">
+    <value>Kustuta sõnum</value>
+  </data>
+  <data name="DialogRepetierDeleteModelsContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite valitud mudelid serverist kustutada? Seda ei saa tühistada!</value>
+  </data>
+  <data name="DialogRepetierDeleteModelsHeadline" xml:space="preserve">
+    <value>Valitud mudelite kustutamine</value>
+  </data>
+  <data name="DialogRepetierPrintModelFormatedContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite alustada printimist mudelile '{0}'? Veenduge, et teie printer on valmis ja puhas, enne kui jätkate!</value>
+  </data>
+  <data name="DialogRepetierPrintModelHeadline" xml:space="preserve">
+    <value>Alusta mudeli printimisega</value>
+  </data>
+  <data name="DialogRepetierServerProNotConfiguredContent" xml:space="preserve">
+    <value>Tundub, et te ei ole oma Repetier Server Pro kohta veel mingeid andmeid sisestanud. Palun minge seadete lehele ja tehke seda.</value>
+  </data>
+  <data name="DialogRepetierServerProNotConfiguredHeadline" xml:space="preserve">
+    <value>Repetier Server Pro ei ole konfigureeritud</value>
+  </data>
+  <data name="DialogRepetierServerProOfflineContent" xml:space="preserve">
+    <value>Tundub, et teie RepetiTundub, et kas teie Repetier Server Pro on võrguühenduseta või ei ole näha tõenäoliselt seadetes konfigureeritud.Repetier Server Pro on võrguühenduseta.er Server Pro on kehtiv, kuid server ei vasta. Palun kontrollige, kas teie server töötab ja kas sisestatud IP-aadress on õige!</value>
+  </data>
+  <data name="DialogRepetierServerProOfflineHeadline" xml:space="preserve">
+    <value>Tundub, et kas teie Repetier Server Pro on võrguühenduseta või ei ole ilmselt seadetes konfigureeritud.Repetier Server Pro is offline</value>
+  </data>
+  <data name="DialogRepetierServerRestartContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite oma Repetier Server Pro nüüd taaskäivitada? Veenduge, et ükski väljatrükk ei ole käimas!</value>
+  </data>
+  <data name="DialogRepetierServerRestartHeadline" xml:space="preserve">
+    <value>Taaskäivita Repetier Server Pro</value>
+  </data>
+  <data name="DialogRepetierServerShutdownContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite oma Repetier Server Pro nüüd sulgeda? Veenduge, et ükski väljatrükk ei tööta!</value>
+  </data>
+  <data name="DialogRepetierServerShutdownHeadline" xml:space="preserve">
+    <value>Repetier Server Pro sulgemine</value>
+  </data>
+  <data name="DialogRestartRequiredContent" xml:space="preserve">
+    <value>Seadete muutmine nõuab rakenduse taaskäivitamist. Kas soovite nüüd uuesti käivitada?</value>
+  </data>
+  <data name="DialogRestartRequiredHeadline" xml:space="preserve">
+    <value>Vajalik taaskäivitamine</value>
+  </data>
+  <data name="DialogResumePrintContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite jätkata praegust printimist? Pange tähele, seda toimingut ei tohiks teha järelevalveta!</value>
+  </data>
+  <data name="DialogResumePrintHeadline" xml:space="preserve">
+    <value>Jätka printimist</value>
+  </data>
+  <data name="DialogRunCalculationFirstContent" xml:space="preserve">
+    <value>Kalkulatsiooni salvestamiseks vajutage esmalt nupule "Arvuta" või laadige olemasolev kalkulatsioon.</value>
+  </data>
+  <data name="DialogRunCalculationFirstHeadline" xml:space="preserve">
+    <value>Kuidas arvutusi ei ole laaditud ega teostatud</value>
+  </data>
+  <data name="DialogSaveCalculationFailedContent" xml:space="preserve">
+    <value>Selle arvutuste faili salvestamine ebaõnnestus. Palun proovige uuesti või võtke abi saamiseks ühendust meie klienditoega!</value>
+  </data>
+  <data name="DialogSaveCalculationFailedHeadline" xml:space="preserve">
+    <value>Salvestamine ebaõnnestus</value>
+  </data>
+  <data name="DialogSaveMachineHourRateContent" xml:space="preserve">
+    <value>Kas olete kindel, et soovite salvestada selle printeri praeguse masina töötundide arvu arvutuse? See tühistab selle printeri esialgse MHRi. Jätka?</value>
+  </data>
+  <data name="DialogSaveMachineHourRateHeadline" xml:space="preserve">
+    <value>Salvestage praegune masinatunni tasu arvutamine?</value>
+  </data>
+  <data name="DialogSettingsResetSucceededContent" xml:space="preserve">
+    <value>Sätted on edukalt lähtestatud vaikimisi.</value>
+  </data>
+  <data name="DialogSettingsResetSucceededHeadline" xml:space="preserve">
+    <value>Seadete lähtestamine edukalt!</value>
+  </data>
+  <data name="DialogSlicerApplicationNotFoundFormatedContent" xml:space="preserve">
+    <value>Slicer '{0}' ei leitud aadressil '{1}'. Palun kontrollige, kas slicer on teie süsteemi veel paigaldatud.</value>
+  </data>
+  <data name="DialogSlicerApplicationNotFoundHeadline" xml:space="preserve">
+    <value>Slicer ei leitud</value>
+  </data>
+  <data name="DialogSlicerCommandAlreadyExistsFormatContent" xml:space="preserve">
+    <value>Slicer käsk, mille täitmise string on '{0}', on juba olemas nimega '{1}'. Salvestamist ei ole tehtud.</value>
+  </data>
+  <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
+    <value>Slicer command already exists</value>
+  </data>
+  <data name="DialogSlicerCommandSavedFormatContent" xml:space="preserve">
+    <value>Slicer käsk '{0}' salvestati edukalt teie käskude loendisse.</value>
+  </data>
+  <data name="DialogSlicerCommandSavedHeadline" xml:space="preserve">
+    <value>Slicer käsk salvestatud</value>
+  </data>
+  <data name="DialogSlicerPrinterConfigIsMissingContent" xml:space="preserve">
+    <value>The parser needs at least one printer configuration to calculate the print time accurately. Please go to the 'Settings' tab and create your printer configuration first.</value>
+  </data>
+  <data name="DialogSlicerPrinterConfigIsMissingHeadline" xml:space="preserve">
+    <value>Sliceri printeri konfiguratsioon on puudu</value>
+  </data>
+  <data name="DialogStartMigrationContent" xml:space="preserve">
+    <value>Kõik valitud andmed vanast 'settings.xml' failist liigutatakse andmebaasi. Teil palutakse salvestada varukoopia praegusest seadetest. Jätkan?</value>
+  </data>
+  <data name="DialogStartMigrationHeadline" xml:space="preserve">
+    <value>Alusta andmete ülekannet</value>
+  </data>
+  <data name="DialogStlFileFaildToBeDisplayedFormatedContent" xml:space="preserve">
+    <value>Stl-fail '{0}' on liiga suur või selles on liiga palju detaile, et seda saaks kuvada vaatajas. See on kasutatud kolmanda osapoole raamatukogu piirang.</value>
+  </data>
+  <data name="DialogStlFileFailedToBeDisplayedHeadline" xml:space="preserve">
+    <value>STL failil on liiga palju detaile</value>
+  </data>
+  <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
+    <value>{0}' sünkroniseerimine lõpetatud. Kokku sünkroniseeriti '{1}' üksust.</value>
+  </data>
+  <data name="DialogSyncCompletedHeadline" xml:space="preserve">
+    <value>Sünkroniseerimine lõpetatud</value>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersFormatedContent" xml:space="preserve">
+    <value>See masina töötunni hind '{0}' on seotud vähemalt ühe printeriga. Kas sa soovid töötunni hinda printeril uuendada sisestatud hinnaga?</value>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersHeadline" xml:space="preserve">
+    <value>Uuenda ühendatud printereid</value>
+  </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>Oma litsentsi koodi näed allpool. See on ainult lugemiseks ja on kirjutuskaitstud. Koodi vahetamiseks kasuta nuppu 'Deaktiveeri ja kustuta litsents'. Peale seda saate lisada uue koodi</value>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value>Näita litsentsi (ainult lugemiseks)</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>Lahutatud</value>
+  </data>
+  <data name="DisconnectPrinter" xml:space="preserve">
+    <value>Ühendage printer lahti</value>
+  </data>
+  <data name="DLP" xml:space="preserve">
+    <value>DLP (Digital Ligh Processing)®</value>
+  </data>
+  <data name="DMLS" xml:space="preserve">
+    <value>DMLS (Direct Metal Laser Sintering)®</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentatsioon</value>
+  </data>
+  <data name="DOD" xml:space="preserve">
+    <value>DOD (Drop on Demand)®</value>
+  </data>
+  <data name="Donate" xml:space="preserve">
+    <value>Anneta</value>
+  </data>
+  <data name="DonateViaPayPal" xml:space="preserve">
+    <value>Annetada PayPal'i kaudu</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Lae alla</value>
+  </data>
+  <data name="DownloadAsApp" xml:space="preserve">
+    <value>Lae alla app!</value>
+  </data>
+  <data name="DragAndDropFileHere" xml:space="preserve">
+    <value>Lohistage fail siia...</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplikaat</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Kestus</value>
+  </data>
+  <data name="DurationCuring" xml:space="preserve">
+    <value>Kestvus (kuivamine)</value>
+  </data>
+  <data name="DurationDrying" xml:space="preserve">
+    <value>Kestvus (kuivatamine)</value>
+  </data>
+  <data name="EBAM" xml:space="preserve">
+    <value>EBAM (Electron-Beam Additive Manufacturing)®</value>
+  </data>
+  <data name="EBM" xml:space="preserve">
+    <value>EBM (Electro Beam Melting)®</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="EditAddress" xml:space="preserve">
+    <value>Redigeeri aadressi</value>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Redigeeri klienti</value>
+  </data>
+  <data name="EditManufacturer" xml:space="preserve">
+    <value>Muuda tootjat</value>
+  </data>
+  <data name="EditMaterial" xml:space="preserve">
+    <value>Materjali muutmine</value>
+  </data>
+  <data name="EditMaterialType" xml:space="preserve">
+    <value>Muuda materjali tüüpi</value>
+  </data>
+  <data name="EditMHR" xml:space="preserve">
+    <value>Masinatunni määra muutmine</value>
+  </data>
+  <data name="EditPrinter" xml:space="preserve">
+    <value>Muuda printerit</value>
+  </data>
+  <data name="EditServer" xml:space="preserve">
+    <value>Muuda serverit</value>
+  </data>
+  <data name="EditSlicer" xml:space="preserve">
+    <value>Muuda slicerit</value>
+  </data>
+  <data name="EditSlicerCommand" xml:space="preserve">
+    <value>Edit slicer käsk</value>
+  </data>
+  <data name="EditSupplier" xml:space="preserve">
+    <value>Muuda tarnijat</value>
+  </data>
+  <data name="EditWorkstep" xml:space="preserve">
+    <value>Muuda tööetappi</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailAddresses" xml:space="preserve">
+    <value>Emaili aadressid</value>
+  </data>
+  <data name="EnableDarkTheme" xml:space="preserve">
+    <value>Aktiveeri tume teema</value>
+  </data>
+  <data name="EnableGlobalLogging" xml:space="preserve">
+    <value>Lubage globaalne sündmuste logimine (soovitatav)</value>
+  </data>
+  <data name="EnableSyncWithLexOffice" xml:space="preserve">
+    <value>Aktiveeri LexOffice sünkroniseerimine?</value>
+  </data>
+  <data name="EnableSyncWithSevDesk" xml:space="preserve">
+    <value>Aktiveeri SevDesk sünkroniseerimine?</value>
+  </data>
+  <data name="EnableTransparency" xml:space="preserve">
+    <value>Läbipaistvuse võimaldamine</value>
+  </data>
+  <data name="Energy" xml:space="preserve">
+    <value>Energia</value>
+  </data>
+  <data name="EnergyCosts" xml:space="preserve">
+    <value>Energiakulud</value>
+  </data>
+  <data name="EnhancedControl" xml:space="preserve">
+    <value>Täiustatud kontroll</value>
+  </data>
+  <data name="EnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Täiustatud marginaali arvutamise seaded</value>
+  </data>
+  <data name="EnterAccessTokenForApiBelowDots" xml:space="preserve">
+    <value>Lisa oma ligipääsu token allpool ...</value>
+  </data>
+  <data name="EnterANameForTheSlicerCommand" xml:space="preserve">
+    <value>Palun sisestage oma viilutuskäsule nimi, et seda hiljem identifitseerida.</value>
+  </data>
+  <data name="EnterLocationDots" xml:space="preserve">
+    <value>Sisesta asukoht...</value>
+  </data>
+  <data name="EnterValidIPAddress" xml:space="preserve">
+    <value>Ettesta kehtiv vormistatud IP-aadress!</value>
+  </data>
+  <data name="EnterValidOctoPrintApiKey" xml:space="preserve">
+    <value>Palun sisestage kehtiv OctoPrint API võti!</value>
+  </data>
+  <data name="EnterValidRepetierApiKey" xml:space="preserve">
+    <value>Ettesta kehtiv vorminguga Repetier Server Pro API võti!</value>
+  </data>
+  <data name="EnterValidUri" xml:space="preserve">
+    <value>Palun sisestage kehtiv URL, mis algab sõnaga 'http://' või 'https://'.</value>
+  </data>
+  <data name="EnterValueGreaterThanFormated" xml:space="preserve">
+    <value>Palun sisestage väärtus, mis on suurem kui '{0}'!</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Viga</value>
+  </data>
+  <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
+    <value>Es tekkis viga Github API-ga ühenduse võtmisel. Palun kontrollige oma internetiühendust.</value>
+  </data>
+  <data name="EstimatedPrintTime" xml:space="preserve">
+    <value>Eeldatav prindi aeg</value>
+  </data>
+  <data name="EULA" xml:space="preserve">
+    <value>Lõppkasutaja litsentsileping (EULA)</value>
+  </data>
+  <data name="EventAddedItemFormated" xml:space="preserve">
+    <value>Lisatud: {0}</value>
+  </data>
+  <data name="EventApplicationStartup" xml:space="preserve">
+    <value>Programm käivitatud</value>
+  </data>
+  <data name="EventCalculationDoneFormated" xml:space="preserve">
+    <value>Arvutus tehtud {0}</value>
+  </data>
+  <data name="EventCalculationLoadedFormated" xml:space="preserve">
+    <value>Arvutus {0} laaditud {1}</value>
+  </data>
+  <data name="EventCalculationLoadFailedFormated" xml:space="preserve">
+    <value>Kalkulatsioonifaili ei õnnestunud laadida {0}. XML-Parser tagastas tühja objekti.</value>
+  </data>
+  <data name="EventCalculationSavedFormated" xml:space="preserve">
+    <value>Kalkulatsioon {0} salvestatud {1}</value>
+  </data>
+  <data name="EventCheckForUpdates" xml:space="preserve">
+    <value>Kontrollin uuendusi</value>
+  </data>
+  <data name="EventCouldNotReadFileInformation" xml:space="preserve">
+    <value>Ei saanud lugeda failiinfot '{0}' jaoks.</value>
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Valuuta sümbolit {0}' ei saanud seostada ühegi kultuuri infoga</value>
+  </data>
+  <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
+    <value>Laaditi andmed asukohast '{0}' asukohas {1}</value>
+  </data>
+  <data name="EventDeletedItemFormated" xml:space="preserve">
+    <value>Üksus kustutatud: {0}</value>
+  </data>
+  <data name="EventDetails" xml:space="preserve">
+    <value>Sündmuse üksikasjad</value>
+  </data>
+  <data name="EventEditedItemFormated" xml:space="preserve">
+    <value>Eseme muutmine: {0} =&gt; {1}</value>
+  </data>
+  <data name="EventEnteredValueWasInvalidFormated" xml:space="preserve">
+    <value>Sisestatud väärtus '{0}' ei ole sobilik.</value>
+  </data>
+  <data name="EventExceptionOccurredFormated" xml:space="preserve">
+    <value>Kohas '{0}' on tekkinud erand järgmise sõnumiga: {1} </value>
+  </data>
+  <data name="EventFetchLicensePathFormated" xml:space="preserve">
+    <value>Litsentsi salvestamise teekond aadressil '{0}'.</value>
+  </data>
+  <data name="EventFileLoadedForamated" xml:space="preserve">
+    <value>Fail '{0}' laetud</value>
+  </data>
+  <data name="EventFormCleared" xml:space="preserve">
+    <value>Vorm kustutatud</value>
+  </data>
+  <data name="EventGcodeFailedToSentToRepetierServerPro" xml:space="preserve">
+    <value>GCode ei õnnestunud saata Repetier Server Pro'le: {0} / {1}</value>
+  </data>
+  <data name="EventGcodeFileParseSucceededFormated" xml:space="preserve">
+    <value>Gcode '{0}' lisati edukalt '{1}'.</value>
+  </data>
+  <data name="EventGcodeSentToRepetierServerPro" xml:space="preserve">
+    <value>Repetier Server Pro-le saadetud GCode: {0} / {1}</value>
+  </data>
+  <data name="EventLicenseAddFormated" xml:space="preserve">
+    <value>Litsents '{0}' edukalt lisatud</value>
+  </data>
+  <data name="EventLicenseCheckMessageFormated" xml:space="preserve">
+    <value>Läbiviidud litsentsikontroll =&gt; Tagastatud teade: {0}</value>
+  </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Litsentsihaldur: Litsents = '{0}' / Domeen = '{1}' =&gt; Teade: {2}</value>
+  </data>
+  <data name="EventLicenseLastCheckValidFormated" xml:space="preserve">
+    <value>Viimane litsentsi kontroll oli kehtiv, litsentsi kontrolli ei teostatud: Viimane kontroll {0}</value>
+  </data>
+  <data name="EventLicenseRemovedFormated" xml:space="preserve">
+    <value>Litsents '{0}' edukalt eemaldatud</value>
+  </data>
+  <data name="EventLicenseSavedSuccessfullyAtFormated" xml:space="preserve">
+    <value>Litsents on edukalt salvestatud aadressil '{0}'</value>
+  </data>
+  <data name="EventMachineHourRateAssignedFormated" xml:space="preserve">
+    <value>Masinatunni määr '{0}' määrati: {1}</value>
+  </data>
+  <data name="EventMaterialTypesRestoredToDefault" xml:space="preserve">
+    <value>Materjalide tüüpide vaikeväärtused on taastatud.</value>
+  </data>
+  <data name="EventNoUpdateAvailable" xml:space="preserve">
+    <value>Uusi uuendusi ei ole saadaval. Sinu programm kasutab viimast versiooni</value>
+  </data>
+  <data name="EventOctoPrintServerInit" xml:space="preserve">
+    <value>OctoPrint serveri init: {0}</value>
+  </data>
+  <data name="EventOpenFolderFormated" xml:space="preserve">
+    <value>Kaust avanenud: {0}</value>
+  </data>
+  <data name="EventOpenUri" xml:space="preserve">
+    <value>Väline URL avati: {0}</value>
+  </data>
+  <data name="EventOSIncompatibleWithNewVersionFormatedEvent" xml:space="preserve">
+    <value>Teie operatsioonisüsteemi versioon '{0}' ei ühildu viimase uuendusega!</value>
+  </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>Lehekülg '{0}' edukalt värskendatud.</value>
+  </data>
+  <data name="EventRepetierServerProInit" xml:space="preserve">
+    <value>Repetier Server Pro init: {0}</value>
+  </data>
+  <data name="EventSettingsBackupSucceededFormated" xml:space="preserve">
+    <value>Seadete faili varukoopia on edukalt loodud asukohta  '{0}'</value>
+  </data>
+  <data name="EventSettingsFileNotFoundAtFormated" xml:space="preserve">
+    <value>Seadete faili ei leitud asukohas  '{0}'</value>
+  </data>
+  <data name="EventUncatchedRepetierEventFormated" xml:space="preserve">
+    <value>Unexcpected Repetier Event has been received from the WebSocket: {0}</value>
+  </data>
+  <data name="EventUnknownGcodeFoundFormated" xml:space="preserve">
+    <value>Faili lugemisel leiti tundmatu G-kood: {0}</value>
+  </data>
+  <data name="EventUnknownPrintServerFormated" xml:space="preserve">
+    <value>Gcode-faili üleslaadimiseks valitud tundmatu prindiserver: {0}</value>
+  </data>
+  <data name="EventUnknownSlicerFormated" xml:space="preserve">
+    <value>Tundmatu slicer antud gcode jaoks: {0}</value>
+  </data>
+  <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
+    <value>Tarkvara uuendus saadaval! Palun uuendage versioonile '{0}'.</value>
+  </data>
+  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
+    <value>Materjalide tüübid on uuendatud Firebase konfiguratsioonist.</value>
+  </data>
+  <data name="EventUpdateErrorFormated" xml:space="preserve">
+    <value>Viga uuenduste otsimisel: {0}</value>
+  </data>
+  <data name="EventUserIsAdministratorFormated" xml:space="preserve">
+    <value>Kasutaja '{0}' on administraator</value>
+  </data>
+  <data name="EventViewInitFormated" xml:space="preserve">
+    <value>Vaata init: {0}</value>
+  </data>
+  <data name="EventWebSocketClosedFormated" xml:space="preserve">
+    <value>WebSocket suleti taotluse saatmise ajal: {0}</value>
+  </data>
+  <data name="EventWebSocketMessageReceivedFormated" xml:space="preserve">
+    <value>WebSocketist saadud sõnum: {0}</value>
+  </data>
+  <data name="EventWebSocketOnCloseFormated" xml:space="preserve">
+    <value>Server sulges ühenduse WebSocketiga {0}.</value>
+  </data>
+  <data name="EventWebSocketOnErrorFormated" xml:space="preserve">
+    <value>Viga tekkis, kui üritati luua ühendust veebisoketiga aadressil {0}: {1}</value>
+  </data>
+  <data name="EventWebSocketOnOpenFormated" xml:space="preserve">
+    <value>WebSocket on edukalt ühendatud {0}</value>
+  </data>
+  <data name="EventWebSocketSendCommandFormated" xml:space="preserve">
+    <value>Command send to WebSocket: {0}</value>
+  </data>
+  <data name="Everything" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="ExcelExporter" xml:space="preserve">
+    <value>Excel eksport</value>
+  </data>
+  <data name="ExcelFile" xml:space="preserve">
+    <value>Excel fail</value>
+  </data>
+  <data name="ExcelTemplate" xml:space="preserve">
+    <value>Exceli mall</value>
+  </data>
+  <data name="ExcelTemplateCoordinates" xml:space="preserve">
+    <value>Excel malli koordinaadid</value>
+  </data>
+  <data name="ExcelTemplateCoordinatesNotes" xml:space="preserve">
+    <value>Te saate määrata meie arvutusobjekti omadusi koordinaatidele oma Exceli mallil. Seejärel kirjutab eksportija vastavad andmed etteantud Exceli mallifaili.</value>
+  </data>
+  <data name="ExcludeFromMarginCalculation" xml:space="preserve">
+    <value>Ara arvesta marginaali arvutusel</value>
+  </data>
+  <data name="ExcludeMaterialCostsFromMarginCalculation" xml:space="preserve">
+    <value>Ära arvesta materjali kulu marginaali arvutamisel</value>
+  </data>
+  <data name="ExcludePrinterCostsFromMarginCalculation" xml:space="preserve">
+    <value>Ära arvesta printeri kulusid marginaali arvutamisel</value>
+  </data>
+  <data name="ExcludeWorkstepsFromMarginCalculation" xml:space="preserve">
+    <value>Ära arvesta tööetappe marginaali arvutusse?</value>
+  </data>
+  <data name="ExecuteCommand" xml:space="preserve">
+    <value>Käsu täitmine</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Ekspordi</value>
+  </data>
+  <data name="ExportAsPdf" xml:space="preserve">
+    <value>Eksportida pdf-failina</value>
+  </data>
+  <data name="ExportDots" xml:space="preserve">
+    <value>Ekspordi...</value>
+  </data>
+  <data name="ExporterSettings" xml:space="preserve">
+    <value>Ekspordi seaded</value>
+  </data>
+  <data name="ExportExcel" xml:space="preserve">
+    <value>Eksport Exceli</value>
+  </data>
+  <data name="ExportPdf" xml:space="preserve">
+    <value>Eksport Pdf-i</value>
+  </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Eksport kliendi PDF-i</value>
+  </data>
+  <data name="Extruder" xml:space="preserve">
+    <value>Ekstruder</value>
+  </data>
+  <data name="Failrate" xml:space="preserve">
+    <value>Ebaõnnestumise sagedus</value>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Faxi number</value>
+  </data>
+  <data name="FDM" xml:space="preserve">
+    <value>FDM (Fused Deposition Modeling)®</value>
+  </data>
+  <data name="FieldCannotBeEmpty" xml:space="preserve">
+    <value>See fail ei saa olla tühi</value>
+  </data>
+  <data name="Filament" xml:space="preserve">
+    <value>Filament</value>
+  </data>
+  <data name="FilamentDiameter" xml:space="preserve">
+    <value>Filamendi diameeter</value>
+  </data>
+  <data name="FileAction" xml:space="preserve">
+    <value>Faili tegevus</value>
+  </data>
+  <data name="FileActionDelete" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="FileActionSetActive" xml:space="preserve">
+    <value>Määra aktiivseks</value>
+  </data>
+  <data name="FileDoesNotExistsFormated" xml:space="preserve">
+    <value>Faili '{0}' ei ole valitud asukohas olemas!</value>
+  </data>
+  <data name="FileExtensionFormatedInvalid" xml:space="preserve">
+    <value>Kasutage ainult faile laiendiga '{0}'!</value>
+  </data>
+  <data name="FileFilterDatabase" xml:space="preserve">
+    <value>Andmebaas (*.db)|*.db</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Faili nimi</value>
+  </data>
+  <data name="FileNameDoesNotMatchRegexPatternFormated" xml:space="preserve">
+    <value>Faili nimi '{0}' ei vasta regex-mustrile: '{1}'</value>
+  </data>
+  <data name="FIlePathIsInvalid" xml:space="preserve">
+    <value>Faili ei ole olemas või faililaiend ei ole kehtiv!</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>Failid</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Faili tüüp</value>
+  </data>
+  <data name="Fill" xml:space="preserve">
+    <value>Täide</value>
+  </data>
+  <data name="FilterApplicationFile" xml:space="preserve">
+    <value>Rakendus (*.exe)|*.exe</value>
+  </data>
+  <data name="FilterCosts" xml:space="preserve">
+    <value>Filtri kulu</value>
+  </data>
+  <data name="FilterImageFile" xml:space="preserve">
+    <value>Foto (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filtrid</value>
+  </data>
+  <data name="FinalRecomendedPrice" xml:space="preserve">
+    <value>Objekti lõplik soovitatav hind:</value>
+  </data>
+  <data name="FindMaterialInPresets" xml:space="preserve">
+    <value>Otsi materjal eelseadistustest</value>
+  </data>
+  <data name="FindPrinterInPresets" xml:space="preserve">
+    <value>Leia printer eelseadistustest</value>
+  </data>
+  <data name="FixCost" xml:space="preserve">
+    <value>Fikseeritud hind</value>
+  </data>
+  <data name="FixCosts" xml:space="preserve">
+    <value>Fikseeritud kulud</value>
+  </data>
+  <data name="FixedCosts" xml:space="preserve">
+    <value>Fikseeritud kulu</value>
+  </data>
+  <data name="FlashForge" xml:space="preserve">
+    <value>FlashForge</value>
+  </data>
+  <data name="Flow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="FolderDoesNotExist" xml:space="preserve">
+    <value>Kaust ei ole olemas</value>
+  </data>
+  <data name="FormatNotSupportedAnyMore" xml:space="preserve">
+    <value>Faili tüüpi '{0}' ei kasutata enam!</value>
+  </data>
+  <data name="GCode" xml:space="preserve">
+    <value>GCode</value>
+  </data>
+  <data name="GcodeCodeLineEditor" xml:space="preserve">
+    <value>Gcode redaktor</value>
+  </data>
+  <data name="GCodeInfo" xml:space="preserve">
+    <value>GCode Info</value>
+  </data>
+  <data name="GcodeInfos" xml:space="preserve">
+    <value>Gcode info</value>
+  </data>
+  <data name="GcodeLines" xml:space="preserve">
+    <value>GCode read</value>
+  </data>
+  <data name="GcodeParser" xml:space="preserve">
+    <value>Gcode analüüsija</value>
+  </data>
+  <data name="GcodeParserKnownSlicersNote" xml:space="preserve">
+    <value>Kui see valik on märgitud, kontrollib parser kõigepealt, kas kasutatud slicer on teada ja analüüsib, kas vajalikud väärtused on gcode-failis kommentaarina esitatud. See suurendab kiirust ja täpsust.</value>
+  </data>
+  <data name="GcodeParserNote" xml:space="preserve">
+    <value>Kui te impordite gcode faili ja siin puuduvad andmed, palun saatke meile oma gcode fail ja me uuendame meie parserit.</value>
+  </data>
+  <data name="GcodeParserPreferCommentValuesFromKnownSlicers" xml:space="preserve">
+    <value>Eelista väärtuseid, mis on märgitud tuntud slicerite kommentaarides?</value>
+  </data>
+  <data name="GcodeParserPrintTimeCalculation" xml:space="preserve">
+    <value>Prindi aja kalkuleerimine</value>
+  </data>
+  <data name="Gcodes" xml:space="preserve">
+    <value>Gcode'id</value>
+  </data>
+  <data name="GcodeViewer" xml:space="preserve">
+    <value>Gcode vaatleja</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Üldine</value>
+  </data>
+  <data name="GetAccessToken" xml:space="preserve">
+    <value>Hangi ligipääsu token</value>
+  </data>
+  <data name="GitHub" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="GloveCosts" xml:space="preserve">
+    <value>Kinda kulu</value>
+  </data>
+  <data name="Gloves" xml:space="preserve">
+    <value>Kindad</value>
+  </data>
+  <data name="GoOneDirectoryBack" xml:space="preserve">
+    <value>Üks kaust tagasi</value>
+  </data>
+  <data name="GoPro" xml:space="preserve">
+    <value>Saage nüüd Pro versioon!</value>
+  </data>
+  <data name="GoToOctoPrintInBrowser" xml:space="preserve">
+    <value>Ava OctoPrint</value>
+  </data>
+  <data name="GoToRepetierServerProInBrowser" xml:space="preserve">
+    <value>Ava Repetier Server Pro</value>
+  </data>
+  <data name="GoToSettings" xml:space="preserve">
+    <value>Sisene seadistustesse</value>
+  </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Grammi</value>
+  </data>
+  <data name="GUI" xml:space="preserve">
+    <value>GUI (graafiline kasutajaliides)</value>
+  </data>
+  <data name="HandlingFee" xml:space="preserve">
+    <value>Käsitluse tasu</value>
+  </data>
+  <data name="HasHeatbed" xml:space="preserve">
+    <value>Kas on soojendusega platvorm?</value>
+  </data>
+  <data name="HeaderFixCostsPerYear" xml:space="preserve">
+    <value>Fikseeritud kulud / aasta</value>
+  </data>
+  <data name="HeaderPriceConsistsOf" xml:space="preserve">
+    <value>- Hind koosneb -</value>
+  </data>
+  <data name="HeaderPrintTimeConsistsOf" xml:space="preserve">
+    <value>Prindi aeg koonseb</value>
+  </data>
+  <data name="HeaderVariableCostsPerYear" xml:space="preserve">
+    <value>Muutuvkulud / aasta</value>
+  </data>
+  <data name="Heatbed" xml:space="preserve">
+    <value>Heatbed</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Kõrgus</value>
+  </data>
+  <data name="HelpMessage_CustomAdditionsWithSameOrder" xml:space="preserve">
+    <value>Sama järjekorraga kohandatud lisad summeeritakse. Seejärel kohaldatakse saadud määra arvutushinnale. Näiteks on teil üks lisa 30% ja teine 10%. Mõlemad on järjekorraga 0. Seega lisatakse hinnale 40%.</value>
+  </data>
+  <data name="HelpMessage_DefaultPrintServer" xml:space="preserve">
+    <value>Siin valitud printimisserver määratakse teie gkoodi saatmiseks vaikimisi.</value>
+  </data>
+  <data name="HelpMessage_OverwriteCurrencySymbol" xml:space="preserve">
+    <value>See kirjutab üle hetkel valitud keele valuuta sümboli vaikeväärtuse.</value>
+  </data>
+  <data name="HelpMessage_OverwriteNumberFormat" xml:space="preserve">
+    <value>Valikuga muudetakse kogu numbrite vorming ja kirjutatakse üle. See sisaldab numbrite, kuupäevade jne vorminguid.</value>
+  </data>
+  <data name="HelpTextNewGcodeSelectionMethod" xml:space="preserve">
+    <value>Mitme faili toe tõttu on nüüd võimalik lisada rohkem kui 1 gcode fail kalkulatsioonile. Kui sul ei ole gcode faili siis saad sisestada prindi andmed käsitsi kasutades vasakut nuppu.</value>
+  </data>
+  <data name="HelpTranslate" xml:space="preserve">
+    <value>Aidake seda tööriista tõlkida?</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Peidetud</value>
+  </data>
+  <data name="HiddenApplications" xml:space="preserve">
+    <value>Peitatud rakendused</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Peida</value>
+  </data>
+  <data name="HintFeatureDisabledInThisRelease" xml:space="preserve">
+    <value>See omadus on hetkel välja lülitatud ning on saadaval hilisema uuendusega.</value>
+  </data>
+  <data name="HintUseAndHoldCtrlToMarkMore" xml:space="preserve">
+    <value>Nimekirjast mitme valiku tegemiseks hoia all ctrl nuppu</value>
+  </data>
+  <data name="HomeAxis" xml:space="preserve">
+    <value>Kodune telg</value>
+  </data>
+  <data name="HourlyMachineRates" xml:space="preserve">
+    <value>Masina töötunni hind</value>
+  </data>
+  <data name="HourRate" xml:space="preserve">
+    <value>Tunnitasu</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="ideaMaker" xml:space="preserve">
+    <value>ideaMaker</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Impordi</value>
+  </data>
+  <data name="ImportGcodeAfterSlicingCLI" xml:space="preserve">
+    <value>Importida gkoodi otse pärast viilutamist (ainult CLI)</value>
+  </data>
+  <data name="IncludeAlphaVersions" xml:space="preserve">
+    <value>Kaasa alpha versioonid?</value>
+  </data>
+  <data name="IncludeBetaVersions" xml:space="preserve">
+    <value>Kaasa beta versioonid?</value>
+  </data>
+  <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
+    <value>Sisaldab automaatselt faili tee '[failpath]' käsu lõpus</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="InfoFactorToCalculateWeightOutOfLiterOrMililiter" xml:space="preserve">
+    <value>This factor is needed if you add liter / milliliter instead of g or kg. The tool needs to know how much liter a kg has. For instance your powder is 2kg and the volume in liter is 4l, enter 2 (1kg = 2l)</value>
+  </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>See võtab arvesse vajalike filtrite kulusid. Enamasti määrate 1 filtri printimistöö kohta, et filtreerida oma vaiku pärast seda.</value>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>See võtab arvesse vajalikke kindaid. Saate määrata nii vajalike kinnaste koguse kui ka selle maksumuse. Enamasti lisate 2 kinnast trükitöö jaoks.</value>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>See võtab arvesse vajalikku isopropanooli (või muud puhastusvahendit). Siin saate määrata vajamineva koguse ühe trükitöö kohta, samuti konteineri maksumuse.</value>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>See võtab arvesse muudatusi mitme materjali trükkimisel. Siin saate määrata summa, mida soovite arvutada iga materjali muutuse kohta.</value>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>See võtab arvesse pihusti kulumist. Siin saate määrata summa ühe printimistöö kohta. Näiteks kui teie düüs maksab 50$ ja kestab umbes 1000 printimist, siis sisestage siia 0,05$.</value>
+  </data>
+  <data name="InfoPowderRefreshing" xml:space="preserve">
+    <value>This takes the powder needed for refreshing, additionally to the powder needed for the object to print, into account. Add the minimum needed powder for the print job. The tool will calculate the refreshed material like: (min. powder in printer - powder for object) * refresh rate set for the material used.</value>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>See võtab arvesse trükilehe kulumist. Siin saate määrata summa ühe printimistöö kohta. Näiteks kui teie trükileht maksab 50$ ja kestab umbes 1.000 väljatrükki, siis sisestage siia 0,05$.</value>
+  </data>
+  <data name="InfoPrivacyPolicy" xml:space="preserve">
+    <value>Me hoolime teie privaatsusest! Seetõttu ei kogu ega jaga me üldse ühtegi teie väärtuslikku teavet! Tööriist töötab täiesti offline. Ainult juhul, kui olete pro kasutaja, kontrollib rakendus aeg-ajalt teie litsentsi.</value>
+  </data>
+  <data name="InfoProcedureSpecificAdditions" xml:space="preserve">
+    <value>Some procedures have specific methods needed to be taken into account for the calculation. For instance in SLS there is a material refreshing. In this section you can set those special additions (if available).</value>
+  </data>
+  <data name="InterestRate" xml:space="preserve">
+    <value>Interressimäär</value>
+  </data>
+  <data name="Invalid" xml:space="preserve">
+    <value>Puudulik</value>
+  </data>
+  <data name="IsCaseSensitiv" xml:space="preserve">
+    <value>On suur- ja väiketähtedega</value>
+  </data>
+  <data name="IsCheckingLicenseState" xml:space="preserve">
+    <value>Litsentsi seisundi kontrollimine...</value>
+  </data>
+  <data name="IsCustomerCompany" xml:space="preserve">
+    <value>Kas klient on juriidiline isik?</value>
+  </data>
+  <data name="IsDownloadingFileDots" xml:space="preserve">
+    <value>Laen alla faile....</value>
+  </data>
+  <data name="IsLoadingFilesDots" xml:space="preserve">
+    <value>Laeb faile...</value>
+  </data>
+  <data name="IsSyncingNowDots" xml:space="preserve">
+    <value>Sünkroniseerimas...</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Võti</value>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Kilogram</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>Tüüp</value>
+  </data>
+  <data name="KISSlicer" xml:space="preserve">
+    <value>KISSlicer</value>
+  </data>
+  <data name="KnownSlicersForCommentRead" xml:space="preserve">
+    <value>Tuntud slicer kommentaaride lugemiseks</value>
+  </data>
+  <data name="LabelAdditional" xml:space="preserve">
+    <value>Lisa:</value>
+  </data>
+  <data name="LabelAdditionalCosts" xml:space="preserve">
+    <value>Muud lisakulud:</value>
+  </data>
+  <data name="LabelAdditionalWorkstepCosts" xml:space="preserve">
+    <value>Täiendavad tööetapid:</value>
+  </data>
+  <data name="LabelAddress" xml:space="preserve">
+    <value>Aadress:</value>
+  </data>
+  <data name="LabelAmountOfFiltersInPackage" xml:space="preserve">
+    <value>Filtreid pakendis:</value>
+  </data>
+  <data name="LabelAmountOfGlovesInPackage" xml:space="preserve">
+    <value>Kinnaste arv pakis:</value>
+  </data>
+  <data name="LabelAPIKeyRepetierMandatory" xml:space="preserve">
+    <value>Sinu API võti*:</value>
+  </data>
+  <data name="LabelApiVersion" xml:space="preserve">
+    <value>API versioon:</value>
+  </data>
+  <data name="LabelAttributeMandatory" xml:space="preserve">
+    <value>Täeind:*</value>
+  </data>
+  <data name="LabelBaudrate" xml:space="preserve">
+    <value>Baudrate:</value>
+  </data>
+  <data name="LabelBuildVolume" xml:space="preserve">
+    <value>Ehitusmaht:</value>
+  </data>
+  <data name="LabelCalcDepreciation" xml:space="preserve">
+    <value>Kalkuleeritud amortisatsioon:</value>
+  </data>
+  <data name="LabelCalculatedPricePerGlove" xml:space="preserve">
+    <value>Ühe kinda hind:</value>
+  </data>
+  <data name="LabelCalculatedPricePerLiterIsopropanol" xml:space="preserve">
+    <value>Liitri hind:</value>
+  </data>
+  <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
+    <value>Kalkulatsiooni ajapõhi*:</value>
+  </data>
+  <data name="LabelCalculationTyepMandatory" xml:space="preserve">
+    <value>Kalkulatsiooni tüüp:*</value>
+  </data>
+  <data name="LabelCity" xml:space="preserve">
+    <value>Linn:</value>
+  </data>
+  <data name="LabelColor" xml:space="preserve">
+    <value>Värv:</value>
+  </data>
+  <data name="LabelCompanyName" xml:space="preserve">
+    <value>Ettevõte:</value>
+  </data>
+  <data name="LabelConentOfIsopropanolInContainer" xml:space="preserve">
+    <value>Pakendi sisu:</value>
+  </data>
+  <data name="LabelConsoleOutput" xml:space="preserve">
+    <value>Konsooli väljund:</value>
+  </data>
+  <data name="LabelContactPerson" xml:space="preserve">
+    <value>Kontaktisik:</value>
+  </data>
+  <data name="LabelContainerPrice" xml:space="preserve">
+    <value>Pakendi hind:</value>
+  </data>
+  <data name="LabelCosts:" xml:space="preserve">
+    <value>Kulud:</value>
+  </data>
+  <data name="LabelCostsPerMaterialChangesManadatory" xml:space="preserve">
+    <value>Ühe materjali vahetuse kulu:</value>
+  </data>
+  <data name="LabelCountry" xml:space="preserve">
+    <value>Riik:</value>
+  </data>
+  <data name="LabelCountryCode" xml:space="preserve">
+    <value>Riigi kood:</value>
+  </data>
+  <data name="LabelCreatingGcodeLayerModel" xml:space="preserve">
+    <value>Gcode kihi mudeli loomine:</value>
+  </data>
+  <data name="LabelCuringDuration" xml:space="preserve">
+    <value>Kuivatamise pikkus:</value>
+  </data>
+  <data name="LabelCurrentPath" xml:space="preserve">
+    <value>Praegune viit:</value>
+  </data>
+  <data name="LabelCustomAdditions" xml:space="preserve">
+    <value>Vali üks või mitu kohandatud lisa mis liidetakse hiljem kalkulatsiooni hinnale.</value>
+  </data>
+  <data name="LabelCustomAmount" xml:space="preserve">
+    <value>Palun sisestage oma jootraha jaoks kohandatud summa!</value>
+  </data>
+  <data name="LabelCustomerId" xml:space="preserve">
+    <value>Kliendi Id:</value>
+  </data>
+  <data name="LabelDateOfEULAAgreement" xml:space="preserve">
+    <value>Kokkuleppe kuupäev:</value>
+  </data>
+  <data name="LabelDateTime" xml:space="preserve">
+    <value>Kuupäev/kell:</value>
+  </data>
+  <data name="LabelDebitorNumber" xml:space="preserve">
+    <value>Võlausaldaja number:</value>
+  </data>
+  <data name="LabelDefaultMaterialsForCalculation" xml:space="preserve">
+    <value>Vaikimisi materjal(id) arvutuste jaoks:</value>
+  </data>
+  <data name="LabelDefaultPrintersForCalculation" xml:space="preserve">
+    <value>Vaikimisi printer(id) arvutuste jaoks:</value>
+  </data>
+  <data name="LabelDefaultWorkstepsForCalculation" xml:space="preserve">
+    <value>Vaikimisi tööetapid arvutuste jaoks:</value>
+  </data>
+  <data name="LabelDensityMandatory" xml:space="preserve">
+    <value>Tihedus:*</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Kirjeldus:</value>
+  </data>
+  <data name="LabelDonationInfo" xml:space="preserve">
+    <value>Doonorlust teostab PayPal hiljem. Teid suunatakse ümber PayPal.me-le, kui vajutate nupule "Annetada PayPaliga".</value>
+  </data>
+  <data name="LabelDonationThankYou" xml:space="preserve">
+    <value>Kiitus, et kaalute annetuse tegemist! See on väga teretulnud.</value>
+  </data>
+  <data name="LabelDownloadSourceCode" xml:space="preserve">
+    <value>Laadige alla lähtekood:</value>
+  </data>
+  <data name="LabelDownloadUri" xml:space="preserve">
+    <value>Allalaadimise URL:</value>
+  </data>
+  <data name="LabelDuration" xml:space="preserve">
+    <value>Kestvus:</value>
+  </data>
+  <data name="LabelEmailAddress" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="LabelEnableLoggingRepetierServerPro" xml:space="preserve">
+    <value>Käsu saatmine WebSocketile: {0}Enable logging for Repetier Server Pro connection</value>
+  </data>
+  <data name="LabelEnableSecureConnectionRepetierServerPro" xml:space="preserve">
+    <value>Lubage turvaline ühendus (SSL)</value>
+  </data>
+  <data name="LabelEnergy" xml:space="preserve">
+    <value>Energia:</value>
+  </data>
+  <data name="LabelEnergyCosts" xml:space="preserve">
+    <value>Energiakulud:</value>
+  </data>
+  <data name="LabelEnergyCostsMandatory" xml:space="preserve">
+    <value>Energiakulud*:</value>
+  </data>
+  <data name="LabelExampleCurrency" xml:space="preserve">
+    <value>Näite kurss:</value>
+  </data>
+  <data name="LabelExampleDateTime" xml:space="preserve">
+    <value>Näite kuupäev:</value>
+  </data>
+  <data name="LabelExamples" xml:space="preserve">
+    <value>Näited:</value>
+  </data>
+  <data name="LabelExcelColumnMandatory" xml:space="preserve">
+    <value>Veerg:*</value>
+  </data>
+  <data name="LabelExcelRowMandatory" xml:space="preserve">
+    <value>Rida:*</value>
+  </data>
+  <data name="LabelFactorLiterToKgMandatory" xml:space="preserve">
+    <value>Liitri ja kg suhte faktor:</value>
+  </data>
+  <data name="LabelFailRate" xml:space="preserve">
+    <value>Ebaõnnestumise määr:</value>
+  </data>
+  <data name="LabelFaxNumber" xml:space="preserve">
+    <value>Faxi number:</value>
+  </data>
+  <data name="LabelFilamentDensity" xml:space="preserve">
+    <value>Filamendi tihedus:</value>
+  </data>
+  <data name="LabelFilamentType" xml:space="preserve">
+    <value>Filamendi tüüp:</value>
+  </data>
+  <data name="LabelFilamentUsedLength" xml:space="preserve">
+    <value>Kasutatav filament:</value>
+  </data>
+  <data name="LabelFilamentWeight" xml:space="preserve">
+    <value>Filamendi kaal:</value>
+  </data>
+  <data name="LabelFileFormatMandatory" xml:space="preserve">
+    <value>Faili formaat:*</value>
+  </data>
+  <data name="LabelFileName" xml:space="preserve">
+    <value>Faili nimi:</value>
+  </data>
+  <data name="LabelFileNameMandatory" xml:space="preserve">
+    <value>Faili nimi:*</value>
+  </data>
+  <data name="LabelFiltersPackagePrice" xml:space="preserve">
+    <value>Filtri pakendi hind:</value>
+  </data>
+  <data name="LabelFiltersPerJob" xml:space="preserve">
+    <value>Filtreid ühe töö kohta:</value>
+  </data>
+  <data name="LabelFirstName" xml:space="preserve">
+    <value>Eesnimi:</value>
+  </data>
+  <data name="LabelFixedPrice" xml:space="preserve">
+    <value>Fikseeritud masinatunni määr:</value>
+  </data>
+  <data name="LabelFolder" xml:space="preserve">
+    <value>Kaust:</value>
+  </data>
+  <data name="LabelFoundHourlyMachineRates" xml:space="preserve">
+    <value>Leitud masina töötunni hinnad:</value>
+  </data>
+  <data name="LabelFoundManufacturers" xml:space="preserve">
+    <value>Leitud tootjad:</value>
+  </data>
+  <data name="LabelFoundMaterials" xml:space="preserve">
+    <value>Leitud materjalid:</value>
+  </data>
+  <data name="LabelFoundMaterialTypes" xml:space="preserve">
+    <value>Leitud materjali tüübid:</value>
+  </data>
+  <data name="LabelFoundOctoPrintServers" xml:space="preserve">
+    <value>Leitud OctoPrint serverid:</value>
+  </data>
+  <data name="LabelFoundPrinters" xml:space="preserve">
+    <value>Leitud printerid:</value>
+  </data>
+  <data name="LabelFoundRepetierProServer" xml:space="preserve">
+    <value>Leitud Repetier serverid:</value>
+  </data>
+  <data name="LabelFoundSuppliers" xml:space="preserve">
+    <value>Leitud tarnijad:</value>
+  </data>
+  <data name="LabelFoundWorkstepCategories" xml:space="preserve">
+    <value>Leitud tööetappide kategooriad:</value>
+  </data>
+  <data name="LabelFoundWorksteps" xml:space="preserve">
+    <value>Leitud tööetapid:</value>
+  </data>
+  <data name="LabelGcode" xml:space="preserve">
+    <value>Gcode:</value>
+  </data>
+  <data name="LabelGcodeOrPrintInformation" xml:space="preserve">
+    <value>Gcode / prindi andmed:</value>
+  </data>
+  <data name="LabelGlovesPackagePrice" xml:space="preserve">
+    <value>Kinda paki hind:</value>
+  </data>
+  <data name="LabelGlovesPerJob" xml:space="preserve">
+    <value>Ühe töö kohta kuluvate kinnaste arv:</value>
+  </data>
+  <data name="LabelGuidReadOnly" xml:space="preserve">
+    <value>GUID (ainult lugemiseks):</value>
+  </data>
+  <data name="LabelHandlingFee" xml:space="preserve">
+    <value>Käitlustasu:</value>
+  </data>
+  <data name="LabelHasHeatbed" xml:space="preserve">
+    <value>On soojendusega prindi plaadiga:</value>
+  </data>
+  <data name="LabelHeatbed" xml:space="preserve">
+    <value>Heatbed:</value>
+  </data>
+  <data name="LabelHeatbedTemp" xml:space="preserve">
+    <value>Prindiplaadi temperatuur:</value>
+  </data>
+  <data name="LabelHeatbedTempMandatory" xml:space="preserve">
+    <value>Prindiplaadi temp. *:</value>
+  </data>
+  <data name="LabelHours" xml:space="preserve">
+    <value>Tunnid:</value>
+  </data>
+  <data name="LabelIncludedTax" xml:space="preserve">
+    <value>Sisaldab maksu:</value>
+  </data>
+  <data name="LabelInterestMandatory" xml:space="preserve">
+    <value>Intress*:</value>
+  </data>
+  <data name="LabelInterval" xml:space="preserve">
+    <value>Intervall:</value>
+  </data>
+  <data name="LabelIPAdressMandatory" xml:space="preserve">
+    <value>IP aadress*:</value>
+  </data>
+  <data name="LabelIsAvtiveMandatory" xml:space="preserve">
+    <value>On aktiivne*:</value>
+  </data>
+  <data name="LabelIsManufacturerActive" xml:space="preserve">
+    <value>Tootja on aktiivne ostudeks</value>
+  </data>
+  <data name="LabelIsopropanolContainerPrice" xml:space="preserve">
+    <value>Isopropanooli ühe pakendi hind:</value>
+  </data>
+  <data name="LabelIsSupplierActive" xml:space="preserve">
+    <value>Tarnija on aktiivne ostudeks</value>
+  </data>
+  <data name="LabelIsSupplierActiveMandatory" xml:space="preserve">
+    <value>On aktiivne*:</value>
+  </data>
+  <data name="LabelLastName" xml:space="preserve">
+    <value>Perekonnanimi:</value>
+  </data>
+  <data name="LabelLocation" xml:space="preserve">
+    <value>Koht:</value>
+  </data>
+  <data name="LabelLocationCosts" xml:space="preserve">
+    <value>Koha kulud:</value>
+  </data>
+  <data name="LabelLogo" xml:space="preserve">
+    <value>Logo:</value>
+  </data>
+  <data name="LabelMachineCosts" xml:space="preserve">
+    <value>Masinakulud:</value>
+  </data>
+  <data name="LabelMachineHourRate" xml:space="preserve">
+    <value>Masinatööaja määr:</value>
+  </data>
+  <data name="LabelMachineHoursMandatory" xml:space="preserve">
+    <value>Masina tööaeg:*</value>
+  </data>
+  <data name="LabelMachineHoursPerMonthMandatory" xml:space="preserve">
+    <value>Masinatunnid kuus*:</value>
+  </data>
+  <data name="LabelMachineHoursPerYearMandatory" xml:space="preserve">
+    <value>Masinatunnid aastas*:</value>
+  </data>
+  <data name="LabelMainenanceAndRepair" xml:space="preserve">
+    <value>Hooldus- ja remondikulud:</value>
+  </data>
+  <data name="LabelMaintenance" xml:space="preserve">
+    <value>Hooldus:</value>
+  </data>
+  <data name="LabelManufacturer" xml:space="preserve">
+    <value>Tootja:</value>
+  </data>
+  <data name="LabelManufacturerNameMandatory" xml:space="preserve">
+    <value>Tootja nimi*:</value>
+  </data>
+  <data name="LabelMargin" xml:space="preserve">
+    <value>Marginaal:</value>
+  </data>
+  <data name="LabelMaterialChangesPerPrint" xml:space="preserve">
+    <value>Materjali vahetusi ühe prindi kohta:</value>
+  </data>
+  <data name="LabelMaterialCosts" xml:space="preserve">
+    <value>Materjalikulud:</value>
+  </data>
+  <data name="LabelMaterialKindMandatory" xml:space="preserve">
+    <value>Materjali liik*:</value>
+  </data>
+  <data name="LabelMaterialMandatory" xml:space="preserve">
+    <value>Materjal:*</value>
+  </data>
+  <data name="LabelMaterialTypeMandatory" xml:space="preserve">
+    <value>Materjali tüüp*:</value>
+  </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Max. logo laius:</value>
+  </data>
+  <data name="LabelMaxPowerConsumption" xml:space="preserve">
+    <value>Max. energiatarve:</value>
+  </data>
+  <data name="LabelMaxPowerConsumptionMandatory" xml:space="preserve">
+    <value>Maksimum voolutarve*:</value>
+  </data>
+  <data name="LabelMinPowderInBuildAreaMandatory" xml:space="preserve">
+    <value>Pulber prindi alal:*</value>
+  </data>
+  <data name="LabelNameMandatory" xml:space="preserve">
+    <value>Nimi*:</value>
+  </data>
+  <data name="LabelNozzle" xml:space="preserve">
+    <value>Düüs:</value>
+  </data>
+  <data name="LabelNozzleTemp" xml:space="preserve">
+    <value>Düüsi temperatuur:</value>
+  </data>
+  <data name="LabelOccurredAtFormated" xml:space="preserve">
+    <value>At: {0}</value>
+  </data>
+  <data name="LabelOrderIdMandatory" xml:space="preserve">
+    <value>Tellimus:*</value>
+  </data>
+  <data name="LabelOrUsePreDefinedAmoutns" xml:space="preserve">
+    <value>või vali üks eel määratud kogus allpool.</value>
+  </data>
+  <data name="LabelOutputFileFormatMandatory" xml:space="preserve">
+    <value>Regex väljundfaili jaoks:*</value>
+  </data>
+  <data name="LabelPackageMandatory" xml:space="preserve">
+    <value>Pakend*:</value>
+  </data>
+  <data name="LabelPackagePrice" xml:space="preserve">
+    <value>Paki hind:</value>
+  </data>
+  <data name="LabelPackageSize" xml:space="preserve">
+    <value>Pakendi suurus:</value>
+  </data>
+  <data name="LabelParsingGcode" xml:space="preserve">
+    <value>G-koodi analüüs:</value>
+  </data>
+  <data name="LabelPercentageMandatory" xml:space="preserve">
+    <value>Protsent:*</value>
+  </data>
+  <data name="LabelPhoneNumber" xml:space="preserve">
+    <value>Tel:</value>
+  </data>
+  <data name="LabelPieces" xml:space="preserve">
+    <value>Kogus</value>
+  </data>
+  <data name="LabelPingCounter" xml:space="preserve">
+    <value>Ping loendur:</value>
+  </data>
+  <data name="LabelPolymer" xml:space="preserve">
+    <value>Polümeer:</value>
+  </data>
+  <data name="LabelPort" xml:space="preserve">
+    <value>Port:</value>
+  </data>
+  <data name="LabelPortMandatory" xml:space="preserve">
+    <value>Port:*</value>
+  </data>
+  <data name="LabelPowerLevel" xml:space="preserve">
+    <value>Võimsuse tase:</value>
+  </data>
+  <data name="LabelPreDefinedAmounts" xml:space="preserve">
+    <value>Eelnevalt määratud kogused</value>
+  </data>
+  <data name="LabelPrice" xml:space="preserve">
+    <value>Hind:</value>
+  </data>
+  <data name="LabelPriceMandatory" xml:space="preserve">
+    <value>Hind*:</value>
+  </data>
+  <data name="LabelPricePerMinute" xml:space="preserve">
+    <value>Minuti hind:</value>
+  </data>
+  <data name="LabelPriceWithoutTax" xml:space="preserve">
+    <value>Ilma maksudeta</value>
+  </data>
+  <data name="LabelPrintDurationMandatory" xml:space="preserve">
+    <value>Prindi kestvus*:</value>
+  </data>
+  <data name="LabelPrinter" xml:space="preserve">
+    <value>Printer:</value>
+  </data>
+  <data name="LabelPrinterModelMandatory" xml:space="preserve">
+    <value>Printeri mudel*:</value>
+  </data>
+  <data name="LabelPrinterNameMandatory" xml:space="preserve">
+    <value>Printeri nimi*:</value>
+  </data>
+  <data name="LabelPrinterProfile" xml:space="preserve">
+    <value>Printeri profiil:</value>
+  </data>
+  <data name="LabelPrinterSlug" xml:space="preserve">
+    <value>Printeri süler:</value>
+  </data>
+  <data name="LabelPrinterState" xml:space="preserve">
+    <value>Printeri olek:</value>
+  </data>
+  <data name="LabelPrinterTypeMandatory" xml:space="preserve">
+    <value>Printeri tüüp*:</value>
+  </data>
+  <data name="LabelPrintingTime" xml:space="preserve">
+    <value>Orienteeruv prindi aeg:</value>
+  </data>
+  <data name="LabelPrintTimeCorrectionValue" xml:space="preserve">
+    <value>Prindi aja korrektuuri koefitsient:</value>
+  </data>
+  <data name="LabelProfile" xml:space="preserve">
+    <value>Profiil:</value>
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value>Progress:</value>
+  </data>
+  <data name="LabelProjectNameMandatory" xml:space="preserve">
+    <value>Projekti nimi:*</value>
+  </data>
+  <data name="LabelPropertyMandatory" xml:space="preserve">
+    <value>Eraldis:*</value>
+  </data>
+  <data name="LabelQuantity" xml:space="preserve">
+    <value>Kogus:</value>
+  </data>
+  <data name="LabelQuantityMandatory" xml:space="preserve">
+    <value>Kogus*:</value>
+  </data>
+  <data name="LabelRecommendedPrice" xml:space="preserve">
+    <value>Soovitatav hind:</value>
+  </data>
+  <data name="LabelRefreshedMaterial" xml:space="preserve">
+    <value>Värskenduse materjal:</value>
+  </data>
+  <data name="LabelRefreshRateMandatory" xml:space="preserve">
+    <value>Värskenduse määr:*</value>
+  </data>
+  <data name="LabelRepetierServerAddressMandatory" xml:space="preserve">
+    <value>IP aadress / domeen:*</value>
+  </data>
+  <data name="LabelReplacemenCostsManadatory" xml:space="preserve">
+    <value>Vahetuse kulud*:</value>
+  </data>
+  <data name="LabelSafetyDatasheet" xml:space="preserve">
+    <value>Ohutuse andmeleht:</value>
+  </data>
+  <data name="LabelSelectCurrentCalculationMandatory" xml:space="preserve">
+    <value>Vali kalkulatsioon*:</value>
+  </data>
+  <data name="LabelSelectCurrentMaterialMandatory" xml:space="preserve">
+    <value>Vali materjal*:</value>
+  </data>
+  <data name="LabelSelectCurrentPrinterMandatory" xml:space="preserve">
+    <value>Vali printer*:</value>
+  </data>
+  <data name="LabelSelectedCaculation" xml:space="preserve">
+    <value>Valitud kalkulatsioon:</value>
+  </data>
+  <data name="LabelSelectedCustomer" xml:space="preserve">
+    <value>Valitud klient:</value>
+  </data>
+  <data name="LabelSelectedFiles" xml:space="preserve">
+    <value>Valitud fail(id):</value>
+  </data>
+  <data name="LabelSelectFilesFromList" xml:space="preserve">
+    <value>Vali fail(id) nimekirjast</value>
+  </data>
+  <data name="LabelSelectFromList" xml:space="preserve">
+    <value>Valige nimekirjast:</value>
+  </data>
+  <data name="LabelSelectMaterialMandatory" xml:space="preserve">
+    <value>Vali materjal*:</value>
+  </data>
+  <data name="LabelSelectPrinter" xml:space="preserve">
+    <value>Vali oma printer:</value>
+  </data>
+  <data name="LabelSelectPrinterFromList" xml:space="preserve">
+    <value>Valige nimekirjast printer:</value>
+  </data>
+  <data name="LabelSelectTargetProcedure" xml:space="preserve">
+    <value>Vali protseduur:</value>
+  </data>
+  <data name="LabelSelectTheSettingsYouWantToMigrate" xml:space="preserve">
+    <value>Vali soovitud seaded mida soovid kanda allolevasse andmebaasi:</value>
+  </data>
+  <data name="LabelSelectTheSettingsYouWantToReset" xml:space="preserve">
+    <value>Valige seaded, mida soovite lähtestada:</value>
+  </data>
+  <data name="LabelSerialPort" xml:space="preserve">
+    <value>Seeriaport:</value>
+  </data>
+  <data name="LabelServerMandatory" xml:space="preserve">
+    <value>Server:*</value>
+  </data>
+  <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
+    <value>Leitud seadete võtmed ülekandeks: </value>
+  </data>
+  <data name="LabelShopUri" xml:space="preserve">
+    <value>Poe aadress:</value>
+  </data>
+  <data name="LabelSingleFailPrintDuration" xml:space="preserve">
+    <value>Üksiku ebaõnnestumise aeg:</value>
+  </data>
+  <data name="LabelSinglePrintDuration" xml:space="preserve">
+    <value>Üksiku prindi aeg:</value>
+  </data>
+  <data name="LabelSKU" xml:space="preserve">
+    <value>SKU:</value>
+  </data>
+  <data name="LabelSlicer" xml:space="preserve">
+    <value>Slicer:</value>
+  </data>
+  <data name="LabelSlicerAdditionalCommands" xml:space="preserve">
+    <value>Lisakäsud:</value>
+  </data>
+  <data name="LabelSlicerNameMandatory" xml:space="preserve">
+    <value>Sliceri nimi:*</value>
+  </data>
+  <data name="LabelSlicerPathMandatory" xml:space="preserve">
+    <value>Sliceri tee:*</value>
+  </data>
+  <data name="LabelSlicerUsageTypeMandatory" xml:space="preserve">
+    <value>Kasutustüüp:*</value>
+  </data>
+  <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
+    <value>Määra uus valuuta sümbol</value>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Rulli kaal:</value>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Ühiku rulli kaal:</value>
+  </data>
+  <data name="LabelStl" xml:space="preserve">
+    <value>STL:</value>
+  </data>
+  <data name="LabelStoredEventsAmountMandatory" xml:space="preserve">
+    <value>Salvestatud sündmuste arv:*</value>
+  </data>
+  <data name="LabelStreet" xml:space="preserve">
+    <value>Tänav:</value>
+  </data>
+  <data name="LabelSubTotal" xml:space="preserve">
+    <value>Vahesumma:</value>
+  </data>
+  <data name="LabelSupplement" xml:space="preserve">
+    <value>Lisand:</value>
+  </data>
+  <data name="LabelSupplierNameMandatory" xml:space="preserve">
+    <value>Tarnija nimi*:</value>
+  </data>
+  <data name="LabelTargetModelGroupMandatory" xml:space="preserve">
+    <value>Mudelirühm*:</value>
+  </data>
+  <data name="LabelTaxRate" xml:space="preserve">
+    <value>Maksu määr:</value>
+  </data>
+  <data name="LabelTechnicalDatasheet" xml:space="preserve">
+    <value>Tehniline andmeleht:</value>
+  </data>
+  <data name="LabelTemeratureMandatory" xml:space="preserve">
+    <value>Temperatuur*:</value>
+  </data>
+  <data name="LabelUpdateIntervalInSecondsMandatory" xml:space="preserve">
+    <value>Ajakohastamisintervall (sekundites):*</value>
+  </data>
+  <data name="LabelUsedAmountOfMaterial" xml:space="preserve">
+    <value>Kasutatud materjali kogus*:</value>
+  </data>
+  <data name="LabelUsedIsopropanol" xml:space="preserve">
+    <value>Kasutatud isopropanool:</value>
+  </data>
+  <data name="LabelUsefulLifeYearsMandatory" xml:space="preserve">
+    <value>Tööiga aastates*: </value>
+  </data>
+  <data name="LabelUseSavedCommands" xml:space="preserve">
+    <value>Kasutage salvestatud käsku:</value>
+  </data>
+  <data name="LabelValueMandatory" xml:space="preserve">
+    <value>Väärtus:*</value>
+  </data>
+  <data name="LabelVATId" xml:space="preserve">
+    <value>KMKR:</value>
+  </data>
+  <data name="LabelVendor" xml:space="preserve">
+    <value>Tarnija:</value>
+  </data>
+  <data name="LabelVolume" xml:space="preserve">
+    <value>Maht:</value>
+  </data>
+  <data name="LabelVolumeMandatory" xml:space="preserve">
+    <value>Maht*:</value>
+  </data>
+  <data name="LabelWearFactorPerPrintJob" xml:space="preserve">
+    <value>Ühe prindi kulumise koefitsient:</value>
+  </data>
+  <data name="LabelWebCam" xml:space="preserve">
+    <value>WebCam:</value>
+  </data>
+  <data name="LabelWebSocket" xml:space="preserve">
+    <value>WebSocket:</value>
+  </data>
+  <data name="LabelWeightMandatory" xml:space="preserve">
+    <value>Kaal:*</value>
+  </data>
+  <data name="LabelWorksheetMandatory" xml:space="preserve">
+    <value>Tööleht:*</value>
+  </data>
+  <data name="LabelWorkstepCalculationTypeMandatory" xml:space="preserve">
+    <value>Kalkulatsiooni tüüp*:</value>
+  </data>
+  <data name="LabelWorkstepCategoryMandatory" xml:space="preserve">
+    <value>Tööetapi kategooria*:</value>
+  </data>
+  <data name="LabelWorkstepCategoryNameMandatory" xml:space="preserve">
+    <value>Kategooria nimi*:</value>
+  </data>
+  <data name="LabelWorkstepDuration" xml:space="preserve">
+    <value>Kestvus (ainult tunni kohta):</value>
+  </data>
+  <data name="LabelWorkstepDurationMandatory" xml:space="preserve">
+    <value>Selle tööetapi kestvus*:</value>
+  </data>
+  <data name="LabelWorkstepDurationUnit" xml:space="preserve">
+    <value>Tund(i)</value>
+  </data>
+  <data name="LabelWorkstepNameMandatory" xml:space="preserve">
+    <value>Tööetapi nimi*:</value>
+  </data>
+  <data name="LabelWorkstepPriceMandatory" xml:space="preserve">
+    <value>Hind tööetapi kohta*:</value>
+  </data>
+  <data name="LabelWorkstepTypeMandatory" xml:space="preserve">
+    <value>Tööetapi tüüp*:</value>
+  </data>
+  <data name="LabelZipCode" xml:space="preserve">
+    <value>Postiindeks:</value>
+  </data>
+  <data name="LabelZipCodeAndCity" xml:space="preserve">
+    <value>Postiindeks/linn:</value>
+  </data>
+  <data name="LabeTemplateFileMandatory" xml:space="preserve">
+    <value>Excel mallifail:*</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Keel</value>
+  </data>
+  <data name="LastLicenseCheck" xml:space="preserve">
+    <value>Viimane litsentsi kontroll:</value>
+  </data>
+  <data name="Layer" xml:space="preserve">
+    <value>Kiht</value>
+  </data>
+  <data name="Layers" xml:space="preserve">
+    <value>Kihid</value>
+  </data>
+  <data name="LegalNoteOctoprint" xml:space="preserve">
+    <value>See ei ole Octoprindi ametlik tarkvara ega ole mingil moel seotud Octoprindi või Gina Häußge'iga. See sisaldab lihtsalt OctoPrindi API-d, et suhelda OctoPrindi serveriga.</value>
+  </data>
+  <data name="LegalNoteRepetierServerPro" xml:space="preserve">
+    <value>This is not an official software of Repetier Server or associated in anyway with Repetier Server or its owner. It just includes the Repetier Server Rest-API in order to interact with your server.</value>
+  </data>
+  <data name="LENS" xml:space="preserve">
+    <value>LENS</value>
+  </data>
+  <data name="LexOffice" xml:space="preserve">
+    <value>LexOffice</value>
+  </data>
+  <data name="Libraries" xml:space="preserve">
+    <value>Andmebaasid</value>
+  </data>
+  <data name="LibraryUrl" xml:space="preserve">
+    <value>Andmebaasi URL</value>
+  </data>
+  <data name="License" xml:space="preserve">
+    <value>Litsents</value>
+  </data>
+  <data name="LicenseFormatInvalid" xml:space="preserve">
+    <value>Sisestatud võtme litsentsivorming on kehtetu</value>
+  </data>
+  <data name="LicenseFormatValid" xml:space="preserve">
+    <value>Sisestatud võtme litsentsivorming on kehtiv</value>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>Litsentsi number on peidetud. Litsentsi numbri kuvamiseks logige sisse oma kontoga ja kontrollige ostu kinnitust.</value>
+  </data>
+  <data name="LicenseServerOffline" xml:space="preserve">
+    <value>Litsentsiserver on võrguühenduseta või kättesaamatu</value>
+  </data>
+  <data name="LicenseState" xml:space="preserve">
+    <value>Litsensi staatus:</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Loetelu</value>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Nimekirja vaade</value>
+  </data>
+  <data name="Liter" xml:space="preserve">
+    <value>Liter</value>
+  </data>
+  <data name="Load" xml:space="preserve">
+    <value>Lae</value>
+  </data>
+  <data name="LoadFromManufacturer" xml:space="preserve">
+    <value>Laadimine tootjalt</value>
+  </data>
+  <data name="LoadFromSupplier" xml:space="preserve">
+    <value>Laadimine tarnijalt</value>
+  </data>
+  <data name="LoadGcodeAnalysisFromServer" xml:space="preserve">
+    <value>Laadige gkoodi analüüs serverist</value>
+  </data>
+  <data name="LoadInformationFromPrinter" xml:space="preserve">
+    <value>Laadige printerist</value>
+  </data>
+  <data name="LoadingFilesFromServerDots" xml:space="preserve">
+    <value>Laen faile serverist...</value>
+  </data>
+  <data name="LoadIntoCalculator" xml:space="preserve">
+    <value>Lae hetke kalkulatsiooni</value>
+  </data>
+  <data name="LoadPrinterList" xml:space="preserve">
+    <value>Laadige printeri nimekiri</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Koht</value>
+  </data>
+  <data name="LocationCosts" xml:space="preserve">
+    <value>Asukoha kulu</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Masin</value>
+  </data>
+  <data name="MachineHourRate" xml:space="preserve">
+    <value>Seadme töötunni hind</value>
+  </data>
+  <data name="MachineHours" xml:space="preserve">
+    <value>Seadme töötunnid</value>
+  </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>Hoolda</value>
+  </data>
+  <data name="MaintainanceAndRepairCosts" xml:space="preserve">
+    <value>Hooldamise ja parandamise kulud</value>
+  </data>
+  <data name="MaintainPrinter" xml:space="preserve">
+    <value>Hoolda printer</value>
+  </data>
+  <data name="MaintenanceRecord" xml:space="preserve">
+    <value>Hoolduse kirje</value>
+  </data>
+  <data name="Makerbot" xml:space="preserve">
+    <value>Makerbot</value>
+  </data>
+  <data name="ManualPrintJobInformation" xml:space="preserve">
+    <value>Käsitsi lisatud prindi andmed</value>
+  </data>
+  <data name="Manufacturer" xml:space="preserve">
+    <value>Tootja</value>
+  </data>
+  <data name="ManufacturerIsInvalidForPurchase" xml:space="preserve">
+    <value>Tootja on lukustatud</value>
+  </data>
+  <data name="ManufacturerIsValidForPurchase" xml:space="preserve">
+    <value>Tootja vabastatakse</value>
+  </data>
+  <data name="Manufacturers" xml:space="preserve">
+    <value>Tootjad</value>
+  </data>
+  <data name="Margin" xml:space="preserve">
+    <value>Marginaal</value>
+  </data>
+  <data name="MarkedFiledsMandatory" xml:space="preserve">
+    <value>Kõik väjad märgitud tärniga on nõutud.</value>
+  </data>
+  <data name="MasterPassword" xml:space="preserve">
+    <value>Pea parool</value>
+  </data>
+  <data name="Material" xml:space="preserve">
+    <value>Materjal</value>
+  </data>
+  <data name="MaterialCosts" xml:space="preserve">
+    <value>Materjali kulu</value>
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value>Materjal on suletud</value>
+  </data>
+  <data name="Materials" xml:space="preserve">
+    <value>Materjalid</value>
+  </data>
+  <data name="MaterialTypes" xml:space="preserve">
+    <value>Materjalid</value>
+  </data>
+  <data name="MaxAccelerationE" xml:space="preserve">
+    <value>Max kiirendus extruder:</value>
+  </data>
+  <data name="MaxAccelerationEWhileExtruding" xml:space="preserve">
+    <value>Max kiirendus extruder (materjali lisades):</value>
+  </data>
+  <data name="MaxAccelerationEWhileRetracting" xml:space="preserve">
+    <value>Max kiirendus extruder (materjali tagasi tõmmates):</value>
+  </data>
+  <data name="MaxAccelerationXandY" xml:space="preserve">
+    <value>Max kiirendus X ja Y:</value>
+  </data>
+  <data name="MaxAccelerationZ" xml:space="preserve">
+    <value>Mac kiirendus Z:</value>
+  </data>
+  <data name="MaxTempHeatbed" xml:space="preserve">
+    <value>Maksimum prindiplaadi temperatuur.</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menüü</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Sõnum</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>Sõnumid</value>
+  </data>
+  <data name="Migrate" xml:space="preserve">
+    <value>Kanna andmed üle</value>
+  </data>
+  <data name="MigrateAnyway" xml:space="preserve">
+    <value>Kanna andmed üle ikkagi</value>
+  </data>
+  <data name="MigrationInProgressPleaseWaitDots" xml:space="preserve">
+    <value>Andmebaasi ülekanne on pooleli. Palun oota...</value>
+  </data>
+  <data name="Milliliter" xml:space="preserve">
+    <value>Milliliiter</value>
+  </data>
+  <data name="MinimizeInsteadOfTerminating" xml:space="preserve">
+    <value>Sulgemisel minimeeri</value>
+  </data>
+  <data name="MinimizeToTrayInsteadOfTaskbar" xml:space="preserve">
+    <value>Minimeeri ribale taskbari asemel</value>
+  </data>
+  <data name="MinPowderNeeded" xml:space="preserve">
+    <value>Miinimum pulbri kogus</value>
+  </data>
+  <data name="Misc" xml:space="preserve">
+    <value>Erinevad</value>
+  </data>
+  <data name="MJ" xml:space="preserve">
+    <value>MJF</value>
+  </data>
+  <data name="MJF" xml:space="preserve">
+    <value>MJF</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Mudel</value>
+  </data>
+  <data name="ModelViewers" xml:space="preserve">
+    <value>Mudeli vaatleja</value>
+  </data>
+  <data name="MoveAndRestart" xml:space="preserve">
+    <value>Liiguta ja taaskäivita</value>
+  </data>
+  <data name="MultipleInstances" xml:space="preserve">
+    <value>Mitmed isendid</value>
+  </data>
+  <data name="MyCalculation" xml:space="preserve">
+    <value>Minu kalkulatsioon</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Uus</value>
+  </data>
+  <data name="NewAddress" xml:space="preserve">
+    <value>Uus aadress</value>
+  </data>
+  <data name="NewCategory" xml:space="preserve">
+    <value>Uus kategooria</value>
+  </data>
+  <data name="NewCustomAddition" xml:space="preserve">
+    <value>Uus kohandatud lisand</value>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Uus klient</value>
+  </data>
+  <data name="NewExcelExporterSettings" xml:space="preserve">
+    <value>Uued Exceli eksportija seaded</value>
+  </data>
+  <data name="NewExcelExporterTemplate" xml:space="preserve">
+    <value>Uue Exceli mall</value>
+  </data>
+  <data name="NewMachineHourRate" xml:space="preserve">
+    <value>Uus masinatunni määr</value>
+  </data>
+  <data name="NewManufacturer" xml:space="preserve">
+    <value>Uus tootja</value>
+  </data>
+  <data name="NewMaterial" xml:space="preserve">
+    <value>Uus materjal</value>
+  </data>
+  <data name="NewMaterialAsNewWindow" xml:space="preserve">
+    <value>Uus materjal (uus aken)</value>
+  </data>
+  <data name="NewMaterialType" xml:space="preserve">
+    <value>Lisa uus materjali tüüp</value>
+  </data>
+  <data name="NewPrinter" xml:space="preserve">
+    <value>Uus printer</value>
+  </data>
+  <data name="NewPrinterAsNewWindow" xml:space="preserve">
+    <value>Uus printer (uus aken)</value>
+  </data>
+  <data name="NewServer" xml:space="preserve">
+    <value>Uus server</value>
+  </data>
+  <data name="NewSupplier" xml:space="preserve">
+    <value>Uus tarnija</value>
+  </data>
+  <data name="NewTab" xml:space="preserve">
+    <value>Uus vahekaart</value>
+  </data>
+  <data name="NewWorkstepAsNewWindow" xml:space="preserve">
+    <value>Uus tööetapp (uus aken)</value>
+  </data>
+  <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
+    <value>Pole veel kontot? Vajuta all oleval lingil et luua uus konto (Partneri link kes teenib komisjoni tasu juhul kui selle lingi kaudu on konto loodud)</value>
+  </data>
+  <data name="NoAdditionsAvailableYetForThisProcedureDots" xml:space="preserve">
+    <value>Eri lisandeid ei ole sellele protseduurile veel saadaval...</value>
+  </data>
+  <data name="NoFileAddedPleaseAddOneFirst" xml:space="preserve">
+    <value>Ühtegi faili ei ole veel lisatud sellele kalkulatsioonile. Valige gcode fail või sisestage andmed käsitsi.</value>
+  </data>
+  <data name="NoFilesOrFolderInThisDirectoryFound" xml:space="preserve">
+    <value>Selles kataloogis/kohas ei ole leitud ühtegi faili ega kausta.</value>
+  </data>
+  <data name="NoGcodeSelectedDots" xml:space="preserve">
+    <value>Ei ole gcode valitud...</value>
+  </data>
+  <data name="NoLicenseActivatedYet" xml:space="preserve">
+    <value>Litsentsi ei ole määratud. Vajutage all olevat nuppu, et aktiveerida pro versioon kohe!</value>
+  </data>
+  <data name="NoMessagesAvailable" xml:space="preserve">
+    <value>Sõnumid puuduvad</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Ei ole</value>
+  </data>
+  <data name="NoPrintPrintActive" xml:space="preserve">
+    <value>Trükitöö ei ole aktiivne...</value>
+  </data>
+  <data name="NoSaveAsNew" xml:space="preserve">
+    <value>Ei, salvestage uueks</value>
+  </data>
+  <data name="NoServersCreatedInSettingsYetDots" xml:space="preserve">
+    <value>Ühtegi serverit ei ole veel seadetest lisatud...</value>
+  </data>
+  <data name="NotChanged" xml:space="preserve">
+    <value>Ei ole muudetud</value>
+  </data>
+  <data name="NoteCostsMultiMaterial" xml:space="preserve">
+    <value>See lõik ei ole automaatse tööriista vahetusega süsteemide jaoks (nagu Prusa MMU). See on asjakohane ainult käsitsi materjali vahetamise puhul.</value>
+  </data>
+  <data name="NoteCustomAddition" xml:space="preserve">
+    <value>Siin saad määrata kohandatud lisandeid. Need liidetakse hiljem lõpphinnale.</value>
+  </data>
+  <data name="NoteGlobalConfiguration" xml:space="preserve">
+    <value>Tööriist kasutab Google'i Firebase'i, et sünkroonida eelseadete andmebaasiga. See tagab, et tööriistal on alati kõige värskemad andmed. Lisaks võimaldab see valida materjale &amp; printerid kõige tuntumate turul kättesaadavate materjalide hulgast. Seda eelseadete andmebaasi uuendatakse regulaarselt. Samuti saate selles jaotises esitada puuduvaid kirjeid. Lisateavet globaalse konfiguratsiooni kohta leiate meie dokumentatsioonist.</value>
+  </data>
+  <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
+    <value>Materjali kulud on kombineeritud kuna kasutatakse mitmeid materjale korraga.</value>
+  </data>
+  <data name="NotePingCounter" xml:space="preserve">
+    <value>WebSocket-ühenduse elus hoidmiseks tuleb saata Repetier Serverile ping-kõne. Väärtus näitab, kui palju on seni ping-käske saadetud.</value>
+  </data>
+  <data name="NoteRepetierServerPrinterName" xml:space="preserve">
+    <value>Lisage nimi nagu teie töölaual näidatud. Tööriist asendab automaatselt tühikud alakriipsudega</value>
+  </data>
+  <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
+    <value>Kui see valik on aktiivne siis kasutatakse arvutamisel kõiki selekteeritud materjale </value>
+  </data>
+  <data name="Note_CompanyInformation" xml:space="preserve">
+    <value>Kui aktiveeritud ja andmed on olemas siis lisatakse see info prindi kalkulatsiooni. </value>
+  </data>
+  <data name="Note_DatabaseMigration" xml:space="preserve">
+    <value>Tähelepanu! Selle versiooniga minnakse üle andmebaasile kuhu salvestatakse kõik seaded. Selleks, et teie seaded alles jääks alustage ülekande protsessiga allpool.</value>
+  </data>
+  <data name="Note_OctoPrintShowFunctions" xml:space="preserve">
+    <value>Kui soovite kõik OctoPrintiga seotud funktsioonid tööriistast välja peita, võtke see valik lihtsalt ära.</value>
+  </data>
+  <data name="Note_OutputFileFormat" xml:space="preserve">
+    <value>Sõltuvalt kasutatavast slicerist võib juhtuda, et stl-faili nimele lisatakse ees- või järelliide. Siin saate määrata formaadi, et tööriist saaks gcode-faili hiljem üles leida ja importida.</value>
+  </data>
+  <data name="Note_ReloadCalculationsOnRestart" xml:space="preserve">
+    <value>Kui see valik on tehtud siis programm laeb kalkulatsioonid viimasest sessioonist uuesti automaatselt.</value>
+  </data>
+  <data name="Note_SlicerPrinterConfiguration" xml:space="preserve">
+    <value>Palun täitke need väärtused nii täpselt kui võimalik. Need väärtused on olulised, et määrata teie gcode faili prindi aeg.</value>
+  </data>
+  <data name="Note_UpdateInterval" xml:space="preserve">
+    <value>See on ajavahemik sekundites, mille jooksul tööriist hangib jooksvat teavet teie prindiserverist.</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Hetkel ei ole ühtegi uuendust saadaval</value>
+  </data>
+  <data name="NoWorkstepsAddedToThisCalculationDots" xml:space="preserve">
+    <value>Ühtegi tööetappi pole määratud sellele kalkulatsioonile...</value>
+  </data>
+  <data name="Nozzle" xml:space="preserve">
+    <value>Düüs</value>
+  </data>
+  <data name="NozzleWearCosts" xml:space="preserve">
+    <value>Düüs (kulumine)</value>
+  </data>
+  <data name="NPJ" xml:space="preserve">
+    <value>NPJ</value>
+  </data>
+  <data name="OctoPrint" xml:space="preserve">
+    <value>See ei ole Repetier Serveri ametlik tarkvara ega ole kuidagi seotud Repetier Serveri või selle omanikuga. See sisaldab lihtsalt Repetier Serveri Rest-API-d, et suhelda teie serveriga.</value>
+  </data>
+  <data name="OctoPrintServerIsOffline" xml:space="preserve">
+    <value>Es tundub, et teie OctoPrint server on võrguühenduseta. Palun kontrollige oma serverit ja proovige allpool uuesti ühendust luua.</value>
+  </data>
+  <data name="OctoPrintServerOfflineWithoutReconnect" xml:space="preserve">
+    <value>Teie OctoPrint server näib olevat võrguühenduseta. Palun kontrollige, kas teie printimisserver töötab ja proovige uuesti.</value>
+  </data>
+  <data name="OctoPrintServerProIsNotConfigured" xml:space="preserve">
+    <value>Tundub, et teie OctoPrint server ei ole seadetes konfigureeritud. Palun minge esmalt seadete lehele ja seadistage oma server!</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Pakkumine</value>
+  </data>
+  <data name="OfferId" xml:space="preserve">
+    <value>Pakkumise id</value>
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value>Pakkumise id:</value>
+  </data>
+  <data name="Official" xml:space="preserve">
+    <value>Ametlik</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="OfflineLicenseInvalid" xml:space="preserve">
+    <value>Litsentsiserver on võrguühenduseta või te ei ole ühendatud internetti. Kahjuks ei kehti teie litsentsi viimane litsentsikontroll enam. Pro-versioon langeb alla, kuni server on taas võrgus või olete uuesti internetti ühendatud.</value>
+  </data>
+  <data name="OfflineLicenseValid" xml:space="preserve">
+    <value>Litsentsiserver on võrguühenduseta või te ei ole ühendatud internetti. Siiski on teie litsentsi viimane litsentsikontroll endiselt kehtiv. Võite jätkata Pro-versiooniga.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="OnlyNumbersAreAllowed" xml:space="preserve">
+    <value>Lubatud on ainult numbrid!</value>
+  </data>
+  <data name="OpenASlicerInstanceForEachFile" xml:space="preserve">
+    <value>Ja, avage iga faili jaoks üks instants</value>
+  </data>
+  <data name="OpenCalculationViewOnFileLoaded" xml:space="preserve">
+    <value>Ava kalkulatsiooni vaade peale seda kui kalkulatsioon on laetud</value>
+  </data>
+  <data name="OpenFile" xml:space="preserve">
+    <value>Ava fail</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Ava kaust</value>
+  </data>
+  <data name="OpenGcodeFromOctoPrint" xml:space="preserve">
+    <value>Avage gkood OctoPrintist</value>
+  </data>
+  <data name="OpenGcodeorStlFile" xml:space="preserve">
+    <value>Ava STL or Gcode</value>
+  </data>
+  <data name="OpenInBrowser" xml:space="preserve">
+    <value>Ava brauseris</value>
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value>Ava sliceris</value>
+  </data>
+  <data name="OpenLicense" xml:space="preserve">
+    <value>Ava litsents</value>
+  </data>
+  <data name="OpenLocation" xml:space="preserve">
+    <value>Ava asukoht</value>
+  </data>
+  <data name="OpenMessage" xml:space="preserve">
+    <value>Avatud sõnum</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Ava projekt</value>
+  </data>
+  <data name="OpenSettingsLocation" xml:space="preserve">
+    <value>Avage kaust "Settings" (Seaded)</value>
+  </data>
+  <data name="OpenSlicerInstanceForEachFile" xml:space="preserve">
+    <value>Avage slicer iga faili jaoks eraldi?</value>
+  </data>
+  <data name="OpenStlFile" xml:space="preserve">
+    <value>Vali või lohista .stl fail</value>
+  </data>
+  <data name="OpenWebCam" xml:space="preserve">
+    <value>Ava WebCam</value>
+  </data>
+  <data name="OpenWebsite" xml:space="preserve">
+    <value>Ava veebileht</value>
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value>Operatiivne</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>või</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Tellimus</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Ülevaade</value>
+  </data>
+  <data name="Overwrite" xml:space="preserve">
+    <value>Ümberkirjutamine</value>
+  </data>
+  <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
+    <value>Kirjuta üle kogu numbrite formaat valitud lokalisatsiooniga</value>
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Valuutasümboli ülekirjutamine</value>
+  </data>
+  <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
+    <value>Kirjuta üle hetkel aktiivse keele vaikimisi valuuta sümbol?</value>
+  </data>
+  <data name="PackageSize" xml:space="preserve">
+    <value>Pakendi suurus</value>
+  </data>
+  <data name="ParseGcodes" xml:space="preserve">
+    <value>Lisa gcode</value>
+  </data>
+  <data name="ParseMultipleGcodes" xml:space="preserve">
+    <value>Lisa mitu gcode'i</value>
+  </data>
+  <data name="Part" xml:space="preserve">
+    <value>Osa</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Parool</value>
+  </data>
+  <data name="PasswordRepeat" xml:space="preserve">
+    <value>Korda parooli</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>Paroolid ei ühti!</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Kleebi</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Paus</value>
+  </data>
+  <data name="PdfExporter" xml:space="preserve">
+    <value>PDF eksport</value>
+  </data>
+  <data name="PdfFile" xml:space="preserve">
+    <value>PDF fail</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>Protsent</value>
+  </data>
+  <data name="PercentageProgressOf" xml:space="preserve">
+    <value>{0} tööst {1} % lõpetatud</value>
+  </data>
+  <data name="PerHour" xml:space="preserve">
+    <value>Tunnis</value>
+  </data>
+  <data name="PerJob" xml:space="preserve">
+    <value>Töö kohta</value>
+  </data>
+  <data name="PerMonth" xml:space="preserve">
+    <value>/ Kuu</value>
+  </data>
+  <data name="PerPiece" xml:space="preserve">
+    <value>Tüki kohta</value>
+  </data>
+  <data name="PerYear" xml:space="preserve">
+    <value>/ Aasta</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Tel. number</value>
+  </data>
+  <data name="PhoneNumbers" xml:space="preserve">
+    <value>Tel. numbrid</value>
+  </data>
+  <data name="PiceIncludesTax" xml:space="preserve">
+    <value>Hind sisaldab makse?</value>
+  </data>
+  <data name="PlainCosts" xml:space="preserve">
+    <value>Puhas kulu</value>
+  </data>
+  <data name="PleaseAddValidExcelColumnString" xml:space="preserve">
+    <value>Palun esitage kehtiv Exceli veerg!</value>
+  </data>
+  <data name="Polymer" xml:space="preserve">
+    <value>Polümeer</value>
+  </data>
+  <data name="Portable" xml:space="preserve">
+    <value>Kaasaskantav</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>Järeltöötlus</value>
+  </data>
+  <data name="Powder" xml:space="preserve">
+    <value>Pulber</value>
+  </data>
+  <data name="Pre" xml:space="preserve">
+    <value>Eeltöötlemine</value>
+  </data>
+  <data name="PrepareSlicing" xml:space="preserve">
+    <value>Valmistage slice'imine</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Hind</value>
+  </data>
+  <data name="PricePer" xml:space="preserve">
+    <value>Hind</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Prindi</value>
+  </data>
+  <data name="PrintCosts" xml:space="preserve">
+    <value>Prindi kulu</value>
+  </data>
+  <data name="Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="PrinterControlDisabledDueToPrinterIsOfflineOrDisconnectedDots" xml:space="preserve">
+    <value>Juhtpaneeli ei saa hetkel kasutada kuna printer on võrgust väljas või lahti ühendatud...</value>
+  </data>
+  <data name="PrinterHasHeatbed" xml:space="preserve">
+    <value>Printeril on soojendusega prindiplaat</value>
+  </data>
+  <data name="Printers" xml:space="preserve">
+    <value>3D printerid</value>
+  </data>
+  <data name="Printing" xml:space="preserve">
+    <value>Printimine</value>
+  </data>
+  <data name="PrintOffer" xml:space="preserve">
+    <value>Pakkumise printimine</value>
+  </data>
+  <data name="PrintSheetWearCosts" xml:space="preserve">
+    <value>Prindi plaat (kulumine)</value>
+  </data>
+  <data name="PrintTime" xml:space="preserve">
+    <value>Prindi aeg</value>
+  </data>
+  <data name="PrivacyCheckNoAnalytics" xml:space="preserve">
+    <value>Me ei kasuta teie käitumise jälgimiseks mingit analüütilist tarkvara!</value>
+  </data>
+  <data name="PrivacyCheckNoDataCollection" xml:space="preserve">
+    <value>Me ei kogu teie andmeid, mitte kunagi!</value>
+  </data>
+  <data name="Procedure" xml:space="preserve">
+    <value>Protseduur</value>
+  </data>
+  <data name="Procedures" xml:space="preserve">
+    <value>Protseduurid</value>
+  </data>
+  <data name="ProcedureSpecific" xml:space="preserve">
+    <value>Protseduuri spetsiifiline</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Toote nimi</value>
+  </data>
+  <data name="ProgramExecutionDirectoryNotFound" xml:space="preserve">
+    <value>Programmi täitmise kataloogi ei leitud, kui üritatakse luua tee litsentsikataloogi!</value>
+  </data>
+  <data name="ProOnly" xml:space="preserve">
+    <value>Lukustatud - Pro võimalus</value>
+  </data>
+  <data name="ProOnlyFunction" xml:space="preserve">
+    <value>See on ainult pro versioonile. Täienda enda litsents pro versioonile, et lukustada lahti see võimalus!</value>
+  </data>
+  <data name="ProvidedInformationArePerYear" xml:space="preserve">
+    <value>Andmed on ühe aasta kohta</value>
+  </data>
+  <data name="PrusaSlicer" xml:space="preserve">
+    <value>PrusaSlicer</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Kogus</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Tariifid</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Ühendage uuesti</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Värskenda</value>
+  </data>
+  <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
+    <value>Värskenduse määr võetakse vastavalt materjalile kui on määratud.</value>
+  </data>
+  <data name="RemainingContent" xml:space="preserve">
+    <value>Ülejäänud sisu</value>
+  </data>
+  <data name="RememberCalculationsTillNextStartup" xml:space="preserve">
+    <value>Mäleta kalkulatsioone kuni järgmise käivituseni</value>
+  </data>
+  <data name="Reorder" xml:space="preserve">
+    <value>Järjesta uuesti</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Korda</value>
+  </data>
+  <data name="RepetierServerPro" xml:space="preserve">
+    <value>Repetier Server Pro</value>
+  </data>
+  <data name="RepetierServerProConnectionNote" xml:space="preserve">
+    <value>Serveriga ühenduse loomiseks võite anda kas IP-aadressi 'x.x.x.x' või FQDN (täisomaduslik domeeninimi) 'repetier-server.local'..</value>
+  </data>
+  <data name="RepetierServerProIsNotConfigured" xml:space="preserve">
+    <value>Tundub, et teie Repetier Server Pro ei ole seadetes konfigureeritud. Palun minge esmalt seadete lehele ja seadistage oma server!</value>
+  </data>
+  <data name="RepetierServerProIsOffline" xml:space="preserve">
+    <value>Teie Repetier Server Pro näib olevat offline. Palun kontrollige oma serverit ja proovige allpool uuesti ühendust luua.</value>
+  </data>
+  <data name="RepetierServerProIsOfflineOrNotConfigured" xml:space="preserve">
+    <value>It seems that either your Repetier Server Pro is offline or not configured probably in your settings.</value>
+  </data>
+  <data name="ReplacementCosts" xml:space="preserve">
+    <value>Vahetuse kulud</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="ResetLicensesMessage" xml:space="preserve">
+    <value>Lähtestan litsentsi?</value>
+  </data>
+  <data name="Resin" xml:space="preserve">
+    <value>Vaik</value>
+  </data>
+  <data name="Resources" xml:space="preserve">
+    <value>Ressursid</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="RestartLater" xml:space="preserve">
+    <value>Taaskäivitan hiljem...</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Taaskääivita kohe!</value>
+  </data>
+  <data name="RestartTheApplicationSoThatAllChangesAreApplied" xml:space="preserve">
+    <value>Keele uuendamiseks taaskäivitatakse programm.</value>
+  </data>
+  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
+    <value>Käivitage rakendus uuesti, et muuta keel valitud keeleks!</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Taasta</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Jätka</value>
+  </data>
+  <data name="Rotate3dModelAroundMouseDownPoint" xml:space="preserve">
+    <value>Pööra 3d mudel </value>
+  </data>
+  <data name="Row" xml:space="preserve">
+    <value>Rida</value>
+  </data>
+  <data name="RunChecker" xml:space="preserve">
+    <value>Käivita kontrollija</value>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Slicer käivitamine</value>
+  </data>
+  <data name="SafetyDatasheet" xml:space="preserve">
+    <value>Ohutuse andmeleht</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="SaveCalculation" xml:space="preserve">
+    <value>Salvesta kalkulatsioon</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Salvesta muudatused</value>
+  </data>
+  <data name="SaveConnectionInformation" xml:space="preserve">
+    <value>Salvesta ühenduse seaded</value>
+  </data>
+  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
+    <value>Sätete salvestamine rakenduse kausta</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Otsi</value>
+  </data>
+  <data name="SearchDots" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="SearchedApplicationNotFound" xml:space="preserve">
+    <value>Otsitud programmi ei leitud</value>
+  </data>
+  <data name="SearchedLanguageNotFound" xml:space="preserve">
+    <value>Otsitud keelt ei leitud</value>
+  </data>
+  <data name="SearchedSettingsNotFound" xml:space="preserve">
+    <value>Ei leitud otsitud seadeid</value>
+  </data>
+  <data name="SectionIsBeta" xml:space="preserve">
+    <value>See osa on beetaversioonis, mis tähendab, et selles võib olla vigu ja see ei tööta hetkel täielikult. Kui teil tekib mõni probleem, võtke palun ühendust meie tugimeeskonnaga.</value>
+  </data>
+  <data name="SectionLocked" xml:space="preserve">
+    <value>See jaotis on praegu lukustatud ja on saadaval tulevases versioonis.</value>
+  </data>
+  <data name="SelectAServerToStartTheDashboard" xml:space="preserve">
+    <value>Vali alustuseks server, et alustada töölauaga</value>
+  </data>
+  <data name="SelectedGcode" xml:space="preserve">
+    <value>Valitud G-kood</value>
+  </data>
+  <data name="SelectedSettingsAreReset" xml:space="preserve">
+    <value>Vaimitud seaded on lähtestatud</value>
+  </data>
+  <data name="SelectFiles" xml:space="preserve">
+    <value>Vali fail(id)</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>Vali kaust(ad)</value>
+  </data>
+  <data name="SelectFromList" xml:space="preserve">
+    <value>Vali nimekirjas</value>
+  </data>
+  <data name="SelectFromPresets" xml:space="preserve">
+    <value>Tee valik eelseadistustest</value>
+  </data>
+  <data name="SelectGcodeFile" xml:space="preserve">
+    <value>Vali .gcode fail...</value>
+  </data>
+  <data name="SelectGcodeFiles" xml:space="preserve">
+    <value>Vali gcode failid...</value>
+  </data>
+  <data name="SelectGcodesToGetStartedDots" xml:space="preserve">
+    <value>Vali gcode, et alustada</value>
+  </data>
+  <data name="SelectOrDropGcodeFile" xml:space="preserve">
+    <value>Vali või lohista .gcode fail</value>
+  </data>
+  <data name="SelectPrinterToStartOctoPrintDashboard" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SelectPrinterToStartRepetierDashboard" xml:space="preserve">
+    <value>Valige printer, et käivitada Repetier Serveri armatuurlaud</value>
+  </data>
+  <data name="SelectSlicerAppPath" xml:space="preserve">
+    <value>Valige slicer rakenduse tee...</value>
+  </data>
+  <data name="SelectTabContent" xml:space="preserve">
+    <value>Vali teegi sisu</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage" xml:space="preserve">
+    <value>Vali andmebaasi faili salvestamise asukoht</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage" xml:space="preserve">
+    <value>Vali seadete andmebaasi faili salvestamise asukoht</value>
+  </data>
+  <data name="SelectYourDefaultPrintServer" xml:space="preserve">
+    <value>Valige allpool vaikimisi printimisserver.</value>
+  </data>
+  <data name="SendGcode" xml:space="preserve">
+    <value>Saada gkood</value>
+  </data>
+  <data name="SendGcodeToRepetierServerPro" xml:space="preserve">
+    <value>Saada oma Repetier Server Pro'sse</value>
+  </data>
+  <data name="SendTestFile" xml:space="preserve">
+    <value>Saada test fail</value>
+  </data>
+  <data name="SendToSlicer" xml:space="preserve">
+    <value>Saatke slicerile</value>
+  </data>
+  <data name="ServerApiKey" xml:space="preserve">
+    <value>API võti</value>
+  </data>
+  <data name="ServerIsConnectingDots" xml:space="preserve">
+    <value>Serverit ühendatakse...</value>
+  </data>
+  <data name="ServerIsOffline" xml:space="preserve">
+    <value>Server ei ole võrgus</value>
+  </data>
+  <data name="ServerIsOnline" xml:space="preserve">
+    <value>Server on võrgus</value>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Serverid</value>
+  </data>
+  <data name="SetFlow" xml:space="preserve">
+    <value>Set Flow</value>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Märgi laetud kalkulatsioonid automaatselt märgistatuks</value>
+  </data>
+  <data name="SetMasterPassword" xml:space="preserve">
+    <value>Määra peamine parool</value>
+  </data>
+  <data name="SetSpeed" xml:space="preserve">
+    <value>Set Speed</value>
+  </data>
+  <data name="SetTemperature" xml:space="preserve">
+    <value>Temperatuuri määramine</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Seaded</value>
+  </data>
+  <data name="SettingsDatabase" xml:space="preserve">
+    <value>Andmebaas</value>
+  </data>
+  <data name="SettingsDatabaseMigration" xml:space="preserve">
+    <value>Ülekanne</value>
+  </data>
+  <data name="SettingsEventLogger" xml:space="preserve">
+    <value>Sündmuse logger</value>
+  </data>
+  <data name="SettingsEventLoggerImportantNote" xml:space="preserve">
+    <value>Sündmuste logija aitab meil tõrkeid kõrvaldada meie rakenduse vigadest. Kogu kogutud teave salvestatakse ainult lokaalselt teie arvutisse, nii kaua kui rakendus töötab. Ühtegi teavet ei saadeta kuhugi. Kui teil tekib viga, palun saatke meile vea sündmuse andmed koos üksikasjaliku veakirjeldusega.</value>
+  </data>
+  <data name="SettingsFileNotFoundOrCorrupted" xml:space="preserve">
+    <value>Seadete faili ei leitud või on kahjustunud.</value>
+  </data>
+  <data name="SettingsGlobalConfiguration" xml:space="preserve">
+    <value>Üldine seadistamine</value>
+  </data>
+  <data name="SettingsGroupApps" xml:space="preserve">
+    <value>Äppi seaded</value>
+  </data>
+  <data name="SettingsGroupCalculator" xml:space="preserve">
+    <value>Kalkulaator</value>
+  </data>
+  <data name="SettingsGroupCustomers" xml:space="preserve">
+    <value>Kliendid</value>
+  </data>
+  <data name="SettingsGroupDatabase" xml:space="preserve">
+    <value>Andmebaas</value>
+  </data>
+  <data name="SettingsGroupDebug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="SettingsGroupExporter" xml:space="preserve">
+    <value>Eksportija</value>
+  </data>
+  <data name="SettingsGroupGeneral" xml:space="preserve">
+    <value>Üldised seaded</value>
+  </data>
+  <data name="SettingsGroupLicense" xml:space="preserve">
+    <value>Litsents</value>
+  </data>
+  <data name="SettingsGroupNotFound" xml:space="preserve">
+    <value>Seda gruppi ei eksisteeri!</value>
+  </data>
+  <data name="SettingsGroupPrivacyPolicy" xml:space="preserve">
+    <value>Privaatsus</value>
+  </data>
+  <data name="SettingsNameAppearance" xml:space="preserve">
+    <value>Välimus</value>
+  </data>
+  <data name="SettingsNameAppSettings" xml:space="preserve">
+    <value>App'i seaded</value>
+  </data>
+  <data name="SettingsNameCalculation" xml:space="preserve">
+    <value>Kalkulatsioonid</value>
+  </data>
+  <data name="SettingsNameCompanyInfo" xml:space="preserve">
+    <value>Ettevõtte info</value>
+  </data>
+  <data name="SettingsNameCustomers" xml:space="preserve">
+    <value>Kliendid</value>
+  </data>
+  <data name="SettingsNameEULA" xml:space="preserve">
+    <value>EULA</value>
+  </data>
+  <data name="SettingsNameExcelExporter" xml:space="preserve">
+    <value>Exceli eksportija</value>
+  </data>
+  <data name="SettingsNameGcode" xml:space="preserve">
+    <value>Gcode</value>
+  </data>
+  <data name="SettingsNameGeneral" xml:space="preserve">
+    <value>Üldine</value>
+  </data>
+  <data name="SettingsNameImportExport" xml:space="preserve">
+    <value>Import &amp; eksport</value>
+  </data>
+  <data name="SettingsNameLanguage" xml:space="preserve">
+    <value>Keel</value>
+  </data>
+  <data name="SettingsNameLicense" xml:space="preserve">
+    <value>Litsents</value>
+  </data>
+  <data name="SettingsNameNotFound" xml:space="preserve">
+    <value>Seda seadete lehekülge ei eksisteeri!</value>
+  </data>
+  <data name="SettingsNameOctoPrint" xml:space="preserve">
+    <value>OctoPrint</value>
+  </data>
+  <data name="SettingsNamePdfExporter" xml:space="preserve">
+    <value>PDF eksportija</value>
+  </data>
+  <data name="SettingsNamePrinter" xml:space="preserve">
+    <value>3D-printer</value>
+  </data>
+  <data name="SettingsNameRepetierServer" xml:space="preserve">
+    <value>Repetier Server Pro</value>
+  </data>
+  <data name="SettingsNameSlicer" xml:space="preserve">
+    <value>Slicer</value>
+  </data>
+  <data name="SettingsNameUpdate" xml:space="preserve">
+    <value>Uuenda</value>
+  </data>
+  <data name="SettingsNameWindow" xml:space="preserve">
+    <value>Aken</value>
+  </data>
+  <data name="SettingsPrivacyPolicy" xml:space="preserve">
+    <value>Privaatsuspoliitika</value>
+  </data>
+  <data name="SettingsReseted" xml:space="preserve">
+    <value>Seaded on taastatud</value>
+  </data>
+  <data name="SetZoomFitPage" xml:space="preserve">
+    <value>Suurenda, et mahuks lehele</value>
+  </data>
+  <data name="SevDesk" xml:space="preserve">
+    <value>SevDesk</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Näita</value>
+  </data>
+  <data name="ShowCalculationResultWhenSelectedCalculationChanged" xml:space="preserve">
+    <value>Näita kalkulatsiooni tulemusi kui valitud kalkulatsiooni on muudeutd?</value>
+  </data>
+  <data name="ShowCameraInfo" xml:space="preserve">
+    <value>Näita kaamera infot?</value>
+  </data>
+  <data name="ShowDiagramLegend" xml:space="preserve">
+    <value>Näita diagrammi legend?</value>
+  </data>
+  <data name="ShowEdit" xml:space="preserve">
+    <value>Näita või redigeeri</value>
+  </data>
+  <data name="ShowEULA" xml:space="preserve">
+    <value>Näita EULA</value>
+  </data>
+  <data name="ShowFollowingApplicationOnStartup" xml:space="preserve">
+    <value>Näita järgnevat rakendust käivitusel</value>
+  </data>
+  <data name="ShowLocalLicenses" xml:space="preserve">
+    <value>Näita kohaliku litsentsi</value>
+  </data>
+  <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
+    <value>Näita OctoPrindi funktsioone tööriistas</value>
+  </data>
+  <data name="Shutdown" xml:space="preserve">
+    <value>Väljalülitamine</value>
+  </data>
+  <data name="Simplify3D" xml:space="preserve">
+    <value>Simplify3D ®</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>Üksik</value>
+  </data>
+  <data name="Skeinforge" xml:space="preserve">
+    <value>Skeinforge</value>
+  </data>
+  <data name="SkipAndUsePersonalVersion" xml:space="preserve">
+    <value>Jäta vahele, kasutan isikliku versiooni</value>
+  </data>
+  <data name="SKU" xml:space="preserve">
+    <value>SKU</value>
+  </data>
+  <data name="SLA" xml:space="preserve">
+    <value>SLA</value>
+  </data>
+  <data name="Slic3r" xml:space="preserve">
+    <value>Slic3r PE</value>
+  </data>
+  <data name="Slice" xml:space="preserve">
+    <value>Slice</value>
+  </data>
+  <data name="Slicer" xml:space="preserve">
+    <value>Slicer</value>
+  </data>
+  <data name="SlicerCommands" xml:space="preserve">
+    <value>Slicer käsud</value>
+  </data>
+  <data name="SlicerCommandsNote" xml:space="preserve">
+    <value>Kui käske ei anta, avatakse ainult slicer'i GUI ja laaditakse stl-fail(id). Palun kontrollige oma eelistatud sliceri käske sliceri dokumentatsioonist (kui see on toetatud).</value>
+  </data>
+  <data name="SlicerConfig" xml:space="preserve">
+    <value>Sliceri konfigratsioon</value>
+  </data>
+  <data name="SlicerMultipleInstancesNote" xml:space="preserve">
+    <value>Kui märgistate selle valiku, avatakse iga faili jaoks viilutaja. Vastasel juhul avatakse kõik failid ühes ja samas sliceris.</value>
+  </data>
+  <data name="SlicerPrinterConfigurationNameLabel" xml:space="preserve">
+    <value>Printeri konfiguratsiooni nimi:</value>
+  </data>
+  <data name="Slicers" xml:space="preserve">
+    <value>Slicers</value>
+  </data>
+  <data name="SLM" xml:space="preserve">
+    <value>SLM</value>
+  </data>
+  <data name="Slogan" xml:space="preserve">
+    <value>Tarkvaraline tööriist arvutamaks täpselt 3D printimise hinda!</value>
+  </data>
+  <data name="SLS" xml:space="preserve">
+    <value>SLS </value>
+  </data>
+  <data name="Snapmakerjs" xml:space="preserve">
+    <value>Snapmakerjs</value>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Varuosad</value>
+  </data>
+  <data name="Speed" xml:space="preserve">
+    <value>Kiirus</value>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Rulli kaal</value>
+  </data>
+  <data name="StartupApplication" xml:space="preserve">
+    <value>Käivitaimse programm</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Staatus</value>
+  </data>
+  <data name="Stl" xml:space="preserve">
+    <value>Stl</value>
+  </data>
+  <data name="STLViewer" xml:space="preserve">
+    <value>STL vaatleja:</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Tänav</value>
+  </data>
+  <data name="StringValueInvalidLengthFormat" xml:space="preserve">
+    <value>Rea väärtus peab olema  '{0}' tähemärki!</value>
+  </data>
+  <data name="Supplement" xml:space="preserve">
+    <value>Lisand</value>
+  </data>
+  <data name="SupplierIsInvalidForPurchase" xml:space="preserve">
+    <value>Tarnija on lukustatud</value>
+  </data>
+  <data name="SupplierIsValidForPurchase" xml:space="preserve">
+    <value>Tarnija vabastatakse</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Tarnijad</value>
+  </data>
+  <data name="Synchronisation" xml:space="preserve">
+    <value>Sünkroniseerimine</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sünkroniseeri nüüd</value>
+  </data>
+  <data name="SyncOnStartup" xml:space="preserve">
+    <value>Sünkroniseeri käivitamisel?</value>
+  </data>
+  <data name="TabContent" xml:space="preserve">
+    <value>Teegi sisu</value>
+  </data>
+  <data name="TabHeaderCalculate" xml:space="preserve">
+    <value>Arvuta</value>
+  </data>
+  <data name="TabHeaderCalculations" xml:space="preserve">
+    <value>Kalkulatsioonid</value>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tabelid</value>
+  </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Sinu litsentsi number on seotud kontoga aadressil 'andreas-reitberger.de'. Juhul kui sul on probleeme oma litentsi koodiga või soovid koodi vaadata või hallata siis kasuta all olevaid nuppe. </value>
+  </data>
+  <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
+    <value>Võta arvesse kuivatamise aeg?</value>
+  </data>
+  <data name="TakeFilterCostIntoAccount" xml:space="preserve">
+    <value>Võtta arvesse filtri (vaik, isporpanool) kulusid?</value>
+  </data>
+  <data name="TakeGlovesCostIntoAccount" xml:space="preserve">
+    <value>Võta arvesse kinnaste kulu?</value>
+  </data>
+  <data name="TakeMultiMaterialCostsIntoAccount" xml:space="preserve">
+    <value>Võta arvesse mitmik materjali hind?</value>
+  </data>
+  <data name="TakeNozzleWearCoststIntoAccount" xml:space="preserve">
+    <value>Arvesta printeri düüsi kulumisega?</value>
+  </data>
+  <data name="TakePrintSheetWearCostsIntoAccount" xml:space="preserve">
+    <value>Arvesta printeri plaadi kulumisega?</value>
+  </data>
+  <data name="TakeRefreshIntoAccount" xml:space="preserve">
+    <value>Võta arvesse värskendamine?</value>
+  </data>
+  <data name="TakeWashingIntoAccount" xml:space="preserve">
+    <value>Võta arvesse pesemise kulu?</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>Maksud</value>
+  </data>
+  <data name="TechnicalDatasheet" xml:space="preserve">
+    <value>Tehniline andmeleht</value>
+  </data>
+  <data name="Temperature" xml:space="preserve">
+    <value>Temperatuur</value>
+  </data>
+  <data name="TemperatureDrying" xml:space="preserve">
+    <value>Temperatuur (kuivatamine)</value>
+  </data>
+  <data name="TemperatureHeatedBed" xml:space="preserve">
+    <value>Temperatuur (prindi plaat)</value>
+  </data>
+  <data name="TemperatureNozzle" xml:space="preserve">
+    <value>Temperatuur (düüs)</value>
+  </data>
+  <data name="TemplateTargetMandatory" xml:space="preserve">
+    <value>Sihtmärk:*</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
+    <value>Ei mõjuta seadete asukohta</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Ton</value>
+  </data>
+  <data name="TooltipApiKeyRepetier" xml:space="preserve">
+    <value>API võti...</value>
+  </data>
+  <data name="TooltipApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Siin saate seadistada marginaali arvutamist ja välja arvata mitte soovitud osasid.</value>
+  </data>
+  <data name="TooltipApplyTaxRate" xml:space="preserve">
+    <value>Valige, et lisada maksu määr.</value>
+  </data>
+  <data name="TooltipCreateCopies" xml:space="preserve">
+    <value>Kui valitud siis luuakse uued failid mitte ei kirjutata olemasolevaid üle.</value>
+  </data>
+  <data name="TooltipCustomAddition" xml:space="preserve">
+    <value>See liidetakse hinnale</value>
+  </data>
+  <data name="ToolTipDeleteAllSelectedCalculations" xml:space="preserve">
+    <value>Kustuta kõik valitud kalkulatsioonid</value>
+  </data>
+  <data name="TooltipEnergyCosts" xml:space="preserve">
+    <value>kW/h hind sentides.</value>
+  </data>
+  <data name="TooltipFailRate" xml:space="preserve">
+    <value>Kasutage seda liugurit, et valida soovitav ebaõnnestumise määr.</value>
+  </data>
+  <data name="TooltipHandlingFee" xml:space="preserve">
+    <value>See tasu lisatakse igale tükile</value>
+  </data>
+  <data name="TooltipIPAdressRepetier" xml:space="preserve">
+    <value>Repetier serveri IP aadress...</value>
+  </data>
+  <data name="TooltipIPAdressRepetierOrFQDN" xml:space="preserve">
+    <value>IP-aadress või domeeninimi...</value>
+  </data>
+  <data name="TooltipMargin" xml:space="preserve">
+    <value>Kasutage seda liugurit, et valida soovitav marginaal.</value>
+  </data>
+  <data name="TooltipMHRProvidedInformationTimeBase" xml:space="preserve">
+    <value>Märkige kui väärtus on aasta kohta</value>
+  </data>
+  <data name="TooltipPieces" xml:space="preserve">
+    <value>Selle prinditöö osad.</value>
+  </data>
+  <data name="TooltipPrinterNameRepetier" xml:space="preserve">
+    <value>Printeri nimi...</value>
+  </data>
+  <data name="ToolTipSelectAllCalculations" xml:space="preserve">
+    <value>Valige / tühistage kõik kalkulatsioonid</value>
+  </data>
+  <data name="TooltipSingleFailTime" xml:space="preserve">
+    <value>Kalkuleeritud lisa aeg tulenevalt ebaõnnestumise määrast</value>
+  </data>
+  <data name="TooltipTaxRate" xml:space="preserve">
+    <value>Lisatavad maksud.</value>
+  </data>
+  <data name="TooltipTextToReplaceWith" xml:space="preserve">
+    <value>Sisestage tekst mida soovite asendada...</value>
+  </data>
+  <data name="TooltipTextToSearchFor" xml:space="preserve">
+    <value>Sisestage tekst mida soovite otsida...</value>
+  </data>
+  <data name="TooltipWorkstepDuration" xml:space="preserve">
+    <value>Selle tööetapi kestvus.</value>
+  </data>
+  <data name="TooltipWorkstepPrice" xml:space="preserve">
+    <value>Määratakse sõltuvalt valitud kalkulatsiooni tüübist</value>
+  </data>
+  <data name="ToolTip_AddGcodeFromList" xml:space="preserve">
+    <value>Lisa gcode nimekirjast</value>
+  </data>
+  <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
+    <value>Lisa valik kalkulatsioonile</value>
+  </data>
+  <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
+    <value>Siin lõigus saate määrata mitme materjaliga printimise kulude seaded. Saate lisada igale käsitsi vahetatud materjalile kulunud kulu. </value>
+  </data>
+  <data name="ToolTip_DeleteFiles" xml:space="preserve">
+    <value>Kustuta fail(id)</value>
+  </data>
+  <data name="ToolTip_EditProfile" xml:space="preserve">
+    <value>Redigeeri profiili</value>
+  </data>
+  <data name="ToolTip_EnergyPrice" xml:space="preserve">
+    <value>Ühe kW/h maksumus.</value>
+  </data>
+  <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
+    <value>Sisesta siia miinimum pulbri kogus (liitrites)</value>
+  </data>
+  <data name="ToolTip_FixedValueForMachineHourRate" xml:space="preserve">
+    <value>Kui see on märgitud, saate sisestada masina töötundide määrale fikseeritud väärtuse, näiteks kui olete juba arvutanud oma masina töötundide määra mõnes teises tööriistas / Exceli lehel.</value>
+  </data>
+  <data name="ToolTip_GcodeFiles" xml:space="preserve">
+    <value>Tähelepanu! Kui kasutade gcode faili siis kasutatakse ainult ruumala. Kaal arvutatakse peale materjali valikut juhul kui materjali tihedus on määratud</value>
+  </data>
+  <data name="ToolTip_LexOfficeSync" xml:space="preserve">
+    <value>See aktiveerib klientide sünkroniseerimise LexOffice kaudu. Kui valik on aktiveeritud siis programm impordib kõik LexOffice kliendid kohaliku andmebaasi</value>
+  </data>
+  <data name="ToolTip_LoadGcodeAnalysisFromOctoPrint" xml:space="preserve">
+    <value>Laadige gcode analüüs OctoPrintist</value>
+  </data>
+  <data name="ToolTip_LoadProfile" xml:space="preserve">
+    <value>Lae profiil</value>
+  </data>
+  <data name="ToolTip_New" xml:space="preserve">
+    <value>Uus</value>
+  </data>
+  <data name="ToolTip_OpenFolder" xml:space="preserve">
+    <value>Avatud kaust</value>
+  </data>
+  <data name="ToolTip_OpenGCodeEditor" xml:space="preserve">
+    <value>Avage gcode redaktor</value>
+  </data>
+  <data name="ToolTip_PowerLevel" xml:space="preserve">
+    <value>Siin saate määrata võimsustaseme keskmise väärtuse kogu prindi vältel. Näiteks kui teie printeri maksimaalne energiatarbimine on 100 W ja energiatasemeks on määratud 75%, arvutatakse energiahinnale vastav võimsus järgmiselt: 0,1[kW] * 0,75 * PrintDuration[h] * EnergyPrice[CUR/kWh].</value>
+  </data>
+  <data name="ToolTip_Reload" xml:space="preserve">
+    <value>Laadige uuesti</value>
+  </data>
+  <data name="ToolTip_SaveSettingsAsProfile" xml:space="preserve">
+    <value>Salvesta sätted profiilina</value>
+  </data>
+  <data name="ToolTip_SevDeskSync" xml:space="preserve">
+    <value>See aktiveerib klientide sünkroniseerimise SevDesk kaudu. Kui valik on aktiveeritud siis programm impordib kõik SevDesk kliendid kohaliku andmebaasi</value>
+  </data>
+  <data name="ToolTip_StartPrint" xml:space="preserve">
+    <value>Alusta selle mudeli printimist</value>
+  </data>
+  <data name="ToolTip_TimebaseMachineHourRate" xml:space="preserve">
+    <value>Märkige see märkeruut, kui soovite esitada kogu teabe aasta kohta. Vastasel juhul korrutatakse kogu sisestatud teave 12-ga.</value>
+  </data>
+  <data name="ToolTip_TranslateProjectUrl" xml:space="preserve">
+    <value>Aidake seda tööriista oma keelde tõlkida!</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Kokku</value>
+  </data>
+  <data name="Transparency" xml:space="preserve">
+    <value>Läbipaistvus</value>
+  </data>
+  <data name="Tray" xml:space="preserve">
+    <value>Tray</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tüüp</value>
+  </data>
+  <data name="Understood" xml:space="preserve">
+    <value>Arusaadav</value>
+  </data>
+  <data name="UnderstoodAndDontShowAgain" xml:space="preserve">
+    <value>Arusaadav, ärge näidake uuesti</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Ühik</value>
+  </data>
+  <data name="UnitGram" xml:space="preserve">
+    <value>g</value>
+  </data>
+  <data name="UnitKilogram" xml:space="preserve">
+    <value>kg</value>
+  </data>
+  <data name="UnitLiter" xml:space="preserve">
+    <value>l</value>
+  </data>
+  <data name="UnitMililiter" xml:space="preserve">
+    <value>ml</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Teadmata</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Uuenda</value>
+  </data>
+  <data name="UploadFiles" xml:space="preserve">
+    <value>Faili(de) üleslaadimine</value>
+  </data>
+  <data name="UploadingFileFromFilesFormated" xml:space="preserve">
+    <value>{0} failide {1} üleslaadimine:</value>
+  </data>
+  <data name="UseFixedValueForMachineHourRate" xml:space="preserve">
+    <value>Kas kasutate masinatunni määrana fikseeritud väärtust?</value>
+  </data>
+  <data name="UseNewUpdateManager" xml:space="preserve">
+    <value>Kasuta uut värskenduste haldajat?</value>
+  </data>
+  <data name="UserAgreedToEULA" xml:space="preserve">
+    <value>Kasutaja on nõustunud lõppkasutaja litsentsiga (EULA)</value>
+  </data>
+  <data name="UserAgreedToEULAFormated" xml:space="preserve">
+    <value>Kasutaja on nõustunud lõppkasutaja litsentsiga (EULA) kuupäeval {0}</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Kasutajanimi</value>
+  </data>
+  <data name="UseSelectedGcode" xml:space="preserve">
+    <value>Kasutage valitud gkoodi</value>
+  </data>
+  <data name="UseSelectedManufacturer" xml:space="preserve">
+    <value>Kasutage valitud tootjat</value>
+  </data>
+  <data name="UseSelectedMaterial" xml:space="preserve">
+    <value>Kasuta valitud materjali</value>
+  </data>
+  <data name="UseSelectedPrinter" xml:space="preserve">
+    <value>Kasutage valitud printerit</value>
+  </data>
+  <data name="UseSelectedServer" xml:space="preserve">
+    <value>Kasuta valitud serverit</value>
+  </data>
+  <data name="UseSelectedSupplier" xml:space="preserve">
+    <value>Kasutage valitud tarnijat</value>
+  </data>
+  <data name="UseSelection" xml:space="preserve">
+    <value>Kasuta valikut</value>
+  </data>
+  <data name="UseVolumeInsteadOfWeightForCalculation" xml:space="preserve">
+    <value>Kasuta kaalu asemel ruumala kalkulatsiooni arvutamisel?</value>
+  </data>
+  <data name="UstId" xml:space="preserve">
+    <value>UstId</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>Sobiv</value>
+  </data>
+  <data name="ValidatorSelectionIsMandatory" xml:space="preserve">
+    <value>Palun tehke ennem valik!</value>
+  </data>
+  <data name="ValidNumberFrom10Till100" xml:space="preserve">
+    <value>Palun sisestage väärtus vahemikus 10 ja 100!</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Väärtus</value>
+  </data>
+  <data name="ValueCannotBeEmpty" xml:space="preserve">
+    <value>Väärtus ei saa olla tühi!</value>
+  </data>
+  <data name="ValueTypeUnknown" xml:space="preserve">
+    <value>Väärtuse tüüp on tundmatu!</value>
+  </data>
+  <data name="VariableCosts" xml:space="preserve">
+    <value>Varieeruv kulu</value>
+  </data>
+  <data name="VariableProgressOf" xml:space="preserve">
+    <value>{0} tööst {1} {2} lõpetatud</value>
+  </data>
+  <data name="VATId" xml:space="preserve">
+    <value>KMKR</value>
+  </data>
+  <data name="Vendor" xml:space="preserve">
+    <value>Tarnija</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versioon</value>
+  </data>
+  <data name="VersionxxIsAvailable" xml:space="preserve">
+    <value>Uus versioon nr {0} on saadaval!</value>
+  </data>
+  <data name="View3dInstructions" xml:space="preserve">
+    <value>Palun kasutage paremat hiire nuppu pööramiseks ning hiire rulli objekti liigutamiseks.</value>
+  </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>Näita litsentsi</value>
+  </data>
+  <data name="ViewOffer" xml:space="preserve">
+    <value>Pakkumise vaatamine</value>
+  </data>
+  <data name="ViewOnline" xml:space="preserve">
+    <value>Näita online</value>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>Vaata/lisa litsentsi võti</value>
+  </data>
+  <data name="VisibleApplications" xml:space="preserve">
+    <value>Nähtavad programmid</value>
+  </data>
+  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
+    <value>Nähtavad programmid riba peal</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Ruumala</value>
+  </data>
+  <data name="Voxelizer2" xml:space="preserve">
+    <value>Voxelizer 2</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Hoiatus</value>
+  </data>
+  <data name="WarningMessage_SettingsGeneralAppearanceTransparency" xml:space="preserve">
+    <value>Mõnedel graafikakaartidel / draiveritel on probleeme rakenduse maksimeerimisega, kui läbipaistvus on lubatud. Selle funktsiooni sisse- või väljalülitamine nõuab rakenduse taaskäivitamist.</value>
+  </data>
+  <data name="Warning_SecureConnection" xml:space="preserve">
+    <value>Märkige see valik ainult siis, kui teie aadress on turvaline (https://). Vastasel juhul võib see põhjustada ühendusprobleeme!</value>
+  </data>
+  <data name="WashingCosts" xml:space="preserve">
+    <value>Pesu kulu</value>
+  </data>
+  <data name="Watermark_OctoPrintApiKey" xml:space="preserve">
+    <value>Sisestage oma api võti...</value>
+  </data>
+  <data name="Watermark_OutputFileFormat" xml:space="preserve">
+    <value>([filename])+([A-Za-z0-9-_.])+(.gcode|.goc|.g)$</value>
+  </data>
+  <data name="WebCam" xml:space="preserve">
+    <value>WebCam</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Koduleht</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Kaal</value>
+  </data>
+  <data name="WeightInGramm" xml:space="preserve">
+    <value>Kaal grammides</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Laius</value>
+  </data>
+  <data name="Window" xml:space="preserve">
+    <value>Aken</value>
+  </data>
+  <data name="WokrstepCalculationNote" xml:space="preserve">
+    <value>Sõltuvalt valitud kalkulatsiooni tüübist arvutatakse hind ühe tüki, ühe töö või aja kohta.</value>
+  </data>
+  <data name="Workstep" xml:space="preserve">
+    <value>Tööülesanne</value>
+  </data>
+  <data name="WorkstepCategories" xml:space="preserve">
+    <value>Tööetappide kategooriad</value>
+  </data>
+  <data name="Worksteps" xml:space="preserve">
+    <value>Tööetapid</value>
+  </data>
+  <data name="WriteDataToTemplateFile" xml:space="preserve">
+    <value>Kirjutage andmed mallfaili?</value>
+  </data>
+  <data name="WriteDataToTemplateFileNote" xml:space="preserve">
+    <value>Kui te selle aktiveerite, avab eksportija määratletud Exceli malli ja kirjutab teabe faili alates määratud veerust ja reast.</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>Vale parool</value>
+  </data>
+  <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
+    <value>Dekrüpteerimine nurjus vale parooli tõttu.</value>
+  </data>
+  <data name="XAxis" xml:space="preserve">
+    <value>X-telg</value>
+  </data>
+  <data name="YAxis" xml:space="preserve">
+    <value>Y-telg</value>
+  </data>
+  <data name="Years" xml:space="preserve">
+    <value>Aastat</value>
+  </data>
+  <data name="YesOverwrite" xml:space="preserve">
+    <value>Jah, kirjutage üle!</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Minu konto</value>
+  </data>
+  <data name="YourLicenseInformation" xml:space="preserve">
+    <value>Sinu litsentsi info</value>
+  </data>
+  <data name="YourOctoPrintDashboard" xml:space="preserve">
+    <value>Sinu OctoPrint Dashboard</value>
+  </data>
+  <data name="YourPrivacyMatters" xml:space="preserve">
+    <value>Teie privaatsus on oluline!</value>
+  </data>
+  <data name="YourRepetierServerDashboard" xml:space="preserve">
+    <value>Teie Repetier Server Pro töölaud</value>
+  </data>
+  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
+    <value>Sinu operatsioonisüsteem ei ole sobiv viimase versiooniga!</value>
+  </data>
+  <data name="ZAxis" xml:space="preserve">
+    <value>Z-telg</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Postiindeks</value>
+  </data>
+</root>
