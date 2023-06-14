@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Parser.Gcode.Slicer;
 using System.Collections.Generic;
 
 namespace PrintCostCalculator3d.Models.Messaging
@@ -8,7 +8,6 @@ namespace PrintCostCalculator3d.Models.Messaging
         #region Properties
         public List<List<string>> GcodeFiles { get; set; } = new List<List<string>>();
         public SlicerPrinterConfiguration SlicerConfig { get; set; }
-        //public MessagingAction Action { get; set; } = MessagingAction.Add;
         #endregion
     }
 }

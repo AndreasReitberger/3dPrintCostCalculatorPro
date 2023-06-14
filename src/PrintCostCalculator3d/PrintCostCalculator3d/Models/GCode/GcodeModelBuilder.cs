@@ -1,8 +1,4 @@
-﻿using AndreasReitberger.Interfaces;
-using AndreasReitberger.Models;
-
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -16,6 +12,8 @@ using HelixToolkit.SharpDX.Core;
 #endif
 using PrintCostCalculator3d.Resources.Localization;
 using log4net;
+using AndreasReitberger.Parser.Gcode.Interfaces;
+using AndreasReitberger.Parser.Gcode;
 
 namespace PrintCostCalculator3d.Models.GCode
 {
@@ -57,7 +55,7 @@ namespace PrintCostCalculator3d.Models.GCode
         {
             gcode.IsWorking = true;
             var lineBuilders = new List<LineBuilder>();
-            SortedDictionary<double, LineBuilder> gcodeLayers = new SortedDictionary<double, LineBuilder>();
+            SortedDictionary<double, LineBuilder> gcodeLayers = new();
 
             try
             {

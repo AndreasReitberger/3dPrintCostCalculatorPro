@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Messaging;
 #if NETFRAMEWORK
 using HelixToolkit.Wpf.SharpDX;

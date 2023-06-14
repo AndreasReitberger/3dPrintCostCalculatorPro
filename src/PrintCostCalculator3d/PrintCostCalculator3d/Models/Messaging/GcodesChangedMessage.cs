@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Models;
+﻿using AndreasReitberger.Parser.Gcode;
 using PrintCostCalculator3d.Enums;
 
 namespace PrintCostCalculator3d.Models.Messaging

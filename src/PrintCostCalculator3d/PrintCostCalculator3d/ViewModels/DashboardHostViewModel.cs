@@ -3735,7 +3735,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro = RepetierClient.Instance;
+                RepetierServerPro = RepetierClient.Instance ?? new();
                 RepetierServerProValid = RepetierServerPro.IsReady;
                 logger.Info(string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
             }
@@ -3748,7 +3748,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrint = OctoPrintClient.Instance;
+                OctoPrint = OctoPrintClient.Instance ?? new();
                 OctoPrintValid = OctoPrint.IsReady;
                 logger.Info(string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
             }
