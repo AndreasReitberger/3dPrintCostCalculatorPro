@@ -41,6 +41,7 @@ namespace PrintCostCalculator3d.Models.Settings
             new LocalizationInfo("German", "Deutsch",  GetImageUri("de-DE"), "Andreas", "de-DE",100, true),
             new LocalizationInfo("German - Switzerland", "Deutsch - Schweiz", GetImageUri("de-DE"), "Andreas", "de-CH",100, true),
             new LocalizationInfo("French", "Français", GetImageUri("fr-FR"), "Sébastien", "fr-FR", 100, false),
+            new LocalizationInfo("Estonian", "Eesti Keel", GetImageUri("et-EE"), "Laur", "et-EE", 100, false),
 
             new LocalizationInfo("Czech", "český", GetImageUri("cs-CZ"), "", "cs-CZ",0, false),
             new LocalizationInfo("Dutch", "Nederlands",GetImageUri("nl-NL"), "", "nl-NL",0, false),
