@@ -61,6 +61,8 @@
     <None Remove="Resources\Localization\Flags\de-DE.png" />
     <None Remove="Resources\Localization\Flags\en-US.png" />
     <None Remove="Resources\Localization\Flags\es-ES.png" />
+    <None Remove="Resources\Localization\Flags\et-EE.png" />
+    <None Remove="Resources\Localization\Flags\et-ET.png" />
     <None Remove="Resources\Localization\Flags\fr-FR.png" />
     <None Remove="Resources\Localization\Flags\hu-HU.png" />
     <None Remove="Resources\Localization\Flags\it-IT.png" />
@@ -157,6 +159,8 @@
     <Resource Include="Resources\Localization\Flags\de-DE.png" />
     <Resource Include="Resources\Localization\Flags\en-US.png" />
     <Resource Include="Resources\Localization\Flags\es-ES.png" />
+    <Resource Include="Resources\Localization\Flags\et-EE.png" />
+    <Resource Include="Resources\Localization\Flags\et-ET.png" />
     <Resource Include="Resources\Localization\Flags\fr-FR.png" />
     <Resource Include="Resources\Localization\Flags\hu-HU.png" />
     <Resource Include="Resources\Localization\Flags\it-IT.png" />
