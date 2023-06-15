@@ -132,12 +132,12 @@
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
-    <PackageReference Include="RepetierServerSharpApi" Version="1.2.8" />
-    <PackageReference Include="RestSharp" Version="110.2.0" />
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="21.2.9" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="21.2.9" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="21.2.9" />
-    <PackageReference Include="System.Management" Version="7.0.1" />
+    <!--<PackageReference Include="RepetierServerSharpApi" Version="1.2.8" />-->
+    <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="21.2.10" />
+    <PackageReference Include="System.Management" Version="7.0.2" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4-beta.1" />
   </ItemGroup>
 
@@ -145,6 +145,7 @@
     <ProjectReference Include="..\..\..\..\3dPrintCostCalculatorSharp\source\3dPrintCalculatorLibrary.SQLite\3dPrintCalculatorLibrary.SQLite.csproj" />
     <ProjectReference Include="..\..\..\..\GcodeParserSharp\source\GcodeParserSharp\GcodeParserSharp\GcodeParserSharp.csproj" />
     <ProjectReference Include="..\..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj" />
+    <ProjectReference Include="..\..\..\..\RepetierServerSharpApi\src\RepetierServerSharpApi\RepetierServerSharpApi.csproj" />
   </ItemGroup>
 
   <ItemGroup>
