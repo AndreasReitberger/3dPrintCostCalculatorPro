@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "3D Print Cost Calculator 2.0"
-#define MyAppVersion "1.4.1.0"
+#define MyAppVersion "1.4.2.0"
 #define MyAppPublisher "Andreas Reitberger"
 #define MyAppURL "https://andreas-reitberger.de/"
 #define MyAppExeName "PrintCostCalculator3d.exe"
