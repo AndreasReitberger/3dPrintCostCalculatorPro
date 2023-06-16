@@ -1704,10 +1704,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
+                RepetierPrinterState state = await Server.GetStateForPrinterAsync(Printer);          
                 if (state != null)
                 {
-                    OnPrinterStateChanged(state.Printer);
+                    OnPrinterStateChanged(state);
                 }
             }
             catch (Exception exc)
