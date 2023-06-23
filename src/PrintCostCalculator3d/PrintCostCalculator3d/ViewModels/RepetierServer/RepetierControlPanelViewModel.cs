@@ -1704,7 +1704,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierPrinterState state = await Server.GetStateForPrinterAsync(Printer);          
+                RepetierPrinterState state = await Server.GetStateForPrinterAsync(Printer);
                 if (state != null)
                 {
                     OnPrinterStateChanged(state);
