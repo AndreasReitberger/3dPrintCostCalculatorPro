@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Parser.Gcode;
+using AndreasReitberger.Print3d.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Events;
@@ -11,6 +12,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace PrintCostCalculator3d.Utilities
 {
@@ -485,6 +487,64 @@ namespace PrintCostCalculator3d.Utilities
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
+        }
+        #endregion
+
+        #region Static
+        public static ObservableCollection<Calculation3dChartItem> GetLocalizedChartItems(ObservableCollection<Calculation3dChartItem> source)
+        {
+            for(int i = 0; i < source?.Count; i++)
+            {
+                var item = source[i];
+                switch (item.AttributeType)
+                {
+                    case CalculationAttributeType.Margin:
+                        item.Name = Strings.Margin;
+                        break;
+                    case CalculationAttributeType.Tax:
+                        item.Name = Strings.Tax;
+                        break;
+                    case CalculationAttributeType.CustomAddition:
+                        break;
+                    case CalculationAttributeType.FixCost:
+                        if(item.Name == "HandlingFee")
+                        {
+                            item.Name = Strings.HandlingFee;
+                        }
+                        break;
+                    case CalculationAttributeType.ProcedureSpecificAddition:
+                        if (item.Name.Contains("NozzleWearCosts"))
+                            item.Name = item.Name.Replace("NozzleWearCosts", Strings.NozzleWearCosts);
+
+                        else if (item.Name.Contains("PrintSheetWearCosts"))
+                            item.Name = item.Name.Replace("PrintSheetWearCosts", Strings.PrintSheetWearCosts);
+
+                        else if (item.Name.Contains("FilterCosts"))
+                            item.Name = item.Name.Replace("FilterCosts", Strings.FilterCosts);
+
+                        else if (item.Name.Contains("WashingCosts"))
+                            item.Name = item.Name.Replace("WashingCosts", Strings.WashingCosts);
+
+                        else if (item.Name.Contains("GloveCosts"))
+                            item.Name = item.Name.Replace("GloveCosts", Strings.GloveCosts);
+                        else
+                        {
+
+                        }
+
+                        break;
+                    case CalculationAttributeType.AdditionalItem:
+                        break;
+                    case CalculationAttributeType.All:
+                    case CalculationAttributeType.Machine:
+                    case CalculationAttributeType.Material:
+                    case CalculationAttributeType.Energy:
+                    case CalculationAttributeType.Workstep:
+                    default:
+                        break;
+                }             
+            }
+            return source;
         }
         #endregion
 
