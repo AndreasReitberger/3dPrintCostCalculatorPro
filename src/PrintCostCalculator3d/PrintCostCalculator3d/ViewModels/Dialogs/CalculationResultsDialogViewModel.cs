@@ -1202,13 +1202,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Costs.Add(cost);
             }
 
-            WorkstepCosts = PrintCalculator3d.GetWorkstepCosts(SelectedCalculation);
+            Costs = SharedCalculatorInstance.GetLocalizedChartItems(Costs);
+            WorkstepCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetWorkstepCosts(SelectedCalculation));
             TotalWorkstepCosts = WorkstepCosts.Sum(i => i.Value);
 
-            CustomAdditionsCosts = PrintCalculator3d.GetCustomAdditionsCosts(SelectedCalculation);
+            CustomAdditionsCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetCustomAdditionsCosts(SelectedCalculation));
             TotalCustomAdditionsCosts = CustomAdditionsCosts.Sum(i => i.Value);
 
-            RatesCosts = PrintCalculator3d.GetRatesCosts(SelectedCalculation);
+            RatesCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetRatesCosts(SelectedCalculation));
             TotalRatesCosts = RatesCosts.Sum(i => i.Value);
         }
 
