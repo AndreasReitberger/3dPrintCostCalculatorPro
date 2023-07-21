@@ -871,6 +871,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Files.
+        /// </summary>
+        public static string AppNameFiles {
+            get {
+                return ResourceManager.GetString("AppNameFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Machine Hour Rate Calculator.
         /// </summary>
         public static string AppNameMachineHourRateCalculator {

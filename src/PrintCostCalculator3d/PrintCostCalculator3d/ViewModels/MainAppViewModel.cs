@@ -59,6 +59,7 @@ namespace PrintCostCalculator3d.ViewModels
         MaterialView _materialView;
         PrinterView _printerView;
         WorkstepView _workstepView;
+        FilesView _filesView;
         CalculateMachineHourRateView _machineHourView;
         RepetierDashboardMultiServerHostView _repetierDashboardView;
         OctoPrintDashboardMultiServerHostView _octoPrintDashboardView;
@@ -1158,7 +1159,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _dashboardView = new();
                     }
 
-                    Task.Run(async () => await _dashboardView.OnViewVisibleAsync());
+                    Task.Run(_dashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _dashboardView;
                     break;
                 case ApplicationName.Materials:
@@ -1167,7 +1168,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _materialView = new();
                     }
 
-                    Task.Run(async () => await _materialView.OnViewVisibleAsync());
+                    Task.Run(_materialView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _materialView;
                     break;
                 case ApplicationName.Customers:
@@ -1176,7 +1177,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _customerView = new();
                     }
 
-                    Task.Run(async () => await _customerView.OnViewVisibleAsync());
+                    Task.Run(_customerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _customerView;
                     break;
                 case ApplicationName.Calcualtions:
@@ -1185,7 +1186,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _calculationView = new();
                     }
 
-                    Task.Run(async () => await _calculationView.OnViewVisibleAsync());
+                    Task.Run(_calculationView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _calculationView;
                     break;
 
@@ -1195,18 +1196,26 @@ namespace PrintCostCalculator3d.ViewModels
                         _printerView = new();
                     }
 
-                    Task.Run(async () => await _printerView.OnViewVisibleAsync());
+                    Task.Run(_printerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _printerView;
                     break;
-
                 case ApplicationName.Worksteps:
                     if (_workstepView == null)
                     {
                         _workstepView = new();
                     }
 
-                    Task.Run(async () => await _workstepView.OnViewVisibleAsync());
+                    Task.Run(_workstepView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _workstepView;
+                    break;
+                case ApplicationName.Files:
+                    if (_filesView == null)
+                    {
+                        _filesView = new();
+                    }
+
+                    Task.Run(_filesView.OnViewVisibleAsync);
+                    MainWindow.ContentControlApplication.Content = _filesView;
                     break;
                 case ApplicationName.MachineHourRateCalc:
                     if (_machineHourView == null)
@@ -1214,7 +1223,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _machineHourView = new();
                     }
 
-                    Task.Run(async () => await _machineHourView.OnViewVisibleAsync());
+                    Task.Run(_machineHourView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _machineHourView;
                     break;
                 case ApplicationName.RepetierServerProDashboard:
@@ -1223,7 +1232,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _repetierDashboardView = new();
                     }
 
-                    Task.Run(async () => await _repetierDashboardView.OnViewVisibleAsync());
+                    Task.Run(_repetierDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _repetierDashboardView;
                     break;
                 case ApplicationName.OctoPrintDashboard:
@@ -1232,7 +1241,7 @@ namespace PrintCostCalculator3d.ViewModels
                         _octoPrintDashboardView = new();
                     }
 
-                    Task.Run(async () => await _octoPrintDashboardView.OnViewVisibleAsync());
+                    Task.Run(_octoPrintDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _octoPrintDashboardView;
                     break;
                 case ApplicationName.EventLog:

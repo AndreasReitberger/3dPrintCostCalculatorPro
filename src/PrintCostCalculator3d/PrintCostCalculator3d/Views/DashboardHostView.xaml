@@ -1379,10 +1379,9 @@
                                                     </MenuItem>
                                                 </ContextMenu>
                                             </CustomControls:MultiSelectListBox.Resources>
-
                                             <CustomControls:MultiSelectListBox.ItemTemplate>
                                                 <DataTemplate>
-                                                    <templates:FileViewInfoTemplate/>
+                                                    <templates:StlFileViewInfoTemplate/>
                                                 </DataTemplate>
                                             </CustomControls:MultiSelectListBox.ItemTemplate>
                                             <CustomControls:MultiSelectListBox.ItemContainerStyle>

@@ -445,6 +445,10 @@
     <value>Ereignis-Logger</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Dateien</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
     <value>Maschinenstundensatz-Kalkulator</value>
     <comment>0.0.1-beta</comment>

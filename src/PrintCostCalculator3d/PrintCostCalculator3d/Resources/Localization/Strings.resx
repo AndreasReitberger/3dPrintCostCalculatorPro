@@ -477,6 +477,10 @@
     <value>Event Log</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Files</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
     <value>Machine Hour Rate Calculator</value>
     <comment>0.0.1-beta</comment>

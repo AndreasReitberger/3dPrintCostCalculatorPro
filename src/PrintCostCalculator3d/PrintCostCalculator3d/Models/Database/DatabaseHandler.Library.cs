@@ -874,6 +874,44 @@ namespace PrintCostCalculator3d.Models.Database
 
         #endregion
 
+        #region Files
+        public async Task<List<File3d>> GetFilesWithChildrenAsync()
+        {
+            Files = await DatabaseAsync
+                .GetAllWithChildrenAsync<File3d>(recursive: true)
+                ;
+            return Files;
+        }
+
+        public async Task<File3d> GetFileWithChildrenAsync(Guid id)
+        {
+            return await DatabaseAsync
+                .GetWithChildrenAsync<File3d>(id, recursive: true)
+                ;
+        }
+
+        public async Task SetFileWithChildrenAsync(File3d file)
+        {
+            await DatabaseAsync
+                .InsertOrReplaceWithChildrenAsync(file, recursive: true)
+                ;
+        }
+
+        public async Task SetFilesWithChildrenAsync(List<File3d> files, bool replaceExisting = true)
+        {
+            if (replaceExisting)
+                await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(files);
+            else
+                await DatabaseAsync.InsertAllWithChildrenAsync(files);
+        }
+
+        public async Task<int> DeleteFileAsync(File3d workstep)
+        {
+            return await DatabaseAsync.DeleteAsync<File3d>(workstep?.Id);
+        }
+
+        #endregion
+
         #endregion
 
         #endregion
