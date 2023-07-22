@@ -545,6 +545,10 @@
     <value>Kalkulationsdatei</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Kalkulations-ID</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="CalculationList" xml:space="preserve">
     <value>Kalkulationen - Liste</value>
     <comment>0.0.9-beta</comment>
@@ -2747,6 +2751,10 @@
     <value>Preis pro Liter:</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Kalkulations-ID:</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
     <value>Berechungs-Zeitbasis*:</value>
   </data>
@@ -3605,6 +3613,10 @@
   </data>
   <data name="LicenseState" xml:space="preserve">
     <value>Lizenzstatus:</value>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Verlinkte Kalkulation</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="List" xml:space="preserve">
     <value>Liste</value>

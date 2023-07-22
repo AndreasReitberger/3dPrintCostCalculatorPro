@@ -39,31 +39,31 @@
             Style="{StaticResource DefaultTabControl}"
             Grid.ColumnSpan="2"
             >
+            <!-- Gcodes -->
             <TabItem
                 Header="{x:Static localization:Strings.GCode}"
                 >
                 <ScrollViewer
-            HorizontalScrollBarVisibility="Disabled"
-            >
-                    <DockPanel>
-                        <!-- Gcodes -->
-                        <GroupBox
-                    Margin="20"
-                    Style="{StaticResource WithoutHeaderGroupBox}"
+                    HorizontalScrollBarVisibility="Disabled"
                     >
+                    <DockPanel>
+                        <GroupBox
+                            Margin="20"
+                            Style="{StaticResource WithoutHeaderGroupBox}"
+                            >
                             <StackPanel>
                                 <TextBlock
-                            Text="{x:Static localization:Strings.LabelSelectFilesFromList}" 
-                            TextWrapping="WrapWithOverflow" 
-                            Style="{StaticResource AccentTextBlock}"
-                            />
+                                    Text="{x:Static localization:Strings.LabelSelectFilesFromList}" 
+                                    TextWrapping="WrapWithOverflow" 
+                                    Style="{StaticResource AccentTextBlock}"
+                                    />
                                 <CustomControls:MultiSelectListBox
-                            x:Name="lbFiles"
-                            Margin="4"
-                            ItemsSource="{Binding Gcodes}" 
-                            SelectedItemsList="{Binding SelectedGcodeFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            SelectionMode="Multiple"
-                            >
+                                    x:Name="lbGcodeFiles"
+                                    Margin="4"
+                                    ItemsSource="{Binding Gcodes}" 
+                                    SelectedItemsList="{Binding SelectedGcodeFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectionMode="Multiple"
+                                    >
                                     <CustomControls:MultiSelectListBox.ItemTemplate>
                                         <DataTemplate>
                                             <DockPanel>
@@ -144,6 +144,7 @@
                     </DockPanel>
                 </ScrollViewer>
             </TabItem>
+            <!-- StlFiles -->
             <TabItem
                 Header="{x:Static localization:Strings.Stl}"
                 >
@@ -151,7 +152,6 @@
                     HorizontalScrollBarVisibility="Disabled"
                     >
                     <DockPanel>
-                        <!-- Gcodes -->
                         <GroupBox
                             Margin="20"
                             Style="{StaticResource WithoutHeaderGroupBox}"
@@ -166,7 +166,7 @@
                                     x:Name="lbStlFiles"
                                     Margin="4"
                                     ItemsSource="{Binding StlFiles}" 
-                                    SelectedItemsList="{Binding SelectedStleFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectedItemsList="{Binding SelectedStlFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                     SelectionMode="Multiple"
                                     >
                                     <CustomControls:MultiSelectListBox.ItemTemplate>
@@ -177,6 +177,267 @@
                                                     Margin="5"
                                                     VerticalAlignment="Center"
                                                     HorizontalAlignment="Left"
+                                                    >
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Setter Property="Margin" Value="0,0,10,0" />
+                                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                                            <Setter Property="FontSize" Value="14" />
+                                                            <Setter Property="FontWeight" Value="Bold" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemTemplate>
+                                    <CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListBoxItem}">
+                                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                        <Border Background="Transparent" BorderThickness="0">
+                                                            <Grid MinHeight="30">
+                                                                <!--
+                                                            <ContentPresenter />
+                                                            -->
+                                                                <DockPanel>
+                                                                    <!-- IsChecked="{TemplateBinding IsSelected}" -->
+                                                                    <CheckBox
+                                                                        Margin="5,2"
+                                                                        IsEnabled="False"
+                                                                        IsChecked="{TemplateBinding IsSelected}"
+                                                                        >
+                                                                    </CheckBox>
+                                                                    <ContentPresenter />
+                                                                </DockPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </CustomControls:MultiSelectListBox.ItemContainerStyle>
+                                    <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
+                                    <CustomControls:MultiSelectListBox.Template>
+                                        <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                            <Border>
+                                                <ItemsPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </CustomControls:MultiSelectListBox.Template>
+                                    <CustomControls:MultiSelectListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </CustomControls:MultiSelectListBox.ItemsPanel>
+                                </CustomControls:MultiSelectListBox>
+                            </StackPanel>
+                        </GroupBox>
+                    </DockPanel>
+                </ScrollViewer>
+            </TabItem>
+            <!-- Files -->
+            <TabItem
+                Header="{x:Static localization:Strings.Files}"
+                >
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    >
+                    <DockPanel>
+                        <GroupBox
+                            Margin="20"
+                            Style="{StaticResource WithoutHeaderGroupBox}"
+                            >
+                            <StackPanel>
+                                <TextBlock
+                                    Text="{x:Static localization:Strings.LabelSelectFilesFromList}" 
+                                    TextWrapping="WrapWithOverflow" 
+                                    Style="{StaticResource AccentTextBlock}"
+                                    />
+                                <CustomControls:MultiSelectListBox
+                                    x:Name="lbFiles"
+                                    Margin="4"
+                                    ItemsSource="{Binding Files}" 
+                                    SelectedItemsList="{Binding SelectedFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectionMode="Multiple"
+                                    >
+                                    <CustomControls:MultiSelectListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <DockPanel
+                                                    DockPanel.Dock="Bottom"
+                                                    LastChildFill="False"
+                                                    >
+                                                    <TextBlock
+                                                        Text="{x:Static localization:Strings.Volume}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Left"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock
+                                                        Text="{Binding Volume, StringFormat={}{0} cm³}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Left"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    
+                                                    <TextBlock
+                                                        Text="{x:Static localization:Strings.Quantity}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Left"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock
+                                                        Text="{Binding Quantity}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Left"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    
+                                                    <TextBlock
+                                                        Text="{Binding CalculationId}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Right"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock
+                                                        Text="{x:Static localization:Strings.LinkedCalculation}"
+                                                        Margin="5"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        DockPanel.Dock="Right"
+                                                        >
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                                <Setter Property="Margin" Value="0,0,10,0" />
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                                                <Setter Property="FontSize" Value="10" />
+                                                                <Setter Property="FontWeight" Value="Bold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </DockPanel>
+                                                <TextBlock
+                                                    Text="{Binding FileName}"
+                                                    Margin="5"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Left"
+                                                    DockPanel.Dock="Top"
                                                     >
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">

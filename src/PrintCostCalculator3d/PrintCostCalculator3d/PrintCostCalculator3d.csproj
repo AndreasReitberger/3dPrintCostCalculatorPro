@@ -13,6 +13,7 @@
 	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
 	<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+	<LangVersion>10</LangVersion>
   </PropertyGroup>
 
   <PropertyGroup>

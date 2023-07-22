@@ -139,32 +139,24 @@
                 >
                 <StackPanel >
                     <!-- Label -->
-                    <DockPanel
+                    <TextBlock 
+                        Text="{x:Static localization:Strings.LabelQuantity}"
+                        Margin="5"
+                        VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         >
-                        <TextBlock 
-                            Text="{x:Static localization:Strings.LabelQuantity}"
-                            Margin="5"
-                            VerticalAlignment="Center"
-                            HorizontalAlignment="Center"
-                            >
-                            <TextBlock.Style>
-                                <Style TargetType="{x:Type TextBlock}">
-                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
-                                    <Setter Property="Margin" Value="0,0,10,0" />
-                                    <Setter Property="VerticalAlignment" Value="Center" />
-                                    <Setter Property="FontSize" Value="12" />
-                                    <Setter Property="FontWeight" Value="Bold" />
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </DockPanel>
-
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+                                <Setter Property="Margin" Value="0,0,10,0" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                     <!-- Quantity -->
-                    <DockPanel
-                        HorizontalAlignment="Center"
-                        >
-                        <TextBlock
+                    <TextBlock
                             Text="{Binding File.Quantity}"
                             Margin="5"
                             VerticalAlignment="Center"
@@ -181,7 +173,6 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
-                    </DockPanel>
                 </StackPanel>
             </Border>
 
@@ -292,6 +283,47 @@
 
                     </StackPanel>
                 </Grid>
+                <DockPanel
+                    HorizontalAlignment="Center"
+                    LastChildFill="False"
+                    >
+                    <!-- Label -->
+                    <TextBlock 
+                        Text="{x:Static localization:Strings.CalculationId}"
+                        Margin="5"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        DockPanel.Dock="Left"
+                        >
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+                                <Setter Property="Margin" Value="0,0,10,0" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                                <Setter Property="FontSize" Value="10" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <!-- Linked calculation -->
+                    <TextBlock
+                        Text="{Binding File.CalculationId}"
+                        Margin="5"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        DockPanel.Dock="Left"
+                        >
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.AccentBase}" />
+                                <Setter Property="Margin" Value="0,0,10,0" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DockPanel>
             </StackPanel>
 
             <!-- Checkbox -->

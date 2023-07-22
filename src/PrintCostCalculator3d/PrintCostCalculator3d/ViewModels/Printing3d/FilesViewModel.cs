@@ -434,11 +434,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         Name = p.Name,
                         File = p,
                         Icon = c,
-                        //Group = "",
+                        Group = p.CalculationId.ToString(),
                     }).ToList()
                 }.View;
                 FilesView.SortDescriptions.Add(new SortDescription(nameof(FileViewInfo.Name), ListSortDirection.Ascending));
-                //FilesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(FileViewInfo.Name)));
+                FilesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(FileViewInfo.Group)));
             });
         }
 

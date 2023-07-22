@@ -1,17 +1,21 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class SelectGcodesDialogViewModel : ViewModelBase
+    public partial class SelectGcodesDialogViewModel : ViewModelBase
     {
         #region Variables
         //readonly IDialogCoordinator _dialogCoordinator;
@@ -102,20 +106,33 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        IList _selectedStleFiles = new ArrayList();
-        public IList SelectedStleFiles
+        IList selectedStlFiles = new ArrayList();
+        public IList SelectedStlFiles
         {
-            get => _selectedStleFiles;
+            get => selectedStlFiles;
             set
             {
-                if (Equals(value, _selectedStleFiles))
+                if (Equals(value, selectedStlFiles))
                 {
                     return;
                 }
-                _selectedStleFiles = value;
+                selectedStlFiles = value;
                 OnPropertyChanged();
             }
         }
+        #endregion
+
+        #region Files
+
+        [ObservableProperty]
+        File3d file;
+
+        [ObservableProperty]
+        ObservableCollection<File3d> files = new();
+
+        [ObservableProperty]
+        IList selectedFiles = new ArrayList();
+
         #endregion
 
         #endregion
@@ -140,11 +157,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged; ;
             //SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
 
-            Gcodes = SharedCalculatorInstance.Gcodes;
-            Gcodes.CollectionChanged += Gcodes_CollectionChanged;
-
-            StlFiles = SharedCalculatorInstance.StlFiles;
-            StlFiles.CollectionChanged += StlFiles_CollectionChanged;
+            Task.Run(OnDialogVisibleAsync);
         }
 
 
@@ -170,11 +183,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged; ;
             //SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
 
-            Gcodes = SharedCalculatorInstance.Gcodes;
-            Gcodes.CollectionChanged += Gcodes_CollectionChanged;
-
-            StlFiles = SharedCalculatorInstance.StlFiles;
-            StlFiles.CollectionChanged += StlFiles_CollectionChanged;
+            Task.Run(OnDialogVisibleAsync);
         }
 
         void LoadSettings()
@@ -382,6 +391,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
+        #endregion
+
+        #region LifeCycle
+        async Task OnDialogVisibleAsync()
+        {
+            List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                Gcodes = SharedCalculatorInstance.Gcodes;
+                Gcodes.CollectionChanged += Gcodes_CollectionChanged;
+
+                StlFiles = SharedCalculatorInstance.StlFiles;
+                StlFiles.CollectionChanged += StlFiles_CollectionChanged;
+
+                Files = new(files ?? new());
+            });
+        }
         #endregion
     }
 }

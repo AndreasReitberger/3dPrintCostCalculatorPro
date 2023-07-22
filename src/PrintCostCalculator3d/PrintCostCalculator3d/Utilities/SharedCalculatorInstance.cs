@@ -12,7 +12,6 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace PrintCostCalculator3d.Utilities
 {
@@ -28,8 +27,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             get
             {
-                if (_instance == null)
-                    _instance = new SharedCalculatorInstance();
+                _instance ??= new SharedCalculatorInstance();
                 return _instance;
             }
         }

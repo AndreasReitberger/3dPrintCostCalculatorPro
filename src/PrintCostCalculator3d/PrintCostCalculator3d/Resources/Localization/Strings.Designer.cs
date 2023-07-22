@@ -1339,6 +1339,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Calculation ID.
+        /// </summary>
+        public static string CalculationId {
+            get {
+                return ResourceManager.GetString("CalculationId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calculations - List.
         /// </summary>
         public static string CalculationList {
@@ -7027,6 +7036,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Calculation ID:.
+        /// </summary>
+        public static string LabelCalculationId {
+            get {
+                return ResourceManager.GetString("LabelCalculationId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calculation timebase*:.
         /// </summary>
         public static string LabelCalculationTimebaseMandatory {
@@ -9210,6 +9228,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Liechtenstein {
             get {
                 return ResourceManager.GetString("Liechtenstein", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linked calculation.
+        /// </summary>
+        public static string LinkedCalculation {
+            get {
+                return ResourceManager.GetString("LinkedCalculation", resourceCulture);
             }
         }
         

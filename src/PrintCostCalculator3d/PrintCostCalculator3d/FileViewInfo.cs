@@ -8,6 +8,7 @@ namespace PrintCostCalculator3d
         public string Name { get; set; }
         public string TranslatedName { get; set; }
         public Canvas Icon { get; set; }
+        public string Group { get; set; }
         public string TranslatedGroup { get; set; }
         public bool IsVisible { get; set; }
         public bool Selected
@@ -24,6 +25,7 @@ namespace PrintCostCalculator3d
         {
             Name = TranslatedName = name;
             Icon = icon;
+            Group = group;
             TranslatedGroup = group;
             //TranslatedGroup = WorkstepViewManager.TranslateGroup(group);
         }
@@ -34,6 +36,7 @@ namespace PrintCostCalculator3d
             var canvas = new Canvas();
             canvas.Children.Add(uiElement);
             Icon = canvas;
+            Group = group;
             TranslatedGroup = group;
             //TranslatedGroup = WorkstepViewManager.TranslateGroup(group);
         }
