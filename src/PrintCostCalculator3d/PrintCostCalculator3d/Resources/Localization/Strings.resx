@@ -477,6 +477,10 @@
     <value>Event Log</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Files</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
     <value>Machine Hour Rate Calculator</value>
     <comment>0.0.1-beta</comment>
@@ -680,6 +684,10 @@
   <data name="CalculationFile" xml:space="preserve">
     <value>Calculation file</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Calculation ID</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="CalculationList" xml:space="preserve">
     <value>Calculations - List</value>
@@ -3208,6 +3216,10 @@
     <value>Price per liter:</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Calculation ID:</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
     <value>Calculation timebase*:</value>
     <comment>0.0.1-beta</comment>
@@ -4179,6 +4191,10 @@
   <data name="Liechtenstein" xml:space="preserve">
     <value>Liechtenstein</value>
     <comment>0.0.0_Country</comment>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Linked calculation</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="List" xml:space="preserve">
     <value>List</value>

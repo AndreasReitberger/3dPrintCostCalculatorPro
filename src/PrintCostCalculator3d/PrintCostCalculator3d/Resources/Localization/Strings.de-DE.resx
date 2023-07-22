@@ -5585,4 +5585,20 @@
     <value>Massendateneingabe</value>
     <comment>v1.4.0</comment>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Dateien</value>
+    <comment>v1.4.3</comment>
+  </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Kalkulations-ID</value>
+    <comment>v1.4.3</comment>
+  </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Kalkulations-ID:</value>
+    <comment>v1.4.3</comment>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Verlinkte Kalkulation</value>
+    <comment>v1.4.3</comment>
+  </data>
 </root>

@@ -31,6 +31,7 @@ namespace PrintCostCalculator3d
                 ApplicationName.Customers => Resources.Localization.Strings.AppNameCustomers,
                 ApplicationName.Calcualtions => Resources.Localization.Strings.AppNameCalculations,
                 ApplicationName.Worksteps => Resources.Localization.Strings.AppName3dPrinterWorkstep,
+                ApplicationName.Files => Resources.Localization.Strings.AppNameFiles,
                 ApplicationName.MachineHourRateCalc => Resources.Localization.Strings.AppNameMachineHourRateCalculator,
                 ApplicationName.RepetierServerProDashboard => Resources.Localization.Strings.AppNameRepetierServerProDashboard,
                 ApplicationName.OctoPrintDashboard => Resources.Localization.Strings.AppNameOctoPrintDashboard,
@@ -62,6 +63,9 @@ namespace PrintCostCalculator3d
                     break;
                 case ApplicationName.Worksteps:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AccountHardHat });
+                    break;
+                case ApplicationName.Files:
+                    canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.FileOutline });
                     break;
                 case ApplicationName.MachineHourRateCalc:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.ProgressWrench });

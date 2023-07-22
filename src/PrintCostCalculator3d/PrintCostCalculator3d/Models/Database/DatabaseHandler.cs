@@ -207,6 +207,22 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
+        List<File3d> _files = new();
+        public List<File3d> Files
+        {
+            get => _files;
+            private set
+            {
+                if (_files?.SequenceEqual(value) ?? false) return;
+                _files = value;
+                OnPropertyChanged();
+                OnFilesChanged(new FilesChangedDatabaseEventArgs()
+                {
+                    Files = value,
+                });
+            }
+        }
+
         List<HourlyMachineRate> _hourlyMachineRates = new();
         public List<HourlyMachineRate> HourlyMachineRates
         {

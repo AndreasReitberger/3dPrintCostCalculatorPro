@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LoadSettings();
             IsLoading = false;
 
-            Task.Run(async () => await OnDialogVisibleAsync());
+            Task.Run(OnDialogVisibleAsync);
         }
         public SelectPrinterViewModel(
             Action<SelectPrinterViewModel> saveCommand,

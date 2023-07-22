@@ -4,6 +4,7 @@ using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using HelixToolkit.Wpf.SharpDX;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
@@ -307,6 +308,48 @@ namespace PrintCostCalculator3d.Utilities
                     Order = instance.Order,
                     Percentage = instance.Percentage,
                     CalculationType = instance.CalculationType,
+                };
+            }
+            catch (Exception exc)
+            {
+                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+            }
+            return temp;
+        }
+        #endregion
+        
+
+        #region File
+        public static File3d GetFileFromInstance(NewManualPrintJobInfoDialogViewModel instance)
+        {
+            File3d temp = new();
+            try
+            {
+                double volume = -1;
+                ModelWeight weight = null;
+                if (instance.UseVolumeForCalculation)
+                {
+                    volume = instance.Volume;
+                }
+                else
+                {
+                    weight = new ModelWeight()
+                    {
+                        Weight = instance.Weight,
+                        Unit = instance.Unit
+                    };
+                }
+
+                temp = new File3d()
+                {
+                    Name = instance.Name,
+                    FileName = instance.Name,
+                    Volume = volume,
+                    Weight = weight,
+                    PrintTime = instance.Duration,
+                    Quantity = instance.Quantity,
+                    
+                    //MultiplyPrintTimeWithQuantity = instance.Mu,
                 };
             }
             catch (Exception exc)

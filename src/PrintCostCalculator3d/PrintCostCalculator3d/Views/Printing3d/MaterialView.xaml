@@ -226,13 +226,6 @@
 
                                         </GroupStyle>
                                     </CustomControls:MultiSelectListBox.GroupStyle>
-                                    <!--
-                                    <CustomControls:MultiSelectListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <templates:MaterialViewInfoCardTemplate />
-                                        </DataTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemTemplate>
-                                    -->
                                     <CustomControls:MultiSelectListBox.ItemContainerStyle>
                                         <Style TargetType="{x:Type ListBoxItem}">
                                             <Setter Property="Padding" Value="0"/>
@@ -260,13 +253,6 @@
                                             </Border>
                                         </ControlTemplate>
                                     </CustomControls:MultiSelectListBox.Template>
-                                    <!--
-                                    <CustomControls:MultiSelectListBox.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <WrapPanel />
-                                        </ItemsPanelTemplate>
-                                    </CustomControls:MultiSelectListBox.ItemsPanel>
-                                    -->
                                 </CustomControls:MultiSelectListBox>
                             </StackPanel>
                         </ScrollViewer>

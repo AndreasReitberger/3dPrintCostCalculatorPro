@@ -5065,7 +5065,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                     }
-                    foreach (Stl file in instance.SelectedStleFiles)
+                    foreach (Stl file in instance.SelectedStlFiles)
                     {
                         try
                         {
@@ -5110,6 +5110,32 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     }
                                 }
                                 while (retry && printTime != null);
+                            }
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            continue;
+                        }
+                    }
+                    foreach (File3d file in instance.SelectedFiles)
+                    {
+                        try
+                        {
+                            // If the file already exists, just update the quantity
+                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile != null)
+                            {
+                                existingFile.Quantity += 1;
+                            }
+                            else
+                            {
+                                // It's needed to copy the file here, otherwise it will be unlinked from the previous calculation
+                                File3d newFile = file.Clone() as File3d;
+                                newFile.Id = Guid.NewGuid();
+                                newFile.CalculationId = Guid.Empty;
+                                newFile.Quantity = 1;
+                                Files.Add(newFile);
                             }
                         }
                         catch (Exception exc)

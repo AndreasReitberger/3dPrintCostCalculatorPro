@@ -54,6 +54,12 @@ namespace PrintCostCalculator3d.Models.Database
             HourlyMachineRatesChanged?.Invoke(this, e);
         }
 
+        public event EventHandler<FilesChangedDatabaseEventArgs> FilesChanged;
+        protected virtual void OnFilesChanged(FilesChangedDatabaseEventArgs e)
+        {
+            FilesChanged?.Invoke(this, e);
+        }
+
         #endregion
     }
 }

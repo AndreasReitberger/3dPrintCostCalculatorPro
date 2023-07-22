@@ -9,6 +9,7 @@
         Printers,
         Materials,
         Worksteps,
+        Files,
         MachineHourRateCalc,
         RepetierServerProDashboard,
         OctoPrintDashboard,

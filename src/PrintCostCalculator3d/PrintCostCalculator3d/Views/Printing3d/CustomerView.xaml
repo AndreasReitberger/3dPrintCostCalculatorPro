@@ -165,27 +165,27 @@
                                 </DockPanel>
                             </GroupBox.Header>
                             <CustomControls:MultiSelectDataGrid 
-                            x:Name="lbPrinters" 
-                            Margin="5" 
-                            Style="{StaticResource DefaultDataGrid}"
-                            ItemsSource="{Binding CustomerViews}" 
-                            SelectedItem="{Binding SelectedCustomer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            SelectedItemsList="{Binding SelectedCustomers,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                            SelectionMode="Extended"
-                            >
+                                x:Name="lbPrinters" 
+                                Margin="5" 
+                                Style="{StaticResource DefaultDataGrid}"
+                                ItemsSource="{Binding CustomerViews}" 
+                                SelectedItem="{Binding SelectedCustomer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                SelectedItemsList="{Binding SelectedCustomers,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                SelectionMode="Extended"
+                                >
                                 <DataGrid.Resources>
                                     <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DataGridScrollBar}" />
                                     <ContextMenu
-                                    x:Key="RowContextMenu"
-                                    Opened="ContextMenu_Opened"
-                                    MinWidth="150"
-                                    >
+                                        x:Key="RowContextMenu"
+                                        Opened="ContextMenu_Opened"
+                                        MinWidth="150"
+                                        >
                                         <!-- View/Edit -->
                                         <MenuItem 
-                                        Header="{x:Static localization:Strings.ShowEdit}" 
-                                        Command="{Binding EditSelectedCustomerCommand}"
-                                        CommandParameter="{Binding SelectedCustomer}"
-                                        >
+                                            Header="{x:Static localization:Strings.ShowEdit}" 
+                                            Command="{Binding EditSelectedCustomerCommand}"
+                                            CommandParameter="{Binding SelectedCustomer}"
+                                            >
                                             <MenuItem.Icon>
                                                 <Rectangle
                                                 Style="{StaticResource ContextMenuButtonIconRectangle}"

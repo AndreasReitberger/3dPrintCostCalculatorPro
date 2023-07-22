@@ -871,6 +871,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Files.
+        /// </summary>
+        public static string AppNameFiles {
+            get {
+                return ResourceManager.GetString("AppNameFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Machine Hour Rate Calculator.
         /// </summary>
         public static string AppNameMachineHourRateCalculator {
@@ -1326,6 +1335,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string CalculationFile {
             get {
                 return ResourceManager.GetString("CalculationFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calculation ID.
+        /// </summary>
+        public static string CalculationId {
+            get {
+                return ResourceManager.GetString("CalculationId", resourceCulture);
             }
         }
         
@@ -7018,6 +7036,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Calculation ID:.
+        /// </summary>
+        public static string LabelCalculationId {
+            get {
+                return ResourceManager.GetString("LabelCalculationId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calculation timebase*:.
         /// </summary>
         public static string LabelCalculationTimebaseMandatory {
@@ -9201,6 +9228,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Liechtenstein {
             get {
                 return ResourceManager.GetString("Liechtenstein", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linked calculation.
+        /// </summary>
+        public static string LinkedCalculation {
+            get {
+                return ResourceManager.GetString("LinkedCalculation", resourceCulture);
             }
         }
         

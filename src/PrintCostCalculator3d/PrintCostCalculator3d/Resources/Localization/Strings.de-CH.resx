@@ -445,6 +445,10 @@
     <value>Ereignis-Logger</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Dateien</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
     <value>Maschinenstundensatz-Kalkulator</value>
     <comment>0.0.1-beta</comment>
@@ -540,6 +544,10 @@
   <data name="CalculationFile" xml:space="preserve">
     <value>Kalkulationsdatei</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Kalkulations-ID</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="CalculationList" xml:space="preserve">
     <value>Kalkulationen - Liste</value>
@@ -2743,6 +2751,10 @@
     <value>Preis pro Liter:</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Kalkulations-ID:</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
     <value>Berechungs-Zeitbasis*:</value>
   </data>
@@ -3601,6 +3613,10 @@
   </data>
   <data name="LicenseState" xml:space="preserve">
     <value>Lizenzstatus:</value>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Verlinkte Kalkulation</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="List" xml:space="preserve">
     <value>Liste</value>

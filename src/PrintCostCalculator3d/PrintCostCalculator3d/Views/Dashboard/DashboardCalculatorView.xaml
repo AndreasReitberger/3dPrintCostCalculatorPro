@@ -228,9 +228,8 @@
                                 </TextBox>
                             </DockPanel>
 
-                            <!-- Selected Gcodes -->
+                            <!-- Selected Gcodes 
                             <DockPanel>
-                                <!-- Icon -->
                                 <Rectangle 
                                     VerticalAlignment="Top"
                                     Style="{StaticResource ImageButtonIconRectangle}" 
@@ -239,14 +238,12 @@
                                         <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileMultipleOutline}" />
                                     </Rectangle.OpacityMask>
                                 </Rectangle>
-                                <!-- Label -->
                                 <Label 
                                     VerticalAlignment="Top"
                                     Content="{x:Static localization:Strings.LabelGcodeOrPrintInformation}" 
                                     Margin="2,10" MinWidth="160"
                                     />
 
-                                <!-- Delete Button -->
                                 <Button 
                                     VerticalAlignment="Top"
                                     Command="{Binding DeleteSelectedFilesCommand}" 
@@ -268,7 +265,6 @@
                                     </Button.Content>
                                 </Button>
 
-                                <!-- Input / Select files -->
                                 <mah:DropDownButton 
                                     DockPanel.Dock="Right"
                                     Height="38"
@@ -286,58 +282,7 @@
                                         <iconPacks:PackIconMaterial Margin="6" Kind="FilePlusOutline" />
                                     </mah:DropDownButton.Icon>
                                 </mah:DropDownButton>
-                                <!--
-                                <syncfusion:DropDownButtonAdv
-                                    DockPanel.Dock="Right"
-                                    SmallIcon="{iconPacks:MaterialImage FilePlusOutline}"
-                                    Style="{StaticResource DefaultDropdownButton}"
-                                    >
-                                </syncfusion:DropDownButtonAdv>
-                                -->
 
-                                <!-- Add manual file information
-                                <Button 
-                                    Margin="5" 
-                                    VerticalAlignment="Top"
-                                    DockPanel.Dock="Right"
-                                    Command="{Binding AddPrintInformationManuallyCommand}" 
-                                    Style="{StaticResource ImageButton}"
-                                    ToolTip="{x:Static localization:Strings.AddManuelPrintFileInformation}"
-                                    >
-                                    <Rectangle
-                                        Style="{StaticResource ImageButtonIconRectangle}"
-                                        >
-                                        <Rectangle.OpacityMask>
-                                            <VisualBrush
-                                                Stretch="Uniform"
-                                                Visual="{iconPacks:Material Kind=PlaylistPlus}"
-                                                />
-                                        </Rectangle.OpacityMask>
-                                    </Rectangle>
-                                </Button> -->
-                                
-                                <!-- Select from list 
-                                <Button 
-                                    Margin="5" 
-                                    VerticalAlignment="Top"
-                                    DockPanel.Dock="Right"
-                                    Command="{Binding SelectGcodeFromListCommand}" 
-                                    Style="{StaticResource ImageButton}"
-                                    ToolTip="{x:Static localization:Strings.ToolTip_AddGcodeOrStlFileFromList}"
-                                    >
-                                    <Rectangle
-                                        Style="{StaticResource ImageButtonIconRectangle}"
-                                        >
-                                        <Rectangle.OpacityMask>
-                                            <VisualBrush
-                                                Stretch="Uniform"
-                                                Visual="{iconPacks:Modern Kind=ListAdd}"
-                                                />
-                                        </Rectangle.OpacityMask>
-                                    </Rectangle>
-                                </Button>-->
-
-                                <!-- Collapse / Expand button -->
                                 <DockPanel DockPanel.Dock="Top" >
                                     <CheckBox 
                                         IsChecked="{Binding ShowSelectedFiles}" 
@@ -375,15 +320,15 @@
                                     </mah:Badged>
                                 </DockPanel>
                             </DockPanel>
+                            -->
 
-                            <!-- Selected Files -->
+                            <!-- Selected Files
                             <Grid 
                                 Visibility="{Binding ShowSelectedFiles, 
                                     Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                 DockPanel.Dock="Top"
                                 Margin="5"
                                 >
-                                <!-- Show files if any -->
                                 <ScrollViewer>
                                     <ScrollViewer.Style>
                                         <Style TargetType="ScrollViewer" BasedOn="{StaticResource DefaultScrollViewer}">
@@ -395,7 +340,6 @@
                                             </Style.Triggers>
                                         </Style>
                                     </ScrollViewer.Style>
-                                    <!-- SelectedItemsList="{Binding SelectedFilesList}" -->
                                     <controls:MultiSelectDataGrid
                                         ItemsSource="{Binding Files}"
                                         SelectedItemsList="{Binding SelectedFiles, Mode=TwoWay}"
@@ -409,25 +353,21 @@
                                         <controls:MultiSelectDataGrid.Columns>
                                             <DataGridTextColumn 
                                                     Header="{x:Static localization:Strings.FileName}"
-                                                    Binding="{Binding FileName}"/>
-                                            <!-- Binding="{Binding PrintTime, Converter={StaticResource DecimalHoursToTimeSpanConverter}}"-->
+                                                    Binding="{Binding FileName}"
+                                                />
                                             <mah:DataGridNumericUpDownColumn 
                                                     Header="{x:Static localization:Strings.PrintTime}"
                                                     Binding="{Binding PrintTime}"
-                                                
                                                 />
-                                            <!-- Binding="{Binding Volume, StringFormat={}{0} cm³}" -->
                                             <mah:DataGridNumericUpDownColumn 
                                                     Header="{x:Static localization:Strings.Volume}"
                                                     Binding="{Binding Volume}"
                                                     StringFormat="{}{0} cm³"
                                                 />
-                                            <!-- Binding="{Binding Weight.Weight}"  -->
                                             <mah:DataGridNumericUpDownColumn 
                                                 Header="{x:Static localization:Strings.Weight}"
                                                 Binding="{Binding Weight.Weight}"
                                                 />
-                                            <!-- ItemsSource="{Binding Source={StaticResource Units}}" -->
                                             <DataGridComboBoxColumn
                                                 Header="{x:Static localization:Strings.Unit}"
                                                 SelectedItemBinding="{Binding Weight.Unit, Mode=TwoWay}"
@@ -450,13 +390,11 @@
                                                 Binding="{Binding Weight.WeightInGramm, StringFormat={}{0} g}"
                                                 IsReadOnly="True"
                                                 />
-                                            
                                             <mah:DataGridNumericUpDownColumn
                                                 Header="{x:Static localization:Strings.Quantity}"
                                                 Binding="{Binding Quantity}"
                                                 Minimum="1"
                                                 />
-                                            <!-- Delete File Action -->
                                             <DataGridTemplateColumn
                                                 Header="{x:Static localization:Strings.FileAction}"
                                                 >
@@ -520,7 +458,6 @@
                                         </controls:MultiSelectDataGrid.Columns>
                                     </controls:MultiSelectDataGrid>
                                 </ScrollViewer>
-                                <!-- If no files added -->
                                 <TextBlock
                                     Text="{x:Static localization:Strings.NoFileAddedPleaseAddOneFirst}"
                                     VerticalAlignment="Center"
@@ -540,6 +477,7 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                             </Grid>
+                             -->
                             
                             <Separator
                                 Style="{StaticResource DefaultSeparator}"
@@ -1015,6 +953,241 @@
                     </Grid>
                 </TabItem>
 
+                <TabItem>
+                    <TabItem.Header>
+                        <!-- Header="{x:Static localization:Strings.Printers}" -->
+                        <DockPanel>
+                            <mah:Badged 
+                                 Badge="{Binding Files.Count}" 
+                                 BadgePlacementMode="Right"
+                                 Margin="20,4"
+                                 DockPanel.Dock="Right"
+                                 />
+                            <TextBlock
+                                 Text="{x:Static localization:Strings.Files}"
+                                 Margin="0,0,0,0"
+                                 FontSize="16"
+                                 FontFamily="{StaticResource MahApps.Fonts.Family.Header}"
+                                 />
+                        </DockPanel>
+                    </TabItem.Header>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <!-- Selected Gcodes -->
+                        <DockPanel>
+                            <!-- Icon -->
+                            <Rectangle 
+        VerticalAlignment="Top"
+        Style="{StaticResource ImageButtonIconRectangle}" 
+        Margin="10,10,0,10">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileMultipleOutline}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <!-- Label 
+                            <Label 
+                                VerticalAlignment="Top"
+                                Content="{x:Static localization:Strings.LabelGcodeOrPrintInformation}" 
+                                Margin="2,10" MinWidth="160"
+                                />-->
+
+                            <!-- Delete Button -->
+                            <Button 
+                                Margin="16,4"
+                                VerticalAlignment="Top"
+                                Command="{Binding DeleteSelectedFilesCommand}" 
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                >
+                                <Button.Content>
+                                    <Rectangle
+                                        Style="{StaticResource ImageButtonIconRectangle}"
+                                        >
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush
+                                                Stretch="Uniform"
+                                                Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </Button.Content>
+                            </Button>
+
+                            <!-- Input / Select files -->
+                            <mah:DropDownButton 
+                                Margin="16,4"
+                                DockPanel.Dock="Right"
+                                Height="38"
+                                Content="{x:Static localization:Strings.FileAction}"
+                                Style="{StaticResource DefaultDropdownButton}"
+                                ItemsSource="{Binding FileActions, Mode=OneWay}"
+                                >
+                                <mah:DropDownButton.ItemContainerStyle>
+                                    <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="{x:Type MenuItem}">
+                                        <Setter Property="Command" Value="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:DropDownButton}}, Path=DataContext.FileInfoDropDownCommand}" />
+                                        <Setter Property="CommandParameter" Value="{Binding .}" />
+                                    </Style>
+                                </mah:DropDownButton.ItemContainerStyle>
+                                <mah:DropDownButton.Icon>
+                                    <iconPacks:PackIconMaterial Margin="6" Kind="FilePlusOutline" />
+                                </mah:DropDownButton.Icon>
+                            </mah:DropDownButton>
+                        </DockPanel>
+                        
+                        <!-- Selected Files -->
+                        <controls:MultiSelectDataGrid                                
+                            Grid.Row="1"
+                            Margin="5"
+                            ItemsSource="{Binding Files}"
+                            SelectedItemsList="{Binding SelectedFiles, Mode=TwoWay}"
+                            Style="{StaticResource DefaultDataGrid}"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="True"
+                            AutoGenerateColumns="False"
+                            IsReadOnly="False"
+                            SelectionMode="Extended"
+                            >
+                            <controls:MultiSelectDataGrid.Columns>
+                                <DataGridTextColumn 
+                                    Header="{x:Static localization:Strings.FileName}"
+                                    Binding="{Binding FileName}"
+                                />
+                                <mah:DataGridNumericUpDownColumn 
+                                    Header="{x:Static localization:Strings.PrintTime}"
+                                    Binding="{Binding PrintTime}"
+                                />
+                                <mah:DataGridNumericUpDownColumn 
+                                    Header="{x:Static localization:Strings.Volume}"
+                                    Binding="{Binding Volume}"
+                                    StringFormat="{}{0} cm³"
+                                />
+                                <mah:DataGridNumericUpDownColumn 
+                                    Header="{x:Static localization:Strings.Weight}"
+                                    Binding="{Binding Weight.Weight}"
+                                    />
+                                <DataGridComboBoxColumn
+                                    Header="{x:Static localization:Strings.Unit}"
+                                    SelectedItemBinding="{Binding Weight.Unit, Mode=TwoWay}"
+                                    >
+                                    <DataGridComboBoxColumn.ElementStyle>
+                                        <Style TargetType="{x:Type ComboBox}">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.Units, RelativeSource={RelativeSource FindAncestor, 
+                                AncestorLevel=1, AncestorType={x:Type UserControl}}}" />
+                                        </Style>
+                                    </DataGridComboBoxColumn.ElementStyle>
+                                    <DataGridComboBoxColumn.EditingElementStyle>
+                                        <Style TargetType="{x:Type ComboBox}">
+                                            <Setter Property="ItemsSource" Value="{Binding DataContext.Units, RelativeSource={RelativeSource FindAncestor, 
+                                AncestorLevel=1, AncestorType={x:Type UserControl}}}" />
+                                        </Style>
+                                    </DataGridComboBoxColumn.EditingElementStyle>
+                                </DataGridComboBoxColumn>
+                                <DataGridTextColumn 
+                                    Header="{x:Static localization:Strings.WeightInGramm}"
+                                    Binding="{Binding Weight.WeightInGramm, StringFormat={}{0} g}"
+                                    IsReadOnly="True"
+                                    />
+                                <mah:DataGridNumericUpDownColumn
+                                    Header="{x:Static localization:Strings.Quantity}"
+                                    Binding="{Binding Quantity}"
+                                    Minimum="1"
+                                    />
+                                <DataGridTemplateColumn
+                                    Header="{x:Static localization:Strings.FileAction}"
+                                    >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition />
+                                                </Grid.ColumnDefinitions>
+                                                <Button 
+                                                    VerticalAlignment="Top"
+                                                    Command="{Binding DataContext.EditSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
+                                                        AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
+                                                    CommandParameter="{Binding .}"
+                                                    HorizontalAlignment="Right"
+                                                    DockPanel.Dock="Right"
+                                                    Style="{StaticResource ImageButton}"
+                                                    >
+                                                    <Button.Content>
+                                                        <Rectangle
+                                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                                            >
+                                                            <Rectangle.OpacityMask>
+                                                                <VisualBrush
+                                                                    Stretch="Uniform"
+                                                                    Visual="{iconPacks:Material Kind=FileEditOutline}"
+                                                                    />
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
+                                                    </Button.Content>
+                                                </Button>
+                                                <Button 
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Top"
+                                                    Command="{Binding DataContext.DeleteSelectedFileCommand, RelativeSource={RelativeSource FindAncestor, 
+                                                        AncestorLevel=1, AncestorType={x:Type UserControl}}}" 
+                                                    CommandParameter="{Binding .}"
+                                                    HorizontalAlignment="Right"
+                                                    DockPanel.Dock="Right"
+                                                    Style="{StaticResource ImageButton}"
+                                                    >
+                                                    <Button.Content>
+                                                        <Rectangle
+                                                            Style="{StaticResource ImageButtonIconRectangle}"
+                                                            >
+                                                            <Rectangle.OpacityMask>
+                                                                <VisualBrush
+                                                                    Stretch="Uniform"
+                                                                    Visual="{iconPacks:Material Kind=DeleteOutline}"
+                                                                    />
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </controls:MultiSelectDataGrid.Columns>
+                            <!-- BUGFIX This has to be set, to enable mouse wheel scrolling 
+                            <controls:MultiSelectListBox.Template>
+                                <ControlTemplate TargetType="{x:Type ItemsControl}">
+                                    <Border>
+                                        <ItemsPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </controls:MultiSelectListBox.Template>-->
+                        </controls:MultiSelectDataGrid>
+
+                        <!-- If no files added -->
+                        <TextBlock
+                            Grid.Row="1"
+                            Text="{x:Static localization:Strings.NoFileAddedPleaseAddOneFirst}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            FontStyle="Italic"
+                            >
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource AccentTextBlock}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Files.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </TabItem>
                 <!-- Procedure specific -->
                 <TabItem 
                     Header="{x:Static localization:Strings.Procedures}"
