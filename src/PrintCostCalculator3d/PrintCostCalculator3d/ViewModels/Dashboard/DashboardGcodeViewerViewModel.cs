@@ -1,4 +1,6 @@
-﻿using AndreasReitberger.Parser.Gcode;
+﻿
+#define USE_HELIX
+using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Messaging;
 #if NETFRAMEWORK
 using HelixToolkit.Wpf.SharpDX;
@@ -747,6 +749,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
         #endregion
+
 
         #region Gcode
         public ICommand Create2dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create2dGcodeLayerModelAction());
