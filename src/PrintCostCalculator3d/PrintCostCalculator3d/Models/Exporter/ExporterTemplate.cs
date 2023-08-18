@@ -1,10 +1,6 @@
-﻿using System;
+﻿using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using PrintCostCalculator3d.Resources.Localization;
 
 namespace PrintCostCalculator3d.Models.Exporter
 {

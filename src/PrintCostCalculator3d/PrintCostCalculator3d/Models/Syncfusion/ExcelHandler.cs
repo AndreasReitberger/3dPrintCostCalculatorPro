@@ -30,6 +30,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
         #endregion
 
+        #region Methods
         public static bool ExportCaclulations(
             ObservableCollection<Calculation3d> calcs,
             string path,
@@ -920,6 +921,8 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             return sb.ToString();
         }
+
+        #endregion
     }
 
     public struct ExcelWriteTemplateSettings

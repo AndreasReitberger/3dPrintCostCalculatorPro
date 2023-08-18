@@ -5601,4 +5601,8 @@
     <value>Verlinkte Kalkulation</value>
     <comment>v1.4.3</comment>
   </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Pos.</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

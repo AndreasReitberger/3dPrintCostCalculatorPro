@@ -11131,6 +11131,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Piece.
+        /// </summary>
+        public static string Piece {
+            get {
+                return ResourceManager.GetString("Piece", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pieces.
+        /// </summary>
+        public static string Pieces {
+            get {
+                return ResourceManager.GetString("Pieces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Plain costs.
         /// </summary>
         public static string PlainCosts {
@@ -11181,6 +11199,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Portugal {
             get {
                 return ResourceManager.GetString("Portugal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pos..
+        /// </summary>
+        public static string PositionShort {
+            get {
+                return ResourceManager.GetString("PositionShort", resourceCulture);
             }
         }
         
