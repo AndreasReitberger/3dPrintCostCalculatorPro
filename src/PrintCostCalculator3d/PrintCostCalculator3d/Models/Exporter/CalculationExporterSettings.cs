@@ -21,6 +21,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         public bool AddChart { get; set; }
         public bool AddAttribution { get; set; } = true;
         public bool ShowMarginOnCustomerExports { get; set; } = false;
+        public bool AddExtendedCalcReportPage { get; set; } = true;
 
         #region CompanyInfo
         public string CompanyName { get; set; }

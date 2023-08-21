@@ -8,6 +8,7 @@ using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Grid;
 using Syncfusion.UI.Xaml.Charts;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -82,18 +83,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             {
                 // Add Logo
                 if (settings.AddLogo && settings?.Logo?.Length > 0)
-                {
-                    /**/
-                    //MemoryStream memStream = new(settings.Logo);                    
+                {                 
                     byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
                     MemoryStream memStream = new(resizedImage);
                     PdfBitmap image = new(memStream);
-                    //Stream imageStream = typeof(App).GetTypeInfo().Assembly.GetManifestResourceStream("");
-                    //PdfBitmap image = new(memStream);
                     graphics.DrawImage(image, new PointF(0, currentY));
                 }
                 // Add company infos
-
                 string companyName = settings?.CompanyName;
                 if (!string.IsNullOrEmpty(companyName))
                 {
@@ -417,17 +413,17 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             name = name?.Replace($"({file.Name})", string.Empty);
                         }
 
-                        if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                        if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                         {
                             // Combine worsteps of same name
-                            List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                            List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
                             // For worksteps, don't sum the costs, print it individually.
-                            foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                            foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                             {
-                                Calculation3dChartItem workstep = worksteps.First();
+                                Calculation3dChartItem primaryItem = items.First();
                                 int alternate = i % 2;
-                                name = workstep.Name;
-                                value = worksteps.Sum(ws => ws.Value);
+                                name = primaryItem.Name;
+                                value = items.Sum(ws => ws.Value);
 
                                 PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
                                 pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
@@ -634,24 +630,24 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                 }
                             }
 
-                            if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                            if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                             {
                                 // Combine worsteps of same name
-                                List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                                List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
                                 // For worksteps, don't sum the costs, print it individually.
-                                foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                                foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                                 {
-                                    Calculation3dChartItem workstep = worksteps.First();
+                                    Calculation3dChartItem primaryItem = items.First();
                                     int alternate = i % 2;
-                                    name = workstep.Name;
-                                    value = worksteps.Sum(ws => ws.Value);
+                                    name = primaryItem.Name;
+                                    value = items.Sum(ws => ws.Value);
 
                                     PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
                                     pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
                                     pdfGridRow.Height = 20;
 
                                     pdfGridRow.Cells[0].Value = name;
-                                    pdfGridRow.Cells[1].Value = value.ToString("C", culture);
+                                    pdfGridRow.Cells[1].Value = value.ToString("C", culture); // string.Format("C", value);
                                     i++;
                                 }
                             }
@@ -1016,6 +1012,709 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 string attributionString = "Roboto Google Font - License APACHE LICENSE, VERSION 2.0";
                 SizeF attributionStringSize = fontBody.MeasureString(attributionString);
                 graphics.DrawString(attributionString, fontBody, PdfBrushes.Black, new PointF((totalWidth - attributionStringSize.Width) / 2, bounds.Height - attributionStringSize.Height));
+            }
+
+            FileInfo info = new(target);
+            document.Save(target);
+            document.Close(true);
+        }
+        public static void ExportToPdf(List<Calculation3d> calculations, string target, CalculationExporterSettings settings, SfChart chart, CultureInfo culture = null) // Stream chartStream = null)
+        {
+            culture ??= CultureInfo.CurrentCulture;
+            PdfDocument document = new();
+            PdfPage page = document.Pages.Add();
+            PdfGraphics graphics = page.Graphics;
+            // Get bounds of the page
+            RectangleF bounds = new(PointF.Empty, page.Graphics.ClientSize);
+
+            PdfLayoutFormat layoutFormat = new()
+            {
+                Layout = PdfLayoutType.Paginate,
+                PaginateBounds = bounds
+            };
+
+            //Create a new PdfTrueTypeFont instance
+            /*
+            PdfStandardFont fontUniBody = new(PdfFontFamily.Helvetica, 8);
+            PdfStandardFont fontUniBodyUnderlined = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Underline);
+            PdfStandardFont fontUniBodyBold = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Bold);
+            PdfStandardFont fontUniTableContent = new(PdfFontFamily.Helvetica, 8);
+            */
+            //new PdfTrueTypeFont(new Font("Arial", 14));
+            /**/
+            string robotoFont = @"\Resources\Fonts\Roboto-Regular.ttf";
+            PdfTrueTypeFont fontUniBody = new(new Font(robotoFont, 8), true);
+            PdfTrueTypeFont fontUniBodyUnderlined = new(new Font(robotoFont, 8, FontStyle.Underline), true);
+            PdfTrueTypeFont fontUniBodyBold = new(new Font(robotoFont, 8, FontStyle.Bold), true);
+            PdfTrueTypeFont fontUniTableContent = new(new Font(robotoFont, 8), true);
+
+            PdfFont fontBody = fontUniBody; //new PdfStandardFont(PdfFontFamily.Helvetica, 12);
+            PdfFont fontBodyBold = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 14, PdfFontStyle.Bold);
+            PdfFont fontTableHeader = fontUniBodyBold; //new PdfStandardFont(PdfFontFamily.Helvetica, 12, PdfFontStyle.Bold);
+            PdfFont fontTableContent = fontUniTableContent; //new PdfStandardFont(PdfFontFamily.Helvetica, 10);
+            //PdfFont fontHeadline = fontUniHeadline; //new PdfStandardFont(PdfFontFamily.Helvetica, 22, PdfFontStyle.Bold);
+            PdfFont fontBodyUnderlined = fontUniBodyUnderlined; //new PdfStandardFont(PdfFontFamily.Helvetica, 10, PdfFontStyle.Underline);
+
+            float totalWidth = bounds.Width; // page.Size.Width;
+            float totalHeight = bounds.Height; // page.Size.Height;
+
+            float leftMargin = 20;
+            float offsetY = 40;
+            //float verticalSpacing = 14;
+
+            float currentY = 0;
+            //Draw the text
+            //graphics.DrawString("Hello World!!!", font, PdfBrushes.Black, new PointF(0, 0));
+
+#if DEBUG
+            // Should mark the Center
+            //graphics.DrawRectangle(PdfBrushes.LimeGreen, new RectangleF(new PointF(totalWidth / 2 - 1, currentY-4), new SizeF((float)(2), totalHeight)));
+            //currentY += 8;
+#endif
+
+            // Add Copmany infos
+            if (settings.AddCompanyInfo)
+            {
+                // Add Logo
+                if (settings.AddLogo && settings?.Logo?.Length > 0)
+                {                  
+                    byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
+                    MemoryStream memStream = new(resizedImage);
+                    PdfBitmap image = new(memStream);
+                    graphics.DrawImage(image, new PointF(0, currentY));
+                }
+                // Add company infos
+                string companyName = settings?.CompanyName;
+                if (!string.IsNullOrEmpty(companyName))
+                {
+                    SizeF companyNameSize = fontBodyBold.MeasureString(companyName);
+
+                    graphics.DrawString(companyName, fontBodyBold, PdfBrushes.Black, new PointF(totalWidth - companyNameSize.Width - leftMargin, currentY));
+                    currentY += companyNameSize.Height;
+                }
+
+                string companyStreet = settings?.CompanyAddress;
+                if (!string.IsNullOrEmpty(companyStreet))
+                {
+                    SizeF companyStreetSize = fontBody.MeasureString(companyStreet);
+
+                    graphics.DrawString(companyStreet, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyStreetSize.Width - leftMargin, currentY));
+                    currentY += companyStreetSize.Height;
+                }
+
+                string companyLocation = string.Format("{0} {1}", settings.CompanyZip, settings.CompanyCity);
+                if (!string.IsNullOrEmpty(companyLocation))
+                {
+                    SizeF companyLocationSize = fontBody.MeasureString(companyLocation);
+
+                    graphics.DrawString(companyLocation, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyLocationSize.Width - leftMargin, currentY));
+                    currentY += companyLocationSize.Height;
+                }
+                // Add Vat
+                if (settings.AddVatId)
+                {
+                    string companyVatId = settings.CompanyVat;
+                    if (!string.IsNullOrEmpty(companyVatId))
+                    {
+                        SizeF companyVatIdSize = fontBody.MeasureString(companyVatId);
+
+                        graphics.DrawString(companyVatId, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyVatIdSize.Width - leftMargin, currentY));
+                        currentY += companyVatIdSize.Height;
+                    }
+                }
+
+                // Add phone
+                if (settings.AddPhoneNumber)
+                {
+                    string companyPhone = settings.CompanyPhone;
+                    if (!string.IsNullOrEmpty(companyPhone))
+                    {
+                        SizeF companyPhoneSize = fontBody.MeasureString(companyPhone);
+
+                        graphics.DrawString(companyPhone, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyPhoneSize.Width - leftMargin, currentY));
+                        currentY += companyPhoneSize.Height;
+                    }
+                }
+                // Add fax
+                if (settings.AddFaxNumber)
+                {
+                    string companyFax = settings.CompanyFax;
+                    if (!string.IsNullOrEmpty(companyFax))
+                    {
+                        var companyFaxSize = fontBody.MeasureString(companyFax);
+
+                        graphics.DrawString(companyFax, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyFaxSize.Width - leftMargin, currentY));
+                        currentY += companyFaxSize.Height;
+                    }
+                }
+                // Add mail
+                if (settings.AddEmail)
+                {
+                    string companyMail = settings.CompanyMail;
+                    if (!string.IsNullOrEmpty(companyMail))
+                    {
+                        var companyMailSize = fontBody.MeasureString(companyMail);
+
+                        graphics.DrawString(companyMail, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyMailSize.Width - leftMargin, currentY));
+                        currentY += companyMailSize.Height;
+                    }
+                }
+                // Add website
+                if (settings.AddWebsite)
+                {
+                    string companyWebsite = settings.CompanyWebsite;
+                    if (!string.IsNullOrEmpty(companyWebsite))
+                    {
+                        var companyWebsiteSize = fontBody.MeasureString(companyWebsite);
+
+                        graphics.DrawString(companyWebsite, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyWebsiteSize.Width - leftMargin, currentY));
+                        currentY += companyWebsiteSize.Height;
+                    }
+                }
+
+            }
+
+            // Customer
+            var calculation = calculations.FirstOrDefault(calc => calc.Customer != null);
+            if (settings.AddCustomer && calculation is not null)
+            {
+                if (settings.AddCompanyInfo)
+                {
+
+                    string companyInfoString = string.Format("{0}, {1}, {2} {3}", settings.CompanyName, settings.CompanyAddress, settings.CompanyZip, settings.CompanyCity);
+                    var companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
+
+                    graphics.DrawString(companyInfoString, fontBodyUnderlined, PdfBrushes.Black, 0, currentY += offsetY);
+                    currentY += companyInfoStringSize.Height;
+                }
+                SizeF customerNameSize = fontBodyBold.MeasureString(calculation.Customer.FullName);
+                graphics.DrawString(string.Format("{0}{1}", "", calculation.Customer.FullName), fontBodyBold, PdfBrushes.Black, 0, currentY); // += offsetY / 4);
+                currentY += customerNameSize.Height;
+                if (calculation.Customer.Addresses.Count > 0)
+                {
+                    customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
+                    var address = calculation.Customer.Addresses[0];
+                    graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
+                    currentY += customerNameSize.Height;
+
+                    graphics.DrawString(string.Format("{0} {1}", address.Zip ?? string.Empty, address.City ?? string.Empty), fontBody, PdfBrushes.Black, 0, currentY);
+                    currentY += customerNameSize.Height;
+
+                    graphics.DrawString(address.CountryCode ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
+                    currentY += customerNameSize.Height;
+                }             
+            }
+
+            // Offer info
+            float offerRectangleHeight = 40;
+            string offer = Strings.CalculationReport;
+            SizeF offerSize = fontBodyBold.MeasureString(offer);
+
+            graphics.DrawRectangle(PdfBrushes.LightGray, new RectangleF(new PointF(0, currentY += 60), new SizeF((float)(page.Size.Width - 2 * leftMargin), offerRectangleHeight)));
+            graphics.DrawString(offer, fontBodyBold, PdfBrushes.Black, new RectangleF((float)(10), currentY + (offerRectangleHeight - offerSize.Height) / 2, (float)(page.Size.Width - 2 * leftMargin), offerRectangleHeight), new PdfStringFormat()
+            {
+                Alignment = PdfTextAlignment.Justify,
+                TextDirection = PdfTextDirection.LeftToRight,
+            });
+
+            // Date
+            if (settings.AddDate)
+            {
+                string dateString = settings.Date.ToShortDateString();
+                SizeF dateStringSize = fontBodyBold.MeasureString(dateString);
+                graphics.DrawString(dateString, fontBodyBold, PdfBrushes.Black, new RectangleF((float)(totalWidth - leftMargin - dateStringSize.Width), currentY + (40 - dateStringSize.Height) / 2, dateStringSize.Width, 40), new PdfStringFormat()
+                {
+                    Alignment = PdfTextAlignment.Left,
+                });
+
+            }
+            currentY += 24;
+            PdfGridStyle gridStyle = new()
+            {
+                BorderOverlapStyle = PdfBorderOverlapStyle.Overlap,
+                CellPadding = new PdfPaddings(),
+                CellSpacing = 0,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle headerStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.DarkGray,
+                TextBrush = PdfBrushes.White,
+                Font = fontTableHeader
+            };
+            PdfGridRowStyle rowStyle = new()
+            {
+                BackgroundBrush = PdfBrushes.White, //new PdfBrush( (Color)retVal;
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
+            PdfGridRowStyle rowStyleAlternate = new()
+            {
+                BackgroundBrush = PdfBrushes.LightGray,
+                TextBrush = PdfBrushes.Black,
+                Font = fontTableContent
+            };
+
+            // Detail table 
+            if (true)
+            {
+                PdfGrid pdfGridDetails = new()
+                {
+                    Style = gridStyle,
+                    AllowRowBreakAcrossPages = true
+                };
+
+                pdfGridDetails.Columns.Add(5);
+                pdfGridDetails.Columns[0].Width = 48;
+                pdfGridDetails.Columns[2].Width = 92;
+                pdfGridDetails.Columns[3].Width = 64;
+                pdfGridDetails.Columns[4].Width = 64;
+
+                pdfGridDetails.Headers.Add(1);
+                PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                pdfGridHeader.Height = 24;
+
+                pdfGridHeader.Cells[0].Value = Strings.PositionShort;
+                pdfGridHeader.Cells[1].Value = Strings.Name;
+                pdfGridHeader.Cells[2].Value = Strings.Quantity;
+                pdfGridHeader.Cells[3].Value = Strings.Single;
+                pdfGridHeader.Cells[4].Value = Strings.Total;
+
+                foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                {
+                    cell.StringFormat.Alignment = PdfTextAlignment.Left;
+                    cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                    cell.Style.Borders.All = PdfPens.Transparent;
+                }
+
+                pdfGridHeader.Style = headerStyle;
+
+                int i = 0;
+                foreach (Calculation3d item in calculations)
+                {
+                    int alternate = i % 2;
+                    PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                    pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                    pdfGridRow.Height = 20;
+
+                    pdfGridRow.Cells[0].Value = (i + 1).ToString();
+                    pdfGridRow.Cells[1].Value = string.Format("{0}", item.Name);
+                    pdfGridRow.Cells[1].StringFormat.WordWrap = PdfWordWrapType.Word;
+
+                    pdfGridRow.Cells[2].Value = string.Format("{0} {1}", item.TotalQuantity, item.TotalQuantity > 1 ? Strings.Pieces : Strings.Piece);
+                    pdfGridRow.Cells[3].Value = string.Format("{0:c2}", item.CostsPerPiece);
+                    pdfGridRow.Cells[4].Value = string.Format("{0:c2}", item.TotalCosts);
+                    i++;
+                }
+
+                foreach (PdfGridRow row in pdfGridDetails.Rows)
+                {
+                    foreach (PdfGridCell cell in row.Cells)
+                    {
+                        cell.StringFormat.Alignment = PdfTextAlignment.Left;
+                        cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                        cell.Style.Borders.All = PdfPens.Transparent;
+                    }
+                }
+                float gridHeight = CalculateGridHeight(pdfGridDetails);
+                // Detect page overlap
+                if (currentY + gridHeight > bounds.Height)
+                {
+                    _ = document.Pages.Add();
+                }
+
+                _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                currentY += gridHeight;
+            }
+
+            if (document.Pages.Count > 1)
+            {
+                graphics = document.Pages[document.Pages.Count - 1].Graphics;
+                //currentY = currentY - bounds.Height;
+                currentY -= bounds.Height;
+            }
+
+            // Total
+            float separatorRectangleHeight = 2;
+            graphics.DrawRectangle(PdfBrushes.Black, new RectangleF(new PointF(0, currentY += 60), new SizeF((float)(page.Size.Width - 2 * leftMargin), separatorRectangleHeight)));
+            currentY += separatorRectangleHeight;
+
+            string totalText = Strings.Total;
+            SizeF totalTextSize = fontBodyBold.MeasureString(totalText);
+            graphics.DrawString(totalText, fontBodyBold, PdfBrushes.Black, new PointF(0, currentY));
+
+            double totalPrice = calculations.Sum(calculation => calculation.TotalCosts);
+            SizeF totalPriceSize = fontBodyBold.MeasureString(string.Format("{0:c2}", totalPrice));
+
+            graphics.DrawString(string.Format("{0:c2}", totalPrice), fontBodyBold, PdfBrushes.Black, new PointF(totalWidth - totalPriceSize.Width - (leftMargin * 4), currentY));
+            currentY += totalTextSize.Height;
+
+            // Watermark
+            if (settings.AddAttribution)
+            {
+                string watermarkString = "Created with the 3D Print Cost Calculator App";
+                SizeF watermarkStringSize = fontBody.MeasureString(watermarkString);
+                graphics.DrawString(watermarkString, fontBody, PdfBrushes.Black, new PointF((totalWidth - watermarkStringSize.Width) / 2 - leftMargin, totalHeight - 100));
+            }
+
+            // Google Font Attribution
+            // Added to About => Resources
+            if (false)
+            {
+                string attributionString = "Roboto Google Font - License APACHE LICENSE, VERSION 2.0";
+                SizeF attributionStringSize = fontBody.MeasureString(attributionString);
+                graphics.DrawString(attributionString, fontBody, PdfBrushes.Black, new PointF((totalWidth - attributionStringSize.Width) / 2, bounds.Height - attributionStringSize.Height));
+            }
+            // Add a single page for each calculation
+            if (settings.AddExtendedCalcReportPage)
+            {
+                for (int i = 0; i < calculations.Count; i++)
+                {
+                    calculation = calculations[i];
+                    page = document.Pages.Add();
+                    graphics = page.Graphics;
+                    currentY = 0;
+
+                    // Add Copmany infos
+                    if (settings.AddCompanyInfo)
+                    {
+                        // Add Logo
+                        if (settings.AddLogo && settings?.Logo?.Length > 0)
+                        {
+                            byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
+                            MemoryStream memStream = new(resizedImage);
+                            PdfBitmap image = new(memStream);
+                            graphics.DrawImage(image, new PointF(0, currentY));
+                        }
+                        // Add company infos
+                        string companyName = settings?.CompanyName;
+                        if (!string.IsNullOrEmpty(companyName))
+                        {
+                            SizeF companyNameSize = fontBodyBold.MeasureString(companyName);
+
+                            graphics.DrawString(companyName, fontBodyBold, PdfBrushes.Black, new PointF(totalWidth - companyNameSize.Width - leftMargin, currentY));
+                            currentY += companyNameSize.Height;
+                        }
+                        string companyStreet = settings?.CompanyAddress;
+                        if (!string.IsNullOrEmpty(companyStreet))
+                        {
+                            SizeF companyStreetSize = fontBody.MeasureString(companyStreet);
+
+                            graphics.DrawString(companyStreet, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyStreetSize.Width - leftMargin, currentY));
+                            currentY += companyStreetSize.Height;
+                        }
+                        string companyLocation = $"{settings.CompanyZip} {settings.CompanyCity}";
+                        if (!string.IsNullOrEmpty(companyLocation))
+                        {
+                            SizeF companyLocationSize = fontBody.MeasureString(companyLocation);
+
+                            graphics.DrawString(companyLocation, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyLocationSize.Width - leftMargin, currentY));
+                            currentY += companyLocationSize.Height;
+                        }
+                        // Add Vat
+                        if (settings.AddVatId)
+                        {
+                            string companyVatId = settings.CompanyVat;
+                            if (!string.IsNullOrEmpty(companyVatId))
+                            {
+                                SizeF companyVatIdSize = fontBody.MeasureString(companyVatId);
+
+                                graphics.DrawString(companyVatId, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyVatIdSize.Width - leftMargin, currentY));
+                                currentY += companyVatIdSize.Height;
+                            }
+                        }
+                        // Add phone
+                        if (settings.AddPhoneNumber)
+                        {
+                            string companyPhone = settings.CompanyPhone;
+                            if (!string.IsNullOrEmpty(companyPhone))
+                            {
+                                SizeF companyPhoneSize = fontBody.MeasureString(companyPhone);
+
+                                graphics.DrawString(companyPhone, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyPhoneSize.Width - leftMargin, currentY));
+                                currentY += companyPhoneSize.Height;
+                            }
+                        }
+                        // Add fax
+                        if (settings.AddFaxNumber)
+                        {
+                            string companyFax = settings.CompanyFax;
+                            if (!string.IsNullOrEmpty(companyFax))
+                            {
+                                var companyFaxSize = fontBody.MeasureString(companyFax);
+
+                                graphics.DrawString(companyFax, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyFaxSize.Width - leftMargin, currentY));
+                                currentY += companyFaxSize.Height;
+                            }
+                        }
+                        // Add mail
+                        if (settings.AddEmail)
+                        {
+                            string companyMail = settings.CompanyMail;
+                            if (!string.IsNullOrEmpty(companyMail))
+                            {
+                                var companyMailSize = fontBody.MeasureString(companyMail);
+
+                                graphics.DrawString(companyMail, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyMailSize.Width - leftMargin, currentY));
+                                currentY += companyMailSize.Height;
+                            }
+                        }
+                        // Add website
+                        if (settings.AddWebsite)
+                        {
+                            string companyWebsite = settings.CompanyWebsite;
+                            if (!string.IsNullOrEmpty(companyWebsite))
+                            {
+                                var companyWebsiteSize = fontBody.MeasureString(companyWebsite);
+
+                                graphics.DrawString(companyWebsite, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyWebsiteSize.Width - leftMargin, currentY));
+                                currentY += companyWebsiteSize.Height;
+                            }
+                        }
+                    }
+                    // Customer
+                    if (settings.AddCustomer)
+                    {
+                        if (calculation.Customer != null)
+                        {
+                            if (settings.AddCompanyInfo)
+                            {
+
+                                string companyInfoString = $"{settings.CompanyName}, {settings.CompanyAddress}, {settings.CompanyZip} {settings.CompanyCity}";
+                                SizeF companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
+
+                                graphics.DrawString(companyInfoString, fontBodyUnderlined, PdfBrushes.Black, 0, currentY += offsetY);
+                                currentY += companyInfoStringSize.Height;
+                            }
+
+                            SizeF customerNameSize = fontBodyBold.MeasureString(calculation.Customer.FullName);
+                            graphics.DrawString($"{calculation.Customer.FullName}", fontBodyBold, PdfBrushes.Black, 0, currentY); // += offsetY / 4);
+                            currentY += customerNameSize.Height;
+                            if (calculation.Customer.Addresses.Count > 0)
+                            {
+                                customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
+                                AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
+                                graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
+                                currentY += customerNameSize.Height;
+
+                                graphics.DrawString($"{(address.Zip ?? string.Empty)} {(address.City ?? string.Empty)}", fontBody, PdfBrushes.Black, 0, currentY);
+                                currentY += customerNameSize.Height;
+
+                                graphics.DrawString(address.CountryCode ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
+                                currentY += customerNameSize.Height;
+                            }
+                        }
+                    }
+
+                    // Offer info
+                    offer = $"{Strings.Details} - {calculation.Name}";
+                    offerSize = fontBodyBold.MeasureString(offer);
+
+                    graphics.DrawRectangle(PdfBrushes.LightGray, new RectangleF(new PointF(0, currentY += 40), new SizeF((float)(page.Size.Width - 2 * leftMargin), 40)));
+                    graphics.DrawString(offer, fontBodyBold, PdfBrushes.Black, new RectangleF(10, currentY + (40 - offerSize.Height) / 2, (float)(page.Size.Width - 2 * leftMargin), 40), new PdfStringFormat()
+                    {
+                        Alignment = PdfTextAlignment.Justify,
+                        TextDirection = PdfTextDirection.LeftToRight,
+                    });
+                    // Total table 
+                    if (true)
+                    {
+                        // Total Table
+                        PdfGrid pdfGrid = new()
+                        {
+                            Style = gridStyle
+                        };
+
+                        pdfGrid.Columns.Add(4);
+
+                        _ = pdfGrid.Headers.Add(1);
+                        PdfGridRow pdfGridHeader = pdfGrid.Headers[0];
+                        pdfGridHeader.Height = 24;
+
+                        pdfGridHeader.Cells[0].Value = Strings.Name;
+                        pdfGridHeader.Cells[1].Value = Strings.Quantity;
+                        pdfGridHeader.Cells[2].Value = Strings.PrintTime;
+                        pdfGridHeader.Cells[3].Value = Strings.Total;
+
+                        foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+
+                        pdfGridHeader.Style = headerStyle;
+
+                        PdfGridRow pdfGridRow = pdfGrid.Rows.Add();
+                        pdfGridRow.Style = rowStyle;
+                        pdfGridRow.Height = 20;
+
+                        pdfGridRow.Cells[0].Value = calculation.Name;
+                        pdfGridRow.Cells[1].Value = calculation.TotalQuantity.ToString();
+                        pdfGridRow.Cells[2].Value = string.Format("{0} h", calculation.TotalPrintTime);
+                        pdfGridRow.Cells[3].Value = string.Format("{0:C}", calculation.TotalCosts);
+
+                        foreach (PdfGridRow row in pdfGrid.Rows)
+                        {
+                            foreach (PdfGridCell cell in row.Cells)
+                            {
+                                cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                                cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                                cell.Style.Borders.All = PdfPens.Transparent;
+                            }
+                        }
+                        _ = pdfGrid.Draw(page, new PointF(0, currentY += 64));
+                    }
+                    currentY += 36;
+                    // Detail table 
+                    if (settings.AddDetailedCostBreakdown)
+                    {
+                        string details = Strings.Details;
+                        SizeF detailsStringSize = fontBodyBold.MeasureString(details);
+
+                        //graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width) / 2) - leftMargin,
+                        graphics.DrawString(details, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - detailsStringSize.Width * 2) / 2) - leftMargin,
+                            currentY += 24 + detailsStringSize.Height, detailsStringSize.Width, detailsStringSize.Height), new PdfStringFormat()
+                            {
+                                Alignment = PdfTextAlignment.Justify,
+                            });
+                        // Create table
+                        PdfGrid pdfGridDetails = new();
+                        pdfGridDetails.Style = gridStyle;
+                        // Prepare header
+                        pdfGridDetails.Columns.Add(2);
+                        _ = pdfGridDetails.Headers.Add(1);
+                        PdfGridRow pdfGridHeader = pdfGridDetails.Headers[0];
+                        pdfGridHeader.Height = 24;
+
+                        pdfGridHeader.Cells[0].Value = Strings.Part;
+                        pdfGridHeader.Cells[1].Value = Strings.Costs;
+
+                        foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                        pdfGridHeader.Style = headerStyle;
+
+                        // Fill table
+                        int j = 0;
+                        ObservableCollection<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation));
+                        foreach (Calculation3dChartItem item in costs)
+                        {
+                            int alternate = j % 2;
+                            PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
+                            pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                            pdfGridRow.Height = 20;
+
+                            pdfGridRow.Cells[0].Value = item.Name;
+                            pdfGridRow.Cells[1].Value = string.Format("{0:C}", item.Value);
+                            j++;
+                        }
+                        foreach (PdfGridRow row in pdfGridDetails.Rows)
+                        {
+                            foreach (PdfGridCell cell in row.Cells)
+                            {
+                                cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                                cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                                cell.Style.Borders.All = PdfPens.Transparent;
+                            }
+                        }
+                        float gridHeight = CalculateGridHeight(pdfGridDetails);
+                        // Detect page overlap
+                        if (currentY + gridHeight > bounds.Height)
+                        {
+                            _ = document.Pages.Add();
+                        }
+
+                        _ = pdfGridDetails.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                        currentY += gridHeight;
+                    }
+
+                    // File information
+                    if (settings.AddFileList)
+                    {
+                        string files = Strings.Files;
+                        SizeF filesStringSize = fontBodyBold.MeasureString(files);
+
+                        //graphics.DrawString(files, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - filesStringSize.Width) / 2) - leftMargin,
+                        graphics.DrawString(files, fontBodyBold, PdfBrushes.Black, new RectangleF(((totalWidth - filesStringSize.Width * 2) / 2) - leftMargin,
+                            currentY += 24 + filesStringSize.Height, filesStringSize.Width, filesStringSize.Height), new PdfStringFormat()
+                            {
+                                Alignment = PdfTextAlignment.Justify,
+                            });
+                        // Crate table
+                        PdfGrid pdfGridFiles = new();
+                        pdfGridFiles.Style = gridStyle;
+                        // Prepare header
+                        pdfGridFiles.Columns.Add(4);
+                        _ = pdfGridFiles.Headers.Add(1);
+                        PdfGridRow pdfGridHeader = pdfGridFiles.Headers[0];
+                        pdfGridHeader.Height = 24;
+
+                        pdfGridHeader.Cells[0].Value = Strings.FileName;
+                        pdfGridHeader.Cells[1].Value = Strings.Volume;
+                        pdfGridHeader.Cells[2].Value = Strings.PrintTime;
+                        pdfGridHeader.Cells[3].Value = Strings.Quantity;
+
+                        foreach (PdfGridCell cell in pdfGridHeader.Cells)
+                        {
+                            cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                            cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                            cell.Style.Borders.All = PdfPens.Transparent;
+                        }
+                        pdfGridHeader.Style = headerStyle;
+
+                        // Fill table
+                        int j = 0;
+                        foreach (File3d item in calculation.Files)
+                        {
+                            int alternate = j % 2;
+                            PdfGridRow pdfGridRow = pdfGridFiles.Rows.Add();
+                            pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
+                            pdfGridRow.Height = 20;
+
+                            pdfGridRow.Cells[0].Value = item.Name;
+                            pdfGridRow.Cells[1].Value = string.Format("{0:N2} cm³", item.Volume);
+                            pdfGridRow.Cells[2].Value = TimeSpan.FromHours(item.PrintTime).ToString();
+                            pdfGridRow.Cells[3].Value = item.Quantity.ToString();
+                            j++;
+                        }
+
+                        foreach (PdfGridRow row in pdfGridFiles.Rows)
+                        {
+                            foreach (PdfGridCell cell in row.Cells)
+                            {
+                                cell.StringFormat.Alignment = PdfTextAlignment.Center;
+                                cell.StringFormat.LineAlignment = PdfVerticalAlignment.Middle;
+                                cell.Style.Borders.All = PdfPens.Transparent;
+                            }
+                        }
+                        float gridHeight = CalculateGridHeight(pdfGridFiles);
+                        // Detect page overlap
+                        if (currentY + gridHeight > bounds.Height)
+                        {
+                            _ = document.Pages.Add();
+                        }
+
+                        _ = pdfGridFiles.Draw(page, new PointF(0, currentY += 24), layoutFormat);
+                        currentY += gridHeight;
+                    }
+
+                    // Watermark
+                    if (settings.AddAttribution)
+                    {
+                        string watermarkString = "Created with the 3D Print Cost Calculator App";
+                        SizeF watermarkStringSize = fontBody.MeasureString(watermarkString);
+                        graphics.DrawString(watermarkString, fontBody, PdfBrushes.Black, new PointF((totalWidth - watermarkStringSize.Width) / 2, bounds.Height - watermarkStringSize.Height));
+                    }
+                }
+                if (calculations.Count > 0)
+                {
+                    graphics = document.Pages[document.Pages.Count - 1].Graphics;
+                    currentY -= bounds.Height;
+                }
             }
 
             FileInfo info = new(target);

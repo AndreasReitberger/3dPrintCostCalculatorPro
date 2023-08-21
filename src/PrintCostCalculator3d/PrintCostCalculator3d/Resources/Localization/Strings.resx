@@ -4512,6 +4512,10 @@
     <value>Mozambique</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Multi material change costs</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Multiple instances</value>
     <comment>AppBaseTemplate</comment>
@@ -5036,6 +5040,14 @@
     <value>Price includes tax?</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="Piece" xml:space="preserve">
+    <value>Piece</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Pieces</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="PlainCosts" xml:space="preserve">
     <value>Plain costs</value>
     <comment>v1.2.10</comment>
@@ -5059,6 +5071,10 @@
   <data name="Portugal" xml:space="preserve">
     <value>Portugal</value>
     <comment>0.0.0_Country</comment>
+  </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Pos.</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Post" xml:space="preserve">
     <value>Post-Processing</value>

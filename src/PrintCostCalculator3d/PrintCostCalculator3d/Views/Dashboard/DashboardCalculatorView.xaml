@@ -1568,6 +1568,8 @@
                                                             <TextBlock
                                                                 Margin="5"
                                                                 Text="{x:Static localization:Strings.NoteCostsMultiMaterial}"
+                                                                Style="{StaticResource MessageTextBlock}"
+                                                                TextWrapping="Wrap"
                                                                 />
 
                                                             <Separator

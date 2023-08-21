@@ -367,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        byte[] _companyLogo = new byte[0];
+        byte[] _companyLogo = Array.Empty<byte>();
         public byte[] CompanyLogo
         {
             get => _companyLogo;
