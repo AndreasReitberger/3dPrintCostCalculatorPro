@@ -4512,6 +4512,10 @@
     <value>Mozambique</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Multi material change costs</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Multiple instances</value>
     <comment>AppBaseTemplate</comment>

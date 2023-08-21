@@ -413,17 +413,17 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             name = name?.Replace($"({file.Name})", string.Empty);
                         }
 
-                        if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                        if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                         {
                             // Combine worsteps of same name
-                            List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                            List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
                             // For worksteps, don't sum the costs, print it individually.
-                            foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                            foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                             {
-                                Calculation3dChartItem workstep = worksteps.First();
+                                Calculation3dChartItem primaryItem = items.First();
                                 int alternate = i % 2;
-                                name = workstep.Name;
-                                value = worksteps.Sum(ws => ws.Value);
+                                name = primaryItem.Name;
+                                value = items.Sum(ws => ws.Value);
 
                                 PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
                                 pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
@@ -630,24 +630,24 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                 }
                             }
 
-                            if (curItem?.AttributeType == CalculationAttributeType.Workstep)
+                            if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                             {
                                 // Combine worsteps of same name
-                                List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = item.GroupBy(ws => ws.Name).ToList();
+                                List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
                                 // For worksteps, don't sum the costs, print it individually.
-                                foreach (IGrouping<string, Calculation3dChartItem> worksteps in combinedWorksteps)
+                                foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                                 {
-                                    Calculation3dChartItem workstep = worksteps.First();
+                                    Calculation3dChartItem primaryItem = items.First();
                                     int alternate = i % 2;
-                                    name = workstep.Name;
-                                    value = worksteps.Sum(ws => ws.Value);
+                                    name = primaryItem.Name;
+                                    value = items.Sum(ws => ws.Value);
 
                                     PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
                                     pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
                                     pdfGridRow.Height = 20;
 
                                     pdfGridRow.Cells[0].Value = name;
-                                    pdfGridRow.Cells[1].Value = value.ToString("C", culture);
+                                    pdfGridRow.Cells[1].Value = value.ToString("C", culture); // string.Format("C", value);
                                     i++;
                                 }
                             }
