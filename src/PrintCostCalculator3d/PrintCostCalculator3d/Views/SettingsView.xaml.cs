@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Views
     /// </summary>
     public partial class SettingsView : UserControl
     {
-        readonly SettingsViewModel _viewModel = new SettingsViewModel();
+        readonly SettingsViewModel _viewModel = new();
 
         public SettingsView(ApplicationName applicationName)
         {

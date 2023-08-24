@@ -1,13 +1,9 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Settings;
+﻿using MahApps.Metro.Controls.Dialogs;
+using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
-using PrintCostCalculator3d.ViewModels.Printing3d;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.ComponentModel;

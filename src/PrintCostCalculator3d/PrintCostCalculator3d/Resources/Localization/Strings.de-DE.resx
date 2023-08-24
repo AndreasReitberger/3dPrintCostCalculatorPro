@@ -5617,4 +5617,20 @@
     <value>Stücke</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Anmelden</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Abmelden</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase Daten</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

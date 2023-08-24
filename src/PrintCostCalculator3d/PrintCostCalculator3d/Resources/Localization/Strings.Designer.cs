@@ -9367,11 +9367,29 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Login ähnelt.
+        /// </summary>
+        public static string Login {
+            get {
+                return ResourceManager.GetString("Login", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Logo ähnelt.
         /// </summary>
         public static string Logo {
             get {
                 return ResourceManager.GetString("Logo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Logout ähnelt.
+        /// </summary>
+        public static string Logout {
+            get {
+                return ResourceManager.GetString("Logout", resourceCulture);
             }
         }
         
@@ -12364,6 +12382,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Firebase Data ähnelt.
+        /// </summary>
+        public static string SettingsGlobalFirebaseData {
+            get {
+                return ResourceManager.GetString("SettingsGlobalFirebaseData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die App Settings ähnelt.
         /// </summary>
         public static string SettingsGroupApps {
@@ -12414,6 +12441,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SettingsGroupExporter {
             get {
                 return ResourceManager.GetString("SettingsGroupExporter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Firebase ähnelt.
+        /// </summary>
+        public static string SettingsGroupFirebase {
+            get {
+                return ResourceManager.GetString("SettingsGroupFirebase", resourceCulture);
             }
         }
         

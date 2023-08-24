@@ -4252,9 +4252,17 @@
     <value>Location Costs</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Luxembourg" xml:space="preserve">
     <value>Luxembourg</value>
@@ -5584,6 +5592,10 @@
     <value>Global Configuration</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase Data</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="SettingsGroupApps" xml:space="preserve">
     <value>App Settings</value>
     <comment>AppBaseTemplate</comment>
@@ -5607,6 +5619,10 @@
   <data name="SettingsGroupExporter" xml:space="preserve">
     <value>Exporter</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="SettingsGroupGeneral" xml:space="preserve">
     <value>General Settings</value>

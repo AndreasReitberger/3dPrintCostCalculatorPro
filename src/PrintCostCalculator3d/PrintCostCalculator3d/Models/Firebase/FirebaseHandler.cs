@@ -1,25 +1,31 @@
-﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using Firebase.Database;
+﻿using Firebase.Database;
 using Firebase.Database.Query;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
+using Newtonsoft.Json.Linq;
+using PrintCostCalculator3d.Utilities;
 using System.Threading.Tasks;
 
-namespace PrintCostCalculator3d.Models
+namespace PrintCostCalculator3d.Models.Firebase
 {
-    public class FirebaseHandler
+    public partial class FirebaseHandler
     {
         #region Variablse
-        protected string authKey = FirebaseSetup.AuthKey();
+        readonly string apiKey = FirebaseSetup.ApiKey();
+        readonly string authDomain = FirebaseSetup.AuthDomain();
+        readonly string authKey = FirebaseSetup.AuthKey();
         readonly string baseUri = FirebaseSetup.BaseUri();
+
+        protected FirebaseClient client;
         #endregion
 
         #region Instance
         static FirebaseHandler _instance;
         public static FirebaseHandler Instance
         {
-            get => _instance;
+            get
+            {
+                _instance ??= new();
+                return _instance;
+            }
             set
             {
                 if (_instance == value) return;
@@ -31,213 +37,95 @@ namespace PrintCostCalculator3d.Models
         #region Constructor
         public FirebaseHandler()
         {
+            apiKey = FirebaseSetup.ApiKey();
+            authDomain = FirebaseSetup.AuthDomain();
+
             authKey = FirebaseSetup.AuthKey();
             baseUri = FirebaseSetup.BaseUri();
+            UseDefaultConfig();
             Instance = this;
         }
-        public FirebaseHandler(string authenticationKey)
+        public FirebaseHandler(string authenticationKey) : base()
         {
             authKey = authenticationKey;
             Instance = this;
         }
-        public FirebaseHandler(string authenticationKey, string uri)
+        public FirebaseHandler(string authenticationKey, string uri) : base()
         {
             authKey = authenticationKey;
             baseUri = uri;
             Instance = this;
         }
+
         #endregion
 
-        #region Public
-        public async Task CheckForNewConfig()
-        {
-            ObservableCollection<Manufacturer> result = new();
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                ObservableCollection<Material3dType> materialTypes = await GetDefaultMaterialTypesAsync();
-            }
-            catch (Exception)
-            {
+        #region Methods
 
-            }
+        #region Subscription
+        public void Subscribe<T>(Action<Tuple<string, T>> action, string child = "settings")
+        {
+            // Don't sync user data for anonymous logins
+            if (CurrentUser?.User?.IsAnonymous == true) return;
+            client = ConnectWithToken(Token);
+            IDisposable observable = client
+                .Child("users")
+                .Child(CurrentUser.User.Uid)
+                .Child(child)
+                .AsObservable<T>()
+                .Subscribe(data =>
+                {
+                    action?.Invoke(new Tuple<string, T>(data.Key, data.Object));
+                });
         }
 
-        public async Task<ObservableCollection<Material3dType>> GetDefaultMaterialTypesAsync()
+        public void Unsubscribe<T>(string child = "settings")
         {
-            ObservableCollection<Material3dType> result = new();
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                ChildQuery t = client.Child("MaterialTypes");
-                IReadOnlyCollection<FirebaseObject<Material3dType>> list = await t.OnceAsListAsync<Material3dType>();
-                if (list != null)
-                {
-                    result = new ObservableCollection<Material3dType>(
-                        list.Select(item => item.Object)
-                        );
-                }
-            }
-            catch (Exception)
-            {
-                return new ObservableCollection<Material3dType>();
-            }
-            return result;
+            if (client is null || CurrentUser is null) return;
+            IDisposable observable = client
+                .Child("users")
+                .Child(CurrentUser.User.Uid)
+                .Child(child)
+                .AsObservable<T>()
+                .Subscribe();
         }
-        public async Task AddMaterialTypesAsync(ObservableCollection<Material3dType> materialTypes)
+
+        public void SubscribeUserSettings(Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
         {
-            try
+            Subscribe<object>(async (p) =>
             {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
+                if (p.Item2 is JObject json)
                 {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                foreach (Material3dType type in materialTypes)
-                {
-                    try
+                    bool fire = false;
+                    Tuple<object, Type> data = JsonConvertHelper.ToObject<Tuple<object, Type>>(json.ToString());
+                    if (CloudSettings.TryGetValue(p.Item1, out Tuple<object, Type> value))
                     {
-                        await client.Child("Configuration").Child("MaterialTypes").Child(type.Material.Replace(".", " ")).PutAsync(type);
+                        if (!value.Equals(data))
+                        {
+                            CloudSettings?.TryUpdate(p.Item1, data, value);
+                            fire = true;
+                        }
                     }
-                    catch (Exception)
+                    else
                     {
-                        continue;
+                        CloudSettings?.TryAdd(p.Item1, data);
+                        fire = true;
                     }
-
+                    if (fire)
+                    {
+                        // Pass back the changed data package to the caller
+                        await onDataChanged?.Invoke(new(p.Item1, data));
+                        OnUserDataChangedEvent(new()
+                        {
+                            User = CurrentUser,
+                            SettingsKey = p.Item1,
+                            ChangedSetting = data,
+                        });
+                    }
                 }
-            }
-            catch (Exception)
-            {
-
-            }
+            });
         }
+        #endregion
 
-        public async Task AddDefaultManufacturerAsync(Manufacturer manufacturer)
-        {
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                await client.Child("Manufacturers").Child(manufacturer.Name).PutAsync(manufacturer);
-            }
-            catch (Exception)
-            {
-
-            }
-        }
-        public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturersAsync()
-        {
-            ObservableCollection<Manufacturer> result = new();
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                ChildQuery t = client.Child("Manufacturers");
-                IReadOnlyCollection<FirebaseObject<Manufacturer>> manufacturers = await t.OnceAsListAsync<Manufacturer>();
-                if (manufacturers != null)
-                {
-                    result = new ObservableCollection<Manufacturer>(
-                       manufacturers.Select(manufacturer => manufacturer.Object)
-                       );
-                }
-
-            }
-            catch (Exception)
-            {
-
-            }
-            return result;
-        }
-
-        public async Task AddDefaultMaterialAsync(Material3d material)
-        {
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                await client.Child("Materials").Child(material.Name).PutAsync(material);
-            }
-            catch (Exception)
-            {
-
-            }
-        }
-        public async Task<ObservableCollection<Material3d>> GetDefaultMaterialsAsync()
-        {
-            ObservableCollection<Material3d> result = new();
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-
-                ChildQuery t = client.Child("Materials");
-                IReadOnlyCollection<FirebaseObject<Material3d>> list = await t.OnceAsListAsync<Material3d>();
-                if (list != null)
-                {
-                    result = new ObservableCollection<Material3d>(
-                       list.Select(item => item.Object)
-                       );
-                }
-            }
-            catch (Exception)
-            {
-
-            }
-            return result;
-        }
-
-        public async Task AddDefaultPrinterAsync(Printer3d printer)
-        {
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                await client.Child("Printers").Child(printer.Name).PutAsync(printer);
-            }
-            catch (Exception)
-            {
-
-            }
-        }
-        public async Task<ObservableCollection<Printer3d>> GetDefaultPrintersAsync()
-        {
-            ObservableCollection<Printer3d> result = new();
-            try
-            {
-                using FirebaseClient client = new(baseUri, new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authKey)
-                });
-                ChildQuery t = client.Child("Printers");
-                IReadOnlyCollection<FirebaseObject<Printer3d>> list = await t.OnceAsListAsync<Printer3d>();
-                if (list != null)
-                {
-                    result = new ObservableCollection<Printer3d>(
-                       list.Select(item => item.Object)
-                       );
-                }
-            }
-            catch (Exception)
-            {
-
-            }
-            return result;
-        }
         #endregion
     }
 }

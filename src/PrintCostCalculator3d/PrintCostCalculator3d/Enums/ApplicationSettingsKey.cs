@@ -33,6 +33,8 @@
         #region Firebase
         Firebase_SyncOnStartup,
         Firebase_ClearPresetsBeforeSyncing,
+        Firebase_Username,
+        Firebase_Password,
         #endregion
 
         #region Updater

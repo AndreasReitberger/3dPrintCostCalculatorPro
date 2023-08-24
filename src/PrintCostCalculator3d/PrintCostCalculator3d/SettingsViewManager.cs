@@ -29,6 +29,9 @@ namespace PrintCostCalculator3d
 
             // Database
             new SettingsViewInfo(SettingsViewName.Database,new PackIconMaterial{ Kind = PackIconMaterialKind.DatabaseSettingsOutline }, Group.Database),
+
+            // Firebase
+            new SettingsViewInfo(SettingsViewName.FirebaseData,new PackIconMaterial{ Kind = PackIconMaterialKind.Firebase }, Group.Firebase),
             
             // Customer
             new SettingsViewInfo(SettingsViewName.Customer,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Customer),
@@ -75,6 +78,7 @@ namespace PrintCostCalculator3d
                 SettingsViewName.Company => Resources.Localization.Strings.SettingsNameCompanyInfo,
                 SettingsViewName.Database => Resources.Localization.Strings.SettingsDatabase,
                 SettingsViewName.GlobalConfiguration => Resources.Localization.Strings.SettingsGlobalConfiguration,
+                SettingsViewName.FirebaseData => Resources.Localization.Strings.SettingsGlobalFirebaseData,
                 _ => Resources.Localization.Strings.SettingsNameNotFound,
             };
         }
@@ -92,6 +96,7 @@ namespace PrintCostCalculator3d
                 Group.Customer => Resources.Localization.Strings.SettingsGroupCustomers,
                 Group.Database => Resources.Localization.Strings.SettingsGroupDatabase,
                 Group.Calculator => Resources.Localization.Strings.SettingsGroupCalculator,
+                Group.Firebase => Resources.Localization.Strings.SettingsGroupFirebase,
                 _ => Resources.Localization.Strings.SettingsGroupNotFound,
             };
         }
@@ -103,6 +108,7 @@ namespace PrintCostCalculator3d
             Calculator,
             Applications,
             Database,
+            Firebase,
             Customer,
             Exporter,
             License,
