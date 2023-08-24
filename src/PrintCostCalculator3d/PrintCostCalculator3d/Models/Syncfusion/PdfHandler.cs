@@ -83,7 +83,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             {
                 // Add Logo
                 if (settings.AddLogo && settings?.Logo?.Length > 0)
-                {                 
+                {
                     byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
                     MemoryStream memStream = new(resizedImage);
                     PdfBitmap image = new(memStream);
@@ -1077,7 +1077,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             {
                 // Add Logo
                 if (settings.AddLogo && settings?.Logo?.Length > 0)
-                {                  
+                {
                     byte[] resizedImage = ImageResizer.ResizeImage(settings.Logo, settings.LogoWidth);
                     MemoryStream memStream = new(resizedImage);
                     PdfBitmap image = new(memStream);
@@ -1202,7 +1202,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                     graphics.DrawString(address.CountryCode ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                     currentY += customerNameSize.Height;
-                }             
+                }
             }
 
             // Offer info

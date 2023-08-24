@@ -317,7 +317,7 @@ namespace PrintCostCalculator3d.Utilities
             return temp;
         }
         #endregion
-        
+
 
         #region File
         public static File3d GetFileFromInstance(NewManualPrintJobInfoDialogViewModel instance)
@@ -348,7 +348,7 @@ namespace PrintCostCalculator3d.Utilities
                     Weight = weight,
                     PrintTime = instance.Duration,
                     Quantity = instance.Quantity,
-                    
+
                     //MultiplyPrintTimeWithQuantity = instance.Mu,
                 };
             }
