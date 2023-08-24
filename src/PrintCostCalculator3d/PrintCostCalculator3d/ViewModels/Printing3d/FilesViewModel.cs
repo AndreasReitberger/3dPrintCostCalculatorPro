@@ -67,7 +67,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         string searchFiles = string.Empty;
         partial void OnSearchFilesChanged(string value)
         {
-            if(value is not null)
+            if (value is not null)
             {
                 FilesView.Refresh();
 

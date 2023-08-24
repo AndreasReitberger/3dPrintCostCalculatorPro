@@ -491,7 +491,7 @@ namespace PrintCostCalculator3d.Utilities
         #region Static
         public static ObservableCollection<Calculation3dChartItem> GetLocalizedChartItems(ObservableCollection<Calculation3dChartItem> source)
         {
-            for(int i = 0; i < source?.Count; i++)
+            for (int i = 0; i < source?.Count; i++)
             {
                 var item = source[i];
                 switch (item.AttributeType)
@@ -505,7 +505,7 @@ namespace PrintCostCalculator3d.Utilities
                     case CalculationAttributeType.CustomAddition:
                         break;
                     case CalculationAttributeType.FixCost:
-                        if(item.Name == "HandlingFee")
+                        if (item.Name == "HandlingFee")
                         {
                             item.Name = Strings.HandlingFee;
                         }
@@ -541,7 +541,7 @@ namespace PrintCostCalculator3d.Utilities
                     case CalculationAttributeType.Workstep:
                     default:
                         break;
-                }             
+                }
             }
             return source;
         }
