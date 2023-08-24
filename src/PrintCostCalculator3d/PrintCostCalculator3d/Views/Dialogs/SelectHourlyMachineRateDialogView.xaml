@@ -75,7 +75,7 @@
                         </CustomControls:MultiSelectListBox.GroupStyle>
                         <CustomControls:MultiSelectListBox.ItemTemplate>
                             <DataTemplate>
-                                <templates:HourlyMachineRateViewInfoListTemplate />
+                                <templates:HourlyMachineRateViewInfoSelectListTemplate />
                             </DataTemplate>
                         </CustomControls:MultiSelectListBox.ItemTemplate>
                         <CustomControls:MultiSelectListBox.ItemContainerStyle>
@@ -140,20 +140,9 @@
                         Grid.Column="1" 
                         TextAlignment="Center"
                         Margin="10,5"
-                        >
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
-                                <Setter Property="Text" Value="{x:Static localization:Strings.AssignSelectedMHR}"/>
-                                <Style.Triggers>
-                                    <DataTrigger 
-                                        Binding="{Binding IsEdit}"
-                                        Value="True">
-                                        <Setter Property="Text" Value="{x:Static localization:Strings.SaveChanges}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
+                        Text="{x:Static localization:Strings.AssignSelectedMHR}"
+                        Style="{StaticResource DefaultTextBlock}"
+                        />
                 </Grid>
             </Button.Content>
             <Button.Style>

@@ -26,6 +26,7 @@
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
         <converters:BooleanToValidInvalidConverter x:Key="BooleanToValidInvalidConverter" />
         <converters:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+        <converters:DateTimeOffsetToDateTimeConverter x:Key="DateTimeOffsetToDateTimeConverter" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -104,7 +105,7 @@
                                 Margin="5"
                                 />
                             <Controls:DateTimePicker 
-                                SelectedDateTime="{Binding DateTime}"
+                                SelectedDateTime="{Binding DateTime, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
                                 Height="38" 
                                 Margin="5"
                                 />
@@ -195,86 +196,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition />
                     </Grid.RowDefinitions>
-
-                    <!-- Additional Attributes depending on material family -->
-                    <StackPanel>
-                        <!-- Add button -->
-                        <Button 
-                            Margin="5"
-                            DockPanel.Dock="Right"
-                            VerticalAlignment="Top" 
-                            Height="42"
-                            Command="{Binding AddNewAddressCommand}" 
-                            Grid.Column="2"
-                            Style="{StaticResource ImageWithTextButton}"
-                            >
-                            <Button.Content>
-                                <Grid Margin="5,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition  />
-                                    </Grid.ColumnDefinitions>
-                                    <Rectangle
-                                        Style="{StaticResource ImageWithTextButtonIconRectangle}"
-                                        >
-                                        <Rectangle.OpacityMask>
-                                            <VisualBrush
-                                                Stretch="Uniform"
-                                                Visual="{iconPacks:MaterialLight Kind=Plus}"
-                                                />
-                                        </Rectangle.OpacityMask>
-                                    </Rectangle>
-                                    <!-- Add Dialog -->
-                                    <TextBlock 
-                                        Grid.Column="1" 
-                                        Text="{x:Static localization:Strings.AddAddress}" 
-                                        TextAlignment="Center"
-                                        Margin="10,5"
-                                        />
-                                </Grid>
-                            </Button.Content>
-                        </Button>
-                    </StackPanel>
-
-                    <!-- Attributes list -->
-                    <CustomControls:MultiSelectDataGrid 
-                        Style="{StaticResource DefaultDataGrid}"
-                        Margin="4"
-                        Grid.Row="1" 
-                        ItemsSource="{Binding Addresses}" 
-                        SelectedItem="{Binding Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                        SelectionMode="Single"
-                        CanUserDeleteRows="True"
-                        IsReadOnly="False"
-                        >
-                        <CustomControls:MultiSelectDataGrid.Columns>
-                            <DataGridTextColumn 
-                                Header="{x:Static localization:Strings.Street}" 
-                                Binding="{Binding Street}"
-                                Width="Auto"
-                                />
-                            <DataGridTextColumn 
-                                Header="{x:Static localization:Strings.Supplement}" 
-                                Binding="{Binding Supplement}"
-                                Width="Auto"
-                                />
-                            <DataGridTextColumn 
-                                Header="{x:Static localization:Strings.ZipCode}" 
-                                Binding="{Binding Zip}"
-                                Width="Auto"
-                                />
-                            <DataGridTextColumn 
-                                Header="{x:Static localization:Strings.City}" 
-                                Binding="{Binding City}"
-                                Width="Auto"
-                                />
-                            <DataGridTextColumn 
-                                Header="{x:Static localization:Strings.CountryCode}" 
-                                Binding="{Binding CountryCode}"
-                                Width="Auto"
-                                />
-                        </CustomControls:MultiSelectDataGrid.Columns>
-                    </CustomControls:MultiSelectDataGrid>
+                    
                 </Grid>
             </TabItem>
         </TabControl>
