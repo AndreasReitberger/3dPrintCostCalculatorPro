@@ -5633,4 +5633,16 @@
     <value>Firebase</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Bitte melde dich mit einem Konto an...</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>In diesem Bereich kannst du deine aktuellen Einstellungen mit einem Firebase-Konto synchronisieren. Dazu, melde dich an oder registriere einen neuen Account. Dies ist eine Vorbereitung für unseren neu erscheinenden, Multi-Plattform-Rechner (Version 3.0) welcher die Synchronisierung über eine Cloud ermöglicht. Für weitere Informationen, schau dir bitte unsere unten verlinkte Dokumentation an.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registrieren</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

@@ -1105,8 +1105,8 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
                         await LoginFirebaseWithCredentialsAsync(user, password,
-                        onSuccess: onSuccess,
-                        // If the login fails, try anonymous login
+                            onSuccess: onSuccess,
+                            // If the login fails, try anonymous login
                             onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess, onFail: onFail));
                     }
                     else

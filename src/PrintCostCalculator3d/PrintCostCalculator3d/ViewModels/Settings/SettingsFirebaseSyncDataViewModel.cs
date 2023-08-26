@@ -1,15 +1,24 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Firebase;
+using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using PrintCostCalculator3d.ViewModels.Dialogs;
+using PrintCostCalculator3d.ViewModels.Firebase;
+using PrintCostCalculator3d.Views.Dialogs;
+using PrintCostCalculator3d.Views.Firebase;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsFirebaseSyncDataViewModel : ViewModelBase
+    public partial class SettingsFirebaseSyncDataViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -118,8 +127,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -173,6 +183,94 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
+        #region Firebase
+
+        [RelayCommand]
+        async Task Login()
+        {
+            try
+            {
+                LoginDialogData loginData = await _dialogCoordinator.ShowLoginAsync(this,
+                    Strings.Login,
+                    Strings.LoginToYourAccount,
+                    new LoginDialogSettings()
+                    {
+                        AffirmativeButtonText = Strings.Login,
+                        NegativeButtonVisibility = System.Windows.Visibility.Visible,
+                        NegativeButtonText = Strings.Cancel,
+                    });
+                if(loginData is not null)
+                {
+                    string user, password = string.Empty;
+                    user = loginData.Username;
+                    password = loginData.Password;
+                    if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
+                    {
+                        await LoginFirebaseWithCredentialsAsync(user, password,
+                                onSuccess: OnLoginSuccessAsync,
+                                onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        [RelayCommand]
+        async Task Register()
+        {
+            try
+            {
+                CustomDialog _dialog = new()
+                {
+                    Title = Strings.Register,
+                };
+                FirebaseRegisterDialogViewModel viewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+
+                }, instance =>
+                {
+                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                }
+                , _dialogCoordinator
+                );
+
+                _dialog.Content = new FirebaseRegisterDialogView()
+                {
+                    DataContext = viewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        #endregion
+
+        #endregion
+
+        #region Methods
+
+        async Task OnLoginSuccessAsync()
+        {
+            Instance_UserDataChanged(null, new UserDataChangedEventArgs());
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = CurrentUser is not null);
+        }
+
+        async Task OnLoginFailedAsync()
+        {
+            if (AppData.MaterialTypes?.Count == 0)
+            {
+                AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
+            }
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = false);
+        }
+
         #endregion
 
         #region Lifecycle
@@ -180,7 +278,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

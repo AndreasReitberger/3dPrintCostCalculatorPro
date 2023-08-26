@@ -73,5 +73,7 @@ namespace PrintCostCalculator3d.Utilities
 
         // Match any filepath --> https://www.codeproject.com/Tips/216238/Regular-Expression-to-Validate-File-Path-and-Exten
         public const string FilePath = @"^(?:[\w]\:|\\)(\\[a-z_\-\s0-9\.]+)+\.[a-zA-z0-9]{1,4}$";
+
+        public const string Email = @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$";
     }
 }

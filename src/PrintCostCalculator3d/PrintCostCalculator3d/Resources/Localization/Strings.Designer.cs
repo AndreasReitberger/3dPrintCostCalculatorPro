@@ -9376,6 +9376,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Please login to your account... ähnelt.
+        /// </summary>
+        public static string LoginToYourAccount {
+            get {
+                return ResourceManager.GetString("LoginToYourAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Logo ähnelt.
         /// </summary>
         public static string Logo {
@@ -10483,6 +10492,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die In this area, you can sync your current settings to a Firebase Account. For this, please login or register an account. This is a preparation for migrating to our new, upcoming multi platform calculator (Version 3.0) which will support cloud data syncing. For more information, please check our documention linked below. ähnelt.
+        /// </summary>
+        public static string NoteFirebaseDataSyncSettings {
+            get {
+                return ResourceManager.GetString("NoteFirebaseDataSyncSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The tool uses Firebase by Google to sync with a presets database. This ensures that the tool always has the latest data. Moreover this allows you to select materials &amp; printers from the most-known available on the market. This presets database will be updated regulary. You are also able to submit missing entries in this section. Check our documentation for more information about the global configuration. ähnelt.
         /// </summary>
         public static string NoteGlobalConfiguration {
@@ -11550,6 +11568,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string RefreshRateIsTakenFromMaterial {
             get {
                 return ResourceManager.GetString("RefreshRateIsTakenFromMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Register ähnelt.
+        /// </summary>
+        public static string Register {
+            get {
+                return ResourceManager.GetString("Register", resourceCulture);
             }
         }
         

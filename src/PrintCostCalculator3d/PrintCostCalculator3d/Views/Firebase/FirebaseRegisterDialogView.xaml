@@ -1,0 +1,103 @@
+﻿<UserControl x:Class="PrintCostCalculator3d.Views.Firebase.FirebaseRegisterDialogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PrintCostCalculator3d.Views.Firebase"
+             mc:Ignorable="d" 
+             
+             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Firebase"
+             xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+             xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
+             xmlns:wpfHelper="clr-namespace:PrintCostCalculator3d.WpfHelper"
+             xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+             
+             xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+             dialogs:DialogParticipation.Register="{Binding}"
+             MinWidth="840"
+
+             d:DataContext="{d:DesignInstance viewModels:FirebaseRegisterDialogViewModel}"
+             d:DesignHeight="900" d:DesignWidth="800">
+    <UserControl.Resources>
+        <converters:ColorToStringConverter x:Key="ColorToStringConverter" />
+        <converters:StringToColorConverter x:Key="StringToColorConverter" />
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="180"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- List -->
+        <StackPanel>
+            <TextBox
+                Margin="5,8"
+                Style="{StaticResource DefaultTextBox}"
+                Text="{Binding Name}"
+                Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.Username}"
+                />
+            <TextBox
+                Margin="5,8"
+                Style="{StaticResource DefaultTextBox}"
+                Text="{Binding Email}"
+                Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.EmailAddress}"
+                />
+            <PasswordBox
+                Margin="5,8"
+                Style="{StaticResource DefaultPasswordBox}"
+                Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.Password}"
+                >
+                <behaviors:Interaction.Behaviors>
+                    <wpfHelper:PasswordBoxBindingBehavior
+                        Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        />
+                </behaviors:Interaction.Behaviors>
+            </PasswordBox>
+            <PasswordBox
+                Margin="5,8"
+                Style="{StaticResource DefaultPasswordBox}"
+                Controls:TextBoxHelper.Watermark="{x:Static localization:Strings.PasswordRepeat}"
+                >
+                <behaviors:Interaction.Behaviors>
+                    <wpfHelper:PasswordBoxBindingBehavior
+                        Password="{Binding PasswordRepeat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        />
+                </behaviors:Interaction.Behaviors>
+            </PasswordBox>
+        </StackPanel>
+        
+        <!-- Confirm Button -->
+        <Button x:Name="btnSave" Margin="5" VerticalAlignment="Top" Height="42"
+                Command="{Binding SaveCommand}" Grid.Row="1"
+                Style="{StaticResource ImageWithTextButton}"
+                >
+            <Button.Content>
+                <Grid Margin="5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition  />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5" HorizontalAlignment="Left">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:MaterialLight Kind=Account}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Register}" TextAlignment="Center" Margin="10,5" />
+                </Grid>
+            </Button.Content>
+        </Button>
+        <!-- Cancel Button -->
+        <Button x:Name="btnCancel" Content="{x:Static localization:Strings.Cancel}" Margin="5" VerticalAlignment="Top" Height="42"
+                Command="{Binding CancelCommand}" Grid.ColumnSpan="2" Grid.Column="1" Grid.Row="1"
+                />
+        <TextBlock Grid.Column="1" HorizontalAlignment="Center" Margin="5,15,5,5" TextWrapping="Wrap" Text="{x:Static localization:Strings.MarkedFiledsMandatory}" VerticalAlignment="Top"/>
+    </Grid>
+</UserControl>

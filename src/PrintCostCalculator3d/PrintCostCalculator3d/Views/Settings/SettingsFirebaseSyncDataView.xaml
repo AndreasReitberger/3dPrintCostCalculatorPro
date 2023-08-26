@@ -23,22 +23,94 @@
         <Grid
             Visibility="{Binding IsLoggedIn, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
             >
-            <Button
-                Style="{StaticResource AccentedDialogHighlightedSquareButton}"
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <StackPanel
+                Grid.Row="1"
                 >
+                <TextBlock
+                    Margin="5,8"
+                    Text="{x:Static localization:Strings.NoteFirebaseDataSyncSettings}"
+                    Style="{StaticResource AccentTextBlock}"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    TextWrapping="Wrap"
+                    />
                 <Grid>
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition  />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Calculator}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Login}" TextAlignment="Center" Margin="10,5" />
+                    <Button
+                        Margin="5,8"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource ImageWithTextButton}"
+                        Command="{Binding LoginCommand}"
+                        >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition  />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Firebase}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Login}" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button>
+                    <Button
+                        Margin="5,8"
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource ImageWithTextButton}"
+                        Command="{Binding RegisterCommand}"
+                        >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition  />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Firebase}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Register}" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button>
+                    <Button
+                        Margin="5,8"
+                        Grid.Column="3"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource ImageWithTextButton}"
+                        >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition  />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=FileDocumentOutline}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Documentation}" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button>
                 </Grid>
-            </Button>
+            </StackPanel>
         </Grid>
     </Grid>
 </UserControl>
