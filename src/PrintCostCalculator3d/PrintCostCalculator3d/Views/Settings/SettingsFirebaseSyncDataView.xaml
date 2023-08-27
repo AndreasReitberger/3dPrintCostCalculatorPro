@@ -14,15 +14,14 @@
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:SettingsFirebaseSyncDataViewModels}"
+             d:DataContext="{d:DesignInstance viewModels:SettingsFirebaseSyncDataViewModel}"
              >
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
     </UserControl.Resources>
     <Grid>
-        <Grid
-            Visibility="{Binding IsLoggedIn, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-            >
+        <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition />
                 <RowDefinition Height="Auto" />
@@ -45,6 +44,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <Button
@@ -54,6 +54,7 @@
                         HorizontalAlignment="Center"
                         Style="{StaticResource ImageWithTextButton}"
                         Command="{Binding LoginCommand}"
+                        IsEnabled="{Binding LoggedIn, Converter={StaticResource BooleanReverseConverter}}"
                         >
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -75,6 +76,7 @@
                         HorizontalAlignment="Center"
                         Style="{StaticResource ImageWithTextButton}"
                         Command="{Binding RegisterCommand}"
+                        IsEnabled="{Binding LoggedIn, Converter={StaticResource BooleanReverseConverter}}"                     
                         >
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -95,6 +97,28 @@
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         Style="{StaticResource ImageWithTextButton}"
+                        Command="{Binding LogoutCommand}"
+                        IsEnabled="{Binding LoggedIn}"                     
+                        >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition  />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Firebase}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Logout}" TextAlignment="Center" Margin="10,5" />
+                        </Grid>
+                    </Button>
+                    <Button
+                        Margin="5,8"
+                        Grid.Column="4"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource ImageWithTextButton}"
                         >
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -110,6 +134,107 @@
                         </Grid>
                     </Button>
                 </Grid>
+                <StackPanel
+                    Visibility="{Binding LoggedIn, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    >
+                    <Separator
+                        Style="{StaticResource DefaultSeparator}"
+                        />
+                    <TextBlock
+                        Margin="5,8"
+                        Text="{x:Static localization:Strings.Synchronisation}"
+                        Style="{StaticResource HeaderTextBlock}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        TextWrapping="Wrap"
+                        />
+                    <TextBlock
+                        Margin="5,8"
+                        Text="{x:Static localization:Strings.NoteFirebaseSyncing}"
+                        Style="{StaticResource CenterTextBlock}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        TextWrapping="Wrap"
+                        />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                            Margin="5,8"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource ImageWithTextButton}"
+                            Command="{Binding SyncDataCommand}"
+                            CommandParameter="cloud"
+                            IsEnabled="{Binding LoggedIn}"
+                            >
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition  />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=CloudSyncOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.SyncToCloud}" TextAlignment="Center" Margin="10,5" />
+                            </Grid>
+                        </Button>
+                        <Button
+                            Margin="5,8"
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource ImageWithTextButton}"
+                            Command="{Binding SyncDataCommand}"
+                            CommandParameter="local"
+                            IsEnabled="{Binding LoggedIn}"
+                            >
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition  />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DatabaseSyncOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.SyncFromCloud}" TextAlignment="Center" Margin="10,5" />
+                            </Grid>
+                        </Button>
+                        <Button
+                            Margin="5,8"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource ImageWithTextButton}"
+                            Command="{Binding BackupDatabaseCommand}"
+                            IsEnabled="{Binding LoggedIn}"
+                            >
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition  />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=DatabaseOutline}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Backup}" TextAlignment="Center" Margin="10,5" />
+                            </Grid>
+                        </Button>
+                    </Grid>
+                </StackPanel>
             </StackPanel>
         </Grid>
     </Grid>

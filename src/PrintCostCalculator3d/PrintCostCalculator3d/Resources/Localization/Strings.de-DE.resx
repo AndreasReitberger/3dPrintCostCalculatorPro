@@ -5645,4 +5645,16 @@
     <value>Registrieren</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>Die Anmeldung mit den angegebenen Zugangsdaten schlug fehl. Bitte versuche es nochmals!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Anmeldung fehlgeschlagen</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Bitte beachte, dass du entweder entscheiden kannst, ob du deine lokalen Daten mit der Cloud synchronisieren möchtest (dadurch werden alle Cloud-Daten, falls vorhanden, mit deiner lokalen Konfiguration überschrieben), oder ob du deine Cloud-Daten mit deinen lokalen Einstellungen synchronisieren möchten (dadurch werden alle lokalen Einstellungen überschrieben). Wenn du dir nicht sicher bist, ziehe eine Datenbanksicherung in Betracht, bevor du mit einem der Schritte hier weitermachst.</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

@@ -1688,6 +1688,14 @@
     <value>Load presets from profile?</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>The login with the provided credentials failed. Please try again!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Login failed</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
     <value>The Machine-Hour-Rating was saved successfully. You can now assign it for your printers.</value>
     <comment>0.0.1-beta</comment>
@@ -4724,6 +4732,10 @@
     <value>In this area, you can sync your current settings to a Firebase Account. For this, please login or register an account. This is a preparation for migrating to our new, upcoming multi platform calculator (Version 3.0) which will support cloud data syncing. For more information, please check our documention linked below.</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Please note, you can either decide, if you want to sync your local data to the cloud (this will overwrite all cloud data, if any, with your local configuration) or you can sync your cloud data to your local settings (this will overwrite all your local settings). If you are unsure, consider a database backup before you continue with any step here.</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
     <value>The tool uses Firebase by Google to sync with a presets database. This ensures that the tool always has the latest data. Moreover this allows you to select materials &amp; printers from the most-known available on the market. This presets database will be updated regulary. You are also able to submit missing entries in this section. Check our documentation for more information about the global configuration.</value>
     <comment>v1.2.11</comment>
@@ -5984,6 +5996,10 @@
     <value>Switzerland</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Sync from cloud</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Synchronisation</value>
     <comment>v1.2.11</comment>
@@ -5995,6 +6011,10 @@
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Synchronise on startup?</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Sync to cloud</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Syria" xml:space="preserve">
     <value>Syria</value>

@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.Input;
+using Firebase.Auth;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
@@ -6,15 +7,10 @@ using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.ViewModels.Firebase;
-using PrintCostCalculator3d.Views.Dialogs;
 using PrintCostCalculator3d.Views.Firebase;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -25,6 +21,19 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
+
+        bool loggedIn = false;
+        public bool LoggedIn
+        {
+            get => loggedIn;
+            set
+            {
+                if (value == loggedIn)
+                    return;
+                loggedIn = value;
+                OnPropertyChanged();
+            }
+        }
 
         bool _minimizeInsteadOfTerminating;
         public bool MinimizeInsteadOfTerminating
@@ -206,10 +215,28 @@ namespace PrintCostCalculator3d.ViewModels
                     password = loginData.Password;
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
-                        await LoginFirebaseWithCredentialsAsync(user, password,
+                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                        if (userInfo is null) await OnLoginFailedAsync();
                     }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        [RelayCommand]
+        async Task Logout()
+        {
+            try
+            {
+                if(CurrentUser is not null)
+                {
+                    await LogoutFirebase();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
                 }
             }
             catch (Exception exc)
@@ -250,6 +277,31 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        [RelayCommand]
+        async Task SyncData(object parameter)
+        {
+            try
+            {
+                if (parameter is string target)
+                {
+                    switch (target)
+                    {
+                        case "cloud":
+
+                            break;
+                        case "local":
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
         #endregion
 
         #endregion
@@ -259,7 +311,7 @@ namespace PrintCostCalculator3d.ViewModels
         async Task OnLoginSuccessAsync()
         {
             Instance_UserDataChanged(null, new UserDataChangedEventArgs());
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = CurrentUser is not null);
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = CurrentUser is not null);
         }
 
         async Task OnLoginFailedAsync()
@@ -268,7 +320,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = false);
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
+            await _dialogCoordinator.ShowMessageAsync(this,
+                Strings.DialogLoginFailedHeadline,
+                Strings.DialogLoginFailedContent
+                );
         }
 
         #endregion
