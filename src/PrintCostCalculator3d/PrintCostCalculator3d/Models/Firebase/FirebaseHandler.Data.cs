@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             }
             return result;
         }
-        public async Task<T> GetUserDataAsync<T>(string child, string userPath = "users")
+        public async Task<T> GetUserDataAsync<T>(string child = null, string userPath = "users")
         {
             T result = default;
             try
@@ -213,10 +213,13 @@ namespace PrintCostCalculator3d.Models.Firebase
                 // Don't sync user data if logged out or for anonymous logins
                 if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true) return result;
                 client ??= ConnectWithToken(Token);
-                ChildQuery t = client
+                ChildQuery t = child is not null ? client
                     .Child(userPath)
                     .Child(CurrentUser.User.Uid)
-                    .Child(child)
+                    .Child(child) 
+                    : client
+                    .Child(userPath)
+                    .Child(CurrentUser.User.Uid)
                     ;
                 string listJson = await t.OnceAsJsonAsync();
                 result = JsonConvertHelper.ToObject<T>(listJson);

@@ -139,9 +139,9 @@
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
     <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="22.2.10" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="22.2.10" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="22.2.10" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="22.2.11" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="22.2.11" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="22.2.11" />
     <PackageReference Include="System.Management" Version="7.0.2" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4-beta.1" />
   </ItemGroup>

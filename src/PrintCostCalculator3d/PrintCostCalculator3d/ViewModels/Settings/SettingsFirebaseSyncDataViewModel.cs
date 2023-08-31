@@ -11,6 +11,8 @@ using PrintCostCalculator3d.ViewModels.Firebase;
 using PrintCostCalculator3d.Views.Firebase;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using System.CodeDom;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -124,6 +126,42 @@ namespace PrintCostCalculator3d.ViewModels
                 OnPropertyChanged();
             }
         }
+
+        string username;
+        public string Username
+        {
+            get => username;
+            set
+            {
+                if (value == username)
+                    return;
+
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Username, value);
+                }
+                username = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string password;
+        public string Password
+        {
+            get => password;
+            set
+            {
+                if (value == password)
+                    return;
+
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Password, value);
+                }
+                password = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #region Constructor, LoadSettings
@@ -154,6 +192,9 @@ namespace PrintCostCalculator3d.ViewModels
 
                         ApplicationSettingsKey.TrayIcon_AlwaysShowIcon,
 
+                        ApplicationSettingsKey.Firebase_Username,
+                        ApplicationSettingsKey.Firebase_Password,
+
                     });
 
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -168,6 +209,9 @@ namespace PrintCostCalculator3d.ViewModels
                             MultipleInstances = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
                             AlwaysShowIconInTray = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
+                            
+                            Username = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            Password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
                             logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsWindowViewModel));
@@ -177,6 +221,13 @@ namespace PrintCostCalculator3d.ViewModels
                             logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     });
+                    if (!string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password))
+                    {
+                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
+                                onSuccess: OnLoginSuccessAsync,
+                                onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                        if (userInfo is null) await OnLoginFailedAsync();
+                    }
                 });
             }
             catch (Exception exc)
@@ -219,6 +270,14 @@ namespace PrintCostCalculator3d.ViewModels
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
                         if (userInfo is null) await OnLoginFailedAsync();
+                        else
+                        {
+                            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                            {
+                                Username = user;
+                                Password = password;
+                            });
+                        }
                     }
                 }
             }
@@ -290,6 +349,20 @@ namespace PrintCostCalculator3d.ViewModels
 
                             break;
                         case "local":
+                            var settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
+                            FirebaseUserData userData = await FirebaseHandler.Instance.GetUserDataAsync<FirebaseUserData>();
+                            if(userData is not null)
+                            {
+                                //var res = await _dialogCoordinator.ShowMessageAsync(this, Strings.)
+                                if (userData.Manufacturers?.Count > 0) await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync(userData.Manufacturers);
+                                if (userData.Hourlymachinerates?.Count > 0) await DatabaseHandler.Instance.SetHourlyMachineRatesWithChildrenAsync(userData.Hourlymachinerates);
+                                if (userData.Materialtypes?.Count > 0) await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(userData.Materialtypes);
+                                if (userData.Materials?.Count > 0) await DatabaseHandler.Instance.SetMaterialsWithChildrenAsync(userData.Materials);
+                                if (userData.Printers?.Count > 0) await DatabaseHandler.Instance.SetPrintersWithChildrenAsync(userData.Printers);
+                                if (userData.Files?.Count > 0) await DatabaseHandler.Instance.SetFilesWithChildrenAsync(userData.Files);
+                                if (userData.Customers?.Count > 0) await DatabaseHandler.Instance.SetCustomersWithChildrenAsync(userData.Customers);
+                                if (userData.Calculations?.Count > 0) await DatabaseHandler.Instance.SetCalculationsWithChildrenAsync(userData.Calculations);
+                            }
                             break;
                         default:
                             break;
