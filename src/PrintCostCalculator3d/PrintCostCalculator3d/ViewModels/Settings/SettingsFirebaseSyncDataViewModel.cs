@@ -1,8 +1,11 @@
-﻿using CommunityToolkit.Mvvm.Input;
+﻿using AndreasReitberger.Core.Utilities;
+using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Dispatch;
+using PrintCostCalculator3d.Models.Documentation;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
@@ -10,9 +13,8 @@ using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Firebase;
 using PrintCostCalculator3d.Views.Firebase;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using System.CodeDom;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -33,6 +35,19 @@ namespace PrintCostCalculator3d.ViewModels
                 if (value == loggedIn)
                     return;
                 loggedIn = value;
+                OnPropertyChanged();
+            }
+        }
+
+        string console = string.Empty;
+        public string Console
+        {
+            get => console;
+            set
+            {
+                if (value == console)
+                    return;
+                console = value;
                 OnPropertyChanged();
             }
         }
@@ -268,7 +283,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
                                 onSuccess: OnLoginSuccessAsync,
-                                onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                                onFail: OnLoginFailedAsync);
+                                //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
                         if (userInfo is null) await OnLoginFailedAsync();
                         else
                         {
@@ -276,6 +292,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 Username = user;
                                 Password = password;
+                                LogToConsole($"Login to the account `{user}` was successfully. Id received: {CurrentUser?.User?.Uid}");
                             });
                         }
                     }
@@ -316,6 +333,25 @@ namespace PrintCostCalculator3d.ViewModels
                 FirebaseRegisterDialogViewModel viewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    UserCredential userInfo = await FirebaseHandler.Instance.RegisterWithEmailAndPasswordAsync(
+                        email: instance.Email,
+                        displayName: instance.Name,
+                        password: SecureStringHelper.ConvertToString(instance.Password)
+                        );
+                    if(userInfo is null)
+                    {
+                        await OnLoginFailedAsync();
+                    }
+                    else
+                    {
+                        await OnLoginSuccessAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Username = instance.Email;
+                            Password = SecureStringHelper.ConvertToString(instance.Password);
+                            LogToConsole($"Register and login to the account `{instance.Email}` was successfully. Id received: {CurrentUser?.User?.Uid}");
+                        });
+                    }
 
                 }, instance =>
                 {
@@ -341,11 +377,48 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+                IsSyncing = true;
                 if (parameter is string target)
                 {
+                    LogToConsole($"Data sync started. Target is `{target}`.");
                     switch (target)
                     {
                         case "cloud":
+                            var manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateManufacturersAsync(manufacturers);
+                            LogToConsole($"Synced manufacturers. Count `{manufacturers.Count}`.");
+
+                            var hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateHourlyMachineRatesAsync(hourlyMachineRates);
+                            LogToConsole($"Synced hourly machine rates. Count `{hourlyMachineRates.Count}`.");
+
+                            var materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateMaterialTypesAsync(materialTypes);
+                            LogToConsole($"Synced material types. Count `{materialTypes.Count}`.");
+
+                            var materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateMaterialsAsync(materials);
+                            LogToConsole($"Synced materials. Count `{materials.Count}`.");
+
+                            var printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdatePrintersAsync(printers);
+                            LogToConsole($"Synced printers. Count `{printers.Count}`.");
+
+                            var files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateFilesAsync(files);
+                            LogToConsole($"Synced files. Count `{files.Count}`.");
+
+                            var customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateCustomersAsync(customers);
+                            LogToConsole($"Synced customers. Count `{customers.Count}`.");
+
+                            var calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateCalculationsAsync(calculations);
+                            LogToConsole($"Synced calculations. Count `{calculations.Count}`.");
+
+                            var calculationProfiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
+                            await FirebaseHandler.Instance.AddOrUpdateCalculationProfilesAsync(calculationProfiles);
+                            LogToConsole($"Synced calculation profiles. Count `{calculationProfiles.Count}`.");
 
                             break;
                         case "local":
@@ -367,19 +440,64 @@ namespace PrintCostCalculator3d.ViewModels
                         default:
                             break;
                     }
+                    LogToConsole($"Sync done.");
                 }
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogToConsole($"Exception while syncing data `{exc.Message}`.");
             }
+            IsSyncing = false;
         }
 
+        #endregion
+
+        #region Backup
+
+        [RelayCommand]
+        async Task BackupDatabase()
+        {
+            try
+            {
+                var path = FileManager.SaveFile("Database file|*.db", DatabaseHandler.GetDatabaseFileName(kind: DatabaseKind.Data));
+                if (!string.IsNullOrEmpty(path) )
+                { 
+                    File.Copy(DatabaseHandler.GetDatabaseFilePath(kind: DatabaseKind.Data), path, true);
+                    var info = new FileInfo(path);
+                    LogToConsole($"Database successfully saved to `{info.DirectoryName}");
+                    await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogBackupSucceededHeadline,
+                        string.Format(Strings.DialogBackupSucceededFormatContent, info.DirectoryName)
+                        );
+                }
+            }
+            catch (Exception exc)
+            {
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message)); 
+                await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogBackupFailedHeadline,
+                    string.Format(Strings.DialogBackupFailedFormatContent, Strings.Database)
+                    );
+                LogToConsole($"Database failed to be saved... Error: `{exc.Message}");
+            }
+        }
+        #endregion
+
+        #region Documentation
+
+        [RelayCommand]
+        void OpenDocumentation() => DocumentationManager.OpenDocumentation(DocumentationIdentifier.FirebaseSync);
         #endregion
 
         #endregion
 
         #region Methods
+
+        void LogToConsole(string text)
+        {
+            Console += $"{DateTime.Now}: {text}{Environment.NewLine}";
+        }
 
         async Task OnLoginSuccessAsync()
         {
@@ -393,7 +511,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                IsLoggedIn = LoggedIn = false;
+                LogToConsole($"Login failed. Please try again.");
+            });
             await _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DialogLoginFailedHeadline,
                 Strings.DialogLoginFailedContent

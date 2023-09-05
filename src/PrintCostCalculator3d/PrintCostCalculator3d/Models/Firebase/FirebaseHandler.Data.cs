@@ -5,6 +5,7 @@ using Firebase.Database;
 using Firebase.Database.Query;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -123,18 +124,36 @@ namespace PrintCostCalculator3d.Models.Firebase
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public async Task AddOrUpdateUserDataAsync<T>(T data, string child)
+        public async Task AddOrUpdateUserDataAsync<T>(T data, string child = null, bool appendData = true)
         {
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
                 if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true) return;
                 client ??= ConnectWithToken(Token);
-                await client
-                    .Child("users")
-                    .Child(CurrentUser.User.Uid)
-                    .Child(child)
-                    .PutAsync(data);
+                if(appendData && data is IList enumerable)
+                {
+                    T? currentData = await GetUserDataAsync<T>(child);
+                    if (currentData is not null && currentData is IList list)
+                    {
+                        foreach (object? element in list)
+                        {
+                            if (!enumerable.Contains(element)) 
+                                enumerable.Add(element);                        
+                        };
+                    }
+                }
+                if(child is not null)
+                    await client
+                        .Child("users")
+                        .Child(CurrentUser.User.Uid)
+                        .Child(child)
+                        .PutAsync(data);
+                else
+                    await client
+                        .Child("users")
+                        .Child(CurrentUser.User.Uid)
+                        .PutAsync(data);
             }
             catch (Exception exc)
             {
@@ -142,13 +161,25 @@ namespace PrintCostCalculator3d.Models.Firebase
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        public async Task AddOrUpdateDefaultDataAsync<T>(T data, string child)
+        public async Task AddOrUpdateDefaultDataAsync<T>(T data, string child, bool appendData = true)
         {
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
                 if (CurrentUser is null) return;
-                client ??= ConnectWithToken(Token);
+                client ??= ConnectWithToken(Token); 
+                if (appendData && data is IList enumerable)
+                {
+                    T? currentData = await GetUserDataAsync<T>(child);
+                    if (currentData is not null && currentData is IList list)
+                    {
+                        foreach (object? element in list)
+                        {
+                            if (!enumerable.Contains(element))
+                                enumerable.Add(element);
+                        };
+                    }
+                }
                 await client
                     .Child(child)
                     .PutAsync(data);

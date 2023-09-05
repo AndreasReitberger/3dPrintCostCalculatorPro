@@ -12,6 +12,9 @@ namespace PrintCostCalculator3d.Models.Firebase
         List<Calculation3d> calculations = new();
 
         [ObservableProperty]
+        List<Calculation3dProfile> calculationProfiles = new();
+
+        [ObservableProperty]
         List<File3d> files = new();
 
         [ObservableProperty]

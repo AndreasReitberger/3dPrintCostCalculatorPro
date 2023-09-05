@@ -7,7 +7,7 @@
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
-             xmlns:controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"         
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              
@@ -23,7 +23,7 @@
     <Grid>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition />
+                <RowDefinition Height="5"/>
                 <RowDefinition Height="Auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
@@ -119,6 +119,7 @@
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         Style="{StaticResource ImageWithTextButton}"
+                        Command="{Binding OpenDocumentationCommand}"
                         >
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -234,8 +235,30 @@
                             </Grid>
                         </Button>
                     </Grid>
+                    <!--                 
+                        Height="{Binding ElementName=btnSyncNow, Path=Height}"
+                        Width="{Binding ElementName=btnSyncNow, Path=Width}"
+                    -->
+                    <mah:ProgressRing 
+                        Margin="10"
+                        Visibility="{Binding IsSyncing, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}" 
+                        IsActive="True"
+                        />
                 </StackPanel>
             </StackPanel>
+
+            <TextBox
+                Grid.Row="2"
+                Text="{Binding Console}"
+                AcceptsReturn="True"
+                AcceptsTab="True"
+                IsReadOnly="True"
+                TextWrapping="Wrap" 
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Stretch"
+                Style="{StaticResource ConsoleTextBox}"
+                MinHeight="300"
+                />
         </Grid>
     </Grid>
 </UserControl>

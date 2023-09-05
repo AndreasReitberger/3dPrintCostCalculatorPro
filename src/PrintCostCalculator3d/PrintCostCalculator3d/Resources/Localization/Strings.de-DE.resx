@@ -5657,4 +5657,20 @@
     <value>Bitte beachte, dass du entweder entscheiden kannst, ob du deine lokalen Daten mit der Cloud synchronisieren möchtest (dadurch werden alle Cloud-Daten, falls vorhanden, mit deiner lokalen Konfiguration überschrieben), oder ob du deine Cloud-Daten mit deinen lokalen Einstellungen synchronisieren möchten (dadurch werden alle lokalen Einstellungen überschrieben). Wenn du dir nicht sicher bist, ziehe eine Datenbanksicherung in Betracht, bevor du mit einem der Schritte hier weitermachst.</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="Database" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>Die Sicherung wurde erfolgreich unter `{0}` erstellt.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Sicherung erfolgreich!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Passwortlänge</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

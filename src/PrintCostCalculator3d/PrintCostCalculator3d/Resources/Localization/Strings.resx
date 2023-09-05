@@ -1109,6 +1109,10 @@
     <value>Czech Republic</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="Database" xml:space="preserve">
+    <value>Database</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="DatabaseMigration" xml:space="preserve">
     <value>Database migration</value>
     <comment>v1.2.10</comment>
@@ -1255,6 +1259,14 @@
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Backup faild or cancelled</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>The backup was successfully created at `{0}`.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Backup succeeded!</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>The calculation was saved successfully.</value>
@@ -4995,6 +5007,10 @@
   <data name="Password" xml:space="preserve">
     <value>Password</value>
     <comment>AppBaseTemplate</comment>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Password length</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="PasswordRepeat" xml:space="preserve">
     <value>Repeat password</value>
