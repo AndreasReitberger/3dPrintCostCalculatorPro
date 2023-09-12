@@ -334,7 +334,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     UserCredential userInfo = await FirebaseHandler.Instance.RegisterWithEmailAndPasswordAsync(
-                        email: instance.Email,
+                        username: instance.Email,
                         displayName: instance.Name,
                         password: SecureStringHelper.ConvertToString(instance.Password)
                         );

@@ -5,7 +5,9 @@ using Firebase.Auth.Repository;
 using Firebase.Database;
 using PrintCostCalculator3d.Models.Settings;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace PrintCostCalculator3d.Models.Firebase
 {
@@ -108,7 +110,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         {
             return new(baseUri, new FirebaseOptions
             {
-                AuthTokenAsyncFactory = login
+                AuthTokenAsyncFactory = login,
             });
         }
 
@@ -127,28 +129,47 @@ namespace PrintCostCalculator3d.Models.Firebase
             return CurrentUser;
         }
 
-        public async Task<string> LoginAndGetTokenAsync(string email, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        /// <summary>
+        /// Login method for the <c>Subscribe</c> method.
+        /// </summary>
+        /// <param name="username">Username</param>
+        /// <param name="password">Corresponding password</param>
+        /// <returns>Token</returns>
+        public async Task<string> LoginSubscribeAndGetTokenAsync(string username, string password)
         {
-            UserCredential user = await LoginWithEmailAndPasswordAsync(email, password, onDataChanged);
+            // Avoid multiple logins if the session is actually still valid and the user hasn't changed
+            if (CurrentUser?.User?.Info?.Email == username && CurrentUser?.User?.Credential.IsExpired() is false)
+            {
+                return CurrentUser?.User?.Credential?.IdToken;
+            }
+            CurrentUser = await authClient?.SignInWithEmailAndPasswordAsync(username, password);
+            // Refresh the token, so that the client is updated afterwards
+            Token = await CurrentUser?.User?.GetIdTokenAsync();
+            return Token;
+        }
+
+        public async Task<string> LoginAndGetTokenAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        {
+            UserCredential user = await LoginWithEmailAndPasswordAsync(username, password, onDataChanged);
             return await user?.User?.GetIdTokenAsync();
         }
 
-        public async Task<UserCredential> LoginWithEmailAndPasswordAsync(string email, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public async Task<UserCredential> LoginWithEmailAndPasswordAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
         {
-            CurrentUser = await authClient?.SignInWithEmailAndPasswordAsync(email, password);
+            CurrentUser = await authClient?.SignInWithEmailAndPasswordAsync(username, password);
             Token = await GetUserTokenAsync(CurrentUser);
             CloudSettings = await GetAppSettingsConcurrentDictionaryAsync();
-            SubscribeUserSettings(onDataChanged);
+            SubscribeUserSettings(username: username, password: password, onDataChanged);
 
             return CurrentUser;
         }
 
-        public async Task<UserCredential> RegisterWithEmailAndPasswordAsync(string email, string password, string displayName, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public async Task<UserCredential> RegisterWithEmailAndPasswordAsync(string username, string password, string displayName, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
         {
-            CurrentUser = await authClient?.CreateUserWithEmailAndPasswordAsync(email, password, displayName);
+            CurrentUser = await authClient?.CreateUserWithEmailAndPasswordAsync(username, password, displayName);
             Token = await GetUserTokenAsync(CurrentUser);
             CloudSettings = await GetAppSettingsConcurrentDictionaryAsync();
-            SubscribeUserSettings(onDataChanged);
+            SubscribeUserSettings(username: username, password: password, onDataChanged);
 
             return CurrentUser;
         }

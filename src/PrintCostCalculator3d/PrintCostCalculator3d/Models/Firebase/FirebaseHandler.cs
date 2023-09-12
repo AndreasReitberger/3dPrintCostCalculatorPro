@@ -1,6 +1,7 @@
 ﻿using Firebase.Database;
 using Firebase.Database.Query;
 using Newtonsoft.Json.Linq;
+using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System.Threading.Tasks;
 
@@ -62,67 +63,93 @@ namespace PrintCostCalculator3d.Models.Firebase
         #region Methods
 
         #region Subscription
-        public void Subscribe<T>(Action<Tuple<string, T>> action, string child = "settings")
+        public void Subscribe<T>(Action<Tuple<string, T>> action, string username, string password, string child = "settings")
         {
-            // Don't sync user data for anonymous logins
-            if (CurrentUser?.User?.IsAnonymous == true) return;
-            client = ConnectWithToken(Token);
-            IDisposable observable = client
-                .Child("users")
-                .Child(CurrentUser.User.Uid)
-                .Child(child)
-                .AsObservable<T>()
-                .Subscribe(data =>
-                {
-                    action?.Invoke(new Tuple<string, T>(data.Key, data.Object));
-                });
+            try
+            {
+                // Don't sync user data for anonymous logins
+                if (CurrentUser?.User?.IsAnonymous == true) return;
+                if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) return;
+                // Auth must be a function, otherwise the expired token cannot be refreshed.
+                client = ConnectWithLogin(() => LoginSubscribeAndGetTokenAsync(username, password));
+                IDisposable observable = client
+                    .Child("users")
+                    .Child(CurrentUser.User.Uid)
+                    .Child(child)
+                    .AsObservable<T>()
+                    .Subscribe(data =>
+                    {
+                        action?.Invoke(new Tuple<string, T>(data.Key, data.Object));
+                    });
+            }
+            catch (Exception exc)
+            {
+                // Log error
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
 
         public void Unsubscribe<T>(string child = "settings")
         {
-            if (client is null || CurrentUser is null) return;
-            IDisposable observable = client
-                .Child("users")
-                .Child(CurrentUser.User.Uid)
-                .Child(child)
-                .AsObservable<T>()
-                .Subscribe();
+            try
+            {
+                if (client is null || CurrentUser is null) return;
+                IDisposable observable = client
+                    .Child("users")
+                    .Child(CurrentUser.User.Uid)
+                    .Child(child)
+                    .AsObservable<T>()
+                    .Subscribe();
+            }
+            catch(Exception exc)
+            {
+                // Log error
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
 
-        public void SubscribeUserSettings(Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public void SubscribeUserSettings(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
         {
-            Subscribe<object>(async (p) =>
+            try
             {
-                if (p.Item2 is JObject json)
+                Subscribe<object>(async (p) =>
                 {
-                    bool fire = false;
-                    Tuple<object, Type> data = JsonConvertHelper.ToObject<Tuple<object, Type>>(json.ToString());
-                    if (CloudSettings.TryGetValue(p.Item1, out Tuple<object, Type> value))
+                    if (p.Item2 is JObject json)
                     {
-                        if (!value.Equals(data))
+                        bool fire = false;
+                        Tuple<object, Type> data = JsonConvertHelper.ToObject<Tuple<object, Type>>(json.ToString());
+                        if (CloudSettings.TryGetValue(p.Item1, out Tuple<object, Type> value))
                         {
-                            CloudSettings?.TryUpdate(p.Item1, data, value);
+                            if (!value.Equals(data))
+                            {
+                                CloudSettings?.TryUpdate(p.Item1, data, value);
+                                fire = true;
+                            }
+                        }
+                        else
+                        {
+                            CloudSettings?.TryAdd(p.Item1, data);
                             fire = true;
                         }
-                    }
-                    else
-                    {
-                        CloudSettings?.TryAdd(p.Item1, data);
-                        fire = true;
-                    }
-                    if (fire)
-                    {
-                        // Pass back the changed data package to the caller
-                        await onDataChanged?.Invoke(new(p.Item1, data));
-                        OnUserDataChangedEvent(new()
+                        if (fire)
                         {
-                            User = CurrentUser,
-                            SettingsKey = p.Item1,
-                            ChangedSetting = data,
-                        });
+                            // Pass back the changed data package to the caller
+                            await onDataChanged?.Invoke(new(p.Item1, data));
+                            OnUserDataChangedEvent(new()
+                            {
+                                User = CurrentUser,
+                                SettingsKey = p.Item1,
+                                ChangedSetting = data,
+                            });
+                        }
                     }
-                }
-            });
+                }, username: username, password: password);
+            }
+            catch (Exception exc)
+            {
+                // Log error
+                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
         }
         #endregion
 
