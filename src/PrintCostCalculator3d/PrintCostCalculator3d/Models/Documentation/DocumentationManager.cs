@@ -26,6 +26,8 @@ namespace PrintCostCalculator3d.Models.Documentation
             new DocumentationInfo(DocumentationIdentifier.SlicerDialog, @"slicer/slicer-integrieren/"),
             new DocumentationInfo(DocumentationIdentifier.GcodeParser, @"parser/gcode-parser/"),
 
+            new DocumentationInfo(DocumentationIdentifier.FirebaseSync, @"einstellungen/migration-der-daten-fuer-version-3-0/"),
+
         };
 
         // Get localized documentation url (if available), else return the english page

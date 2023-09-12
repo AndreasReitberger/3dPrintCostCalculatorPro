@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
@@ -8,10 +9,13 @@ using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
+using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
+using PrintCostCalculator3d.ViewModels.Dashboard;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -40,10 +44,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region Variables
         IDialogCoordinator _dialogCoordinator;
         readonly Logger Logger = Logger.Instance;
-        //static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        //static readonly NVOptimusEnabler nvEnabler = new();
-        //FirebaseHandler FirebaseHandler;
-        //SharedLicenseManager LicenseManager;
         #endregion
 
         #region Fields
@@ -1035,6 +1035,87 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
                 {
+                    Func<Task> onSuccess = async () =>
+                    {
+                        //var settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
+                        //await SettingsApp.LoadSettingsAsync(dictionary: settings);
+                        // Fire an empty event to update the theme changes
+                        Instance_UserDataChanged(null, new UserDataChangedEventArgs());
+                        await OnLoadDataFromFirebaseAsync();
+
+                        List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                        if (materialTypes?.Count == 0)
+                        {
+                            ObservableCollection<Material3dType> presetMaterialTypes = AppData.DefaultMaterialTypes.Count > 0 ?
+                                AppData.DefaultMaterialTypes :
+                                await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
+                            if (presetMaterialTypes?.Count == 0)
+                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes.ToList());
+                            else
+                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(presetMaterialTypes?.ToList());
+
+                            AppData.MaterialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                        }
+
+                        List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
+                        if (manufacturers?.Count == 0)
+                        {
+                            ObservableCollection<Manufacturer> presetManufacturers = AppData.DefaultManufacturers.Count > 0 ?
+                                AppData.DefaultManufacturers :
+                                await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
+                            await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync(presetManufacturers?.ToList());
+                            AppData.Manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
+                        }
+                    };
+                    Func<Task> onFail = async () =>
+                    {
+                        if (AppData.MaterialTypes?.Count == 0)
+                        {
+                            AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
+                        }
+                    };
+                    string user = string.Empty, password = string.Empty;
+
+                    // Get saved account data
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
+                    {
+                        ApplicationSettingsKey.Firebase_Username,
+                        ApplicationSettingsKey.Firebase_Password,
+
+                    });
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        try
+                        {
+                            IsLoading = true;
+
+                            // General
+                            user = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+
+                            IsLoading = false;
+                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
+                        }
+                        catch (Exception exc)
+                        {
+                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        }
+                    });
+                    
+                    if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
+                    {
+                        await LoginFirebaseWithCredentialsAsync(user, password,
+                            onSuccess: onSuccess,
+                            // If the login fails, try anonymous login
+                            onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess, onFail: onFail));
+                    }
+                    else
+                    {
+                        await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess, onFail: onFail);
+                        //await LoadDataFromFirebase();
+                        // If no account infos are available, login as anonymous
+                        //await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess);
+                    }
                     await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
 
                     /*
@@ -1043,6 +1124,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabaseHandler.Instance.ClearTableAsync(types);
                     */
 
+                    /*
                     List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     List<Material3dType> newMaterialTypes = await DatabasePresetsHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     newMaterialTypes = newMaterialTypes?.Where(type =>
@@ -1053,6 +1135,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(newMaterialTypes);
                         logger.Info(Strings.EventUpdatedMaterialTypesFromFirebase);
                     }
+                    */
                 }
             }
             catch (Exception exc)

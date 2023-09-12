@@ -7,21 +7,24 @@ namespace PrintCostCalculator3d.Models
         #region Variable
         public static string AuthKey()
         {
-#if NET6_0_OR_GREATER
             var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
             return lic.FirebaseSecret;
-#else
-            return "";
-#endif
+        }
+        public static string AuthDomain()
+        {
+            var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
+            return lic.FirebaseAuthDomain;
+        }
+
+        public static string ApiKey()
+        {
+            var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
+            return lic.FirebaseApiKey;
         }
         public static string BaseUri()
         {
-#if NET6_0_OR_GREATER
             var lic = SecretAppSettingReader.ReadSection<SecretAppSetting>(GlobalStaticConfiguration.App_Secret);
             return lic.FirebaseUri;
-#else
-            return "";
-#endif
         }
         #endregion
     }

@@ -5,6 +5,7 @@ using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using SQLite;
@@ -149,38 +150,38 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task InitTablesAsync()
         {
-            await DatabaseAsync?.CreateTableAsync<Manufacturer>();
+            await DatabaseAsync.CreateTableAsync<Manufacturer>();
 
-            await DatabaseAsync?.CreateTableAsync<Printer3d>();
-            await DatabaseAsync?.CreateTableAsync<Printer3dAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Printer3dSlicerConfig>();
-            await DatabaseAsync?.CreateTableAsync<Maintenance3d>();
-            await DatabaseAsync?.CreateTableAsync<Sparepart>();
-            await DatabaseAsync?.CreateTableAsync<HourlyMachineRate>();
+            await DatabaseAsync.CreateTableAsync<Printer3d>();
+            await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
+            await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
+            await DatabaseAsync.CreateTableAsync<Maintenance3d>();
+            await DatabaseAsync.CreateTableAsync<Sparepart>();
+            await DatabaseAsync.CreateTableAsync<HourlyMachineRate>();
 
-            await DatabaseAsync?.CreateTableAsync<Material3dColor>();
-            await DatabaseAsync?.CreateTableAsync<Material3dType>();
-            await DatabaseAsync?.CreateTableAsync<Material3dAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Material3dProcedureAttribute>();
-            await DatabaseAsync?.CreateTableAsync<Material3d>();
+            await DatabaseAsync.CreateTableAsync<Material3dColor>();
+            await DatabaseAsync.CreateTableAsync<Material3dType>();
+            await DatabaseAsync.CreateTableAsync<Material3dAttribute>();
+            await DatabaseAsync.CreateTableAsync<Material3dProcedureAttribute>();
+            await DatabaseAsync.CreateTableAsync<Material3d>();
         }
 
         public async Task SyncWithFirebaseAsync()
         {
             try
             {
-                FirebaseHandler.Instance = new();
+                FirebaseHandler.Instance ??= new();
                 ObservableCollection<Manufacturer> manufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
-                await SetManufacturersWithChildrenAsync(manufacturers?.ToList());
+                await SetManufacturersWithChildrenAsync(manufacturers.ToList());
 
                 ObservableCollection<Material3dType> materialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
-                await SetMaterialTypesWithChildrenAsync(materialTypes?.ToList());
+                await SetMaterialTypesWithChildrenAsync(materialTypes.ToList());
 
                 ObservableCollection<Material3d> materials = await FirebaseHandler.Instance.GetDefaultMaterialsAsync();
-                await SetMaterialsWithChildrenAsync(materials?.ToList());
+                await SetMaterialsWithChildrenAsync(materials.ToList());
 
                 ObservableCollection<Printer3d> printers = await FirebaseHandler.Instance.GetDefaultPrintersAsync();
-                await SetPrintersWithChildrenAsync(printers?.ToList());
+                await SetPrintersWithChildrenAsync(printers.ToList());
             }
             catch (Exception exc)
             {

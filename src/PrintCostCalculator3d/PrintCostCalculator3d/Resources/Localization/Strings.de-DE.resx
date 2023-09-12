@@ -5617,4 +5617,60 @@
     <value>Stücke</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Anmelden</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Abmelden</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase Daten</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Bitte melde dich mit einem Konto an...</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>In diesem Bereich kannst du deine aktuellen Einstellungen mit einem Firebase-Konto synchronisieren. Dazu, melde dich an oder registriere einen neuen Account. Dies ist eine Vorbereitung für unseren neu erscheinenden, Multi-Plattform-Rechner (Version 3.0) welcher die Synchronisierung über eine Cloud ermöglicht. Für weitere Informationen, schau dir bitte unsere unten verlinkte Dokumentation an.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registrieren</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>Die Anmeldung mit den angegebenen Zugangsdaten schlug fehl. Bitte versuche es nochmals!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Anmeldung fehlgeschlagen</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Bitte beachte, dass du entweder entscheiden kannst, ob du deine lokalen Daten mit der Cloud synchronisieren möchtest (dadurch werden alle Cloud-Daten, falls vorhanden, mit deiner lokalen Konfiguration überschrieben), oder ob du deine Cloud-Daten mit deinen lokalen Einstellungen synchronisieren möchten (dadurch werden alle lokalen Einstellungen überschrieben). Wenn du dir nicht sicher bist, ziehe eine Datenbanksicherung in Betracht, bevor du mit einem der Schritte hier weitermachst.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>Die Sicherung wurde erfolgreich unter `{0}` erstellt.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Sicherung erfolgreich!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Passwortlänge</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>
