@@ -953,7 +953,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     PdfGridRow pdfGridRow = pdfGridFiles.Rows.Add();
                     pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
                     pdfGridRow.Height = 20;
-
+                    // If a weight is specified, use it to calculate the volume out of it.
+                    if(item?.Volume <= 0 && item?.Weight?.Weight > 0)
+                    {
+                        item.Volume = (item?.Weight?.WeightInGramm / (calculation?.Material?.Density ?? 1)) ?? 0; 
+                    }
                     pdfGridRow.Cells[0].Value = item.Name;
                     pdfGridRow.Cells[1].Value = string.Format("{0:N2} cm³", item.Volume);
                     pdfGridRow.Cells[2].Value = TimeSpan.FromHours(item.PrintTime).ToString();
@@ -1674,7 +1678,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             PdfGridRow pdfGridRow = pdfGridFiles.Rows.Add();
                             pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
                             pdfGridRow.Height = 20;
-
+                            // If a weight is specified, use it to calculate the volume out of it.
+                            if (item?.Volume <= 0 && item?.Weight?.Weight > 0)
+                            {
+                                item.Volume = (item?.Weight?.WeightInGramm / (calculation?.Material?.Density ?? 1)) ?? 0;
+                            }
                             pdfGridRow.Cells[0].Value = item.Name;
                             pdfGridRow.Cells[1].Value = string.Format("{0:N2} cm³", item.Volume);
                             pdfGridRow.Cells[2].Value = TimeSpan.FromHours(item.PrintTime).ToString();
