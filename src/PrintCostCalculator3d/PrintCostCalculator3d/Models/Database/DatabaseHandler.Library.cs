@@ -502,6 +502,13 @@ namespace PrintCostCalculator3d.Models.Database
                 calculations[i].Material =
                     calculations[i].Materials.FirstOrDefault(item => item.Id == calculations[i].Material?.Id) ??
                     calculations[i].Materials.FirstOrDefault();
+                /**/
+                for (int j = 0; j < calculation.Files?.Count; j++)
+                {
+                    File3d file = calculation.Files[j];
+                    calculation.Files[j] = await GetFileWithChildrenAsync(file.Id);
+                }
+                
 
                 //if(calculations[i].IsCalculated == false)
                 calculations[i]?.CalculateCosts();
@@ -905,9 +912,47 @@ namespace PrintCostCalculator3d.Models.Database
                 await DatabaseAsync.InsertAllWithChildrenAsync(files);
         }
 
-        public async Task<int> DeleteFileAsync(File3d workstep)
+        public async Task<int> DeleteFileAsync(File3d file)
         {
-            return await DatabaseAsync.DeleteAsync<File3d>(workstep?.Id);
+            return await DatabaseAsync.DeleteAsync<File3d>(file?.Id);
+        }
+
+        #endregion
+
+        #region ModelWeights
+        public async Task<List<ModelWeight>> GetModalWeightAsync()
+        {
+            var weights = await DatabaseAsync
+                .GetAllWithChildrenAsync<ModelWeight>(recursive: true)
+                ;
+            return weights;
+        }
+
+        public async Task<ModelWeight> GetModelWeightAsync(Guid id)
+        {
+            return await DatabaseAsync
+                .GetWithChildrenAsync<ModelWeight>(id, recursive: true)
+                ;
+        }
+
+        public async Task SetModalWeightAsync(ModelWeight weight)
+        {
+            await DatabaseAsync
+                .InsertOrReplaceWithChildrenAsync(weight, recursive: true)
+                ;
+        }
+
+        public async Task SetModelWeightsAsync(List<ModelWeight> weight, bool replaceExisting = true)
+        {
+            if (replaceExisting)
+                await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(weight);
+            else
+                await DatabaseAsync.InsertAllWithChildrenAsync(weight);
+        }
+
+        public async Task<int> DeleteModelWeightAsync(ModelWeight weight)
+        {
+            return await DatabaseAsync.DeleteAsync<ModelWeight>(weight?.Id);
         }
 
         #endregion
