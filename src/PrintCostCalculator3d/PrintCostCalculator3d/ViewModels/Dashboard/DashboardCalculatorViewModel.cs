@@ -2392,6 +2392,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             if (e != null)
             {
                 Calculation = e.NewCalculation;
+                /*
+                Task.Run(async() =>
+                {
+                    // Update the files from the database on Calculation change
+                    for (int j = 0; j < Calculation.Files?.Count; j++)
+                    {
+                        File3d file = await DatabaseHandler.Instance.GetFileWithChildrenAsync(Calculation.Files[j].Id);
+                        DispatchManager.UpdateUIThreadSave(() => Calculation.Files[j] = file);
+                    }
+                });
+                */
             }
         }
 
@@ -4484,6 +4495,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 Weight = instance.Weight,
                                 Unit = instance.Unit
                             };
+                            // Needs to be saved first
+                            await DatabaseHandler.Instance.SetModalWeightAsync(weight);
                         }
 
                         file.Name = instance.Name;
@@ -4492,6 +4505,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         file.Volume = volume;
                         file.Weight = weight;
                         file.Quantity = instance.Quantity;
+                        // Save changes back to the database
+                        await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
+                        await DatabaseHandler.Instance.SetCalculationWithChildrenAsync(Calculation);
                     }, instance =>
                     {
                         _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -4921,9 +4937,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             Weight = instance.Weight,
                             Unit = instance.Unit
                         };
+                        await DatabaseHandler.Instance.SetModalWeightAsync(weight);
                     }
-
-                    Files.Add(new File3d()
+                    var file = new File3d()
                     {
                         Name = instance.Name,
                         FileName = instance.Name,
@@ -4931,11 +4947,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Volume = volume,
                         Weight = weight,
                         Quantity = instance.Quantity,
-                    });
+                    };
+                    Files.Add(file);
                     if (Files.Count > 0)
                     {
-                        logger.Info(string.Format(Strings.EventAddedItemFormated, Files[Files.Count - 1].Name));
+                        logger.Info(string.Format(Strings.EventAddedItemFormated, Files[^1]?.Name));
                     }
+                    await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
