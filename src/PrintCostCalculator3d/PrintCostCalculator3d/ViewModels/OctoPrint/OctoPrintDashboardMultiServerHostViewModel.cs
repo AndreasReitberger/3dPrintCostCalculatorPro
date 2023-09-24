@@ -210,7 +210,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -273,7 +273,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion
@@ -401,7 +401,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 

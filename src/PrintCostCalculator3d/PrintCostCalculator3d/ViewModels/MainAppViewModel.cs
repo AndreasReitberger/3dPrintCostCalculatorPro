@@ -565,7 +565,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -599,7 +599,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -678,14 +678,9 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        /*
-                        LicenseManager.Licenses = DatabaseHandler.Instance
-                            .GetSettingsObject(ApplicationSettingsKey.Licenses, new ObservableCollection<LicenseInfo>());
-                        */
                         LicenseManager.LoadFromDatabase();
                     }
                 }
-
                 await CheckLicenseAsync();
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
@@ -694,7 +689,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -717,10 +712,10 @@ namespace PrintCostCalculator3d.ViewModels
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
             RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
-            if (RepetierServerServers.Count > 0)
+            if (RepetierServerServers?.Count > 0)
             {
-                RepetierClient repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
-                RepetierClient.Instance = repetier ?? RepetierServerServers[0];
+                RepetierClient? repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
+                RepetierClient.Instance = repetier ?? RepetierServerServers.FirstOrDefault();
             }
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
@@ -760,7 +755,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -1535,7 +1530,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -1550,7 +1545,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -1664,7 +1659,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception exc)
                 {
-                    logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 }
             }, async instance =>
             {

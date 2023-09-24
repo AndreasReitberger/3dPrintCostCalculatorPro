@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Utilities
         public static void Start(ref Stopwatch stopwatch, string methodName, ILog logger)
         {
             stopwatch?.Start();
-            string msg = $"Performance: Start => {methodName}: {DateTime.Now}";
+            string msg = $"Performance: Start => {methodName}: {DateTime.Now})";
             DispatchManager.UpdateUIThreadSave(() => { 
                 logger?.Info(msg);
                 Debug.WriteLine(msg);
@@ -20,7 +20,7 @@ namespace PrintCostCalculator3d.Utilities
         public static void Stop(ref Stopwatch stopwatch, string methodName, ILog logger)
         {
             stopwatch?.Start();
-            string msg = $"Performance: Done => {methodName}: {DateTime.Now} (Duration: {stopwatch?.Elapsed}";
+            string msg = $"Performance: Done => {methodName}: {DateTime.Now} (Duration: {stopwatch?.Elapsed})";
             DispatchManager.UpdateUIThreadSave(() =>
             {
                 logger?.Info(msg);

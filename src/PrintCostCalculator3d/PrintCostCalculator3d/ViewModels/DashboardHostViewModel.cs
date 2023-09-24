@@ -1488,7 +1488,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -1521,7 +1521,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -1942,6 +1942,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(LoadDatabaseSettingsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 IsBusy = true;
                 List<Task> tasks = new()
                 {
@@ -2071,6 +2076,10 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                     });
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2089,9 +2098,13 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 IsBusy = true;
-
                 if (IsLoadingCalculations)
                     return;
+#if PERFORMANCECHECK
+                string name = nameof(LoadCalculationsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     IsLoadingCalculations = true;
@@ -2107,6 +2120,10 @@ namespace PrintCostCalculator3d.ViewModels
                     });
                     IsLoadingCalculations = false;
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2142,11 +2159,15 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(ReadStlGcodeFileAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 System.Windows.Forms.OpenFileDialog openFileDialog = new()
                 {
                     Filter = StaticStrings.FilterGCodeSTLCalculationFile,
                 };
-
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
                     string filename = openFileDialog.FileName;
@@ -2160,6 +2181,11 @@ namespace PrintCostCalculator3d.ViewModels
                         logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, filename));
                     }
                 }
+
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2173,6 +2199,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(OnDropStlFileAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 if (p is DragEventArgs args)
                 {
                     IsDragging = false;
@@ -2202,6 +2233,10 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     args.Handled = true;
                 }
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2226,7 +2261,6 @@ namespace PrintCostCalculator3d.ViewModels
                         args.Handled = true;
                         args.Effects = DragDropEffects.Move;
                     }
-
                 }
             }
             catch (Exception exc)
@@ -2275,6 +2309,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(ParseMultipleGcodesAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 if (PrinterConfig == null)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
@@ -2309,12 +2348,15 @@ namespace PrintCostCalculator3d.ViewModels
                         await ParseGcodeFiles(filesList, overallProg);
                     }
                 }
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-
         }
 
         public ICommand CancelGcodeAnalyseCommand => new RelayCommand((p) => CancelGcodeAnalyseAction());
@@ -2322,10 +2364,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (cts != null)
-                {
-                    cts.Cancel();
-                }
+                cts?.Cancel();             
             }
             catch (Exception exc)
             {
@@ -2394,13 +2433,17 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(AddTabAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 _tabId++;
-
                 CustomDialog _dialog = new() { Title = Strings.NewTab };
                 DashboardSelectTabContentDialogViewModel viewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.TabContent.ToString());
+                    DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.TabContent.ToString());
                     if (item == null)
                     {
                         UserControl view = null;
@@ -2464,10 +2507,14 @@ namespace PrintCostCalculator3d.ViewModels
                     DataContext = viewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -2481,7 +2528,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -2493,6 +2540,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(SendGCodeFilesAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 List<Gcode> failedGcodes = new();
                 ObservableCollection<_File> gcodes = new(
                     SelectedGcodeFiles
@@ -2508,7 +2560,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 switch (printServer)
                 {
                     case "OctoPrint":
@@ -2567,7 +2618,6 @@ namespace PrintCostCalculator3d.ViewModels
                         logger.Error(string.Format(Strings.EventUnknownPrintServerFormated, printServer));
                         break;
                 }
-
                 if (failedGcodes.Count == 0)
                 {
                     logger.Info(string.Format(Strings.EventGcodeSentToRepetierServerPro, Gcode.FilePath, RepetierServerPro.ToString()));
@@ -2588,7 +2638,10 @@ namespace PrintCostCalculator3d.ViewModels
                         string.Format(Strings.DialogGcodeFileSentFailedFormatedContent, sb.ToString())
                         , MessageDialogStyle.Affirmative);
                 }
-
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2602,6 +2655,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(LoadGcodeAnalysisFromOctoPrintAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 CustomDialog _dialog = new() { Title = Strings.SelectGcodeFiles };
                 OctoPrintSelectGcodeFromServerDialogViewModel newViewModel = new(async instance =>
                 {
@@ -2639,12 +2697,15 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new OctoPrintSelectGcodeFromServerDialogView()
                 {
                     DataContext = newViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2661,7 +2722,17 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                return new(StlFilePath);
+#if PERFORMANCECHECK
+                string name = nameof(CreateStlModel);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
+                Stl stl = new(StlFilePath);
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
+                return stl;
             }
             catch (Exception exc)
             {
@@ -3762,6 +3833,12 @@ namespace PrintCostCalculator3d.ViewModels
         #region GcodeParser
         async Task ParseGcodeFiles(List<List<string>> filesList, IProgress<int> overallProg)
         {
+
+#if PERFORMANCECHECK
+            string name = nameof(ParseGcodeFiles);
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             //await GcodeChannelWorker.ProcessGcodesAsync(filesList, overallProg);
             int bufferSize = 100;
             Channel<Gcode> channel = Channel.CreateBounded<Gcode>(bufferSize);
@@ -3843,12 +3920,15 @@ namespace PrintCostCalculator3d.ViewModels
                 logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             IsWorking = false;
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
         async Task ListenToGcodeChannel(ChannelReader<Gcode> reader)
         {
             //because async methods use a state machine to handle awaits
             //it is safe to await in an infinte loop. Thank you C# compiler gods!
-
             while (await reader.WaitToReadAsync())//if this returns false the channel is completed
             {
                 //as a note, if there are multiple readers but only one message, only one reader
@@ -3868,6 +3948,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string methodName = nameof(ReadFileInformation);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, methodName, logger);
+#endif
                 string ext = Path.GetExtension(filePath).ToLower();
                 string name = Path.GetFileName(filePath);
                 switch (ext)
@@ -3937,6 +4022,11 @@ namespace PrintCostCalculator3d.ViewModels
                         //break;
                 }
                 return true;
+
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, methodName, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -3981,12 +4071,17 @@ namespace PrintCostCalculator3d.ViewModels
         bool IsTabAvailable(DashboardTabContentType tab)
         {
             string header = GetLocalizedTabName(tab);
-            DragablzTabItem exists = TabItems.FirstOrDefault(availableTab => availableTab.Header == header);
+            DragablzTabItem? exists = TabItems?.FirstOrDefault(availableTab => availableTab.Header == header);
             return exists != null;
         }
 
         void RefreshTabs()
         {
+#if PERFORMANCECHECK
+            string name = $"{nameof(DashboardHostViewModel)}.{nameof(RefreshTabs)}";
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             foreach (DragablzTabItem tab in TabItems)
             {
                 switch (tab.View)
@@ -4008,6 +4103,10 @@ namespace PrintCostCalculator3d.ViewModels
                         break;
                 }
             }
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
         #endregion
 
@@ -4058,7 +4157,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion
@@ -4066,6 +4165,11 @@ namespace PrintCostCalculator3d.ViewModels
         #region LifeCycle
         public async Task OnViewVisibleAsync()
         {
+#if PERFORMANCECHECK
+            string name = $"{nameof(DashboardHostViewModel)}.{nameof(OnViewVisibleAsync)}";
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             await Task.Run(async () =>
             {
                 await LoadDatabaseSettingsAction();
@@ -4078,24 +4182,11 @@ namespace PrintCostCalculator3d.ViewModels
                     InitOctoPrint();
                 });
             });
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
-        /*
-        public void OnViewVisibleAsync()
-        {
-            try
-            {
-                OnPropertyChanged(nameof(IsLicenseValid));
-                InitRepetierServerPro();
-                InitOctoPrint();
-
-                LoadDefaults();
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
-            }
-        }
-        */
 
         public void OnViewHide()
         {

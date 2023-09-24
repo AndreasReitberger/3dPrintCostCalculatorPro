@@ -866,7 +866,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             if (viewGcode2d != null)
             {

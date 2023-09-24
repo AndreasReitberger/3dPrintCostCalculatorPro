@@ -8,6 +8,7 @@ using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.WooCommerce;
 using PrintCostCalculator3d.Resources.Localization;
+using PrintCostCalculator3d.Utilities;
 using RestSharp;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -196,7 +197,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return string.Empty;
             }
         }
@@ -231,7 +232,7 @@ namespace PrintCostCalculator3d.Models.Settings
                         /*
                         try
                         {
-                            //logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                            //LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                             xml = Decrypt(cipherWithSaltAndIv, SecureStringHelper.ConvertToString(pasword));
                             DeserializeFromByteArray(xml);
                             Save();
@@ -252,7 +253,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (CryptographicException exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
@@ -284,7 +285,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
@@ -321,7 +322,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -336,15 +337,17 @@ namespace PrintCostCalculator3d.Models.Settings
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
                 var t = encryptor.Decrypt(encrpytedJsonString, SecureStringHelper.ConvertToString(_masterPassword));
 #else
-                string JsonString = JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList()));
+                string JsonString = JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList() ?? new List<LicenseInfo>()));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, JsonString);
 #endif
-                logger.InfoFormat(Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
-                LicensesChanged = false;
+                DispatchManager.UpdateUIThreadSave(() => { 
+                    logger.InfoFormat(Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
+                    LicensesChanged = false;
+                });
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -394,11 +397,11 @@ namespace PrintCostCalculator3d.Models.Settings
                     try
                     {
 #if DEBUG
-                        logger.InfoFormat(
+                        LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
                             $"Started to add new license to the applicaiton."
-                            );
+                            ));
 #endif
                         LicenseInfo? lic = Licenses?.FirstOrDefault(l => l?.ID == license?.ID);
                         if (lic != null)
@@ -412,32 +415,32 @@ namespace PrintCostCalculator3d.Models.Settings
                         //}
                         SaveToDatabase();
 #if DEBUG
-                        logger.InfoFormat(
+                        LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
                             $"License added successfully to the application."
-                            );
+                            ));
 #else
-                        logger.InfoFormat(Strings.EventLicenseAddFormated, license.ToString());
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventLicenseAddFormated, license.ToString());
 #endif
                     }
                     catch (Exception exc)
                     {
 #if DEBUG
-                        logger.InfoFormat(
+                        LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
                             $"Exception while saving license: {exc.Message}"
-                            );
+                            ));
 #else
-                        logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
 #endif
                     }
                 });
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -454,7 +457,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -767,7 +770,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"Failed to verify license from Envato."
                     );
 #else
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
 #endif
                 return new(false, exc.Message);
             }
@@ -908,7 +911,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return new(false, exc.Message);
             }
 
@@ -1317,7 +1320,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return false;
             }
         }
