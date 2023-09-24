@@ -1,6 +1,7 @@
 ﻿global using System;
 global using System.Diagnostics;
 global using PrintCostCalculator3d.Utilities;
+global using PrintCostCalculator3d.Models.Dispatch;
 global using AndreasReitberger.Print3d;
 global using AndreasReitberger.Print3d.Enums;
 global using AndreasReitberger.Print3d.SQLite;

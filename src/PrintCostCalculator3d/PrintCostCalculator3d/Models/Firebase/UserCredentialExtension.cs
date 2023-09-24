@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -50,7 +50,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }

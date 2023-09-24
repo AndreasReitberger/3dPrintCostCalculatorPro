@@ -144,7 +144,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion

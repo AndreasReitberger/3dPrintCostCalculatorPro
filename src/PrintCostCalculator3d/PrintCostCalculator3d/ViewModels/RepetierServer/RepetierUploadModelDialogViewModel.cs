@@ -3,6 +3,7 @@ using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
+using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Utilities;
 using System.Collections;
@@ -210,7 +211,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion
@@ -258,7 +259,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -291,14 +292,14 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         catch (Exception exc)
                         {
-                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     }
                 }
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
 
         }
@@ -332,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 }
                                 catch (Exception exc)
                                 {
-                                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                                 }
 
                             }
@@ -342,7 +343,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -364,7 +365,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -396,13 +397,13 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     catch (Exception exc)
                     {
-                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -445,7 +446,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             IsUploading = false;
         }
@@ -455,7 +456,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsBusy = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
                 Printers = await Server.GetPrintersAsync();
                 if (Printers != null && Printers.Count > 0)
                 {
@@ -478,9 +479,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsBusy = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
         }
 
         public ICommand SaveCommand { get; }

@@ -13,7 +13,6 @@ using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dashboard;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
@@ -22,7 +21,6 @@ using PrintCostCalculator3d.Views.Printing3d;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -645,8 +643,10 @@ namespace PrintCostCalculator3d.ViewModels
                 InitializePrintServers();
 
                 // Init LicenseManager
-                LicenseManager = SharedLicenseManager.Instance;
-                LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => { 
+                    LicenseManager = SharedLicenseManager.Instance;
+                    LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+                });
                 if (!LicenseManager.IsLoaded)
                 {
                     string licenseFilePath = LicenseManager.GetLicensesFilePath();
@@ -841,7 +841,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                IsCheckingLicenseInfo = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true );
                 bool isEnvato = false;
                 LicenseInfo license = await GetLicenseInfoStateAsync();
                 isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(license.License));
@@ -872,7 +872,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     {
                                         license.IsLicenseActive = true;
                                         license.LastLicenseCheck = DateTime.Now;
-                                        LicenseManager.SaveToDatabase();
+                                        await DispatchManager.UpdateUIThreadSaveAsync(() => LicenseManager.SaveToDatabase());
                                     }
                                     else if (license.LastLicenseCheck < DateTime.Now.AddDays(-2))
                                     {
@@ -895,24 +895,26 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         catch (Exception exc)
                         {
-                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     }
                     else
                     {
                         license.LastLicenseCheck = DateTime.Now;
-                        LicenseManager.SaveToDatabase();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => LicenseManager.SaveToDatabase());
                     }
-                    LicenseManager.LicensesIsValid = license.IsLicenseActive;
-                    LicenseManager.SaveToDatabase();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        LicenseManager.LicensesIsValid = license.IsLicenseActive;
+                        LicenseManager.SaveToDatabase();
+                    });
                 }
                 // Input new license
                 else
                 {
-                    IsCheckingLicenseInfo = false;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
                     if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
                     {
-                        //await DispatchManager.UpdateUIThreadSaveAsync(async () => await EnterLicenseAction());
                         await EnterLicenseAction();
                     }
                 }
@@ -925,9 +927,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsCheckingLicenseInfo = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
         }
         async Task<LicenseInfo> GetLicenseInfoStateAsync()
         {
@@ -946,11 +948,9 @@ namespace PrintCostCalculator3d.ViewModels
                 // If a license was found
                 if (LicenseManager.Licenses.Count > 0)
                 {
-                    IsCheckingLicenseInfo = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true );
                     // Get license
                     info = LicenseManager.Licenses.FirstOrDefault();
-                    //bool isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(info.License));
-
                     info.IsLicenseActive = await LicenseManager.IsLicenseValidAsync(info);
                     info.LastLicenseCheck = DateTime.Now;
                     return info;
@@ -974,9 +974,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsCheckingLicenseInfo = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
             return info;
         }
         
@@ -1110,7 +1110,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         catch (Exception exc)
                         {
-                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     });
                     
@@ -1129,25 +1129,6 @@ namespace PrintCostCalculator3d.ViewModels
                         //await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess);
                     }
                     await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
-
-                    /*
-                    var mappings = DatabaseHandler.Instance.GetTableMappings();
-                    var types = mappings.FirstOrDefault(table => table.TableName == "MaterialTypes");
-                    await DatabaseHandler.Instance.ClearTableAsync(types);
-                    */
-
-                    /*
-                    List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
-                    List<Material3dType> newMaterialTypes = await DatabasePresetsHandler.Instance.GetMaterialTypesWithChildrenAsync();
-                    newMaterialTypes = newMaterialTypes?.Where(type =>
-                        materialTypes.FirstOrDefault(t => t.Family == type.Family && t.Material == type.Material) == null)
-                        .ToList();
-                    if (newMaterialTypes.Count > 0)
-                    {
-                        await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(newMaterialTypes);
-                        logger.Info(Strings.EventUpdatedMaterialTypesFromFirebase);
-                    }
-                    */
                 }
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
@@ -1156,7 +1137,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion
@@ -1584,7 +1565,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 

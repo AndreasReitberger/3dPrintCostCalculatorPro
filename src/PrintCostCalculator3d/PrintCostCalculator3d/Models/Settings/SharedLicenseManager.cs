@@ -279,8 +279,11 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     AddLicense(license);
                 }
-                Licenses.CollectionChanged += Licenses_CollectionChanged;
-                IsLoaded = true;
+                DispatchManager.UpdateUIThreadSave(() => 
+                { 
+                    Licenses.CollectionChanged += Licenses_CollectionChanged;
+                    IsLoaded = true;
+                });
                 return true;
             }
             catch (Exception exc)
@@ -1214,7 +1217,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"Exception while quering WooCommerce: {exc.Message}."
                     );
 #else
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
 #endif
                 return null;
             }
@@ -1250,7 +1253,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return null;
             }
         }

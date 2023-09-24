@@ -89,7 +89,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     }
                     catch (Exception exc)
                     {
-                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 });
                 Application.Current.Dispatcher.Invoke(() =>
@@ -100,7 +100,7 @@ namespace PrintCostCalculator3d.Models.GCode
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             gcode.IsWorking = false;
             return lineBuilders;
@@ -148,7 +148,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     }
                     catch (Exception exc)
                     {
-                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 });
                 /**/
@@ -161,7 +161,7 @@ namespace PrintCostCalculator3d.Models.GCode
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             gcode.IsWorking = false;
             return list;
@@ -293,7 +293,7 @@ namespace PrintCostCalculator3d.Models.GCode
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             gcode.IsWorking = false;
             return list;
@@ -407,7 +407,7 @@ namespace PrintCostCalculator3d.Models.GCode
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return Points;
             }
         }
@@ -517,7 +517,7 @@ namespace PrintCostCalculator3d.Models.GCode
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return lineBuilder;
             }
         }
