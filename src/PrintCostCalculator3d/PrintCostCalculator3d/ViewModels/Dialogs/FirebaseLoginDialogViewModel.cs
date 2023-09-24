@@ -294,7 +294,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                IsBusy = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -355,20 +355,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         }
                         catch (Exception exc)
                         {
-                            logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     });
                 });
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
         }
 
         #endregion
@@ -517,7 +517,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             catch (Exception exc)
             {
                 IsWorking = false;
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             finally
             {
@@ -558,7 +558,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -572,7 +572,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -590,7 +590,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         public ICommand SelectedSlicerChangedCommand => new RelayCommand(p => SelectedSlicerChangedAction(p));
@@ -602,7 +602,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -722,7 +722,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
@@ -742,7 +742,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             catch (Exception exc)
             {
                 ExecutionString = string.Empty;
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         void CreateSlicerCommandViewInfos()

@@ -35,7 +35,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -69,7 +69,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         //public Task AddOrUpdateAppSettingsAsync(DatabaseSettingsKeyValuePair settings, string child = "settings") => AddOrUpdateAppSettingsAsync(key: settings.Key, settings: new(settings.JsonValue, settings.ValueType), child: child);
@@ -102,7 +102,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         public async Task AddOrUpdateAppSettingsConcurrentDictionaryAsync(ConcurrentDictionary<string, Tuple<object, Type>> settings, string child = "settings")
@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         public async Task AddOrUpdateUserDataAsync<T>(T data, string child = null, bool appendData = true)
@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         public async Task AddOrUpdateDefaultDataAsync<T>(T data, string child, bool appendData = true)
@@ -187,7 +187,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         public async Task<Dictionary<string, Tuple<object, Type>>> GetAppSettingsDictionaryAsync(string child = "settings")
@@ -209,7 +209,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -258,7 +258,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -279,7 +279,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -334,7 +334,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return new ObservableCollection<Material3dType>();
             }
             return result;
@@ -351,7 +351,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         } 
         public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturersAsync(string child = "Manufacturers")
@@ -374,7 +374,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }        
@@ -398,7 +398,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }
@@ -422,7 +422,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             catch (Exception exc)
             {
                 // Log error
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
         }

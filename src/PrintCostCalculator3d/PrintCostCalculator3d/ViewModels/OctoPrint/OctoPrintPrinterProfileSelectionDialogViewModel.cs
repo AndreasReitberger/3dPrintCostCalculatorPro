@@ -151,7 +151,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
         #endregion
@@ -191,7 +191,7 @@ namespace PrintCostCalculator3d.ViewModels
                     catch (Exception exc)
                     {
                         ErrorMessage = exc.Message;
-                        logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
                 else
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.ViewModels
             catch (Exception exc)
             {
                 ErrorMessage = exc.Message;
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 IsLoadingPrinters = false;
             }
         }

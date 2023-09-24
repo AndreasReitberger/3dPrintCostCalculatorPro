@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d
                 {
                     SettingsManager.InitDefault();
                     ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 }
 
                 string dataPath = SettingsManager.Current.Database_PathData;
@@ -240,7 +240,7 @@ namespace PrintCostCalculator3d
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
 
