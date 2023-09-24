@@ -11,6 +11,7 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 

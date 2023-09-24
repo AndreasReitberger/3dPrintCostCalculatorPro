@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.API.OctoPrint;
-using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
@@ -535,6 +534,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, nameof(InitMainView), logger);
+#endif
                 _dialogCoordinator = dialogCoordinator;
                 MainWindow = mainWindow;
                 // Load appearance
@@ -554,6 +557,11 @@ namespace PrintCostCalculator3d.ViewModels
                     logger.Debug(string.Format(Strings.EventUserIsAdministratorFormated, Environment.UserName));
                 }
                 logger.Info(Strings.EventApplicationStartup);
+
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, nameof(InitMainView), logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -565,6 +573,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 // Transparency
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false))
                 {
@@ -578,7 +591,11 @@ namespace PrintCostCalculator3d.ViewModels
                 // Updater
                 UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_UseNewUpdater, false);
                 IncludeAlphaVersions = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_IncludeAlphaVersions, false);
-                IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_IncludeBetaVersions, false); ;
+                IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_IncludeBetaVersions, false);
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -590,6 +607,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(RenderMainWindowContentAsync);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 if (ConfigurationManager.Current.ShowSettingsResetNoteOnStartup)
                 {
                     MetroDialogSettings settings = AppearanceManager.MetroDialog;
@@ -613,9 +635,12 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Task> tasks = new()
                     {
                         CheckForUpdatesAsync(),
-                        CheckForNewConfig(),
+                        CheckForNewConfigAsync(),
                     };
-                    await Task.WhenAll(tasks);
+                    // Don't await this, it keeps the tool from rendering. Process should be done in background
+                    // and awaiting here is not necessary
+                    //await Task.WhenAll(tasks);
+                    Task.WhenAll(tasks);
                 }
                 InitializePrintServers();
 
@@ -662,14 +687,10 @@ namespace PrintCostCalculator3d.ViewModels
                 }
 
                 await CheckLicenseAsync();
-                //await CheckDatabaseMigration();
-
-                /*
-                DatabaseHandler.Instance.QueryFinished += (sender, args) =>
-                {
-                    logger.InfoFormat(Strings.EventDataLoadedFromDatabaseFormated, args.Table, args.Duration);
-                };
-                */
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -681,6 +702,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         void InitializePrintServers()
         {
+#if PERFORMANCECHECK
+            string name = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
             OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
             if (OctoPrintServers.Count > 0)
@@ -696,6 +722,10 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierClient repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
                 RepetierClient.Instance = repetier ?? RepetierServerServers[0];
             }
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
 
         void BringWindowToFront()
@@ -736,6 +766,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         public async Task OnWindowCloseAsync(CancelEventArgs e)
         {
+#if PERFORMANCECHECK
+            string name = nameof(OnWindowCloseAsync);
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             if (SettingsManager.ForceRestart)
             {
                 RestartApplication(false);
@@ -786,6 +821,10 @@ namespace PrintCostCalculator3d.ViewModels
                 MainWindow.Close();
                 return;
             }
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
 
 #if MEF
@@ -802,6 +841,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(CheckLicenseAsync);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 IsCheckingLicenseInfo = true;
                 bool isEnvato = false;
                 LicenseInfo license = await GetLicenseInfoStateAsync();
@@ -878,6 +922,11 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 await DispatchManager.UpdateUIThreadSaveAsync(() => ChangeApplicationView(SelectedApplication.Name, false));
+
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -894,6 +943,11 @@ namespace PrintCostCalculator3d.ViewModels
             };
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(GetLicenseInfoStateAsync);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 // If a license was found
                 if (LicenseManager.Licenses.Count > 0)
                 {
@@ -917,6 +971,11 @@ namespace PrintCostCalculator3d.ViewModels
                     };
                 }
 #endif
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
+
             }
             catch (Exception exc)
             {
@@ -925,69 +984,18 @@ namespace PrintCostCalculator3d.ViewModels
             IsCheckingLicenseInfo = false;
             return info;
         }
-        [Obsolete("Migration should be already done, so this method is not needed anymore.")]
-        async Task CheckDatabaseMigration()
-        {
-            try
-            {
-#if HIDE_MIGRATION_DIALOG
-                return;
-#endif
-                bool migrated =
-                    DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Database_Migrated, false);
-                // Don't migrate if the settings.xml file doesn't exist (indicates fresh installation)
-                if (!migrated)
-                {
-                    if (File.Exists(SettingsManager.GetSettingsFilePath()))
-                    {
-                        //await DispatchManager.UpdateUIThreadSaveAsync(async () =>
-                        //{
-                        CustomDialog _dialog = new() { Title = Strings.DatabaseMigration };
-                        DatabaseMigrationDialogViewModel dialogViewModel = new(async instance =>
-                        {
-                            await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                            DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Database_Migrated, true);
-
-                            await _dialogCoordinator.ShowMessageAsync(
-                                this,
-                                Strings.DialogRestartRequiredHeadline,
-                                Strings.DialogRestartRequiredContent);
-                            RestartApplication();
-
-                        }, instance =>
-                        {
-                            _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                            CloseApplicationAction();
-                        },
-                        DialogCoordinator.Instance
-                        );
-
-                        _dialog.Content = new DatabaseMigrationDialog()
-                        {
-                            DataContext = dialogViewModel
-                        };
-                        await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
-                        await _dialog.WaitUntilUnloadedAsync();
-                        //});
-                    }
-                    else
-                    {
-                        DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Database_Migrated, true);
-                    }
-                }
-            }
-            catch (Exception exc)
-            {
-                logger.Error(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-            //IsCheckingLicenseInfo = false;
-        }
+        
         #endregion
 
         #region Update check
 
         async Task CheckForUpdatesAsync()
         {
+#if PERFORMANCECHECK
+            string name = nameof(CheckForUpdatesAsync);
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             logger.Info(Strings.EventCheckForUpdates);
             if (UseNewUpdateManager)
             {
@@ -1001,6 +1009,10 @@ namespace PrintCostCalculator3d.ViewModels
                 updater.Error += Updater_Error;
                 updater.Check();
             }
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
 
         void Updater_NoUpdateAvailable(object sender, EventArgs e)
@@ -1029,10 +1041,15 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Config check
-        async Task CheckForNewConfig()
+        async Task CheckForNewConfigAsync()
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(CheckForNewConfigAsync);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
                 {
                     Func<Task> onSuccess = async () =>
@@ -1137,6 +1154,10 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     */
                 }
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -1148,6 +1169,11 @@ namespace PrintCostCalculator3d.ViewModels
         #region Applications
         void LoadApplicationList()
         {
+#if PERFORMANCECHECK
+            string name = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
             bool listUpdated = false;
             _availableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
@@ -1219,10 +1245,19 @@ namespace PrintCostCalculator3d.ViewModels
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_DefaultApplicationViewName, SelectedApplication.Name);
             }
             MainWindow.ListViewApplication.ScrollIntoView(SelectedApplication);
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
 
         void ChangeApplicationView(ApplicationName name, bool refresh = false)
         {
+#if PERFORMANCECHECK
+            string methodName = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, methodName, logger);
+#endif
             if (!refresh && _currentApplicationViewName == name)
                 return;
 
@@ -1342,6 +1377,10 @@ namespace PrintCostCalculator3d.ViewModels
                     throw new ArgumentOutOfRangeException(nameof(name), name, null);
             }
             _currentApplicationViewName = name;
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, methodName, logger);
+            watch = null;
+#endif
         }
 
         void ClearSearchOnApplicationListMinimize()
@@ -1464,7 +1503,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #endregion
+#endregion
 
         #region Commands
 

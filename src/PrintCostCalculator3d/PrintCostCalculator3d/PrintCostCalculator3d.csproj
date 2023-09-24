@@ -49,6 +49,10 @@
 	<BeautyLogLevel>Info</BeautyLogLevel>
 </PropertyGroup>
 
+<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+  <DefineConstants>$(DefineConstants);PERFORMANCECHECK</DefineConstants>
+</PropertyGroup>
+
 	<ItemGroup>
     <None Remove="IconApp.ico" />
     <None Remove="log4net.config" />

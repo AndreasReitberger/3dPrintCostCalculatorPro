@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -2520,6 +2521,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
+#if PERFORMANCECHECK
+                string name = nameof(LoadDatabaseSettingsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 IsBusy = true;
                 List<Task> tasks = new()
                 {
@@ -2532,8 +2538,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LoadCalculationsAction(),
                 };
                 await Task.WhenAll(tasks);
-
-                /* */
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -2715,7 +2719,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                     });
                 });
-
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2736,6 +2743,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 IsBusy = true;
                 if (IsLoadingPrinters)
                     return;
+#if PERFORMANCECHECK
+                string name = nameof(LoadPrintersAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     IsLoadingPrinters = true;
@@ -2747,6 +2759,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     });
                     IsLoadingPrinters = false;
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2767,6 +2783,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 IsBusy = true;
                 if (IsLoadingMaterials)
                     return;
+#if PERFORMANCECHECK
+                string name = nameof(LoadMaterialsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     IsLoadingMaterials = true;
@@ -2778,6 +2799,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     });
                     IsLoadingMaterials = false;
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2796,6 +2821,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 IsBusy = true;
+#if PERFORMANCECHECK
+                string name = nameof(LoadCustomersAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
@@ -2805,6 +2835,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         //CreateViewInfos();
                     });
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2823,6 +2857,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 IsBusy = true;
+#if PERFORMANCECHECK
+                string name = nameof(LoadCustomAdditionsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
@@ -2832,6 +2871,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
                     });
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2852,6 +2895,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 IsBusy = true;
                 if (IsLoadingWorksteps)
                     return;
+#if PERFORMANCECHECK
+                string name = nameof(LoadWorkstepsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     IsLoadingWorksteps = true;
@@ -2863,6 +2911,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     });
                     IsLoadingWorksteps = false;
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2883,6 +2935,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 IsBusy = true;
                 if (IsLoadingCalculations)
                     return;
+#if PERFORMANCECHECK
+                string name = nameof(LoadCalculationsAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     IsLoadingCalculations = true;
@@ -2894,6 +2951,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     });
                     IsLoadingCalculations = false;
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -2912,6 +2973,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 IsBusy = true;
+#if PERFORMANCECHECK
+                string name = nameof(LoadCalculationProfilesAction);
+                Stopwatch watch = new();
+                StopWatchHelper.Start(ref watch, name, logger);
+#endif
                 await Task.Run(async () =>
                 {
                     List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
@@ -2925,6 +2991,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         //CreateViewInfos();
                     });
                 });
+#if PERFORMANCECHECK
+                StopWatchHelper.Stop(ref watch, name, logger);
+                watch = null;
+#endif
             }
             catch (Exception exc)
             {
@@ -5939,6 +6009,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region LifeCycle
         public async Task OnViewVisibleAsync()
         {
+#if PERFORMANCECHECK
+            string name = nameof(OnViewVisibleAsync);
+            Stopwatch watch = new();
+            StopWatchHelper.Start(ref watch, name, logger);
+#endif
             await Task.Run(async () =>
             {
                 await LoadDatabaseSettingsAction();
@@ -5948,6 +6023,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     IsInitialVisit = false;
                 });
             });
+#if PERFORMANCECHECK
+            StopWatchHelper.Stop(ref watch, name, logger);
+            watch = null;
+#endif
         }
 
         public void OnViewHide()
