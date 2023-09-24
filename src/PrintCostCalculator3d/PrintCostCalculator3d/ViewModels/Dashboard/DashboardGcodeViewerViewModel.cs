@@ -612,7 +612,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 /*
                 List<Task> tasks = new()
                 {
@@ -663,7 +663,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         #endregion

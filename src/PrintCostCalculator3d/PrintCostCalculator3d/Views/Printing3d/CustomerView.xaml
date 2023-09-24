@@ -270,15 +270,15 @@
                 </TabItem>
             </TabControl>
             <Grid
-            Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}"  
-            Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
-            Opacity="0.5"
-            >
+                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}"  
+                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                Opacity="0.5"
+                >
                 <mah:ProgressRing 
-                Margin="10"
-                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}" 
-                IsActive="True"
-                />
+                    Margin="10"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}" 
+                    IsActive="True"
+                    />
             </Grid>
         </Grid>
 

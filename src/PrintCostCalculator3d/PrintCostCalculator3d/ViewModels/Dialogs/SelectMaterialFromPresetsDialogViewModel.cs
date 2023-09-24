@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                 // Keep this order!
                 await LoadMaterialsAction();
@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
@@ -177,7 +177,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingManufacturers)
                     return;
                 await Task.Run(async () =>
@@ -204,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
@@ -212,7 +212,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingMaterials)
                     return;
                 await Task.Run(async () =>
@@ -235,7 +235,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 
@@ -245,7 +245,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                DispatchManager.UpdateUIThreadSave(() => IsBusy = true );
+                DispatchManager.UpdateUIThreadSave(() => IsBusyCounter++ );
                 if (parameter is not SelectionChangedEventArgs)
                     return;
                 FilterPrinters();
@@ -254,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            DispatchManager.UpdateUIThreadSave(() => IsBusy = false );
+            DispatchManager.UpdateUIThreadSave(() => IsBusyCounter-- );
         }
         #endregion
 

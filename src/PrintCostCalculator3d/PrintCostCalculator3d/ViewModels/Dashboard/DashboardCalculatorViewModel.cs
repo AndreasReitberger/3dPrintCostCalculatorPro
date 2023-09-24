@@ -2526,7 +2526,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 List<Task> tasks = new()
                 {
                     LoadCustomersAction(),
@@ -2732,7 +2732,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
@@ -2740,7 +2740,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingPrinters)
                     return;
 #if PERFORMANCECHECK
@@ -2772,7 +2772,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
@@ -2780,7 +2780,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingMaterials)
                     return;
 #if PERFORMANCECHECK
@@ -2812,7 +2812,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
@@ -2820,7 +2820,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
 #if PERFORMANCECHECK
                 string name = nameof(LoadCustomersAction);
                 Stopwatch watch = new();
@@ -2848,7 +2848,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadCustomAdditionsCommand => new RelayCommand(async (p) => await LoadCustomAdditionsAction());
@@ -2856,7 +2856,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
 #if PERFORMANCECHECK
                 string name = nameof(LoadCustomAdditionsAction);
                 Stopwatch watch = new();
@@ -2884,7 +2884,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
@@ -2892,7 +2892,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingWorksteps)
                     return;
 #if PERFORMANCECHECK
@@ -2924,7 +2924,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
@@ -2932,7 +2932,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingCalculations)
                     return;
 #if PERFORMANCECHECK
@@ -2964,7 +2964,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadCalculationProfilesCommand => new RelayCommand(async (p) => await LoadCalculationProfilesAction());
@@ -2972,7 +2972,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
 #if PERFORMANCECHECK
                 string name = nameof(LoadCalculationProfilesAction);
                 Stopwatch watch = new();
@@ -3004,7 +3004,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand SaveAsCalculationProfileCommand => new RelayCommand(async (p) => await SaveAsCalculationProfileAction(p));
@@ -3012,7 +3012,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 Calculation3dProfile newProfile = null;
                 if (parameter is Calculation3dProfile profile)
                 {
@@ -3182,7 +3182,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand DeleteCalculationProfileCommand => new RelayCommand(async (p) => await DeleteCalculationProfileAction(p));
@@ -3190,7 +3190,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (parameter is Calculation3dProfile profile)
                 {
                     MessageDialogResult delete = await _dialogCoordinator.ShowMessageAsync(this,
@@ -3222,7 +3222,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadFromCalculationProfileCommand => new RelayCommand(async (p) => await LoadFromCalculationProfileAction(p), p => LoadFromCalculationProfileCommand_CanExecute());
@@ -3234,7 +3234,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (parameter is Calculation3dProfile profile)
                 {
                     MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
@@ -3310,7 +3310,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand EditCalculationProfileCommand => new RelayCommand(async (p) => await EditCalculationProfileAction(p), p => EditCalculationProfileCommand_CanExecute());
@@ -3322,7 +3322,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (parameter is Calculation3dProfile profile)
                 {
                     string name = await _dialogCoordinator.ShowInputAsync(this,
@@ -3348,7 +3348,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         #endregion

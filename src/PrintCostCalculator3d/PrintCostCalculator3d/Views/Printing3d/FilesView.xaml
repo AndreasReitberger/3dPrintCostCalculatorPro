@@ -11,6 +11,7 @@
     xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              
+    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
     xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
 
@@ -236,6 +237,17 @@
                     </Grid>
                 </TabItem>
             </TabControl>
+            <Grid
+                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}"  
+                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                Opacity="0.5"
+                >
+                <mah:ProgressRing 
+                    Margin="10"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}" 
+                    IsActive="True"
+                    />
+            </Grid>
         </Grid>
         
         <!-- Go Pro -->

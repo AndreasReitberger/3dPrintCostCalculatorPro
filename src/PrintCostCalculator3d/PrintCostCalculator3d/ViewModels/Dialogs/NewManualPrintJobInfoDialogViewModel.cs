@@ -216,7 +216,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
 
                 await Task.Run(async () =>
                 {
@@ -250,7 +250,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 

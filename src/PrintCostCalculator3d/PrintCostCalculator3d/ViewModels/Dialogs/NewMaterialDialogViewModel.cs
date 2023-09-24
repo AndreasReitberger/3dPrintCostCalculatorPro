@@ -591,7 +591,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 List<Task> tasks = new()
                 {
                     LoadManufacturersAction(),
@@ -636,7 +636,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
@@ -644,7 +644,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
@@ -663,7 +663,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadSuppliersCommand => new RelayCommand(async (p) => await LoadSuppliersAction());
@@ -671,7 +671,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<Supplier> suppliers = await DatabaseHandler.Instance.GetSuppliersWithChildrenAsync();
@@ -690,7 +690,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadMaterialTypesCommand => new RelayCommand(async (p) => await LoadMaterialTypesAction());
@@ -698,7 +698,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
@@ -719,7 +719,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 

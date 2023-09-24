@@ -223,7 +223,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 List<Task> tasks = new()
                 {
                     LoadWorkstepCategoriesAction(),
@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand LoadWorkstepCategoriessCommand => new RelayCommand(async (p) => await LoadWorkstepCategoriesAction());
@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<WorkstepCategory> categories = await DatabaseHandler.Instance.GetWorkstepCategoriesWithChildrenAsync();
@@ -266,7 +266,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         #endregion

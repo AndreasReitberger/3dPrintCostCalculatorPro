@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<DatabaseSettingsKeyValuePair> settingsPairs = DatabaseHandler.Instance.MigrateSettings(SettingsManager.Current);
@@ -221,7 +221,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand MigrateDatabaseCommand => new RelayCommand(async (p) => await MigrateDatabaseAction(), p => MigrateDatabaseCommand_CanExecute());
@@ -259,7 +259,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 if (!string.IsNullOrEmpty(backupSettings))
                     SettingsManager.Backup(backupSettings);
 
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     
@@ -441,7 +441,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 #endif
         #endregion

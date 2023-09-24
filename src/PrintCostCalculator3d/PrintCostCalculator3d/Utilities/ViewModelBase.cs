@@ -462,26 +462,26 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingPrinters)
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingPrinters = true;
+                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingPrinters = true );
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         //CreatePrinterViewInfos();
+                        IsLoadingPrinters = false;
                     });
-                    IsLoadingPrinters = false;
                 });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -489,26 +489,26 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingMaterials)
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingMaterials = true;
+                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingMaterials = true );
                     List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Materials = new ObservableCollection<Material3d>(materials) ?? new();
                         //CreateMaterialViewInfos();
+                        IsLoadingMaterials = false;
                     });
-                    IsLoadingMaterials = false;
                 });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -516,7 +516,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
@@ -531,7 +531,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -539,7 +539,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
@@ -554,7 +554,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -562,26 +562,26 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingWorksteps)
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingWorksteps = true;
+                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingWorksteps = true );
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
                         //CreateWorkstepViewInfos();
+                        IsLoadingWorksteps = false;
                     });
-                    IsLoadingWorksteps = false;
                 });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -589,7 +589,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingCalculations)
                     return;
                 await Task.Run(async () =>
@@ -600,15 +600,15 @@ namespace PrintCostCalculator3d.Utilities
                     {
                         Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
                         //CreateCalculationViewInfos();
+                        IsLoadingCalculations = false;
                     });
-                    IsLoadingCalculations = false;
                 });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         [RelayCommand]
@@ -616,7 +616,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
@@ -636,7 +636,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 
@@ -650,7 +650,7 @@ namespace PrintCostCalculator3d.Utilities
                 Application.Current.Dispatcher.Invoke(() => IsBusyCounter++);
                 if (IsLoadingFirebase)
                     return;
-                IsLoadingFirebase = true;
+                await DispatchManager.UpdateINewTaskAsync(() => IsLoadingFirebase = true );
                 if (!Application.Current.Dispatcher.Thread.IsBackground)
                 {
                     // Only load in a new task if it's the MainThread.
@@ -666,8 +666,11 @@ namespace PrintCostCalculator3d.Utilities
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsLoadingFirebase = false;
-            Application.Current.Dispatcher.Invoke(() => IsBusyCounter--);
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                IsLoadingFirebase = false;
+                IsBusyCounter--;
+            });
         }
 
         #region FirebaseAuth
