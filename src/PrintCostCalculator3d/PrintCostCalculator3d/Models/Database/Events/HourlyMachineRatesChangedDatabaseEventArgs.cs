@@ -12,7 +12,7 @@ namespace AndreasReitberger.Models.Database.Events
         #region Overrides
         public override string ToString()
         {
-            return JsonConvert.SerializeObject(this);
+            return JsonConvertHelper.ToSettingsString(this);
         }
         #endregion
     }

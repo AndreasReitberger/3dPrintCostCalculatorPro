@@ -336,11 +336,11 @@ namespace PrintCostCalculator3d.Models.Settings
 #if EncryptLicense
                 StringEncryptionService encryptor = new();
                 byte[] encrpytedJsonString = encryptor.Encrypt(
-                    JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList())), SecureStringHelper.ConvertToString(_masterPassword));
+                    JsonConvertHelper.ToSettingsString(ToSerializeableList(Licenses?.ToList())), SecureStringHelper.ConvertToString(_masterPassword));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
                 var t = encryptor.Decrypt(encrpytedJsonString, SecureStringHelper.ConvertToString(_masterPassword));
 #else
-                string JsonString = JsonConvert.SerializeObject(ToSerializeableList(Licenses?.ToList() ?? new List<LicenseInfo>()));
+                string JsonString = JsonConvertHelper.ToSettingsString(ToSerializeableList(Licenses?.ToList() ?? new List<LicenseInfo>()));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, JsonString);
 #endif
                 DispatchManager.UpdateUIThreadSave(() => { 
@@ -744,7 +744,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"JSON result received from Envato verification: json = '{jsonResult}'."
                     );
 #endif
-                VerifyPurchaseCodeRespone result = JsonConvert.DeserializeObject<VerifyPurchaseCodeRespone>(jsonResult);
+                VerifyPurchaseCodeRespone result = JsonConvertHelper.ToObject<VerifyPurchaseCodeRespone>(jsonResult);
 #if DEBUG
                 logger.InfoFormat(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
@@ -1205,7 +1205,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     );
 #endif
 
-                ActivationResponseWooSl[] result = JsonConvert.DeserializeObject<ActivationResponseWooSl[]>(jsonResult);
+                ActivationResponseWooSl[] result = JsonConvertHelper.ToObject<ActivationResponseWooSl[]>(jsonResult);
                 return result;
             }
             catch (Exception exc)
@@ -1248,7 +1248,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     }
                 }
                 string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
-                CodeVersionResponseWooSl[] result = JsonConvert.DeserializeObject<CodeVersionResponseWooSl[]>(jsonResult);
+                CodeVersionResponseWooSl[] result = JsonConvertHelper.ToObject<CodeVersionResponseWooSl[]>(jsonResult);
                 return result;
             }
             catch (Exception exc)

@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         #region Overrides
         public override string ToString()
         {
-            return JsonConvert.SerializeObject(this);
+            return JsonConvertHelper.ToSettingsString(this);
         }
         #endregion
     }

@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.Models.Database
             return new()
             {
                 Key = key.ToString(),
-                JsonValue = JsonConvert.SerializeObject(value ?? string.Empty),
+                JsonValue = JsonConvertHelper.ToSettingsString(value ?? string.Empty),
                 ValueType = value?.GetType()?.Name ?? string.Empty,
             };
         }
@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .Select(pi => new DatabaseSettingsKeyValuePair()
                 {
                     Key = pi.Name,
-                    JsonValue = JsonConvert.SerializeObject(pi.GetGetMethod().Invoke(settingsInfo, null)),
+                    JsonValue = JsonConvertHelper.ToSettingsString(pi.GetGetMethod().Invoke(settingsInfo, null)),
                     ValueType = pi.GetGetMethod().ReturnType.Name,
                 }).ToList() ?? new();
             return pairs;
@@ -238,7 +238,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public T GetSettingsObject<T>(string jsonString)
         {
-            return JsonConvert.DeserializeObject<T>(jsonString);
+            return JsonConvertHelper.ToObject<T>(jsonString);
         }
 
         public T GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T defaultValue = default)
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.Models.Database
                 //Regex jsonValidator = new(@"/[^,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t]/");
                 try
                 {
-                    return JsonConvert.DeserializeObject<T>(str);
+                    return JsonConvertHelper.ToObject<T>(str);
                 }
                 catch (Exception)
                 {
