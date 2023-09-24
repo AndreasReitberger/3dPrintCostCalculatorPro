@@ -675,7 +675,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                   }
                   else if (result.IsFaulted && result.Exception != null)
                   {
-                      logger.Error($"Loading stl was faulty: {JsonConvert.SerializeObject(result.Exception)}");
+                      logger.Error($"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
                       MessageBox.Show(result.Exception?.Message);
                   }
 

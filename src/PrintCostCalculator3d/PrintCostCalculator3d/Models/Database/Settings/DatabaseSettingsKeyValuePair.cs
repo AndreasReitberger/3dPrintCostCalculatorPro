@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Database.Settings
         public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, object value)
         {
             Key = key.ToString();
-            JsonValue = JsonConvert.SerializeObject(value);
+            JsonValue = JsonConvertHelper.ToSettingsString(value);
             ValueType = value?.GetType().Name;
         }
         #endregion
@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.Models.Database.Settings
         #region Override
         public override string ToString()
         {
-            return JsonConvert.SerializeObject(this);
+            return JsonConvertHelper.ToSettingsString(this);
             //return $"{Key} ({ValueType}): '{JsonValue}'";
         }
         #endregion

@@ -1,6 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using Newtonsoft.Json;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace AndreasReitberger.Models.Database.Events
 {
@@ -13,7 +11,7 @@ namespace AndreasReitberger.Models.Database.Events
         #region Overrides
         public override string ToString()
         {
-            return JsonConvert.SerializeObject(this);
+            return JsonConvertHelper.ToSettingsString(this);
         }
         #endregion
     }
