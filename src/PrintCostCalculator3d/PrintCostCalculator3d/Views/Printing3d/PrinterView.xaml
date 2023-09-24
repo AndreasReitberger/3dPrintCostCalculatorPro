@@ -9,7 +9,9 @@
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
     xmlns:CustomControls="clr-namespace:PrintCostCalculator3d.Controls"
     xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
-             
+    xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
+           
+    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
     xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              
@@ -18,6 +20,10 @@
     d:DesignHeight="450" d:DesignWidth="800"
     d:DataContext="{d:DesignInstance viewModels:PrinterViewModel}"
     >
+    <UserControl.Resources>
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+    </UserControl.Resources>
     <Grid>
         <TabControl
             Style="{StaticResource DefaultTabControl}"
@@ -182,20 +188,6 @@
                                                     <Setter Property="Template">
                                                         <Setter.Value>
                                                             <ControlTemplate>
-                                                                <Expander
-                                                                    IsExpanded="True"
-                                                                    Style="{StaticResource DefaultExpander}"
-                                                                    >
-                                                                    <Expander.Header>
-                                                                        <TextBlock
-                                                                            Text="{Binding (CollectionViewGroup.Name)}"
-                                                                            Style="{StaticResource DefaultTextBlock}"
-                                                                            Margin="0"
-                                                                            Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                                                                            />
-                                                                    </Expander.Header>
-                                                                    <ItemsPresenter />
-                                                                </Expander>
                                                             </ControlTemplate>
                                                         </Setter.Value>
                                                     </Setter>
@@ -203,6 +195,7 @@
                                             </GroupStyle.ContainerStyle>
                                         </GroupStyle>
                                     </CustomControls:MultiSelectListBox.GroupStyle>
+                                    <!---->
                                     <CustomControls:MultiSelectListBox.ItemContainerStyle>
                                         <Style TargetType="{x:Type ListBoxItem}">
                                             <Setter Property="Padding" Value="0"/>
@@ -237,5 +230,16 @@
                 </Grid>
             </TabItem>
         </TabControl>
+        <Grid
+            Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}"  
+            Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+            Opacity="0.5"
+            >
+            <mah:ProgressRing 
+                    Margin="10"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityCollapsedConverter}, UpdateSourceTrigger=PropertyChanged}" 
+                    IsActive="True"
+                    />
+        </Grid>
     </Grid>
 </UserControl>

@@ -324,7 +324,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 List<Task> tasks = new()
                 {
                     LoadManufacturersAction(),
@@ -384,7 +384,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingManufacturers)
                     return;
                 IsLoadingManufacturers = true;
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingMaterialTypes)
                     return;
                 IsLoadingMaterialTypes = true;
@@ -462,7 +462,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingMaterials)
                     return;
                 IsLoadingMaterials = true;
@@ -501,7 +501,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingPrinters)
                     return;
                 IsLoadingPrinters = true;
@@ -547,7 +547,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsSyncing)
                     return;
                 IsSyncing = true;

@@ -1051,7 +1051,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -1111,7 +1111,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 
@@ -1125,7 +1125,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             //IsRefreshing = true;
             IsConnecting = true;
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
             try
             {
                 if (!Instance.IsReady) return;
@@ -1160,7 +1160,7 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             IsConnecting = false;
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         #region Pro Version
@@ -1193,7 +1193,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (Instance.IsReady)
                 {
                     await Instance.CheckOnlineAsync();
@@ -1221,7 +1221,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
 

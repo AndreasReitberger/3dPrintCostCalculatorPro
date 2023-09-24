@@ -143,7 +143,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -189,7 +189,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         #endregion
@@ -207,7 +207,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (parameter is string target)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                     Progress<int> progress = new(percent => OnProgressUpdateAction(percent));
                     IProgress<int> report = progress;
                     switch (target)
@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand GetAccessTokenCommand => new RelayCommand(async (p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
@@ -311,7 +311,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (parameter is string target)
                 {
                     // https://app.lexoffice.de/settings/#/public-api
-                    //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                    //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                     switch (target)
                     {
                         case "lexoffice":
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand AddAccessTokenCommand => new RelayCommand(async (p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
@@ -337,7 +337,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (parameter is string target)
                 {
                     // https://app.lexoffice.de/settings/#/public-api
-                    //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = true );
+                    //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                     switch (target)
                     {
                         case "lexoffice":
@@ -367,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            //await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 
         public ICommand CreateNewAccountCommand => new RelayCommand(async (p) => await CreateNewAccountAction(p));
@@ -375,6 +375,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (parameter is string target)
                 {
                     string uri = string.Empty;
@@ -394,7 +395,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusy = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion
 
