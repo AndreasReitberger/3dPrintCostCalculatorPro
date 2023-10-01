@@ -290,7 +290,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await OnDialogVisibleAsync();
                 });
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -351,7 +351,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SliceStlDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SliceStlDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -542,7 +542,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         AutoAddFilePath = instance.AutoAddFilePath,
                         OutputFilePatternString = instance.OutputFileFormat
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -568,7 +568,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 Console = string.Empty;
-                logger.Info(Strings.EventFormCleared);
+                LogHelper.LogInfoThreadSave(logger, Strings.EventFormCleared);
             }
             catch (Exception exc)
             {

@@ -671,7 +671,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         void Server_Error(object sender, EventArgs e)
         {
-            logger.ErrorFormat(Strings.EventExceptionOccurredFormated, "RepetierServerPanel", e.ToString());
+            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, "RepetierServerPanel", e.ToString());
         }
 
         void Server_MessagesChanged(object sender, RepetierMessagesChangedEventArgs e)
@@ -710,7 +710,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
                 {
-                    logger.DebugFormat(Strings.EventWebSocketMessageReceivedFormated, message);
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventWebSocketMessageReceivedFormated, message);
                 }
                 Debug.WriteLine(string.Format("WebSocket: {0}", e.Message));
             }
@@ -726,7 +726,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (EnableLogging)
                 {
-                    logger.WarnFormat(Strings.EventWebSocketClosedFormated, PingCounter);
+                    LogHelper.LogWarningFormatThreadSave(logger, Strings.EventWebSocketClosedFormated, PingCounter);
                 }
                 await Task.Run(async () =>
                 {
@@ -735,7 +735,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         FetchPrinterDataViaTimer = true;
                         List<Task> tasks = new();
-
                         foreach (DragablzTabItem tab in TabItems)
                         {
                             tasks.Add(OnRefreshPrinterState(new Tuple<RepetierClient, string>(Instance, tab.Header)));
@@ -1093,7 +1092,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UpdateInterval = WebSocketInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.RepetierServerPro_UpdateInterval, GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierDashboardHostViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierDashboardHostViewModel));
                         }
                         catch (Exception exc)
                         {

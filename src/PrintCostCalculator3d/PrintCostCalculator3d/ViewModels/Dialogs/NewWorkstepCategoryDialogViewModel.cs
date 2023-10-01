@@ -34,7 +34,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 

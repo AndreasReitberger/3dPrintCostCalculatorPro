@@ -1365,7 +1365,7 @@ namespace PrintCostCalculator3d.ViewModels
             CreatePrinterViewInfos();
 
             RegisterMessages();
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         void RegisterMessages()
@@ -1793,7 +1793,7 @@ namespace PrintCostCalculator3d.ViewModels
                             ShowWebCam = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowWebCam, false);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierControlPanelViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierControlPanelViewModel));
                         }
                         catch (Exception exc)
                         {

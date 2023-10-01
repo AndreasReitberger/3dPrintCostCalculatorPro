@@ -188,6 +188,20 @@
                                                     <Setter Property="Template">
                                                         <Setter.Value>
                                                             <ControlTemplate>
+                                                                <Expander
+                                                                    IsExpanded="True"
+                                                                    Style="{StaticResource DefaultExpander}"
+                                                                    >
+                                                                    <Expander.Header>
+                                                                        <TextBlock
+                                                                            Text="{Binding (CollectionViewGroup.Name)}"
+                                                                            Style="{StaticResource DefaultTextBlock}"
+                                                                            Margin="0"
+                                                                            Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                                                                            />
+                                                                    </Expander.Header>
+                                                                    <ItemsPresenter />
+                                                                </Expander>
                                                             </ControlTemplate>
                                                         </Setter.Value>
                                                     </Setter>

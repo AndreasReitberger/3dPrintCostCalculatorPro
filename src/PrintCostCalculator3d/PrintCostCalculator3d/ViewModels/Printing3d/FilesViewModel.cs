@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -224,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     File3d file = InstanceConverter.GetFileFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, file?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, file?.Name));
 
                     // Refresh list
                     await Task.Run(LoadFilessAction);
@@ -273,7 +273,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     File3d file = InstanceConverter.GetFileFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, file?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, file?.Name));
 
                     // Refresh list
                     await Task.Run(LoadFilessAction);
@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, file.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.Name));
                         await DatabaseHandler.Instance.DeleteFileAsync(file);
 
                         // Refresh list
@@ -347,7 +347,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             continue;
                         }
 
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         await DatabaseHandler.Instance.DeleteFileAsync(obj.File);
                     }
                     // Refresh list
@@ -391,7 +391,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     File3d file = InstanceConverter.GetFileFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedFile?.Name, file?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedFile?.Name, file?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadFilessAction());

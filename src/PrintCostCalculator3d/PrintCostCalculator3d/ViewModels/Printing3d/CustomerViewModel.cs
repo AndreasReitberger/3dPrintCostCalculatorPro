@@ -127,7 +127,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -171,7 +171,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CustomerViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(CustomerViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -233,7 +233,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Customer3d customer = InstanceConverter.GetCustomerFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, customer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, customer?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadCustomersAction());
@@ -349,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     _ = _childWindow.Close();
                     await DatabaseHandler.Instance
                         .SetCustomerWithChildrenAsync(InstanceConverter.GetCustomerFromInstance(instance));
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Customers[Customers.Count - 1].Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Customers[Customers.Count - 1].Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadCustomersAction());
@@ -391,7 +391,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeleteCustomerAsync(customer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, customer.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, customer.Name));
                         // Refresh customers
                         await Task.Run(async () => await LoadCustomersAction());
                     }
@@ -422,7 +422,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         for (int i = 0; i < customers.Count; i++)
                         {
                             Customer3d printer = customers[i];
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, printer.Name));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
                         }
                         // Refresh customers
                         await Task.Run(async () => await LoadCustomersAction());
@@ -458,7 +458,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             continue;
                         }
                         await DatabaseHandler.Instance.DeleteCustomerAsync(obj);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
                     // Refresh customers
                     await Task.Run(async () => await LoadCustomersAction());
@@ -488,7 +488,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     Customer3d customer = InstanceConverter.GetCustomerFromInstance(instance);
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadCustomersAction());
 
@@ -533,7 +533,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     Customer3d customer = InstanceConverter.GetCustomerFromInstance(instance);
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadCustomersAction());
 

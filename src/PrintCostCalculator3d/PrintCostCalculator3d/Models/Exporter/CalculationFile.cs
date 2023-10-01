@@ -30,7 +30,6 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 throw exc;
-                //logger.Error(ex.Message);
             }
         }
 
@@ -51,7 +50,6 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 throw exc;
-                //logger.Error(ex.Message);
             }
         }
         public static bool Load(string path, out Calculation3d calc)
@@ -76,7 +74,6 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 throw exc;
-                //logger.Error(ex.Message);
             }
         }
         public static bool Load(string path, out Calculation3d[] calcs)
@@ -88,13 +85,11 @@ namespace PrintCostCalculator3d.Models.Exporter
                 XmlSerializer mySerializer = new(typeof(Calculation3d[]));
                 // To read the file, create a FileStream.  
 
-                using (FileStream myFileStream = new(path, FileMode.Open))
-                {
-                    // Call the Deserialize method and cast to the object type.  
-                    Calculation3d[] retval = (Calculation3d[])mySerializer.Deserialize(myFileStream);
-                    myFileStream.Close();
-                    calcs = retval;
-                }
+                using FileStream myFileStream = new(path, FileMode.Open);
+                // Call the Deserialize method and cast to the object type.  
+                Calculation3d[] retval = (Calculation3d[])mySerializer.Deserialize(myFileStream);
+                myFileStream.Close();
+                calcs = retval;
                 return true;
             }
             catch (Exception exc)

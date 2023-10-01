@@ -294,18 +294,18 @@ namespace PrintCostCalculator3d.Models.Settings
                         Path.Combine(newPath, fileInfo.Name),
                         true
                         );
-                    logger.InfoFormat(Strings.EventSettingsBackupSucceededFormated, newPath);
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventSettingsBackupSucceededFormated, newPath));
                     return true;
                 }
                 else
                 {
-                    logger.InfoFormat(Strings.EventSettingsFileNotFoundAtFormated, fileInfo.FullName);
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventSettingsFileNotFoundAtFormated, fileInfo.FullName));
                     return false;
                 }
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite));
                 return false;
             }
         }

@@ -352,7 +352,7 @@ namespace PrintCostCalculator3d.ViewModels
                             ClearPresetsBeforeSyncing = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, false);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGlobalConfigurationViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsGlobalConfigurationViewModel));
                         }
                         catch (Exception exc)
                         {

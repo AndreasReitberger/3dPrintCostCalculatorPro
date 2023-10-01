@@ -1484,7 +1484,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 */
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -2010,7 +2010,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CompanyLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardHostViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardHostViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -2113,14 +2113,14 @@ namespace PrintCostCalculator3d.ViewModels
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
                     string filename = openFileDialog.FileName;
-                    var res = await ReadFileInformation(filename);
+                    bool res = await ReadFileInformation(filename);
                     if (res)
                     {
-                        logger.Info(string.Format(Strings.EventFileLoadedForamated, filename));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, filename));
                     }
                     else
                     {
-                        logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, filename));
+                        LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventCouldNotReadFileInformation, filename));
                     }
                 }
 
@@ -2158,7 +2158,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 try
                                 {
                                     _ = await ReadFileInformation(file);
-                                    logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                 }
                                 catch (Exception exc)
                                 {
@@ -2555,12 +2555,12 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         break;
                     default:
-                        logger.Error(string.Format(Strings.EventUnknownPrintServerFormated, printServer));
+                        LogHelper.LogErrorFormatThreadSave(logger, Strings.EventUnknownPrintServerFormated, printServer);
                         break;
                 }
                 if (failedGcodes.Count == 0)
                 {
-                    logger.Info(string.Format(Strings.EventGcodeSentToRepetierServerPro, Gcode.FilePath, RepetierServerPro.ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventGcodeSentToRepetierServerPro, Gcode.FilePath, RepetierServerPro.ToString()));
                 }
                 else
                 {
@@ -2628,7 +2628,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 Volume = Gcode.ExtrudedFilamentVolume,
                                 Weight = new ModelWeight(-1, Unit.Gram),
                             });
-                            logger.Info(string.Format(Strings.EventAddedItemFormated, Gcode.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Gcode.FileName));
                         }
                     }
                 }, instance =>
@@ -2676,7 +2676,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message);
                 return new Stl();
             }
         }
@@ -2737,11 +2737,11 @@ namespace PrintCostCalculator3d.ViewModels
                                     bool result = await ReadFileInformation(file);
                                     if (result)
                                     {
-                                        logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                     }
                                     else
                                     {
-                                        logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, file));
+                                        LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventCouldNotReadFileInformation, file));
                                     }
                                 }
                             }
@@ -2826,11 +2826,11 @@ namespace PrintCostCalculator3d.ViewModels
                                     bool result = true; //await readFileInformation(file);
                                     if (result)
                                     {
-                                        logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                     }
                                     else
                                     {
-                                        logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, file));
+                                        LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventCouldNotReadFileInformation, file));
                                     }
                                 }
 
@@ -2875,7 +2875,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     string path = Path.GetDirectoryName(StlFile.StlFilePath);
                     FileManager.OpenFileOrParentFolder(path);
-                    logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenFolderFormated, path);
                 }
                 else
                 {
@@ -2889,7 +2889,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             string path = Path.GetDirectoryName(file.StlFilePath);
                             FileManager.OpenFileOrParentFolder(path);
-                            logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenFolderFormated, path);
                         }
                         OnPropertyChanged(nameof(StlFiles));
                     }
@@ -2926,7 +2926,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 continue;
                             }
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             _ = StlFiles.Remove(file);
                         }
                     }
@@ -2957,7 +2957,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     string path = Path.GetDirectoryName(Gcode.FilePath);
                     FileManager.OpenFileOrParentFolder(path);
-                    logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenFolderFormated, path);
                 }
                 else
                 {
@@ -2971,7 +2971,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             string path = Path.GetDirectoryName(file.FilePath);
                             FileManager.OpenFileOrParentFolder(path);
-                            logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenFolderFormated, path);
                         }
                     }
                 }
@@ -3085,7 +3085,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 continue;
                             }
 
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             _ = Gcodes.Remove(file);
                         }
                         OnPropertyChanged(nameof(Gcodes));
@@ -3161,7 +3161,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabaseHandler.Instance.DeleteCalculationAsync(calc);
                         await LoadCalculationsAction();
                         //_ = Calculations.Remove(calc);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, calc.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, calc.Name));
                     }
                 }
             }
@@ -3212,7 +3212,7 @@ namespace PrintCostCalculator3d.ViewModels
                             continue;
                         }
 
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         _ = await DatabaseHandler.Instance.DeleteCalculationAsync(obj.Calculation);
                         //_ = Calculations.Remove(obj.Calculation);
                     }
@@ -3748,7 +3748,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 RepetierServerPro = RepetierClient.Instance ?? new();
                 RepetierServerProValid = RepetierServerPro.IsReady;
-                logger.Info(string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
             }
             catch (Exception exc)
             {
@@ -3761,7 +3761,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 OctoPrint = OctoPrintClient.Instance ?? new();
                 OctoPrintValid = OctoPrint.IsReady;
-                logger.Info(string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
             }
             catch (Exception exc)
             {
@@ -3878,7 +3878,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Application.Current.Dispatcher.Invoke(() =>
                     {
-                        logger.Info(string.Format(Strings.EventGcodeFileParseSucceededFormated, parsedGcoce.FileName, parsedGcoce.ParsingDuration.ToString()));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventGcodeFileParseSucceededFormated, parsedGcoce.FileName, parsedGcoce.ParsingDuration.ToString()));
                         Gcodes.Add(parsedGcoce);
                         _ = GcodesQueue.Remove(parsedGcoce);
                     });

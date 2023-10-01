@@ -159,7 +159,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 // Keep this order!
                 await LoadPrintersAction();
                 await LoadManufacturersAction();
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectPrinterFromPresetsDialogViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectPrinterFromPresetsDialogViewModel));
             }
             catch (Exception exc)
             {

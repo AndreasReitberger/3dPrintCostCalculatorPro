@@ -150,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
             DatabaseHandler.Instance.Delegates.Add(async () => await LoadDatabaseSettingsAction());
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -195,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(PrinterViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(PrinterViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -267,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadPrintersAction());
@@ -316,7 +316,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadPrintersAction());
@@ -358,7 +358,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, printer?.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         // Refresh
                         await Task.Run(async () => await LoadPrintersAction());
                     }
@@ -390,7 +390,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             Printer3d printer = printers[i];
 
                             await DatabaseHandler.Instance.DeletePrinterAsync(printer);
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, printer?.Name));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
 
                             //_ = Printers.Remove(printer);
                         }
@@ -429,7 +429,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         }
 
                         await DatabaseHandler.Instance.DeletePrinterAsync(obj.Printer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj?.Printer?.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj?.Printer?.Name));
                         //_ = Printers.Remove(obj.Printer);
                     }
                     //OnPropertyChanged(nameof(Printers));
@@ -460,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
@@ -506,7 +506,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
@@ -553,7 +553,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
                     }
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -606,7 +606,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     newPrinter.Model = string.Format("{0}_{1}", newPrinter.Model.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
 

@@ -360,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierDashboardMultiServerHostViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierDashboardMultiServerHostViewModel));
                         }
                         catch (Exception exc)
                         {

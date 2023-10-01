@@ -136,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadItem(address);
                 }
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

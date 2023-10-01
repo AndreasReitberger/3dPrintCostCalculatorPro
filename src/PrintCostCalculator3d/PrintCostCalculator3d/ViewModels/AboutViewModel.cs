@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(string.Format(Strings.EventViewInitFormated, GetType().Name)));
         }
         #endregion
 
@@ -183,7 +183,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(AboutViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(AboutViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -220,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 string uri = (string)url;
                 ConfirmExternalUriHelper.OpenExternalUri(uri);
-                logger.Info(string.Format(Strings.EventOpenUri, uri));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
             }
             catch (Exception exc)
             {

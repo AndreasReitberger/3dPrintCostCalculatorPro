@@ -180,7 +180,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 FileManager.OpenFileOrParentFolder(SettingsManager.GetSettingsLocation(), openFolder: true);
-                logger.InfoFormat(Strings.EventOpenUri, SettingsManager.GetSettingsLocation());
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenUri, SettingsManager.GetSettingsLocation());
             }
             catch (Exception exc)
             {

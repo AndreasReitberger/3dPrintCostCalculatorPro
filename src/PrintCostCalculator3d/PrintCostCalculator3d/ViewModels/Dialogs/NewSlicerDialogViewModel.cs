@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 Task.Run(async () => await OnViewVisibleAsync());
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -210,7 +210,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 Task.Run(async () => await OnViewVisibleAsync());
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -261,7 +261,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Slicers.CollectionChanged += Slicers_CollectionChanged;
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewSlicerDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewSlicerDialogViewModel));
                         }
                         catch (Exception exc)
                         {

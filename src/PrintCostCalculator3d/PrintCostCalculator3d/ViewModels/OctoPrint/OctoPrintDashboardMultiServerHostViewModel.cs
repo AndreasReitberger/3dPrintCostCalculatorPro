@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintDashboardMultiServerHostViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(OctoPrintDashboardMultiServerHostViewModel));
                         }
                         catch (Exception exc)
                         {

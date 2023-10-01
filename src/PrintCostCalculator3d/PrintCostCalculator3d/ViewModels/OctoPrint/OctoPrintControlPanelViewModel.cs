@@ -788,7 +788,7 @@ namespace PrintCostCalculator3d.ViewModels
             Models.CollectionChanged += Models_CollectionChanged;
             CreateModelViewInfos();
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void Models_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -951,7 +951,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Location = Locations.FirstOrDefault();
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintControlPanelViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(OctoPrintControlPanelViewModel));
                         }
                         catch (Exception exc)
                         {

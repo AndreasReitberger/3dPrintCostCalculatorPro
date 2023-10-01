@@ -119,7 +119,6 @@ namespace PrintCostCalculator3d.Models
 
         #region Variables
         readonly LogWatcher logWatcher = new();
-        //ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         public virtual Dispatcher DispatcherObject
         {
             get;
@@ -131,10 +130,7 @@ namespace PrintCostCalculator3d.Models
         {
             get
             {
-                if (_instance == null)
-                {
-                    _instance = new Logger();
-                }
+                _instance ??= new Logger();
                 return _instance;
             }
         }

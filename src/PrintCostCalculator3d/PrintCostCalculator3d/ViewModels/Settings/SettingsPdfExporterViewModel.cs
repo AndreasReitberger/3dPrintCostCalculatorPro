@@ -297,7 +297,7 @@ namespace PrintCostCalculator3d.ViewModels
                             AddChart = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Exporter_AddChart, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsPdfExporterViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsPdfExporterViewModel));
                         }
                         catch (Exception exc)
                         {

@@ -1,9 +1,6 @@
 ﻿using log4net;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
-using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Utilities
@@ -32,7 +29,7 @@ namespace PrintCostCalculator3d.Utilities
 #else
                     _ = Process.Start(uri);
 #endif
-                    logger.Info(string.Format(Strings.EventOpenUri, uri));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
                     return true;
                 }
             }
@@ -72,7 +69,7 @@ namespace PrintCostCalculator3d.Utilities
 #else
                         _ = Process.Start(uri);
 #endif
-                        logger.Info(string.Format(Strings.EventOpenUri, uri));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
                         return true;
                     }
                 }

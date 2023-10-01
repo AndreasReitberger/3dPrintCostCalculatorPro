@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LoadItem(workstep ?? new Workstep());
                 Task.Run(async () => await OnDialogVisibleAsync());
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -229,7 +229,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LoadWorkstepCategoriesAction(),
                 };
                 await Task.WhenAll(tasks);
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewWorkstepDialogViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewWorkstepDialogViewModel));
             }
             catch (Exception exc)
             {
@@ -283,7 +283,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     WorkstepCategory category = new() { Name = instance.Name };
                     await DatabaseHandler.Instance.SetWorkstepCategoryWithChildrenAsync(category);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, category?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, category?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepCategoriesAction());

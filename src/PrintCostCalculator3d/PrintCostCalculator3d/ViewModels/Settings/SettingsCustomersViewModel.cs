@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.ViewModels
                             SevDeskToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCustomersViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCustomersViewModel));
                         }
                         catch (Exception exc)
                         {

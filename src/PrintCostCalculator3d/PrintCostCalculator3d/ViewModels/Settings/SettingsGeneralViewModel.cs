@@ -392,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels
         void InitApplicationList()
         {
             Applications = new CollectionViewSource { Source = AvailableApplications }.View;
-            logger.Info($"Application view created: {Applications.Cast<ApplicationViewInfo>()?.Count()}");
+            LogHelper.LogInfoThreadSave(logger, $"Application view created: {Applications.Cast<ApplicationViewInfo>()?.Count()}");
             ApplicationsVisible = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsVisible.Filter = o =>
             {
@@ -401,7 +401,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 return info.IsVisible;
             };
-            logger.Info($"Application view created: visible = {ApplicationsVisible.Cast<ApplicationViewInfo>()?.Count()}");
+            LogHelper.LogInfoThreadSave(logger, $"Application view created: visible = {ApplicationsVisible.Cast<ApplicationViewInfo>()?.Count()}");
 
             ApplicationsHidden = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsHidden.Filter = o =>
@@ -411,7 +411,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 return !info.IsVisible;
             };
-            logger.Info($"Application view created: hidden = {ApplicationsHidden.Cast<ApplicationViewInfo>()?.Count()}");
+            LogHelper.LogInfoThreadSave(logger, $"Application view created: hidden = {ApplicationsHidden.Cast<ApplicationViewInfo>()?.Count()}");
             ValidateHideVisibleApplications();
         }
         #endregion
@@ -450,7 +450,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(settings, ApplicationSettingsKey.General_ApplicationList, new(ApplicationViewManager.GetList()));
-                            logger.Info($"ApplicationList.Count = {AvailableApplications?.Count}");
+                            LogHelper.LogInfoThreadSave(logger, $"ApplicationList.Count = {AvailableApplications?.Count}");
                             InitApplicationList();
 
                             AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
@@ -474,7 +474,7 @@ namespace PrintCostCalculator3d.ViewModels
                             }
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGeneralViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsGeneralViewModel));
                         }
                         catch (Exception exc)
                         {

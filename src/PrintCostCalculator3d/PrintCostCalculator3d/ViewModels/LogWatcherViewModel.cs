@@ -68,7 +68,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Events = new ObservableCollection<Event>();
                 OnPropertyChanged(nameof(Events));
-                logger.Info(Strings.EventFormCleared);
+                LogHelper.LogInfoThreadSave(logger, Strings.EventFormCleared);
             }
             catch (Exception exc)
             {
@@ -84,7 +84,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (SelectedEvent != null)
                 {
                     Clipboard.SetText(SelectedEvent.FullMessage);
-                    //logger.Info(Strings.EventFormCleared);
+                    //LogHelper.LogInfoThreadSave(logger, Strings.EventFormCleared);
                 }
             }
             catch (Exception exc)

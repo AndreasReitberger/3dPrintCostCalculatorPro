@@ -234,7 +234,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -263,7 +263,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -337,7 +337,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -384,7 +384,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             {
                                 continue;
                             }
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, setting.ToString()));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, setting.ToString()));
                             _ = Settings.Remove(setting);
                         }
                     }

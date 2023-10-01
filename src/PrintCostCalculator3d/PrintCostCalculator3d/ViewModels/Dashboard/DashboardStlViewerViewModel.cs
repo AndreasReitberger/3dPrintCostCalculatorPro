@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             StlFile = SharedCalculatorInstance.StlFile;
             StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         public DashboardStlViewerViewModel(IDialogCoordinator dialog, DashboardTabContentType TabName, Stl stlFile)
         {
@@ -331,7 +331,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             StlFile = SharedCalculatorInstance.StlFile = stlFile;
             StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void RegisterMessages()
@@ -505,7 +505,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardStlViewerViewModel));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventPageRefreshedFormated, nameof(DashboardStlViewerViewModel)));
                         }
                         catch (Exception exc)
                         {
@@ -609,23 +609,23 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             StopAnimation();
 
             IsLoadingStl = true;
-            logger.Info($"Start loading stl file for 3d viewer: {path}");
+            LogHelper.LogInfoThreadSave(logger, $"Start loading stl file for 3d viewer: {path}");
             _ = Task.Run(() =>
               {
                   Importer loader = new();
                   loader.AssimpExceptionOccurred += Loader_AssimpExceptionOccurred;
                   HelixToolkitScene res = loader.Load(path);
-                  logger.Info($"Result from stl file: {res?.Root?.Name}");
+                  LogHelper.LogInfoThreadSave(logger, $"Result from stl file: {res?.Root?.Name}");
                   return res;
               }).ContinueWith((result) =>
               {
                   IsLoadingStl = false;
-                  logger.Info($"Loading stl file done, processing result now");
+                  LogHelper.LogInfoThreadSave(logger, $"Loading stl file done, processing result now");
                   if (result.IsCompleted)
                   {
                       if (result.IsCompleted)
                       {
-                          logger.Info($"Stl result completed, creating 3d scene: completed? => {result.IsCompleted}");
+                          LogHelper.LogInfoThreadSave(logger, $"Stl result completed, creating 3d scene: completed? => {result.IsCompleted}");
                           scene = result.Result;
                           Animations.Clear();
                           GroupModel.Clear();
@@ -660,22 +660,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                   {
                                       n.Tag = new AttachedNodeViewModel(n);
                                   }
-                                  logger.Info("Stl loading completed successfully!");
+                                  LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
                               }
                               else
                               {
-                                  logger.Info("The root for the scene was null");
+                                  LogHelper.LogInfoThreadSave(logger, "The root for the scene was null");
                               }
                           }
                           else
                           {
-                              logger.Error($"Loading stl result was null");
+                              LogHelper.LogErrorThreadSave(logger, $"Loading stl result was null");
                           }
                       }
                   }
                   else if (result.IsFaulted && result.Exception != null)
                   {
-                      logger.Error($"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
+                      LogHelper.LogErrorThreadSave(logger, $"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
                       MessageBox.Show(result.Exception?.Message);
                   }
 
@@ -684,8 +684,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void Loader_AssimpExceptionOccurred(object sender, Exception e)
         {
-            logger.Error(e.Message, e);
-            //throw new NotImplementedException();
+            LogHelper.LogErrorThreadSave(logger, e.Message, e);
         }
 
         void Clear3dViewer()

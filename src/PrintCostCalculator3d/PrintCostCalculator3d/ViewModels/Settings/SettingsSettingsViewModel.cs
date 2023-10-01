@@ -284,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels
                     var settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.OK;
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
                     await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, settings);
                 }
 
@@ -395,7 +395,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
                     await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, AppearanceManager.MetroDialog);
                 }
             }

@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, printer?.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         // Refresh
                         //await Task.Run(async () => await LoadPrintersAction());
                     }
@@ -131,7 +131,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
                     }
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -185,7 +185,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                     newPrinter.Model = string.Format("{0}_{1}", newPrinter.Model.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
                     // Refresh
                     //await Task.Run(async () => await LoadPrintersAction());
                 }

@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(MaterialViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(MaterialViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -265,7 +265,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, material?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -315,7 +315,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, material?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -354,7 +354,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     {
                         //_ = Materials.Remove(material);
                         await DatabaseHandler.Instance.DeleteMaterialAsync(material);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, material.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
                         await Task.Run(async () => await LoadMaterialsAction());
@@ -381,7 +381,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     newMaterial.Name = string.Format("{0}_{1}", newMaterial.Name.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(newMaterial);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -409,7 +409,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -472,7 +472,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             continue;
                         }
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         //_ = Materials.Remove(obj.Material);
                         await DatabaseHandler.Instance.DeleteMaterialAsync(obj.Material);
                     }
@@ -503,7 +503,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());

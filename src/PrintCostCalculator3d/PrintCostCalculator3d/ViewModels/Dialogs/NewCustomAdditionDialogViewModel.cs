@@ -140,7 +140,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Order = customAddition.Order;
                 CalculationType = customAddition.CalculationType;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {

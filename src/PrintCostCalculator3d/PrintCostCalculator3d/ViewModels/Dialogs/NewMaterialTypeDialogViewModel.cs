@@ -125,7 +125,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LoadItem(materialType ?? new Material3dType());
                 Task.Run(async () => await OnDialogVisibleAsync());
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewMaterialTypeDialogViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewMaterialTypeDialogViewModel));
             }
             catch (Exception exc)
             {

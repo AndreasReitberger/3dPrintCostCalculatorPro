@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels
                             PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<Printer3dSlicerConfig>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsGcodeParserViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsGcodeParserViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeleteSlicerConfigAsync(config);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, config.PrinterName));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, config.PrinterName));
 
                         // Refresh list
                         await Task.Run(LoadSlicerConfigsAction);
@@ -278,7 +278,7 @@ namespace PrintCostCalculator3d.ViewModels
                     AMax_eRetract = AMax_eRetract,
                 };
                 await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(printerConfig);
-                logger.Info(string.Format(Strings.EventAddedItemFormated, printerConfig?.PrinterName));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printerConfig?.PrinterName));
 
                 // Refresh list
                 await Task.Run(LoadSlicerConfigsAction);

@@ -816,7 +816,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             LoadDetails();
             Task.Run(async () => await OnDialogVisibleAsync());
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         #endregion
@@ -908,7 +908,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             CompanyLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CalculationResultsDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(CalculationResultsDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -1102,7 +1102,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     Strings.DialogCalculationSaveSuccessHeadline,
                                     Strings.DialogCalculationSaveSuccessContent
                                     );
-                                logger.Info(string.Format(Strings.EventCalculationSavedFormated, SelectedCalculation.Name, filePath));
+                                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, SelectedCalculation.Name, filePath));
                             }
                             break;
                     }

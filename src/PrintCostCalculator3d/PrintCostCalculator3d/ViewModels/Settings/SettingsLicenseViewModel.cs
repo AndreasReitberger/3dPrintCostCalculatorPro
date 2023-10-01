@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.License_IsFirstStart, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsLicenseViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsLicenseViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -443,7 +443,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception exc)
                 {
-                    logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite);
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite);
                 }
             }
         }

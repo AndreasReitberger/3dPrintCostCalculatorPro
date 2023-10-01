@@ -155,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Opacity = (int)(DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Appearance_Opacity, 1.0) * 100);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsAppearanceViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsAppearanceViewModel));
                         }
                         catch (Exception exc)
                         {

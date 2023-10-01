@@ -288,7 +288,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             _File f = new(Path.GetFileName(file), file);
                             Gcodes.Add(f);
-                            logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                         }
                         catch (Exception exc)
                         {
@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 {
                                     _File f = new(Path.GetFileName(file), file);
                                     Gcodes.Add(f);
-                                    logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                 }
                                 catch (Exception exc)
                                 {
@@ -391,7 +391,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 continue;
                             }
 
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             _ = Gcodes.Remove(file);
                         }
                     }

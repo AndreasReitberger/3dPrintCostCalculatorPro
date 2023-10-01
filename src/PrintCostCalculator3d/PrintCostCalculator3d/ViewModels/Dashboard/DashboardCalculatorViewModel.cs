@@ -2122,7 +2122,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             CreateMaterialViewInfos();
             CreateWorkstepViewInfos();
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void RegisterMessages()
@@ -2178,7 +2178,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                                 Application.Current.Dispatcher.Invoke(() =>
                                 {
-                                    logger.Info(string.Format(Strings.EventGcodeFileParseSucceededFormated, gc.FileName, gc.ParsingDuration.ToString()));
+                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventGcodeFileParseSucceededFormated, gc.FileName, gc.ParsingDuration.ToString()));
                                     Files.Add(new File3d()
                                     {
                                         FileName = gc.FileName,
@@ -2711,7 +2711,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -3106,7 +3106,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         );
                     if (string.IsNullOrEmpty(name))
                     {
-                        logger.Error(string.Format(
+                        LogHelper.LogErrorThreadSave(logger, string.Format(
                             Strings.EventExceptionOccurredFormated,
                             nameof(SaveAsCalculationProfileAction),
                             string.Format(Strings.EventEnteredValueWasInvalidFormated), name));
@@ -3428,7 +3428,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 Gcode = null;
                 Calculation = null;
                 OnPropertyChanged(nameof(CanBeSaved));
-                //logger.Info(Strings.EventFormCleared);
             }
             catch (Exception exc)
             {
@@ -3810,19 +3809,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 // Add or update the calculation to the database
                 await DatabaseHandler.Instance.SetCalculationWithChildrenAsync(Calculation);
-                /*
-                try
-                {
-                    string filePath = Path.Combine(SettingsManager.GetSettingsLocation(), "calculations.xml");
-                    SharedCalculatorInstance.SaveCurrentSessionCalculations(filePath);
-                }
-                catch (Exception exc)
-                {
-                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                }
-                */
                 SelectedInfoTab = 0;
-                logger.Info(string.Format(Strings.EventCalculationDoneFormated, calculation.Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationDoneFormated, calculation.Name));
                 await ShowCalculationResult(calculation);
             }
             catch (Exception exc)
@@ -3930,7 +3918,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         try
                         {
                             bool result = Calculator3dExporter.EncryptAndSerialize(saveFileDialog.FileName, Calculation);
-                            logger.Info(string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
                             if (result)
                             {
                                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
@@ -4008,7 +3996,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             Strings.DialogLoadCalculationFailedHeadline,
                             Strings.DialogLoadCalculationFailedContent
                         );
-                        logger.Error(exc.Message);
+                        LogHelper.LogErrorThreadSave(logger, exc.Message);
                     }
                 }
             }
@@ -4055,7 +4043,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Percentage = instance.Percentage,
                         CalculationType = instance.CalculationType,
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, CustomAdditions[CustomAdditions.Count - 1].Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, CustomAdditions[CustomAdditions.Count - 1].Name));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -4132,11 +4120,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     bool result = true;//await readFileInformation(file);
                                     if (result)
                                     {
-                                        logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                     }
                                     else
                                     {
-                                        logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, file));
+                                        LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventCouldNotReadFileInformation, file));
                                     }
                                 }
 
@@ -4230,11 +4218,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     bool result = true; //await readFileInformation(file);
                                     if (result)
                                     {
-                                        logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                     }
                                     else
                                     {
-                                        logger.Warn(string.Format(Strings.EventCouldNotReadFileInformation, file));
+                                        LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventCouldNotReadFileInformation, file));
                                     }
                                 }
                             }
@@ -4274,7 +4262,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     string path = Path.GetDirectoryName(StlFile.StlFilePath);
                     FileManager.OpenFileOrParentFolder(path);
-                    logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                 }
                 else
                 {
@@ -4288,7 +4276,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             string path = Path.GetDirectoryName(file.StlFilePath);
                             FileManager.OpenFileOrParentFolder(path);
-                            logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                         }
                         OnPropertyChanged(nameof(StlFiles));
                     }
@@ -4322,7 +4310,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 continue;
                             }
 
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             _ = StlFiles.Remove(file);
                         }
                     }
@@ -4351,7 +4339,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     string path = Path.GetDirectoryName(Gcode.FilePath);
                     FileManager.OpenFileOrParentFolder(path);
-                    logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                 }
                 else
                 {
@@ -4365,7 +4353,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             string path = Path.GetDirectoryName(file.FilePath);
                             FileManager.OpenFileOrParentFolder(path);
-                            logger.InfoFormat(Strings.EventOpenFolderFormated, path);
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                         }
                     }
                 }
@@ -4450,7 +4438,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             {
                                 continue;
                             }
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = file, Action = MessagingAction.Remove });
                             _ = Gcodes.Remove(file);
                         }
@@ -4490,8 +4478,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             {
                                 continue;
                             }
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            //WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = file, Action = MessagingAction.Remove });
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
                             _ = Files.Remove(file);
                         }
                         OnPropertyChanged(nameof(Files));
@@ -4823,7 +4810,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     try
                     {
                         bool result = Calculator3dExporter.EncryptAndSerialize(saveFileDialog.FileName, Calculation);
-                        logger.Info(string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
                         if (result)
                         {
                             MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
@@ -4971,10 +4958,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.ClearHelixView });
                     }
                     WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.Remove });
-
                     _ = Gcodes.Remove(gcode);
-                    logger.Info(string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
-                    //this.ReplacementCosts = printer.Price;
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
                 }
             }
             catch (Exception exc)
@@ -5021,7 +5006,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     Files.Add(file);
                     if (Files.Count > 0)
                     {
-                        logger.Info(string.Format(Strings.EventAddedItemFormated, Files[^1]?.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Files[^1]?.Name));
                     }
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
                 }, instance =>
@@ -5277,7 +5262,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
@@ -5315,7 +5300,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, printer.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
 
                         // Refresh
                         await Task.Run(async () => await LoadPrintersAction());
@@ -5342,7 +5327,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     newPrinter.Model = string.Format("{0}_{1}", newPrinter.Model.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newPrinter.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newPrinter.Name));
 
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
@@ -5373,7 +5358,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
                     }
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -5414,7 +5399,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     newMaterial.Name = string.Format("{0}_{1}", newMaterial.Name.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(newMaterial);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -5442,7 +5427,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadMaterialsAction());
@@ -5484,7 +5469,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeleteMaterialAsync(material);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, material.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
                         await Task.Run(async () => await LoadMaterialsAction());
@@ -5534,7 +5519,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
 
                         await DatabaseHandler.Instance.DeleteCalculationAsync(calc);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, calc.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, calc.Name));
 
                         // Refresh list
                         await Task.Run(async () => await LoadCalculationsAction());
@@ -5593,7 +5578,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                         await DatabaseHandler.Instance.DeleteCalculationAsync(obj.Calculation);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Calculation.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Calculation.Name));
                     }
                     OnPropertyChanged(nameof(Calculations));
                     // Refresh customers
@@ -5626,7 +5611,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -5661,7 +5646,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     );
                 if (res == MessageDialogResult.Affirmative)
                 {
-                    logger.Info(string.Format(Strings.EventDeletedItemFormated, workstep.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, workstep.Name));
                     await DatabaseHandler.Instance.DeleteWorkstepAsync(workstep);
 
                     // Refresh list
@@ -5683,7 +5668,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     newWorkstep.Id = Guid.NewGuid();
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -5975,7 +5960,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     SelectedInfoTab = 0;
                     OnPropertyChanged(nameof(Calculation));
                     OnPropertyChanged(nameof(CanBeSaved));
-                    logger.Info(string.Format(Strings.EventCalculationLoadedFormated, Calculation.Name, calculation.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationLoadedFormated, Calculation.Name, calculation.Name));
                     if (ShowCalculationResultPopup)
                     {
                         if (!Calculation.IsCalculated)
@@ -5985,7 +5970,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    logger.Warn(string.Format(Strings.EventCalculationLoadFailedFormated, calculation.Name));
+                    LogHelper.LogWarningFormatThreadSave(logger, string.Format(Strings.EventCalculationLoadFailedFormated, calculation.Name));
                 }
             }
             catch (Exception exc)
@@ -5994,7 +5979,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     Strings.DialogLoadCalculationFailedHeadline,
                     Strings.DialogLoadCalculationFailedContent
                 );
-                logger.Error(exc.Message);
+                LogHelper.LogErrorThreadSave(logger, exc.Message);
             }
         }
 

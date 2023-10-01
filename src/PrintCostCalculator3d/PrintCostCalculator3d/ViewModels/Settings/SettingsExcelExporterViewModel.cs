@@ -226,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 SelectedTemplateView = Templates.FirstOrDefault();
                             }
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsExcelExporterViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsExcelExporterViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -289,7 +289,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated,
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated,
                         SelectedTemplateView.Settings[SelectedTemplateView.Settings.Count - 1].ToString()));
                 }, instance =>
                 {
@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Settings = instance.Settings,
 
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Templates[Templates.Count - 1].ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Templates[Templates.Count - 1].ToString()));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -411,7 +411,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     try
                     {
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, SelectedSetting.ToString()));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, SelectedSetting.ToString()));
                         _ = SelectedTemplateView.Settings.Remove(SelectedSetting);
                     }
                     catch (Exception exc)

@@ -176,7 +176,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LoadItem(maintenance);
                 }
                 Task.Run(async () => await OnDialogVisibleAsync());
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {

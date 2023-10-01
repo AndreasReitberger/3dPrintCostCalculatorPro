@@ -137,14 +137,14 @@ namespace PrintCostCalculator3d
                         {
 
                         }
-                        logger.Info($"Database successfully initialized: {database}");
+                        LogHelper.LogInfoThreadSave(logger, $"Database successfully initialized: {database}");
                     }
                     // Presets
                     database = DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Presets);
                     DatabasePresetsHandler.Instance = new DatabasePresetsHandler(database);
                     if (DatabasePresetsHandler.Instance.IsInitialized)
                     {
-                        logger.Info($"Presets database successfully initialized: {database}");
+                        LogHelper.LogInfoThreadSave(logger, $"Presets database successfully initialized: {database}");
                         //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     }
                 }
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d
                     //var attributes = tables.FirstOrDefault(mapping => mapping.TableName == "calculationattributes");
                     //await DatabaseHandler.Instance.ClearTableAsync(attributes);
                     //await DatabaseHandler.Instance.TryDropTableAsync(attributes);
-                    logger.Error($"Database failed to initialize: {dataPath}\nException: {ex.Message}");
+                    LogHelper.LogErrorThreadSave(logger, $"Database failed to initialize: {dataPath}\nException: {ex.Message}");
                 }
                 // Load localization (requires settings to be loaded first)               
                 string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);

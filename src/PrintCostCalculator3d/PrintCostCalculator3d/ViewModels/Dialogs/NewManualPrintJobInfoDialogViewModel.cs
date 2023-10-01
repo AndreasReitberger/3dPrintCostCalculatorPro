@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 LoadItem(file ?? new File3d());
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -192,7 +192,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
 
             Task.Run(OnDialogVisibleAsync);
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -233,7 +233,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
                         }
                         catch (Exception exc)
                         {

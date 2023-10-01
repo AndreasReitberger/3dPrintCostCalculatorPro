@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Worksheet = temp.WorkSheetName;
                 Property = temp.Attribute;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {

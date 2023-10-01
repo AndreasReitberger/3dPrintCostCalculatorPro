@@ -139,7 +139,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 LoadItem(server ?? new OctoPrintClient() { Port = GlobalStaticConfiguration.OctoPrint_DefaultPort });
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

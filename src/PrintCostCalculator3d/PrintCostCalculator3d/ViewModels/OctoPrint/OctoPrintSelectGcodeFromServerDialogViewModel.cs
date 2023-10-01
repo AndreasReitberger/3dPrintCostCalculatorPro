@@ -408,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Location = Locations?.FirstOrDefault();
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintSelectGcodeFromServerDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(OctoPrintSelectGcodeFromServerDialogViewModel));
                         }
                         catch (Exception exc)
                         {

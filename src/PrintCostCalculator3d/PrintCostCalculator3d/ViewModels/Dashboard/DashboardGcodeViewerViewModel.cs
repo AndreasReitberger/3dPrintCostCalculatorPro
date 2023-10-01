@@ -445,7 +445,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.Gcodes);
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         void RegisterMessages()
@@ -646,7 +646,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeViewerViewModel));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeViewerViewModel)));
                         }
                         catch (Exception exc)
                         {
@@ -926,7 +926,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (p is Gcode gcode)
                 {
                     _ = Gcodes.Remove(gcode);
-                    logger.Info(string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
                 }
             }
             catch (Exception exc)

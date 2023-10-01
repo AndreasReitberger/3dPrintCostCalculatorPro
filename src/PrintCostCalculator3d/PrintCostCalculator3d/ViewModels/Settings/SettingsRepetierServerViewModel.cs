@@ -294,7 +294,7 @@ namespace PrintCostCalculator3d.ViewModels
                             //UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsRepetierServerViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsRepetierServerViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -424,7 +424,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     RepetierClient server = InstanceConverter.GetServerFromInstance(instance);
                     Servers.Add(server);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -471,7 +471,7 @@ namespace PrintCostCalculator3d.ViewModels
                     RepetierClient server = InstanceConverter.GetServerFromInstance(instance);
                     Servers.Add(server);
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, server.ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -519,7 +519,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             continue;
                         }
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj));
                         _ = Servers.Remove(obj);
                     }
                     OnPropertyChanged(nameof(Servers));
@@ -548,7 +548,7 @@ namespace PrintCostCalculator3d.ViewModels
                     UpdateServerFromInstance(instance, server);
                     await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.RepetierServerPro_Servers, Servers);
 
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, server));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, server, server));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -586,7 +586,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (res == MessageDialogResult.Affirmative)
                     {
                         _ = Servers.Remove(instance);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, instance.ToString()));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, instance.ToString()));
                     }
                 }
             }
@@ -612,7 +612,7 @@ namespace PrintCostCalculator3d.ViewModels
                     UpdateServerFromInstance(instance, server);
 
                     await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.RepetierServerPro_Servers, Servers);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, server, (RepetierClient)parameter));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, server, (RepetierClient)parameter));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -689,7 +689,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await newServer.CheckOnlineAsync();
                     Servers.Add(newServer);
 
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newServer.ServerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newServer.ServerName));
                 }
             }
             catch (Exception exc)
@@ -721,7 +721,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorFormatThreadSave(logger, Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
             }
         }
         public async Task CheckServersOnlineStateAsync()

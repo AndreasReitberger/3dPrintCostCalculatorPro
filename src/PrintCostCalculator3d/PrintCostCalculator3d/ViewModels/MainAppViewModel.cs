@@ -550,11 +550,9 @@ namespace PrintCostCalculator3d.ViewModels
                 // Set windows title if admin
                 if (ConfigurationManager.Current.IsAdmin)
                 {
-                    //MainWindow.Title = $"[{Strings.Administrator}] {MainWindow.Title}";
-                    //MainWindow.Title = GetMainViewTitle();
-                    logger.Debug(string.Format(Strings.EventUserIsAdministratorFormated, Environment.UserName));
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventUserIsAdministratorFormated, Environment.UserName);
                 }
-                logger.Info(Strings.EventApplicationStartup);
+                LogHelper.LogInfoThreadSave(logger, Strings.EventApplicationStartup);
 
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, nameof(InitMainView), logger);
@@ -991,7 +989,7 @@ namespace PrintCostCalculator3d.ViewModels
             Stopwatch watch = new();
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
-            logger.Info(Strings.EventCheckForUpdates);
+            LogHelper.LogInfoThreadSave(logger, Strings.EventCheckForUpdates);
             if (UseNewUpdateManager)
             {
                 throw new NotSupportedException("This is not supported yet!");
@@ -1013,13 +1011,13 @@ namespace PrintCostCalculator3d.ViewModels
         void Updater_NoUpdateAvailable(object sender, EventArgs e)
         {
 #if DEBUG
-            logger.InfoFormat(Strings.EventNoUpdateAvailable, e.ToString());
+            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventNoUpdateAvailable, e.ToString());
 #endif
         }
 
         void Updater_Error(object sender, EventArgs e)
         {
-            logger.ErrorFormat(Strings.EventUpdateErrorFormated, e.ToString());
+            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventUpdateErrorFormated, e.ToString());
             //  Log
         }
 
@@ -1030,7 +1028,7 @@ namespace PrintCostCalculator3d.ViewModels
                 UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
                 IsUpdateAvailable = true;
             });
-            logger.InfoFormat(Strings.EventUpdateAvailableToVersionFormated, e.Version);
+            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventUpdateAvailableToVersionFormated, e.Version);
         }
 
         #endregion
@@ -1106,7 +1104,7 @@ namespace PrintCostCalculator3d.ViewModels
                             password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -1505,7 +1503,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     string uri = (string)url;
                     ConfirmExternalUriHelper.OpenExternalUri(uri);
-                    logger.InfoFormat(Strings.EventOpenUri, uri);
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenUri, uri);
                 }
 
             }
@@ -1522,7 +1520,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 string uri = (string)url;
                 ConfirmExternalUriHelper.OpenExternalUri(uri);
-                logger.InfoFormat(Strings.EventOpenUri, uri);
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenUri, uri);
             }
             catch (Exception exc)
             {
@@ -1561,7 +1559,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 string uri = GlobalStaticConfiguration.DocumentationUri;
                 ConfirmExternalUriHelper.OpenExternalUri(uri);
-                logger.Info(string.Format(Strings.EventOpenUri, uri));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
             }
             catch (Exception exc)
             {
@@ -1600,7 +1598,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         Tuple<bool, string> result = await LicenseManager.ActivateLicenseWooSlAsync(licenseInfo);
                         licenseInfo.IsLicenseActive = result.Item1;
-                        logger.InfoFormat(Strings.EventLicenseCheckMessageFormated, result.Item2);
+                        LogHelper.LogInfoFormatThreadSave(logger, Strings.EventLicenseCheckMessageFormated, result.Item2);
                     }
 
                     // Check the license
