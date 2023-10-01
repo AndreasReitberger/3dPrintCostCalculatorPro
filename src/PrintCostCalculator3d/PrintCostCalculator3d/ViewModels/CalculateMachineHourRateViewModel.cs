@@ -251,7 +251,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -293,11 +292,9 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await DispatchManager.UpdateINewTaskAsync(() => IsLoadingPrinters = true );
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
-                        //CreateViewInfos();
                         IsLoadingPrinters = false;
                     });
                 });
@@ -363,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                HourlyMachineRates.Add(Machine);
+                await DispatchManager.UpdateUIThreadSaveAsync(() => HourlyMachineRates.Add(Machine));
                 if (Printer != null)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
@@ -485,10 +482,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand DeleteSelectedMachineHourRatesCommand =>
             new RelayCommand(async (p) => await DeleteSelectedMachineHourRatesAction(), p => DeleteSelectedMachineHourRatesCommand_CanExcecute());
-        bool DeleteSelectedMachineHourRatesCommand_CanExcecute()
-        {
-            return SelectedMachineHourRatesView?.Count > 0;
-        }
+        bool DeleteSelectedMachineHourRatesCommand_CanExcecute() => SelectedMachineHourRatesView?.Count > 0;       
         async Task DeleteSelectedMachineHourRatesAction()
         {
             try
@@ -507,7 +501,6 @@ namespace PrintCostCalculator3d.ViewModels
                             continue;
                         }
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        //_ = HourlyMachineRates.Remove(obj.MachineHourRate);
                         await DatabaseHandler.Instance.DeleteHourlyMachineRateAsync(obj.MachineHourRate);
                     }
                     // Refresh list
@@ -522,10 +515,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand EditSelectedMachineHourRateCommand =>
             new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
-        bool EditSelectedMachineHourRateCommand_CanExecute()
-        {
-            return SelectedMachineHourRateView != null && SelectedMachineHourRatesView?.Count == 1;
-        }
+        bool EditSelectedMachineHourRateCommand_CanExecute() => SelectedMachineHourRatesView?.Count == 1;
         async Task EditSelectedMachineHourRateAction()
         {
             try
@@ -583,8 +573,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     // Get list of printers using this hourly machine rate calculation
-                    List<Printer3d> printers = Printers.Where(printer => printer.HourlyMachineRate != null
-                        && printer.HourlyMachineRate.Id == selectedHourlyMachineRate.Id
+                    List<Printer3d>? printers = Printers?.Where(printer => printer?.HourlyMachineRate?.Id == selectedHourlyMachineRate?.Id
                     )?.ToList();
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
