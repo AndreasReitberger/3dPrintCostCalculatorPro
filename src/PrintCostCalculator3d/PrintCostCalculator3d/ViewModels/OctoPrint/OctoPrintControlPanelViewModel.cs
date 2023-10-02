@@ -1037,7 +1037,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool res = await Instance.SetFeedRateAsync(SetSpeedMultiplier);
                 if (res)
                 {
-                    SpeedMultiplier = SetSpeedMultiplier;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier );
                 }
             }
             else
@@ -1058,7 +1058,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool res = await Instance.SetFlowRateAsync(SetFlowMultiplier);
                 if (res)
                 {
-                    FlowMultiplier = SetFlowMultiplier;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier );
                 }
             }
             else
@@ -1152,7 +1152,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierDeleteModelsHeadline,
                             Strings.DialogRepetierDeleteModelsContent,
@@ -1161,8 +1160,12 @@ namespace PrintCostCalculator3d.ViewModels
                 if (result == MessageDialogResult.Affirmative)
                 {
                     _ = await Instance.DeleteFileAsync(modelInfo.Model.File);
-                    Models = await Instance.GetAllFilesAsync(Location.Location);
-                    CreateModelViewInfos();
+                    ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Models = models;
+                        CreateModelViewInfos();
+                    });
                 }
             }
             catch (Exception exc)
@@ -1181,7 +1184,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierPrintModelHeadline,
                             string.Format(Strings.DialogRepetierPrintModelFormatedContent, modelInfo.Model.Name),
@@ -1214,7 +1216,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierPrintModelHeadline,
                             string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
@@ -1244,7 +1245,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         return;
                     }
-
                     MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogRepetierPrintModelHeadline,
                                 string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
@@ -1288,7 +1288,7 @@ namespace PrintCostCalculator3d.ViewModels
                             if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                             {
                                 string targetUri = refs.Download.OriginalString;
-                                IsDownloading = true;
+                                await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = true );
                                 byte[] fileArray = await Instance.DownloadFileFromUriAsync(targetUri, 100000);
                                 if (fileArray != null)
                                 {
@@ -1335,7 +1335,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsDownloading = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = false );
         }
 
         #endregion
@@ -1403,7 +1403,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoadingFiles = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true );
                 if (Instance.IsReady)
                 {
                     if (Instance.IsOnline)
@@ -1418,7 +1418,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Strings.DialogOctoPrintServerOfflineContent
                             );
                     }
-                    IsLoadingFiles = false;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
                 }
                 else
                 {
@@ -1427,12 +1427,12 @@ namespace PrintCostCalculator3d.ViewModels
                         Strings.DialogOctoPrintServerNotConfiguredContent
                         );
                 }
-                IsLoadingFiles = false;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                IsLoadingFiles = false;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
             }
         }
 
@@ -1446,8 +1446,12 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Instance.IsOnline)
                     {
                         // fetch files and folders from the server
-                        Models = await Instance.GetAllFilesAsync(Location.Location);
-                        CreateModelViewInfos();
+                        ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Models = models;
+                            CreateModelViewInfos();
+                        });
                     }
                     else
                     {
@@ -1558,8 +1562,12 @@ namespace PrintCostCalculator3d.ViewModels
                         OctoPrintModel model = ModelViewInfos.Model;
                         _ = await Instance.DeleteFileAsync(model.File);
                     }
-                    Models = await Instance.GetAllFilesAsync(Location.Location);
-                    CreateModelViewInfos();
+                    ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Models = models;
+                        CreateModelViewInfos();
+                    });
                 }
             }
             catch (Exception exc)

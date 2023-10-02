@@ -2351,7 +2351,6 @@ namespace PrintCostCalculator3d.ViewModels
                 },
                     _dialogCoordinator
                 );
-
                 _childWindow.Content = new QuickSettingsDialogView()
                 {
                     DataContext = viewModel
@@ -2425,15 +2424,18 @@ namespace PrintCostCalculator3d.ViewModels
                                 }
                                 break;
                         }
-                        if (view != null)
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            TabItems.Add(new DragablzTabItem(GetLocalizedTabName(instance.TabContent), view, _tabId));
-                        }
-                        SelectedTabIndex = TabItems.Count - 1;
+                            if (view != null)
+                            {
+                                TabItems.Add(new DragablzTabItem(GetLocalizedTabName(instance.TabContent), view, _tabId));
+                            }
+                            SelectedTabIndex = TabItems.Count - 1;
+                        });
                     }
                     else
                     {
-                        SelectedTabIndex = TabItems.IndexOf(item);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => SelectedTabIndex = TabItems.IndexOf(item));
                     }
                 }, instance =>
                 {
@@ -2617,17 +2619,20 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         else
                         {
-                            Gcode = GcodeParser.Instance.FromOctoPrintFile(octoFile);
-                            Gcodes.Add(Gcode);
-                            Files.Add(new File3d()
-                            {
-                                Name = Gcode.FileName,
-                                FileName = Gcode.FileName,
-                                FilePath = Gcode.FilePath,
-                                PrintTime = Gcode.PrintTime,
-                                Volume = Gcode.ExtrudedFilamentVolume,
-                                Weight = new ModelWeight(-1, Unit.Gram),
-                            });
+                            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                             {
+                                 Gcode = GcodeParser.Instance.FromOctoPrintFile(octoFile);
+                                 Gcodes.Add(Gcode);
+                                 Files.Add(new File3d()
+                                 {
+                                     Name = Gcode.FileName,
+                                     FileName = Gcode.FileName,
+                                     FilePath = Gcode.FilePath,
+                                     PrintTime = Gcode.PrintTime,
+                                     Volume = Gcode.ExtrudedFilamentVolume,
+                                     Weight = new ModelWeight(-1, Unit.Gram),
+                                 });
+                             });
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Gcode.FileName));
                         }
                     }
@@ -2868,10 +2873,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (SelectedStlFiles.Count == 0)
+                if (SelectedStlFiles?.Count == 0)
                     return;
 
-                else if (SelectedStlFiles.Count == 1)
+                else if (SelectedStlFiles?.Count == 1)
                 {
                     string path = Path.GetDirectoryName(StlFile.StlFilePath);
                     FileManager.OpenFileOrParentFolder(path);
@@ -2927,7 +2932,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 continue;
                             }
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            _ = StlFiles.Remove(file);
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => _ = StlFiles.Remove(file));
                         }
                     }
                     catch (Exception exc)
@@ -2949,11 +2954,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (SelectedGcodeFiles.Count == 0)
+                if (SelectedGcodeFiles?.Count == 0)
                 {
                     return;
                 }
-                else if (SelectedGcodeFiles.Count == 1)
+                else if (SelectedGcodeFiles?.Count == 1)
                 {
                     string path = Path.GetDirectoryName(Gcode.FilePath);
                     FileManager.OpenFileOrParentFolder(path);
@@ -3012,7 +3017,6 @@ namespace PrintCostCalculator3d.ViewModels
                     _dialogCoordinator,
                     Gcode
                 );
-
                 _childWindow.Content = new GcodeEditorDialogView()
                 {
                     DataContext = newGcodeViewDialogViewModel
@@ -3038,15 +3042,17 @@ namespace PrintCostCalculator3d.ViewModels
                 if (!IsTabAvailable(DashboardTabContentType.GcodeEditor))
                 {
                     UserControl view = new DashboardGcodeEditorView(DashboardTabContentType.GcodeEditor);
-                    if (view != null)
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        TabItems.Add(new DragablzTabItem(GetLocalizedTabName(DashboardTabContentType.GcodeEditor), view, _tabId));
-                    }
-                    SelectedTabIndex = TabItems.Count - 1;
+                        if (view != null)
+                        {
+                            TabItems.Add(new DragablzTabItem(GetLocalizedTabName(DashboardTabContentType.GcodeEditor), view, _tabId));
+                        }
+                        SelectedTabIndex = TabItems.Count - 1;
+                    });
                 }
-                if (SelectedGcodeFiles != null && SelectedGcodeFiles.Count > 0)
+                if (SelectedGcodeFiles != null && SelectedGcodeFiles?.Count > 0)
                 {
-
                     WeakReferenceMessenger.Default.Send(new GcodesEditActionMessage()
                     {
                         GcodeFiles = SelectedGcodeFiles.Cast<Gcode>().ToList(),
@@ -3086,7 +3092,7 @@ namespace PrintCostCalculator3d.ViewModels
                             }
 
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            _ = Gcodes.Remove(file);
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Gcodes.Remove(file));
                         }
                         OnPropertyChanged(nameof(Gcodes));
                     }
@@ -3176,16 +3182,18 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (Calculations.Count == 0)
+                if (Calculations?.Count == 0)
                 {
                     return;
                 }
-
-                SelectedCalculationsView = AllCalcsSelected
-                    ? new ArrayList()
-                    : new ArrayList(CalculationViews.OfType<CalculationViewInfo>()
-                                .ToList());
-                AllCalcsSelected = !AllCalcsSelected;
+                DispatchManager.UpdateUIThreadSave(() =>
+                {
+                    SelectedCalculationsView = AllCalcsSelected
+                        ? new ArrayList()
+                        : new ArrayList(CalculationViews.OfType<CalculationViewInfo>()
+                                    .ToList());
+                    AllCalcsSelected = !AllCalcsSelected;
+                });
             }
             catch (Exception exc)
             {
@@ -3374,7 +3382,6 @@ namespace PrintCostCalculator3d.ViewModels
                     , ExporterTarget.Single
                     , _dialogCoordinator
                     );
-
                     _dialog.Content = new ExportCalculationsDialogView()
                     {
                         DataContext = exportCalculationsViewModel
@@ -3490,7 +3497,6 @@ namespace PrintCostCalculator3d.ViewModels
                         Date = Date,
                     };
                     PdfHandler.ExportToPdf(currentCalculation, filePath, settings, null, CultureInfo.CurrentCulture);
-
                     if (File.Exists(filePath))
                     {
                         MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,

@@ -1123,7 +1123,7 @@ namespace PrintCostCalculator3d.ViewModels
         async Task RefreshAction()
         {
             //IsRefreshing = true;
-            IsConnecting = true;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true );
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
             try
             {
@@ -1158,7 +1158,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsConnecting = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false );
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
 

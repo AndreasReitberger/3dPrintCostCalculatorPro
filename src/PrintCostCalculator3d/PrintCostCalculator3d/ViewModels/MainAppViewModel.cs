@@ -1584,7 +1584,6 @@ namespace PrintCostCalculator3d.ViewModels
             NewLicenseDialogViewModel licenseViewModel = new(async instance =>
             {
                 await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
-
                 LicenseInfo licenseInfo = new()
                 {
                     ID = instance.Id,
@@ -1606,9 +1605,11 @@ namespace PrintCostCalculator3d.ViewModels
                     if (licenseInfo.IsLicenseActive)
                     {
                         licenseInfo.LastLicenseCheck = DateTime.Now;
-                        LicenseManager.AddLicense(licenseInfo);
-                        LicenseManager.SaveToDatabase();
-
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            LicenseManager.AddLicense(licenseInfo);
+                            LicenseManager.SaveToDatabase();
+                        });
                         _ = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogLicenseActivationSucceededHeadline,
                             Strings.DialogLicenseActivationSucceededContent
@@ -1618,16 +1619,18 @@ namespace PrintCostCalculator3d.ViewModels
                     else
                     {
                         // Remove all existing license
-                        for (int i = 0; i < LicenseManager.Licenses.Count; i++)
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            LicenseManager.RemoveLicense(LicenseManager.Licenses[i]);
-                        }
+                            for (int i = 0; i < LicenseManager.Licenses.Count; i++)
+                            {
+                                LicenseManager.RemoveLicense(LicenseManager.Licenses[i]);
+                            }
 
-                        if (LicenseManager.LicensesChanged)
-                        {
-                            LicenseManager.SaveToDatabase();
-                        }
-
+                            if (LicenseManager.LicensesChanged)
+                            {
+                                LicenseManager.SaveToDatabase();
+                            }
+                        });
                         _ = await _dialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogLicenseActivationFailedHeadline,
                             Strings.DialogLicenseActivationFailedContent
@@ -1645,16 +1648,17 @@ namespace PrintCostCalculator3d.ViewModels
                 // Use Personal License
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.License_IsFirstStart, false);
                 // Remove all existing license
-                for (int i = 0; i < LicenseManager.Licenses.Count; i++)
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
-                    LicenseManager.RemoveLicense(LicenseManager.Licenses[i]);
-                }
-
-                if (LicenseManager.LicensesChanged)
-                {
-                    LicenseManager.SaveToDatabase();
-                }
-
+                    for (int i = 0; i < LicenseManager.Licenses.Count; i++)
+                    {
+                        LicenseManager.RemoveLicense(LicenseManager.Licenses[i]);
+                    }
+                    if (LicenseManager.LicensesChanged)
+                    {
+                        LicenseManager.SaveToDatabase();
+                    }
+                });
                 await _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
                 DispatchManager.UpdateUIThreadSave(() => MainWindow.Title = GetMainViewTitle());
             });
@@ -1663,7 +1667,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 DataContext = licenseViewModel
             };
-
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
             await customDialog.WaitUntilUnloadedAsync();
         }

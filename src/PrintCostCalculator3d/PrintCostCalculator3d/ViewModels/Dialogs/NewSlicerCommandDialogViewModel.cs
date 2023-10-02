@@ -192,7 +192,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Slicer_ActiveSlicer,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

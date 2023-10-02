@@ -171,26 +171,29 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoadingPrinters = true;
                 if (OctoPrintServer == null || !OctoPrintServer.IsReady)
                 {
                     return;
                 }
-
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
                 await OctoPrintServer.CheckOnlineAsync();
                 if (OctoPrintServer.IsOnline)
                 {
                     try
                     {
-                        Printers = await OctoPrintServer.GetAllPrinterProfilesAsync();
-                        if (Printers.Count > 0)
+                        ObservableCollection<OctoPrintPrinter> printers = await OctoPrintServer.GetAllPrinterProfilesAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            SelectedPrinter = Printers[0];
-                        }
+                            Printers = printers;
+                            if (Printers?.Count > 0)
+                            {
+                                SelectedPrinter = Printers[0];
+                            }
+                        });
                     }
                     catch (Exception exc)
                     {
-                        ErrorMessage = exc.Message;
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ErrorMessage = exc.Message );
                         LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
@@ -201,13 +204,16 @@ namespace PrintCostCalculator3d.ViewModels
                         Strings.DialogOctoPrintServerOfflineContent
                         );
                 }
-                IsLoadingPrinters = false;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
             }
             catch (Exception exc)
             {
-                ErrorMessage = exc.Message;
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                IsLoadingPrinters = false;
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    ErrorMessage = exc.Message;
+                    IsLoadingPrinters = false;
+                });
             }
         }
 

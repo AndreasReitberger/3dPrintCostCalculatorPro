@@ -653,7 +653,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region DragnDrop
+        [Obsolete("Seems not to used")]
         public ICommand OnDropFileCommand => new RelayCommand(async (p) => await OnDropFileAction(p));
+        [Obsolete("Seems not to used")]
         async Task OnDropFileAction(object p)
         {
             try

@@ -154,10 +154,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 SelectSupplierViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Name = instance.SelectedSupplier.Name;
-                    DebitorNumber = instance.SelectedSupplier.DebitorNumber;
-                    IsActive = instance.SelectedSupplier.IsActive;
-                    ShopUri = instance.SelectedSupplier.Website;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Name = instance.SelectedSupplier.Name;
+                        DebitorNumber = instance.SelectedSupplier.DebitorNumber;
+                        IsActive = instance.SelectedSupplier.IsActive;
+                        ShopUri = instance.SelectedSupplier.Website;
+                    });
 
                 }, instance =>
                 {
@@ -165,7 +168,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectSupplierDialog()
                 {
                     DataContext = newViewModel

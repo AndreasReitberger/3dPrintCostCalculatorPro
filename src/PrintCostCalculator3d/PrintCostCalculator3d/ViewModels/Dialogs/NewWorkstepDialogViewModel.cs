@@ -254,7 +254,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Categories = new ObservableCollection<WorkstepCategory>(categories) ?? new();
-                        //CreateManufacturerViewInfos();
                     });
                 });
             }
@@ -291,7 +290,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 });
-
                 _dialog.Content = new NewWorkstepCategoryDialog()
                 {
                     DataContext = newViewModel

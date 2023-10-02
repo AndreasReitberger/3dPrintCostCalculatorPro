@@ -477,7 +477,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()

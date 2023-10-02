@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Fields
-        public SfChart chart;
+        public SfChart? chart;
         #endregion
 
         #region Properties
@@ -986,7 +986,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     string filePath = string.Empty;
                     string fileName = SelectedCalculation?.Name;
-                    if (SelectedCalculation.Customer != null)
+                    if (SelectedCalculation?.Customer != null)
                     {
                         fileName += $"_{SelectedCalculation.Customer?.FullName}";
                     }
@@ -1139,14 +1139,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if (SelectedCalculation != null)
+                // Reload details
+                if (SelectedCalculation?.Printer != null)
                 {
-                    // Reload details
-                    if (SelectedCalculation.Printer != null)
-                    {
-                        LoadDetails();
-                    }
-                }
+                    LoadDetails();
+                }             
             }
             catch (Exception exc)
             {
@@ -1159,15 +1156,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if (SelectedCalculation != null)
+                // Reload details
+                if (SelectedCalculation?.Material != null)
                 {
-                    // Reload details
-                    if (SelectedCalculation.Material != null)
-                    {
-                        SelectedCalculation.CalculateCosts();
-                        LoadDetails();
-                    }
-                }
+                    SelectedCalculation.CalculateCosts();
+                    LoadDetails();
+                }            
             }
             catch (Exception exc)
             {

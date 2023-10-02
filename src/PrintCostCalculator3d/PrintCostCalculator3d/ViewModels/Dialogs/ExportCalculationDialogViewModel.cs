@@ -175,7 +175,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.ExporterExcel_Templates,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -219,43 +218,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ICommand CancelCommand { get; }
 
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
-        void BrowseFileAction()
-        {
-            ExportPath = FileManager.SaveFile(StaticStrings.FilterExcelFile, ExportPath);
-            /*
-            System.Windows.Forms.SaveFileDialog dialog = new();
-            if (File.Exists(ExportPath))
-            {
-                dialog.FileName = ExportPath;
-            }
-            dialog.Filter = "*.xlsx|*.xlsx";
-            System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-            {
-                ExportPath = dialog.FileName;
-            }
-            */
-        }
-
+        void BrowseFileAction() => ExportPath = FileManager.SaveFile(StaticStrings.FilterExcelFile, ExportPath);
+        
         public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
-        void BrowseFolderAction()
-        {
-            ExportPath = FileManager.BrowseFolder(ExportPath);
-            /*
-            System.Windows.Forms.FolderBrowserDialog dialog = new System.Windows.Forms.FolderBrowserDialog();
-
-            if (Directory.Exists(ExportPath))
-            {
-                dialog.SelectedPath = ExportPath;
-            }
-
-            System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-            {
-                ExportPath = dialog.SelectedPath;
-            }
-            */
-        }
+        void BrowseFolderAction() => ExportPath = FileManager.BrowseFolder(ExportPath);
         #endregion
 
         #region Lifecycle

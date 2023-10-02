@@ -1567,7 +1567,7 @@ namespace PrintCostCalculator3d.ViewModels
                 CreateModelViewInfos();
 
                 CurrentPathIsEmpty = Files.Count == 0;
-                IsLoadingFiles = false;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
                 Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnFilesChanged), nameof(RepetierControlPanelViewModel)));
             }
             catch (Exception exc)
@@ -2024,7 +2024,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsLoadingFiles = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
         #endregion

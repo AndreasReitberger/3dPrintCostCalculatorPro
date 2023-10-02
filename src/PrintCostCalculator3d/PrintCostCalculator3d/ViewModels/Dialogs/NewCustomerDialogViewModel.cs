@@ -299,8 +299,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Address address = InstanceConverter.GetAddressFromInstance(instance);
-                    //address.CustomerId = Id;
-                    DispatchManager.UpdateUIThreadSave(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Addresses.Add(address);
                         OnPropertyChanged(nameof(Addresses));

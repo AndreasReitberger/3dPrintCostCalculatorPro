@@ -755,77 +755,82 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsConnecting = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true );
                 if (Instance == null) return;
                 if (Instance.IsReady)
                 {
                     await Instance.CheckOnlineAsync();
-                    IsOnline = Instance.IsOnline;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline );
                     if (Instance.IsOnline)
                     {
-                        Printers = await Instance.GetAllPrinterProfilesAsync();
-                        if (Printers.Count > 0)
+                        var printers = await Instance.GetAllPrinterProfilesAsync();
+                        var versionInfo = await Instance.GetVersionInfoAsync();
+                        var connectionSettings = await Instance.GetConnectionSettingsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                         {
-                            //SelectedPrinter = Printers[0];
-                            //await RefreshModelListAction();
-                        }
-
-                        VersionInfo = await Instance.GetVersionInfoAsync();
-                        ConnectionSettings = await Instance.GetConnectionSettingsAsync();
-                        if (ConnectionSettings != null)
-                        {
-                            if (ConnectionSettings.Options != null)
+                            Printers = printers;
+                            if (Printers.Count > 0)
                             {
-                                Ports = new ObservableCollection<string>(ConnectionSettings.Options.Ports);
-                                Baudrates = new ObservableCollection<long>(ConnectionSettings.Options.Baudrates);
-                                PrinterProfiles = new ObservableCollection<OctoPrintConnectionSettingsPrinterProfile>(ConnectionSettings.Options.PrinterProfiles);
+                                //SelectedPrinter = Printers[0];
+                                //await RefreshModelListAction();
                             }
-                            if (ConnectionSettings.Current != null)
+
+                            VersionInfo = versionInfo;
+                            ConnectionSettings = connectionSettings;
+                            if (ConnectionSettings != null)
                             {
-                                SelectedSerialPort = ConnectionSettings.Current.Port ?? ConnectionSettings.Options.PortPreference.ToString();
-                                SelectedBaudrate = ConnectionSettings.Current.Baudrate != 0 ? ConnectionSettings.Current.Baudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference);
-                                SelectedPrinterProfile = PrinterProfiles.FirstOrDefault(pp =>
-                                    pp.Id == (string.IsNullOrEmpty(ConnectionSettings.Current.PrinterProfile) ? ConnectionSettings.Options.PrinterProfilePreference : ConnectionSettings.Current.PrinterProfile));
-                                if (SelectedPrinterProfile != null)
+                                if (ConnectionSettings.Options != null)
                                 {
-                                    if (IsInitialView)
+                                    Ports = new ObservableCollection<string>(ConnectionSettings.Options.Ports);
+                                    Baudrates = new ObservableCollection<long>(ConnectionSettings.Options.Baudrates);
+                                    PrinterProfiles = new ObservableCollection<OctoPrintConnectionSettingsPrinterProfile>(ConnectionSettings.Options.PrinterProfiles);
+                                }
+                                if (ConnectionSettings.Current != null)
+                                {
+                                    SelectedSerialPort = ConnectionSettings.Current.Port ?? ConnectionSettings.Options.PortPreference.ToString();
+                                    SelectedBaudrate = ConnectionSettings.Current.Baudrate != 0 ? ConnectionSettings.Current.Baudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference);
+                                    SelectedPrinterProfile = PrinterProfiles.FirstOrDefault(pp =>
+                                        pp.Id == (string.IsNullOrEmpty(ConnectionSettings.Current.PrinterProfile) ? ConnectionSettings.Options.PrinterProfilePreference : ConnectionSettings.Current.PrinterProfile));
+                                    if (SelectedPrinterProfile != null)
                                     {
-                                        DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == SelectedPrinterProfile.Id);
-                                        if (item == null)
+                                        if (IsInitialView)
                                         {
-                                            TabItems.Add(new DragablzTabItem(SelectedPrinterProfile.Id, new OctoPrintControlPanelView(SelectedPrinterProfile.Id, Instance), _tabId));
-                                            if (TabItems[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
-                                                await initView.OnViewVisibleAsync();
+                                            DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == SelectedPrinterProfile.Id);
+                                            if (item == null)
+                                            {
+                                                TabItems.Add(new DragablzTabItem(SelectedPrinterProfile.Id, new OctoPrintControlPanelView(SelectedPrinterProfile.Id, Instance), _tabId));
+                                                if (TabItems[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
+                                                    await initView.OnViewVisibleAsync();
 
-                                            SelectedTabIndex = TabItems.Count - 1;
+                                                SelectedTabIndex = TabItems.Count - 1;
+                                            }
+                                            else
+                                                SelectedTabIndex = TabItems.IndexOf(item);
+
+                                            IsInitialView = false;
                                         }
-                                        else
-                                            SelectedTabIndex = TabItems.IndexOf(item);
-
-                                        IsInitialView = false;
                                     }
-                                }
-                                ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
-
-                                if (AutoconnectOnStartup && IsStartup && (
-                                    ConnectionState == OctoPrintConnectionStates.Closed ||
-                                    ConnectionState == OctoPrintConnectionStates.Offline))
-                                {
-                                    bool res = await Instance.ConnectPrinterAsync(
-                                        SelectedSerialPort ?? ConnectionSettings.Options.PortPreference.ToString(),
-                                        SelectedBaudrate != 0 ? SelectedBaudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference), SelectedPrinterProfile.Id, true, true);
-                                    if (res)
+                                    ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
+                                    if (AutoconnectOnStartup && IsStartup && (
+                                        ConnectionState == OctoPrintConnectionStates.Closed ||
+                                        ConnectionState == OctoPrintConnectionStates.Offline))
                                     {
-                                        IsConnectingPrinter = true;
-                                        _dispatcherTimer.Start();
-                                        //ConnectionSettings = await OctoPrint.retrieveConnectionSettings();
-                                        //ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
+                                        bool res = await Instance.ConnectPrinterAsync(
+                                            SelectedSerialPort ?? ConnectionSettings.Options.PortPreference.ToString(),
+                                            SelectedBaudrate != 0 ? SelectedBaudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference), SelectedPrinterProfile.Id, true, true);
+                                        if (res)
+                                        {
+                                            IsConnectingPrinter = true;
+                                            _dispatcherTimer.Start();
+                                            //ConnectionSettings = await OctoPrint.retrieveConnectionSettings();
+                                            //ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
+                                        }
+                                        IsStartup = false;
                                     }
-                                    IsStartup = false;
+                                    //AutoconnectOnStartup = ConnectionSettings.Current.
                                 }
-                                //AutoconnectOnStartup = ConnectionSettings.Current.
                             }
-                        }
+                        });
                     }
                     else
                     {
@@ -847,7 +852,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsConnecting = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false );
         }
 
         #region GoToSettings
@@ -866,7 +871,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (Instance.IsReady)
                 {
-
                     await Instance.CheckOnlineAsync();
                     if (Instance.IsOnline)
                     {
@@ -904,7 +908,6 @@ namespace PrintCostCalculator3d.ViewModels
                     await Instance.CheckOnlineAsync();
                     if (Instance.IsOnline)
                     {
-
                         if (ConnectionState == OctoPrintConnectionStates.Operational)
                         {
                             bool res = await Instance.DisconnectPrinterAsync();
@@ -955,7 +958,6 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 _tabId++;
-
                 CustomDialog _dialog = new() { Title = Strings.Printers };
                 OctoPrintPrinterProfileSelectionDialogViewModel newViewModel = new(async instance =>
                 {
@@ -981,7 +983,6 @@ namespace PrintCostCalculator3d.ViewModels
                 , Instance
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new OctoPrintPrinterProfileSelectionDialogView()
                 {
                     DataContext = newViewModel

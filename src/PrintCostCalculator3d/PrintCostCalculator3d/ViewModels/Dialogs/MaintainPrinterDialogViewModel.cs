@@ -203,7 +203,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public ICommand CancelCommand { get; }
 
+        [Obsolete("Not used")]
         public ICommand SelectedMaterialChangedCommand => new RelayCommand((p) => SelectedMaterialChangedAction(p));
+        [Obsolete("Not used")]
         void SelectedMaterialChangedAction(object material)
         {
             try

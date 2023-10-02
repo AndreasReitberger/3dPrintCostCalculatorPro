@@ -746,7 +746,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newManufacturerViewModel
@@ -807,8 +806,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     });
                 if (!string.IsNullOrEmpty(attribute))
                 {
-                    DefaultAttributes.Add(attribute);
-                    AttributeName = attribute;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        DefaultAttributes.Add(attribute);
+                        AttributeName = attribute;
+                    });
                 }
                 else
                 {
@@ -828,10 +830,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (!string.IsNullOrEmpty(AttributeName))
                 {
-                    Material3dAttribute attribute = Attributes.FirstOrDefault(at => at.Attribute == AttributeName);
+                    Material3dAttribute? attribute = Attributes?.FirstOrDefault(at => at.Attribute == AttributeName);
                     if (attribute == null)
                     {
-                        Attributes.Add(new Material3dAttribute() { Attribute = AttributeName, Value = AttributeValue });
+                        Attributes?.Add(new Material3dAttribute() { Attribute = AttributeName, Value = AttributeValue });
                     }
                     else
                     {
@@ -865,26 +867,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     view.Filter = o =>
                     {
-                        Material3dType type = o as Material3dType;
-                        return type.Family == materialKind;
+                        Material3dType? type = o as Material3dType;
+                        return type?.Family == materialKind;
                     };
 
                     List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
                     if (filteredItems.Count > 0)
                     {
-                        //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
-                        var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
+                        Material3dType? typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
                         if (typeFound == null)
-                        //if(!filteredItems.Contains(TypeOfMaterial))
                         {
-                            TypeOfMaterial = filteredItems.FirstOrDefault();
-                            //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = filteredItems.FirstOrDefault());
+                            TypeOfMaterial = filteredItems?.FirstOrDefault();
                         }
                     }
                     else
                     {
                         TypeOfMaterial = null;
-                        //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = null);
                     }
                 });
             }
@@ -937,8 +935,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Make sure that the manufacturer is available
-                    Manufacturer manufacturer = Manufacturers
-                        .FirstOrDefault(item => item.Id == instance.SelectedManufacturer.Id);
+                    Manufacturer? manufacturer = Manufacturers?
+                        .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
                     if (manufacturer == null)
                     {
                         await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
@@ -952,7 +950,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectMaterialFromPresetsDialog()
                 {
                     DataContext = newViewModel

@@ -195,15 +195,15 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 string result = await _dialogCoordinator.ShowInputAsync(this,
-                        Strings.DialogRepetierCreateNewGroupHeadline,
-                        Strings.DialogRepetierCreateNewGroupContent,
-                        new MetroDialogSettings()
-                        {
-                            AffirmativeButtonText = Strings.Add,
-                            NegativeButtonText = Strings.Cancel,
+                    Strings.DialogRepetierCreateNewGroupHeadline,
+                    Strings.DialogRepetierCreateNewGroupContent,
+                    new MetroDialogSettings()
+                    {
+                        AffirmativeButtonText = Strings.Add,
+                        NegativeButtonText = Strings.Cancel,
 
-                        }
-                    );
+                    }
+                );
                 if (!string.IsNullOrEmpty(result))
                 {
 
@@ -228,7 +228,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         continue;
                     }
-
                     try
                     {
                         _File f = new(Path.GetFileName(file), file);
@@ -240,37 +239,6 @@ namespace PrintCostCalculator3d.ViewModels
                         LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
-                /*
-                System.Windows.Forms.OpenFileDialog openFileDialog = new()
-                {
-                    Filter = StaticStrings.FilterGCodeFile,
-                    Multiselect = true,
-                };
-
-                if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    foreach (string file in openFileDialog.FileNames)
-                    {
-                        string ext = Path.GetExtension(file);
-                        if (ext.ToLower() != ".gcode" && ext.ToLower() != ".gc" && ext.ToLower() != ".gco")
-                        {
-                            continue;
-                        }
-
-                        try
-                        {
-                            _File f = new(Path.GetFileName(file), file);
-                            Gcodes.Add(f);
-                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
-                        }
-                        catch (Exception exc)
-                        {
-                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                        }
-                    }
-
-                }
-                */
             }
             catch (Exception exc)
             {
@@ -363,14 +331,13 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsUploading = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true );
                 IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
                 int i = 0;
 
                 foreach (_File f in Gcodes)
                 {
-                    UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count);
-
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count));
                     bool res = await Server.UploadFileAsync(Location, Target, f.FilePath, false, false);
                     if (!res)
                     {
@@ -390,15 +357,17 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     i++;
                 }
-                Progress = 0;
-                Gcodes.Clear();
-
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    Progress = 0;
+                    Gcodes.Clear();
+                });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsUploading = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false );
         }
         public ICommand SaveCommand { get; }
 

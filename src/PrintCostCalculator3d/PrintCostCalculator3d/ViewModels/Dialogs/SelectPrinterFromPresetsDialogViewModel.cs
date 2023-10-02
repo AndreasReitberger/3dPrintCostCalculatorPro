@@ -1,10 +1,6 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -182,7 +178,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingManufacturers = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingManufacturers = true);
                     List<Manufacturer> manufacturers = await DatabasePresetsHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -192,8 +188,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             SelectedManufacturer = Manufacturers?.FirstOrDefault();
                             FilterPrinters();
                         }
+                        IsLoadingManufacturers = false;
                     });
-                    IsLoadingManufacturers = false;
                 });
             }
             catch (Exception exc)
@@ -217,14 +213,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingPrinters = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                     List<Printer3d> printers = await DatabasePresetsHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         CreateViewInfos();
+                        IsLoadingPrinters = false;
                     });
-                    IsLoadingPrinters = false;
                 });
             }
             catch (Exception exc)
@@ -259,11 +255,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         public ICommand SaveCommand { get; }
-        bool SaveCommand_CanExecute()
-        {
-            return SelectedPrinter != null;
-        }
-
+        bool SaveCommand_CanExecute() => SelectedPrinter != null;
         public ICommand CancelCommand { get; }
 
         #endregion

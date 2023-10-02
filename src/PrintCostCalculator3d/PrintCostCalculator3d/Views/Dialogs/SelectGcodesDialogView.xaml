@@ -566,6 +566,7 @@
                     <Style.Triggers>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=lbGcodeFiles, Path=SelectedItem}" Value="{x:Null}" />
                                 <Condition Binding="{Binding ElementName=lbFiles, Path=SelectedItem}" Value="{x:Null}" />
                                 <Condition Binding="{Binding ElementName=lbStlFiles, Path=SelectedItem}" Value="{x:Null}" />
                             </MultiDataTrigger.Conditions>

@@ -431,7 +431,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
-                        //CreateManufacturerViewInfos();
                     });
                 });
             }
@@ -455,11 +454,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 await Task.Run(async () =>
                 {
                     List<Supplier> suppliers = await DatabaseHandler.Instance.GetSuppliersWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Suppliers = new ObservableCollection<Supplier>(suppliers) ?? new();
-                        //CreateSupplierViewInfos();
                     });
                 });
             }
@@ -487,14 +484,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 SelectHourlyMachineRateDialogViewModel assignMHRViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    MachineHourRateCalculation = instance.MachineView.MachineHourRate;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => MachineHourRateCalculation = instance.MachineView.MachineHourRate );
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectHourlyMachineRateDialogView()
                 {
                     DataContext = assignMHRViewModel
@@ -538,7 +534,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 }
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectSlicerConfigDialog()
                 {
                     DataContext = dialogViewModel
@@ -573,7 +568,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newViewModel
@@ -608,7 +602,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newSupplierViewModel
@@ -636,8 +629,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     });
                 if (!string.IsNullOrEmpty(attribute))
                 {
-                    DefaultAttributes.Add(attribute);
-                    AttributeName = attribute;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                     {
+                         DefaultAttributes.Add(attribute);
+                         AttributeName = attribute;
+                     });
                 }
                 else
                 {
@@ -657,7 +653,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (!string.IsNullOrEmpty(AttributeName))
                 {
-                    Printer3dAttribute attribute = Attributes.FirstOrDefault(at => at.Attribute == AttributeName);
+                    Printer3dAttribute? attribute = Attributes.FirstOrDefault(at => at?.Attribute == AttributeName);
                     if (attribute == null)
                     {
                         Attributes.Add(new Printer3dAttribute() { Attribute = AttributeName, Value = AttributeValue });
@@ -689,27 +685,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Make sure that the manufacturer is available
-                    Manufacturer manufacturer = Manufacturers
-                        .FirstOrDefault(item => item.Id == instance.SelectedManufacturer.Id);
+                    Manufacturer? manufacturer = Manufacturers
+                        .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
                     if (manufacturer == null)
                     {
                         await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
                         await LoadManufacturersAction();
                     }
                     LoadItem(instance.SelectedPrinter);
-                    /*
-                    Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
-                    await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
-                    await Task.Run(async () => await LoadManufacturersAction());
-                    */
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectPrinterFromPresetsDialog()
                 {
                     DataContext = newViewModel
