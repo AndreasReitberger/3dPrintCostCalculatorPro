@@ -394,6 +394,7 @@ namespace PrintCostCalculator3d.ViewModels
             Applications = new CollectionViewSource { Source = AvailableApplications }.View;
             LogHelper.LogInfoThreadSave(logger, $"Application view created: {Applications.Cast<ApplicationViewInfo>()?.Count()}");
             ApplicationsVisible = new CollectionViewSource { Source = AvailableApplications }.View;
+            //ApplicationsHidden = new CollectionViewSource { Source = AvailableApplications }.View;
             ApplicationsVisible.Filter = o =>
             {
                 if (o is not ApplicationViewInfo info)
@@ -551,8 +552,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void ValidateHideVisibleApplications()
         {
-            IsVisibleToHideApplicationEnabled = ApplicationsVisible.Cast<ApplicationViewInfo>().Count() > 1 && VisibleApplicationSelectedItem != null;
-            IsHideToVisibleApplicationEnabled = ApplicationsHidden.Cast<ApplicationViewInfo>().Any() && HiddenApplicationSelectedItem != null;
+            IsVisibleToHideApplicationEnabled = ApplicationsVisible?.Cast<ApplicationViewInfo>().Count() > 1 && VisibleApplicationSelectedItem != null;
+            IsHideToVisibleApplicationEnabled = (ApplicationsHidden?.Cast<ApplicationViewInfo>().Any() ?? false) && HiddenApplicationSelectedItem != null;
 
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
         }
