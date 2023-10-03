@@ -408,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Location = Locations?.FirstOrDefault();
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(OctoPrintSelectGcodeFromServerDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(OctoPrintSelectGcodeFromServerDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -446,20 +446,24 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsConnecting = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true );
                 if (SelectedServer == null) return;
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    IsOnline = SelectedServer.IsOnline;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
                     if (SelectedServer.IsOnline)
                     {
-                        Printers = await SelectedServer.GetAllPrinterProfilesAsync();
-                        if (Printers.Count > 0)
+                        ObservableCollection<OctoPrintPrinter> printers = await SelectedServer.GetAllPrinterProfilesAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                         {
-                            SelectedPrinter = Printers[0];
-                            await RefreshModelListAction();
-                        }
+                            Printers = printers;
+                            if (Printers.Count > 0)
+                            {
+                                SelectedPrinter = Printers[0];
+                                await RefreshModelListAction();
+                            }
+                        });
                     }
                     else
                     {
@@ -481,7 +485,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsConnecting = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false );
         }
 
         public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await RefreshModelListAction());
@@ -489,16 +493,20 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoadingFiles = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true );
                 if (SelectedServer == null) return;
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    IsOnline = SelectedServer.IsOnline;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
                     if (SelectedServer.IsOnline)
                     {
-                        Models = await SelectedServer.GetAllFilesAsync(Location.Location);
-                        CreateModelViewInfos();
+                        var models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Models = models;
+                            CreateModelViewInfos();
+                        });
                     }
                     else
                     {
@@ -520,7 +528,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsLoadingFiles = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
         }
 
         public ICommand SelectedLocationChangedCommand => new RelayCommand(async (p) => await SelectedLocationChangedAction());
@@ -532,12 +540,16 @@ namespace PrintCostCalculator3d.ViewModels
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    IsOnline = SelectedServer.IsOnline;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
                     if (SelectedServer.IsOnline)
                     {
                         // fetch files and folders from the server
-                        Models = await SelectedServer.GetAllFilesAsync(Location.Location);
-                        CreateModelViewInfos();
+                        ObservableCollection<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Models = models;
+                            CreateModelViewInfos();
+                        });
                     }
                     else
                     {
@@ -638,7 +650,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 return;
             }
-
             try
             {
                 string p = SubFolders.Pop();

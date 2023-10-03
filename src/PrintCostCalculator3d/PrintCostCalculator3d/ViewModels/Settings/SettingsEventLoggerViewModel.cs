@@ -84,7 +84,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.EventLogger_AmountSavedLogs,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -95,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels
                             StoredEvents = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsEventLoggerViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsEventLoggerViewModel));
                         }
                         catch (Exception exc)
                         {

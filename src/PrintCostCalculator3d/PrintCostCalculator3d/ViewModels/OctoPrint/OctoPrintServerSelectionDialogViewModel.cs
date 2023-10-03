@@ -1,8 +1,5 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -92,6 +89,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
+        [Obsolete("Not used")]
         void SelectedServerChangedAction(object p)
         {
             if (p is OctoPrintClient server)

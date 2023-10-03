@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 LoadItem(file ?? new File3d());
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -192,7 +192,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
 
             Task.Run(OnDialogVisibleAsync);
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -217,7 +217,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -233,7 +232,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
                         }
                         catch (Exception exc)
                         {
@@ -265,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CalculateVolumeDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Volume = instance.Volume;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => Volume = instance.Volume );
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -297,14 +296,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CalculateWeightDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Weight = instance.Weight;
-                    Unit = instance.Unit;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Weight = instance.Weight;
+                        Unit = instance.Unit;
+                    });
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 );
-
                 _dialog.Content = new CalculateWeightDialog()
                 {
                     DataContext = newViewModel

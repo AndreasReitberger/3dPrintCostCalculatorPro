@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 LoadItem(server ?? new RepetierClient() { Port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort });
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -181,6 +181,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
         public ICommand CheckServerIsOnlineCommand => new RelayCommand((p) => CheckServerIsOnlineAction());
+        [Obsolete("Not used")]
         void CheckServerIsOnlineAction()
         {
             try

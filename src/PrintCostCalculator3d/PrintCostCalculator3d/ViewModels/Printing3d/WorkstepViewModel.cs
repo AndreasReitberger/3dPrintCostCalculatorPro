@@ -157,7 +157,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         void Worksteps_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -208,7 +208,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -239,14 +239,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingWorksteps = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true );
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
                         CreateViewInfos();
+                        IsLoadingWorksteps = false;
                     });
-                    IsLoadingWorksteps = false;
                 });
             }
             catch (Exception exc)
@@ -291,7 +291,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, workstep?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, workstep?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -339,7 +339,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, workstep?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, workstep?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -379,7 +379,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, workstep.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, workstep.Name));
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(workstep);
 
                         // Refresh list
@@ -394,10 +394,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedWorkstepsCommand => new RelayCommand(async (p) => await DeleteSelectedWorkstepsAction(), p => DeleteSelectedWorkstepsCommand_CanExecute());
-        bool DeleteSelectedWorkstepsCommand_CanExecute()
-        {
-            return SelectedWorkstepsView != null;
-        }
+        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;       
         async Task DeleteSelectedWorkstepsAction()
         {
             try
@@ -415,8 +412,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             continue;
                         }
-
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(obj.Workstep);
                     }
                     // Refresh list
@@ -430,10 +426,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedWorkstepCommand => new RelayCommand(async (p) => await EditSelectedWorkstepAction(), p => EditSelectedWorkstepCommand_CanExecute());
-        bool EditSelectedWorkstepCommand_CanExecute()
-        {
-            return SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
-        }
+        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
         async Task EditSelectedWorkstepAction()
         {
             try
@@ -446,7 +439,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -457,7 +450,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 _dialogCoordinator,
                 selectedWorkstep
                 );
-
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
@@ -486,7 +478,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
@@ -497,7 +489,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 _dialogCoordinator,
                 selectedWorkstep
                 );
-
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
@@ -523,11 +514,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep newWorkstep = (Workstep)workstep.Clone();
                     newWorkstep.Id = Guid.NewGuid();
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
-
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
-
-                    // Refresh list
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
                     await Task.Run(async () => await LoadWorkstepsAction());
                 }
             }

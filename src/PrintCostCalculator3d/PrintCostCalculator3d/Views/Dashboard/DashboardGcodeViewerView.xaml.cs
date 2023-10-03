@@ -64,7 +64,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite);
             }
         }
         #endregion

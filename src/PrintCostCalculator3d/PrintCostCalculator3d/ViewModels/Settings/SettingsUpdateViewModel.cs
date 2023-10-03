@@ -116,7 +116,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Update_IncludeAlphaVersions,
                         ApplicationSettingsKey.Update_IncludeBetaVersions,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -129,7 +128,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsUpdateViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsUpdateViewModel));
                         }
                         catch (Exception exc)
                         {

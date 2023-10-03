@@ -255,7 +255,7 @@ namespace PrintCostCalculator3d.ViewModels
                             UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsCalculationsViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCalculationsViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -285,14 +285,13 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingPrinters = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
-                        //CreateViewInfos();
+                        IsLoadingPrinters = false;
                     });
-                    IsLoadingPrinters = false;
                 });
             }
             catch (Exception exc)
@@ -316,14 +315,13 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingMaterials = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true);
                     List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Materials = new ObservableCollection<Material3d>(materials) ?? new();
-                        //CreateSupplierViewInfos();
+                        IsLoadingMaterials = false;
                     });
-                    IsLoadingMaterials = false;
                 });
             }
             catch (Exception exc)
@@ -347,14 +345,13 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingWorksteps = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true );
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
-                        //CreateSupplierViewInfos();
+                        IsLoadingWorksteps = false;
                     });
-                    IsLoadingWorksteps = false;
                 });
             }
             catch (Exception exc)

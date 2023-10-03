@@ -287,7 +287,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction(p));
-
         static void OpenLocationAction(object parameter)
         {
             try
@@ -393,7 +392,6 @@ namespace PrintCostCalculator3d.ViewModels
                             break;
                         case DatabaseKind.Settings:
                             await DatabaseHandler.MoveDatabaseAsync(DatabaseHandler.GetDatabaseLocation(kind), DatabasePathSettings, overwrite, filesTargedLocation);
-                            //await DatabaseHandler.MoveDatabaseAsync(SettingsManager.GetSettingsLocation(), DatabasePathSettings, overwrite, filesTargedLocation);
                             Properties.Settings.Default.Database_CustomDatabaseLocation = DatabasePathSettings;
                             break;
                         default:
@@ -407,7 +405,7 @@ namespace PrintCostCalculator3d.ViewModels
                     var settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.OK;
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
                     await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, settings);
                 }
 
@@ -524,7 +522,6 @@ namespace PrintCostCalculator3d.ViewModels
                 else
                 {
                     settings.AffirmativeButtonText = Strings.OK;
-
                     await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogSettingsResetSucceededHeadline,
                         Strings.DialogSettingsResetSucceededContent,
@@ -548,7 +545,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     backup = target == "backup";
                 }
-
                 if (backup)
                 {
                     string backupPath = FileManager.SaveFile(GlobalStaticConfiguration.DatabaseFileExtensionFilter);
@@ -581,7 +577,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                MakingPortable = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true );
 
                 // Try moving files (permissions, file is in use...)
                 try
@@ -614,7 +610,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    logger.Error(string.Format(Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message));
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
                     await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, AppearanceManager.MetroDialog);
                 }
             }
@@ -622,7 +618,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            MakingPortable = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false );
         }
 
         #endregion

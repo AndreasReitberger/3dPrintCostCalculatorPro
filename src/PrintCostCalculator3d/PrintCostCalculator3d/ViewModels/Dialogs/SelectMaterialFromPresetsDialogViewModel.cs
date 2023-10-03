@@ -159,7 +159,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 // Keep this order!
                 await LoadMaterialsAction();
                 await LoadManufacturersAction();
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectMaterialFromPresetsDialogViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectMaterialFromPresetsDialogViewModel));
             }
             catch (Exception exc)
             {
@@ -182,7 +182,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingManufacturers = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingManufacturers = true );
                     List<Manufacturer> manufacturers = await DatabasePresetsHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -192,8 +192,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             SelectedManufacturer = Manufacturers?.FirstOrDefault();
                             FilterPrinters();
                         }
+                        IsLoadingManufacturers = false;
                     });
-                    IsLoadingManufacturers = false;
                 });
             }
             catch (Exception exc)
@@ -217,14 +217,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingMaterials = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true);
                     List<Material3d> materials = await DatabasePresetsHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Materials = new ObservableCollection<Material3d>(materials) ?? new();
                         CreateViewInfos();
+                        IsLoadingMaterials = false;
                     });
-                    IsLoadingMaterials = false;
                 });
             }
             catch (Exception exc)
@@ -259,11 +259,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         public ICommand SaveCommand { get; }
-        bool SaveCommand_CanExecute()
-        {
-            return SelectedMaterial != null;
-        }
-
+        bool SaveCommand_CanExecute() => SelectedMaterial != null;
+  
         public ICommand CancelCommand { get; }
 
         #endregion

@@ -234,7 +234,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -263,7 +263,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -290,15 +290,18 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Settings.Add(new ExporterSettings()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Id = instance.Id,
-                        WorkSheetName = instance.Worksheet,
-                        Attribute = instance.Property,
-                        Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
+                        Settings.Add(new ExporterSettings()
+                        {
+                            Id = instance.Id,
+                            WorkSheetName = instance.Worksheet,
+                            Attribute = instance.Property,
+                            Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -328,16 +331,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    _ = Settings.Remove(SelectedSetting);
-                    Settings.Add(new ExporterSettings()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Id = instance.Id,
-                        WorkSheetName = instance.Worksheet,
-                        Attribute = instance.Property,
-                        Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
+                        _ = Settings.Remove(SelectedSetting);
+                        Settings.Add(new ExporterSettings()
+                        {
+                            Id = instance.Id,
+                            WorkSheetName = instance.Worksheet,
+                            Attribute = instance.Property,
+                            Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -346,7 +352,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 , Target
                 , SelectedSetting
                 );
-
                 _dialog.Content = new NewExcelExporterSettingDialogView()
                 {
                     DataContext = newExporterSettingsViewModel
@@ -384,8 +389,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             {
                                 continue;
                             }
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, setting.ToString()));
-                            _ = Settings.Remove(setting);
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, setting.ToString()));
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Settings.Remove(setting));
                         }
                     }
                     catch (Exception exc)
@@ -412,20 +417,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
             }
-            /*
-            System.Windows.Forms.FolderBrowserDialog dialog = new();
-            if (File.Exists(TemplatePath))
-            {
-                dialog.SelectedPath = TemplatePath;
-            }
-
-            System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-            {
-                TemplatePath = dialog.SelectedPath;
-                ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
-            }
-            */
         }
 
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
@@ -437,23 +428,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 TemplatePath = templatePath;
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
             }
-            /*
-            System.Windows.Forms.OpenFileDialog dialog = new System.Windows.Forms.OpenFileDialog();
-
-            if (File.Exists(TemplatePath))
-            {
-                dialog.FileName = TemplatePath;
-            }
-
-            dialog.Filter = "*.xlsx|*.xlsx";
-            System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
-
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-            {
-                TemplatePath = dialog.FileName;
-                ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
-            }
-            */
         }
 
         public ICommand SaveCommand { get; }

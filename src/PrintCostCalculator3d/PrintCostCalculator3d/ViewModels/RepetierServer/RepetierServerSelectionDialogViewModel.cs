@@ -90,6 +90,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
         public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
+        [Obsolete("Not used")]
         void SelectedServerChangedAction(object p)
         {
             if (p is RepetierClient server)

@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -62,7 +62,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite) );
             }
             return temp;
         }
@@ -124,7 +124,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -171,7 +171,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -190,7 +190,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -216,7 +216,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -237,7 +237,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -258,7 +258,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -290,7 +290,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -312,12 +312,11 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
         #endregion
-
 
         #region File
         public static File3d GetFileFromInstance(NewManualPrintJobInfoDialogViewModel instance)
@@ -354,7 +353,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -374,7 +373,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }
@@ -393,7 +392,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite);
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }

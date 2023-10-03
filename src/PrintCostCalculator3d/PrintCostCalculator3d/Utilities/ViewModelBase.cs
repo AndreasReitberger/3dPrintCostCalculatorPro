@@ -472,7 +472,6 @@ namespace PrintCostCalculator3d.Utilities
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
-                        //CreatePrinterViewInfos();
                         IsLoadingPrinters = false;
                     });
                 });

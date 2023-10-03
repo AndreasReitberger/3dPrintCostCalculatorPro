@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             Task.Run(async () => await OnDialogVisibleAsync());
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
         #endregion
 
@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LoadHourlyMachineRatesAction(),
                 };
                 await Task.WhenAll(tasks);
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SelectHourlyMachineRateDialogViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectHourlyMachineRateDialogViewModel));
             }
             catch (Exception exc)
             {
@@ -230,7 +230,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate?.Name, hourlyMachineRate?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate?.Name, hourlyMachineRate?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadHourlyMachineRatesAction());
@@ -272,7 +272,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     newHourlyMachineRate.Name = string.Format("{0}_{1}", newHourlyMachineRate.Name.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(newHourlyMachineRate);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newHourlyMachineRate.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newHourlyMachineRate.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadHourlyMachineRatesAction());
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeleteHourlyMachineRateAsync(mhr);
-                        logger.Error(string.Format(Strings.EventDeletedItemFormated, mhr.Name));
+                        LogHelper.LogErrorFormatThreadSave(logger, Strings.EventDeletedItemFormated, mhr.Name);
 
                         // Refresh list
                         await Task.Run(async () => await LoadHourlyMachineRatesAction());

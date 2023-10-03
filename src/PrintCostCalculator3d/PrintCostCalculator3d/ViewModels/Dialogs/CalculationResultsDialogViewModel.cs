@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Fields
-        public SfChart chart;
+        public SfChart? chart;
         #endregion
 
         #region Properties
@@ -816,7 +816,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             LoadDetails();
             Task.Run(async () => await OnDialogVisibleAsync());
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         #endregion
@@ -908,7 +908,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             CompanyLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CalculationResultsDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(CalculationResultsDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -986,7 +986,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     string filePath = string.Empty;
                     string fileName = SelectedCalculation?.Name;
-                    if (SelectedCalculation.Customer != null)
+                    if (SelectedCalculation?.Customer != null)
                     {
                         fileName += $"_{SelectedCalculation.Customer?.FullName}";
                     }
@@ -1102,7 +1102,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     Strings.DialogCalculationSaveSuccessHeadline,
                                     Strings.DialogCalculationSaveSuccessContent
                                     );
-                                logger.Info(string.Format(Strings.EventCalculationSavedFormated, SelectedCalculation.Name, filePath));
+                                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, SelectedCalculation.Name, filePath));
                             }
                             break;
                     }
@@ -1139,14 +1139,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if (SelectedCalculation != null)
+                // Reload details
+                if (SelectedCalculation?.Printer != null)
                 {
-                    // Reload details
-                    if (SelectedCalculation.Printer != null)
-                    {
-                        LoadDetails();
-                    }
-                }
+                    LoadDetails();
+                }             
             }
             catch (Exception exc)
             {
@@ -1159,15 +1156,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                if (SelectedCalculation != null)
+                // Reload details
+                if (SelectedCalculation?.Material != null)
                 {
-                    // Reload details
-                    if (SelectedCalculation.Material != null)
-                    {
-                        SelectedCalculation.CalculateCosts();
-                        LoadDetails();
-                    }
-                }
+                    SelectedCalculation.CalculateCosts();
+                    LoadDetails();
+                }            
             }
             catch (Exception exc)
             {

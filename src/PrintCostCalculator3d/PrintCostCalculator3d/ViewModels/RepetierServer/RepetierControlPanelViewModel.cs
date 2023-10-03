@@ -1365,7 +1365,7 @@ namespace PrintCostCalculator3d.ViewModels
             CreatePrinterViewInfos();
 
             RegisterMessages();
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         void RegisterMessages()
@@ -1561,26 +1561,20 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnFilesChanged), nameof(RepetierControlPanelViewModel)));
                 if (files == null) return;
                 Files = files;
                 CreateModelViewInfos();
-
                 CurrentPathIsEmpty = Files.Count == 0;
-                IsLoadingFiles = false;
-                Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnFilesChanged), nameof(RepetierControlPanelViewModel)));
             }
             catch (Exception exc)
             {
-                Debug.WriteLine(string.Format("Messaging: Exception => {0}", exc.Message));
-                return;
+                LogHelper.LogErrorThreadSave(logger, string.Format("Messaging: Exception => {0}", exc.Message));
             }
         }
         void OnPrintServerSettingsChanged(RepetierPrinterConfig settings)
         {
             try
             {
-                Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnPrintServerSettingsChanged), nameof(RepetierControlPanelViewModel)));
                 if (settings == null) return;
                 ServerSettings = settings;
                 if (ServerSettings != null)
@@ -1598,15 +1592,11 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         // Get the webcam uri
                     }
-
-
                 }
-                Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnPrintServerSettingsChanged), nameof(RepetierControlPanelViewModel)));
             }
             catch (Exception exc)
             {
-                Debug.WriteLine(string.Format("Messaging: Exception => {0}", exc.Message));
-                return;
+                LogHelper.LogErrorThreadSave(logger, string.Format("Messaging: Exception => {0}", exc.Message));
             }
         }
 
@@ -1623,7 +1613,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                Debug.WriteLine(string.Format("Messaging: Exception => {0}", exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format("Messaging: Exception => {0}", exc.Message));
             }
         }
 
@@ -1793,7 +1783,7 @@ namespace PrintCostCalculator3d.ViewModels
                             ShowWebCam = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowWebCam, false);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierControlPanelViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierControlPanelViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -1819,8 +1809,11 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshDashboardAction()));
         async Task RefreshDashboardAction()
         {
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-            IsRefreshing = true;
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                IsBusyCounter++;
+                IsRefreshing = true;
+            });
             try
             {
                 Task[] tasks = new Task[]
@@ -1838,8 +1831,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsRefreshing = false;
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                IsRefreshing = false;
+                IsBusyCounter--;
+            });
         }
 
         public ICommand RefreshSettingsCommand => new RelayCommand(async (p) => await FetchSettingsAction());
@@ -1852,8 +1848,8 @@ namespace PrintCostCalculator3d.ViewModels
                     await Server.CheckOnlineAsync();
                     if (Server.IsOnline)
                     {
-                        var serverSettings = await Server.GetPrinterConfigAsync(Printer);
-                        await Application.Current.Dispatcher.InvokeAsync(() =>
+                        RepetierPrinterConfig serverSettings = await Server.GetPrinterConfigAsync(Printer);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => 
                         {
                             try
                             {
@@ -1885,7 +1881,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Server.IsOnline)
                     {
                         RepetierCurrentPrintInfo printInfo = await Server.GetCurrentPrintInfoForPrinterAsync(Printer);
-                        await Application.Current.Dispatcher.InvokeAsync(() =>
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             try
                             {
@@ -1918,7 +1914,7 @@ namespace PrintCostCalculator3d.ViewModels
                         RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
                         if (state != null)
                         {
-                            await Application.Current.Dispatcher.InvokeAsync(() =>
+                            await DispatchManager.UpdateUIThreadSaveAsync(() =>
                             {
                                 try
                                 {
@@ -1945,12 +1941,12 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (Server.IsReady)
                 {
-                    IsRefreshing = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = true );
                     await Server.CheckOnlineAsync();
                     if (Server.IsOnline)
                     {
                         ObservableCollection<RepetierMessage> repetierMessages = await Server.GetMessagesAsync(Printer);
-                        await Application.Current.Dispatcher.InvokeAsync(() =>
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => 
                         {
                             try
                             {
@@ -1968,15 +1964,18 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsRefreshing = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = false );
         }
         public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelListAction()));
         async Task RefreshModelListAction()
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-                IsLoadingFiles = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                { 
+                    IsBusyCounter++; 
+                    IsLoadingFiles = true;
+                });
                 if (Server.IsReady)
                 {
                     await Server.CheckOnlineAsync();
@@ -1984,25 +1983,12 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         ObservableCollection<RepetierModel> files = await Server.GetModelsAsync(Printer);
                         ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
-
-                        Files = files;
-                        ModelGroups = modelGroups;
-                        CreateModelViewInfos();
-                        /*
-                        await Application.Current.Dispatcher.InvokeAsync(() =>
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            try
-                            {
-                                Files = files;
-                                ModelGroups = modelGroups;
-                                CreateModelViewInfos();
-                            }
-                            catch (Exception exc)
-                            {
-                                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                            }
+                            Files = files;
+                            ModelGroups = modelGroups;
+                            CreateModelViewInfos();
                         });
-                        */
                     }
                     else
                     {
@@ -2024,8 +2010,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsLoadingFiles = false;
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                IsLoadingFiles = false;
+                IsBusyCounter--;
+            });
         }
         #endregion
 
@@ -2098,7 +2087,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool result = await Server.SetSpeedMultiplierAsync(SetSpeedMultiplier);
                 if (result)
                 {
-                    SpeedMultiplier = SetSpeedMultiplier;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier );
                 }
             }
             else
@@ -2123,7 +2112,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool result = await Server.SetFlowMultiplierAsync(SetFlowMultiplier);
                 if (result)
                 {
-                    FlowMultiplier = SetFlowMultiplier;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier );
                 }
             }
             else
@@ -2189,7 +2178,7 @@ namespace PrintCostCalculator3d.ViewModels
                     bool res = await Server.SetBedTemperatureAsync(heatbedBedNumber, Convert.ToInt32(SetHeatbedTemp));
                     if (res)
                     {
-                        HeatbedTemp = SetHeatbedTemp;
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatbedTemp = SetHeatbedTemp );
                     }
                 }
             }
@@ -2219,7 +2208,7 @@ namespace PrintCostCalculator3d.ViewModels
                     bool res = await Server.SetChamberTemperatureAsync(heatbedChamberNumber, Convert.ToInt32(SetHeatedChamberTemp));
                     if (res)
                     {
-                        HeatedChamberTemp = SetHeatedChamberTemp;
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatedChamberTemp = SetHeatedChamberTemp );
                     }
                 }
             }
@@ -2250,10 +2239,12 @@ namespace PrintCostCalculator3d.ViewModels
                     bool result = await Server.SetFanSpeedAsync(fanNumber, SetFanSpeed, true);
                     if (result)
                     {
-                        FanSpeed = SetFanSpeed;
-                        IsFanRunning = FanSpeed > 0;
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            FanSpeed = SetFanSpeed;
+                            IsFanRunning = FanSpeed > 0;
+                        });
                     }
-
                 }
                 else
                 {
@@ -2275,7 +2266,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 return;
             }
-
             MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierDeleteModelsHeadline,
                         Strings.DialogRepetierDeleteModelsContent,
@@ -2295,7 +2285,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 return;
             }
-
             MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierPrintModelHeadline,
                         string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
@@ -2341,21 +2330,17 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierMessageDialogViewModel newRepetierServerMessageDialogViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-
                     bool deleted = await Server.RemoveMessageAsync(message);
-                    //Refresh models list
                     if (deleted)
                     {
                         await RefreshMessagesAction();
                     }
-
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 message
                 );
-
                 _dialog.Content = new RepetierServerMessageDialogView()
                 {
                     DataContext = newRepetierServerMessageDialogViewModel
@@ -2535,8 +2520,12 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (Server.IsOnline)
                     {
-                        Printers = await Server.GetPrintersAsync();
-                        CreatePrinterViewInfos();
+                        ObservableCollection<RepetierPrinter> printers = await Server.GetPrintersAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Printers = printers;
+                            CreatePrinterViewInfos();
+                        });
                     }
                     else
                     {
@@ -2591,7 +2580,6 @@ namespace PrintCostCalculator3d.ViewModels
                 Printer,
                 gcodes.Count > 0 ? gcodes : null
                 );
-
                 _dialog.Content = new RepetierServerUploadModelDialogView()
                 {
                     DataContext = newRepetierServerUploadModelDialogViewModel

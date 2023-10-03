@@ -562,7 +562,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeEditorViewModel));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeEditorViewModel)));
                         }
                         catch (Exception exc)
                         {
@@ -653,7 +653,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region DragnDrop
+        [Obsolete("Seems not to used")]
         public ICommand OnDropFileCommand => new RelayCommand(async (p) => await OnDropFileAction(p));
+        [Obsolete("Seems not to used")]
         async Task OnDropFileAction(object p)
         {
             try
@@ -671,7 +673,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 try
                                 {
 
-                                    logger.Info(string.Format(Strings.EventFileLoadedForamated, file));
+                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
                                 }
                                 catch (Exception exc)
                                 {

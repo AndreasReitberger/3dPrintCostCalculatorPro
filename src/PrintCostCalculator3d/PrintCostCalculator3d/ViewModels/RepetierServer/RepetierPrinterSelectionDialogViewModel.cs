@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Printer = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierPrinterSelectionDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierPrinterSelectionDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -267,13 +267,16 @@ namespace PrintCostCalculator3d.ViewModels
                 await RepetierServerPro.CheckOnlineAsync();
                 if (RepetierServerPro.IsOnline)
                 {
-
-                    Printers = await RepetierServerPro.GetPrintersAsync();
-                    if (Printers != null && Printers.Count > 0)
+                    var printers = await RepetierServerPro.GetPrintersAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == Printer) ?? Printers.FirstOrDefault(printer => printer.Online > 0);
-                        Printer = SelectedPrinter?.Slug;
-                    }
+                        Printers = printers;
+                        if (Printers?.Count > 0)
+                        {
+                            SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == Printer) ?? Printers.FirstOrDefault(printer => printer.Online > 0);
+                            Printer = SelectedPrinter?.Slug;
+                        }
+                    });
                 }
                 else
                 {

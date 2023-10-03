@@ -445,7 +445,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.Gcodes);
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
         }
 
         void RegisterMessages()
@@ -613,13 +613,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-                /*
-                List<Task> tasks = new()
-                {
-                    LoadMaterialsAction(),
-                };
-                await Task.WhenAll(tasks);
-                */
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -646,7 +639,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeViewerViewModel));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventPageRefreshedFormated, nameof(DashboardGcodeViewerViewModel)));
                         }
                         catch (Exception exc)
                         {
@@ -791,8 +784,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     Progress<int> prog = new(percent => OnProgressLayerModelUpdateAction(percent));
                     List<LineBuilder> model3d = await GcodeModelBuilder.Instance.BuildGcodeLayerModelListAsync(Gcode, prog);
-                    //Application.Current.Dispatcher.Invoke(() =>
-                    Application.Current.Dispatcher.Invoke(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Gcode.Model3d = model3d;
                         Gcode.LayerModelGenerated = true;
@@ -812,7 +804,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (parameter is Gcode gcode)
                 {
-                    IsWorking = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = true );
                     // Created layer model if needed
                     if (gcode.Model3d.Count == 0 && !gcode.LayerModelGenerated)
                     {
@@ -823,7 +815,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     GcodeLayer = 1;
                     GcodeColor = (Color)Application.Current.Resources["MahApps.Colors.Accent"];
                     // 2D
-                    Application.Current.Dispatcher.Invoke(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         LineBuilder lineBuilder = gcode.GetGcodeLayerLineBuilder(GcodeLayer);
                         LineGeometryModel3D layerGeometry = new()
@@ -835,7 +827,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         GcodeLayerGeometry = layerGeometry;
                     });
                     // 3D
-                    Application.Current.Dispatcher.Invoke(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         ObservableElement3DCollection collection = new();
                         foreach (LineBuilder builder in gcode.Model3d)
@@ -854,7 +846,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    Application.Current.Dispatcher.Invoke(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         ProgressLayerModel = 0;
                         GcodeLayerGeometry = new LineGeometryModel3D();
@@ -876,7 +868,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 viewGcode3d.ZoomExtents();
             }
-            IsWorking = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
         }
 
         public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
@@ -926,7 +918,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (p is Gcode gcode)
                 {
                     _ = Gcodes.Remove(gcode);
-                    logger.Info(string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, gcode.FileName));
                 }
             }
             catch (Exception exc)

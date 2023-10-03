@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(CalculationViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(CalculationViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -230,13 +230,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true );
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
                         CreateViewInfos();
+                        IsLoadingCalculations = false;
                     });
-                    IsLoadingCalculations = false;
                 });
             }
             catch (Exception exc)
@@ -356,7 +355,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     if (res == MessageDialogResult.Affirmative)
                     {
                         await DatabaseHandler.Instance.DeleteCalculationAsync(calculation);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, calculation.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, calculation.Name));
                         // Refresh customers
                         await Task.Run(async () => await LoadCalculationsAction());
                     }
@@ -557,7 +556,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
-                            //logger.Info(string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
+                            //LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
                         }
                         catch (Exception exc)
                         {

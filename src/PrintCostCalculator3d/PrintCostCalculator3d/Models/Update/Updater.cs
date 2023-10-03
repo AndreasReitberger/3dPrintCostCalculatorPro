@@ -85,7 +85,7 @@ namespace PrintCostCalculator3d.Models.Update
                       if (ConfigurationManager.Current.OSVersion < new Version(10, 0) && latestVersion >= new Version(2, 0))
                       {
                           OnClientIncompatibleWithNewVersion();
-                          logger.WarnFormat(Strings.EventOSIncompatibleWithNewVersionFormatedEvent, ConfigurationManager.Current.OSVersion);
+                          LogHelper.LogWarningThreadSave(logger, string.Format(Strings.EventOSIncompatibleWithNewVersionFormatedEvent, ConfigurationManager.Current.OSVersion));
                           return;
                       }
                       await DispatchManager.UpdateUIThreadSaveAsync(() =>

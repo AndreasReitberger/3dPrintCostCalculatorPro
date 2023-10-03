@@ -279,7 +279,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LoadSuppliersAction(),
                 };
                 await Task.WhenAll(tasks);
-                logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsPrintersViewModel));
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsPrintersViewModel));
             }
             catch (Exception exc)
             {
@@ -358,10 +358,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
-
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
                     await Task.Run(async () => await LoadManufacturersAction());
 
                 }, instance =>
@@ -370,7 +368,6 @@ namespace PrintCostCalculator3d.ViewModels
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newViewModel
@@ -408,7 +405,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadManufacturersAction());
                 }, instance =>
@@ -460,7 +457,7 @@ namespace PrintCostCalculator3d.ViewModels
                             continue;
                         }
                         await DatabaseHandler.Instance.DeleteManufacturerAsync(obj);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj?.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj?.Name));
                         //_ = Manufacturers.Remove(obj);
                     }
                     // Refresh
@@ -491,7 +488,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selection?.Name, manufacturer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selection?.Name, manufacturer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadManufacturersAction());
                 }, instance =>
@@ -535,7 +532,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         //_ = Manufacturers.Remove(manufacturer);
                         await DatabaseHandler.Instance.DeleteManufacturerAsync(manufacturer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, manufacturer.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, manufacturer.Name));
 
                         // Refresh
                         await Task.Run(async () => await LoadManufacturersAction());
@@ -562,7 +559,7 @@ namespace PrintCostCalculator3d.ViewModels
                     newManufacturer.Name = string.Format("{0}_{1}", newManufacturer.Name.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(newManufacturer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newManufacturer.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newManufacturer.Name));
 
                     // Refresh
                     await Task.Run(async () => await LoadManufacturersAction());
@@ -590,7 +587,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selectedManufacturer?.Name, manufacturer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedManufacturer?.Name, manufacturer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadManufacturersAction());
                 }, instance =>
@@ -630,10 +627,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
-
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
                     await Task.Run(async () => await LoadSuppliersAction());
                 }, instance =>
                 {
@@ -641,7 +636,6 @@ namespace PrintCostCalculator3d.ViewModels
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newViewModel
@@ -677,10 +671,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     _ = _childWindow.Close();
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
-
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
                     await Task.Run(async () => await LoadSuppliersAction());
                 }, instance =>
                 {
@@ -688,7 +680,6 @@ namespace PrintCostCalculator3d.ViewModels
                 },
                     _dialogCoordinator
                 );
-
                 _childWindow.Content = new NewSupplierDialog()
                 {
                     DataContext = newViewModel
@@ -717,8 +708,6 @@ namespace PrintCostCalculator3d.ViewModels
                        );
                 if (res == MessageDialogResult.Affirmative)
                 {
-                    //var selectedPrinters = SelectedPrintersView;
-                    //foreach (PrinterViewInfo printer in selectedPrinters)
                     IList collection = new ArrayList(SelectedSuppliers);
                     for (int i = 0; i < collection.Count; i++)
                     {
@@ -727,10 +716,8 @@ namespace PrintCostCalculator3d.ViewModels
                             continue;
                         }
                         await DatabaseHandler.Instance.DeleteSupplierAsync(obj);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        //_ = Suppliers.Remove(obj);
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
-                    // Refresh
                     await Task.Run(async () => await LoadSuppliersAction());
                 }
             }
@@ -751,10 +738,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
-
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
-                    logger.Info(string.Format(Strings.EventEditedItemFormated, selection?.Name, supplier?.Name));
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selection?.Name, supplier?.Name));
                     await Task.Run(async () => await LoadSuppliersAction());
                 }, instance =>
                 {
@@ -763,7 +748,6 @@ namespace PrintCostCalculator3d.ViewModels
                 _dialogCoordinator,
                 selection
                 );
-
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newViewModel
@@ -795,11 +779,8 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        //Suppliers.Remove(supplier);
                         await DatabaseHandler.Instance.DeleteSupplierAsync(supplier);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, supplier.Name));
-
-                        // Refresh
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, supplier.Name));
                         await Task.Run(async () => await LoadSuppliersAction());
                     }
                 }
@@ -824,9 +805,7 @@ namespace PrintCostCalculator3d.ViewModels
                     newSupplier.Name = string.Format("{0}_{1}", newSupplier.Name.Split('_')[0], duplicates.Count());
 
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(newSupplier);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, newSupplier.Name));
-
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newSupplier.Name));
                     await Task.Run(async () => await LoadSuppliersAction());
                 }
             }
@@ -850,10 +829,8 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
-
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    // Refresh
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
                     await Task.Run(async () => await LoadSuppliersAction());
                 }, instance =>
                 {
@@ -862,7 +839,6 @@ namespace PrintCostCalculator3d.ViewModels
                     _dialogCoordinator,
                     selectedSupplier
                 );
-
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newViewModel

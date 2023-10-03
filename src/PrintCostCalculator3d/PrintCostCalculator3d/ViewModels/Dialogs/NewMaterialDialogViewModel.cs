@@ -495,7 +495,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await OnDialogVisibleAsync();
                     LoadItem(material ?? new Material3d());
                 });
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -619,7 +619,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 AttributeName = DefaultAttributes?.FirstOrDefault();
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewMaterialDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewMaterialDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -736,7 +736,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
 
                     // Refresh list
                     await Task.Run(async () => await LoadManufacturersAction());
@@ -746,7 +746,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newManufacturerViewModel
@@ -771,7 +770,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, supplier?.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadSuppliersAction());
                 }, instance =>
@@ -807,12 +806,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     });
                 if (!string.IsNullOrEmpty(attribute))
                 {
-                    DefaultAttributes.Add(attribute);
-                    AttributeName = attribute;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        DefaultAttributes.Add(attribute);
+                        AttributeName = attribute;
+                    });
                 }
                 else
                 {
-                    logger.WarnFormat(Strings.EventEnteredValueWasInvalidFormated, attribute);
+                    LogHelper.LogWarningFormatThreadSave(logger, Strings.EventEnteredValueWasInvalidFormated, attribute);
                 }
             }
             catch (Exception exc)
@@ -828,10 +830,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (!string.IsNullOrEmpty(AttributeName))
                 {
-                    Material3dAttribute attribute = Attributes.FirstOrDefault(at => at.Attribute == AttributeName);
+                    Material3dAttribute? attribute = Attributes?.FirstOrDefault(at => at.Attribute == AttributeName);
                     if (attribute == null)
                     {
-                        Attributes.Add(new Material3dAttribute() { Attribute = AttributeName, Value = AttributeValue });
+                        Attributes?.Add(new Material3dAttribute() { Attribute = AttributeName, Value = AttributeValue });
                     }
                     else
                     {
@@ -841,7 +843,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 }
                 else
                 {
-                    logger.WarnFormat(Strings.EventEnteredValueWasInvalidFormated, AttributeName);
+                    LogHelper.LogWarningFormatThreadSave(logger, Strings.EventEnteredValueWasInvalidFormated, AttributeName);
                 }
             }
             catch (Exception exc)
@@ -865,26 +867,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     view.Filter = o =>
                     {
-                        Material3dType type = o as Material3dType;
-                        return type.Family == materialKind;
+                        Material3dType? type = o as Material3dType;
+                        return type?.Family == materialKind;
                     };
 
                     List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
                     if (filteredItems.Count > 0)
                     {
-                        //var typeFound = filteredItems.FirstOrDefault(type => type?.Material == TypeOfMaterial?.Material && type?.Family == TypeOfMaterial?.Family);
-                        var typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
+                        Material3dType? typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);
                         if (typeFound == null)
-                        //if(!filteredItems.Contains(TypeOfMaterial))
                         {
-                            TypeOfMaterial = filteredItems.FirstOrDefault();
-                            //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = filteredItems.FirstOrDefault());
+                            TypeOfMaterial = filteredItems?.FirstOrDefault();
                         }
                     }
                     else
                     {
                         TypeOfMaterial = null;
-                        //DispatchManager.UpdateUIThreadSave(() => TypeOfMaterial = null);
                     }
                 });
             }
@@ -906,7 +904,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     Material3dType type = InstanceConverter.GetMaterialTypeFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialTypeWithChildrenAsync(type);
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, type?.Material));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, type?.Material));
                     // Refresh
                     await Task.Run(async () => await LoadMaterialTypesAction());
                 }, instance =>
@@ -937,8 +935,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Make sure that the manufacturer is available
-                    Manufacturer manufacturer = Manufacturers
-                        .FirstOrDefault(item => item.Id == instance.SelectedManufacturer.Id);
+                    Manufacturer? manufacturer = Manufacturers?
+                        .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
                     if (manufacturer == null)
                     {
                         await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
@@ -952,7 +950,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new SelectMaterialFromPresetsDialog()
                 {
                     DataContext = newViewModel

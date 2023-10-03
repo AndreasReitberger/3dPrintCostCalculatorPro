@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(string.Format(Strings.EventViewInitFormated, GetType().Name)));
         }
         #endregion
 
@@ -179,11 +179,10 @@ namespace PrintCostCalculator3d.ViewModels
                         try
                         {
                             IsLoading = true;
-
                             UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
-
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(AboutViewModel));
+
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(AboutViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -206,21 +205,17 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         public ICommand CheckForUpdatesCommand => new RelayCommand(async (p) => await CheckForUpdatesAction());
-
-        async Task CheckForUpdatesAction()
-        {
-            await CheckForUpdates();
-        }
+        Task CheckForUpdatesAction() => CheckForUpdates();
+        
 
         public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
-
         static void OpenWebsiteAction(object url)
         {
             try
             {
                 string uri = (string)url;
                 ConfirmExternalUriHelper.OpenExternalUri(uri);
-                logger.Info(string.Format(Strings.EventOpenUri, uri));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
             }
             catch (Exception exc)
             {
@@ -229,21 +224,19 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         public ICommand OpenLicenseFolderCommand => new RelayCommand(p => OpenLicenseFolderAction());
-
-        void OpenLicenseFolderAction()
-        {
-            OpenLicenseFolder();
-        }
+        void OpenLicenseFolderAction() => OpenLicenseFolder();
+        
         #endregion
 
         #region Methods
         async Task CheckForUpdates()
         {
-            UpdateAvailable = false;
-            ShowUpdaterMessage = false;
-
-            IsUpdateCheckRunning = true;
-
+            await DispatchManager.UpdateUIThreadSaveAsync(() =>
+            {
+                UpdateAvailable = false;
+                ShowUpdaterMessage = false;
+                IsUpdateCheckRunning = true;
+            });
             if (UseNewUpdateManager)
             {
                 throw new NotSupportedException("This is not supported yet!");
@@ -280,34 +273,42 @@ namespace PrintCostCalculator3d.ViewModels
         }
         void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
         {
-            UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
-
-            IsUpdateCheckRunning = false;
-            UpdateAvailable = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdateText = string.Format(Strings.VersionxxIsAvailable, e.Version);
+                IsUpdateCheckRunning = false;
+                UpdateAvailable = true;
+            });
         }
 
         void Updater_NoUpdateAvailable(object sender, EventArgs e)
         {
-            UpdaterMessage = Strings.NoUpdateAvailable;
-
-            IsUpdateCheckRunning = false;
-            ShowUpdaterMessage = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdaterMessage = Strings.NoUpdateAvailable;
+                IsUpdateCheckRunning = false;
+                ShowUpdaterMessage = true;
+            });
         }
 
         void Updater_ClientIncompatibleWithNewVersion(object sender, EventArgs e)
         {
-            UpdaterMessage = Strings.YourSystemOSIsIncompatibleWithTheLatestRelease;
-
-            IsUpdateCheckRunning = false;
-            ShowUpdaterMessage = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdaterMessage = Strings.YourSystemOSIsIncompatibleWithTheLatestRelease;
+                IsUpdateCheckRunning = false;
+                ShowUpdaterMessage = true;
+            });
         }
 
         void Updater_Error(object sender, EventArgs e)
         {
-            UpdaterMessage = Strings.ErrorCheckingApiGithubComVerifyYourNetworkConnection;
-
-            IsUpdateCheckRunning = false;
-            ShowUpdaterMessage = true;
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
+                UpdaterMessage = Strings.ErrorCheckingApiGithubComVerifyYourNetworkConnection;
+                IsUpdateCheckRunning = false;
+                ShowUpdaterMessage = true;
+            });
         }
         #endregion
 

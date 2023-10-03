@@ -1,9 +1,6 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -139,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 LoadItem(server ?? new OctoPrintClient() { Port = GlobalStaticConfiguration.OctoPrint_DefaultPort });
-                logger.Info(string.Format(Strings.EventViewInitFormated, GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -175,6 +172,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region iCommands & Actions
         public ICommand CheckServerIsOnlineCommand => new RelayCommand((p) => CheckServerIsOnlineAction());
+        [Obsolete("Not used")]
         void CheckServerIsOnlineAction()
         {
             try

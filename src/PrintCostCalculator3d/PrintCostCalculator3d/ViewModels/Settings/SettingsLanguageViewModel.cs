@@ -141,7 +141,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Localization_CultureCode,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -151,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CultureCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Localization_CultureCode, "en-US");
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsLanguageViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsLanguageViewModel));
                         }
                         catch (Exception exc)
                         {

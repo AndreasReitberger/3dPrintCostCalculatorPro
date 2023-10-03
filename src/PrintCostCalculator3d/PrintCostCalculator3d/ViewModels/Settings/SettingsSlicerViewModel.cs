@@ -257,7 +257,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Slicer_Commands,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -273,7 +272,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CreateSlicerCommandViewInfos();
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsSlicerViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsSlicerViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -332,17 +331,20 @@ namespace PrintCostCalculator3d.ViewModels
                                         NewSlicerDialogViewModel newSlicerViewModel = new(async instance =>
                                         {
                                             await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                                            Slicers.Add(new Slicer3d()
-
+                                            await DispatchManager.UpdateUIThreadSaveAsync(() =>
                                             {
-                                                Id = instance.Id,
-                                                SlicerName = instance.SlicerName,
-                                                ExecutionType = instance.SlicerGroup,
-                                                InstallationPath = instance.SlicerPath,
-                                                DownloadUri = instance.SlicerPath,
+                                                Slicers.Add(new Slicer3d()
 
+                                                {
+                                                    Id = instance.Id,
+                                                    SlicerName = instance.SlicerName,
+                                                    ExecutionType = instance.SlicerGroup,
+                                                    InstallationPath = instance.SlicerPath,
+                                                    DownloadUri = instance.SlicerPath,
+
+                                                });
                                             });
-                                            logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                                         }, instance =>
                                         {
                                             _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -350,7 +352,6 @@ namespace PrintCostCalculator3d.ViewModels
                                         _dialogCoordinator,
                                         link.TargetPath
                                         );
-
                                         _dialog.Content = new NewSlicerDialog()
                                         {
                                             DataContext = newSlicerViewModel
@@ -391,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels
                         InstallationPath = instance.SlicerPath,
                         DownloadUri = instance.SlicerPath
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -437,7 +438,7 @@ namespace PrintCostCalculator3d.ViewModels
                         InstallationPath = instance.SlicerPath,
                         DownloadUri = instance.DownloadUri,
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -472,7 +473,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (res == MessageDialogResult.Affirmative)
                     {
                         Slicers.Remove(slicer);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
                     }
                 }
             }
@@ -500,7 +501,7 @@ namespace PrintCostCalculator3d.ViewModels
                         for (int i = 0; i < slicers.Count; i++)
                         {
                             Slicer3d slicer = slicers[i];
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
                             Slicers.Remove(slicer);
                         }
                     }
@@ -528,7 +529,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         if (collection[i] is not SlicerViewInfo obj)
                             continue;
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         Slicers.Remove(obj.Slicer);
                     }
                     OnPropertyChanged(nameof(Slicers));
@@ -559,7 +560,7 @@ namespace PrintCostCalculator3d.ViewModels
                         InstallationPath = instance.SlicerPath,
                         DownloadUri = instance.DownloadUri,
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -603,7 +604,7 @@ namespace PrintCostCalculator3d.ViewModels
                         InstallationPath = instance.SlicerPath,
                         DownloadUri = instance.DownloadUri
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -653,7 +654,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (obj is Slicer3d slicer)
                     {
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, slicer.SlicerName));
                         Slicers.Remove(slicer);
                         OnPropertyChanged(nameof(Slicers));
                     }
@@ -677,22 +678,24 @@ namespace PrintCostCalculator3d.ViewModels
                 NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    SlicerCommands.Add(new Slicer3dCommand()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Name = instance.Name,
-                        Slicer = instance.Slicer,
-                        Command = instance.SlicerCommand,
-                        AutoAddFilePath = instance.AutoAddFilePath,
-                        OutputFilePatternString = instance.OutputFileFormat
+                        SlicerCommands.Add(new Slicer3dCommand()
+                        {
+                            Name = instance.Name,
+                            Slicer = instance.Slicer,
+                            Command = instance.SlicerCommand,
+                            AutoAddFilePath = instance.AutoAddFilePath,
+                            OutputFilePatternString = instance.OutputFileFormat
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewSlicerCommandDialogView()
                 {
                     DataContext = newViewModel
@@ -723,22 +726,24 @@ namespace PrintCostCalculator3d.ViewModels
                 NewSlicerCommandDialogViewModel newViewModel = new(instance =>
                 {
                     _childWindow.Close();
-                    SlicerCommands.Add(new Slicer3dCommand()
+                    DispatchManager.UpdateUIThreadSave(() =>
                     {
-                        Name = instance.Name,
-                        Slicer = instance.Slicer,
-                        Command = instance.SlicerCommand,
-                        AutoAddFilePath = instance.AutoAddFilePath,
-                        OutputFilePatternString = instance.OutputFileFormat,
+                        SlicerCommands.Add(new Slicer3dCommand()
+                        {
+                            Name = instance.Name,
+                            Slicer = instance.Slicer,
+                            Command = instance.SlicerCommand,
+                            AutoAddFilePath = instance.AutoAddFilePath,
+                            OutputFilePatternString = instance.OutputFileFormat,
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
                     _childWindow.Close();
                 },
                     _dialogCoordinator
                 );
-
                 _childWindow.Content = new NewSlicerCommandDialogView()
                 {
                     DataContext = newViewModel
@@ -769,8 +774,8 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        SlicerCommands.Remove(scmd);
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, scmd.Name));
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => SlicerCommands.Remove(scmd));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, scmd.Name));
                     }
                 }
             }
@@ -798,8 +803,8 @@ namespace PrintCostCalculator3d.ViewModels
                         for (int i = 0; i < scmds.Count; i++)
                         {
                             Slicer3dCommand scmd = scmds[i];
-                            logger.Info(string.Format(Strings.EventDeletedItemFormated, scmd.Name));
-                            SlicerCommands.Remove(scmd);
+                            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, scmd.Name));
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => SlicerCommands.Remove(scmd));
                         }
                     }
                 }
@@ -828,8 +833,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             continue;
                         }
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, obj.Name));
-                        SlicerCommands.Remove(obj);
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => SlicerCommands.Remove(obj));
                     }
                     OnPropertyChanged(nameof(Slicers));
                 }
@@ -850,16 +855,19 @@ namespace PrintCostCalculator3d.ViewModels
                 NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    SlicerCommands.Remove(selectedSlicerCommand);
-                    SlicerCommands.Add(new Slicer3dCommand()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Name = instance.Name,
-                        Slicer = instance.Slicer,
-                        Command = instance.SlicerCommand,
-                        AutoAddFilePath = instance.AutoAddFilePath,
-                        OutputFilePatternString = instance.OutputFileFormat,
+                        SlicerCommands.Remove(selectedSlicerCommand);
+                        SlicerCommands.Add(new Slicer3dCommand()
+                        {
+                            Name = instance.Name,
+                            Slicer = instance.Slicer,
+                            Command = instance.SlicerCommand,
+                            AutoAddFilePath = instance.AutoAddFilePath,
+                            OutputFilePatternString = instance.OutputFileFormat,
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, SlicerCommands[SlicerCommands.Count - 1].Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, SlicerCommands[SlicerCommands.Count - 1].Name));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -867,7 +875,6 @@ namespace PrintCostCalculator3d.ViewModels
                 _dialogCoordinator,
                 selectedSlicerCommand
                 );
-
                 _dialog.Content = new NewSlicerCommandDialogView()
                 {
                     DataContext = newViewModel
@@ -894,16 +901,19 @@ namespace PrintCostCalculator3d.ViewModels
                 NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    SlicerCommands.Remove(selectedSlicerCommand);
-                    SlicerCommands.Add(new Slicer3dCommand()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Name = instance.Name,
-                        Slicer = instance.Slicer,
-                        Command = instance.SlicerCommand,
-                        AutoAddFilePath = instance.AutoAddFilePath,
-                        OutputFilePatternString = instance.OutputFileFormat
+                        SlicerCommands.Remove(selectedSlicerCommand);
+                        SlicerCommands.Add(new Slicer3dCommand()
+                        {
+                            Name = instance.Name,
+                            Slicer = instance.Slicer,
+                            Command = instance.SlicerCommand,
+                            AutoAddFilePath = instance.AutoAddFilePath,
+                            OutputFilePatternString = instance.OutputFileFormat
+                        });
                     });
-                    logger.Info(string.Format(Strings.EventAddedItemFormated, SlicerCommands[SlicerCommands.Count - 1].Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, SlicerCommands[SlicerCommands.Count - 1].Name));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -911,7 +921,6 @@ namespace PrintCostCalculator3d.ViewModels
                 _dialogCoordinator,
                 selectedSlicerCommand
                 );
-
                 _dialog.Content = new NewSlicerCommandDialogView()
                 {
                     DataContext = newViewModel
@@ -937,9 +946,12 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (obj is Slicer3dCommand scmd)
                     {
-                        logger.Info(string.Format(Strings.EventDeletedItemFormated, scmd.Name));
-                        SlicerCommands.Remove(scmd);
-                        OnPropertyChanged(nameof(SlicerCommands));
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, scmd.Name));
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            SlicerCommands.Remove(scmd);
+                            OnPropertyChanged(nameof(SlicerCommands));
+                        });
                     }
                 }
             }

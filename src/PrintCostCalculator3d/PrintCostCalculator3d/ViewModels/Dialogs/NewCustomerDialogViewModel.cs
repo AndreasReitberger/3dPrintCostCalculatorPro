@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadItem(customer);
                 }
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -299,8 +299,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Address address = InstanceConverter.GetAddressFromInstance(instance);
-                    //address.CustomerId = Id;
-                    DispatchManager.UpdateUIThreadSave(() =>
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Addresses.Add(address);
                         OnPropertyChanged(nameof(Addresses));

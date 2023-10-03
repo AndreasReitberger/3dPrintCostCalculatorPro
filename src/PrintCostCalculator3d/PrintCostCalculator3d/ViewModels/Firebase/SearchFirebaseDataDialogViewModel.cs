@@ -258,10 +258,13 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
                 SelectManufacturerViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Name = instance.SelectedManufacturer.Name;
-                    DebitorNumber = instance.SelectedManufacturer.DebitorNumber;
-                    IsActive = instance.SelectedManufacturer.IsActive;
-                    ShopUri = instance.SelectedManufacturer.Website;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Name = instance.SelectedManufacturer.Name;
+                        DebitorNumber = instance.SelectedManufacturer.DebitorNumber;
+                        IsActive = instance.SelectedManufacturer.IsActive;
+                        ShopUri = instance.SelectedManufacturer.Website;
+                    });
 
                 }, instance =>
                 {

@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 Task.Run(async () => await OnViewVisibleAsync());
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -210,7 +210,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 Task.Run(async () => await OnViewVisibleAsync());
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -250,7 +250,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Slicer_Slicers,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -261,7 +260,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             Slicers.CollectionChanged += Slicers_CollectionChanged;
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(NewSlicerDialogViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewSlicerDialogViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -302,7 +301,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     if (ext == ".exe")
                     {
                         //SlicerPath = Path.GetFileName(path);
-                        SlicerPath = Path.GetFullPath(path);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => SlicerPath = Path.GetFullPath(path));
                     }
                     else
                     {
@@ -311,30 +310,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             string.Format(Strings.DialogInvalidFileTypeSelectedFormatContent, ext, ".exe"));
                     }
                 }
-                /*
-                var openFileDialog = new System.Windows.Forms.OpenFileDialog
-                {
-                    Filter = Strings.FilterApplicationFile, 
-                };
-                if (!string.IsNullOrEmpty(SlicerPath) && File.Exists(SlicerPath))
-                {
-                    openFileDialog.InitialDirectory = Path.GetDirectoryName(SlicerPath);
-                    openFileDialog.FileName = Path.GetFileName(SlicerPath);
-                }
-
-                if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    string ext = Path.GetExtension(openFileDialog.FileName);
-                    if(ext == ".exe")
-                        SlicerPath = openFileDialog.FileName;
-                    else
-                    {
-                        await _dialogCoordinator.ShowMessageAsync(this,
-                            Strings.DialogInvalidFileTypeSelectedHeadline,
-                            string.Format(Strings.DialogInvalidFileTypeSelectedFormatContent, ext, ".exe"));
-                    }
-                }
-                */
             }
             catch (Exception exc)
             {

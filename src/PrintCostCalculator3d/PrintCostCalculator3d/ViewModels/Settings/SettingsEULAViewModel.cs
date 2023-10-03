@@ -109,7 +109,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.EULA_Agreed,
                         ApplicationSettingsKey.EULA_DateOfAgreement,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -126,7 +125,7 @@ namespace PrintCostCalculator3d.ViewModels
                             if (EULA_DateOfAgreement == DateTime.MinValue)
                                 EULA_DateOfAgreement = DateTime.Now;
 
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(SettingsEULAViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsEULAViewModel));
                         }
                         catch (Exception exc)
                         {

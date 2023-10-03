@@ -1,14 +1,11 @@
 ﻿using HelixToolkit.Wpf;
 using log4net;
-using System;
-using System.Collections.Generic;
+using PrintCostCalculator3d.Resources.Localization;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Media.Media3D;
 using System.Xml.Serialization;
-using PrintCostCalculator3d.Resources.Localization;
 
 namespace PrintCostCalculator3d.Models
 {
@@ -111,7 +108,7 @@ namespace PrintCostCalculator3d.Models
 
         public ModelVisual3D Get3dVisual()
         {
-            ModelVisual3D mod = new ModelVisual3D();
+            ModelVisual3D mod = new();
             try
             {
                 if (Model == null)
@@ -121,7 +118,7 @@ namespace PrintCostCalculator3d.Models
             }
             catch (Exception exc)
             {
-                logger.ErrorFormat(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 return mod;
             }
         }
@@ -198,17 +195,6 @@ namespace PrintCostCalculator3d.Models
 
             return model;
         }
-        void CreateStlModel(string StlFilePath)
-        {
-            try
-            {
-                //Model = Load(StlFilePath);
-            }
-            catch (Exception exc)
-            {
-                logger.ErrorFormat(string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
 
         #region Override
         public override string ToString()
@@ -223,18 +209,7 @@ namespace PrintCostCalculator3d.Models
 
         public XmlMemoryStream() { }
         public XmlMemoryStream(MemoryStream source) { m_value = source; }
-
-        /*
-        public static implicit operator MemoryStream? (XmlMemoryStream o)
-        {
-            return o == null ? default(MemoryStream?) : o.m_value;
-        }
-
-        public static implicit operator XmlMemoryStream(MemoryStream? o)
-        {
-            return o == null ? null : new XmlMemoryStream(o.Value);
-        }
-        */
+            
         public static implicit operator MemoryStream(XmlMemoryStream o)
         {
             return o == null ? default(MemoryStream) : o.m_value;

@@ -360,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 Task.Run(async () => await OnDialogVisibleAsync());
 
-                logger.Info(string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
             {
@@ -467,10 +467,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 SelectPrinterViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Printer = instance.SelectedPrinter;
-                    Name = Printer.Name;
-                    ReplacementCosts = Printer.Price;
-
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Printer = instance.SelectedPrinter;
+                        Name = Printer.Name;
+                        ReplacementCosts = Printer.Price;
+                    });
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);

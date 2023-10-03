@@ -360,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels
                             IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
                             IsLoading = false;
-                            logger.InfoFormat(Strings.EventPageRefreshedFormated, nameof(RepetierDashboardMultiServerHostViewModel));
+                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierDashboardMultiServerHostViewModel));
                         }
                         catch (Exception exc)
                         {
@@ -417,27 +417,10 @@ namespace PrintCostCalculator3d.ViewModels
                 RepetierServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    //SelectedTabIndex = await AddTabByNameAsync(instance.SelectedServer.ServerName);
                     await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
                         SelectedTabIndex = await AddTabByNameAsync(instance.SelectedServer.ServerName);
                     });
-                    /*
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
-                    if (item == null)
-                    {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new RepetierDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
-                        if (TabItems[TabItems.Count - 1].View is RepetierDashboardHostView initView)
-                        {
-                            await initView.OnViewVisibleAsync();
-                        }
-                        SelectedTabIndex = TabItems.Count - 1;
-                    }
-                    else
-                    {
-                        SelectedTabIndex = TabItems.IndexOf(item);
-                    }
-                    */
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -445,7 +428,6 @@ namespace PrintCostCalculator3d.ViewModels
                 , Servers
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new RepetierServerSelectionDialogView()
                 {
                     DataContext = newViewModel
