@@ -201,7 +201,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return string.Empty;
             }
         }
-     
+
         public bool LoadFromDatabase()
         {
             try
@@ -237,7 +237,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
-       
+
         public void SaveToDatabase()
         {
             try
@@ -277,7 +277,7 @@ namespace PrintCostCalculator3d.Models.Settings
             licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
             return list;
         }
-       
+
         public void SetMasterPassword(SecureString masterPasword)
         {
             _masterPassword = masterPasword;

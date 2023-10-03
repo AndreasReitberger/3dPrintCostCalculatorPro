@@ -442,7 +442,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingMaterials)
                     return;
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true);
                 await Task.Run(async () =>
                 {
                     List<Material3d> materials =
