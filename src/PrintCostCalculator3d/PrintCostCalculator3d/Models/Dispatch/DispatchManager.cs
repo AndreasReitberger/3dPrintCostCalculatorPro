@@ -1,6 +1,4 @@
-﻿using System;
-using System.Diagnostics;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 
@@ -27,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Dispatch
         {
             if (Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                await Application.Current.Dispatcher.InvokeAsync(() =>
                 {
                     action?.Invoke();
                 });
