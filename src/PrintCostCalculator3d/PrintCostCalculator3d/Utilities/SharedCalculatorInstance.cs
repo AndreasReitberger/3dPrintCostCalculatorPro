@@ -367,24 +367,7 @@ namespace PrintCostCalculator3d.Utilities
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-        [Obsolete("Due to database saving, this became obsolete")]
-        public void SaveCurrentSessionCalculations(string filePath)
-        {
-            try
-            {
-                if (Calculations.Count > 0)
-                    Calculator3dExporter.EncryptAndSerialize(filePath, Calculations.ToArray());
-                else
-                {
-                    if (File.Exists(filePath))
-                        File.Delete(filePath);
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
+
         public void RemoveCalculation(Calculation3d calculation)
         {
             try

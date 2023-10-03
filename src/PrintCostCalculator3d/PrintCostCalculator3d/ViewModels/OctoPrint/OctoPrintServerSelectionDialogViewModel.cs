@@ -88,15 +88,6 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand SelectedServerChangedCommand => new RelayCommand(p => SelectedServerChangedAction(p));
-        [Obsolete("Not used")]
-        void SelectedServerChangedAction(object p)
-        {
-            if (p is OctoPrintClient server)
-            {
-
-            }
-        }
 
         public ICommand SaveCommand { get; }
 

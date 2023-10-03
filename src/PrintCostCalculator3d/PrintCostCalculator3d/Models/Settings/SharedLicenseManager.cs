@@ -201,45 +201,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return string.Empty;
             }
         }
-
-        [Obsolete("Use LoadFromDatabase instead")]
-        public bool Load(SecureString pasword)
-        {
-            try
-            {
-                byte[] xml = Array.Empty<byte>();
-                byte[] cipherWithSaltAndIv = Array.Empty<byte>();
-
-                // Decrypt file
-                if (File.Exists(GetLicensesFilePath()))
-                {
-                    cipherWithSaltAndIv = File.ReadAllBytes(GetLicensesFilePath());
-                    xml = Decrypt(cipherWithSaltAndIv, SecureStringHelper.ConvertToString(pasword));
-                }
-                // Save master pw for encryption
-                SetMasterPassword(pasword);
-                // Check if array is empty...
-                if (xml?.Length > 0)
-                {
-                    try
-                    {
-                        DeserializeFromByteArray(xml);
-                    }
-                    catch (Exception)
-                    {
-
-                    }
-                }
-                Licenses.CollectionChanged += Licenses_CollectionChanged;
-                IsLoaded = true;
-                return true;
-            }
-            catch (CryptographicException exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                return false;
-            }
-        }
+     
         public bool LoadFromDatabase()
         {
             try
@@ -275,43 +237,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return false;
             }
         }
-
-        [Obsolete("Use the database instead of saving as a file")]
-        void DeserializeFromByteArray(byte[] xml)
-        {
-            XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
-
-            using MemoryStream memoryStream = new(xml);
-            ((List<LicenseInfoSerializable>)xmlSerializer.Deserialize(memoryStream)).ForEach(license =>
-                AddLicense(new LicenseInfo(license.ID, SecureStringHelper.ConvertToSecureString(license.License), license.isValid, license.LastLicenseCheck)));
-        }
-
-        [Obsolete("Use SaveToDatabase instead")]
-        public void Save()
-        {
-            try
-            {
-                // Create the directory if it does not exist
-                _ = Directory.CreateDirectory(SettingsManager.GetSettingsLocation());
-                // Serialize as xml (utf-8)
-                byte[] credentials = SerializeToByteArray();
-
-                // Encrypt with master pw and save file
-                byte[] encrypted = Encrypt(credentials, SecureStringHelper.ConvertToString(_masterPassword));
-
-                // Check if the path exists, create if not
-                string path = GetLicensesFilePath();
-                File.WriteAllBytes(path, encrypted);
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventLicenseSavedSuccessfullyAtFormated, path));
-
-                LicensesChanged = false;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
-
+       
         public void SaveToDatabase()
         {
             try
@@ -351,25 +277,7 @@ namespace PrintCostCalculator3d.Models.Settings
             licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
             return list;
         }
-
-        [Obsolete("Remove in .net7 version")]
-        byte[] SerializeToByteArray()
-        {
-            // Convert CredentialInfo to CredentialInfoSerializable
-            List<LicenseInfoSerializable> list = new();
-
-            foreach (LicenseInfo info in Licenses)
-            {
-                list.Add(new LicenseInfoSerializable(info.ID, SecureStringHelper.ConvertToString(info.License), info.IsLicenseActive, info.LastLicenseCheck));
-            }
-
-            XmlSerializer xmlSerializer = new(typeof(List<LicenseInfoSerializable>));
-            using MemoryStream memoryStream = new();
-            using StreamWriter streamWriter = new(memoryStream, Encoding.UTF8);
-            xmlSerializer.Serialize(streamWriter, list);
-            return memoryStream.ToArray();
-        }
-
+       
         public void SetMasterPassword(SecureString masterPasword)
         {
             _masterPassword = masterPasword;
@@ -1121,39 +1029,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 result = respone.Content;
             }
             return result;
-        }
-
-        [Obsolete("Use QueryParameters from RestSharp instead")]
-        internal static string QueryStringWooCommerceSl(UriBuilder builder, WooCommerceSoftwareLicenseAction action, LicenseInfo lic = null, string version = "", bool exludeBaseUri = false)
-        {
-            var query = HttpUtility.ParseQueryString(builder.Query);
-            query["woo_sl_action"] = action.Value;
-            if (lic != null)
-                query["licence_key"] = SecureStringHelper.ConvertToString(lic.License);
-            query["product_unique_id"] = GlobalStaticConfiguration.LicenseProductName;
-            if (action == WooCommerceSoftwareLicenseAction.PluginUpdate || action == WooCommerceSoftwareLicenseAction.ThemeUpdate)
-                query["version"] = version;
-            if (lic != null && action != WooCommerceSoftwareLicenseAction.DeleteKey)
-                query["domain"] = lic.ID.ToString();
-            builder.Query = query.ToString();
-
-            if (exludeBaseUri)
-                return builder.Query;
-            else
-                return builder.ToString();
-        }
-        [Obsolete("Use QueryParameters from RestSharp instead")]
-        internal static string QueryString(UriBuilder builder, string PurchaseCode, bool exludeBaseUri = false)
-        {
-            //build the query string.
-            NameValueCollection query = HttpUtility.ParseQueryString(builder.Query);
-            query["code"] = PurchaseCode;
-            builder.Query = query.ToString();
-
-            if (exludeBaseUri)
-                return builder.Query;
-            else
-                return builder.ToString();
         }
 
         async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)

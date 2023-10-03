@@ -5,11 +5,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
 
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-             xmlns:Models="clr-namespace:PrintCostCalculator3d.Models.Slicer"
+             xmlns:slicer="clr-namespace:AndreasReitberger.Print3d.SQLite.SlicerAdditions;assembly=3dPrintCalculatorLibrary.SQLite"
+             xmlns:models="clr-namespace:AndreasReitberger.Print3d.SQLite;assembly=3dPrintCalculatorLibrary.SQLite"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
              
              mc:Ignorable="d" 
-             d:DataContext="{d:DesignInstance Models:SlicerCommand}"
+             d:DataContext="{d:DesignInstance slicer:Slicer3dCommand}"
              d:DesignHeight="350" d:DesignWidth="450">
 
     <Border BorderThickness="2" CornerRadius="10">

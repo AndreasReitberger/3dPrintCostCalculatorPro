@@ -202,21 +202,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
-
-        [Obsolete("Not used")]
-        public ICommand SelectedMaterialChangedCommand => new RelayCommand((p) => SelectedMaterialChangedAction(p));
-        [Obsolete("Not used")]
-        void SelectedMaterialChangedAction(object material)
-        {
-            try
-            {
-
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
         #endregion
 
         #region Methods

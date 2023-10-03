@@ -130,26 +130,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
-#endif
-
-        //public double CalculateVolume => Math.Round(Width * Depth * Height, 2);
-
-        bool _useFixedMachineHourRating = false;
-        [Obsolete("Fixed hourly machine rates will be removed")]
-        public bool UseFixedMachineHourRating
-        {
-            get => _useFixedMachineHourRating;
-            /*
-            set
-            {
-                if (_useFixedMachineHourRating == value) return;
-
-                _useFixedMachineHourRating = value;
-                OnPropertyChanged();
-
-            }
-            */
-        }
+#endif       
 
         [ObservableProperty]
         double machineHourRate = 0;
