@@ -26,6 +26,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
+        bool allowSync = false;
+        public bool AllowSync
+        {
+            get => allowSync;
+            set
+            {
+                if (value == allowSync)
+                    return;
+                allowSync = value;
+                OnPropertyChanged();
+            }
+        }
+
         bool loggedIn = false;
         public bool LoggedIn
         {
@@ -211,12 +224,15 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Firebase_Password,
 
                     });
-
+                    var config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
                         {
                             IsLoading = true;
+
+                            RemoteConfig = config;
+                            AllowSync = RemoteConfig?.AllowMauiMigration ?? false;
 
                             MinimizeInsteadOfTerminating = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
                             MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);

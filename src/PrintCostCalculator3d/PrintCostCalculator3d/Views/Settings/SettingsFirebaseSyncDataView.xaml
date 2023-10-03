@@ -10,6 +10,7 @@
              xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"         
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:templates="clr-namespace:PrintCostCalculator3d.Templates"
              
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
@@ -18,10 +19,13 @@
              >
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
     </UserControl.Resources>
     <Grid>
-        <Grid>
+        <Grid         
+            Visibility="{Binding AllowSync, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+            >
             <Grid.RowDefinitions>
                 <RowDefinition Height="5"/>
                 <RowDefinition Height="Auto" />
@@ -260,5 +264,10 @@
                 MinHeight="300"
                 />
         </Grid>
+
+        <!-- Go Pro -->
+        <templates:SectionLockedViewTemplate 
+            Visibility="{Binding AllowSync, Converter={StaticResource BooleanToVisibilityCollapsedReverseConverter}}"
+            />
     </Grid>
 </UserControl>

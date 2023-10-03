@@ -217,6 +217,8 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region Firebase
+        [ObservableProperty]
+        FirebaseRemoteConfig remoteConfig;
 
         [ObservableProperty]
         bool isLoadingFirebase = false;

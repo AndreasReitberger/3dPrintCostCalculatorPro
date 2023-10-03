@@ -171,6 +171,7 @@ namespace PrintCostCalculator3d.Models.Database
             try
             {
                 FirebaseHandler.Instance ??= new();
+         
                 ObservableCollection<Manufacturer> manufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
                 await SetManufacturersWithChildrenAsync(manufacturers.ToList());
 

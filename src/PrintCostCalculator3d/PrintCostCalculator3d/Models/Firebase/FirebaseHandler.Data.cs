@@ -314,6 +314,40 @@ namespace PrintCostCalculator3d.Models.Firebase
         #endregion
 
         #region Default Data
+        public async Task<FirebaseRemoteConfig> GetRemoteConfigAsync(string child = "Configuration")
+        {
+            FirebaseRemoteConfig result = new();
+            try
+            {
+                // Don't sync user data if logged out or for anonymous logins
+                if (CurrentUser is null) return result;
+                client ??= ConnectWithToken(Token);
+                ChildQuery t = client.Child(child);
+                result = await t.OnceSingleAsync<FirebaseRemoteConfig>();
+            }
+            catch (Exception exc)
+            {
+                // Log error
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                return result;
+            }
+            return result;
+        }
+        public async Task AddRemoteConfigAsync(FirebaseRemoteConfig config, string child = "Configuration")
+        {
+            try
+            {
+                // Don't sync user data if logged out or for anonymous logins
+                if (CurrentUser is null) return;
+                client ??= ConnectWithToken(Token);
+                await client.Child(child).PutAsync(config);
+            }
+            catch (Exception exc)
+            {
+                // Log error
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
         public async Task<ObservableCollection<Material3dType>> GetDefaultMaterialTypesAsync(string child = "MaterialTypes")
         {
             ObservableCollection<Material3dType> result = new();

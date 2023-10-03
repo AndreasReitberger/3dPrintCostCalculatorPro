@@ -1077,6 +1077,10 @@ namespace PrintCostCalculator3d.ViewModels
                             await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync(presetManufacturers?.ToList());
                             AppData.Manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                         }
+
+                        // Get the remote config
+                        FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
+                        await DispatchManager.UpdateINewTaskAsync(() => RemoteConfig = config);
                     };
                     Func<Task> onFail = async () =>
                     {
@@ -1084,6 +1088,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
                         }
+                        await DispatchManager.UpdateINewTaskAsync(() => RemoteConfig = new());
                     };
                     string user = string.Empty, password = string.Empty;
 
