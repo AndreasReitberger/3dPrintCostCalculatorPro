@@ -156,7 +156,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.LexOffice_EnableSyncOnStartup,
                         ApplicationSettingsKey.LexOffice_AccessToken,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -197,10 +196,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Sync
 
         public ICommand SyncCustomersCommand => new RelayCommand(async (p) => await SyncCustomersAction(p), p => SyncCustomersCommand_CanExecute());
-        bool SyncCustomersCommand_CanExecute()
-        {
-            return EnableLexOfficeSync && !string.IsNullOrEmpty(LexOfficeToken) && !IsSyncing && !IsBusy;
-        }
+        bool SyncCustomersCommand_CanExecute() => EnableLexOfficeSync && !string.IsNullOrEmpty(LexOfficeToken) && !IsSyncing && !IsBusy;
         async Task SyncCustomersAction(object parameter)
         {
             try
@@ -219,7 +215,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 {
                                     LexOfficeClient handler = new(SecureStringHelper.ConvertToSecureString(LexOfficeToken));
                                     ObservableCollection<LexContact> customers = await handler.GetContactsAsync(LexContactType.Customer);
-                                    List<Customer3d> parsedCustomers =
+                                    List<Customer3d>? parsedCustomers =
                                         customers?.Select(customer => new Customer3d()
                                         {
                                             Id = customer.Id,
@@ -300,10 +296,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         public ICommand GetAccessTokenCommand => new RelayCommand(async (p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
-        bool GetAccessTokenCommand_CanExecute()
-        {
-            return EnableLexOfficeSync && !IsSyncing && !IsBusy;
-        }
+        bool GetAccessTokenCommand_CanExecute() => EnableLexOfficeSync && !IsSyncing && !IsBusy;
         async Task GetAccessTokenAction(object parameter)
         {
             try
@@ -355,7 +348,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                             if (input != null)
                             {
-                                LexOfficeToken = input.Password;
+                                await DispatchManager.UpdateUIThreadSaveAsync(() => LexOfficeToken = input.Password );
                             }
                             break;
                         default:

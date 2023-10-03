@@ -333,7 +333,6 @@ namespace PrintCostCalculator3d.ViewModels
                     LoadPrintersAction(),
                 };
                 await Task.WhenAll(tasks);
-
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -341,7 +340,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Firebase_SyncOnStartup,
                         ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -504,7 +502,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsLoadingPrinters)
                     return;
-                IsLoadingPrinters = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
                 await Task.Run(async () =>
                 {
                     List<Printer3d> printers =
@@ -514,7 +512,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         CreatePrintersViewInfos();
                     });
-                    IsLoadingPrinters = false;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
                 });
             }
             catch (Exception exc)
@@ -539,10 +537,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Firebase
         public ICommand SyncWithFirebaseCommand => new RelayCommand(async (p) => await SyncWithFirebaseAction(), p => SyncWithFirebaseCommand_CanExecute());
-        bool SyncWithFirebaseCommand_CanExecute()
-        {
-            return !IsBusy && !IsSyncing;
-        }
+        bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;       
         async Task SyncWithFirebaseAction()
         {
             try
@@ -550,7 +545,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
                 if (IsSyncing)
                     return;
-                IsSyncing = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = true);
                 await Task.Run(async () =>
                 {
                     await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
@@ -560,7 +555,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabasePresetsHandler.Instance.TryClearAllTableAsync();
                     }
                     await LoadDatabaseSettingsAction();
-                    IsSyncing = false;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = false);
                 });
             }
             catch (Exception exc)
@@ -571,13 +566,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new() {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
         #endregion
 

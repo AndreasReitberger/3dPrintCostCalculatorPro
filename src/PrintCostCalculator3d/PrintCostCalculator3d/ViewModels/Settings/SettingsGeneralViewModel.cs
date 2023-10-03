@@ -442,7 +442,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.General_OverwriteNumberFormats,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -501,12 +500,6 @@ namespace PrintCostCalculator3d.ViewModels
         {
             int index = 0;
             bool newDefaultApplication = DefaultApplicationSelectedItem.Name == VisibleApplicationSelectedItem.Name;
-
-            /*
-            AvailableApplications = DatabaseHandler.Instance.
-                GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
-            AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
-            */
             for (int i = 0; i < AvailableApplications.Count; i++)
             {
                 if (AvailableApplications[i].Name != VisibleApplicationSelectedItem.Name)
@@ -523,14 +516,6 @@ namespace PrintCostCalculator3d.ViewModels
 
             AvailableApplications.RemoveAt(index);
             AvailableApplications.Insert(index, info);
-
-            //DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
-            /*
-            AvailableApplications = DatabaseHandler.Instance.
-                GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
-            */
-            //ApplicationsVisible?.Refresh();
-            //ApplicationsHidden?.Refresh();
 
             if (newDefaultApplication)
             {

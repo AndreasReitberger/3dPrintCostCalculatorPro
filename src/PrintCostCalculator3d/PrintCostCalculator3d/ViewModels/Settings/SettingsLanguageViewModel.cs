@@ -141,7 +141,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Localization_CultureCode,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

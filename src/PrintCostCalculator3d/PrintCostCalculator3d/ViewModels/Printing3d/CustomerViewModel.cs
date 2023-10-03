@@ -154,14 +154,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LoadCustomersAction(),
                 };
                 await Task.WhenAll(tasks);
-
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -436,10 +434,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedCustomersCommand => new RelayCommand(async (p) => await DeleteSelectedCustomersAction(), p => DeleteSelectedCustomersCommand_CanExecute());
-        bool DeleteSelectedCustomersCommand_CanExecute()
-        {
-            return SelectedCustomers != null;
-        }
+        bool DeleteSelectedCustomersCommand_CanExecute() => SelectedCustomers != null;
         async Task DeleteSelectedCustomersAction()
         {
             try
@@ -472,10 +467,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedCustomerCommand => new RelayCommand(async (p) => await EditSelectedCustomerAction(), p => EditSelectedCustomerCommand_CanExecute());
-        bool EditSelectedCustomerCommand_CanExecute()
-        {
-            return SelectedCustomer != null;
-        }
+        bool EditSelectedCustomerCommand_CanExecute() => SelectedCustomer != null;       
         async Task EditSelectedCustomerAction()
         {
             try
@@ -544,7 +536,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 _dialogCoordinator,
                 selectedCustomer
                 );
-
                 _dialog.Content = new NewCustomerDialog()
                 {
                     DataContext = dialogViewModel

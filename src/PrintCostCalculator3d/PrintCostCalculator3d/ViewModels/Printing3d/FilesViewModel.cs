@@ -123,15 +123,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LoadFilessAction(),
                 };
                 await Task.WhenAll(tasks);
-
-                /* */
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -172,14 +169,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingWorksteps = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoading = true );
                     List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Files = new ObservableCollection<File3d>(files) ?? new();
                         CreateViewInfos();
+                        IsLoading = false;
                     });
-                    IsLoadingWorksteps = false;
                 });
             }
             catch (Exception exc)
@@ -402,7 +399,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 , _dialogCoordinator
                 , selectedFile
                 );
-
                 _dialog.Content = new NewManualPrintJobInfoDialog()
                 {
                     DataContext = newViewModel

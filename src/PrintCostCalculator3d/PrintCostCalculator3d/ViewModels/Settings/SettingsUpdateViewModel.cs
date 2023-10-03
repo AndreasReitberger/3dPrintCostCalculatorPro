@@ -116,7 +116,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Update_IncludeAlphaVersions,
                         ApplicationSettingsKey.Update_IncludeBetaVersions,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

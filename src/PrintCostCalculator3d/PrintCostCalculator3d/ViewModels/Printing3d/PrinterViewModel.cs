@@ -177,15 +177,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LoadPrintersAction(),
                 };
                 await Task.WhenAll(tasks);
-
-                /* */
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -226,14 +223,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingPrinters = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         CreateViewInfos();
+                        IsLoadingPrinters = false;
                     });
-                    IsLoadingPrinters = false;
                 });
             }
             catch (Exception exc)
@@ -255,11 +252,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                /*
-                FirebaseHandler fbh = new FirebaseHandler("8R9Eac6MeET453bPR7UkPLxQbZNcIlaRDEGnYDFC");
-                var res = await fbh.GetDefaultPrinters();
-                await fbh.AddDefaultPrinter(InstanceConverter.GetPrinterFromInstance(instance));
-                */
                 CustomDialog _dialog = new() { Title = Strings.NewPrinter };
                 NewPrinterDialogViewModel newViewModel = new(async instance =>
                 {
@@ -268,8 +260,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
-
-                    // Refresh list
                     await Task.Run(async () => await LoadPrintersAction());
 
                 }, instance =>
@@ -278,7 +268,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 },
                 _dialogCoordinator
                 );
-
                 _dialog.Content = new NewPrinterDialog()
                 {
                     DataContext = newViewModel
@@ -326,7 +315,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 },
                     _dialogCoordinator
                 );
-
                 _childWindow.Content = new NewPrinterDialog()
                 {
                     DataContext = newPrinterViewModel
@@ -375,7 +363,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                //var type = items.GetType();
                 if (items is IList<Printer3d> printers)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
@@ -384,17 +371,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        //foreach (_3dPrinterModel printer in printers)
                         for (int i = 0; i < printers.Count; i++)
                         {
                             Printer3d printer = printers[i];
 
                             await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
-
-                            //_ = Printers.Remove(printer);
                         }
-                        // Refresh
                         await Task.Run(async () => await LoadPrintersAction());
                     }
                 }
@@ -406,10 +389,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedPrintersCommand => new RelayCommand(async (p) => await DeleteSelectedPrintersAction(), p => DeleteSelectedPrintersCommand_CanExecute());
-        bool DeleteSelectedPrintersCommand_CanExecute()
-        {
-            return SelectedPrintersView != null;
-        }
+        bool DeleteSelectedPrintersCommand_CanExecute() => SelectedPrintersView != null;
         async Task DeleteSelectedPrintersAction()
         {
             try
@@ -444,10 +424,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedPrinterCommand => new RelayCommand(async (p) => await EditSelectedPrinterAction(), p => EditSelectedPrinterCommand_CanExecute());
-        bool EditSelectedPrinterCommand_CanExecute()
-        {
-            return SelectedPrinterView != null && SelectedPrintersView?.Count == 1;
-        }
+        bool EditSelectedPrinterCommand_CanExecute() => SelectedPrinterView != null && SelectedPrintersView?.Count == 1;
         async Task EditSelectedPrinterAction()
         {
             try
@@ -609,9 +586,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
                     // Refresh
                     await Task.Run(async () => await LoadPrintersAction());
-
-                    //Printers.Add(newPrinter);
-                    //PrinterViews.Refresh();
                 }
             }
             catch (Exception exc)

@@ -181,6 +181,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
         public ICommand CheckServerIsOnlineCommand => new RelayCommand((p) => CheckServerIsOnlineAction());
+        [Obsolete("Not used")]
         void CheckServerIsOnlineAction()
         {
             try

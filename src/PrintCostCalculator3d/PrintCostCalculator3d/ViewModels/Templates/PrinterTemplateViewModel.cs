@@ -57,8 +57,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                     {
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
-                        // Refresh
-                        //await Task.Run(async () => await LoadPrintersAction());
                     }
                 }
             }
@@ -84,9 +82,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
 
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
-
-                    // Refresh
-                    //await Task.Run(async () => await LoadPrintersAction());
                     await DatabaseHandler.Instance.UpdateAllDelegatesAsync();
 
                 }, instance =>
@@ -96,7 +91,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                 _dialogCoordinator,
                 selectedPrinter
                 );
-
                 _dialog.Content = new NewPrinterDialog()
                 {
                     DataContext = newPrinterViewModel
@@ -139,7 +133,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                 _dialogCoordinator,
                 selectedPrinter
                 );
-
                 _dialog.Content = new MaintainPrinterDialogView()
                 {
                     DataContext = newViewModel
@@ -178,16 +171,14 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                 if (p is Printer3d printer)
                 {
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    IEnumerable<Printer3d> duplicates = printers?.Where(prt => prt.Model.StartsWith(prt.Model.Split('_')[0]));
+                    IEnumerable<Printer3d>? duplicates = printers?.Where(prt => prt.Model.StartsWith(prt.Model.Split('_')[0]));
 
                     Printer3d newPrinter = (Printer3d)printer.Clone();
                     newPrinter.Id = Guid.NewGuid();
-                    newPrinter.Model = string.Format("{0}_{1}", newPrinter.Model.Split('_')[0], duplicates.Count());
+                    newPrinter.Model = string.Format("{0}_{1}", newPrinter.Model.Split('_')[0], duplicates?.Count());
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
-                    // Refresh
-                    //await Task.Run(async () => await LoadPrintersAction());
                 }
             }
             catch (Exception exc)

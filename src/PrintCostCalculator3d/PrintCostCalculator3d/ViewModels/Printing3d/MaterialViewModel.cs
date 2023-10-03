@@ -181,14 +181,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LoadMaterialsAction(),
                 };
                 await Task.WhenAll(tasks);
-
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
                     {
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -275,14 +273,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 },
                     _dialogCoordinator
                 );
-
                 _dialog.Content = new NewMaterialDialog()
                 {
                     DataContext = newViewModel
                 };
                 await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
-                //await _dialog.WaitForLoadAsync();
-                //newViewModel.OnInitialized();
             }
             catch (Exception exc)
             {
@@ -325,13 +320,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 },
                     _dialogCoordinator
                 );
-
                 _childWindow.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel
                 };
                 await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
-                //newMaterialViewModel.OnInitialized();
             }
             catch (Exception exc)
             {
@@ -420,7 +413,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     _dialogCoordinator,
                     selectedMaterial
                 );
-
                 _dialog.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel
@@ -450,10 +442,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedMaterialsCommand => new RelayCommand(async (p) => await DeleteSelectedMaterialsAction(), p => DeleteSelectedMaterialsCommand_CanExecute());
-        bool DeleteSelectedMaterialsCommand_CanExecute()
-        {
-            return SelectedMaterialsView != null;
-        }
+        bool DeleteSelectedMaterialsCommand_CanExecute() => SelectedMaterialsView != null;
         async Task DeleteSelectedMaterialsAction()
         {
             try
@@ -487,10 +476,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedMaterialCommand => new RelayCommand(async (p) => await EditSelectedMaterialAction(), p => EditSelectedMaterialCommand_CanExecute());
-        bool EditSelectedMaterialCommand_CanExecute()
-        {
-            return SelectedMaterialView != null && SelectedMaterialsView?.Count == 1;
-        }
+        bool EditSelectedMaterialCommand_CanExecute() => SelectedMaterialView != null && SelectedMaterialsView?.Count == 1;
         async Task EditSelectedMaterialAction()
         {
             try
@@ -514,7 +500,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     _dialogCoordinator,
                     selectedMaterial
                 );
-
                 _dialog.Content = new NewMaterialDialog()
                 {
                     DataContext = newMaterialViewModel

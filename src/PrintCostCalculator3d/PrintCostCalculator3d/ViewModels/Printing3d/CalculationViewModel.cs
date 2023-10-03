@@ -230,13 +230,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true );
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
                         CreateViewInfos();
+                        IsLoadingCalculations = false;
                     });
-                    IsLoadingCalculations = false;
                 });
             }
             catch (Exception exc)

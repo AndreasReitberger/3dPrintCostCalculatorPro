@@ -144,7 +144,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Appearance_Opacity,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

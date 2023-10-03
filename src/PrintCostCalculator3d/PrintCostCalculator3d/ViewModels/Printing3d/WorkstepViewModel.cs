@@ -239,14 +239,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     return;
                 await Task.Run(async () =>
                 {
-                    IsLoadingWorksteps = true;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true );
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
                         CreateViewInfos();
+                        IsLoadingWorksteps = false;
                     });
-                    IsLoadingWorksteps = false;
                 });
             }
             catch (Exception exc)
@@ -394,10 +394,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedWorkstepsCommand => new RelayCommand(async (p) => await DeleteSelectedWorkstepsAction(), p => DeleteSelectedWorkstepsCommand_CanExecute());
-        bool DeleteSelectedWorkstepsCommand_CanExecute()
-        {
-            return SelectedWorkstepsView != null;
-        }
+        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;       
         async Task DeleteSelectedWorkstepsAction()
         {
             try
@@ -415,7 +412,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             continue;
                         }
-
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(obj.Workstep);
                     }
@@ -430,10 +426,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedWorkstepCommand => new RelayCommand(async (p) => await EditSelectedWorkstepAction(), p => EditSelectedWorkstepCommand_CanExecute());
-        bool EditSelectedWorkstepCommand_CanExecute()
-        {
-            return SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
-        }
+        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
         async Task EditSelectedWorkstepAction()
         {
             try
@@ -457,7 +450,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 _dialogCoordinator,
                 selectedWorkstep
                 );
-
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
@@ -497,7 +489,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 _dialogCoordinator,
                 selectedWorkstep
                 );
-
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
@@ -523,11 +514,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     Workstep newWorkstep = (Workstep)workstep.Clone();
                     newWorkstep.Id = Guid.NewGuid();
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
-
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
-
-                    // Refresh list
                     await Task.Run(async () => await LoadWorkstepsAction());
                 }
             }

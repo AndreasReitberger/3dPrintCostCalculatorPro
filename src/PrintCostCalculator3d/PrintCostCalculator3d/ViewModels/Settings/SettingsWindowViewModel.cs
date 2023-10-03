@@ -138,7 +138,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.TrayIcon_AlwaysShowIcon,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

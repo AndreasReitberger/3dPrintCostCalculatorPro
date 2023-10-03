@@ -1129,29 +1129,29 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (!Instance.IsReady) return;
                 await Instance.CheckOnlineAsync();
-                IsOnline = Instance.IsOnline;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline );
                 if (IsOnline)
                 {
-                    Printers = await Instance.GetPrintersAsync();
-                    ExternalCommands = await Instance.GetExternalCommandsAsync();
-
-                    // Load last used printer as default
-                    if (!string.IsNullOrEmpty(DefaultPrinter))
+                    var printers = await Instance.GetPrintersAsync();
+                    var externalCommands = await Instance.GetExternalCommandsAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
-                        RepetierPrinter defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
-                        if (defaultPrinter != null)
+                        Printers = printers;
+                        ExternalCommands = externalCommands;
+                        if (!string.IsNullOrEmpty(DefaultPrinter))
                         {
-                            await Application.Current.Dispatcher.InvokeAsync(async () =>
+                            RepetierPrinter? defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
+                            if (defaultPrinter != null)
                             {
                                 SelectedTabIndex = await AddTabByNameAsync(defaultPrinter.Slug);
-                            });
+                            }
                         }
-                    }
-                    /* Causes slow loading */
-                    if (!Instance.IsListeningToWebsocket)
-                    {
-                        Instance.ConnectWebSocket();
-                    }
+                        /* Causes slow loading */
+                        if (!Instance.IsListeningToWebsocket)
+                        {
+                            Instance.ConnectWebSocket();
+                        }
+                    });
                 }
             }
             catch (Exception exc)
@@ -1222,7 +1222,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
         }
-
 
         public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
         async Task AddTabAction()

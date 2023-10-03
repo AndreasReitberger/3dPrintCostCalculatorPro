@@ -241,7 +241,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         AffirmativeButtonText = Strings.Add,
                         NegativeButtonText = Strings.Cancel,
-
                     }
                 );
                 if (!string.IsNullOrEmpty(result))
@@ -251,9 +250,9 @@ namespace PrintCostCalculator3d.ViewModels
                         bool res = await Server.AddModelGroupAsync(PrinterName, result);
                         if (res)
                         {
-                            ModelGroups = await Server.GetModelGroupsAsync();
+                            ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups );
                         }
-
                     }
                 }
             }
@@ -324,7 +323,6 @@ namespace PrintCostCalculator3d.ViewModels
                                 {
                                     continue;
                                 }
-
                                 try
                                 {
                                     _File f = new(Path.GetFileName(file), file);
@@ -357,9 +355,10 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (SelectedPrinter != null)
                     {
-                        PrinterName = SelectedPrinter.Slug;
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterName = SelectedPrinter.Slug);
                         await Server.SetPrinterActiveAsync(PrinterName);
-                        ModelGroups = await Server.GetModelGroupsAsync();
+                        ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups);
                     }
                 }
             }
@@ -390,9 +389,8 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 continue;
                             }
-
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            _ = Gcodes.Remove(file);
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Gcodes.Remove(file));
                         }
                     }
                     catch (Exception exc)
@@ -412,13 +410,13 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsUploading = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true);
                 IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
                 int i = 0;
 
                 foreach (_File f in Gcodes)
                 {
-                    UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count));
                     if (ModelGroup == "#")
                     {
                         RepetierErrorCodes res = await Server.SendGcodeAsync(PrinterName, f.FilePath);
@@ -441,14 +439,17 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     i++;
                 }
-                Progress = 0;
-                Gcodes.Clear();
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    Progress = 0;
+                    Gcodes.Clear();
+                });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            IsUploading = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false );
         }
 
         public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
@@ -457,23 +458,28 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
-                Printers = await Server.GetPrintersAsync();
-                if (Printers != null && Printers.Count > 0)
+                var printers = await Server.GetPrintersAsync();
+                await DispatchManager.UpdateUIThreadSaveAsync(() => Printers = printers );
+                if (Printers?.Count > 0)
                 {
-                    SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == PrinterName);
-                    if (SelectedPrinter != null)
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        SelectedPrinterProfile = SelectedPrinter.Slug;
-                    }
-                    else if (Printers.Count > 0)
-                    {
-                        SelectedPrinter = Printers[0];
-                        SelectedPrinterProfile = SelectedPrinter.Slug;
-                    }
+                        SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == PrinterName);
+                        if (SelectedPrinter != null)
+                        {
+                            SelectedPrinterProfile = SelectedPrinter.Slug;
+                        }
+                        else if (Printers.Count > 0)
+                        {
+                            SelectedPrinter = Printers[0];
+                            SelectedPrinterProfile = SelectedPrinter.Slug;
+                        }
+                    });
                     if (!string.IsNullOrEmpty(SelectedPrinterProfile))
                     {
                         await Server.SetPrinterActiveAsync(SelectedPrinterProfile);
-                        ModelGroups = await Server.GetModelGroupsAsync();
+                        ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups );
                     }
                 }
             }

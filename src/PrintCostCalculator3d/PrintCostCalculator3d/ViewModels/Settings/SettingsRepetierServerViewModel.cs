@@ -274,7 +274,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.RepetierServerPro_Address,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -323,7 +322,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Filter = StaticStrings.FilterGCodeFile
             };
-
             if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 Testfile = openFileDialog.FileName;
         }
@@ -341,7 +339,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
             InitRepetierServerPro();
-            var res = await RepetierServerPro.SendGcodeAsync(PrinterSlug, Testfile);
+            RepetierErrorCodes res = await RepetierServerPro.SendGcodeAsync(PrinterSlug, Testfile);
             if (res == RepetierErrorCodes.SUCCESS)
             {
                 await _dialogCoordinator.ShowMessageAsync(this,
@@ -376,13 +374,16 @@ namespace PrintCostCalculator3d.ViewModels
                 await RepetierServerPro.CheckOnlineAsync();
                 if (RepetierServerPro.IsOnline)
                 {
-                    //var printers = await RepetierServerPro.GetPrinterInfoResponeAsync();
-                    Printers = await RepetierServerPro.GetPrintersAsync();
-                    if (Printers?.Count > 0)
+                    ObservableCollection<RepetierPrinter> printers = await RepetierServerPro.GetPrintersAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        SelectedPrinter = Printers[0];
-                        PrinterSlug = SelectedPrinter.Slug;
-                    }
+                        Printers = printers;
+                        if (Printers?.Count > 0)
+                        {
+                            SelectedPrinter = Printers[0];
+                            PrinterSlug = SelectedPrinter.Slug;
+                        }
+                    });
                 }
                 else
                 {
@@ -520,7 +521,7 @@ namespace PrintCostCalculator3d.ViewModels
                             continue;
                         }
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj));
-                        _ = Servers.Remove(obj);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Servers.Remove(obj));
                     }
                     OnPropertyChanged(nameof(Servers));
                 }
@@ -585,7 +586,7 @@ namespace PrintCostCalculator3d.ViewModels
                         );
                     if (res == MessageDialogResult.Affirmative)
                     {
-                        _ = Servers.Remove(instance);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Servers.Remove(instance));
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, instance.ToString()));
                     }
                 }
@@ -620,7 +621,6 @@ namespace PrintCostCalculator3d.ViewModels
                     _dialogCoordinator,
                     server
                 );
-
                 _dialog.Content = new RepetierServerProNewServerDialog()
                 {
                     DataContext = newViewModel
@@ -662,7 +662,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 string uri = instance.FullWebAddress;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
@@ -671,33 +670,6 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
         }
-
-        /* Not supported yet
-        public ICommand DuplicateServerCommand => new RelayCommand(async (p) => await DuplicateServerAction(p));
-        async Task DuplicateServerAction(object parameter)
-        {
-            try
-            {
-                if (parameter is RepetierClient server)
-                {
-                    IEnumerable<RepetierClient> duplicates = Servers.Where(m => m.ServerName.StartsWith(m.ServerName.Split('_')[0]));
-
-                    RepetierClient newServer = (RepetierClient)server.Clone();
-                    newServer.Id = Guid.NewGuid();
-                    newServer.ServerName = string.Format("{0}_{1}", newServer.ServerName.Split('_')[0], duplicates.Count());
-
-                    await newServer.CheckOnlineAsync();
-                    Servers.Add(newServer);
-
-                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newServer.ServerName));
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
-        */
         #endregion
 
         #endregion

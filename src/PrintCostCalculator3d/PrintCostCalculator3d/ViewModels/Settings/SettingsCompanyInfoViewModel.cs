@@ -344,7 +344,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Company_Logo,
                         ApplicationSettingsKey.Company_LogoWidth,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -398,8 +397,11 @@ namespace PrintCostCalculator3d.ViewModels
                 string imagePath = FileManager.BrowseFile(Strings.FilterImageFile);
                 if (!string.IsNullOrEmpty(imagePath))
                 {
-                    CompanyLogoPath = imagePath;
-                    CompanyLogo = ImageHelper.GetBytesFromImage(imagePath);
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        CompanyLogoPath = imagePath;
+                        CompanyLogo = ImageHelper.GetBytesFromImage(imagePath);
+                    });
                 }
             }
             catch (Exception exc)

@@ -190,6 +190,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
         public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroupAction());
+        [Obsolete("Unused")]
         async Task CreateNewGroupAction()
         {
             try
@@ -307,7 +308,7 @@ namespace PrintCostCalculator3d.ViewModels
                             if (collection[i] is not _File file)
                                 continue;
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            Gcodes.Remove(file);
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => Gcodes.Remove(file) );
                         }
                     }
                     catch (Exception exc)

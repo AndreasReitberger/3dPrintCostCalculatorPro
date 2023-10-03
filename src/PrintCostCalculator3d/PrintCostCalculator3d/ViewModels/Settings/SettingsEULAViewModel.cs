@@ -109,7 +109,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.EULA_Agreed,
                         ApplicationSettingsKey.EULA_DateOfAgreement,
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

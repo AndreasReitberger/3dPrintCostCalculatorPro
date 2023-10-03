@@ -376,7 +376,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                MakingPortable = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true );
 
                 // Save settings before moving them
                 if (SettingsManager.Current.SettingsChanged)
@@ -386,10 +386,11 @@ namespace PrintCostCalculator3d.ViewModels
                 try
                 {
                     await SettingsManager.MakePortableAsync(isPortable, true);
-
-                    Properties.Settings.Default.Settings_CustomSettingsLocation = string.Empty;
-                    LocationSelectedPath = SettingsManager.GetSettingsLocationNotPortable();
-
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        Properties.Settings.Default.Settings_CustomSettingsLocation = string.Empty;
+                        LocationSelectedPath = SettingsManager.GetSettingsLocationNotPortable();
+                    });
                     // Show the user some awesome animation to indicate we are working on it :)
                     await Task.Delay(2000);
                 }
@@ -403,7 +404,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            MakingPortable = false;
+            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false );
         }
 
         public void SaveAndCheckSettings()

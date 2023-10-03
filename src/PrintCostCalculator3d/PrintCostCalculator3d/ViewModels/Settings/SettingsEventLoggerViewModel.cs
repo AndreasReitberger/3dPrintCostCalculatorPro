@@ -84,7 +84,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.EventLogger_AmountSavedLogs,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

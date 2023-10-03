@@ -206,7 +206,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.ExporterExcel_Templates,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -262,8 +261,7 @@ namespace PrintCostCalculator3d.ViewModels
                     );
                 if (res == MessageDialogResult.Affirmative)
                 {
-                    _ = Templates.Remove(SelectedTemplateView);
-                    //createTemplateViewSource();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => _ = Templates.Remove(SelectedTemplateView));
                 }
             }
             catch (Exception exc)
@@ -281,13 +279,16 @@ namespace PrintCostCalculator3d.ViewModels
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    SelectedTemplateView.Settings.Add(new ExporterSettings()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Id = instance.Id,
-                        WorkSheetName = instance.Worksheet,
-                        Attribute = instance.Property,
-                        Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
+                        SelectedTemplateView.Settings.Add(new ExporterSettings()
+                        {
+                            Id = instance.Id,
+                            WorkSheetName = instance.Worksheet,
+                            Attribute = instance.Property,
+                            Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
+                        });
                     });
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated,
                         SelectedTemplateView.Settings[SelectedTemplateView.Settings.Count - 1].ToString()));
@@ -320,14 +321,17 @@ namespace PrintCostCalculator3d.ViewModels
                 NewExcelTemplateDialogViewModel newExporterViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    Templates.Add(new ExporterTemplate()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Name = instance.Name,
-                        Id = instance.Id,
-                        ExporterTarget = instance.Target,
-                        TemplatePath = instance.TemplatePath,
-                        Settings = instance.Settings,
+                        Templates.Add(new ExporterTemplate()
+                        {
+                            Name = instance.Name,
+                            Id = instance.Id,
+                            ExporterTarget = instance.Target,
+                            TemplatePath = instance.TemplatePath,
+                            Settings = instance.Settings,
 
+                        });
                     });
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Templates[Templates.Count - 1].ToString()));
                 }, instance =>
@@ -336,7 +340,6 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 , _dialogCoordinator
                 );
-
                 _dialog.Content = new NewExcelTemplateDialogView()
                 {
                     DataContext = newExporterViewModel
@@ -358,14 +361,17 @@ namespace PrintCostCalculator3d.ViewModels
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    _ = SelectedTemplateView.Settings.Remove(SelectedSetting);
-                    SelectedTemplateView.Settings.Add(new ExporterSettings()
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Id = instance.Id,
-                        WorkSheetName = instance.Worksheet,
-                        Attribute = instance.Property,
-                        Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
+                        _ = SelectedTemplateView.Settings.Remove(SelectedSetting);
+                        SelectedTemplateView.Settings.Add(new ExporterSettings()
+                        {
+                            Id = instance.Id,
+                            WorkSheetName = instance.Worksheet,
+                            Attribute = instance.Property,
+                            Coordinates = new ExcelCoordinates() { Column = instance.Column, Row = Convert.ToInt32(instance.Row) },
 
+                        });
                     });
                 }, instance =>
                 {
@@ -375,7 +381,6 @@ namespace PrintCostCalculator3d.ViewModels
                 , SelectedTemplateView.ExporterTarget
                 , SelectedSetting
                 );
-
                 _dialog.Content = new NewExcelExporterSettingDialogView()
                 {
                     DataContext = newExporterSettingsViewModel
@@ -401,7 +406,6 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-
                 MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogDeleteHeadline,
                     Strings.DialogDeleteContent,
@@ -412,7 +416,7 @@ namespace PrintCostCalculator3d.ViewModels
                     try
                     {
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, SelectedSetting.ToString()));
-                        _ = SelectedTemplateView.Settings.Remove(SelectedSetting);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => _ = SelectedTemplateView.Settings.Remove(SelectedSetting));
                     }
                     catch (Exception exc)
                     {
@@ -438,21 +442,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
 
             }
-            /*
-            System.Windows.Forms.FolderBrowserDialog dialog = new System.Windows.Forms.FolderBrowserDialog();
-
-            if (File.Exists(LocationExcelTemplatedPath))
-            {
-                dialog.SelectedPath = LocationExcelTemplatedPath;
-            }
-
-            System.Windows.Forms.DialogResult dialogResult = dialog.ShowDialog();
-
-            if (dialogResult == System.Windows.Forms.DialogResult.OK)
-            {
-                LocationExcelTemplatedPath = dialog.SelectedPath;
-            }
-            */
         }
 
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());

@@ -140,7 +140,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.GcodeParser_PrinterConfig,
 
                     });
-
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -184,10 +183,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         PrinterConfigs = new ObservableCollection<Printer3dSlicerConfig>(configs) ?? new();
-                        if (PrinterConfig == null)
-                        {
-                            PrinterConfig = PrinterConfigs.FirstOrDefault();
-                        }
+                        PrinterConfig ??= PrinterConfigs.FirstOrDefault();
                     });
                 });
             }
@@ -225,7 +221,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction(p));
-
         async Task DeleteAction(object parameter)
         {
             try
@@ -240,8 +235,6 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await DatabaseHandler.Instance.DeleteSlicerConfigAsync(config);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, config.PrinterName));
-
-                        // Refresh list
                         await Task.Run(LoadSlicerConfigsAction);
                     }
                 }
