@@ -69,15 +69,16 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 worksheet.Range["J1"].Text = Strings.MaterialCosts;
                 worksheet.Range["K1"].Text = Strings.EnergyCosts;
                 worksheet.Range["L1"].Text = Strings.Worksteps;
-                worksheet.Range["M1"].Text = Strings.HandlingFee;
-                worksheet.Range["N1"].Text = Strings.Margin;
-                worksheet.Range["O1"].Text = Strings.Tax;
-                worksheet.Range["P1"].Text = Strings.Total;
+                worksheet.Range["M1"].Text = Strings.ProcedureSpecific;
+                worksheet.Range["N1"].Text = Strings.HandlingFee;
+                worksheet.Range["O1"].Text = Strings.Margin;
+                worksheet.Range["P1"].Text = Strings.Tax;
+                worksheet.Range["Q1"].Text = Strings.Total;
 
-                worksheet.Range["A1:P1"].CellStyle.Color = Color.LightGray;
-                worksheet.Range["A1:P1"].CellStyle.Font.Color = ExcelKnownColors.White;
-                worksheet.Range["A1:P1"].RowHeight = 25;
-                worksheet.Range["A1:P1"].CellStyle.Font.Bold = true;
+                worksheet.Range["A1:Q1"].CellStyle.Color = Color.LightGray;
+                worksheet.Range["A1:Q1"].CellStyle.Font.Color = ExcelKnownColors.White;
+                worksheet.Range["A1:Q1"].RowHeight = 25;
+                worksheet.Range["A1:Q1"].CellStyle.Font.Bold = true;
 
                 //string currencySymbol = CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol;
                 string currencySymbol = cultureInfo.NumberFormat.CurrencySymbol;
@@ -92,6 +93,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         // Ensure that the data is refreshed
                         currentCalculation.CalculateCosts();
                     }
+                    double totalPrintCosts = 0;
                     foreach (Printer3d printer in currentCalculation.Printers)
                     {
                         foreach (Material3d material in currentCalculation.Materials)
@@ -152,6 +154,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                         .Where(cost => cost.AttributeType == CalculationAttributeType.Machine && cost.FileId == file.Id)
                                         .Select(cost => cost.Value)
                                         .Sum();
+                                    totalPrintCosts += filePrintCosts;
                                     worksheet.Range[string.Format("I{0}", currentRow)].Number = filePrintCosts;
                                     worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
 
@@ -179,35 +182,44 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                     worksheet.Range[string.Format("L{0}", currentRow)].Number = fileWorkstepCosts;
                                     worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
 
+                                    // Procedure specific costs
+                                    double procedureSpecificCosts = costs
+                                        .Where(c => c.FileId == file.Id && c.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
+                                        .Select(hc => hc.Value)
+                                        .Sum();
+                                    worksheet.Range[string.Format("M{0}", currentRow)].Number = procedureSpecificCosts;
+                                    worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
                                     // Handling costs
                                     double fileHandlingCosts = costs
                                         .Where(c => c.FileId == file.Id && c.AttributeType == CalculationAttributeType.FixCost)
                                         .Select(hc => hc.Value)
                                         .Sum();
-                                    worksheet.Range[string.Format("M{0}", currentRow)].Number = fileHandlingCosts;
-                                    worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    worksheet.Range[string.Format("N{0}", currentRow)].Number = fileHandlingCosts;
+                                    worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
                                     // Margin
                                     double fileMargin = costs
                                         .Where(cost => cost.AttributeType == CalculationAttributeType.Margin && cost.FileId == file.Id)
                                         .Select(cost => cost.Value)
                                         .Sum();
-                                    worksheet.Range[string.Format("N{0}", currentRow)].Number = fileMargin;
-                                    worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    worksheet.Range[string.Format("O{0}", currentRow)].Number = fileMargin;
+                                    worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                                     //Tax
                                     double fileTax = costs
                                         .Where(cost => cost.AttributeType == CalculationAttributeType.Tax && cost.FileId == file.Id)
                                         .Select(cost => cost.Value)
                                         .Sum();
-                                    worksheet.Range[string.Format("O{0}", currentRow)].Number = fileTax;
-                                    worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    worksheet.Range[string.Format("P{0}", currentRow)].Number = fileTax;
+                                    worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                                     //Total
 
                                     double fileTotal = costs
                                         .Where(cost => cost.FileId == file.Id)
                                         .Select(cost => cost.Value)
                                         .Sum();
-                                    worksheet.Range[string.Format("P{0}", currentRow)].Number = fileTotal;
-                                    worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                    worksheet.Range[string.Format("Q{0}", currentRow)].Number = fileTotal;
+                                    worksheet.Range[string.Format("Q{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                                     currentRow++;
                                     /*
                                     List<Calculation3dChartItem> printCosts = costs.Where(c => c.FileId == file.Id).ToList();
@@ -224,6 +236,8 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                 worksheet.Range[string.Format("B{0}", currentRow)].Text = material.Name;
                                 //Name
                                 worksheet.Range[string.Format("C{0}", currentRow)].Text = currentCalculation.Name;
+                                // FileName
+                                worksheet.Range[string.Format("D{0}", currentRow)].Text = Strings.General;
                                 //Volume
                                 worksheet.Range[string.Format("E{0}", currentRow)].Number = 0;
                                 worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";
@@ -245,18 +259,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                 //Energy costs
                                 worksheet.Range[string.Format("K{0}", currentRow)].Number = 0;
                                 worksheet.Range[string.Format("K{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                                // FileName
-                                worksheet.Range[string.Format("D{0}", currentRow)].Text = Strings.General;
-                                // Unlinked handling costs
-                                double handlingCosts = costs
-                                    .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.FixCost)
-                                    .Select(hc => hc.Value)
-                                    .Sum();
-                                worksheet.Range[string.Format("M{0}", currentRow)].Number = handlingCosts;
-                                worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                                // Margin
-                                worksheet.Range[string.Format("N{0}", currentRow)].Number = 0;
-                                worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
                                 // Unlinked workstep costs
                                 double unlinkedWorkstepCosts = costs
                                     .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.Workstep)
@@ -264,12 +267,31 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                     .Sum();
                                 worksheet.Range[string.Format("L{0}", currentRow)].Number = unlinkedWorkstepCosts;
                                 worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                                //Tax
+
+                                // Unlinked procedure costs
+                                double procedureCosts = costs
+                                    .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
+                                    .Select(hc => hc.Value)
+                                    .Sum();
+                                worksheet.Range[string.Format("M{0}", currentRow)].Number = procedureCosts;
+                                worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                double handlingCosts = costs
+                                    .Where(c => c.FileId == Guid.Empty && c.AttributeType == CalculationAttributeType.FixCost)
+                                    .Select(hc => hc.Value)
+                                    .Sum();
+                                worksheet.Range[string.Format("N{0}", currentRow)].Number = handlingCosts;
+                                worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+
+                                // Margin
                                 worksheet.Range[string.Format("O{0}", currentRow)].Number = 0;
                                 worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                                //Total
-                                worksheet.Range[string.Format("P{0}", currentRow)].Number = handlingCosts + unlinkedWorkstepCosts;
+                                //Tax
+                                worksheet.Range[string.Format("P{0}", currentRow)].Number = 0;
                                 worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                                //Total
+                                worksheet.Range[string.Format("Q{0}", currentRow)].Number = handlingCosts + unlinkedWorkstepCosts;
+                                worksheet.Range[string.Format("Q{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
 
                                 currentRow++;
                             }
@@ -297,7 +319,8 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             worksheet.Range[string.Format("H{0}", currentRow)].Number = currentCalculation.TotalPrintTime;
                             worksheet.Range[string.Format("H{0}", currentRow)].NumberFormat = "0.000";
 
-                            double printCosts = currentCalculation.MachineCosts;
+                            //double printCosts = currentCalculation.MachineCosts;
+                            double printCosts = totalPrintCosts;
                             worksheet.Range[string.Format("I{0}", currentRow)].Number = printCosts;
                             worksheet.Range[string.Format("I{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             //Material costs
@@ -312,28 +335,34 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             double workstepCosts = currentCalculation.WorkstepCosts;
                             worksheet.Range[string.Format("L{0}", currentRow)].Number = workstepCosts;
                             worksheet.Range[string.Format("L{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            // Handling fee
-                            worksheet.Range[string.Format("M{0}", currentRow)].Number = currentCalculation.GetTotalCosts(CalculationAttributeType.FixCost);
+                            // Procedure specific costs
+                            worksheet.Range[string.Format("M{0}", currentRow)].Number = currentCalculation.GetTotalCosts(CalculationAttributeType.ProcedureSpecificAddition);
                             worksheet.Range[string.Format("M{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            // Margin
-                            worksheet.Range[string.Format("N{0}", currentRow)].Number = currentCalculation.CalculatedMargin;
+                            // Handling fee
+                            worksheet.Range[string.Format("N{0}", currentRow)].Number = currentCalculation.GetTotalCosts(CalculationAttributeType.FixCost);
                             worksheet.Range[string.Format("N{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Tax
-                            worksheet.Range[string.Format("O{0}", currentRow)].Number = currentCalculation.CalculatedTax;
+                            // Margin
+                            worksheet.Range[string.Format("O{0}", currentRow)].Number = currentCalculation.CalculatedMargin;
                             worksheet.Range[string.Format("O{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
-                            //Total
-                            worksheet.Range[string.Format("P{0}", currentRow)].Number = currentCalculation.TotalCosts;
+                            //Tax
+                            worksheet.Range[string.Format("P{0}", currentRow)].Number = currentCalculation.CalculatedTax;
                             worksheet.Range[string.Format("P{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
+                            //Total
+                            worksheet.Range[string.Format("Q{0}", currentRow)].Number = currentCalculation.TotalCosts;
+                            worksheet.Range[string.Format("Q{0}", currentRow)].NumberFormat = currencySymbol + "#,##0.00";
                             if (perFile)
                             {
                                 // Make last row a total row
-                                worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Borders[ExcelBordersIndex.EdgeTop].LineStyle = ExcelLineStyle.Medium;
+                                worksheet.Range[$"A{currentRow}:Q{currentRow}"].CellStyle.Borders[ExcelBordersIndex.EdgeTop].LineStyle = ExcelLineStyle.Medium;
                                 //worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Color = Color.LightGray;
                                 //worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Font.Color = ExcelKnownColors.White;
-                                worksheet.Range[$"A{currentRow}:P{currentRow}"].RowHeight = 25;
-                                worksheet.Range[$"A{currentRow}:P{currentRow}"].CellStyle.Font.Bold = true;
+                                worksheet.Range[$"A{currentRow}:Q{currentRow}"].RowHeight = 25;
+                                worksheet.Range[$"A{currentRow}:Q{currentRow}"].CellStyle.Font.Bold = true;
                             }
-                            currentRow++;
+                            //currentRow++;
+                            // Add an extra row to differ between two materials
+                            totalPrintCosts = 0;
+                            currentRow += 2;
                         }
                     }
                 }
