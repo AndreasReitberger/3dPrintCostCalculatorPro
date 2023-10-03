@@ -224,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Firebase_Password,
 
                     });
-                    var config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
+                    FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

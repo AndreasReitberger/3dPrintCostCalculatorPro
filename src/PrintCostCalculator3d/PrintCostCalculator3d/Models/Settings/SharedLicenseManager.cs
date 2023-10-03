@@ -316,7 +316,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             $"License added successfully to the application."
                             ));
 #else
-                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventLicenseAddFormated, license.ToString());
+                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventLicenseAddFormated, license.ToString()));
 #endif
                     }
                     catch (Exception exc)
