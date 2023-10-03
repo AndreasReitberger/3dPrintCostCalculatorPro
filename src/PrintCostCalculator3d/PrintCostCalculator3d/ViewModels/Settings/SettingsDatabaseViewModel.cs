@@ -389,12 +389,12 @@ namespace PrintCostCalculator3d.ViewModels
                             await DatabaseHandler.MoveDatabaseAsync(DatabaseHandler.GetDatabaseLocation(kind), DatabasePathData, overwrite, filesTargedLocation);
                             Properties.Settings.Default.Database_CustomDatabaseLocation = DatabasePathData;
                             break;
-                            /*
-                        case DatabaseKind.Settings:
-                            await DatabaseHandler.MoveDatabaseAsync(DatabaseHandler.GetDatabaseLocation(kind), DatabasePathSettings, overwrite, filesTargedLocation);
-                            Properties.Settings.Default.Database_CustomDatabaseLocation = DatabasePathSettings;
-                            break;
-                            */
+                        /*
+                    case DatabaseKind.Settings:
+                        await DatabaseHandler.MoveDatabaseAsync(DatabaseHandler.GetDatabaseLocation(kind), DatabasePathSettings, overwrite, filesTargedLocation);
+                        Properties.Settings.Default.Database_CustomDatabaseLocation = DatabasePathSettings;
+                        break;
+                        */
                         default:
                             break;
                     }
@@ -456,11 +456,11 @@ namespace PrintCostCalculator3d.ViewModels
                         case "settings":
                             DatabasePathData = DatabaseHandler.GetDefaultDatabaseLocation();
                             break;
-                            /*
-                        case "settings":
-                            DatabasePathSettings = DatabaseHandler.GetDefaultDatabaseLocation();
-                            break;
-                            */
+                        /*
+                    case "settings":
+                        DatabasePathSettings = DatabaseHandler.GetDefaultDatabaseLocation();
+                        break;
+                        */
                         default:
                             break;
                     }
@@ -606,11 +606,11 @@ namespace PrintCostCalculator3d.ViewModels
                             DatabaseHandler.Instance.OpenDatabase(DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Data));
                             DatabasePresetsHandler.Instance.OpenDatabase(DatabasePresetsHandler.GetDatabaseFilePath(DatabaseKind.Data));
                             break;
-                            /*
-                        case DatabaseKind.Settings:
-                            DatabasePathSettings = DatabaseHandler.GetDatabaseLocationNotPortable();
-                            break;
-                            */
+                        /*
+                    case DatabaseKind.Settings:
+                        DatabasePathSettings = DatabaseHandler.GetDatabaseLocationNotPortable();
+                        break;
+                        */
                         default:
                             break;
                     }
