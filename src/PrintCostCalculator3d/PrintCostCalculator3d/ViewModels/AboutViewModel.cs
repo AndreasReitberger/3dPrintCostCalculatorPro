@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -199,14 +199,14 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
 
         public ICommand CheckForUpdatesCommand => new RelayCommand(async (p) => await CheckForUpdatesAction());
         Task CheckForUpdatesAction() => CheckForUpdates();
-        
+
 
         public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
         static void OpenWebsiteAction(object url)
@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICommand OpenLicenseFolderCommand => new RelayCommand(p => OpenLicenseFolderAction());
         void OpenLicenseFolderAction() => OpenLicenseFolder();
-        
+
         #endregion
 
         #region Methods

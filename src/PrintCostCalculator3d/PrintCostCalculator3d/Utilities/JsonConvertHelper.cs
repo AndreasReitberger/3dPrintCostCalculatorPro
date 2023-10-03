@@ -18,7 +18,7 @@ namespace PrintCostCalculator3d.Utilities
                 };
                 // Check if it is saved as plain string. If so, just return the string
                 if (typeof(T) == typeof(string) && !(jsonString.StartsWith("\"") && jsonString.EndsWith("\"")))
-                    return (T)Convert.ChangeType(jsonString, typeof(T)); 
+                    return (T)Convert.ChangeType(jsonString, typeof(T));
                 else
                     return JsonConvert.DeserializeObject<T>(jsonString, settings) ?? defaultValue;
             }

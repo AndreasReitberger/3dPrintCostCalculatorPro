@@ -308,7 +308,7 @@ namespace PrintCostCalculator3d.ViewModels
                             if (collection[i] is not _File file)
                                 continue;
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, file.FileName));
-                            await DispatchManager.UpdateUIThreadSaveAsync(() => Gcodes.Remove(file) );
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => Gcodes.Remove(file));
                         }
                     }
                     catch (Exception exc)
@@ -332,7 +332,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true);
                 IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
                 int i = 0;
 
@@ -368,7 +368,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false);
         }
         public ICommand SaveCommand { get; }
 

@@ -101,7 +101,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                     .AsObservable<T>()
                     .Subscribe();
             }
-            catch(Exception exc)
+            catch (Exception exc)
             {
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));

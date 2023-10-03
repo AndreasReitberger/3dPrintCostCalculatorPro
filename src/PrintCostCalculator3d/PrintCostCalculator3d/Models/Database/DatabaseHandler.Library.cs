@@ -508,7 +508,7 @@ namespace PrintCostCalculator3d.Models.Database
                     File3d file = calculation.Files[j];
                     calculation.Files[j] = await GetFileWithChildrenAsync(file.Id);
                 }
-                
+
 
                 //if(calculations[i].IsCalculated == false)
                 calculations[i]?.CalculateCosts();

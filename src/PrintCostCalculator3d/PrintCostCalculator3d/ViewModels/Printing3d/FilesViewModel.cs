@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadFilessAction(),
@@ -156,7 +156,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadFilesCommand => new RelayCommand(async (p) => await LoadFilessAction());
@@ -164,12 +164,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingWorksteps)
                     return;
                 await Task.Run(async () =>
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoading = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoading = true);
                     List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -187,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion

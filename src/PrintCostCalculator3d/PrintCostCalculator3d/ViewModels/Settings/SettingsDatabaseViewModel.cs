@@ -577,7 +577,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true);
 
                 // Try moving files (permissions, file is in use...)
                 try
@@ -618,7 +618,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false);
         }
 
         #endregion

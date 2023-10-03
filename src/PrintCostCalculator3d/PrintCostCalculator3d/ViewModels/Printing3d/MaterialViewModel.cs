@@ -175,7 +175,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadMaterialsAction(),
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
@@ -221,7 +221,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingMaterials)
                     return;
                 await Task.Run(async () =>
@@ -245,7 +245,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion

@@ -8,7 +8,7 @@ namespace PrintCostCalculator3d.Utilities
         #region Methods
 
         public static void LogInfoThreadSave(ILog logger, string message) => DispatchManager.UpdateUIThreadSave(() => logger?.Info(message));
-        
+
         public static void LogInfoFormatThreadSave(ILog logger, string message, params object[] args) => DispatchManager.UpdateUIThreadSave(() => logger?.InfoFormat(message, args));
 
         public static void LogWarningThreadSave(ILog logger, string message) => DispatchManager.UpdateUIThreadSave(() => logger?.Warn(message));

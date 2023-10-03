@@ -131,19 +131,19 @@ namespace PrintCostCalculator3d.Models.Firebase
                 // Don't sync user data if logged out or for anonymous logins
                 if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true) return;
                 client ??= ConnectWithToken(Token);
-                if(appendData && data is IList enumerable)
+                if (appendData && data is IList enumerable)
                 {
                     T? currentData = await GetUserDataAsync<T>(child);
                     if (currentData is not null && currentData is IList list)
                     {
                         foreach (object? element in list)
                         {
-                            if (!enumerable.Contains(element)) 
-                                enumerable.Add(element);                        
+                            if (!enumerable.Contains(element))
+                                enumerable.Add(element);
                         };
                     }
                 }
-                if(child is not null)
+                if (child is not null)
                     await client
                         .Child("users")
                         .Child(CurrentUser.User.Uid)
@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             {
                 // Don't sync user data if logged out or for anonymous logins
                 if (CurrentUser is null) return;
-                client ??= ConnectWithToken(Token); 
+                client ??= ConnectWithToken(Token);
                 if (appendData && data is IList enumerable)
                 {
                     T? currentData = await GetUserDataAsync<T>(child);
@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 ChildQuery t = child is not null ? client
                     .Child(userPath)
                     .Child(CurrentUser.User.Uid)
-                    .Child(child) 
+                    .Child(child)
                     : client
                     .Child(userPath)
                     .Child(CurrentUser.User.Uid)
@@ -353,7 +353,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-        } 
+        }
         public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturersAsync(string child = "Manufacturers")
         {
             ObservableCollection<Manufacturer> result = new();
@@ -377,7 +377,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             return result;
-        }        
+        }
         public async Task<ObservableCollection<Material3d>> GetDefaultMaterialsAsync(string child = "Materials")
         {
             ObservableCollection<Material3d> result = new();
@@ -431,7 +431,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         public async Task AddDefaultManufacturersAsync(ObservableCollection<Manufacturer> manufacturers, string child = "Manufacturers") => await AddOrUpdateDefaultDataAsync(manufacturers, child);
         public async Task AddDefaultMaterialsAsync(ObservableCollection<Material3d> materials, string child = "Materials") => await AddOrUpdateDefaultDataAsync(materials, child);
         public async Task AddDefaultPrintersAsync(ObservableCollection<Printer3d> printers, string child = "Printers") => await AddOrUpdateDefaultDataAsync(printers, child);
-        
+
         #endregion
     }
 }

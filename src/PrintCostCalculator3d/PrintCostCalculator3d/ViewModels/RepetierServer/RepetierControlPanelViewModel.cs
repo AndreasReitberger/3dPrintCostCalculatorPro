@@ -1744,7 +1744,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -1801,7 +1801,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
         #endregion
 
@@ -1849,7 +1849,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Server.IsOnline)
                     {
                         RepetierPrinterConfig serverSettings = await Server.GetPrinterConfigAsync(Printer);
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => 
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             try
                             {
@@ -1941,12 +1941,12 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (Server.IsReady)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = true);
                     await Server.CheckOnlineAsync();
                     if (Server.IsOnline)
                     {
                         ObservableCollection<RepetierMessage> repetierMessages = await Server.GetMessagesAsync(Printer);
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => 
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             try
                             {
@@ -1964,7 +1964,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = false);
         }
         public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelListAction()));
         async Task RefreshModelListAction()
@@ -1972,8 +1972,8 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                { 
-                    IsBusyCounter++; 
+                {
+                    IsBusyCounter++;
                     IsLoadingFiles = true;
                 });
                 if (Server.IsReady)
@@ -2087,7 +2087,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool result = await Server.SetSpeedMultiplierAsync(SetSpeedMultiplier);
                 if (result)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier);
                 }
             }
             else
@@ -2112,7 +2112,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool result = await Server.SetFlowMultiplierAsync(SetFlowMultiplier);
                 if (result)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier);
                 }
             }
             else
@@ -2178,7 +2178,7 @@ namespace PrintCostCalculator3d.ViewModels
                     bool res = await Server.SetBedTemperatureAsync(heatbedBedNumber, Convert.ToInt32(SetHeatbedTemp));
                     if (res)
                     {
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatbedTemp = SetHeatbedTemp );
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatbedTemp = SetHeatbedTemp);
                     }
                 }
             }
@@ -2208,7 +2208,7 @@ namespace PrintCostCalculator3d.ViewModels
                     bool res = await Server.SetChamberTemperatureAsync(heatbedChamberNumber, Convert.ToInt32(SetHeatedChamberTemp));
                     if (res)
                     {
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatedChamberTemp = SetHeatedChamberTemp );
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => HeatedChamberTemp = SetHeatedChamberTemp);
                     }
                 }
             }
@@ -2409,7 +2409,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand ConnectCommand => new RelayCommand(async (p) => await ConnectAction());
         async Task ConnectAction()
         {
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
             {
                 if (Server.IsReady)
@@ -2446,13 +2446,13 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand OpenRepetierServerProCommand => new RelayCommand(async (p) => await OpenRepetierServerProAction());
         async Task OpenRepetierServerProAction()
         {
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
             {
                 if (Server.IsReady)
@@ -2481,7 +2481,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand DeleteSelectedModelsCommand => new RelayCommand(async (p) => await DeleteSelectedModelsAction());
@@ -2513,7 +2513,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
         async Task RefreshPrinterListAction()
         {
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
             {
                 if (Server.IsReady)
@@ -2547,7 +2547,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand OpenAndSendGcodeFileCommand => new RelayCommand(async (p) => await OpenAndSendGcodeFileAction(p));

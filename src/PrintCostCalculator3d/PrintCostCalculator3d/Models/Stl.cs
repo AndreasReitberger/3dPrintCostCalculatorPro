@@ -209,7 +209,7 @@ namespace PrintCostCalculator3d.Models
 
         public XmlMemoryStream() { }
         public XmlMemoryStream(MemoryStream source) { m_value = source; }
-            
+
         public static implicit operator MemoryStream(XmlMemoryStream o)
         {
             return o == null ? default(MemoryStream) : o.m_value;

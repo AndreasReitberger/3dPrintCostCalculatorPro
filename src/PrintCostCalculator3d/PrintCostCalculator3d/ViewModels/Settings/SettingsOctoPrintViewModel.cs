@@ -301,7 +301,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -352,7 +352,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -375,7 +375,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
                 ObservableCollection<OctoPrintPrinter> res = await OctoPrint.GetAllPrinterProfilesAsync();
                 if (res != null)
@@ -397,12 +397,12 @@ namespace PrintCostCalculator3d.ViewModels
                         Strings.DialogNoPrinterProfileFoundContent
                         );
                 }
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false);
             }
         }
 

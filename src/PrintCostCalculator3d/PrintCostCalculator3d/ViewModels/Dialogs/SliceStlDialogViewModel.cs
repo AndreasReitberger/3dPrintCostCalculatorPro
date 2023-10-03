@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -367,7 +367,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -389,9 +389,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     StringBuilder multileFiles = new();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                         Console = string.Empty;
-                         IsWorking = true;
-                         Console += string.Format("{0}: {1}\n", Strings.Slicer, SlicerName.SlicerName);
+                        Console = string.Empty;
+                        IsWorking = true;
+                        Console += string.Format("{0}: {1}\n", Strings.Slicer, SlicerName.SlicerName);
                     });
                     foreach (Stl file in StlFiles)
                     {
@@ -466,7 +466,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                                     {
                                         if (r.IsMatch(nFilename))
-                                        {                                       
+                                        {
                                             if (File.Exists(f))
                                             {
                                                 if (!FilesForImport.Contains(f))
@@ -505,11 +505,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         slicerGuiSingle.StartInfo.WindowStyle = ProcessWindowStyle.Maximized;
                         slicerGuiSingle.Start();
                     }
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
                 }
                 else
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
                     await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogSlicerApplicationNotFoundHeadline,
                         string.Format(Strings.DialogSlicerApplicationNotFoundFormatedContent, SlicerName.SlicerName, SlicerName.InstallationPath)
@@ -518,12 +518,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             catch (Exception exc)
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
             finally
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
             }
         }
 
@@ -720,7 +720,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             }
                             else
                             {
-                                await DispatchManager.UpdateUIThreadSaveAsync(() => SelectedSlicerCommand = command );
+                                await DispatchManager.UpdateUIThreadSaveAsync(() => SelectedSlicerCommand = command);
                                 await _dialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogSlicerCommandAlreadyExistsHeadline,
                                     string.Format(Strings.DialogSlicerCommandAlreadyExistsFormatContent, SlicerCommand, command.Name)

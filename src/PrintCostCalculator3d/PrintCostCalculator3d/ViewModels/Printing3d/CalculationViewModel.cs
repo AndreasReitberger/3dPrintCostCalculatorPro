@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadCalculationsAction(),
@@ -215,7 +215,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
@@ -223,12 +223,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingCalculations)
                     return;
                 await Task.Run(async () =>
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -246,7 +246,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion

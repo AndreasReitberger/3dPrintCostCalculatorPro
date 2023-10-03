@@ -27,7 +27,7 @@ namespace PrintCostCalculator3d.Models.Dispatch
         {
             if (Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => 
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     action?.Invoke();
                 });

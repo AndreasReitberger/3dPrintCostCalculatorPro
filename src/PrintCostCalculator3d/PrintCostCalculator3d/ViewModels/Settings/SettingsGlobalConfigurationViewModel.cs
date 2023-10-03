@@ -324,7 +324,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadManufacturersAction(),
@@ -382,7 +382,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingManufacturers)
                     return;
                 IsLoadingManufacturers = true;
@@ -421,7 +421,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingMaterialTypes)
                     return;
                 IsLoadingMaterialTypes = true;
@@ -460,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingMaterials)
                     return;
                 IsLoadingMaterials = true;
@@ -499,10 +499,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingPrinters)
                     return;
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 await Task.Run(async () =>
                 {
                     List<Printer3d> printers =
@@ -512,7 +512,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         CreatePrintersViewInfos();
                     });
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false);
                 });
             }
             catch (Exception exc)
@@ -537,12 +537,12 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Firebase
         public ICommand SyncWithFirebaseCommand => new RelayCommand(async (p) => await SyncWithFirebaseAction(), p => SyncWithFirebaseCommand_CanExecute());
-        bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;       
+        bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;
         async Task SyncWithFirebaseAction()
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsSyncing)
                     return;
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = true);

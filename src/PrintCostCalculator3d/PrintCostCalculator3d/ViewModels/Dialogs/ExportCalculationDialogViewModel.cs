@@ -164,7 +164,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -208,7 +208,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -219,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
         void BrowseFileAction() => ExportPath = FileManager.SaveFile(StaticStrings.FilterExcelFile, ExportPath);
-        
+
         public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
         void BrowseFolderAction() => ExportPath = FileManager.BrowseFolder(ExportPath);
         #endregion

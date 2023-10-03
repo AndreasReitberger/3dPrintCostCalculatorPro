@@ -11,7 +11,8 @@ namespace PrintCostCalculator3d.Utilities
         {
             stopwatch?.Start();
             string msg = $"Performance: Start => {methodName}: {DateTime.Now})";
-            DispatchManager.UpdateUIThreadSave(() => { 
+            DispatchManager.UpdateUIThreadSave(() =>
+            {
                 logger?.Info(msg);
                 Debug.WriteLine(msg);
             });
