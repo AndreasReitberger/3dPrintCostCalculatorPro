@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadWorkstepsAction(),
@@ -226,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
@@ -234,12 +234,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingWorksteps)
                     return;
                 await Task.Run(async () =>
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true);
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -257,7 +257,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -394,7 +394,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedWorkstepsCommand => new RelayCommand(async (p) => await DeleteSelectedWorkstepsAction(), p => DeleteSelectedWorkstepsCommand_CanExecute());
-        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;       
+        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;
         async Task DeleteSelectedWorkstepsAction()
         {
             try

@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.Utilities
             }
             catch (Exception exc)
             {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite) );
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.DialogExceptionFormatedContent, exc.Message, exc.TargetSite));
             }
             return temp;
         }

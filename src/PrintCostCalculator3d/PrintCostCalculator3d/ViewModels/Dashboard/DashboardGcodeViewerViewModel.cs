@@ -612,7 +612,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -656,7 +656,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -804,7 +804,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (parameter is Gcode gcode)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = true);
                     // Created layer model if needed
                     if (gcode.Model3d.Count == 0 && !gcode.LayerModelGenerated)
                     {
@@ -868,7 +868,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 viewGcode3d.ZoomExtents();
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
         }
 
         public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));

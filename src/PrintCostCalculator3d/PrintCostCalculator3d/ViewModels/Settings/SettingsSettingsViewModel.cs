@@ -376,7 +376,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = true);
 
                 // Save settings before moving them
                 if (SettingsManager.Current.SettingsChanged)
@@ -404,7 +404,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => MakingPortable = false);
         }
 
         public void SaveAndCheckSettings()

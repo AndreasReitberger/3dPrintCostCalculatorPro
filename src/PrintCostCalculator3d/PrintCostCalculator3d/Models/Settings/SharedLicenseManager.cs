@@ -262,8 +262,8 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     AddLicense(license);
                 }
-                DispatchManager.UpdateUIThreadSave(() => 
-                { 
+                DispatchManager.UpdateUIThreadSave(() =>
+                {
                     Licenses.CollectionChanged += Licenses_CollectionChanged;
                     IsLoaded = true;
                 });
@@ -326,7 +326,8 @@ namespace PrintCostCalculator3d.Models.Settings
                 string JsonString = JsonConvertHelper.ToSettingsString(ToSerializeableList(Licenses?.ToList() ?? new List<LicenseInfo>()));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, JsonString);
 #endif
-                DispatchManager.UpdateUIThreadSave(() => { 
+                DispatchManager.UpdateUIThreadSave(() =>
+                {
                     LogHelper.LogInfoFormatThreadSave(logger, Strings.EventLicenseSavedSuccessfullyAtFormated, "Database");
                     LicensesChanged = false;
                 });

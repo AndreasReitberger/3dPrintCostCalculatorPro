@@ -670,7 +670,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -730,7 +730,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
         #endregion
 
@@ -755,12 +755,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true);
                 if (Instance == null) return;
                 if (Instance.IsReady)
                 {
                     await Instance.CheckOnlineAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                     if (Instance.IsOnline)
                     {
                         var printers = await Instance.GetAllPrinterProfilesAsync();
@@ -852,7 +852,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false);
         }
 
         #region GoToSettings

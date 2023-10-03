@@ -189,7 +189,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -222,7 +222,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -375,7 +375,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
             }, instance =>
             {
-                DispatchManager.UpdateUIThreadSave(() => LicenseFirstStart = false );
+                DispatchManager.UpdateUIThreadSave(() => LicenseFirstStart = false);
                 // Use Personal License
                 _ = _dialogCoordinator.HideMetroDialogAsync(this, customDialog);
             });
@@ -477,7 +477,7 @@ namespace PrintCostCalculator3d.ViewModels
                     _ = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogLicenseCheckSucceededHeadline, Strings.DialogLicenseCheckSucceededContent);
                 }
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                { 
+                {
                     License.LastLicenseCheck = DateTime.Now;
                     LicenseManager.SaveToDatabase();
                     OnPropertyChanged(nameof(License));

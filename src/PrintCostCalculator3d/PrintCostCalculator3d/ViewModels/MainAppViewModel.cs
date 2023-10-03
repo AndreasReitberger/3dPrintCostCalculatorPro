@@ -641,7 +641,8 @@ namespace PrintCostCalculator3d.ViewModels
                 InitializePrintServers();
 
                 // Init LicenseManager
-                await DispatchManager.UpdateUIThreadSaveAsync(() => { 
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
                     LicenseManager = SharedLicenseManager.Instance;
                     LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
                 });
@@ -839,7 +840,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true);
                 bool isEnvato = false;
                 LicenseInfo license = await GetLicenseInfoStateAsync();
                 isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(license.License));
@@ -910,7 +911,7 @@ namespace PrintCostCalculator3d.ViewModels
                 // Input new license
                 else
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false);
                     if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
                     {
                         await EnterLicenseAction();
@@ -927,7 +928,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false);
         }
         async Task<LicenseInfo> GetLicenseInfoStateAsync()
         {
@@ -946,7 +947,7 @@ namespace PrintCostCalculator3d.ViewModels
                 // If a license was found
                 if (LicenseManager.Licenses.Count > 0)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true);
                     // Get license
                     info = LicenseManager.Licenses.FirstOrDefault();
                     info.IsLicenseActive = await LicenseManager.IsLicenseValidAsync(info);
@@ -974,10 +975,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false);
             return info;
         }
-        
+
         #endregion
 
         #region Update check
@@ -1111,7 +1112,7 @@ namespace PrintCostCalculator3d.ViewModels
                             LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         }
                     });
-                    
+
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
                         await LoginFirebaseWithCredentialsAsync(user, password,
@@ -1477,7 +1478,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-#endregion
+        #endregion
 
         #region Commands
 

@@ -905,7 +905,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -969,7 +969,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
         #endregion
 
@@ -1037,7 +1037,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool res = await Instance.SetFeedRateAsync(SetSpeedMultiplier);
                 if (res)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => SpeedMultiplier = SetSpeedMultiplier);
                 }
             }
             else
@@ -1058,7 +1058,7 @@ namespace PrintCostCalculator3d.ViewModels
                 bool res = await Instance.SetFlowRateAsync(SetFlowMultiplier);
                 if (res)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => FlowMultiplier = SetFlowMultiplier);
                 }
             }
             else
@@ -1288,7 +1288,7 @@ namespace PrintCostCalculator3d.ViewModels
                             if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                             {
                                 string targetUri = refs.Download.OriginalString;
-                                await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = true );
+                                await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = true);
                                 byte[] fileArray = await Instance.DownloadFileFromUriAsync(targetUri, 100000);
                                 if (fileArray != null)
                                 {
@@ -1335,7 +1335,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = false);
         }
 
         #endregion
@@ -1403,7 +1403,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true);
                 if (Instance.IsReady)
                 {
                     if (Instance.IsOnline)
@@ -1418,7 +1418,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Strings.DialogOctoPrintServerOfflineContent
                             );
                     }
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false);
                 }
                 else
                 {
@@ -1427,12 +1427,12 @@ namespace PrintCostCalculator3d.ViewModels
                         Strings.DialogOctoPrintServerNotConfiguredContent
                         );
                 }
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false);
             }
         }
 

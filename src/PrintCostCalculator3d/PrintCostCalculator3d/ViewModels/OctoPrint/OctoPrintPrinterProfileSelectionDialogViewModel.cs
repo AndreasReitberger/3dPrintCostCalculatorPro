@@ -175,7 +175,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     return;
                 }
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 await OctoPrintServer.CheckOnlineAsync();
                 if (OctoPrintServer.IsOnline)
                 {
@@ -193,7 +193,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     catch (Exception exc)
                     {
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => ErrorMessage = exc.Message );
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ErrorMessage = exc.Message);
                         LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     }
                 }
@@ -204,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels
                         Strings.DialogOctoPrintServerOfflineContent
                         );
                 }
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false);
             }
             catch (Exception exc)
             {

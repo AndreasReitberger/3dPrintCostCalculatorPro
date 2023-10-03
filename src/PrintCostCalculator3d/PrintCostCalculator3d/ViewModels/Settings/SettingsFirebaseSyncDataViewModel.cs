@@ -195,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -224,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels
                             MultipleInstances = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
                             AlwaysShowIconInTray = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
-                            
+
                             Username = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
                             Password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
@@ -253,7 +253,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -274,7 +274,7 @@ namespace PrintCostCalculator3d.ViewModels
                         NegativeButtonVisibility = System.Windows.Visibility.Visible,
                         NegativeButtonText = Strings.Cancel,
                     });
-                if(loginData is not null)
+                if (loginData is not null)
                 {
                     string user, password = string.Empty;
                     user = loginData.Username;
@@ -284,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels
                         UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: OnLoginFailedAsync);
-                                //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                        //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
                         if (userInfo is null) await OnLoginFailedAsync();
                         else
                         {
@@ -309,7 +309,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if(CurrentUser is not null)
+                if (CurrentUser is not null)
                 {
                     await LogoutFirebase();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
@@ -338,7 +338,7 @@ namespace PrintCostCalculator3d.ViewModels
                         displayName: instance.Name,
                         password: SecureStringHelper.ConvertToString(instance.Password)
                         );
-                    if(userInfo is null)
+                    if (userInfo is null)
                     {
                         await OnLoginFailedAsync();
                     }
@@ -424,7 +424,7 @@ namespace PrintCostCalculator3d.ViewModels
                         case "local":
                             var settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
                             FirebaseUserData userData = await FirebaseHandler.Instance.GetUserDataAsync<FirebaseUserData>();
-                            if(userData is not null)
+                            if (userData is not null)
                             {
                                 //var res = await _dialogCoordinator.ShowMessageAsync(this, Strings.)
                                 if (userData.Manufacturers?.Count > 0) await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync(userData.Manufacturers);
@@ -461,8 +461,8 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 var path = FileManager.SaveFile("Database file|*.db", DatabaseHandler.GetDatabaseFileName(kind: DatabaseKind.Data));
-                if (!string.IsNullOrEmpty(path) )
-                { 
+                if (!string.IsNullOrEmpty(path))
+                {
                     File.Copy(DatabaseHandler.GetDatabaseFilePath(kind: DatabaseKind.Data), path, true);
                     var info = new FileInfo(path);
                     LogToConsole($"Database successfully saved to `{info.DirectoryName}");
@@ -474,7 +474,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             catch (Exception exc)
             {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message)); 
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogBackupFailedHeadline,
                     string.Format(Strings.DialogBackupFailedFormatContent, Strings.Database)

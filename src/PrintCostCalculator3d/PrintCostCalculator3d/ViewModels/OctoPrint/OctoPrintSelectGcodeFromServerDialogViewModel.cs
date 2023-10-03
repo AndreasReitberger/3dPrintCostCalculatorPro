@@ -386,7 +386,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
@@ -425,7 +425,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
@@ -446,12 +446,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true);
                 if (SelectedServer == null) return;
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
                         ObservableCollection<OctoPrintPrinter> printers = await SelectedServer.GetAllPrinterProfilesAsync();
@@ -485,7 +485,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false);
         }
 
         public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await RefreshModelListAction());
@@ -493,12 +493,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = true);
                 if (SelectedServer == null) return;
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
                         var models = await SelectedServer.GetAllFilesAsync(Location.Location);
@@ -528,7 +528,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false);
         }
 
         public ICommand SelectedLocationChangedCommand => new RelayCommand(async (p) => await SelectedLocationChangedAction());
@@ -540,7 +540,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (SelectedServer.IsReady)
                 {
                     await SelectedServer.CheckOnlineAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
                         // fetch files and folders from the server

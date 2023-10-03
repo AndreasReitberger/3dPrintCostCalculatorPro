@@ -1615,12 +1615,12 @@ namespace PrintCostCalculator3d.ViewModels
         void LicenseManager_OnLicenseStateChanged(object sender, LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
-            DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid );
+            DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid);
         }
 
         void OnProgressUpdateAction(int progress)
         {
-            DispatchManager.UpdateUIThreadSave(() => Progress = progress );
+            DispatchManager.UpdateUIThreadSave(() => Progress = progress);
         }
 
         void Gcodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -1725,7 +1725,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (e != null)
             {
-                DispatchManager.UpdateUIThreadSave(() => Calculation = e.NewCalculation );
+                DispatchManager.UpdateUIThreadSave(() => Calculation = e.NewCalculation);
             }
         }
         void SharedCalculatorInstance_OnCalculationsChanged(object sender, Models.Events.CalculationsChangedEventArgs e)
@@ -1778,7 +1778,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (e != null)
             {
-                DispatchManager.UpdateUIThreadSave(() => Gcode = e.NewGcode );
+                DispatchManager.UpdateUIThreadSave(() => Gcode = e.NewGcode);
             }
         }
         void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
@@ -1827,7 +1827,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (e != null)
             {
-                DispatchManager.UpdateUIThreadSave(() => StlFile = e.NewStl );
+                DispatchManager.UpdateUIThreadSave(() => StlFile = e.NewStl);
             }
         }
         void SharedCalculatorInstance_OnStlsChanged(object sender, StlsChangedEventArgs e)
@@ -1889,7 +1889,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks = new()
                 {
                     LoadCalculationsAction(),
@@ -2031,7 +2031,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
@@ -2039,7 +2039,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++ );
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingCalculations)
                     return;
 #if PERFORMANCECHECK
@@ -2049,7 +2049,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 await Task.Run(async () =>
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -2075,7 +2075,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter-- );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
         #endregion
 
@@ -2147,7 +2147,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 if (p is DragEventArgs args)
                 {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsDragging = false );
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsDragging = false);
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
@@ -2304,7 +2304,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                cts?.Cancel();             
+                cts?.Cancel();
             }
             catch (Exception exc)
             {
@@ -3866,7 +3866,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false );
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
             watch = null;
