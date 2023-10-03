@@ -367,14 +367,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new()
-            {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
@@ -406,14 +399,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new()
-            {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadMaterialTypesCommand => new RelayCommand(async (p) => await LoadMaterialTypesAction());
@@ -445,14 +431,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new()
-            {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
@@ -463,7 +442,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (IsLoadingMaterials)
                     return;
-                IsLoadingMaterials = true;
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true );
                 await Task.Run(async () =>
                 {
                     List<Material3d> materials =
@@ -472,8 +451,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         Materials = new ObservableCollection<Material3d>(materials) ?? new();
                         CreateMaterialsViewInfos();
+                        IsLoadingMaterials = false;
                     });
-                    IsLoadingMaterials = false;
                 });
             }
             catch (Exception exc)
@@ -484,14 +463,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new()
-            {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
@@ -511,8 +483,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         Printers = new ObservableCollection<Printer3d>(printers) ?? new();
                         CreatePrintersViewInfos();
+                        IsLoadingPrinters = false;
                     });
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = false);
                 });
             }
             catch (Exception exc)
@@ -523,14 +495,7 @@ namespace PrintCostCalculator3d.ViewModels
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
-            IsBusy = OverallBusyIndicator.IsOverallBusy(new()
-            {
-                IsSyncing,
-                IsLoadingManufacturers,
-                IsLoadingMaterialTypes,
-                IsLoadingMaterials,
-                IsLoadingPrinters
-            });
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
         #endregion
