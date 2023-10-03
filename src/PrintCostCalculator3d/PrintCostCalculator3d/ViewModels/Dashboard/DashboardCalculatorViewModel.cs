@@ -3349,25 +3349,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region HostView
-        [Obsolete("Not used here? If so, delete it")]
-        public ICommand RefreshDashboardCommand => new RelayCommand((p) => RefreshDashboardAction());
-        void RefreshDashboardAction()
-        {
-            IsRefreshing = true;
-            try
-            {
-
-
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-            IsRefreshing = false;
-        }
 
         public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
-
         void OpenDocumentationAction(object parameter)
         {
             string modul = parameter as string;

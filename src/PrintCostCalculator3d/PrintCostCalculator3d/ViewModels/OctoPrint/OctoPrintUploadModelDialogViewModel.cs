@@ -189,32 +189,6 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroupAction());
-        [Obsolete("Unused")]
-        async Task CreateNewGroupAction()
-        {
-            try
-            {
-                string result = await _dialogCoordinator.ShowInputAsync(this,
-                    Strings.DialogRepetierCreateNewGroupHeadline,
-                    Strings.DialogRepetierCreateNewGroupContent,
-                    new MetroDialogSettings()
-                    {
-                        AffirmativeButtonText = Strings.Add,
-                        NegativeButtonText = Strings.Cancel,
-
-                    }
-                );
-                if (!string.IsNullOrEmpty(result))
-                {
-
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
 
         public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
         void ReadGcodeFileAction()

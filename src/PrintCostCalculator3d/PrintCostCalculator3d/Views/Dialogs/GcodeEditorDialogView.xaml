@@ -9,8 +9,6 @@
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dialogs"
     xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
-    xmlns:enu="clr-namespace:PrintCostCalculator3d.Models.Slicer"
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
     xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
     MinWidth="720"

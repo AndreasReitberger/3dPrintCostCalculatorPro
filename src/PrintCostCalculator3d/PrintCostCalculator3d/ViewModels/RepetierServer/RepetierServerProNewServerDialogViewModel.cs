@@ -180,19 +180,6 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand CheckServerIsOnlineCommand => new RelayCommand((p) => CheckServerIsOnlineAction());
-        [Obsolete("Not used")]
-        void CheckServerIsOnlineAction()
-        {
-            try
-            {
-
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-            }
-        }
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

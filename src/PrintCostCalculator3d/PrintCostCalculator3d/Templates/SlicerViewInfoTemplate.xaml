@@ -8,8 +8,7 @@
     xmlns:local="clr-namespace:PrintCostCalculator3d"
     xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
     xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-    xmlns:lib="clr-namespace:AndreasReitberger.Models;assembly=3dPrintCalculatorLibrary"
-             
+              
     mc:Ignorable="d" 
     d:DataContext="{d:DesignInstance local:SlicerViewInfo}"
     d:DesignHeight="100" d:DesignWidth="800"
