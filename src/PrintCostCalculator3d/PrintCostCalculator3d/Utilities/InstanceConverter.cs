@@ -366,6 +366,7 @@ namespace PrintCostCalculator3d.Utilities
             try
             {
                 temp.Id = instance.Id;
+                temp.ServerName = instance.ServerName;
                 temp.ServerAddress = instance.Address;
                 temp.Port = instance.Port;
                 temp.ApiKey = instance.API;

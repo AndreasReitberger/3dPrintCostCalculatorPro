@@ -180,6 +180,7 @@
                         Margin="10"
                         Interval="1"
                         HorizontalAlignment="Stretch"
+                        Width="Auto"
                         >
                         <Controls:NumericUpDown.Value>
                             <Binding Path="Port" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -280,6 +281,7 @@
                         <!-- Check if all data are valid -->
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ElementName=tbServerName, Path=(Validation.HasError)}" Value="False" />
                                 <Condition Binding="{Binding ElementName=tbAddress, Path=(Validation.HasError)}" Value="False" />
                                 <Condition Binding="{Binding ElementName=nudPort, Path=(Validation.HasError)}" Value="False" />
                                 <Condition Binding="{Binding ElementName=tbApi, Path=(Validation.HasError)}" Value="False" />

@@ -412,7 +412,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrintClient server = new(Address, API, Port, EnableSecureConnection);
+                OctoPrintClient server = new(Address, API, Port, EnableSecureConnection)
+                {
+                    //ServerName = Name
+                };
                 Servers.Add(server);
             }
             catch (Exception exc)
@@ -751,7 +754,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #endregion
-
 
         #region Lifecycle
         public async Task OnViewVisibleAsync()
