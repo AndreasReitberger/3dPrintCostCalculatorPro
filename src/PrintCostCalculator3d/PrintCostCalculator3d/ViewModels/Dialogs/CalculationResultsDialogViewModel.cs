@@ -1177,6 +1177,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Methods
         void LoadDetails()
         {
+            SelectedCalculation?.CalculateCosts();
             HasWorksteps = SelectedCalculation.WorkSteps.Count > 0;
             MaterialCostsCombined = SelectedCalculation.CombineMaterialCosts;
 
