@@ -5324,6 +5324,10 @@
     <value>Resin</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Resin Tank (Wear costs)</value>
+    <comment>v1.4.5</comment>
+  </data>
   <data name="Resources" xml:space="preserve">
     <value>Resources</value>
     <comment>AppBaseTemplate</comment>
