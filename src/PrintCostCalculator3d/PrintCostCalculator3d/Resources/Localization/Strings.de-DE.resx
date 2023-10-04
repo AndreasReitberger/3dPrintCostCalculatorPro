@@ -5673,4 +5673,24 @@
     <value>Passwortlänge</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Kosten für Harztankabnutzung mit berücksichtigen?</value>
+    <comment>v1.4.5</comment>
+  </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für einen neuen Harztank. Die Wiederbeschaffungskosten werden je nach Lebensdauer (Drucke) aufgeteilt und bei jeder Berechnung addiert.</value>
+    <comment>v1.4.5</comment>
+  </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Harztank (Abnutzungskosten)</value>
+    <comment>v1.4.5</comment>
+  </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Von Cloud synchronisieren</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Zur Cloud synchronisieren</value>
+    <comment>v1.4.4</comment>
+  </data>
 </root>

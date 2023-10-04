@@ -509,6 +509,8 @@ namespace PrintCostCalculator3d.Utilities
                             item.Name = item.Name.Replace("GloveCosts", Strings.GloveCosts);
                         else if (item.Name.Contains("MultiMaterialChangeCosts"))
                             item.Name = item.Name.Replace("MultiMaterialChangeCosts", Strings.MultiMaterialChangeCosts);
+                        else if (item.Name.Contains("ResinTankWearCosts"))
+                            item.Name = item.Name.Replace("ResinTankWearCosts", Strings.ResinTankWearCosts);
                         else
                         {
 

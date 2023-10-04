@@ -3,11 +3,8 @@ using Firebase.Auth;
 using Firebase.Auth.Providers;
 using Firebase.Auth.Repository;
 using Firebase.Database;
-using PrintCostCalculator3d.Models.Settings;
 using System.Collections.Concurrent;
-using System.Diagnostics;
 using System.Threading.Tasks;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace PrintCostCalculator3d.Models.Firebase
 {
