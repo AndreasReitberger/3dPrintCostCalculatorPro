@@ -1299,6 +1299,67 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 OnPropertyChanged();
             }
         }
+        bool _applyResinTankWearCosts = false;
+        public bool ApplyResinTankWearCosts
+        {
+            get => _applyResinTankWearCosts;
+            set
+            {
+                if (_applyResinTankWearCosts == value) return;
+                _applyResinTankWearCosts = value;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts, value);
+                }
+                OnPropertyChanged();
+            }
+        }
+
+        double _resinTankReplacementCosts = 0;
+        public double ResinTankReplacementCosts
+        {
+            get => _resinTankReplacementCosts;
+            set
+            {
+                if (_resinTankReplacementCosts == value) return;
+                _resinTankReplacementCosts = value;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, value);
+                }
+                ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
+                OnPropertyChanged();
+            }
+        }
+
+        double _resinTankWearFactorPerPrintJob = 0;
+        public double ResinTankWearFactorPerPrintJob
+        {
+            get => _resinTankWearFactorPerPrintJob;
+            set
+            {
+                if (_resinTankWearFactorPerPrintJob == value) return;
+                _resinTankWearFactorPerPrintJob = value;
+                if (!IsLoading)
+                {
+                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, value);
+                }
+                ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
+                OnPropertyChanged();
+            }
+        }
+
+        double _resinTankWearCostsPerPrintJob = 0;
+        public double ResinTankWearCostsPerPrintJob
+        {
+            get => _resinTankWearCostsPerPrintJob;
+            set
+            {
+                if (_resinTankWearCostsPerPrintJob == value) return;
+                _resinTankWearCostsPerPrintJob = value;
+                OnPropertyChanged();
+            }
+        }
 
         #endregion
 
@@ -2600,6 +2661,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour,
                         ApplicationSettingsKey.Calculation_Resin_CuringDurationInMinutes,
 
+                        ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts,
+                        ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts,
+                        ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob,
+
                         ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts,
                         ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts,
                         ApplicationSettingsKey.Calculation_Filament_NozzleWearFactorPerPrintJob,
@@ -2690,6 +2755,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             ApplyResinCuringCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyCuringCosts);
                             CuringCostsPerHour = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, 5);
                             CuringDurationInMintues = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringDurationInMinutes, 10);
+
+                            ApplyResinTankWearCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts);
+                            ResinTankReplacementCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, 50);
+                            ResinTankWearFactorPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, 1);
 
                             ApplyNozzleWearCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts);
                             NozzleReplacementCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts, 20);
@@ -3080,6 +3149,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         newProfile.CuringCostsPerHour = CuringCostsPerHour;
                         newProfile.CuringDurationInMintues = CuringDurationInMintues;
 
+                        newProfile.ApplyResinTankWearCosts = ApplyResinTankWearCosts;
+                        newProfile.ResinTankReplacementCosts = ResinTankReplacementCosts;
+                        newProfile.ResinTankWearFactorPerPrintJob = ResinTankWearFactorPerPrintJob;
+                        newProfile.ResinTankWearCostsPerPrintJob = ResinTankWearCostsPerPrintJob;
+
                         newProfile.ApplySLSRefreshing = ApplySLSRefreshing;
                         newProfile.PowderInBuildArea = PowderInBuildArea;
                     }
@@ -3161,6 +3235,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplyResinCuringCosts = ApplyResinCuringCosts,
                         CuringCostsPerHour = CuringCostsPerHour,
                         CuringDurationInMintues = CuringDurationInMintues,
+
+                        ApplyResinTankWearCosts = ApplyResinTankWearCosts,
+                        ResinTankReplacementCosts = ResinTankReplacementCosts,
+                        ResinTankWearFactorPerPrintJob = ResinTankWearFactorPerPrintJob,
+                        ResinTankWearCostsPerPrintJob = ResinTankWearCostsPerPrintJob,
 
                         ApplySLSRefreshing = ApplySLSRefreshing,
                         PowderInBuildArea = PowderInBuildArea,
@@ -3490,7 +3569,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplyPerFile = ApplyHandlingFeePerFile,
                     },
                 };
-                calculation.Files = Files?.ToList();
+                calculation.Files = Files?.ToList() ?? new();
 
                 calculation.ProcedureAttributes = new ObservableCollection<CalculationProcedureAttribute>();
                 calculation.ApplyProcedureSpecificAdditions = ApplyProcedureSpecificAdditions;
@@ -3713,6 +3792,35 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Resin,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                });
+                        }
+                    }
+                    if (ApplyResinTankWearCosts)
+                    {
+                        if (ResinTankWearFactorPerPrintJob > 0 && ResinTankReplacementCosts > 0)
+                        {
+                            // Needed if the calculation is reloaded later
+                            additionalInfo = new() {
+                                new("replacementcosts", ResinTankReplacementCosts),
+                                new("wearfactor", ResinTankWearFactorPerPrintJob)
+                            };
+                            parameters = new List<CalculationProcedureParameter>
+                            {
+                                new CalculationProcedureParameter()
+                                {
+                                    Type = ProcedureParameter.ResinTankWearCosts,
+                                    Value = ResinTankWearCostsPerPrintJob,
+                                    Additions = additionalInfo,
+                                }
+                            };
+                            calculation.ProcedureAttributes.Add(
+                                new CalculationProcedureAttribute()
+                                {
+                                    Attribute = ProcedureAttribute.ResinTankWear,
+                                    Family = Material3dFamily.Resin,
+                                    Parameters = parameters,
+                                    Level = CalculationLevel.Printer,
+
                                 });
                         }
                     }
@@ -5812,6 +5920,33 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     }
                                     else
                                         ApplySLSRefreshing = false;
+                                    break;
+                                case ProcedureAttribute.NozzleWear:
+                                    CalculationProcedureParameter nozzleWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.NozzleWearCosts);
+                                    if (nozzleWearCosts != null)
+                                    {
+                                        ApplyNozzleWearCosts = true;
+                                    }
+                                    else
+                                        ApplyNozzleWearCosts = false;
+                                    break;
+                                case ProcedureAttribute.PrintSheetWear:
+                                    CalculationProcedureParameter printSheetWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.PrintSheetWearCosts);
+                                    if (printSheetWearCosts != null)
+                                    {
+                                        ApplyPrintSheetWearCosts = true;
+                                    }
+                                    else
+                                        ApplyPrintSheetWearCosts = false;
+                                    break;
+                                case ProcedureAttribute.ResinTankWear:
+                                    CalculationProcedureParameter resinTankWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.ResinTankWearCosts);
+                                    if (resinTankWearCosts != null)
+                                    {
+                                        ApplyResinTankWearCosts = true;
+                                    }
+                                    else
+                                        ApplyResinTankWearCosts = false;
                                     break;
                                 case ProcedureAttribute.CuringCosts:
                                     CalculationProcedureParameter curingCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.CuringCosts);

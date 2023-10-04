@@ -3060,6 +3060,10 @@
     <value>Some procedures have specific methods needed to be taken into account for the calculation. For instance in SLS there is a material refreshing. In this section you can set those special additions (if available).</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>Takes the costs for a new resin tank into account. The replacement costs will be split depending on the lifetime (prints) and added to each calculation.</value>
+    <comment>v1.4.5</comment>
+  </data>
   <data name="InterestRate" xml:space="preserve">
     <value>Interest Rate</value>
     <comment>0.0.1-beta</comment>
@@ -6091,6 +6095,10 @@
   <data name="TakeRefreshIntoAccount" xml:space="preserve">
     <value>Take refreshing into account?</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Take resin tank wear into account?</value>
+    <comment>v1.4.5</comment>
   </data>
   <data name="TakeWashingIntoAccount" xml:space="preserve">
     <value>Take the costs for washing into account?</value>

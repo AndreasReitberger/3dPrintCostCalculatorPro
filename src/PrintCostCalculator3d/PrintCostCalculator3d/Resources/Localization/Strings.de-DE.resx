@@ -5673,4 +5673,8 @@
     <value>Passwortlänge</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Kosten für Resintankabnutzung mit berücksichtigen?</value>
+    <comment>v1.4.5</comment>
+  </data>
 </root>

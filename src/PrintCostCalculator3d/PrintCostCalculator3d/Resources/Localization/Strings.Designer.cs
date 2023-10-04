@@ -6685,6 +6685,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Takes the costs for a new resin tank into account. The replacement costs will be split depending on the lifetime (prints) and added to each calculation. ähnelt.
+        /// </summary>
+        public static string InfoResinTankWear {
+            get {
+                return ResourceManager.GetString("InfoResinTankWear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Interest Rate ähnelt.
         /// </summary>
         public static string InterestRate {
@@ -13503,6 +13512,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string TakeRefreshIntoAccount {
             get {
                 return ResourceManager.GetString("TakeRefreshIntoAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Take resin tank wear into account? ähnelt.
+        /// </summary>
+        public static string TakeResinTankWearCoststIntoAccount {
+            get {
+                return ResourceManager.GetString("TakeResinTankWearCoststIntoAccount", resourceCulture);
             }
         }
         
