@@ -309,9 +309,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 pdfGridRow.Style = rowStyle;
                 pdfGridRow.Height = 20;
 
+                TimeSpan totalPrintTime = TimeSpan.FromHours(calculation.TotalPrintTime);
                 pdfGridRow.Cells[0].Value = calculation.Name;
                 pdfGridRow.Cells[1].Value = calculation.TotalQuantity.ToString();
-                pdfGridRow.Cells[2].Value = string.Format("{0:N2} h", calculation.TotalPrintTime);
+                pdfGridRow.Cells[2].Value = new TimeSpan(totalPrintTime.Days, totalPrintTime.Hours, totalPrintTime.Minutes, totalPrintTime.Seconds).ToString();
+                //pdfGridRow.Cells[2].Value = string.Format("{0:N2} h", calculation.TotalPrintTime);
                 pdfGridRow.Cells[3].Value = calculation.TotalCosts.ToString("C", culture); // string.Format("C", calculation.TotalCosts);
 
                 foreach (PdfGridRow row in pdfGrid.Rows)
@@ -927,7 +929,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     Style = gridStyle
                 };
                 // Prepare header
-                pdfGridFiles.Columns.Add(4);
+                pdfGridFiles.Columns.Add(5);
                 _ = pdfGridFiles.Headers.Add(1);
                 PdfGridRow pdfGridHeader = pdfGridFiles.Headers[0];
                 pdfGridHeader.Height = 24;
@@ -935,7 +937,8 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 pdfGridHeader.Cells[0].Value = Strings.FileName;
                 pdfGridHeader.Cells[1].Value = Strings.Volume;
                 pdfGridHeader.Cells[2].Value = Strings.PrintTime;
-                pdfGridHeader.Cells[3].Value = Strings.Quantity;
+                pdfGridHeader.Cells[3].Value = Strings.Failrate;
+                pdfGridHeader.Cells[4].Value = Strings.Quantity;
 
                 foreach (PdfGridCell cell in pdfGridHeader.Cells)
                 {
@@ -949,6 +952,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 int i = 0;
                 foreach (File3d item in calculation.Files)
                 {
+                    IEnumerable<CalculationAttribute>? printTimes = calculation?.PrintTimes?.Where(f => f?.FileId == item?.Id);
+                    CalculationAttribute? calculatedFailTime = printTimes?.FirstOrDefault(f => f.Item == CalculationAttributeItem.FailRate);
+                    TimeSpan failTime = TimeSpan.FromHours(calculatedFailTime is null ? 0 : calculatedFailTime.Value);
+
                     int alternate = i % 2;
                     PdfGridRow pdfGridRow = pdfGridFiles.Rows.Add();
                     pdfGridRow.Style = alternate == 0 ? rowStyle : rowStyleAlternate;
@@ -960,8 +967,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     }
                     pdfGridRow.Cells[0].Value = item.Name;
                     pdfGridRow.Cells[1].Value = string.Format("{0:N2} cm³", item.Volume);
+                    /*
+                    pdfGridRow.Cells[2].Value = calculatedFailTime is null ?
+                        TimeSpan.FromHours(item.PrintTime).ToString() : $"{TimeSpan.FromHours(item.PrintTime)} (+ {TimeSpan.FromHours(calculatedFailTime.Value)})";
+                    */
                     pdfGridRow.Cells[2].Value = TimeSpan.FromHours(item.PrintTime).ToString();
-                    pdfGridRow.Cells[3].Value = item.Quantity.ToString();
+                    pdfGridRow.Cells[3].Value = $"+ {new TimeSpan(failTime.Days, failTime.Hours, failTime.Minutes, failTime.Seconds)}";
+                    pdfGridRow.Cells[4].Value = item.Quantity.ToString();
                     i++;
                 }
 
