@@ -893,6 +893,10 @@
     <value>Ausschneiden</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="Database" xml:space="preserve">
+    <value>Datenbank</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="DatabaseMigration" xml:space="preserve">
     <value>Datenbank-Migration</value>
     <comment>v1.2.10</comment>
@@ -1028,6 +1032,14 @@
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Sicherung fehlgeschlagen oder abgebrochen</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>Die Sicherung wurde erfolgreich unter `{0}` erstellt.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Sicherung erfolgreich!</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>Die Kalkulation wurde erfolgreich gespeichert.</value>
@@ -1460,6 +1472,14 @@
   <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
     <value>Voreinstellungen aus Profil laden?</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>Die Anmeldung mit den angegebenen Zugangsdaten schlug fehl. Bitte versuche es nochmals!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Anmeldung fehlgeschlagen</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
     <value>Der Maschinenstundensatz wurde erfolgreich gespeichert. Du kannst diesen nun für deine Drucker auswählen.</value>
@@ -2649,6 +2669,10 @@
     <value>Einige Verfahren benötigen bestimmte Maßnahmen, welche in der Berechnung des Preises berücksichtigt werden müssen. Zum Beispiel beim SLS-Verfahren. Hier gibt es die Materialauffrischung. In diesem Bereich kannst du diese speziellen Zusätze aktivieren (falls verfügbar).</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für einen neuen Harztank. Die Wiederbeschaffungskosten werden je nach Lebensdauer (Drucke) aufgeteilt und bei jeder Berechnung addiert.</value>
+    <comment>v1.4.5</comment>
+  </data>
   <data name="InterestRate" xml:space="preserve">
     <value>Zinssatz</value>
     <comment>0.0.1-beta</comment>
@@ -3668,9 +3692,21 @@
   <data name="LocationCosts" xml:space="preserve">
     <value>Standortkosten</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Anmelden</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Bitte melde dich mit einem Konto an...</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Abmelden</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Maschine</value>
@@ -3830,6 +3866,10 @@
     <value>Verschieben und Neustarten</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Multi-Material-Wechselkosten</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Mehrere Instanzen</value>
   </data>
@@ -3963,6 +4003,14 @@
   <data name="NoteCustomAddition" xml:space="preserve">
     <value>Du kannst hier benutzerdefinierte Zuschläge definieren. Diese werden später zu deinem finalen Preis hinzugefügt.</value>
     <comment>1.1.3-beta</comment>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>In diesem Bereich kannst du deine aktuellen Einstellungen mit einem Firebase-Konto synchronisieren. Dazu, melde dich an oder registriere einen neuen Account. Dies ist eine Vorbereitung für unseren neu erscheinenden, Multi-Plattform-Rechner (Version 3.0) welcher die Synchronisierung über eine Cloud ermöglicht. Für weitere Informationen, schau dir bitte unsere unten verlinkte Dokumentation an.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Bitte beachte, dass du entweder entscheiden kannst, ob du deine lokalen Daten mit der Cloud synchronisieren möchtest (dadurch werden alle Cloud-Daten, falls vorhanden, mit deiner lokalen Konfiguration überschrieben), oder ob du deine Cloud-Daten mit deinen lokalen Einstellungen synchronisieren möchten (dadurch werden alle lokalen Einstellungen überschrieben). Wenn du dir nicht sicher bist, ziehe eine Datenbanksicherung in Betracht, bevor du mit einem der Schritte hier weitermachst.</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
     <value>Das Tool verwendet Firebase von Google zur Synchronisierung mit einer Voreinstellungsdatenbank. Damit ist sichergestellt, dass das Tool immer über die aktuellsten Daten verfügt. Darüber hinaus kannst du Materialien und Drucker aus den bekanntesten auf dem Markt auswählen. Diese Voreinstellungsdatenbank wird regelmäßig aktualisiert. In diesem Abschnitt kannst du auch fehlende Einträge nachreichen. Weitere Informationen zur globalen Konfiguration findest du in unserer Dokumentation.</value>
@@ -4204,6 +4252,10 @@
   <data name="Password" xml:space="preserve">
     <value>Passwort</value>
   </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Passwortlänge</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="PasswordRepeat" xml:space="preserve">
     <value>Passwort bestätigen</value>
   </data>
@@ -4264,6 +4316,14 @@
     <value>Preis bereits mit Steuer?</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="Piece" xml:space="preserve">
+    <value>Stück</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Stücke</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="PlainCosts" xml:space="preserve">
     <value>Einfache Kosten</value>
     <comment>v1.2.10</comment>
@@ -4279,6 +4339,10 @@
   <data name="Portable" xml:space="preserve">
     <value>Portable</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Pos.</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Post" xml:space="preserve">
     <value>Nachbearbeitung</value>
@@ -4403,6 +4467,10 @@
     <value>Die Auffrischungsrate wird vom ausgewählten Material genommen, sofern angegeben.</value>
     <comment>1.1.7-beta</comment>
   </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registrieren</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="RemainingContent" xml:space="preserve">
     <value>Verbleibender Inhalt</value>
     <comment>0.1.0-beta</comment>
@@ -4454,6 +4522,10 @@
   <data name="Resin" xml:space="preserve">
     <value>Resin</value>
     <comment>0.0.4-beta</comment>
+  </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Harztank (Abnutzungskosten)</value>
+    <comment>v1.4.5</comment>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Ressourcen</value>
@@ -4696,6 +4768,10 @@
     <value>Globale Konfiguration</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase Daten</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="SettingsGroupApps" xml:space="preserve">
     <value>App-Einstellungen</value>
   </data>
@@ -4718,6 +4794,10 @@
   <data name="SettingsGroupExporter" xml:space="preserve">
     <value>Exporter</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="SettingsGroupGeneral" xml:space="preserve">
     <value>Allgemeine Einstellungen</value>
@@ -4979,6 +5059,10 @@
     <value>Lieferanten</value>
     <comment>0.1.0-beta</comment>
   </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Von Cloud synchronisieren</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Synchronisation</value>
     <comment>v1.2.11</comment>
@@ -4990,6 +5074,10 @@
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Beim Start synchronisieren?</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Zur Cloud synchronisieren</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="TabContent" xml:space="preserve">
     <value>Tab-Inhalt</value>
@@ -5036,6 +5124,10 @@
   <data name="TakeRefreshIntoAccount" xml:space="preserve">
     <value>Auffrischung berücksichtigen?</value>
     <comment>1.1.7-beta</comment>
+  </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Kosten für Harztankabnutzung mit berücksichtigen?</value>
+    <comment>v1.4.5</comment>
   </data>
   <data name="TakeWashingIntoAccount" xml:space="preserve">
     <value>Kosten für Waschen mit berücksichtigen?</value>
