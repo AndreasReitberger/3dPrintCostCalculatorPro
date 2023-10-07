@@ -147,7 +147,7 @@
     <PackageReference Include="Syncfusion.SfChart.WPF" Version="22.2.11" />
     <PackageReference Include="Syncfusion.Shared.WPF" Version="22.2.11" />
     <PackageReference Include="System.Management" Version="7.0.2" />
-	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4-beta.1" />
+	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.1" />
   </ItemGroup>
 
   <ItemGroup>
