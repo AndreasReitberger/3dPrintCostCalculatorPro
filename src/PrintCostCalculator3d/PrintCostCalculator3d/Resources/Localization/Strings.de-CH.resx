@@ -329,6 +329,10 @@
     <value>Erweiterte Ansicht</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Afghanistan" xml:space="preserve">
+    <value>Afghanistan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Agreed" xml:space="preserve">
     <value>Zugestimmt</value>
     <comment>0.0.1-beta</comment>
@@ -336,6 +340,14 @@
   <data name="AgreeToEULA" xml:space="preserve">
     <value>Ich stimme zu</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Albania" xml:space="preserve">
+    <value>Albanien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Algeria" xml:space="preserve">
+    <value>Algerien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="All" xml:space="preserve">
     <value>Alle</value>
@@ -357,6 +369,10 @@
     <value>Icon immer im Tray anzeigen</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="AmericanSamoa" xml:space="preserve">
+    <value>Amerikanischen Samoa-Inseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Amount" xml:space="preserve">
     <value>Menge</value>
     <comment>0.0.1-beta</comment>
@@ -364,6 +380,22 @@
   <data name="And" xml:space="preserve">
     <value>und</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Andorra" xml:space="preserve">
+    <value>Andorra</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Angola" xml:space="preserve">
+    <value>Angola</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Anguilla" xml:space="preserve">
+    <value>Anguilla</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="AntiguaAndBarbuda" xml:space="preserve">
+    <value>Antigua und Barbuda</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="ApplicationIsRestartedAfterwards" xml:space="preserve">
     <value>Anwendung wird danach neugestartet</value>
@@ -473,6 +505,18 @@
     <value>Bist du dir sicher?</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Argentina" xml:space="preserve">
+    <value>Argentinien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Armenia" xml:space="preserve">
+    <value>Armenien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Aruba" xml:space="preserve">
+    <value>Aruba</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="AssignMachineHourRateCalculation" xml:space="preserve">
     <value>Maschinenstundensatzberechnung zuweisen</value>
     <comment>0.0.1-beta</comment>
@@ -497,9 +541,21 @@
     <value>Eigenschaften</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="Australia" xml:space="preserve">
+    <value>Australien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Austria" xml:space="preserve">
+    <value>Österreich</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="AutoconnectOnStart" xml:space="preserve">
     <value>Automatisch bei Serverstart verbinden</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Azerbaijan" xml:space="preserve">
+    <value>Aserbaidschan</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Back" xml:space="preserve">
     <value>Zurück</value>
@@ -513,17 +569,97 @@
     <value>Sichern &amp; Wiederherstellen</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="BahamasThe" xml:space="preserve">
+    <value>Bahamas, Die</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Bahrain" xml:space="preserve">
+    <value>Bahrain</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>Bangladesch</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Barbados" xml:space="preserve">
+    <value>Barbados</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Belarus" xml:space="preserve">
+    <value>Weißrussland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Belgium" xml:space="preserve">
+    <value>Belgien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Belize" xml:space="preserve">
+    <value>Belize</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Benin" xml:space="preserve">
+    <value>Benin</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Bermuda" xml:space="preserve">
+    <value>Bermuda</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Bhutan" xml:space="preserve">
+    <value>Bhutan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="BJ" xml:space="preserve">
     <value>BJ (Binder Jetting)®</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Bolivia" xml:space="preserve">
+    <value>Bolivien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="BosniaAndHerzegovina" xml:space="preserve">
+    <value>Bosnien und Herzegowina</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Botswana" xml:space="preserve">
+    <value>Botswana</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Brazil" xml:space="preserve">
+    <value>Brasilien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="BritishVirginIs" xml:space="preserve">
+    <value>Britische Jungfrau ist.</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="BrowseGcodeFiles" xml:space="preserve">
     <value>GCode-Dateien auswählen...</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="Brunei" xml:space="preserve">
+    <value>Brunei</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="BuildVolume" xml:space="preserve">
     <value>Bauraum</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Bulgaria" xml:space="preserve">
+    <value>Bulgarien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="BurkinaFaso" xml:space="preserve">
+    <value>Burkina Faso</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Burma" xml:space="preserve">
+    <value>Birma</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Burundi" xml:space="preserve">
+    <value>Burundi</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Calculate" xml:space="preserve">
     <value>Berechnen</value>
@@ -625,9 +761,25 @@
     <value>Rechner</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="Cambodia" xml:space="preserve">
+    <value>Kambodscha</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Cameroon" xml:space="preserve">
+    <value>Kamerun</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Canada" xml:space="preserve">
+    <value>Kanada</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Abbrechen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="CapeVerde" xml:space="preserve">
+    <value>Kap Verde</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="CardView" xml:space="preserve">
     <value>Als Karte anzeigen</value>
@@ -637,9 +789,21 @@
     <value>Kategorie</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="CaymanIslands" xml:space="preserve">
+    <value>Cayman Inseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="CDLP" xml:space="preserve">
     <value>cDLP (continuous Digital Light Processing)®</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="CentralAfricanRep" xml:space="preserve">
+    <value>Zentralafrikanische Rep.</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Chad" xml:space="preserve">
+    <value>Tschad</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Chamber" xml:space="preserve">
     <value>Heizkammer</value>
@@ -668,6 +832,14 @@
   <data name="CheckLicense" xml:space="preserve">
     <value>Lizenz überprüfen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Chile" xml:space="preserve">
+    <value>Chile</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="China" xml:space="preserve">
+    <value>China</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="City" xml:space="preserve">
     <value>Stadt</value>
@@ -705,6 +877,10 @@
     <value>Aufzählungen</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="Colombia" xml:space="preserve">
+    <value>Kolumbien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Color" xml:space="preserve">
     <value>Farbe</value>
     <comment>0.0.1-beta</comment>
@@ -729,6 +905,10 @@
     <value>Community</value>
     <comment>0.0.8-beta</comment>
   </data>
+  <data name="Comoros" xml:space="preserve">
+    <value>Komoren</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="CompanyName" xml:space="preserve">
     <value>Firmenname</value>
     <comment>0.0.9-beta</comment>
@@ -736,6 +916,14 @@
   <data name="ConfirmClose" xml:space="preserve">
     <value>Beenden bestätigen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="CongoDemRep" xml:space="preserve">
+    <value>Kongo, Dem. Rep.</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="CongoRepubofthe" xml:space="preserve">
+    <value>Kongo, Republik</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>Verbunden</value>
@@ -777,6 +965,10 @@
     <value>Die Drucker-Steuerung ist solange deaktiviert, wie ein Druck läuft!</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="CookIslands" xml:space="preserve">
+    <value>Cookinseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="CoordinatesExcelTemplate" xml:space="preserve">
     <value>Startkoordinaten für die Excel-Vorlage</value>
     <comment>0.0.9-beta</comment>
@@ -789,9 +981,17 @@
     <value>In Zwischenablage kopieren</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="CostaRica" xml:space="preserve">
+    <value>Costa Rica</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Costs" xml:space="preserve">
     <value>Kosten</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="CotedIvoire" xml:space="preserve">
+    <value>Elfenbeinküste</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Country" xml:space="preserve">
     <value>Land</value>
@@ -816,6 +1016,14 @@
   <data name="CredentialWithThisNameAlreadyExists" xml:space="preserve">
     <value>Zugangsdaten mit diesem Namen existieren bereits!</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Croatia" xml:space="preserve">
+    <value>Kroatien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Cuba" xml:space="preserve">
+    <value>Kuba</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Cura" xml:space="preserve">
     <value>Ultimaker Cura</value>
@@ -892,6 +1100,14 @@
   <data name="Cut" xml:space="preserve">
     <value>Ausschneiden</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="Cyprus" xml:space="preserve">
+    <value>Zypern</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="CzechRepublic" xml:space="preserve">
+    <value>Tschechien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Database" xml:space="preserve">
     <value>Datenbank</value>
@@ -976,6 +1192,10 @@
   <data name="DeleteSelected" xml:space="preserve">
     <value>Auswahl löschen</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Denmark" xml:space="preserve">
+    <value>Dänemark</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Density" xml:space="preserve">
     <value>Dichte</value>
@@ -1785,6 +2005,10 @@
     <value>Drucker trennen</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Djibouti" xml:space="preserve">
+    <value>Dschibuti</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="DLP" xml:space="preserve">
     <value>DLP (Digital Ligh Processing)®</value>
     <comment>0.0.1-beta</comment>
@@ -1800,6 +2024,14 @@
   <data name="DOD" xml:space="preserve">
     <value>DOD (Drop on Demand)®</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Dominica" xml:space="preserve">
+    <value>Dominica</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="DominicanRepublic" xml:space="preserve">
+    <value>Dominikanische Republik</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Donate" xml:space="preserve">
     <value>Spenden</value>
@@ -1841,6 +2073,10 @@
     <value>Dauer (Trocknen)</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="EastTimor" xml:space="preserve">
+    <value>Osttimor</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="EBAM" xml:space="preserve">
     <value>EBAM (Electron-Beam Additve Manufacturing)®</value>
     <comment>0.0.1-beta</comment>
@@ -1848,6 +2084,10 @@
   <data name="EBM" xml:space="preserve">
     <value>EBM (Electro Beam Melting)®</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Ecuador" xml:space="preserve">
+    <value>Ecuador</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Bearbeiten</value>
@@ -1900,6 +2140,14 @@
   <data name="EditWorkstep" xml:space="preserve">
     <value>Arbeitsschritt bearbeiten</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Egypt" xml:space="preserve">
+    <value>Ägypten</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="ElSalvador" xml:space="preserve">
+    <value>El Salvador</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="EmailAddress" xml:space="preserve">
     <value>Email-Addressen</value>
@@ -1977,6 +2225,14 @@
     <value>Bitte gib einen Wert größer als '{0}' ein!</value>
     <comment>0.0.2-beta</comment>
   </data>
+  <data name="EquatorialGuinea" xml:space="preserve">
+    <value>Äquatorialguinea</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Eritrea" xml:space="preserve">
+    <value>Eritrea</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Fehler</value>
     <comment>0.0.7-beta</comment>
@@ -1988,6 +2244,14 @@
   <data name="EstimatedPrintTime" xml:space="preserve">
     <value>Geschätzte Druckzeit</value>
     <comment>0.0.1-beta</comment>
+  </data>
+  <data name="Estonia" xml:space="preserve">
+    <value>Estland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Ethiopia" xml:space="preserve">
+    <value>Äthiopien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="EULA" xml:space="preserve">
     <value>Endbenutzer-Lizenzvereinbarung (EULA)</value>
@@ -2289,6 +2553,10 @@
     <value>Fehlerrate</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="FaroeIslands" xml:space="preserve">
+    <value>Färöer Inseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="FaxNumber" xml:space="preserve">
     <value>Faxnummer</value>
     <comment>v1.2.10</comment>
@@ -2300,6 +2568,10 @@
   <data name="FieldCannotBeEmpty" xml:space="preserve">
     <value>Dieses Feld darf nicht leer sein!</value>
     <comment>0.0.2-beta</comment>
+  </data>
+  <data name="Fiji" xml:space="preserve">
+    <value>Fidschi</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Filament" xml:space="preserve">
     <value>Filament</value>
@@ -2389,6 +2661,10 @@
     <value>Drucker in Voreinstellungen finden</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="Finland" xml:space="preserve">
+    <value>Finnland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="FixCost" xml:space="preserve">
     <value>Fixkosten</value>
     <comment>v1.2.10</comment>
@@ -2412,6 +2688,30 @@
   <data name="FolderDoesNotExist" xml:space="preserve">
     <value>Ordner existiert nicht</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="France" xml:space="preserve">
+    <value>Frankreich</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="FrenchGuiana" xml:space="preserve">
+    <value>Französisch-Guayana</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="FrenchPolynesia" xml:space="preserve">
+    <value>Französisch Polynesien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Gabon" xml:space="preserve">
+    <value>Gabun</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="GambiaThe" xml:space="preserve">
+    <value>Gambia, Das</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="GazaStrip" xml:space="preserve">
+    <value>Gazastreifen</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="GCode" xml:space="preserve">
     <value>GCode</value>
@@ -2465,9 +2765,25 @@
     <value>Allgemein</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Georgia" xml:space="preserve">
+    <value>Georgia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Germany" xml:space="preserve">
+    <value>Deutschland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="GetAccessToken" xml:space="preserve">
     <value>Zugriffstoken erhalten</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Ghana" xml:space="preserve">
+    <value>Ghana</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Gibraltar" xml:space="preserve">
+    <value>Gibraltar</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="GitHub" xml:space="preserve">
     <value>GitHub</value>
@@ -2505,9 +2821,53 @@
     <value>Gramm</value>
     <comment>v1.3.8</comment>
   </data>
+  <data name="Greece" xml:space="preserve">
+    <value>Griechenland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Greenland" xml:space="preserve">
+    <value>Grönland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Grenada" xml:space="preserve">
+    <value>Grenada</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Guadeloupe" xml:space="preserve">
+    <value>Guadeloupe</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Guam" xml:space="preserve">
+    <value>Guam</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Guatemala" xml:space="preserve">
+    <value>Guatemala</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Guernsey" xml:space="preserve">
+    <value>Guernsey</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="GUI" xml:space="preserve">
     <value>GUI (Grafische Benutzeroberfläche)</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Guinea" xml:space="preserve">
+    <value>Guinea</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="GuineaBissau" xml:space="preserve">
+    <value>Guinea-Bissau</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Guyana" xml:space="preserve">
+    <value>Guyana</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Haiti" xml:space="preserve">
+    <value>Haiti</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="HandlingFee" xml:space="preserve">
     <value>Handlungspauschale</value>
@@ -2589,6 +2949,14 @@
     <value>Achesn in Ausgangsposition</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Honduras" xml:space="preserve">
+    <value>Honduras</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="HongKong" xml:space="preserve">
+    <value>Hongkong</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="HourlyMachineRates" xml:space="preserve">
     <value>Maschinenstundensätze</value>
     <comment>v1.2.10</comment>
@@ -2596,6 +2964,14 @@
   <data name="HourRate" xml:space="preserve">
     <value>Stundensatz</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="Hungary" xml:space="preserve">
+    <value>Ungarn</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Iceland" xml:space="preserve">
+    <value>Island</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Id" xml:space="preserve">
     <value>Id</value>
@@ -2624,6 +3000,14 @@
   <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
     <value>Füge den Dateipfad '[filepath]' automatisch am Ende des Befehles ein</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="India" xml:space="preserve">
+    <value>Indien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Indonesia" xml:space="preserve">
+    <value>Indonesien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -2681,6 +3065,18 @@
     <value>Ungültig</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Iran" xml:space="preserve">
+    <value>Iran</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Iraq" xml:space="preserve">
+    <value>Irak</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Ireland" xml:space="preserve">
+    <value>Irland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="IsCaseSensitiv" xml:space="preserve">
     <value>Groß- und Kleinschreibung beachten!</value>
     <comment>0.0.1-beta</comment>
@@ -2697,13 +3093,49 @@
     <value>Lädt Datei herunter...</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="IsleofMan" xml:space="preserve">
+    <value>Isle of Man</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="IsLoadingFilesDots" xml:space="preserve">
     <value>Lädt Dateien...</value>
     <comment>1.1.4-beta</comment>
   </data>
+  <data name="Israel" xml:space="preserve">
+    <value>Israel</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="IsSyncingNowDots" xml:space="preserve">
     <value>Synchronisiert aktuell...</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Italy" xml:space="preserve">
+    <value>Italien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Jamaica" xml:space="preserve">
+    <value>Jamaika</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Japan" xml:space="preserve">
+    <value>Japan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Jersey" xml:space="preserve">
+    <value>Jersey</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Jordan" xml:space="preserve">
+    <value>Jordanien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Kazakhstan" xml:space="preserve">
+    <value>Kasachstan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Kenya" xml:space="preserve">
+    <value>Kenia</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Key" xml:space="preserve">
     <value>Schlüssel</value>
@@ -2717,6 +3149,10 @@
     <value>Art</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Kiribati" xml:space="preserve">
+    <value>Kiribati</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="KISSlicer" xml:space="preserve">
     <value>KISSlicer</value>
     <comment>0.0.7-beta</comment>
@@ -2724,6 +3160,22 @@
   <data name="KnownSlicersForCommentRead" xml:space="preserve">
     <value>Bekannte Slicers für das Kommentar-Auslesen</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="KoreaNorth" xml:space="preserve">
+    <value>Korea, Norden</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="KoreaSouth" xml:space="preserve">
+    <value>Korea, Süden</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Kuwait" xml:space="preserve">
+    <value>Kuwait</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Kyrgyzstan" xml:space="preserve">
+    <value>Kirgisistan</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="LabelAdditional" xml:space="preserve">
     <value>Zusätzlich:</value>
@@ -3584,8 +4036,16 @@
   <data name="Language" xml:space="preserve">
     <value>Sprache</value>
   </data>
+  <data name="Laos" xml:space="preserve">
+    <value>Laos</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="LastLicenseCheck" xml:space="preserve">
     <value>Letzte Lizenzprüfung:</value>
+  </data>
+  <data name="Latvia" xml:space="preserve">
+    <value>Lettland</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Layer" xml:space="preserve">
     <value>Schicht</value>
@@ -3594,6 +4054,10 @@
   <data name="Layers" xml:space="preserve">
     <value>Schichten</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Lebanon" xml:space="preserve">
+    <value>Libanon</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="LegalNoteOctoprint" xml:space="preserve">
     <value>Dies ist keine offizielle Software von Octoprint oder in irgendeiner Weise mit Octoprint oder Gina Häußge verbunden. Es enthält lediglich die OctoPrint-API, um mit deinem OctoPrint-Server zu interagieren.</value>
@@ -3606,15 +4070,27 @@
   <data name="LENS" xml:space="preserve">
     <value>LENS (Laser Engineered Net Shaping)®</value>
   </data>
+  <data name="Lesotho" xml:space="preserve">
+    <value>Lesotho</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="LexOffice" xml:space="preserve">
     <value>LexOffice</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Liberia" xml:space="preserve">
+    <value>Liberia</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Libraries" xml:space="preserve">
     <value>Bibliotheken</value>
   </data>
   <data name="LibraryUrl" xml:space="preserve">
     <value>URL zur Bibliothek</value>
+  </data>
+  <data name="Libya" xml:space="preserve">
+    <value>Libyen</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="License" xml:space="preserve">
     <value>Lizenz</value>
@@ -3638,6 +4114,10 @@
   <data name="LicenseState" xml:space="preserve">
     <value>Lizenzstatus:</value>
   </data>
+  <data name="Liechtenstein" xml:space="preserve">
+    <value>Liechtenstein</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="LinkedCalculation" xml:space="preserve">
     <value>Verlinkte Kalkulation</value>
     <comment>v1.4.3</comment>
@@ -3653,6 +4133,10 @@
   <data name="Liter" xml:space="preserve">
     <value>Liter</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="Lithuania" xml:space="preserve">
+    <value>Litauen</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Load" xml:space="preserve">
     <value>Laden</value>
@@ -3708,6 +4192,18 @@
     <value>Abmelden</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="Luxembourg" xml:space="preserve">
+    <value>Luxemburg</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Macau" xml:space="preserve">
+    <value>Macau</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Macedonia" xml:space="preserve">
+    <value>Mazedonien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Machine" xml:space="preserve">
     <value>Maschine</value>
     <comment>v1.2.10</comment>
@@ -3717,6 +4213,10 @@
   </data>
   <data name="MachineHours" xml:space="preserve">
     <value>Maschinenstunden</value>
+  </data>
+  <data name="Madagascar" xml:space="preserve">
+    <value>Madagaskar</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Maintain" xml:space="preserve">
     <value>Warten</value>
@@ -3736,6 +4236,26 @@
   <data name="Makerbot" xml:space="preserve">
     <value>Makerbot</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Malawi" xml:space="preserve">
+    <value>Malawi</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Malaysia" xml:space="preserve">
+    <value>Malaysia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Maldives" xml:space="preserve">
+    <value>Malediven</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Mali" xml:space="preserve">
+    <value>Mali</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Malta" xml:space="preserve">
+    <value>Malta</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="ManualPrintJobInformation" xml:space="preserve">
     <value>Manuelle Druck-Informationen</value>
@@ -3763,6 +4283,14 @@
   <data name="MarkedFiledsMandatory" xml:space="preserve">
     <value>Alle Felder markiert mit '*' sind Pflichtfelder.</value>
   </data>
+  <data name="MarshallIslands" xml:space="preserve">
+    <value>Marshallinseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Martinique" xml:space="preserve">
+    <value>Martinique</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="MasterPassword" xml:space="preserve">
     <value>Master-Passwort</value>
   </data>
@@ -3784,6 +4312,14 @@
   <data name="MaterialTypes" xml:space="preserve">
     <value>Materialtypen</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="Mauritania" xml:space="preserve">
+    <value>Mauretanien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Mauritius" xml:space="preserve">
+    <value>Mauritius</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="MaxAccelerationE" xml:space="preserve">
     <value>Max. Beschleunigung Extruder:</value>
@@ -3808,6 +4344,10 @@
   <data name="MaxTempHeatbed" xml:space="preserve">
     <value>Max. Heizbett-Temp.</value>
   </data>
+  <data name="Mayotte" xml:space="preserve">
+    <value>Mayotte</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Menu" xml:space="preserve">
     <value>Menü</value>
     <comment>0.0.3-beta</comment>
@@ -3819,6 +4359,14 @@
   <data name="Messages" xml:space="preserve">
     <value>Nachrichten</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Mexico" xml:space="preserve">
+    <value>Mexiko</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="MicronesiaFedSt" xml:space="preserve">
+    <value>Mikronesien, Fed. St.</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Migrate" xml:space="preserve">
     <value>Migrieren</value>
@@ -3862,9 +4410,33 @@
     <value>Modell-Viewers</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="Moldova" xml:space="preserve">
+    <value>Moldawien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Monaco" xml:space="preserve">
+    <value>Monaco</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Mongolia" xml:space="preserve">
+    <value>Mongolei</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Montserrat" xml:space="preserve">
+    <value>Montserrat</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Morocco" xml:space="preserve">
+    <value>Marokko</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="MoveAndRestart" xml:space="preserve">
     <value>Verschieben und Neustarten</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Mozambique" xml:space="preserve">
+    <value>Mosambik</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="MultiMaterialChangeCosts" xml:space="preserve">
     <value>Multi-Material-Wechselkosten</value>
@@ -3880,12 +4452,36 @@
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Namibia" xml:space="preserve">
+    <value>Namibia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Nauru" xml:space="preserve">
+    <value>Nauru</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Nepal" xml:space="preserve">
+    <value>Nepal</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Netherlands" xml:space="preserve">
+    <value>Niederlande</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="NetherlandsAntilles" xml:space="preserve">
+    <value>Niederländische Antillen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="New" xml:space="preserve">
     <value>Neu</value>
   </data>
   <data name="NewAddress" xml:space="preserve">
     <value>Neue Adresse</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="NewCaledonia" xml:space="preserve">
+    <value>Neu-Kaledonien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="NewCategory" xml:space="preserve">
     <value>Neue Kategorie</value>
@@ -3946,6 +4542,26 @@
     <value>Neuer Arbeitsschritt (neues Fenster)</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="NewZealand" xml:space="preserve">
+    <value>Neuseeland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Nicaragua" xml:space="preserve">
+    <value>Nicaragua</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Niger" xml:space="preserve">
+    <value>Niger</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Nigeria" xml:space="preserve">
+    <value>Nigeria</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="NMarianaIslands" xml:space="preserve">
+    <value>Nördliche Marianen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="No" xml:space="preserve">
     <value>Nein</value>
     <comment>v1.3.8</comment>
@@ -3984,6 +4600,10 @@
   <data name="NoPrintPrintActive" xml:space="preserve">
     <value>Kein aktiver Druckauftrag</value>
     <comment>0.0.3-beta</comment>
+  </data>
+  <data name="Norway" xml:space="preserve">
+    <value>Norwegen</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="NoSaveAsNew" xml:space="preserve">
     <value>Nein, als Neuen speichern</value>
@@ -4128,6 +4748,10 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="Oman" xml:space="preserve">
+    <value>Oman</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="On" xml:space="preserve">
     <value>Ein</value>
     <comment>0.0.3-beta</comment>
@@ -4237,6 +4861,26 @@
   <data name="PackageSize" xml:space="preserve">
     <value>Paketinhalt</value>
   </data>
+  <data name="Pakistan" xml:space="preserve">
+    <value>Pakistan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Palau" xml:space="preserve">
+    <value>Palau</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Panama" xml:space="preserve">
+    <value>Panama</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="PapuaNewGuinea" xml:space="preserve">
+    <value>Papua Neu-Guinea</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Paraguay" xml:space="preserve">
+    <value>Paraguay</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="ParseGcodes" xml:space="preserve">
     <value>Gcode(s) analysieren</value>
     <comment>1.1.4-beta</comment>
@@ -4301,8 +4945,16 @@
     <value>Pro Stück</value>
     <comment>0.0.4-beta</comment>
   </data>
+  <data name="Peru" xml:space="preserve">
+    <value>Peru</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="PerYear" xml:space="preserve">
     <value>/ Jahr</value>
+  </data>
+  <data name="Philippines" xml:space="preserve">
+    <value>Philippinen</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>Telefonnummer</value>
@@ -4332,6 +4984,10 @@
     <value>Bitte gib eine gültige Excel-Spalte an!</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Poland" xml:space="preserve">
+    <value>Polen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Polymer" xml:space="preserve">
     <value>Polymer</value>
     <comment>v1.2.11</comment>
@@ -4339,6 +4995,10 @@
   <data name="Portable" xml:space="preserve">
     <value>Portable</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Portugal" xml:space="preserve">
+    <value>Portugal</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="PositionShort" xml:space="preserve">
     <value>Pos.</value>
@@ -4446,6 +5106,14 @@
   <data name="PrusaSlicer" xml:space="preserve">
     <value>PrusaSlicer</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="PuertoRico" xml:space="preserve">
+    <value>Puerto Rico</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Qatar" xml:space="preserve">
+    <value>Katar</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Quantity" xml:space="preserve">
     <value>Anzahl</value>
@@ -4557,6 +5225,14 @@
     <value>Weiter</value>
     <comment>0.1.1-beta</comment>
   </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Wiedervereinigung</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Romania" xml:space="preserve">
+    <value>Rumänien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Rotate3dModelAroundMouseDownPoint" xml:space="preserve">
     <value>3D-Modell um gehaltene Maustaste herum drehen?</value>
     <comment>1.1.8-beta</comment>
@@ -4569,9 +5245,49 @@
     <value>Slicer starten</value>
     <comment>0.0.7-beta</comment>
   </data>
+  <data name="Russia" xml:space="preserve">
+    <value>Russland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Rwanda" xml:space="preserve">
+    <value>Ruanda</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="SafetyDatasheet" xml:space="preserve">
     <value>Sicherheitsdatenblatt</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="SaintHelena" xml:space="preserve">
+    <value>St. Helena</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SaintKittsAndNevis" xml:space="preserve">
+    <value>St. Kitts und Nevis</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SaintLucia" xml:space="preserve">
+    <value>St. Lucia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SaintVincentandtheGrenadines" xml:space="preserve">
+    <value>St. Vincent und die Grenadinen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Samoa" xml:space="preserve">
+    <value>Samoa</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SanMarino" xml:space="preserve">
+    <value>San Marino</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SaoTomeAndPrincipe" xml:space="preserve">
+    <value>São Tomé und Príncipe</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>Saudi-Arabien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Speichern</value>
@@ -4702,6 +5418,14 @@
   <data name="SendToSlicer" xml:space="preserve">
     <value>An Slicer senden</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Senegal" xml:space="preserve">
+    <value>Senegal</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Serbia" xml:space="preserve">
+    <value>Serbien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="ServerApiKey" xml:space="preserve">
     <value>API-Schlüssel</value>
@@ -4897,6 +5621,10 @@
     <value>SevDesk</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="Seychelles" xml:space="preserve">
+    <value>Seychellen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Show" xml:space="preserve">
     <value>Zeige</value>
   </data>
@@ -4937,9 +5665,17 @@
     <value>Herunterfahren</value>
     <comment>0.0.5-beta</comment>
   </data>
+  <data name="SierraLeone" xml:space="preserve">
+    <value>Sierra Leone</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Simplify3D" xml:space="preserve">
     <value>Simplify3D ®</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="Singapore" xml:space="preserve">
+    <value>Singapur</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Single" xml:space="preserve">
     <value>Einzeln</value>
@@ -5001,12 +5737,36 @@
     <value>Eine Software-Anwendung zum Berechnen des genausten Preises für deinen nächsten Druckauftrag!</value>
     <comment>0.0.1-beta</comment>
   </data>
+  <data name="Slovakia" xml:space="preserve">
+    <value>Slowakei</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Slovenia" xml:space="preserve">
+    <value>Slowenien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="SLS" xml:space="preserve">
     <value>SLS (Selective Laser Sintering)®</value>
   </data>
   <data name="Snapmakerjs" xml:space="preserve">
     <value>Snapmakerjs</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="SolomonIslands" xml:space="preserve">
+    <value>Salomon-Inseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Somalia" xml:space="preserve">
+    <value>Somalia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="SouthAfrica" xml:space="preserve">
+    <value>Südafrika</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Spain" xml:space="preserve">
+    <value>Spanien</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Spareparts" xml:space="preserve">
     <value>Ersatzteile</value>
@@ -5019,6 +5779,10 @@
   <data name="SpoolWeight" xml:space="preserve">
     <value>Spulengewicht</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="SriLanka" xml:space="preserve">
+    <value>Sri Lanka</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="StartupApplication" xml:space="preserve">
     <value>Start-Applikation</value>
@@ -5035,6 +5799,10 @@
     <value>STL Viewer</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="StPierreMiquelon" xml:space="preserve">
+    <value>St. Pierre und Miquelon</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Street" xml:space="preserve">
     <value>Straße</value>
     <comment>v1.2.10</comment>
@@ -5042,6 +5810,10 @@
   <data name="StringValueInvalidLengthFormat" xml:space="preserve">
     <value>Die Länge des Textes muss '{0}' Zeichen lang sein!</value>
     <comment>v1.2.11</comment>
+  </data>
+  <data name="Sudan" xml:space="preserve">
+    <value>Sudan</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Supplement" xml:space="preserve">
     <value>Ergänzung</value>
@@ -5058,6 +5830,22 @@
   <data name="Suppliers" xml:space="preserve">
     <value>Lieferanten</value>
     <comment>0.1.0-beta</comment>
+  </data>
+  <data name="Suriname" xml:space="preserve">
+    <value>Surinam</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Swaziland" xml:space="preserve">
+    <value>Swasiland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Sweden" xml:space="preserve">
+    <value>Schweden</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Switzerland" xml:space="preserve">
+    <value>Schweiz</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="SyncFromCloud" xml:space="preserve">
     <value>Von Cloud synchronisieren</value>
@@ -5079,6 +5867,10 @@
     <value>Zur Cloud synchronisieren</value>
     <comment>v1.4.4</comment>
   </data>
+  <data name="Syria" xml:space="preserve">
+    <value>Syrien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="TabContent" xml:space="preserve">
     <value>Tab-Inhalt</value>
     <comment>1.1.8-beta</comment>
@@ -5096,6 +5888,14 @@
   <data name="TaglineYourAccount" xml:space="preserve">
     <value>Dein Lizenzschlüssel ist an ein Konto auf unserer Website 'andreas-reitberger.de' gebunden. Um deinen Lizenzschlüssel anzuzeigen oder zu verwalten oder wenn du ein Problem damit hast, verwende bitte die verfügbaren Button unten.</value>
     <comment>v1.3.0</comment>
+  </data>
+  <data name="Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Tajikistan" xml:space="preserve">
+    <value>Tadschikistan</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
     <value>Kosten für Aushärten mit berücksichtigen?</value>
@@ -5133,6 +5933,10 @@
     <value>Kosten für Waschen mit berücksichtigen?</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="Tanzania" xml:space="preserve">
+    <value>Tansania</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Tax" xml:space="preserve">
     <value>Steuer</value>
     <comment>1.1.7-beta</comment>
@@ -5161,6 +5965,10 @@
     <value>Ziel:*</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Thailand" xml:space="preserve">
+    <value>Thailand</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
     <comment>0.0.3-beta</comment>
@@ -5173,9 +5981,17 @@
     <value>Zeitstempel</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Togo" xml:space="preserve">
+    <value>Gehen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Ton" xml:space="preserve">
     <value>Tone</value>
     <comment>v1.3.8</comment>
+  </data>
+  <data name="Tonga" xml:space="preserve">
+    <value>Tonga</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="TooltipApiKeyRepetier" xml:space="preserve">
     <value>Der API-Schlüssel...</value>
@@ -5354,8 +6170,40 @@
   <data name="Tray" xml:space="preserve">
     <value>Tray</value>
   </data>
+  <data name="TrinidadAndTobago" xml:space="preserve">
+    <value>Trinidad &amp; Tobago</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Tunisia" xml:space="preserve">
+    <value>Tunesien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Turkey" xml:space="preserve">
+    <value>Truthahn</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Turkmenistan" xml:space="preserve">
+    <value>Turkmenistan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="TurksCaicosIs" xml:space="preserve">
+    <value>Turks- und Caicosinseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Tuvalu" xml:space="preserve">
+    <value>Tuvalu</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Type" xml:space="preserve">
     <value>Typ</value>
+  </data>
+  <data name="Uganda" xml:space="preserve">
+    <value>Uganda</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="Ukraine" xml:space="preserve">
+    <value>Ukraine</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Understood" xml:space="preserve">
     <value>Verstanden</value>
@@ -5367,6 +6215,18 @@
   </data>
   <data name="Unit" xml:space="preserve">
     <value>Einheit</value>
+  </data>
+  <data name="UnitedArabEmirates" xml:space="preserve">
+    <value>Vereinigte Arabische Emirate</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="UnitedKingdom" xml:space="preserve">
+    <value>Großbritannien</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="UnitedStates" xml:space="preserve">
+    <value>Vereinigte Staaten</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="UnitGram" xml:space="preserve">
     <value>g</value>
@@ -5398,6 +6258,10 @@
   <data name="UploadingFileFromFilesFormated" xml:space="preserve">
     <value>Lade {0} von {1} Dateien hoch:</value>
     <comment>0.0.8-beta</comment>
+  </data>
+  <data name="Uruguay" xml:space="preserve">
+    <value>Uruguay</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="UseFixedValueForMachineHourRate" xml:space="preserve">
     <value>Einen festen Wert für den Maschinenstundensatz verwenden?</value>
@@ -5452,6 +6316,10 @@
     <value>UstId.</value>
     <comment>0.0.9-beta</comment>
   </data>
+  <data name="Uzbekistan" xml:space="preserve">
+    <value>Usbekistan</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Valid" xml:space="preserve">
     <value>Gültig</value>
   </data>
@@ -5474,6 +6342,10 @@
     <value>Wertetyp ist unbekannt!</value>
     <comment>0.0.2-beta</comment>
   </data>
+  <data name="Vanuatu" xml:space="preserve">
+    <value>Vanuatu</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="VariableCosts" xml:space="preserve">
     <value>Variable Kosten</value>
   </data>
@@ -5488,11 +6360,19 @@
   <data name="Vendor" xml:space="preserve">
     <value>Verkäufer</value>
   </data>
+  <data name="Venezuela" xml:space="preserve">
+    <value>Venezuela</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Version" xml:space="preserve">
     <value>Version</value>
   </data>
   <data name="VersionxxIsAvailable" xml:space="preserve">
     <value>Eine neuere Version {0} ist verfügbar!</value>
+  </data>
+  <data name="Vietnam" xml:space="preserve">
+    <value>Vietnam</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="View3dInstructions" xml:space="preserve">
     <value>Bitte verwende die rechte Maustauste um das Objekt zu drehehn und die linke um es zu bewegen.</value>
@@ -5513,6 +6393,10 @@
     <value>Lizenzschlüssel ansehen/erstellen</value>
     <comment>v1.3.0</comment>
   </data>
+  <data name="VirginIslands" xml:space="preserve">
+    <value>Jungferninseln</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="VisibleApplications" xml:space="preserve">
     <value>Sichtbare Applikationen</value>
   </data>
@@ -5526,6 +6410,10 @@
   <data name="Voxelizer2" xml:space="preserve">
     <value>Voxelizer 2</value>
     <comment>0.0.9-beta</comment>
+  </data>
+  <data name="WallisandFutuna" xml:space="preserve">
+    <value>Wallis und Futuna</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Warning" xml:space="preserve">
     <value>Warnung</value>
@@ -5566,6 +6454,14 @@
   <data name="WeightInGramm" xml:space="preserve">
     <value>Gewicht in Gramm</value>
     <comment>1.1.8-beta</comment>
+  </data>
+  <data name="WestBank" xml:space="preserve">
+    <value>Westjordanland</value>
+    <comment>0.0.0_Country</comment>
+  </data>
+  <data name="WesternSahara" xml:space="preserve">
+    <value>Westsahara</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="Width" xml:space="preserve">
     <value>Breite</value>
@@ -5615,6 +6511,10 @@
   <data name="Years" xml:space="preserve">
     <value>Jahre</value>
   </data>
+  <data name="Yemen" xml:space="preserve">
+    <value>Jemen</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="Yes" xml:space="preserve">
     <value>Ja</value>
     <comment>v1.3.8</comment>
@@ -5645,9 +6545,17 @@
   <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
     <value>Dein Betriebssystem ist mit der neusten Version nicht kompatibel.</value>
   </data>
+  <data name="Zambia" xml:space="preserve">
+    <value>Sambia</value>
+    <comment>0.0.0_Country</comment>
+  </data>
   <data name="ZAxis" xml:space="preserve">
     <value>Z-Achse</value>
     <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Zimbabwe" xml:space="preserve">
+    <value>Zimbabwe</value>
+    <comment>0.0.0_Country</comment>
   </data>
   <data name="ZipCode" xml:space="preserve">
     <value>Postleitzahl:</value>
