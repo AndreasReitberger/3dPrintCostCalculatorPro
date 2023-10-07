@@ -360,6 +360,10 @@
   <data name="AppNameEventLog" xml:space="preserve">
     <value>Sündmuse logi</value>
   </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Failid</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="AppNameMachineHourRateCalculator" xml:space="preserve">
     <value>Printeri töötunni kalkulaator</value>
   </data>
@@ -417,6 +421,10 @@
   <data name="BuildVolume" xml:space="preserve">
     <value>Prindi ala</value>
   </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Massiline faili sisestamine</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="Calculate" xml:space="preserve">
     <value>Kalkuleeri</value>
   </data>
@@ -432,6 +440,10 @@
   <data name="CalculationFile" xml:space="preserve">
     <value>Kalkulatsiooni fail</value>
   </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Kalkulatsiooni ID</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="CalculationList" xml:space="preserve">
     <value>Kalkulatsioon - nimekiri</value>
   </data>
@@ -440,6 +452,10 @@
   </data>
   <data name="CalculationMaterial" xml:space="preserve">
     <value>Kalkulatsioon - materjal</value>
+  </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Kalkulatsiooni nimi</value>
+    <comment>v1.3.9</comment>
   </data>
   <data name="CalculationPriceEnergy" xml:space="preserve">
     <value>Kalkulatsioon - energiakulud</value>
@@ -684,6 +700,10 @@
   <data name="Cut" xml:space="preserve">
     <value>Lõika</value>
   </data>
+  <data name="Database" xml:space="preserve">
+    <value>Andmebaas</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="DatabaseMigration" xml:space="preserve">
     <value>Andmebaasi ülekanne</value>
   </data>
@@ -774,6 +794,14 @@
   <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
     <value>Lisa uus täiend</value>
   </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Palun lisage faili `{0}` trükkimisaeg tööstustundides.</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Lisage printimise aeg</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="DialogBackupFailedFormatContent" xml:space="preserve">
     <value>{0}' varukoopia ebaõnnestus!</value>
   </data>
@@ -785,6 +813,14 @@
   </data>
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Varundamine nurjus või katkestati</value>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>Varukoopia edukalt loodud `{0}`.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Varukoopia loomine õnnestus!</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>Kalkulatsioon edukalt salvestatud</value>
@@ -1109,6 +1145,14 @@
   </data>
   <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
     <value>Lae sätted profiililt?</value>
+  </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>Kasutajanimi või parool vale. Palun proovige uuesti!</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Sisselogimine ebaõnnestus</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
     <value>Masinatunni hind salvestati edukalt. Nüüd saate selle oma printeritele määrata.</value>
@@ -1998,6 +2042,10 @@
   <data name="InfoProcedureSpecificAdditions" xml:space="preserve">
     <value>Some procedures have specific methods needed to be taken into account for the calculation. For instance in SLS there is a material refreshing. In this section you can set those special additions (if available).</value>
   </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>Võta arvesse uue vaigu anuma maksumus. Vahetuse kulud jagatakse vastavalt seadme eluajale ning lisatakse vastavas proportsioonis igale kalkulatsioonile</value>
+    <comment>v1.4.5</comment>
+  </data>
   <data name="InterestRate" xml:space="preserve">
     <value>Interressimäär</value>
   </data>
@@ -2078,6 +2126,10 @@
   </data>
   <data name="LabelCalculatedPricePerLiterIsopropanol" xml:space="preserve">
     <value>Liitri hind:</value>
+  </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Kalkulatsiooni ID:</value>
+    <comment>v1.4.3</comment>
   </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
     <value>Kalkulatsiooni ajapõhi*:</value>
@@ -2796,6 +2848,10 @@
   <data name="LicenseState" xml:space="preserve">
     <value>Litsensi staatus:</value>
   </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Lingitud kalkulatsioon</value>
+    <comment>v1.4.3</comment>
+  </data>
   <data name="List" xml:space="preserve">
     <value>Loetelu</value>
   </data>
@@ -2835,8 +2891,20 @@
   <data name="LocationCosts" xml:space="preserve">
     <value>Asukoha kulu</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>Logi sisse</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Palun logige oma kontole sisse...</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logi välja</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="Machine" xml:space="preserve">
     <value>Masin</value>
@@ -2967,6 +3035,10 @@
   <data name="MoveAndRestart" xml:space="preserve">
     <value>Liiguta ja taaskäivita</value>
   </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Mitme materjali kulu</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Mitmed isendid</value>
   </data>
@@ -3071,6 +3143,14 @@
   </data>
   <data name="NoteCustomAddition" xml:space="preserve">
     <value>Siin saad määrata kohandatud lisandeid. Need liidetakse hiljem lõpphinnale.</value>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>Selles piirkonnas saate oma praegused seaded Firebase'i kontoga sünkroonida. Selleks logige sisse või registreerige konto. See on ettevalmistus üleminekuks meie uuele, tulevasele mitmeplatvormilisele kalkulaatorile (versioon 3.0), mis toetab pilvandmete sünkroonimist. Lisateabe saamiseks vaadake meie dokumentatsiooni, mille link on allpool.</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Pange tähele, et saate otsustada, kas soovite sünkroonida oma kohalikud andmed pilvega (see kirjutab üle kõik pilveandmed, kui need on olemas, teie kohaliku konfiguratsiooniga) või sünkroonida pilveandmed kohalike seadetega (see kirjutab üle kõik teie kohalikud seaded). Kui te pole kindel, kaaluge andmebaasi varukoopia tegemist, enne kui jätkate mis tahes toiminguga siin.</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
     <value>Tööriist kasutab Google'i Firebase'i, et sünkroonida eelseadete andmebaasiga. See tagab, et tööriistal on alati kõige värskemad andmed. Lisaks võimaldab see valida materjale &amp; printerid kõige tuntumate turul kättesaadavate materjalide hulgast. Seda eelseadete andmebaasi uuendatakse regulaarselt. Samuti saate selles jaotises esitada puuduvaid kirjeid. Lisateavet globaalse konfiguratsiooni kohta leiate meie dokumentatsioonist.</value>
@@ -3261,6 +3341,10 @@
   <data name="Password" xml:space="preserve">
     <value>Parool</value>
   </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Parooli pikkus</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="PasswordRepeat" xml:space="preserve">
     <value>Korda parooli</value>
   </data>
@@ -3309,6 +3393,14 @@
   <data name="PiceIncludesTax" xml:space="preserve">
     <value>Hind sisaldab makse?</value>
   </data>
+  <data name="Piece" xml:space="preserve">
+    <value>Tükk</value>
+    <comment>v1.4.4</comment>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Tükki</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="PlainCosts" xml:space="preserve">
     <value>Puhas kulu</value>
   </data>
@@ -3321,6 +3413,10 @@
   <data name="Portable" xml:space="preserve">
     <value>Kaasaskantav</value>
   </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Positsioon</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Post" xml:space="preserve">
     <value>Järeltöötlus</value>
   </data>
@@ -3332,6 +3428,10 @@
   </data>
   <data name="PrepareSlicing" xml:space="preserve">
     <value>Valmistage slice'imine</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Eelseadistused</value>
+    <comment>v1.3.9</comment>
   </data>
   <data name="Price" xml:space="preserve">
     <value>Hind</value>
@@ -3417,6 +3517,10 @@
   <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
     <value>Värskenduse määr võetakse vastavalt materjalile kui on määratud.</value>
   </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="RemainingContent" xml:space="preserve">
     <value>Ülejäänud sisu</value>
   </data>
@@ -3444,6 +3548,10 @@
   <data name="RepetierServerProIsOfflineOrNotConfigured" xml:space="preserve">
     <value>It seems that either your Repetier Server Pro is offline or not configured probably in your settings.</value>
   </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Asendage</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="ReplacementCosts" xml:space="preserve">
     <value>Vahetuse kulud</value>
   </data>
@@ -3455,6 +3563,10 @@
   </data>
   <data name="Resin" xml:space="preserve">
     <value>Vaik</value>
+  </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Vaigu anum (Amortisatsiooni kulu)</value>
+    <comment>v1.4.5</comment>
   </data>
   <data name="Resources" xml:space="preserve">
     <value>Ressursid</value>
@@ -3573,6 +3685,14 @@
   <data name="SelectSlicerAppPath" xml:space="preserve">
     <value>Valige slicer rakenduse tee...</value>
   </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Valige slicer'i konfiguratsioon</value>
+    <comment>v1.4.0</comment>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Valige slicer'i konfiguratsioon nimekirjast</value>
+    <comment>v1.4.0</comment>
+  </data>
   <data name="SelectTabContent" xml:space="preserve">
     <value>Vali teegi sisu</value>
   </data>
@@ -3648,6 +3768,10 @@
   <data name="SettingsGlobalConfiguration" xml:space="preserve">
     <value>Üldine seadistamine</value>
   </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase andmed</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="SettingsGroupApps" xml:space="preserve">
     <value>Äppi seaded</value>
   </data>
@@ -3665,6 +3789,10 @@
   </data>
   <data name="SettingsGroupExporter" xml:space="preserve">
     <value>Eksportija</value>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="SettingsGroupGeneral" xml:space="preserve">
     <value>Üldised seaded</value>
@@ -3774,6 +3902,10 @@
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>Näita kohaliku litsentsi</value>
   </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Näidata marginaali ühe positsioonina kliendi ekspordil?</value>
+    <comment>v1.3.9</comment>
+  </data>
   <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
     <value>Näita OctoPrindi funktsioone tööriistas</value>
   </data>
@@ -3876,6 +4008,10 @@
   <data name="Suppliers" xml:space="preserve">
     <value>Tarnijad</value>
   </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Sünkroniseeri pilvest</value>
+    <comment>v1.4.4</comment>
+  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Sünkroniseerimine</value>
   </data>
@@ -3884,6 +4020,10 @@
   </data>
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Sünkroniseeri käivitamisel?</value>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Laadi üles pilve</value>
+    <comment>v1.4.4</comment>
   </data>
   <data name="TabContent" xml:space="preserve">
     <value>Teegi sisu</value>
@@ -3920,6 +4060,10 @@
   </data>
   <data name="TakeRefreshIntoAccount" xml:space="preserve">
     <value>Võta arvesse värskendamine?</value>
+  </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Võta arvesse vaigu anuma kulumine?</value>
+    <comment>v1.4.5</comment>
   </data>
   <data name="TakeWashingIntoAccount" xml:space="preserve">
     <value>Võta arvesse pesemise kulu?</value>
@@ -4025,6 +4169,10 @@
   </data>
   <data name="ToolTip_AddGcodeFromList" xml:space="preserve">
     <value>Lisa gcode nimekirjast</value>
+  </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Valige gcode või stl fail nimekirjast</value>
+    <comment>v1.4.0</comment>
   </data>
   <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
     <value>Lisa valik kalkulatsioonile</value>
