@@ -440,7 +440,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersAction);
 
                 }, instance =>
                 {

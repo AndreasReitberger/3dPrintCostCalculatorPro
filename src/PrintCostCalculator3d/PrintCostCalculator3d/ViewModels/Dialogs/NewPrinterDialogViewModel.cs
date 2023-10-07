@@ -2,9 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
@@ -358,6 +356,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadManufacturersAction(),
                     LoadSuppliersAction(),
+                    LoadHourlyMachineRatesAction(),
                 };
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -451,6 +450,33 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
+
+        public ICommand LoadHourlyMachineRatesCommand => new RelayCommand(async (p) => await LoadHourlyMachineRatesAction());
+        async Task LoadHourlyMachineRatesAction()
+        {
+            try
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
+                await Task.Run(async () =>
+                {
+                    List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? new();
+                        //CreateViewInfos();
+                    });
+                });
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
+            }
+            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
+        }
         #endregion
 
         public ICommand AssignMHRCommand => new RelayCommand(async (p) => await AssignHourlyMachineRateAction());
@@ -481,6 +507,51 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+            }
+        }
+
+        public ICommand EditSelectedMachineHourRateCommand =>
+            new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
+        bool EditSelectedMachineHourRateCommand_CanExecute() => MachineHourRateCalculation is not null;
+        async Task EditSelectedMachineHourRateAction()
+        {
+            try
+            {
+                HourlyMachineRate selectedHourlyMachineRate = MachineHourRateCalculation;
+                CustomDialog _dialog = new() { Title = Strings.EditMHR };
+                NewHourlyMachineRateViewModel newViewModel = new(async instance =>
+                {
+                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+
+                    HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
+                    await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate.Name, hourlyMachineRate?.Name));
+
+                    // Refresh list
+                    await Task.Run(LoadHourlyMachineRatesAction);
+                    await DispatchManager.UpdateUIThreadSaveAsync(
+                        () => MachineHourRateCalculation = HourlyMachineRates?.FirstOrDefault(hmr => hmr?.Id == hourlyMachineRate?.Id));
+                }, instance =>
+                {
+                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                },
+                _dialogCoordinator,
+                selectedHourlyMachineRate
+                );
+
+                _dialog.Content = new NewHourlyMachineRateDialogView()
+                {
+                    DataContext = newViewModel
+                };
+                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    Strings.DialogExceptionHeadline,
+                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
+                    );
             }
         }
 

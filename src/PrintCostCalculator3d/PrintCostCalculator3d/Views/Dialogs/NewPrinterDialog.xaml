@@ -530,96 +530,11 @@
                     <DockPanel
                         IsEnabled="{Binding IsLicenseValid}"
                         >
-                        <!-- Input for fix machine hour rate 
-                        <DockPanel
-                            DockPanel.Dock="Top"
-                            >
-                            <Rectangle
-                                Style="{StaticResource ImageButtonIconRectangle}"
-                                Margin="10,5,0,5"
-                                >
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush
-                                        Stretch="Uniform"
-                                        Visual="{iconPacks:Material Kind=Layers}"
-                                        />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                            <Label
-                                Content="{x:Static localization:Strings.LabelMachineHourRate}"
-                                VerticalAlignment="Center"
-                                MinWidth="200"
-                                Margin="5"
-                                />
-                            <Rectangle
-                                DockPanel.Dock="Right"
-                                ToolTip="{x:Static localization:Strings.ToolTip_FixedValueForMachineHourRate}" 
-                                Style="{StaticResource HelpImageRectangle}"
-                                Margin="10,5"
-                                >
-                                <Rectangle.Resources>
-                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
-                                </Rectangle.Resources>
-                            </Rectangle>
-                            <CheckBox
-                                x:Name="ckbUseFixedValue"
-                                IsChecked="{Binding UseFixedMachineHourRating}"
-                                Margin="5"
-                                DockPanel.Dock="Left"
-                                Style="{StaticResource DefaultCheckBox}"
-                                >
-                                <CheckBox.Content>
-                                    <TextBlock
-                                        Text="{x:Static localization:Strings.UseFixedValueForMachineHourRate}"
-                                        TextWrapping="WrapWithOverflow"
-                                        />
-                                </CheckBox.Content>
-                            </CheckBox>
-
-                        </DockPanel>
-                        <DockPanel
-                            DockPanel.Dock="Top"
-                            Visibility="{Binding UseFixedMachineHourRating, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                            >
-                            <Rectangle
-                                Style="{StaticResource ImageButtonIconRectangle}"
-                                Margin="10,5,0,5"
-                                >
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush
-                                        Stretch="Uniform"
-                                        Visual="{iconPacks:Material Kind=ScrewMachineFlatTop}"
-                                        />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                            <Label
-                                Content="{x:Static localization:Strings.LabelFixedPrice}"
-                                VerticalAlignment="Center"
-                                MinWidth="200"
-                                Margin="5"
-                                />
-                            <mah:NumericUpDown
-                                x:Name="nudMHR"
-                                StringFormat="C"
-                                HorizontalAlignment="Stretch"
-                                Margin="5"
-                                Width="Auto"
-                                >
-                                <mah:NumericUpDown.Value>
-                                    <Binding Path="MachineHourRate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                        <Binding.ValidationRules>
-                                            <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
-                                        </Binding.ValidationRules>
-                                    </Binding>
-                                </mah:NumericUpDown.Value>
-                            </mah:NumericUpDown>
-                        </DockPanel>
-                        -->
-
                         <!-- Selection button for machine rate calculation -->
                         <DockPanel
                             DockPanel.Dock="Top"
                             >
+                            <!-- Assign -->
                             <Button 
                                 Margin="5" 
                                 VerticalAlignment="Top"
@@ -647,6 +562,40 @@
                                         <TextBlock
                                             Grid.Column="1"
                                             Text="{x:Static localization:Strings.AssignMachineHourRateCalculation}"
+                                            TextAlignment="Center"
+                                            Margin="10,5"
+                                            />
+                                    </Grid>
+                                </Button.Content>
+                            </Button>
+                            <!-- Edit -->
+                            <Button 
+                                Margin="5" 
+                                VerticalAlignment="Top"
+                                Height="38" 
+                                Command="{Binding EditSelectedMachineHourRateCommand}" 
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageWithTextButton}"
+                                >
+                                <Button.Content>
+                                    <Grid Margin="5,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition  />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle
+                                            Style="{StaticResource ImageWithTextButtonIconRectangle}"
+                                            >
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush
+                                                    Stretch="Uniform"
+                                                    Visual="{iconPacks:MaterialLight Kind=Pencil}"
+                                                    />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Text="{x:Static localization:Strings.Edit}"
                                             TextAlignment="Center"
                                             Margin="10,5"
                                             />
