@@ -127,6 +127,66 @@ namespace PrintCostCalculator3d.Models.Database
                 OnPropertyChanged();
             }
         }
+
+        List<Type> defaultTables = new()
+        {
+            typeof(Manufacturer),
+            typeof(Supplier),
+            typeof(Printer3d),
+            typeof(Printer3dAttribute),
+            typeof(Printer3dSlicerConfig),
+            typeof(Maintenance3d),
+            typeof(Sparepart),
+            typeof(Material3dColor),
+            typeof(Material3dType),
+            typeof(Material3dAttribute),
+            typeof(Material3dProcedureAttribute),
+            typeof(Material3d),
+            typeof(WorkstepDuration),
+            typeof(WorkstepUsage),
+            typeof(WorkstepUsageParameter),
+            typeof(WorkstepUsageCalculation),
+            typeof(WorkstepCategory),
+            typeof(Workstep),
+            typeof(HourlyMachineRate),
+            typeof(Customer3d),
+            typeof(CustomAddition),
+            typeof(CalculationAttribute),
+            typeof(CalculationProcedureAttribute),
+            typeof(CalculationProcedureParameter),
+            typeof(CalculationProcedureParameterAddition),
+            typeof(Calculation3d),
+            typeof(File3d),
+            typeof(ModelWeight),
+            typeof(Address),
+            typeof(Email),
+            typeof(PhoneNumber),
+            typeof(ContactPerson),
+            typeof(Calculation3dProfile),
+            typeof(Printer3dCalculation),
+            typeof(Material3dCalculation),
+            typeof(WorkstepCalculation),
+            typeof(WorkstepDurationCalculation),
+            typeof(CustomAdditionCalculation),
+            typeof(Item3d),
+            typeof(Item3dUsage),
+            typeof(Storage3dItem),
+            typeof(Storage3dTransaction),
+            typeof(Storage3d),
+            typeof(ProcedureAddition),
+            typeof(ProcedureCalculationParameter),
+            typeof(DatabaseSettingsKeyValuePair),
+        };
+        public List<Type> DefaultTables
+        {
+            get => defaultTables;
+            private set
+            {
+                if (defaultTables == value) return;
+                    defaultTables = value;
+                OnPropertyChanged();
+            }
+        }
         #endregion
 
         #region Collections
@@ -265,9 +325,10 @@ namespace PrintCostCalculator3d.Models.Database
         #region Init
         public void InitTables()
         {
+            DefaultTables?.ForEach(type => Database?.CreateTable(type));
+            /*
             Database?.CreateTable<Manufacturer>();
             Database?.CreateTable<Supplier>();
-            //Database?.CreateTable<BuildVolume>();
             Database?.CreateTable<Printer3d>();
             Database?.CreateTable<Printer3dAttribute>();
             Database?.CreateTable<Printer3dSlicerConfig>();
@@ -279,6 +340,9 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<Material3dProcedureAttribute>();
             Database?.CreateTable<Material3d>();
             Database?.CreateTable<WorkstepDuration>();
+            Database?.CreateTable<WorkstepUsage>();
+            Database?.CreateTable<WorkstepUsageParameter>();
+            Database?.CreateTable<WorkstepUsageCalculation>();
             Database?.CreateTable<WorkstepCategory>();
             Database?.CreateTable<Workstep>();
             Database?.CreateTable<HourlyMachineRate>();
@@ -310,13 +374,15 @@ namespace PrintCostCalculator3d.Models.Database
             Database?.CreateTable<ProcedureCalculationParameter>();
 
             Database?.CreateTable<DatabaseSettingsKeyValuePair>();
+            */
         }
 
         public async Task InitTablesAsync()
         {
+            DefaultTables?.ForEach(async type => await DatabaseAsync.CreateTableAsync(type));
+            /*
             await DatabaseAsync.CreateTableAsync<Manufacturer>();
             await DatabaseAsync.CreateTableAsync<Supplier>();
-            //await DatabaseAsync.CreateTableAsync<BuildVolume>();
             await DatabaseAsync.CreateTableAsync<Printer3d>();
             await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
             await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
@@ -359,6 +425,7 @@ namespace PrintCostCalculator3d.Models.Database
             await DatabaseAsync.CreateTableAsync<ProcedureCalculationParameter>();
 
             await DatabaseAsync.CreateTableAsync<DatabaseSettingsKeyValuePair>();
+            */
         }
 
         public async Task InsertDefaultContentAsync()

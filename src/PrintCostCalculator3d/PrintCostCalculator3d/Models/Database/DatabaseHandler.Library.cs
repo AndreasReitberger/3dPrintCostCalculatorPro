@@ -534,7 +534,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetCalculationWithChildrenAsync(Calculation3d calculation, bool updateList = true)
         {
-            if (calculation.WorkStepDurations?.Count > 0)
+            if (calculation?.WorkStepDurations?.Count > 0)
             {
                 await SetWorkstepDurationsWithChildrenAsync(calculation.WorkStepDurations, true);
             }
@@ -549,7 +549,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetCalculationsWithChildrenAsync(List<Calculation3d> calculations, bool replaceExisting = true, bool updateList = true)
         {
-            List<WorkstepDuration> durations = calculations.SelectMany(calc => calc.WorkStepDurations).ToList();
+            List<WorkstepDuration> durations = calculations.SelectMany(calc => calc?.WorkStepDurations).ToList();
             if (durations?.Count > 0)
             {
                 await SetWorkstepDurationsWithChildrenAsync(durations, true);
