@@ -4632,7 +4632,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         file.Quantity = instance.Quantity;
                         // Save changes back to the database
                         await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
-                        await DatabaseHandler.Instance.SetCalculationWithChildrenAsync(Calculation);
+                        if(Calculation is not null)
+                            await DatabaseHandler.Instance.SetCalculationWithChildrenAsync(Calculation);
                     }, instance =>
                     {
                         _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
