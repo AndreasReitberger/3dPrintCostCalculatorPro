@@ -29,6 +29,7 @@
 
                 <!-- Control templates (import before styles) -->
                 <ResourceDictionary Source="/Resources/Templates/ValidationErrorTemplates.xaml" />
+                <!--<ResourceDictionary Source="/Resources/Templates/SfChartTooltipTemplates.xaml" />-->
 
                 <!-- Styles -->
                 <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml" />
