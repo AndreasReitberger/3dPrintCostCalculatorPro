@@ -183,7 +183,7 @@ namespace PrintCostCalculator3d.Models.Database
             private set
             {
                 if (defaultTables == value) return;
-                    defaultTables = value;
+                defaultTables = value;
                 OnPropertyChanged();
             }
         }

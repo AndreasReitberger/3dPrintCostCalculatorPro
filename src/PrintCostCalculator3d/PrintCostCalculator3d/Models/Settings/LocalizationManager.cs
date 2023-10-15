@@ -20,8 +20,8 @@ namespace PrintCostCalculator3d.Models.Settings
             return _instance;
         }
 
-        public static Uri GetImageUri(string cultureCode) =>  new Uri(_baseFlagImageUri + cultureCode + ".png", UriKind.Relative);
-        
+        public static Uri GetImageUri(string cultureCode) => new Uri(_baseFlagImageUri + cultureCode + ".png", UriKind.Relative);
+
         public static List<LocalizationInfo> List => new()
         {
             //new LocalizationInfo("English", "English", GetImageUri("en-US"), "Andreas", "en-US",100, true),
