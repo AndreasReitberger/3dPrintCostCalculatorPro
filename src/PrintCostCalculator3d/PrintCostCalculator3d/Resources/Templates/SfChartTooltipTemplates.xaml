@@ -1,0 +1,30 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <DataTemplate x:Key="CostChartTooltipTemplate">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock 
+                Style="{StaticResource DefaultTextBlock}"
+                Text="{Binding Item.Name}"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
+                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                />
+            <TextBlock 
+                Grid.Column="1"
+                Style="{StaticResource DefaultTextBlock}"
+                Text="{Binding Item.Value, StringFormat='{}{0:C3}'}"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"
+                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                />
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

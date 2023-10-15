@@ -31,6 +31,33 @@
         <ItemsPanelTemplate x:Key="ChartWrapPanelTemplate">
             <WrapPanel/>
         </ItemsPanelTemplate>
+        
+        <DataTemplate x:Key="CostChartTooltipTemplate">
+            <Grid
+                >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock 
+                    Margin="2,4"
+                    MaxWidth="160"
+                    Style="{StaticResource DefaultTextBlock}"
+                    Text="{Binding Item.Name}"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    TextWrapping="WrapWithOverflow"
+                    />
+                <TextBlock 
+                    Margin="2,4"
+                    Grid.Column="1"
+                    Style="{StaticResource DefaultTextBlock}"
+                    Text="{Binding Item.Value, StringFormat='{}{0:C3}'}"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    />
+            </Grid>
+        </DataTemplate>
     </UserControl.Resources>
     <Grid
         Margin="2,4"
@@ -95,6 +122,7 @@
                             ItemsSource="{Binding Costs, Mode=TwoWay}"  
                             XBindingPath="Name" YBindingPath="Value"   
                             IsStackedDoughnut="False" 
+                            TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                             >
                             <charts:DoughnutSeries.AdornmentsInfo>
                                 <charts:ChartAdornmentInfo
@@ -257,6 +285,7 @@
                             XBindingPath="Name"
                             YBindingPath="Value"   
                             IsStackedDoughnut="False" 
+                            TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                             >
                             <charts:DoughnutSeries.AdornmentsInfo>
                                 <charts:ChartAdornmentInfo
@@ -449,6 +478,7 @@
                             XBindingPath="Name"
                             YBindingPath="Value"   
                             IsStackedDoughnut="False" 
+                            TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                             >
                             <charts:DoughnutSeries.AdornmentsInfo>
                                 <charts:ChartAdornmentInfo
@@ -656,6 +686,7 @@
                             XBindingPath="Name"
                             YBindingPath="Value"   
                             IsStackedDoughnut="False" 
+                            TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                             >
                             <charts:DoughnutSeries.AdornmentsInfo>
                                 <charts:ChartAdornmentInfo
@@ -935,6 +966,7 @@
                                 XBindingPath="Name"
                                 YBindingPath="Value"   
                                 IsStackedDoughnut="False" 
+                                TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                                 >
                                 <charts:DoughnutSeries.AdornmentsInfo>
                                     <charts:ChartAdornmentInfo
@@ -1120,6 +1152,7 @@
                                 XBindingPath="Name"
                                 YBindingPath="Value"   
                                 IsStackedDoughnut="False" 
+                                TooltipTemplate="{StaticResource CostChartTooltipTemplate}"
                                 >
                                 <charts:DoughnutSeries.AdornmentsInfo>
                                     <charts:ChartAdornmentInfo
