@@ -105,6 +105,7 @@
                                     x:Name="cbCalculation" 
                                     SelectedItem="{Binding Calculation}" 
                                     ItemsSource="{Binding Calculations}" 
+                                    DisplayMemberPath="Name"
                                     Height="38"
                                     Margin="5"
                                     >
@@ -2509,6 +2510,7 @@
                             Margin="5"
                             ItemsSource="{Binding CalculationProfiles}"
                             SelectedItem="{Binding CalculationProfile}"
+                            DisplayMemberPath="Name"
                             Height="38"
                             />
 
