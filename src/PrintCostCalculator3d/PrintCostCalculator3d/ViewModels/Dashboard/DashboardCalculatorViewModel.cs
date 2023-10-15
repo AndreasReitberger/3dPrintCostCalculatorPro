@@ -316,9 +316,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 OnPropertyChanged();
             }
         }
-
+        /*
         ObservableCollection<Calculation3dProfile> _calculationProfiles = new();
-        public ObservableCollection<Calculation3dProfile> CalculationProfiles
+        public new ObservableCollection<Calculation3dProfile> CalculationProfiles
         {
             get => _calculationProfiles;
             set
@@ -330,6 +330,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 OnPropertyChanged();
             }
         }
+        */
         #endregion
 
         #region Customers
@@ -1022,8 +1023,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        int _glovesPerPrintjob = 2;
-        public int GlovesPerPrintJob
+        double _glovesPerPrintjob = 2;
+        public double GlovesPerPrintJob
         {
             get => _glovesPerPrintjob;
             set
@@ -1038,8 +1039,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        int _glovesInPackage = 100;
-        public int GlovesInPackage
+        double _glovesInPackage = 100d;
+        public double GlovesInPackage
         {
             get => _glovesInPackage;
             set
@@ -1116,8 +1117,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        int _filtersInPackage = 150;
-        public int FiltersInPackage
+        double _filtersInPackage = 150d;
+        public double FiltersInPackage
         {
             get => _filtersInPackage;
             set
@@ -1773,8 +1774,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public int _powerLevel = 75;
-        public int PowerLevel
+        public double _powerLevel = 75;
+        public double PowerLevel
         {
             get => _powerLevel;
             set
@@ -3372,6 +3373,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             ApplyResinCuringCosts = profile.ApplyResinCuringCosts;
                             CuringCostsPerHour = profile.CuringCostsPerHour;
                             CuringDurationInMintues = profile.CuringDurationInMintues;
+
+                            ApplyResinTankWearCosts = profile.ApplyResinTankWearCosts;
+                            ResinTankReplacementCosts = profile.ResinTankReplacementCosts;
+                            ResinTankWearFactorPerPrintJob = profile.ResinTankWearFactorPerPrintJob;
+                            ResinTankWearCostsPerPrintJob = profile.ResinTankWearCostsPerPrintJob;
 
                             ApplySLSRefreshing = profile.ApplySLSRefreshing;
                             PowderInBuildArea = profile.PowderInBuildArea;
