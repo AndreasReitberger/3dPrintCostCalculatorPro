@@ -187,7 +187,6 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-
         #region Lifecycle
         public async Task OnViewVisibleAsync()
         {

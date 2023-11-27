@@ -1,7 +1,8 @@
 ﻿using log4net;
 using log4net.Appender;
 using log4net.Core;
-using System;
+using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
@@ -10,10 +11,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Windows.Threading;
-using PrintCostCalculator3d.Models.Settings;
-using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Enums;
 
 namespace PrintCostCalculator3d.Models
 {

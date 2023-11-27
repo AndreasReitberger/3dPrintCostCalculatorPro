@@ -21,7 +21,7 @@
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:SettingsGeneralViewModel}"
+             d:DataContext="{d:DesignInstance viewModels:SettingsViewModel}"
              >
     <UserControl.Resources>
         <Converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
