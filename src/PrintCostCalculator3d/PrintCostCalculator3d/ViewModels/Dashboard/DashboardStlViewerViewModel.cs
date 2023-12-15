@@ -16,13 +16,10 @@ using HelixToolkit.Wpf.SharpDX;
 using HelixToolkit.Wpf.SharpDX.Controls;
 #endif
 using MahApps.Metro.Controls.Dialogs;
-using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Helix;
 using System.Collections;
 using System.Collections.Generic;

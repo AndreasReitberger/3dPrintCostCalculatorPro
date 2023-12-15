@@ -1672,7 +1672,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         pdfGridHeader.Cells[0].Value = Strings.FileName;
                         pdfGridHeader.Cells[1].Value = Strings.Volume;
                         pdfGridHeader.Cells[2].Value = Strings.PrintTime;
-                        pdfGridHeader.Cells[2].Value = Strings.FailRate;
+                        pdfGridHeader.Cells[2].Value = Strings.Failrate;
                         pdfGridHeader.Cells[4].Value = Strings.Quantity;
 
                         foreach (PdfGridCell cell in pdfGridHeader.Cells)

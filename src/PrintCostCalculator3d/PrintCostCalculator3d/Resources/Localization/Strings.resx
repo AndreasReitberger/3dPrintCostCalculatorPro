@@ -5704,10 +5704,6 @@
     <value>Company info</value>
     <comment>v1.2.10</comment>
   </data>
-  <data name="SettingsNameCompanyInfo1" xml:space="preserve">
-    <value>Company info</value>
-    <comment>v1.2.10</comment>
-  </data>
   <data name="SettingsNameCustomers" xml:space="preserve">
     <value>Customers</value>
     <comment>v1.2.10</comment>
