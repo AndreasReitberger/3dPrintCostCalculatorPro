@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d
         // License
         public static string LicenseUriEnvato = "codecanyon.net";
 
-        public static string LicenseUri = "andreas-reitberger.de";
+        public static string LicenseUri = "ar3dp.de";
         public static string LicenseProductName = "AR-3DDKKV2";
 
         public static string GoProUri = "https://andreas-reitberger.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";

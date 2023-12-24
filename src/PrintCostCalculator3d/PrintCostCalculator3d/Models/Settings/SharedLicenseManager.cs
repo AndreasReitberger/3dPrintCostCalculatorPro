@@ -110,9 +110,13 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             get
             {
-                if (_instance == null)
-                    _instance = new SharedLicenseManager();
+                _instance ??= new SharedLicenseManager();
                 return _instance;
+            }
+            set
+            {
+                if (_instance == value) return;
+                _instance = value;
             }
         }
         #endregion
@@ -136,6 +140,12 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             Licenses.CollectionChanged += Licenses_CollectionChanged;
             restClient = new RestClient($"https://{GlobalStaticConfiguration.LicenseUri}");
+            restClientEnvato = new RestClient($"{GlobalStaticConfiguration.AuthorSalesEnpointUri}");
+        }
+        public SharedLicenseManager(string wooCommerceEndpoint)
+        {
+            Licenses.CollectionChanged += Licenses_CollectionChanged;
+            restClient = new RestClient(wooCommerceEndpoint);
             restClientEnvato = new RestClient($"{GlobalStaticConfiguration.AuthorSalesEnpointUri}");
         }
         #endregion
