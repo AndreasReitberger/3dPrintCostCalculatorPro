@@ -246,7 +246,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Updater updater = new();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
                 updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
-                updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion; ;
+                updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion;
                 updater.Error += Updater_Error;
                 updater.Check();
             }
