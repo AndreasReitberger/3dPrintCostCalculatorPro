@@ -21,7 +21,7 @@
     <Company>Andreas Reitberger</Company>
     <Copyright>Andreas Reitberger</Copyright>
     <Authors>Andreas Reitberger</Authors>
-    <Version>1.4.0</Version>
+    <Version>1.4.7</Version>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
     <Description>A software tool to calculate the best price for your next 3D print job!</Description>
