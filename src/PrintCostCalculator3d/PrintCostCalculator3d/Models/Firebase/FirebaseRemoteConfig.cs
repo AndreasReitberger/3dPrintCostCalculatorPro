@@ -8,6 +8,9 @@ namespace PrintCostCalculator3d.Models.Firebase
         [ObservableProperty]
         bool allowMauiMigration = false;
 
+        [ObservableProperty]
+        string licenseServerUri = "https://ar3dp.de";
+
         #endregion
 
         #region Overrides
