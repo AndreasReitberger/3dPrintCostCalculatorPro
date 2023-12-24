@@ -4,7 +4,7 @@
 #define MyAppName "3D Print Cost Calculator 2.0"
 #define MyAppVersion "1.4.7.0"
 #define MyAppPublisher "Andreas Reitberger"
-#define MyAppURL "https://andreas-reitberger.de/"
+#define MyAppURL "https://ar3dp.de/"
 #define MyAppExeName "PrintCostCalculator3d.exe"
 #define MyAppCopyright "Copyright (C) 2019-2023 Andreas Reitberger"
 

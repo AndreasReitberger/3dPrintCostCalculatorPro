@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppDownloadUrl" xml:space="preserve">
-    <value>https://andreas-reitberger.de/en/apps/3d-druckkosten-kalkulator-app/#download</value>
+    <value>https://ar3dp.de/en/apps/3d-druckkosten-kalkulator-app/#download</value>
   </data>
   <data name="GitHubSourceCode" xml:space="preserve">
     <value>https://github.com/AndreasReitberger/3D-Print-Cost-Calculator</value>
@@ -130,15 +130,15 @@
     <value>EULA (Framwork released under GNU General Public License v3.0)</value>
   </data>
   <data name="LicenseUrl" xml:space="preserve">
-    <value>https://andreas-reitberger.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf</value>
+    <value>https://ar3dp.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf</value>
   </data>
   <data name="ProductName" xml:space="preserve">
     <value>3D Print Cost Calculator</value>
   </data>
   <data name="ProjectUrl" xml:space="preserve">
-    <value>https://andreas-reitberger.de/en/3d-druckkosten-kalkulator/</value>
+    <value>https://ar3dp.de/en/3d-druckkosten-kalkulator/</value>
   </data>
   <data name="TranslationUrl" xml:space="preserve">
-    <value>https://andreas-reitberger.de/en/</value>
+    <value>https://ar3dp.de/en/</value>
   </data>
 </root>

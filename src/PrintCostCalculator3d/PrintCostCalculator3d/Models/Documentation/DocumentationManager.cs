@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Models.Documentation
 {
     public static class DocumentationManager
     {
-        public const string DocumentationBaseUrl = @"https://andreas-reitberger.de/en/docs/3d-druckkosten-kalkulator/";
+        public const string DocumentationBaseUrl = @"https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
 
         public static List<DocumentationInfo> List => new List<DocumentationInfo>
         {
