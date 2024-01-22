@@ -1001,6 +1001,7 @@ namespace PrintCostCalculator3d.ViewModels
                 updater.UpdateAvailable += Updater_UpdateAvailable;
                 updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.Error += Updater_Error;
+                await Task.Delay(10);
                 updater.Check();
             }
 #if PERFORMANCECHECK
@@ -1009,20 +1010,20 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
         }
 
-        void Updater_NoUpdateAvailable(object sender, EventArgs e)
+        void Updater_NoUpdateAvailable(object? sender, EventArgs e)
         {
 #if DEBUG
-            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventNoUpdateAvailable, e.ToString());
+            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventNoUpdateAvailable, e?.ToString() ?? "");
 #endif
         }
 
-        void Updater_Error(object sender, EventArgs e)
+        void Updater_Error(object? sender, EventArgs e)
         {
-            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventUpdateErrorFormated, e.ToString());
+            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventUpdateErrorFormated, e?.ToString() ?? "");
             //  Log
         }
 
-        void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
+        void Updater_UpdateAvailable(object? sender, UpdateAvailableArgs e)
         {
             DispatchManager.UpdateUIThreadSave(() =>
             {
