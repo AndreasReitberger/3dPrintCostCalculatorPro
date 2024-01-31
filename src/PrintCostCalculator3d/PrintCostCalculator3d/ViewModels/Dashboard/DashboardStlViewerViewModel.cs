@@ -31,6 +31,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
@@ -408,6 +409,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -506,6 +508,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         catch (Exception exc)
                         {
                             LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                            EventManager.Instance.LogError(exc);
                         }
                     });
                 });
@@ -513,6 +516,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 _ = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
@@ -537,6 +541,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion
@@ -666,13 +671,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                           else
                           {
                               LogHelper.LogErrorThreadSave(logger, $"Loading stl result was null");
+                              EventManager.Instance.LogError(new Exception("Loading stl result was null"));
                           }
                       }
                   }
                   else if (result.IsFaulted && result.Exception != null)
                   {
                       LogHelper.LogErrorThreadSave(logger, $"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
-                      MessageBox.Show(result.Exception?.Message);
+                      EventManager.Instance.LogError(result.Exception);
+                      //MessageBox.Show(result.Exception?.Message);
                   }
 
               }, TaskScheduler.FromCurrentSynchronizationContext());
@@ -681,6 +688,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         void Loader_AssimpExceptionOccurred(object sender, Exception e)
         {
             LogHelper.LogErrorThreadSave(logger, e.Message, e);
+            EventManager.Instance.LogError(e);
         }
 
         void Clear3dViewer()
@@ -696,6 +704,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion

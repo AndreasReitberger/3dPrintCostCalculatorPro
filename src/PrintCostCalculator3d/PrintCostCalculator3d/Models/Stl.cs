@@ -119,6 +119,7 @@ namespace PrintCostCalculator3d.Models
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return mod;
             }
         }

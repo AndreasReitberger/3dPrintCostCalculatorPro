@@ -48,6 +48,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion

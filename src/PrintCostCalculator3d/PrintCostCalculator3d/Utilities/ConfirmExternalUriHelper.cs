@@ -36,6 +36,7 @@ namespace PrintCostCalculator3d.Utilities
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
             return false;
         }
@@ -77,6 +78,7 @@ namespace PrintCostCalculator3d.Utilities
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
             return false;
         }

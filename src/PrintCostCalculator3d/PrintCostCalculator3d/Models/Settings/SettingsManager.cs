@@ -45,6 +45,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }
@@ -57,6 +58,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }
@@ -116,6 +118,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 // Move corrupted settings file
                 Backup(Path.Combine(GetSettingsLocation(), "Corrupted", DateTime.Now.Ticks.ToString()));
                 Current = new SettingsInfo();
@@ -143,6 +146,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -165,6 +169,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -274,6 +279,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -306,6 +312,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.Message, exc.TargetSite));
+                EventManager.Instance.LogError(exc);
                 return false;
             }
         }
