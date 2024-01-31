@@ -76,6 +76,7 @@ namespace PrintCostCalculator3d.Models.GCode
                                         catch (Exception exc)
                                         {
                                             LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                                            EventManager.Instance.LogError(exc);
                                         }
                                     }
 
@@ -84,6 +85,7 @@ namespace PrintCostCalculator3d.Models.GCode
                             catch (Exception exc)
                             {
                                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                                EventManager.Instance.LogError(exc);
                             }
                         }));
                     }
@@ -96,6 +98,7 @@ namespace PrintCostCalculator3d.Models.GCode
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
 
         }

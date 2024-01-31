@@ -1,5 +1,9 @@
 ﻿using log4net;
+using Microsoft.AppCenter.Analytics;
+using Microsoft.AppCenter.Crashes;
+using Microsoft.AppCenter;
 using PrintCostCalculator3d.Enums;
+using PrintCostCalculator3d.Models.AppCenter;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
@@ -92,6 +96,7 @@ namespace PrintCostCalculator3d
                 {
                     SettingsManager.InitDefault();
                     ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+                    Models.EventLogger.EventManager.Instance.LogError(exc);
                     LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 }
 
@@ -147,13 +152,14 @@ namespace PrintCostCalculator3d
                         //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     }
                 }
-                catch (Exception ex)
+                catch (Exception exc)
                 {
                     //var tables = DatabaseHandler.Instance.GetTableMappings(database);
                     //var attributes = tables.FirstOrDefault(mapping => mapping.TableName == "calculationattributes");
                     //await DatabaseHandler.Instance.ClearTableAsync(attributes);
                     //await DatabaseHandler.Instance.TryDropTableAsync(attributes);
-                    LogHelper.LogErrorThreadSave(logger, $"Database failed to initialize: {dataPath}\nException: {ex.Message}");
+                    LogHelper.LogErrorThreadSave(logger, $"Database failed to initialize: {dataPath}\nException: {exc.Message}");
+                    Models.EventLogger.EventManager.Instance.LogError(exc);
                 }
                 // Load localization (requires settings to be loaded first)               
                 string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
@@ -240,6 +246,7 @@ namespace PrintCostCalculator3d
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                Models.EventLogger.EventManager.Instance.LogError(exc);
             }
         }
 
@@ -276,6 +283,11 @@ namespace PrintCostCalculator3d
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+#if AppCenter && WINDOWS10_0_17763_0_OR_GREATER
+            AppCenter.Start(
+                $"windowsdesktop={AppCenterKeyManager.WindowsKey()};"
+                , typeof(Analytics), typeof(Crashes));
+#endif
         }
 
         protected override void OnSessionEnding(SessionEndingCancelEventArgs e)

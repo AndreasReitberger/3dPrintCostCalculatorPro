@@ -187,6 +187,7 @@ namespace PrintCostCalculator3d.Models.Database
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion
@@ -228,6 +229,7 @@ namespace PrintCostCalculator3d.Models.Database
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }
@@ -253,6 +255,7 @@ namespace PrintCostCalculator3d.Models.Database
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }
@@ -273,6 +276,7 @@ namespace PrintCostCalculator3d.Models.Database
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }

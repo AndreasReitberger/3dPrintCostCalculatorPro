@@ -214,9 +214,8 @@ namespace PrintCostCalculator3d.Models
                 "error" => Strings.Error,
                 _ => log[1],
             };
-
 #if DEBUG
-            if(tempEvent.Category == Strings.Error)
+            if (tempEvent.Category == Strings.Error)
             {
 
             }

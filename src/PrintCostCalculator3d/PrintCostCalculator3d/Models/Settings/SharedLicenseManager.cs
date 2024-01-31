@@ -208,6 +208,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return string.Empty;
             }
         }
@@ -244,6 +245,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return false;
             }
         }
@@ -271,6 +273,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -346,6 +349,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -357,12 +361,13 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     Licenses.Remove(license);
                     SaveToDatabase();
-                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventLicenseRemovedFormated, license.ToString());
+                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventLicenseRemovedFormated, license?.ToString());
                 });
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -676,6 +681,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     ));
 #else
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
 #endif
                 return new(false, exc.Message);
             }
@@ -746,6 +752,8 @@ namespace PrintCostCalculator3d.Models.Settings
                     license.ID,
                     $"Exception while activating the license: {ex.Message}."
                     ));
+#else
+                EventManager.Instance.LogError(exc);
 #endif
                 return new(false, ex.Message);
             }
@@ -817,6 +825,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return new(false, exc.Message);
             }
 
@@ -1087,6 +1096,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     ));
 #else
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
 #endif
                 return null;
             }
@@ -1123,6 +1133,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return null;
             }
         }
@@ -1185,6 +1196,7 @@ namespace PrintCostCalculator3d.Models.Settings
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
                 return false;
             }
         }

@@ -86,6 +86,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             {
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -105,6 +106,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             {
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
 
@@ -149,6 +151,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             {
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion
