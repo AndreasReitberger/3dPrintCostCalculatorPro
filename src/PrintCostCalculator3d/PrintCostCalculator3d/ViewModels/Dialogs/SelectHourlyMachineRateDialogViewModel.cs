@@ -16,6 +16,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
+using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 //using DatabaseHandler = PrintCostCalculator3d.Models.Database.DatabaseHandler;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs

@@ -1,4 +1,4 @@
-﻿#if WINDOWS
+﻿#if WINDOWS && false
 using Microsoft.Extensions.Configuration;
 using System.Windows;
 #else
@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Utilities
         public static T ReadSection<T>(string sectionName)
         {
             // Seems only to work on Maui Windows (WINUI)
-#if WINDOWS
+#if WINDOWS && false
             // This only works on Windows, otherwise the secret.json file is not found
             IConfigurationBuilder builder = new ConfigurationBuilder()
                 .AddUserSecrets<App>()

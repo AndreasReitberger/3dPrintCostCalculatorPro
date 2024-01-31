@@ -17,6 +17,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
+using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d
 {
@@ -142,6 +143,7 @@ namespace PrintCostCalculator3d
 
                         }
                         LogHelper.LogInfoThreadSave(logger, $"Database successfully initialized: {database}");
+                        //EventManager.Instance.LogInfo(new AppInfoEvent() { Message = $"Database successfully initialized: {database}" });
                     }
                     // Presets
                     database = DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Presets);
@@ -149,6 +151,7 @@ namespace PrintCostCalculator3d
                     if (DatabasePresetsHandler.Instance.IsInitialized)
                     {
                         LogHelper.LogInfoThreadSave(logger, $"Presets database successfully initialized: {database}");
+                        //EventManager.Instance.LogInfo(new AppInfoEvent() { Message = $"Presets database successfully initialized: {database}" });
                         //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     }
                 }
@@ -285,7 +288,7 @@ namespace PrintCostCalculator3d
             base.OnStartup(e);
 #if AppCenter && WINDOWS10_0_17763_0_OR_GREATER
             AppCenter.Start(
-                $"windowsdesktop={AppCenterKeyManager.WindowsKey()};"
+                $"{AppCenterKeyManager.WindowsKey()};"
                 , typeof(Analytics), typeof(Crashes));
 #endif
         }

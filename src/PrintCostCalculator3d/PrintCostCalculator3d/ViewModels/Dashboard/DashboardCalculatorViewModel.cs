@@ -3192,7 +3192,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             Strings.EventExceptionOccurredFormated,
                             nameof(SaveAsCalculationProfileAction),
                             string.Format(Strings.EventEnteredValueWasInvalidFormated), name));
-                        EventManager.Instance.LogError(exc);
+                        EventManager.Instance.LogError(new Exception(string.Format(
+                            Strings.EventExceptionOccurredFormated,
+                            nameof(SaveAsCalculationProfileAction),
+                            string.Format(Strings.EventEnteredValueWasInvalidFormated), name)));
                         return;
                     }
                     newProfile = new()
