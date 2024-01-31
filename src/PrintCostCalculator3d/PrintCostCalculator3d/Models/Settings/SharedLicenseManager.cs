@@ -753,7 +753,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     $"Exception while activating the license: {ex.Message}."
                     ));
 #else
-                EventManager.Instance.LogError(exc);
+                EventManager.Instance.LogError(ex);
 #endif
                 return new(false, ex.Message);
             }

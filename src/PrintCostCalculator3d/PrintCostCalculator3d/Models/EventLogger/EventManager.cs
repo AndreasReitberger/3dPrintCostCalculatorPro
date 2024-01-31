@@ -40,10 +40,10 @@ namespace PrintCostCalculator3d.Models.EventLogger
         #region Properties
 
         [ObservableProperty]
-        bool allowCrashAnalyticsData = false;
+        bool allowCrashAnalyticsData = true;
 
         [ObservableProperty]
-        bool allowAnalyticsData = false;
+        bool allowAnalyticsData = true;
 
         [ObservableProperty]
         bool hasCriticalError = false;
@@ -149,7 +149,7 @@ namespace PrintCostCalculator3d.Models.EventLogger
 #if DEBUG
         public void LogInfo(AppInfoEvent info, bool forceReport = true)
 #else
-        public void LogInfo(AppInfoEvent info, bool forceReport = false, IDispatcher? dispatcher = null)
+        public void LogInfo(AppInfoEvent info, bool forceReport = false)
 #endif
         {
             try

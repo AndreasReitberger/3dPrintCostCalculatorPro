@@ -288,7 +288,7 @@ namespace PrintCostCalculator3d
             base.OnStartup(e);
 #if AppCenter && WINDOWS10_0_17763_0_OR_GREATER
             AppCenter.Start(
-                $"{AppCenterKeyManager.WindowsKey()};"
+                $"{AppCenterKeyManager.WindowsKey()}"
                 , typeof(Analytics), typeof(Crashes));
 #endif
         }
