@@ -32,9 +32,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Properties
 
-        [ObservableProperty]
-        ObservableCollection<File3d> files = new();
-
         #region WorkstepViews
 
         [ObservableProperty]

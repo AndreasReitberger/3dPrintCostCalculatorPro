@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -34,7 +35,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
-    public class DashboardCalculatorViewModel : ViewModelBase
+    public partial class DashboardCalculatorViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -47,2101 +48,1031 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region FileActions
 
-        List<string> fileActions = new()
-        {
+        [ObservableProperty]
+        List<string> fileActions =
+        [
             Strings.SelectFromList,
             Strings.ManualPrintJobInformation,
             Strings.BulkFileInput,
-        };
-        public List<string> FileActions
-        {
-            get => fileActions;
-            set
-            {
-                if (fileActions == value) return;
-                fileActions = value;
-                OnPropertyChanged();
-            }
-        }
+        ];
         #endregion
 
         #region ModulState
-        public DashboardTabContentType TabContentType { get; set; }
+        [ObservableProperty]
+        DashboardTabContentType tabContentType;
 
-        bool _showSelectedFiles = false;
-        public bool ShowSelectedFiles
+        [ObservableProperty]
+        bool showSelectedFiles = false;
+
+        [ObservableProperty]
+        bool isShowingCalculationResult = false;
+
+        [ObservableProperty]
+        bool newCalculationWhenCalculate = false;
+        partial void OnNewCalculationWhenCalculateChanged(bool value)
         {
-            get => _showSelectedFiles;
-            set
+            if (!IsLoading)
             {
-                if (_showSelectedFiles == value) return;
-                _showSelectedFiles = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_NewCalculationWhenCalculate, value);
             }
         }
 
-        bool _isShowingCalculationResult = false;
-        public bool IsShowingCalculationResult
+        [ObservableProperty]
+        bool showOctoPrintFunctions = true;
+        partial void OnShowOctoPrintFunctionsChanged(bool value)
         {
-            get => _isShowingCalculationResult;
-            set
+            if (!IsLoading)
             {
-                if (_isShowingCalculationResult == value) return;
-                _isShowingCalculationResult = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _newCalculationWhenCalculate = false;
-        public bool NewCalculationWhenCalculate
-        {
-            get => _newCalculationWhenCalculate;
-            set
-            {
-                if (_newCalculationWhenCalculate == value) return;
-                _newCalculationWhenCalculate = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_NewCalculationWhenCalculate, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        bool _showOctoPrintFunctions = true;
-        public bool ShowOctoPrintFunctions
-        {
-            get => _showOctoPrintFunctions;
-            set
-            {
-                if (_showOctoPrintFunctions == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
-                }
-                _showOctoPrintFunctions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
             }
         }
         #endregion
 
         #region Expander
-        bool _expandGcodeMultiParserView;
-        public bool ExpandGcodeMultiParserView
-        {
-            get => _expandGcodeMultiParserView;
-            set
-            {
-                if (value == _expandGcodeMultiParserView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeMultiParse_ExpandView, value);
-                }
-                _expandGcodeMultiParserView = value;
-                if (_canGcodeMultiParseWidthChange)
-                {
-                    ResizeGcodeMultiParse(false);
-                }
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandGcodeMultiParserView;
+        partial void OnExpandGcodeMultiParserViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeMultiParse_ExpandView, value);
+            }
+            if (_canGcodeMultiParseWidthChange)
+            {
+                ResizeGcodeMultiParse(false);
             }
         }
 
         bool _canGcodeMultiParseWidthChange = true;
         double _tempGcodeMultiParseWidth;
 
-        GridLength _gcodeMultiParserWidth;
-        public GridLength GcodeMultiParserWidth
+        [ObservableProperty]
+        GridLength gcodeMultiParserWidth;
+        partial void OnGcodeMultiParserWidthChanged(GridLength value)
         {
-            get => _gcodeMultiParserWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
             {
-                if (value == _gcodeMultiParserWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
-                {
-                    // Do not save the size when collapsed
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeMultiParse_ProfileWidth, value.Value);
-                }
-                _gcodeMultiParserWidth = value;
-                if (_canGcodeMultiParseWidthChange)
-                    ResizeGcodeMultiParse(true);
-
-                OnPropertyChanged();
+                // Do not save the size when collapsed
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeMultiParse_ProfileWidth, value.Value);
             }
+            if (_canGcodeMultiParseWidthChange)
+                ResizeGcodeMultiParse(true);
         }
+
         #endregion
 
         #region Defaults
-        ObservableCollection<Printer3d> _defaultPrinters = new();
-        public ObservableCollection<Printer3d> DefaultPrinters
+        [ObservableProperty]
+        new ObservableCollection<Printer3d> defaultPrinters = [];
+        partial void OnDefaultPrintersChanged(ObservableCollection<Printer3d> value)
         {
-            get => _defaultPrinters;
-            set
-            {
-                if (_defaultPrinters == value) return;
-                _defaultPrinters = value;
-
-                SelectedPrintersView = new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
-                                .Where(printerview => DefaultPrinters.Contains(printerview.Printer))
-                                ?.ToList());
-                OnPropertyChanged();
-            }
+            SelectedPrintersView = new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
+                            .Where(printerview => value.Contains(printerview.Printer))
+                            ?.ToList());
         }
 
-        ObservableCollection<Material3d> _defaultMaterials = new();
-        public ObservableCollection<Material3d> DefaultMaterials
+        [ObservableProperty]
+        new ObservableCollection<Material3d> defaultMaterials = [];
+        partial void OnDefaultMaterialsChanged(ObservableCollection<Material3d> value)
         {
-            get => _defaultMaterials;
-            set
-            {
-                if (_defaultMaterials == value) return;
-                _defaultMaterials = value;
-
-                SelectedMaterialsView = new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
-                                .Where(materialview => DefaultMaterials.Contains(materialview.Material))
-                                ?.ToList());
-                OnPropertyChanged();
-            }
+            SelectedMaterialsView = new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
+                            .Where(materialview => value.Contains(materialview.Material))
+                            ?.ToList());
         }
 
-        ObservableCollection<Workstep> _defaultWorksteps = new();
-        public ObservableCollection<Workstep> DefaultWorksteps
+        [ObservableProperty]
+        ObservableCollection<Workstep> defaultWorksteps = [];
+        partial void OnDefaultWorkstepsChanged(ObservableCollection<Workstep> value)
         {
-            get => _defaultWorksteps;
-            set
-            {
-                if (_defaultWorksteps == value) return;
-                _defaultWorksteps = value;
-
-                SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
-                                .Where(workstepview => DefaultWorksteps.Contains(workstepview.Workstep))
-                                ?.ToList());
-                OnPropertyChanged();
-            }
+            SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
+                            .Where(workstepview => value.Contains(workstepview.Workstep))
+                            ?.ToList());
         }
+
         #endregion
 
         #region Calculation
-        Calculation3d _calculation;
-        public Calculation3d Calculation
-        {
-            get => _calculation;
-            set
-            {
-                if (_calculation == value) return;
-                _calculation = value;
-                if (_calculation != SharedCalculatorInstance.Calculation)
-                    SharedCalculatorInstance.Calculation = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanBeSaved))]
+        Calculation3d calculation;
+        partial void OnCalculationChanged(Calculation3d value) => SharedCalculatorInstance.Calculation = value;
 
-        public bool CanBeSaved
-        {
-            get => Calculation != null;
-        }
+        public bool CanBeSaved => Calculation is not null;
 
-        int _selectedMainTab = 0;
-        public int SelectedMainTab
-        {
-            get => _selectedMainTab;
-            set
-            {
-                if (_selectedMainTab == value)
-                    return;
-                _selectedMainTab = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int selectedMainTab = 0;
 
-        bool _isWorking = false;
-        public bool IsWorking
-        {
-            get => _isWorking;
-            set
-            {
-                if (_isWorking == value)
-                    return;
-                _isWorking = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isWorking = false;
 
-        bool _isSendingGcode = false;
-        public bool IsSendingGcode
-        {
-            get => _isSendingGcode;
-            set
-            {
-                if (_isSendingGcode == value)
-                    return;
-                _isSendingGcode = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isSendingGcode = false;
 
-        bool _allCalcsSelected = false;
-        public bool AllCalcsSelected
-        {
-            get => _allCalcsSelected;
-            set
-            {
-                if (_allCalcsSelected == value)
-                    return;
-                _allCalcsSelected = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool allCalcsSelected = false;
+
         #endregion
 
         #region Profiles
 
-        Calculation3dProfile _calculationProfile;
-        public Calculation3dProfile CalculationProfile
-        {
-            get => _calculationProfile;
-            set
-            {
-                if (_calculationProfile == value) return;
-                _calculationProfile = value;
-                OnPropertyChanged();
-            }
-        }
-        /*
-        ObservableCollection<Calculation3dProfile> _calculationProfiles = new();
-        public new ObservableCollection<Calculation3dProfile> CalculationProfiles
-        {
-            get => _calculationProfiles;
-            set
-            {
-                if (_calculationProfiles == value)
-                    return;
-                _calculationProfiles = value;
-                //Task.Run(async () => await SaveCalculationProfilesAction());
-                OnPropertyChanged();
-            }
-        }
-        */
+        [ObservableProperty]
+        Calculation3dProfile calculationProfile;
+
         #endregion
 
         #region Customers
-        Customer3d _selectedCustomer;
-        public Customer3d SelectedCustomer
-        {
-            get => _selectedCustomer;
-            set
-            {
-                if (_selectedCustomer == value)
-                    return;
-                _selectedCustomer = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<Customer3d> _customers = new();
-        public ObservableCollection<Customer3d> Customers
-        {
-            get => _customers;
-            set
-            {
-                if (_customers == value)
-                    return;
-                _customers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Customer3d selectedCustomer;
+
         #endregion
 
         #region CalculationViews
-        public ICollectionView CalculationViews
-        {
-            get => _CalculationViews;
-            set
-            {
-                if (_CalculationViews != value)
-                {
-                    _CalculationViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _CalculationViews;
 
-        CalculationViewInfo _selectedCalculationView;
-        public CalculationViewInfo SelectedCalculationView
-        {
-            get => _selectedCalculationView;
-            set
-            {
-                if (_selectedCalculationView != value)
-                {
-                    _selectedCalculationView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView calculationViews;
 
-        IList _selectedCalculationsView = new ArrayList();
-        public IList SelectedCalculationsView
-        {
-            get => _selectedCalculationsView;
-            set
-            {
-                if (Equals(value, _selectedCalculationsView))
-                    return;
+        [ObservableProperty]
+        CalculationViewInfo selectedCalculationView;
 
-                _selectedCalculationsView = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedCalculationsView = new ArrayList();
+
         #endregion
 
         #region PrinterViews
-        public ICollectionView PrinterViews
-        {
-            get => _PrinterViews;
-            set
-            {
-                if (_PrinterViews != value)
-                {
-                    _PrinterViews = value;
-                    OnPropertyChanged(nameof(PrinterViews));
-                }
-            }
-        }
-        ICollectionView _PrinterViews;
 
-        PrinterViewInfo _selectedPrinterView;
-        public PrinterViewInfo SelectedPrinterView
-        {
-            get => _selectedPrinterView;
-            set
-            {
-                if (_selectedPrinterView != value)
-                {
-                    _selectedPrinterView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView printerViews;
 
-        IList _selectedPrintersView = new ArrayList();
-        public IList SelectedPrintersView
-        {
-            get => _selectedPrintersView;
-            set
-            {
-                if (Equals(value, _selectedPrintersView))
-                    return;
+        [ObservableProperty]
+        PrinterViewInfo selectedPrinterView;
 
-                _selectedPrintersView = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedPrintersView = new ArrayList();
         #endregion
 
         #region MaterialViews
-        public ICollectionView MaterialViews
-        {
-            get => _MaterialViews;
-            set
-            {
-                if (_MaterialViews == value) return;
-                _MaterialViews = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ICollectionView materialViews;
 
-            }
-        }
-        ICollectionView _MaterialViews;
+        [ObservableProperty]
+        MaterialViewInfo selectedMaterialView;
 
-        MaterialViewInfo _selectedMaterialView;
-        public MaterialViewInfo SelectedMaterialView
-        {
-            get => _selectedMaterialView;
-            set
-            {
-                if (_selectedMaterialView == value) return;
-                _selectedMaterialView = value;
-                OnPropertyChanged(nameof(SelectedMaterialView));
-
-            }
-        }
-
-        IList _selectedMaterialsView = new ArrayList();
-        public IList SelectedMaterialsView
-        {
-            get => _selectedMaterialsView;
-            set
-            {
-                if (Equals(_selectedMaterialsView, value)) return;
-                _selectedMaterialsView = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        IList selectedMaterialsView = new ArrayList();
 
         #endregion
 
         #region WorkstepViews
-        public ICollectionView WorkstepViews
-        {
-            get => _WorkstepViews;
-            set
-            {
-                if (_WorkstepViews == value) return;
-                _WorkstepViews = value;
-                OnPropertyChanged();
 
-            }
-        }
-        ICollectionView _WorkstepViews;
+        [ObservableProperty]
+        ICollectionView workstepViews;
 
-        WorkstepViewInfo _selectedWorkstepView;
-        public WorkstepViewInfo SelectedWorkstepView
-        {
-            get => _selectedWorkstepView;
-            set
-            {
-                if (_selectedWorkstepView == value) return;
-                _selectedWorkstepView = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        WorkstepViewInfo selectedWorkstepView;
 
-            }
-        }
+        [ObservableProperty]
+        IList selectedWorkstepsView = new ArrayList();
 
-        IList _selectedWorkstepsView = new ArrayList();
-        public IList SelectedWorkstepsView
-        {
-            get => _selectedWorkstepsView;
-            set
-            {
-                if (Equals(_selectedWorkstepsView, value)) return;
-                _selectedWorkstepsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Calculation
-        ObservableCollection<Calculation3d> _calculations = new();
-        public ObservableCollection<Calculation3d> Calculations
-        {
-            get => _calculations;
-            set
-            {
-                if (_calculations == value) return;
-                _calculations = value;
-                SharedCalculatorInstance.Calculations = _calculations;
-                OnPropertyChanged();
 
-            }
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(TotalPrice))]
+        [NotifyPropertyChangedFor(nameof(TotalPrintTime))]
+        new ObservableCollection<Calculation3d> calculations = [];
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.Calculations = value;
 
-        }
+        public double TotalPrice => Calculations?.Sum(calc => calc.TotalCosts) ?? 0;
 
-        public double TotalPrice
+        public double TotalPrintTime => Calculations?.Sum(calc => calc.TotalPrintTime) ?? 0;
+
+        [ObservableProperty]
+        string name;
+
+        [ObservableProperty]
+        Material3d material;
+
+        [ObservableProperty]
+        double margin = 30;
+        partial void OnMarginChanged(double value)
         {
-            get
+            if (!IsLoading)
             {
-                return Calculations.Sum(calc => calc.TotalCosts);
-            }
-        }
-        public double TotalPrintTime
-        {
-            get
-            {
-                return Calculations.Sum(calc => calc.TotalPrintTime);
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Margin, value);
             }
         }
 
-        ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials
+        [ObservableProperty]
+        public bool applyEnhancedMarginSettings = false;
+        partial void OnApplyEnhancedMarginSettingsChanged(bool value)
         {
-            get => _materials;
-            set
+            if (!IsLoading)
             {
-                if (_materials == value) return;
-                _materials = value;
-                OnPropertyChanged();
-
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings, value);
             }
         }
 
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
+        [ObservableProperty]
+        public bool excludeWorkstepsFromMarginCalculation = false;
+        partial void OnExcludeWorkstepsFromMarginCalculationChanged(bool value)
         {
-            get => _printers;
-            set
+            if (!IsLoading)
             {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation, value);
             }
         }
 
-        ObservableCollection<Workstep> _worksteps = new();
-        public ObservableCollection<Workstep> Worksteps
+        [ObservableProperty]
+        public bool excludeHandlingFeeFromMarginCalculation = true;
+        partial void OnExcludeHandlingFeeFromMarginCalculationChanged(bool value)
         {
-            get => _worksteps;
-            set
+            if (!IsLoading)
             {
-                if (_worksteps == value) return;
-                _worksteps = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, value);
             }
         }
 
-        string _name;
-        public string Name
+        [ObservableProperty]
+        public bool excludePrinterCostsFromMarginCalculation = false;
+        partial void OnExcludePrinterCostsFromMarginCalculationChanged(bool value)
         {
-            get => _name;
-            set
+            if (!IsLoading)
             {
-                if (_name != value)
-                {
-                    _name = value;
-                    OnPropertyChanged();
-                }
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation, value);
             }
         }
 
-        Material3d _material;
-        public Material3d Material
+        [ObservableProperty]
+        public bool excludeMaterialCostsFromMarginCalculation = false;
+        partial void OnExcludeMaterialCostsFromMarginCalculationChanged(bool value)
         {
-            get => _material;
-            set
+            if (!IsLoading)
             {
-                if (_material == value) return;
-                _material = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation, value);
             }
         }
 
-        double _margin = 30;
-        public double Margin
+        [ObservableProperty]
+        public bool applyHandlingFeePerFile = false;
+        partial void OnApplyHandlingFeePerFileChanged(bool value)
         {
-            get => _margin;
-            set
+            if (!IsLoading)
             {
-                if (_margin == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Margin, value);
-                }
-                _margin = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, value);
             }
         }
 
-        public bool _applyEnhancedMarginSettings = false;
-        public bool ApplyEnhancedMarginSettings
+        [ObservableProperty]
+        double failRate = 5;
+        partial void OnFailRateChanged(double value)
         {
-            get => _applyEnhancedMarginSettings;
-            set
+            if (!IsLoading)
             {
-                if (_applyEnhancedMarginSettings == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings, value);
-                }
-                _applyEnhancedMarginSettings = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_FailRate, value);
             }
         }
 
-        public bool _excludeWorkstepsFromMarginCalculation = false;
-        public bool ExcludeWorkstepsFromMarginCalculation
-        {
-            get => _excludeWorkstepsFromMarginCalculation;
-            set
-            {
-                if (_excludeWorkstepsFromMarginCalculation == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation, value);
-                }
-                _excludeWorkstepsFromMarginCalculation = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int pieces = 1;
 
-        public bool _excludeHandlingFeeFromMarginCalculation = true;
-        public bool ExcludeHandlingFeeFromMarginCalculation
-        {
-            get => _excludeHandlingFeeFromMarginCalculation;
-            set
-            {
-                if (_excludeHandlingFeeFromMarginCalculation == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, value);
-                }
-                _excludeHandlingFeeFromMarginCalculation = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double duration = 0;
 
-        public bool _excludePrinterCostsFromMarginCalculation = false;
-        public bool ExcludePrinterCostsFromMarginCalculation
-        {
-            get => _excludePrinterCostsFromMarginCalculation;
-            set
-            {
-                if (_excludePrinterCostsFromMarginCalculation == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation, value);
-                }
-                _excludePrinterCostsFromMarginCalculation = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double consumedMaterial = 0;
 
-        public bool _excludeMaterialCostsFromMarginCalculation = false;
-        public bool ExcludeMaterialCostsFromMarginCalculation
-        {
-            get => _excludeMaterialCostsFromMarginCalculation;
-            set
-            {
-                if (_excludeMaterialCostsFromMarginCalculation == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation, value);
-                }
-                _excludeMaterialCostsFromMarginCalculation = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public bool _applyHandlingFeePerFile = false;
-        public bool ApplyHandlingFeePerFile
-        {
-            get => _applyHandlingFeePerFile;
-            set
-            {
-                if (_applyHandlingFeePerFile == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, value);
-                }
-                _applyHandlingFeePerFile = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _failRate = 5;
-        public double FailRate
-        {
-            get => _failRate;
-            set
-            {
-                if (_failRate == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_FailRate, value);
-                }
-                _failRate = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _pieces = 1;
-        public int Pieces
-        {
-            get => _pieces;
-            set
-            {
-                if (_pieces != value)
-                {
-                    _pieces = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        double _duration = 0;
-        public double Duration
-        {
-            get => _duration;
-            set
-            {
-                if (_duration != value)
-                {
-                    _duration = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        double _consumedMaterial = 0;
-        public double ConsumedMaterial
-        {
-            get => _consumedMaterial;
-            set
-            {
-                if (_consumedMaterial != value)
-                {
-                    _consumedMaterial = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        double _volume = 0;
-        public double Volume
-        {
-            get => _volume;
-            set
-            {
-                if (_volume != value)
-                {
-                    _volume = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        double volume = 0;
 
         #endregion
 
         #region Procedure additions
 
         #region Filament
-        bool _applyNozzleWearCosts = false;
-        public bool ApplyNozzleWearCosts
+
+        [ObservableProperty]
+        bool applyNozzleWearCosts = false;
+        partial void OnApplyNozzleWearCostsChanged(bool value)
         {
-            get => _applyNozzleWearCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyNozzleWearCosts == value) return;
-                _applyNozzleWearCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts, value);
             }
         }
 
-        double _nozzleReplacementCosts = 0;
-        public double NozzleReplacementCosts
+        [ObservableProperty]
+        double nozzleReplacementCosts = 0;
+        partial void OnNozzleReplacementCostsChanged(double value)
         {
-            get => _nozzleReplacementCosts;
-            set
+            if (!IsLoading)
             {
-                if (_nozzleReplacementCosts == value) return;
-                _nozzleReplacementCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts, value);
-                }
-                NozzleWearCostsPerPrintJob = NozzleReplacementCosts > 0 ? NozzleReplacementCosts * (NozzleWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts, value);
+            }
+            NozzleWearCostsPerPrintJob = NozzleReplacementCosts > 0 ? NozzleReplacementCosts * (NozzleWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double nozzleWearFactorPerPrintJob = 0;
+        partial void OnNozzleWearFactorPerPrintJobChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_NozzleWearFactorPerPrintJob, value);
+            }
+            NozzleWearCostsPerPrintJob = NozzleReplacementCosts > 0 ? NozzleReplacementCosts * (NozzleWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double nozzleWearCostsPerPrintJob = 0;
+
+        [ObservableProperty]
+        bool applyPrintSheetWearCosts = false;
+        partial void OnApplyPrintSheetWearCostsChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyPrintSheetWearCosts, value);
             }
         }
 
-        double _nozzleWearFactorPerPrintJob = 0;
-        public double NozzleWearFactorPerPrintJob
+        [ObservableProperty]
+        double printSheetReplacementCosts = 0;
+        partial void OnPrintSheetReplacementCostsChanged(double value)
         {
-            get => _nozzleWearFactorPerPrintJob;
-            set
+            if (!IsLoading)
             {
-                if (_nozzleWearFactorPerPrintJob == value) return;
-                _nozzleWearFactorPerPrintJob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_NozzleWearFactorPerPrintJob, value);
-                }
-                NozzleWearCostsPerPrintJob = NozzleReplacementCosts > 0 ? NozzleReplacementCosts * (NozzleWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_PrintSheetReplacementCosts, value);
+            }
+            PrintSheetWearCostsPerPrintJob = PrintSheetReplacementCosts > 0 ? PrintSheetReplacementCosts * (PrintSheetWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double printSheetWearFactorPerPrintJob = 0;
+        partial void OnPrintSheetWearFactorPerPrintJobChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_PrintSheetWearFactorPerPrintJob, value);
+            }
+            PrintSheetWearCostsPerPrintJob = PrintSheetReplacementCosts > 0 ? PrintSheetReplacementCosts * (PrintSheetWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double printSheetWearCostsPerPrintJob = 0;
+
+        [ObservableProperty]
+        bool applyMultiMaterialCosts = false;
+        partial void OnApplyMultiMaterialCostsChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyMultiMaterialCosts, value);
             }
         }
 
-        double _nozzleWearCostsPerPrintJob = 0;
-        public double NozzleWearCostsPerPrintJob
+        [ObservableProperty]
+        double multiMaterialChangeCosts = 0;
+        partial void OnMultiMaterialChangeCostsChanged(double value)
         {
-            get => _nozzleWearCostsPerPrintJob;
-            set
+            if (!IsLoading)
             {
-                if (_nozzleWearCostsPerPrintJob == value) return;
-                _nozzleWearCostsPerPrintJob = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, value);
             }
         }
 
-        bool _applyPrintSheetWearCosts = false;
-        public bool ApplyPrintSheetWearCosts
+        [ObservableProperty]
+        double multiMaterialChangesPerPrint = 0;
+        partial void OnMultiMaterialChangesPerPrintChanged(double value)
         {
-            get => _applyPrintSheetWearCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyPrintSheetWearCosts == value) return;
-                _applyPrintSheetWearCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyPrintSheetWearCosts, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, value);
             }
         }
 
-        double _printSheetReplacementCosts = 0;
-        public double PrintSheetReplacementCosts
+        [ObservableProperty]
+        bool multiMaterialAllSelectetMaterialsAreUsed = false;
+        partial void OnMultiMaterialAllSelectetMaterialsAreUsedChanged(bool value)
         {
-            get => _printSheetReplacementCosts;
-            set
+            if (!IsLoading)
             {
-                if (_printSheetReplacementCosts == value) return;
-                _printSheetReplacementCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_PrintSheetReplacementCosts, value);
-                }
-                PrintSheetWearCostsPerPrintJob = PrintSheetReplacementCosts > 0 ? PrintSheetReplacementCosts * (PrintSheetWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
-            }
-        }
-
-        double _printSheetWearFactorPerPrintJob = 0;
-        public double PrintSheetWearFactorPerPrintJob
-        {
-            get => _printSheetWearFactorPerPrintJob;
-            set
-            {
-                if (_printSheetWearFactorPerPrintJob == value) return;
-                _printSheetWearFactorPerPrintJob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_PrintSheetWearFactorPerPrintJob, value);
-                }
-                PrintSheetWearCostsPerPrintJob = PrintSheetReplacementCosts > 0 ? PrintSheetReplacementCosts * (PrintSheetWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
-            }
-        }
-
-        double _printSheetWearCostsPerPrintJob = 0;
-        public double PrintSheetWearCostsPerPrintJob
-        {
-            get => _printSheetWearCostsPerPrintJob;
-            set
-            {
-                if (_printSheetWearCostsPerPrintJob == value) return;
-                _printSheetWearCostsPerPrintJob = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _applyMultiMaterialCosts = false;
-        public bool ApplyMultiMaterialCosts
-        {
-            get => _applyMultiMaterialCosts;
-            set
-            {
-                if (_applyMultiMaterialCosts == value) return;
-                _applyMultiMaterialCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyMultiMaterialCosts, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _multiMaterialChangeCosts = 0;
-        public double MultiMaterialChangeCosts
-        {
-            get => _multiMaterialChangeCosts;
-            set
-            {
-                if (_multiMaterialChangeCosts == value) return;
-                _multiMaterialChangeCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _multiMaterialChangesPerPrint = 0;
-        public double MultiMaterialChangesPerPrint
-        {
-            get => _multiMaterialChangesPerPrint;
-            set
-            {
-                if (_multiMaterialChangesPerPrint == value) return;
-                _multiMaterialChangesPerPrint = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        bool _multiMaterialAllSelectetMaterialsAreUsed = false;
-        public bool MultiMaterialAllSelectetMaterialsAreUsed
-        {
-            get => _multiMaterialAllSelectetMaterialsAreUsed;
-            set
-            {
-                if (_multiMaterialAllSelectetMaterialsAreUsed == value) return;
-                _multiMaterialAllSelectetMaterialsAreUsed = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, value);
             }
         }
         #endregion
 
         #region Resin
 
-        bool _applyResinGlovesCosts = false;
-        public bool ApplyResinGlovesCosts
+        [ObservableProperty]
+        bool applyResinGlovesCosts = false;
+        partial void OnApplyResinGlovesCostsChanged(bool value)
         {
-            get => _applyResinGlovesCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyResinGlovesCosts == value) return;
-                _applyResinGlovesCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyGlovesCosts, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyGlovesCosts, value);
             }
         }
 
-        double _glovesPerPrintjob = 2;
-        public double GlovesPerPrintJob
+        [ObservableProperty]
+        double glovesPerPrintJob = 2;
+        partial void OnGlovesPerPrintJobChanged(double value)
         {
-            get => _glovesPerPrintjob;
-            set
+            if (!IsLoading)
             {
-                if (_glovesPerPrintjob == value) return;
-                _glovesPerPrintjob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesPerPrintJob, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesPerPrintJob, value);
             }
         }
 
-        double _glovesInPackage = 100d;
-        public double GlovesInPackage
+        [ObservableProperty]
+        double glovesInPackage = 100d;
+        partial void OnGlovesInPackageChanged(double value)
         {
-            get => _glovesInPackage;
-            set
+            if (!IsLoading)
             {
-                if (_glovesInPackage == value) return;
-                _glovesInPackage = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesInPackage, value);
-                }
-                CostPerGlove = GlovesPackagePrice > 0 ? GlovesPackagePrice / GlovesInPackage : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesInPackage, value);
+            }
+            CostPerGlove = GlovesPackagePrice > 0 ? GlovesPackagePrice / GlovesInPackage : 0;
+        }
+
+        [ObservableProperty]
+        double glovesPackagePrice = 0;
+        partial void OnGlovesPackagePriceChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesPackagePrice, value);
+            }
+            CostPerGlove = GlovesPackagePrice > 0 ? GlovesPackagePrice / GlovesInPackage : 0;
+        }
+
+        [ObservableProperty]
+        double costPerGlove = 0;
+
+        [ObservableProperty]
+        bool applyResinFilterCosts = false;
+        partial void OnApplyResinFilterCostsChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyFilterCosts, value);
             }
         }
 
-        double _glovesPackagePrice = 0;
-        public double GlovesPackagePrice
+        [ObservableProperty]
+        double filtersPerPrintJob = 0.25f;
+        partial void OnFiltersPerPrintJobChanged(double value)
         {
-            get => _glovesPackagePrice;
-            set
+            if (!IsLoading)
             {
-                if (_glovesPackagePrice == value) return;
-                _glovesPackagePrice = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_GlovesPackagePrice, value);
-                }
-                CostPerGlove = GlovesPackagePrice > 0 ? GlovesPackagePrice / GlovesInPackage : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersPerPrintJob, value);
             }
         }
 
-        double _costPerGlove = 0;
-        public double CostPerGlove
+        [ObservableProperty]
+        double filtersInPackage = 150d;
+        partial void OnFiltersInPackageChanged(double value)
         {
-            get => _costPerGlove;
-            set
+            if (!IsLoading)
             {
-                if (_costPerGlove == value) return;
-                _costPerGlove = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersInPackage, value);
+            }
+            CostPerFilter = GlovesPackagePrice > 0 ? FiltersPackagePrice / FiltersInPackage : 0;
+        }
+
+        [ObservableProperty]
+        double filtersPackagePrice = 0;
+        partial void OnFiltersPackagePriceChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersPackagePrice, value);
+            }
+            CostPerFilter = FiltersPackagePrice > 0 ? FiltersPackagePrice / FiltersInPackage : 0;
+        }
+
+        [ObservableProperty]
+        double costPerFilter = 0;
+
+        [ObservableProperty]
+        bool applyResinWashingCosts = false;
+        partial void OnApplyResinWashingCostsChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyWashingCosts, value);
             }
         }
 
-        bool _applyResinFilterCosts = false;
-        public bool ApplyResinFilterCosts
+        [ObservableProperty]
+        double isopropanolContainerContent = 5;
+        partial void OnIsopropanolContainerContentChanged(double value)
         {
-            get => _applyResinFilterCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyResinFilterCosts == value) return;
-                _applyResinFilterCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyFilterCosts, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerContent, value);
+            }
+            CostPerLiterIsopropanol = IsopropanolContainerContent > 0 ? IsopropanolContainerPrice / IsopropanolContainerContent : 0;
+        }
+
+        [ObservableProperty]
+        double isopropanolContainerPrice = 35;
+        partial void OnIsopropanolContainerPriceChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerPrice, value);
+            }
+            CostPerLiterIsopropanol = IsopropanolContainerContent > 0 ? IsopropanolContainerPrice / IsopropanolContainerContent : 0;
+        }
+
+        [ObservableProperty]
+        double costPerLiterIsopropanol = 0;
+
+        [ObservableProperty]
+        double isopropanolPerPrintJob = 0.25f;
+        partial void OnIsopropanolPerPrintJobChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolPerPrintJob, value);
             }
         }
 
-        double _filtersPerPrintjob = 0.25f;
-        public double FiltersPerPrintJob
+        [ObservableProperty]
+        bool applyResinCuringCosts = false;
+        partial void OnApplyResinCuringCostsChanged(bool value)
         {
-            get => _filtersPerPrintjob;
-            set
+            if (!IsLoading)
             {
-                if (_filtersPerPrintjob == value) return;
-                _filtersPerPrintjob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersPerPrintJob, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyCuringCosts, value);
             }
         }
 
-        double _filtersInPackage = 150d;
-        public double FiltersInPackage
+        [ObservableProperty]
+        double curingCostsPerHour = 1;
+        partial void OnCuringCostsPerHourChanged(double value)
         {
-            get => _filtersInPackage;
-            set
+            if (!IsLoading)
             {
-                if (_filtersInPackage == value) return;
-                _filtersInPackage = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersInPackage, value);
-                }
-                CostPerFilter = GlovesPackagePrice > 0 ? FiltersPackagePrice / FiltersInPackage : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, value);
             }
         }
 
-        double _filtersPackagePrice = 0;
-        public double FiltersPackagePrice
+        [ObservableProperty]
+        double curingDurationInMintues = 5;
+        partial void OnCuringDurationInMintuesChanged(double value)
         {
-            get => _filtersPackagePrice;
-            set
+            if (!IsLoading)
             {
-                if (_filtersPackagePrice == value) return;
-                _filtersPackagePrice = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_FiltersPackagePrice, value);
-                }
-                CostPerFilter = FiltersPackagePrice > 0 ? FiltersPackagePrice / FiltersInPackage : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, value);
             }
         }
 
-        double _costPerFilter = 0;
-        public double CostPerFilter
+        [ObservableProperty]
+        double costsForCuring = 0;
+
+        [ObservableProperty]
+        bool applyResinTankWearCosts = false;
+        partial void OnApplyResinTankWearCostsChanged(bool value)
         {
-            get => _costPerFilter;
-            set
+            if (!IsLoading)
             {
-                if (_costPerFilter == value) return;
-                _costPerFilter = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts, value);
             }
         }
 
-        bool _applyResinWashingCosts = false;
-        public bool ApplyResinWashingCosts
+        [ObservableProperty]
+        double resinTankReplacementCosts = 0;
+        partial void OnResinTankReplacementCostsChanged(double value)
         {
-            get => _applyResinWashingCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyResinWashingCosts == value) return;
-                _applyResinWashingCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyWashingCosts, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, value);
             }
+            ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
         }
 
-        double _isopropanolContainerContent = 5;
-        public double IsopropanolContainerContent
+        [ObservableProperty]
+        double resinTankWearFactorPerPrintJob = 0;
+        partial void OnResinTankWearFactorPerPrintJobChanged(double value)
         {
-            get => _isopropanolContainerContent;
-            set
+            if (!IsLoading)
             {
-                if (_isopropanolContainerContent == value) return;
-                _isopropanolContainerContent = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerContent, value);
-                }
-                CostPerLiterIsopropanol = IsopropanolContainerContent > 0 ? IsopropanolContainerPrice / IsopropanolContainerContent : 0;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, value);
             }
+            ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
         }
 
-        double _isopropanolContainerPrice = 35;
-        public double IsopropanolContainerPrice
-        {
-            get => _isopropanolContainerPrice;
-            set
-            {
-                if (_isopropanolContainerPrice == value) return;
-                _isopropanolContainerPrice = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerPrice, value);
-                }
-                CostPerLiterIsopropanol = IsopropanolContainerContent > 0 ? IsopropanolContainerPrice / IsopropanolContainerContent : 0;
-                OnPropertyChanged();
-            }
-        }
-
-        double _costPerLiterIsopropanol = 0;
-        public double CostPerLiterIsopropanol
-        {
-            get => _costPerLiterIsopropanol;
-            set
-            {
-                if (_costPerLiterIsopropanol == value) return;
-                _costPerLiterIsopropanol = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _isopropanolPerPrintJob = 0.25f;
-        public double IsopropanolPerPrintJob
-        {
-            get => _isopropanolPerPrintJob;
-            set
-            {
-                if (_isopropanolPerPrintJob == value) return;
-                _isopropanolPerPrintJob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_IsopropanolPerPrintJob, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        bool _applyResinCuringCosts = false;
-        public bool ApplyResinCuringCosts
-        {
-            get => _applyResinCuringCosts;
-            set
-            {
-                if (_applyResinCuringCosts == value) return;
-                _applyResinCuringCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyCuringCosts, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _curingCostsPerHour = 1;
-        public double CuringCostsPerHour
-        {
-            get => _curingCostsPerHour;
-            set
-            {
-                if (_curingCostsPerHour == value) return;
-                _curingCostsPerHour = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _curingDurationInMintues = 5;
-        public double CuringDurationInMintues
-        {
-            get => _curingDurationInMintues;
-            set
-            {
-                if (_curingDurationInMintues == value) return;
-                _curingDurationInMintues = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _costsForCuring = 0;
-        public double CostsForCuring
-        {
-            get => _costsForCuring;
-            set
-            {
-                if (_costsForCuring == value) return;
-                _costsForCuring = value;
-                OnPropertyChanged();
-            }
-        }
-        bool _applyResinTankWearCosts = false;
-        public bool ApplyResinTankWearCosts
-        {
-            get => _applyResinTankWearCosts;
-            set
-            {
-                if (_applyResinTankWearCosts == value) return;
-                _applyResinTankWearCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts, value);
-                }
-                OnPropertyChanged();
-            }
-        }
-
-        double _resinTankReplacementCosts = 0;
-        public double ResinTankReplacementCosts
-        {
-            get => _resinTankReplacementCosts;
-            set
-            {
-                if (_resinTankReplacementCosts == value) return;
-                _resinTankReplacementCosts = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, value);
-                }
-                ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
-            }
-        }
-
-        double _resinTankWearFactorPerPrintJob = 0;
-        public double ResinTankWearFactorPerPrintJob
-        {
-            get => _resinTankWearFactorPerPrintJob;
-            set
-            {
-                if (_resinTankWearFactorPerPrintJob == value) return;
-                _resinTankWearFactorPerPrintJob = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, value);
-                }
-                ResinTankWearCostsPerPrintJob = ResinTankReplacementCosts > 0 ? ResinTankReplacementCosts * (ResinTankWearFactorPerPrintJob / 100) : 0;
-                OnPropertyChanged();
-            }
-        }
-
-        double _resinTankWearCostsPerPrintJob = 0;
-        public double ResinTankWearCostsPerPrintJob
-        {
-            get => _resinTankWearCostsPerPrintJob;
-            set
-            {
-                if (_resinTankWearCostsPerPrintJob == value) return;
-                _resinTankWearCostsPerPrintJob = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double resinTankWearCostsPerPrintJob = 0;
 
         #endregion
 
         #region Powder
 
-        bool _applySLSRefreshing = false;
-        public bool ApplySLSRefreshing
+        [ObservableProperty]
+        bool applySLSRefreshing = false;
+        partial void OnApplySLSRefreshingChanged(bool value)
         {
-            get => _applySLSRefreshing;
-            set
+            if (!IsLoading)
             {
-                if (_applySLSRefreshing == value) return;
-                _applySLSRefreshing = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SLS_ApplyRefreshing, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SLS_ApplyRefreshing, value);
             }
         }
 
-        double _powderInBuildArea = 0;
-        public double PowderInBuildArea
-        {
-            get => _powderInBuildArea;
-            set
-            {
-                if (_powderInBuildArea == value) return;
-                _powderInBuildArea = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double powderInBuildArea = 0;
 
-            }
-        }
+        [ObservableProperty]
+        double powderRefreshRate = 30;
 
-        double _powderRefreshRate = 30;
-        public double PowderRefreshRate
-        {
-            get => _powderRefreshRate;
-            set
-            {
-                if (_powderRefreshRate == value) return;
-                _powderRefreshRate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double refreshedPowder = 0;
 
-            }
-        }
-
-        double _refreshedPowder = 0;
-        public double RefreshedPowder
-        {
-            get => _refreshedPowder;
-            set
-            {
-                if (_refreshedPowder == value) return;
-                _refreshedPowder = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #endregion
 
         #region Gcode
-        Gcode _gcode;
-        public Gcode Gcode
+        [ObservableProperty]
+        Gcode gcode;
+
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+
+        [ObservableProperty]
+        File3d singleFile;
+
+        [ObservableProperty]
+        IList selectedFiles = new ArrayList();
+
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
+        partial void OnSelectedGcodeFilesChanged(IList value)
         {
-            get => _gcode;
-            set
-            {
-                if (_gcode == value) return;
-                _gcode = value;
-                OnPropertyChanged();
-            }
+            TotalFileCount = (value?.Count + SelectedStlFiles?.Count) ?? 0;
         }
 
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
-        {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes != value)
-                {
-                    _gcodes = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        File3d _file;
-        public File3d SingleFile
-        {
-            get => _file;
-            set
-            {
-                if (_file == value) return;
-                _file = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ObservableCollection<File3d> _files = new();
-        public ObservableCollection<File3d> Files
-        {
-            get => _files;
-            set
-            {
-                if (_files != value)
-                {
-                    _files = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        IList _selectedFiles = new ArrayList();
-        public IList SelectedFiles
-        {
-            get => _selectedFiles;
-            set
-            {
-                if (Equals(value, _selectedFiles))
-                    return;
-
-                _selectedFiles = value;
-                OnPropertyChanged();
-            }
-        }
-
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                TotalFileCount = SelectedGcodeFiles.Count + SelectedStlFiles.Count;
-                if (Equals(value, _selectedGcodeFiles))
-                    return;
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ObservableCollection<Gcode> _gcodesQueue = new();
-        public ObservableCollection<Gcode> GcodesQueue
-        {
-            get => _gcodesQueue;
-            set
-            {
-                if (_gcodesQueue == value) return;
-                _gcodesQueue = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodesQueue = [];
 
         #endregion
 
         #region Stl
-        Stl _stlFile;
-        public Stl StlFile
+
+        [ObservableProperty]
+        Stl stlFile;
+
+        [ObservableProperty]
+        ObservableCollection<Stl> stlFiles = [];
+
+        [ObservableProperty]
+        IList selectedStlFiles = new ArrayList();
+        partial void OnSelectedStlFilesChanged(IList value)
         {
-            get => _stlFile;
-            set
-            {
-                if (_stlFile != value)
-                {
-                    _stlFile = value;
-                    OnPropertyChanged();
-                }
-            }
+            TotalFileCount = (SelectedGcodeFiles?.Count + SelectedStlFiles?.Count) ?? 0;
         }
 
-        ObservableCollection<Stl> _stlFiles = new();
-        public ObservableCollection<Stl> StlFiles
-        {
-            get => _stlFiles;
-            set
-            {
-                if (_stlFiles != value)
-                {
-                    _stlFiles = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        IList _selectedStlFiles = new ArrayList();
-        public IList SelectedStlFiles
-        {
-            get => _selectedStlFiles;
-            set
-            {
-                TotalFileCount = SelectedGcodeFiles.Count + SelectedStlFiles.Count;
-                if (Equals(value, _selectedStlFiles))
-                    return;
-
-                _selectedStlFiles = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region TotalFiles
-        int _totalFilesCount = 0;
-        public int TotalFileCount
-        {
-            get => _totalFilesCount;
-            set
-            {
-                if (_totalFilesCount == value) return;
-                _totalFilesCount = value;
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        int totalFileCount = 0;
+
         #endregion
 
         #endregion
 
         #region Settings 
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
+
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
         {
-            get => _listViewItemTemplate;
-            set
+            if (!IsLoading)
             {
-                if (_listViewItemTemplate == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
 
-        bool _showCalculationResult = true;
-        public bool ShowCalculationResultPopup
+        [ObservableProperty]
+        bool showCalculationResultPopup = true;
+        partial void OnShowCalculationResultPopupChanged(bool value)
         {
-            get => _showCalculationResult;
-            set
+            if (!IsLoading)
             {
-                if (_showCalculationResult == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OpenCalculationResultView, value);
-                }
-                _showCalculationResult = value;
-                OnPropertyChanged();
-
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OpenCalculationResultView, value);
             }
         }
 
-        bool _applyEnergyCosts = false;
-        public bool ApplyEnergyCosts
+        [ObservableProperty]
+        bool applyEnergyCosts = false;
+        partial void OnApplyEnergyCostsChanged(bool value)
         {
-            get => _applyEnergyCosts;
-            set
+            if (!IsLoading)
             {
-                if (_applyEnergyCosts == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyEnergyCosts, value);
-                }
-                _applyEnergyCosts = value;
-                OnPropertyChanged();
-
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyEnergyCosts, value);
             }
         }
 
-        bool _applyProcedureSpecificAdditions = false;
-        public bool ApplyProcedureSpecificAdditions
+        [ObservableProperty]
+        bool applyProcedureSpecificAdditions = false;
+        partial void OnApplyProcedureSpecificAdditionsChanged(bool value)
         {
-            get => _applyProcedureSpecificAdditions;
-            set
+            if (!IsLoading)
             {
-                if (_applyProcedureSpecificAdditions == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions, value);
-                }
-                _applyProcedureSpecificAdditions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions, value);
             }
         }
 
-        Printer3dType _type = Printer3dType.FDM;
-        public Printer3dType Type
+        [ObservableProperty]
+        Printer3dType type = Printer3dType.FDM;
+
+        [ObservableProperty]
+        Material3dFamily procedure = Material3dFamily.Filament;
+        partial void OnProcedureChanged(Material3dFamily value)
         {
-            get => _type;
-            set
+            if (!IsLoading)
             {
-                if (_type == value) return;
-                _type = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_LastProcedure, value);
             }
         }
 
-        Material3dFamily _procedure = Material3dFamily.Filament;
-        public Material3dFamily Procedure
-        {
-            get => _procedure;
-            set
-            {
-                if (_procedure == value) return;
-                _procedure = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_LastProcedure, value);
-                }
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList proceduresList = new ArrayList();
 
-        IList _proceduresList = new ArrayList();
-        public IList ProceduresList
-        {
-            get => _proceduresList;
-            set
-            {
-                if (_proceduresList.Equals(value)) return;
-                _proceduresList = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int procedureTabIndex = 0;
 
-        int _procedureTabIndex = 0;
-        public int ProcedureTabIndex
-        {
-            get => _procedureTabIndex;
-            set
-            {
-                if (_procedureTabIndex == value)
-                    return;
-                _procedureTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
-
+        [ObservableProperty]
         int _selectedInfoTab = 0;
-        public int SelectedInfoTab
+        partial void OnSelectedInfoTabChanged(int value)
         {
-            get => _selectedInfoTab;
-            set
+            if (!IsLoading)
             {
-                if (_selectedInfoTab == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SelectedInfoTab, value);
-                }
-                _selectedInfoTab = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SelectedInfoTab, value);
             }
         }
 
-        bool _applyCustomAdditions = false;
-        public bool ApplyCustomAdditions
+        [ObservableProperty]
+        bool applyCustomAdditions = false;
+        partial void OnApplyCustomAdditionsChanged(bool value)
         {
-            get => _applyCustomAdditions;
-            set
+            if (!IsLoading)
             {
-                if (_applyCustomAdditions == value) return;
-                _applyCustomAdditions = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyCustomAdditions, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyCustomAdditions, value);
             }
         }
 
-        ObservableCollection<CustomAddition> _customAdditions = new();
-        public ObservableCollection<CustomAddition> CustomAdditions
+        [ObservableProperty]
+        new ObservableCollection<CustomAddition> customAdditions = [];
+        partial void OnCustomAdditionsChanged(ObservableCollection<CustomAddition> value)
         {
-            get => _customAdditions;
-            set
+            if (!IsLoading)
             {
-                if (_customAdditions == value) return;
-                _customAdditions = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_CustomAdditions, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_CustomAdditions, value);
             }
         }
 
-        CustomAddition _customAddition;
-        public CustomAddition CustomAddition
+        [ObservableProperty]
+        CustomAddition customAddition;
+
+        [ObservableProperty]
+        IList selectedCustomAdditions = new ArrayList();
+
+        [ObservableProperty]
+        public double powerLevel = 75;
+        partial void OnPowerLevelChanged(double value)
         {
-            get => _customAddition;
-            set
+            if (!IsLoading)
             {
-                if (_customAddition == value) return;
-                _customAddition = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_PowerLevel, value);
             }
         }
 
-        IList _selectedCustomAdditions = new ArrayList();
-        public IList SelectedCustomAdditions
+        [ObservableProperty]
+        public double energyCosts = 0;
+        partial void OnEnergyCostsChanged(double value)
         {
-            get => _selectedCustomAdditions;
-            set
+            if (!IsLoading)
             {
-                if (Equals(value, _selectedCustomAdditions)) return;
-
-                _selectedCustomAdditions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_EnergyCosts, value);
             }
         }
 
-        public double _powerLevel = 75;
-        public double PowerLevel
+        [ObservableProperty]
+        double handlingFee = 5;
+        partial void OnHandlingFeeChanged(double value)
         {
-            get => _powerLevel;
-            set
+            if (!IsLoading)
             {
-                if (_powerLevel == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_PowerLevel, value);
-                }
-                _powerLevel = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_HandlingFee, value);
             }
         }
 
-        public double _energyCosts = 0;
-        public double EnergyCosts
+        [ObservableProperty]
+        public bool applyTaxRate = false;
+        partial void OnApplyTaxRateChanged(bool value)
         {
-            get => _energyCosts;
-            set
+            if (!IsLoading)
             {
-                if (_energyCosts == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_EnergyCosts, value);
-                }
-                _energyCosts = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyTaxRate, value);
             }
         }
 
-        double _handlingFee = 5;
-        public double HandlingFee
+        [ObservableProperty]
+        public double taxRate = 19;
+        partial void OnTaxRateChanged(double value)
         {
-            get => _handlingFee;
-            set
+            if (!IsLoading)
             {
-                if (_handlingFee == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_HandlingFee, value);
-                }
-                _handlingFee = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_TaxRate, value);
             }
         }
 
-        public bool _applyTaxRate = false;
-        public bool ApplyTaxRate
+        [ObservableProperty]
+        bool showGcodeInfos = false;
+        partial void OnShowGcodeInfosChanged(bool value)
         {
-            get => _applyTaxRate;
-            set
+            if (!IsLoading)
             {
-                if (_applyTaxRate == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyTaxRate, value);
-                }
-                _applyTaxRate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
             }
         }
 
-        public double _taxRate = 19;
-        public double Taxrate
+        [ObservableProperty]
+        bool showGcodeGrid = false;
+        partial void OnShowGcodeGridChanged(bool value)
         {
-            get => _taxRate;
-            set
+            if (!IsLoading)
             {
-                if (_taxRate == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_TaxRate, value);
-                }
-                _taxRate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
             }
         }
 
-        bool _showGcodeInfos = false;
-        public bool ShowGcodeInfos
+        [ObservableProperty]
+        bool applyCustomer = false;
+        partial void OnApplyCustomerChanged(bool value)
         {
-            get => _showGcodeInfos;
-            set
+            if (!IsLoading)
             {
-                if (_showGcodeInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
-                }
-                _showGcodeInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyCustomer, value);
             }
         }
 
-        bool _showGcodeGrid = false;
-        public bool ShowGcodeGrid
-        {
-            get => _showGcodeGrid;
-            set
-            {
-                if (_showGcodeGrid == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
-                }
-                _showGcodeGrid = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _applyCustomer = false;
-        public bool ApplyCustomer
-        {
-            get => _applyCustomer;
-            set
-            {
-                if (_applyCustomer == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ApplyCustomer, value);
-                }
-                _applyCustomer = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Search
-        string _searchPrinter = string.Empty;
-        public string SearchPrinter
+        [ObservableProperty]
+        string searchPrinter = string.Empty;
+        partial void OnSearchPrinterChanged(string value)
         {
-            get => _searchPrinter;
-            set
-            {
-                if (_searchPrinter != value)
+                PrinterViews.Refresh();
+
+                ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
+                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+                view.Filter = o =>
                 {
-                    _searchPrinter = value;
-
-                    PrinterViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
+                    PrinterViewInfo? p = o as PrinterViewInfo;
+                    string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                    if (patterns.Length == 1 || patterns.Length == 0)
+                        return p.Name.ToLower().Contains(value.ToLower());
+                    else
                     {
-                        PrinterViewInfo p = o as PrinterViewInfo;
-                        string[] patterns = _searchPrinter.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchPrinter.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged(nameof(SearchPrinter));
-                }
-            }
+                        return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
+                    }
+                };
         }
 
-        string _searchOffer = string.Empty;
-        public string SearchOffer
+        [ObservableProperty]
+        string searchOffer = string.Empty;
+        partial void OnSearchOfferChanged(string value)
         {
-            get => _searchOffer;
-            set
+            CalculationViews.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchOffer != value)
+                CalculationViewInfo? p = o as CalculationViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchOffer = value;
-
-                    CalculationViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        CalculationViewInfo p = o as CalculationViewInfo;
-                        string[] patterns = _searchOffer.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchOffer.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Calculation.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Calculation.Name.ToLower().Contains);
                 }
-            }
+            };
         }
 
-        string _searchMaterial = string.Empty;
-        public string SearchMaterial
+        [ObservableProperty]
+        string searchMaterial = string.Empty;
+        partial void OnSearchMaterialChanged(string value)
         {
-            get => _searchMaterial;
-            set
+            MaterialViews.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchMaterial != value)
+                MaterialViewInfo? m = o as MaterialViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return m.Name.ToLower().Contains(value.ToLower()) || m.Material.SKU.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchMaterial = value;
-
-                    MaterialViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        MaterialViewInfo m = o as MaterialViewInfo;
-                        string[] patterns = _searchMaterial.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return m.Name.ToLower().Contains(_searchMaterial.ToLower()) || m.Material.SKU.ToLower().Contains(_searchMaterial.ToLower());
-                        else
-                        {
-                            return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Material.SKU.ToLower().Contains);
-                        }
-                    };
-
-                    OnPropertyChanged(nameof(SearchMaterial));
+                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Material.SKU.ToLower().Contains);
                 }
-            }
+            };
         }
 
-        string _searchWorksteps = string.Empty;
-        public string SearchWorksteps
+        [ObservableProperty]
+        string searchWorksteps = string.Empty;
+        partial void OnSearchWorkstepsChanged(string value)
         {
-            get => _searchWorksteps;
-            set
+            WorkstepViews.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchWorksteps != value)
+                WorkstepViewInfo? m = o as WorkstepViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return m.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchWorksteps = value;
-
-                    WorkstepViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        WorkstepViewInfo m = o as WorkstepViewInfo;
-                        string[] patterns = _searchWorksteps.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return m.Name.ToLower().Contains(_searchWorksteps.ToLower());
-                        else
-                        {
-                            return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
-                        }
-                    };
-
-                    OnPropertyChanged(nameof(SearchWorksteps));
+                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
                 }
-            }
+            };
         }
 
-        string _searchStlFiles = string.Empty;
-        public string SearchStlFiles
+        [ObservableProperty]
+        string searchStlFiles = string.Empty;
+        partial void OnSearchStlFilesChanged(string value)
         {
-            get => _searchStlFiles;
-            set
+            ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchStlFiles != value)
-                {
-                    _searchStlFiles = value;
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Stl m = o as Stl;
-                        return m.FileName.Contains(_searchStlFiles) || m.StlFilePath.Contains(_searchStlFiles) || Regex.IsMatch(m.FileName, _searchGCodeFiles, RegexOptions.IgnoreCase);
-                    };
-
-                    OnPropertyChanged();
-                }
-            }
+                Stl? m = o as Stl;
+                return m.FileName.Contains(value) || m.StlFilePath.Contains(value) || Regex.IsMatch(m.FileName, value, RegexOptions.IgnoreCase);
+            };
         }
 
-        string _searchGCodeFiles = string.Empty;
-        public string SearchGCodeFiles
+        [ObservableProperty]
+        string searchGCodeFiles = string.Empty;
+        partial void OnSearchGCodeFilesChanged(string value)
         {
-            get => _searchGCodeFiles;
-            set
+            ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchGCodeFiles != value)
-                {
-                    _searchGCodeFiles = value;
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Gcode gc = o as Gcode;
-                        return gc.FileName.Contains(_searchGCodeFiles) || gc.FilePath.Contains(_searchGCodeFiles) || Regex.IsMatch(gc.FileName, _searchGCodeFiles, RegexOptions.IgnoreCase);
-                    };
-
-                    OnPropertyChanged();
-                }
-            }
+                Gcode? gc = o as Gcode;
+                return gc.FileName.Contains(value) || gc.FilePath.Contains(value) || Regex.IsMatch(gc.FileName, value, RegexOptions.IgnoreCase);
+            };
         }
+
         #endregion
 
         #region EnumCollections
 
         #region CalculationTypes
-        ObservableCollection<CustomAdditionCalculationType> _calculationTypes = new(
+
+        [ObservableProperty]
+        ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
             Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
             );
-        public ObservableCollection<CustomAdditionCalculationType> CalculationTypes
-        {
-            get => _calculationTypes;
-            set
-            {
-                if (_calculationTypes == value) return;
-
-                _calculationTypes = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #region PrinterTypes
-        ObservableCollection<Printer3dType> _printerTypes = new(
+
+        [ObservableProperty]
+        ObservableCollection<Printer3dType> printerTypes = new(
             Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
             );
-        public ObservableCollection<Printer3dType> PrinterTypes
-        {
-            get => _printerTypes;
-            set
-            {
-                if (_printerTypes == value) return;
-
-                _printerTypes = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #region Procedures
-        ObservableCollection<Material3dFamily> _procedures = new(
+
+        [ObservableProperty]
+        ObservableCollection<Material3dFamily> procedures = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
-        public ObservableCollection<Material3dFamily> Procedures
-        {
-            get => _procedures;
-            set
-            {
-                if (_procedures == value) return;
-                _procedures = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #region Units
-        ObservableCollection<Unit> _units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
-        public ObservableCollection<Unit> Units
-        {
-            get => _units;
-            set
-            {
-                if (_units == value) return;
-                _units = value;
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        ObservableCollection<Unit> units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
 
         #endregion
 
@@ -2722,7 +1653,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             HandlingFee = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_HandlingFee, 5);
 
                             ApplyTaxRate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyTaxRate);
-                            Taxrate = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_TaxRate, 19);
+                            TaxRate = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_TaxRate, 19);
 
                             ApplyEnhancedMarginSettings = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings);
                             ExcludeWorkstepsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation);
@@ -2806,7 +1737,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
         async Task LoadPrintersAction()
         {
             try
@@ -2847,7 +1778,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
         async Task LoadMaterialsAction()
         {
             try
@@ -2888,7 +1819,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
+        new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
         async Task LoadCustomersAction()
         {
             try
@@ -2961,7 +1892,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
         async Task LoadWorkstepsAction()
         {
             try
@@ -3117,7 +2048,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         newProfile.PowerLevel = PowerLevel;
 
                         newProfile.ApplyTaxRate = ApplyTaxRate;
-                        newProfile.TaxRate = Taxrate;
+                        newProfile.TaxRate = TaxRate;
 
                         newProfile.FailRate = FailRate;
                         newProfile.MarginRate = Margin;
@@ -3208,7 +2139,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         PowerLevel = PowerLevel,
 
                         ApplyTaxRate = ApplyTaxRate,
-                        TaxRate = Taxrate,
+                        TaxRate = TaxRate,
 
                         FailRate = FailRate,
                         MarginRate = Margin,
@@ -3347,7 +2278,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             PowerLevel = profile.PowerLevel;
 
                             ApplyTaxRate = profile.ApplyTaxRate;
-                            Taxrate = profile.TaxRate;
+                            TaxRate = profile.TaxRate;
 
                             FailRate = profile.FailRate;
                             Margin = profile.MarginRate;
@@ -3580,9 +2511,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.CustomAdditions = SelectedCustomAdditions != null && ApplyCustomAdditions ?
                                 new List<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
                                 new List<CustomAddition>();
-                calculation.Rates = new List<CalculationAttribute>()
-                {
-                    new() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = Taxrate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
+                calculation.Rates =
+                [
+                    new() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = TaxRate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
                     new() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true},
                     new() {
                         Attribute = "HandlingFee",
@@ -3591,7 +2522,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         SkipForMargin = ExcludeHandlingFeeFromMarginCalculation,
                         ApplyPerFile = ApplyHandlingFeePerFile,
                     },
-                };
+                ];
                 calculation.Files = Files?.ToList() ?? new();
 
                 calculation.ProcedureAttributes = new ObservableCollection<CalculationProcedureAttribute>();
@@ -6092,7 +5023,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (tax != null)
                     {
                         ApplyTaxRate = !tax.SkipForCalculation;
-                        Taxrate = tax.Value;
+                        TaxRate = tax.Value;
                     }
 
                     SelectedPrintersView = new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
