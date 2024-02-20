@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.Print3d.Enums;
 using AndreasReitberger.Print3d.SQLite;
 using AndreasReitberger.Print3d.Utilities;
+using CommunityToolkit.Mvvm.ComponentModel;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Utilities;
@@ -13,119 +14,40 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class CalculateVolumeDialogViewModel : ViewModelBase
+    public partial class CalculateVolumeDialogViewModel : ViewModelBase
     {
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Material3d material;
+        partial void OnMaterialChanged(Material3d value) => CalculateVolume();
 
-        Material3d _material;
-        public Material3d Material
-        {
-            get => _material;
-            set
-            {
-                if (_material == value) return;
-                _material = value;
-                CalculateVolume();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Unit unit = Unit.Gram;
+        partial void OnUnitChanged(Unit value) => CalculateVolume();
 
-        Unit _unit = Unit.Gram;
-        public Unit Unit
-        {
-            get => _unit;
-            set
-            {
-                if (_unit == value) return;
-                _unit = value;
-                CalculateVolume();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double weight = 0;
+        partial void OnWeightChanged(double value) => CalculateVolume();
 
-        double _weight = 0;
-        public double Weight
-        {
-            get => _weight;
-            set
-            {
-                if (_weight == value) return;
-                _weight = value;
-                CalculateVolume();
-                OnPropertyChanged();
-            }
-        }
-
-        double _volume = 0;
-        public double Volume
-        {
-            get => _volume;
-            set
-            {
-                if (_volume == value) return;
-                _volume = value;
-                OnPropertyChanged();
-            }
-        }
-
-        #endregion
-
-        #region Materials
-        ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials
-        {
-            get => _materials;
-            set
-            {
-                if (_materials == value) return;
-                _materials = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double volume = 0;
 
         #endregion
 
         #region EnumCollections
 
         #region Units
-        ObservableCollection<Unit> _units = new(
+
+        [ObservableProperty]
+        ObservableCollection<Unit> units = new(
             Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
             );
-        public ObservableCollection<Unit> Units
-        {
-            get => _units;
-            set
-            {
-                if (_units == value) return;
-                _units = value;
-                OnPropertyChanged();
-            }
-        }
 
         #endregion
 

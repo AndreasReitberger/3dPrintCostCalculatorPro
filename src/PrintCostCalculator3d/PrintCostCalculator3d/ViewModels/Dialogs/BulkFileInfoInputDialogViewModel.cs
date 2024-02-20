@@ -1,20 +1,15 @@
-﻿using AndreasReitberger.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class BulkFileInfoInputDialogViewModel : ViewModelBase
+    public partial class BulkFileInfoInputDialogViewModel : ViewModelBase
     {
         #region Variables
         //readonly IDialogCoordinator _dialogCoordinator;
@@ -25,47 +20,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Files
 
+        [ObservableProperty]
         File3d file;
-        public File3d File
-        {
-            get => file;
-            set
-            {
-                if (file == value) return;
-                file = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<File3d> files = new();
-        public ObservableCollection<File3d> Files
-        {
-            get => files;
-            set
-            {
-                if (files == value)
-                {
-                    return;
-                }
-                files = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedFiles = new ArrayList();
 
-        IList _selectedFiles = new ArrayList();
-        public IList SelectedFiles
-        {
-            get => _selectedFiles;
-            set
-            {
-                if (Equals(value, _selectedFiles))
-                {
-                    return;
-                }
-                _selectedFiles = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion
@@ -81,10 +41,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
         }
 
 
@@ -101,16 +57,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
         }
 
-        void LoadSettings()
-        {
-
-        }
         #endregion
 
         #region Events
