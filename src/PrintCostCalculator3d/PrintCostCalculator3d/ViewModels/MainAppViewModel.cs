@@ -1020,7 +1020,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         void Updater_NoUpdateAvailable(object? sender, EventArgs e)
         {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventNoUpdateAvailable, e?.ToString() ?? "");
 #endif
         }

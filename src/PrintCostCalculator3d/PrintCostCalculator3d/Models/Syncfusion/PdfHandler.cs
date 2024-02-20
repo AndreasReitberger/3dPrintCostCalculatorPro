@@ -40,14 +40,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             };
 
             //Create a new PdfTrueTypeFont instance
-            /*
-            PdfStandardFont fontUniBody = new(PdfFontFamily.Helvetica, 8);
-            PdfStandardFont fontUniBodyUnderlined = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Underline);
-            PdfStandardFont fontUniBodyBold = new(PdfFontFamily.Helvetica, 8, PdfFontStyle.Bold);
-            PdfStandardFont fontUniTableContent = new(PdfFontFamily.Helvetica, 8);
-            */
-            //new PdfTrueTypeFont(new Font("Arial", 14));
-            /**/
             string robotoFont = @"\Resources\Fonts\Roboto-Regular.ttf";
             PdfTrueTypeFont fontUniBody = new(new Font(robotoFont, 8), true);
             PdfTrueTypeFont fontUniBodyUnderlined = new(new Font(robotoFont, 8, FontStyle.Underline), true);
@@ -61,22 +53,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             //PdfFont fontHeadline = fontUniHeadline; //new PdfStandardFont(PdfFontFamily.Helvetica, 22, PdfFontStyle.Bold);
             PdfFont fontBodyUnderlined = fontUniBodyUnderlined; //new PdfStandardFont(PdfFontFamily.Helvetica, 10, PdfFontStyle.Underline);
 
-            float totalWidth = bounds.Width; // page.Size.Width;
-            float totalHeight = bounds.Height; // page.Size.Height;
-
+            float totalWidth = bounds.Width;
+            float totalHeight = bounds.Height;
             float leftMargin = 20;
             float offsetY = 40;
-            //float verticalSpacing = 14;
-
             float currentY = 0;
-            //Draw the text
-            //graphics.DrawString("Hello World!!!", font, PdfBrushes.Black, new PointF(0, 0));
-
-#if DEBUG
-            // Should mark the Center
-            //graphics.DrawRectangle(PdfBrushes.LimeGreen, new RectangleF(new PointF(totalWidth / 2 - 1, currentY-4), new SizeF((float)(2), totalHeight)));
-            //currentY += 8;
-#endif
 
             // Add Copmany infos
             if (settings.AddCompanyInfo)
@@ -1071,22 +1052,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             //PdfFont fontHeadline = fontUniHeadline; //new PdfStandardFont(PdfFontFamily.Helvetica, 22, PdfFontStyle.Bold);
             PdfFont fontBodyUnderlined = fontUniBodyUnderlined; //new PdfStandardFont(PdfFontFamily.Helvetica, 10, PdfFontStyle.Underline);
 
-            float totalWidth = bounds.Width; // page.Size.Width;
-            float totalHeight = bounds.Height; // page.Size.Height;
-
+            float totalWidth = bounds.Width;
+            float totalHeight = bounds.Height;
             float leftMargin = 20;
             float offsetY = 40;
-            //float verticalSpacing = 14;
-
             float currentY = 0;
-            //Draw the text
-            //graphics.DrawString("Hello World!!!", font, PdfBrushes.Black, new PointF(0, 0));
-
-#if DEBUG
-            // Should mark the Center
-            //graphics.DrawRectangle(PdfBrushes.LimeGreen, new RectangleF(new PointF(totalWidth / 2 - 1, currentY-4), new SizeF((float)(2), totalHeight)));
-            //currentY += 8;
-#endif
 
             // Add Copmany infos
             if (settings.AddCompanyInfo)
