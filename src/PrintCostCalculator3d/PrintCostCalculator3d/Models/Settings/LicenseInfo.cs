@@ -7,7 +7,7 @@ namespace PrintCostCalculator3d.Models.Settings
     public class LicenseInfo
     {
         public Guid ID { get; set; }
-
+        public string UUID { get; set; }
         public bool IsLicenseActive { get; set; }
         public DateTime LastLicenseCheck { get; set; }
         public SecureString License { get; set; } = new SecureString();

@@ -14,8 +14,8 @@ namespace PrintCostCalculator3d.Models.Documentation
             return Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? throw new DirectoryNotFoundException(Strings.ProgramExecutionDirectoryNotFound), LicenseFolderName);
         }
 
-        public static List<LibraryInfo> List => new()
-        {
+        public static List<LibraryInfo> List =>
+        [
             new LibraryInfo("MahApps.Metro", "https://github.com/mahapps/mahapps.metro", "A toolkit for creating Metro / Modern UI styled WPF apps.", "MIT License", "https://github.com/MahApps/MahApps.Metro/blob/master/LICENSE"),
             new LibraryInfo("MahApps.Metro.IconPacks", "https://github.com/MahApps/MahApps.Metro.IconPacks", "Some awesome icons for WPF and UWP all together...", "MIT License", "https://github.com/MahApps/MahApps.Metro.IconPacks/blob/master/LICENSE"),
             new LibraryInfo("MahApps.Metro.SimpleChildWindow", "https://github.com/punker76/MahApps.Metro.SimpleChildWindow", "A ChildWindow Manager for MahApps", "MIT License", "https://github.com/punker76/MahApps.Metro.SimpleChildWindow/blob/dev/LICENSE"),
@@ -41,7 +41,8 @@ namespace PrintCostCalculator3d.Models.Documentation
             new LibraryInfo("sqlite-net-pcl", "https://github.com/praeclarum/sqlite-net", "SQLite-net is an open source, minimal library to allow .NET, .NET Core, and Mono applications to store data in SQLite 3 databases", "MIT" , "https://github.com/praeclarum/sqlite-net/blob/master/LICENSE.txt"),
             new LibraryInfo("SQLiteNetExtensions", "https://bitbucket.org/twincoders/sqlite-net-extensions/src", "SQLite-Net Extensions is a very simple ORM that provides one-to-one, one-to-many, many-to-one, many-to-many, inverse and text-blobbed relationships on top of the sqlite-net library.", "Copyright (C) 2013 TwinCoders S.L." , "https://bitbucket.org/twincoders/sqlite-net-extensions/src/master/#license"),
             new LibraryInfo("Roboto (Google Font)", "https://fonts.google.com/specimen/Roboto", "A free Google Font designed by Christian Robertson.", "Copyright (C) Christian Robertson / Apache 2.0" , "https://www.apache.org/licenses/LICENSE-2.0.html"),
-            new LibraryInfo("CsvHelper", "https://github.com/JoshClose/CsvHelper", "A library for reading and writing CSV files. Extremely fast, flexible, and easy to use. Supports reading and writing of custom class objects.", " MS-PL / Apache 2.0" , "https://github.com/JoshClose/CsvHelper/blob/master/LICENSE.txt"),
-        };
+            new LibraryInfo("CsvHelper", "https://github.com/JoshClose/CsvHelper", "A library for reading and writing CSV files. Extremely fast, flexible, and easy to use. Supports reading and writing of custom class objects.", "MS-PL / Apache 2.0" , "https://github.com/JoshClose/CsvHelper/blob/master/LICENSE.txt"),
+            new LibraryInfo("DeviceId", "https://github.com/MatthewKing/DeviceId", "A simple library providing functionality to generate a 'device ID' that can be used to uniquely identify a computer.", "MIT" , "https://github.com/MatthewKing/DeviceId?tab=MIT-1-ov-file"),
+        ];
     }
 }
