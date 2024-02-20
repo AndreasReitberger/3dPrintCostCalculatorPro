@@ -24,6 +24,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 OnPropertyChanged();
             }
         }
+        string uniqueIdentifier = string.Empty;
+        public string UniqueIdentifier
+        {
+            get => uniqueIdentifier;
+            set
+            {
+                if (uniqueIdentifier == value)
+                    return;
+
+                uniqueIdentifier = value;
+                OnPropertyChanged();
+            }
+        }
 
         string _name = "License";
         public string Name
@@ -130,6 +143,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             IsLoading = true;
             Id = LicenseManager.GetCurrentGUID();
+            UniqueIdentifier = LicenseManager.GenerateUUID();
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;

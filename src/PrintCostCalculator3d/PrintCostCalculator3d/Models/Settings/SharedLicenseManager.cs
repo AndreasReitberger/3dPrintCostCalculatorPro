@@ -1,14 +1,13 @@
 ﻿// Contains code from: https://stackoverflow.com/questions/10168240/encrypting-decrypting-a-string-in-c-sharp 
 
 using AndreasReitberger.Core.Utilities;
+using DeviceId;
 using log4net;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.WooCommerce;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using RestSharp;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -23,8 +22,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Web;
-using System.Xml.Serialization;
 using Aes = System.Security.Cryptography.Aes;
 
 namespace PrintCostCalculator3d.Models.Settings
@@ -170,7 +167,7 @@ namespace PrintCostCalculator3d.Models.Settings
         // List with ID and Name
         public IEnumerable<LicenseInfo> LicenseInfoList => Licenses.Select(x => new LicenseInfo(x.ID));
 
-        public LicenseInfo GetLicenseByID(Guid id) => Licenses?.FirstOrDefault(x => x?.ID == id);
+        public LicenseInfo? GetLicenseByID(Guid id) => Licenses?.FirstOrDefault(x => x?.ID == id);
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
@@ -279,14 +276,14 @@ namespace PrintCostCalculator3d.Models.Settings
 
         List<LicenseInfoSerializable> ToSerializeableList(List<LicenseInfo> licenses)
         {
-            List<LicenseInfoSerializable> list = new();
+            List<LicenseInfoSerializable> list = [];
             licenses?.ForEach(lic => list.Add(new LicenseInfoSerializable(lic.ID, SecureStringHelper.ConvertToString(lic.License), lic.IsLicenseActive, lic.LastLicenseCheck)));
             return list;
         }
 
         List<LicenseInfo> FromSerializeableList(List<LicenseInfoSerializable> licenses)
         {
-            List<LicenseInfo> list = new();
+            List<LicenseInfo> list = [];
             licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
             return list;
         }
@@ -1138,20 +1135,51 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
+        [Obsolete("Replace with `GenerateUUID()` in a later version.")]
         public Guid GetCurrentGUID()
         {
             Guid uuid = Guid.NewGuid();
-
-            ManagementClass mc = new("Win32_ComputerSystemProduct");
-            ManagementObjectCollection moc = mc.GetInstances();
-
-            foreach (ManagementObject mo in moc)
+            try
             {
-                uuid = Guid.Parse(mo.Properties["UUID"].Value.ToString());
-                break;
+                ManagementClass mc = new("Win32_ComputerSystemProduct");
+                ManagementObjectCollection moc = mc.GetInstances();
+
+                foreach (ManagementObject mo in moc.Cast<ManagementObject>())
+                {
+                    uuid = Guid.Parse(mo.Properties["UUID"].Value.ToString());
+                    break;
+                }
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
 
             return uuid;
+        }
+
+        public string GenerateUUID()
+        {
+            try
+            {
+                DeviceIdBuilder deviceId = new DeviceIdBuilder()
+                    //.AddMachineName()
+                    //.AddOsVersion()
+                    .OnWindows(windows => windows
+                        .AddProcessorId()
+                        .AddMotherboardSerialNumber()
+                        //.AddSystemDriveSerialNumber()
+                        );
+                string id = deviceId.ToString();
+                return id;
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            return string.Empty;
         }
 
         public async Task<bool> IsLicenseValidAsync(LicenseInfo License)

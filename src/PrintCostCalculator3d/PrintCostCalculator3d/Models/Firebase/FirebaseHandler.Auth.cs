@@ -92,11 +92,11 @@ namespace PrintCostCalculator3d.Models.Firebase
             {
                 ApiKey = apiKey,
                 AuthDomain = authDomain,
-                Providers = new FirebaseAuthProvider[]
-                {
+                Providers =
+                [
                     new EmailProvider(),
                     new GoogleProvider().AddScopes("email"),
-                },
+                ],
                 UserRepository = new FileUserRepository(GlobalStaticConfiguration.App_Secret),
             };
         }
