@@ -32,8 +32,9 @@
 	<UserSecretsId>0576aa23-d121-4889-aeb4-ef64f5dbb984</UserSecretsId>
 	<!-- AppCenter -->
 	<DefineConstants>$(DefineConstants);AppCenter</DefineConstants>
-	<!-- Enhanced debugging -->
+	<!-- Enhanced debugging 
 	<DefineConstants>$(DefineConstants);EnhancedDebugging</DefineConstants>
+	-->
   </PropertyGroup>
 
 <PropertyGroup>
