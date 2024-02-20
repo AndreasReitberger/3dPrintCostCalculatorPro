@@ -2,7 +2,7 @@
 
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Andreas Reitberger Kleinunternehmen")]
-[assembly: AssemblyCopyright("Copyright © Andreas Reitberger 2019-2023")]
+[assembly: AssemblyCopyright("Copyright © Andreas Reitberger 2019-2024")]
 [assembly: AssemblyTrademark("Andreas Reitberger")]
 [assembly: AssemblyCulture("")]
 
