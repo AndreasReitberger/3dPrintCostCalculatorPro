@@ -301,7 +301,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     try
                     {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                         LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
@@ -319,7 +319,7 @@ namespace PrintCostCalculator3d.Models.Settings
                         Licenses?.Add(license);
                         //}
                         SaveToDatabase();
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                         LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
@@ -331,7 +331,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     }
                     catch (Exception exc)
                     {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                         LogHelper.LogInfoThreadSave(logger, string.Format(
                             Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                             license.ID,
@@ -628,7 +628,7 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 UriBuilder builder = new(GlobalStaticConfiguration.AuthorSalesEnpointUri);
                 string command = string.Empty; // QueryString(builder, SecureStringHelper.ConvertToString(license.License), true);
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -641,7 +641,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 };
                 string jsonResult = await BaseEnvatoRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -649,7 +649,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     ));
 #endif
                 VerifyPurchaseCodeRespone result = JsonConvertHelper.ToObject<VerifyPurchaseCodeRespone>(jsonResult);
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -670,7 +670,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogErrorThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -691,7 +691,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 throw new Exception("The license key format of \"" + SecureStringHelper.ConvertToString(license.License) + "\" is invalid!");
             }
 
-#if DEBUG
+#if DEBUG || EnhancedDebugging
             LogHelper.LogInfoThreadSave(logger, string.Format(
                 Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                 license.ID,
@@ -702,7 +702,7 @@ namespace PrintCostCalculator3d.Models.Settings
             ActivationResponseWooSl[] ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.Activate, license);
             try
             {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -711,7 +711,7 @@ namespace PrintCostCalculator3d.Models.Settings
 #endif
                 if (ar == null)
                 {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                     LogHelper.LogInfoThreadSave(logger, string.Format(
                         Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                         license.ID,
@@ -722,7 +722,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 }
                 else
                 {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                     LogHelper.LogInfoThreadSave(logger, string.Format(
                         Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                         license.ID,
@@ -743,7 +743,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception ex)
             {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogErrorThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -1054,7 +1054,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 UriBuilder builder = new(GlobalStaticConfiguration.LicenseUri);
                 string command = string.Empty; //QueryStringWooCommerceSl(builder, action, license, "", true);
 
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -1072,7 +1072,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 }
                 string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
@@ -1085,7 +1085,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             catch (Exception exc)
             {
-#if DEBUG
+#if DEBUG || EnhancedDebugging
                 LogHelper.LogErrorThreadSave(logger, string.Format(
                     Strings.EventLicenseDiagnosticsFormated, SecureStringHelper.ConvertToString(license.License),
                     license.ID,
