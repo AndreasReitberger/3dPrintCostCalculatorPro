@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -33,16 +32,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         Material3dFamily materialFamily = Material3dFamily.Filament;
 
         [ObservableProperty]
-        Manufacturer manufacturer;
+        Manufacturer? manufacturer;
 
         [ObservableProperty]
-        Supplier supplier;
+        Supplier? supplier;
 
         [ObservableProperty]
-        HourlyMachineRate machineHourRateCalculation;
+        HourlyMachineRate? machineHourRateCalculation;
 
         [ObservableProperty]
-        string model;
+        string model = string.Empty;
 
         [ObservableProperty]
         double powerConsumption = 100;
@@ -51,7 +50,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         double price = 0;
 
         [ObservableProperty]
-        string linkToReorder;
+        string linkToReorder = string.Empty;
 
 #if NET6_0_OR_GREATER
         [ObservableProperty]
@@ -140,10 +139,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         double attributeValue = 0;
 
         [ObservableProperty]
-        ObservableCollection<Printer3dAttribute> attributes = new();
+        ObservableCollection<Printer3dAttribute> attributes = [];
 
         [ObservableProperty]
-        Printer3dAttribute selectedAttribute;
+        Printer3dAttribute? selectedAttribute;
 
         [ObservableProperty]
         IList selectedAttributes = new ArrayList();
@@ -151,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region SlicerConfig
 
         [ObservableProperty]
-        Printer3dSlicerConfig slicerConfig;
+        Printer3dSlicerConfig? slicerConfig;
 
         [ObservableProperty]
         double aMax_xy = 1000;
@@ -178,89 +177,40 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region EnumCollections
 
         #region MaterialFamilies
-        ObservableCollection<Material3dFamily> _materialFamilies = new(
+        [ObservableProperty]
+        ObservableCollection<Material3dFamily> materialFamilies = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
-        public ObservableCollection<Material3dFamily> MaterialFamilies
-        {
-            get => _materialFamilies;
-            set
-            {
-                if (_materialFamilies == value) return;
-
-                _materialFamilies = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #region PrinterTypes
-        ObservableCollection<Printer3dType> _printerTypes = new(
+        [ObservableProperty]
+        ObservableCollection<Printer3dType> printerTypes = new(
             Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
             );
-        public ObservableCollection<Printer3dType> PrinterTypes
-        {
-            get => _printerTypes;
-            set
-            {
-                if (_printerTypes == value) return;
-
-                _printerTypes = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #endregion
 
         #region DefaultAttributes
-        ObservableCollection<string> _defaultAttributes = new();
-        public ObservableCollection<string> DefaultAttributes
+        [ObservableProperty]
+        ObservableCollection<string> defaultAttributes = [];
+        partial void OnDefaultAttributesChanged(ObservableCollection<string> value)
         {
-            get => _defaultAttributes;
-            set
+            if (!IsLoading)
             {
-                if (_defaultAttributes == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, value);
-                }
-                _defaultAttributes = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, value);
             }
         }
 
         #endregion
 
         #region Settings
-        ObservableCollection<Manufacturer> _manufacturers = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufacturers;
-            set
-            {
-                if (_manufacturers == value) return;
-                _manufacturers = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<Supplier> _suplliers = new();
-        public ObservableCollection<Supplier> Suppliers
-        {
-            get => _suplliers;
-            set
-            {
-                if (_suplliers == value) return;
-                _suplliers = value;
-                OnPropertyChanged();
-            }
-        }
-
+        [ObservableProperty]
+        ObservableCollection<Supplier> suppliers = [];
         #endregion
 
         #region Constructor, LoadSettings
@@ -269,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewPrinterDialogViewModel> saveCommand,
             Action<NewPrinterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Printer3d printer = null
+            Printer3d? printer = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -282,7 +232,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsEdit = printer != null;
             try
             {
-                Task.Run(async () => await OnDialogVisibleAsync());
+                Task.Run(OnDialogVisibleAsync);
                 LoadItem(printer ?? new Printer3d());
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
@@ -295,7 +245,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

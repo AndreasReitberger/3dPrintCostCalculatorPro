@@ -5,9 +5,7 @@ using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -20,404 +18,139 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintDashboardHostViewModel : ViewModelBase
+    public partial class OctoPrintDashboardHostViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         readonly DispatcherTimer _dispatcherTimer = new();
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isStartup = true;
 
-        bool _isStartup = true;
-        public bool IsStartup
-        {
-            get => _isStartup;
-            set
-            {
-                if (value == _isStartup)
-                    return;
-
-                _isStartup = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _pingCounter = 0;
-        public int PingCounter
-        {
-            get => _pingCounter;
-            set
-            {
-                if (_pingCounter == value) return;
-                _pingCounter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int pingCounter = 0;
 
         #region ModulState
 
-        bool _isFirstStart = true;
-        public bool IsFirstStart
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
             }
         }
 
-        bool _isInitialView = true;
-        public bool IsInitialView
+        [ObservableProperty]
+        bool isInitialView = true;
+
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _isInitialView;
-            set
+            if (!IsLoading)
             {
-                if (_isInitialView == value)
-                    return;
-                _isInitialView = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
             }
         }
 
-        bool _ShowNote = true;
-        public bool ShowNote
-        {
-            get => _ShowNote;
-            set
-            {
-                if (_ShowNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
-                }
-                _ShowNote = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isConnecting = false;
 
-        bool _isConnecting = false;
-        public bool IsConnecting
-        {
-            get => _isConnecting;
-            set
-            {
-                if (_isConnecting == value)
-                    return;
+        [ObservableProperty]
+        bool isOnline = false;
 
-                _isConnecting = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value)
-                    return;
-
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Server
-        string _server;
-        public string Server
-        {
-            get => _server;
-            set
-            {
-                if (_server == value) return;
-                _server = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<OctoPrintClient> _servers = new();
-        public ObservableCollection<OctoPrintClient> Servers
-        {
-            get => _servers;
-            set
-            {
-                if (_servers == value) return;
-                _servers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string server = string.Empty;
 
-        OctoPrintClient _instance;
-        public OctoPrintClient Instance
-        {
-            get => _instance;
-            set
-            {
-                if (_instance != value)
-                {
-                    _instance = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> servers = [];
+
+        [ObservableProperty]
+        OctoPrintClient? instance;
+
         #endregion
 
         #region AdvancedInfo
 
-        bool _showConnectionInfos = true;
-        public bool ShowConnectionInfos
+        [ObservableProperty]
+        bool showConnectionInfos = true;
+
+        [ObservableProperty]
+        bool showCurrentConnectionInfos = true;
+
+        [ObservableProperty]
+        bool saveConnectionSettings = true;
+        partial void OnSaveConnectionSettingsChanged(bool value)
         {
-            get => _showConnectionInfos;
-            set
+            if (!IsLoading)
             {
-                if (_showConnectionInfos == value) return;
-
-                _showConnectionInfos = value;
-                OnPropertyChanged();
-
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, value);
             }
         }
 
-        bool _showCurrentConnectionInfos = true;
-        public bool ShowCurrentConnectionInfos
-        {
-            get => _showCurrentConnectionInfos;
-            set
-            {
-                if (_showCurrentConnectionInfos == value) return;
-
-                _showCurrentConnectionInfos = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _saveConnectionSettings = true;
-        public bool SaveConnectionSettings
-        {
-            get => _saveConnectionSettings;
-            set
-            {
-                if (_saveConnectionSettings == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, value);
-                }
-                _saveConnectionSettings = value;
-                OnPropertyChanged();
-            }
-        }
-
+        [ObservableProperty]
         bool _autoconnectOnStartup = true;
-        public bool AutoconnectOnStartup
+        partial void OnAutoconnectOnStartupChanged(bool value)
         {
-            get => _autoconnectOnStartup;
-            set
+            if (!IsLoading)
             {
-                if (_autoconnectOnStartup == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, value);
-                }
-                _autoconnectOnStartup = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, value);
             }
         }
+        [ObservableProperty]
+        bool isConnectingPrinter = false;
 
-        bool _isConnectingPrinter = false;
-        public bool IsConnectingPrinter
-        {
-            get => _isConnectingPrinter;
-            set
-            {
-                if (_isConnectingPrinter == value) return;
-                _isConnectingPrinter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
 
-        int _updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
-        public int UpdateInterval
-        {
-            get => _updateInterval;
-            set
-            {
-                if (_updateInterval == value) return;
+        [ObservableProperty]
+        OctoPrintVersionInfo? versionInfo;
 
-                _updateInterval = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        OctoPrintVersionInfo _versionInfo;
-        public OctoPrintVersionInfo VersionInfo
-        {
-            get => _versionInfo;
-            set
-            {
-                if (_versionInfo == value) return;
-
-                _versionInfo = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        OctoPrintConnectionStates _connectionState = OctoPrintConnectionStates.Offline;
-        public OctoPrintConnectionStates ConnectionState
-        {
-            get => _connectionState;
-            set
-            {
-                if (_connectionState == value) return;
-
-                _connectionState = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        OctoPrintConnectionStates connectionState = OctoPrintConnectionStates.Offline;
 
         #region Connection
 
-        OctoPrintConnectionSettings _connectionSettings;
-        public OctoPrintConnectionSettings ConnectionSettings
-        {
-            get => _connectionSettings;
-            set
-            {
-                if (_connectionSettings == value) return;
-                _connectionSettings = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintConnectionSettings? connectionSettings;
 
-        ObservableCollection<string> _ports = new();
-        public ObservableCollection<string> Ports
-        {
-            get => _ports;
-            set
-            {
-                if (_ports == value) return;
+        [ObservableProperty]
+        ObservableCollection<string> ports = [];
 
-                _ports = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string? selectedSerialPort;
 
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintConnectionSettingsPrinterProfile> printerProfiles = [];
 
-        string _selectedSerialPort;
-        public string SelectedSerialPort
-        {
-            get => _selectedSerialPort;
-            set
-            {
-                if (_selectedSerialPort == value) return;
+        [ObservableProperty]
+        OctoPrintConnectionSettingsPrinterProfile? selectedPrinterProfile;
 
-                _selectedSerialPort = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ObservableCollection<long> _baudrates = [];
 
-            }
-        }
-
-        ObservableCollection<OctoPrintConnectionSettingsPrinterProfile> _printerProfiles = new();
-        public ObservableCollection<OctoPrintConnectionSettingsPrinterProfile> PrinterProfiles
-        {
-            get => _printerProfiles;
-            set
-            {
-                if (_printerProfiles == value) return;
-
-                _printerProfiles = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        OctoPrintConnectionSettingsPrinterProfile _selectedPrinterProfile;
-        public OctoPrintConnectionSettingsPrinterProfile SelectedPrinterProfile
-        {
-            get => _selectedPrinterProfile;
-            set
-            {
-                if (_selectedPrinterProfile == value) return;
-
-                _selectedPrinterProfile = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        ObservableCollection<long> _baudrates = new();
-        public ObservableCollection<long> Baudrates
-        {
-            get => _baudrates;
-            set
-            {
-                if (_baudrates == value) return;
-
-                _baudrates = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _selectedBaudrate;
-        public long SelectedBaudrate
-        {
-            get => _selectedBaudrate;
-            set
-            {
-                if (_selectedBaudrate == value) return;
-
-                _selectedBaudrate = value;
-                OnPropertyChanged();
-
-            }
-        }
-
+        [ObservableProperty]
+        long _selectedBaudrate = 9600;
         #endregion
 
         #endregion
 
         #region Printers
-        ObservableCollection<OctoPrintPrinter> _printers = new();
-        public ObservableCollection<OctoPrintPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+
+        [ObservableProperty]
+        new ObservableCollection<OctoPrintPrinter> printers = [];
+
         #endregion
 
         #region Tabs
@@ -426,64 +159,38 @@ namespace PrintCostCalculator3d.ViewModels
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
+        [ObservableProperty]
+        int selectedTabIndex;
 
-                _selectedTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
@@ -517,12 +224,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                TabItems = new ObservableCollection<DragablzTabItem>();
+                TabItems = [];
                 if (TabItems.Count > 0)
                 {
                     if (TabItems[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
                     {
-                        Task.Run(async () => await initView.OnViewVisibleAsync());
+                        Task.Run(initView.OnViewVisibleAsync);
                     }
                 }
             }
@@ -535,7 +242,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -615,7 +322,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public async Task AddTab(string host = null)
+        public async Task AddTab(string? host = null)
         {
             try
             {
@@ -625,11 +332,11 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintPrinterProfileSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.Printer);
+                    DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.Printer);
                     if (item == null)
                     {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Id, new OctoPrintControlPanelView(instance.SelectedPrinter.Id, Instance), _tabId));
-                        if (TabItems[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
+                        TabItems?.Add(new DragablzTabItem(instance.SelectedPrinter.Id, new OctoPrintControlPanelView(instance.SelectedPrinter.Id, Instance), _tabId));
+                        if (TabItems?[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
                         {
                             await initView.OnViewVisibleAsync();
                         }
@@ -638,7 +345,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        SelectedTabIndex = TabItems.IndexOf(item);
+                        SelectedTabIndex = TabItems?.IndexOf(item) ?? 0;
                     }
                 }, instance =>
                 {

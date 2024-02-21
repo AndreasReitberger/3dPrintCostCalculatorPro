@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             PasswordIsEmpty = License == null || License.Length == 0;
             LicenseFormatIsValid = LicenseManager.FormatCheck.IsMatch(SecureStringHelper.ConvertToString(License))
                 || LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(License));
-            Text = !_licenseFormatIsValid ? Strings.LicenseFormatInvalid : Strings.LicenseFormatValid;
+            Text = !LicenseFormatIsValid ? Strings.LicenseFormatInvalid : Strings.LicenseFormatValid;
         }
         #endregion
     }

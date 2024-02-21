@@ -1,10 +1,6 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,96 +8,36 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewMaterialTypeDialogViewModel : ViewModelBase
+    public partial class NewMaterialTypeDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string material = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string polymer = string.Empty;
 
-        string _material;
-        public string Material
-        {
-            get => _material;
-            set
-            {
-                if (_material == value) return;
-                _material = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        string _polymer;
-        public string Polymer
-        {
-            get => _polymer;
-            set
-            {
-                if (_polymer == value) return;
-                _polymer = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Material3dFamily _materialFamily = Material3dFamily.Filament;
-        public Material3dFamily MaterialFamily
-        {
-            get => _materialFamily;
-            set
-            {
-                if (_materialFamily == value) return;
-                _materialFamily = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Material3dFamily materialFamily = Material3dFamily.Filament;
         #endregion
 
         #region EnumCollections
 
         #region MaterialFamilies
-        ObservableCollection<Material3dFamily> _materialFamilies = new(
+        [ObservableProperty]
+        ObservableCollection<Material3dFamily> materialFamilies = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
-        public ObservableCollection<Material3dFamily> MaterialFamilies
-        {
-            get => _materialFamilies;
-            set
-            {
-                if (_materialFamilies == value) return;
-
-                _materialFamilies = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
@@ -113,7 +49,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewMaterialTypeDialogViewModel> saveCommand,
             Action<NewMaterialTypeDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Material3dType materialType = null
+            Material3dType? materialType = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
@@ -124,7 +60,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 LoadItem(materialType ?? new Material3dType());
-                Task.Run(async () => await OnDialogVisibleAsync());
+                Task.Run(OnDialogVisibleAsync);
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
             }
             catch (Exception exc)
@@ -136,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

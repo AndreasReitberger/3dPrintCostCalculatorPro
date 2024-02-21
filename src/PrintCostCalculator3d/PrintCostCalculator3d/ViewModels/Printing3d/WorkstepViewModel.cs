@@ -1,17 +1,11 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -27,7 +21,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
-    public class WorkstepViewModel : ViewModelBase
+    public partial class WorkstepViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -35,82 +29,27 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Properties
 
-        ObservableCollection<Workstep> _worksteps = new();
-        public ObservableCollection<Workstep> Worksteps
-        {
-            get => _worksteps;
-            set
-            {
-                if (_worksteps == value)
-                {
-                    return;
-                }
-                _worksteps = value;
-                OnPropertyChanged();
-            }
-
-        }
-
         #region WorkstepViews
-        public ICollectionView WorkstepViews
-        {
-            get => _WorkstepViews;
-            set
-            {
-                if (_WorkstepViews != value)
-                {
-                    _WorkstepViews = value;
-                    OnPropertyChanged(nameof(WorkstepViews));
-                }
-            }
-        }
-        ICollectionView _WorkstepViews;
 
-        WorkstepViewInfo _selectedWorkstepView;
-        public WorkstepViewInfo SelectedWorkstepView
-        {
-            get => _selectedWorkstepView;
-            set
-            {
-                if (_selectedWorkstepView != value)
-                {
-                    _selectedWorkstepView = value;
-                    OnPropertyChanged(nameof(SelectedWorkstepView));
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? workstepViews;
 
-        IList _selectedWorkstepsView = new ArrayList();
-        public IList SelectedWorkstepsView
-        {
-            get => _selectedWorkstepsView;
-            set
-            {
-                if (_selectedWorkstepsView != value)
-                {
-                    _selectedWorkstepsView = value;
-                    OnPropertyChanged(nameof(SelectedWorkstepsView));
-                }
-            }
-        }
+        [ObservableProperty]
+        WorkstepViewInfo? selectedWorkstepView;
 
+        [ObservableProperty]
+        IList selectedWorkstepsView = new ArrayList();
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
-        {
-            get => _listViewItemTemplate;
-            set
-            {
-                if (_listViewItemTemplate == value) return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
         #endregion
@@ -118,36 +57,28 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Search
-        string _searchWorksteps = string.Empty;
-        public string SearchWorksteps
+
+        [ObservableProperty]
+        string searchWorksteps = string.Empty;
+        partial void OnSearchWorkstepsChanged(string value)
         {
-            get => _searchWorksteps;
-            set
+            WorkstepViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchWorksteps != value)
+                WorkstepViewInfo? m = o as WorkstepViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return m.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchWorksteps = value;
-
-                    WorkstepViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        WorkstepViewInfo m = o as WorkstepViewInfo;
-                        string[] patterns = _searchWorksteps.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return m.Name.ToLower().Contains(_searchWorksteps.ToLower());
-                        else
-                        {
-                            return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
-                        }
-                    };
-
-                    OnPropertyChanged(nameof(SearchWorksteps));
+                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion 
 
         #region Constructor, LoadSettings
@@ -158,7 +89,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void Worksteps_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -169,7 +100,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

@@ -1,16 +1,10 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,7 +20,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
-    public class PrinterViewModel : ViewModelBase
+    public partial class PrinterViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -34,111 +28,53 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Properties
 
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
-            }
+        [ObservableProperty]
+        ICollectionView? printerViews;
 
-        }
+        [ObservableProperty]
+        PrinterViewInfo? selectedPrinterView;
 
-        public ICollectionView PrinterViews
-        {
-            get => _PrinterViews;
-            set
-            {
-                if (_PrinterViews != value)
-                {
-                    _PrinterViews = value;
-                    OnPropertyChanged(nameof(PrinterViews));
-                }
-            }
-        }
-        ICollectionView _PrinterViews;
+        [ObservableProperty]
+        IList selectedPrintersView = new ArrayList();
 
-        PrinterViewInfo _selectedPrinterView;
-        public PrinterViewInfo SelectedPrinterView
-        {
-            get => _selectedPrinterView;
-            set
-            {
-                if (_selectedPrinterView != value)
-                {
-                    _selectedPrinterView = value;
-                    OnPropertyChanged(nameof(SelectedPrinterView));
-                }
-            }
-        }
-
-        IList _selectedPrintersView = new ArrayList();
-        public IList SelectedPrintersView
-        {
-            get => _selectedPrintersView;
-            set
-            {
-                if (Equals(value, _selectedPrintersView))
-                    return;
-
-                _selectedPrintersView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
-        {
-            get => _listViewItemTemplate;
-            set
-            {
-                if (_listViewItemTemplate == value) return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
         #endregion
 
         #region Search
-        string _searchPrinter = string.Empty;
-        public string SearchPrinter
+
+        [ObservableProperty]
+        string searchPrinter = string.Empty;
+        partial void OnSearchPrinterChanged(string value)
         {
-            get => _searchPrinter;
-            set
+            PrinterViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchPrinter != value)
+                PrinterViewInfo? p = o as PrinterViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchPrinter = value;
-
-                    PrinterViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        PrinterViewInfo p = o as PrinterViewInfo;
-                        string[] patterns = _searchPrinter.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchPrinter.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged(nameof(SearchPrinter));
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -156,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

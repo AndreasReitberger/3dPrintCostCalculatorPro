@@ -1,12 +1,7 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
@@ -14,110 +9,44 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class NewSlicerCommandDialogViewModel : ViewModelBase
+    public partial class NewSlicerCommandDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        Slicer3d? slicer;
+        partial void OnSlicerChanged(Slicer3d? value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_ActiveSlicer, value);
             }
         }
 
-        Slicer3d _slicer;
-        public Slicer3d Slicer
-        {
-            get => _slicer;
-            set
-            {
-                if (_slicer == value) return;
+        [ObservableProperty]
+        string name = string.Empty;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_ActiveSlicer, value);
-                }
-                _slicer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool autoAddFilePath = true;
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name != value)
-                {
-                    _name = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string slicerCommand = string.Empty;
 
-        bool _autoAddFilePath = true;
-        public bool AutoAddFilePath
-        {
-            get => _autoAddFilePath;
-            set
-            {
-                if (_autoAddFilePath == value) return;
-                _autoAddFilePath = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string outputFileFormat = "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
 
-        string _slicerCommand = string.Empty;
-        public string SlicerCommand
-        {
-            get => _slicerCommand;
-            set
-            {
-                if (_slicerCommand != value)
-                {
-                    _slicerCommand = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        string _outputFileFormat = "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
-        public string OutputFileFormat
-        {
-            get => _outputFileFormat;
-            set
-            {
-                if (_outputFileFormat == value) return;
-
-                _outputFileFormat = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Slicers
-        ObservableCollection<Slicer3d> _slicers = new();
-        public ObservableCollection<Slicer3d> Slicers
-        {
-            get => _slicers;
-            set
-            {
-                if (_slicers == value) return;
-                _slicers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Slicer3d> slicers = [];
+
         #endregion
 
         #region Constructor
@@ -125,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewSlicerCommandDialogViewModel> saveCommand,
             Action<NewSlicerCommandDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Slicer3dCommand cmd = null
+            Slicer3dCommand? cmd = null
             )
         {
             _dialogCoordinator = dialogCoordinator;
@@ -150,7 +79,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         AutoAddFilePath = tempCMD.AutoAddFilePath;
                         OutputFileFormat = tempCMD.OutputFilePatternString ?? "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
                     }
-                    Task.Run(async () => await OnViewVisibleAsync());
+                    Task.Run(OnViewVisibleAsync);
                 }
                 catch (Exception exc)
                 {
@@ -158,7 +87,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     EventManager.Instance.LogError(exc);
                 }
 
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -170,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

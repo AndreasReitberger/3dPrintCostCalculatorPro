@@ -1,25 +1,17 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Messaging;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -38,10 +30,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         [ObservableProperty]
-        ICollectionView calculationViews;
+        ICollectionView? calculationViews;
 
         [ObservableProperty]
-        Calculation3d selectedCalculation;
+        Calculation3d? selectedCalculation;
 
         [ObservableProperty]
         IList selectedCalculations = new ArrayList();
@@ -91,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

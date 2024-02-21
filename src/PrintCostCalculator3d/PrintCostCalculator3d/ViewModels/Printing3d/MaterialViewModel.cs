@@ -1,16 +1,10 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -22,12 +16,11 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
-    public class MaterialViewModel : ViewModelBase
+    public partial class MaterialViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -36,115 +29,56 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         #region MaterialViews
-        public ICollectionView MaterialViews
-        {
-            get => _MaterialViews;
-            set
-            {
-                if (_MaterialViews != value)
-                {
-                    _MaterialViews = value;
-                    OnPropertyChanged(nameof(MaterialViews));
-                }
-            }
-        }
-        ICollectionView _MaterialViews;
 
-        MaterialViewInfo _selectedMaterialView;
-        public MaterialViewInfo SelectedMaterialView
-        {
-            get => _selectedMaterialView;
-            set
-            {
-                if (_selectedMaterialView != value)
-                {
-                    _selectedMaterialView = value;
-                    OnPropertyChanged(nameof(SelectedMaterialView));
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? materialViews;
 
-        IList _selectedMaterialsView = new ArrayList();
-        public IList SelectedMaterialsView
-        {
-            get => _selectedMaterialsView;
-            set
-            {
-                if (_selectedMaterialsView != value)
-                {
-                    _selectedMaterialsView = value;
-                    OnPropertyChanged(nameof(SelectedMaterialsView));
-                }
-            }
-        }
+        [ObservableProperty]
+        MaterialViewInfo? selectedMaterialView;
+
+        [ObservableProperty]
+        IList selectedMaterialsView = new ArrayList();
 
         #endregion
 
-        ObservableCollection<Material3d> _material = new();
-        public ObservableCollection<Material3d> Materials
-        {
-            get => _material;
-            set
-            {
-                if (_material == value)
-                {
-                    return;
-                }
-                _material = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
+
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
         {
-            get => _listViewItemTemplate;
-            set
+            if (!IsLoading)
             {
-                if (_listViewItemTemplate == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
         #endregion
 
         #region Search
-        string _searchMaterial = string.Empty;
-        public string SearchMaterial
+
+        [ObservableProperty]
+        string searchMaterial = string.Empty;
+        partial void OnSearchMaterialChanged(string value)
         {
-            get => _searchMaterial;
-            set
+            MaterialViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchMaterial != value)
+                MaterialViewInfo? m = o as MaterialViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return m.Name.ToLower().Contains(value.ToLower()) || m.Material.SKU.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchMaterial = value;
-
-                    MaterialViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        MaterialViewInfo m = o as MaterialViewInfo;
-                        string[] patterns = _searchMaterial.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return m.Name.ToLower().Contains(_searchMaterial.ToLower()) || m.Material.SKU.ToLower().Contains(_searchMaterial.ToLower());
-                        else
-                        {
-                            return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Material.SKU.ToLower().Contains);
-                        }
-                    };
-
-                    OnPropertyChanged(nameof(SearchMaterial));
+                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Material.SKU.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -160,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

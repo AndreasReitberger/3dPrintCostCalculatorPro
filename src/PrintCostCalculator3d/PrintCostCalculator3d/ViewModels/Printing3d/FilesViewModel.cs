@@ -1,12 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
@@ -35,10 +31,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region WorkstepViews
 
         [ObservableProperty]
-        ICollectionView filesView;
+        ICollectionView? filesView;
 
         [ObservableProperty]
-        FileViewInfo selectedFileView;
+        FileViewInfo? selectedFileView;
 
         [ObservableProperty]
         IList selectedFilesView = new ArrayList();
@@ -67,13 +63,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             if (value is not null)
             {
-                FilesView.Refresh();
+                FilesView?.Refresh();
 
                 ICollectionView view = CollectionViewSource.GetDefaultView(FilesView);
                 IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
                 view.Filter = o =>
                 {
-                    FileViewInfo m = o as FileViewInfo;
+                    FileViewInfo? m = o as FileViewInfo;
                     string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                     if (patterns.Length == 1 || patterns.Length == 0)
                         return m.Name.ToLower().Contains(value.ToLower());
@@ -99,7 +95,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

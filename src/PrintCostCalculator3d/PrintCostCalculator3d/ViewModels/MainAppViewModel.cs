@@ -472,7 +472,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Events
 
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null)
             {

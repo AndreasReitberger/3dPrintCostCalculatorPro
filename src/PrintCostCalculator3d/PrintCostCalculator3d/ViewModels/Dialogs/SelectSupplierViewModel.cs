@@ -1,9 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Utilities;
-using System;
+﻿using MahApps.Metro.Controls.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -12,54 +7,23 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class SelectSupplierViewModel : ViewModelBase
+    public partial class SelectSupplierViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         #endregion
 
         #region Properties
-        ObservableCollection<Supplier> _suppliers = new();
-        public ObservableCollection<Supplier> Suppliers
-        {
-            get => _suppliers;
-            set
-            {
-                if (value == _suppliers)
-                    return;
 
-                _suppliers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Supplier> suppliers = [];
 
-        Supplier _SelectedSupplier;
-        public Supplier SelectedSupplier
-        {
-            get => _SelectedSupplier;
-            set
-            {
-                if (value == _SelectedSupplier)
-                    return;
+        [ObservableProperty]
+        Supplier? selectedSupplier;
 
-                _SelectedSupplier = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedSuppliers = new ArrayList();
 
-        IList _SelectedSuppliers = new ArrayList();
-        public IList SelectedSuppliers
-        {
-            get => _SelectedSuppliers;
-            set
-            {
-                if (value == _SelectedSuppliers)
-                    return;
-
-                _SelectedSuppliers = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -74,7 +38,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Task.Run(async () => await OnDialogVisibleAsync());
+            Task.Run(OnDialogVisibleAsync);
         }
         public SelectSupplierViewModel(
             Action<SelectSupplierViewModel> saveCommand,
@@ -90,14 +54,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Task.Run(async () => await OnDialogVisibleAsync());
+            Task.Run(OnDialogVisibleAsync);
         }
 
 
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

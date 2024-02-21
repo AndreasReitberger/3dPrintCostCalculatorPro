@@ -1,11 +1,9 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
-using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -75,7 +73,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());
-                Gcodes = files ?? new ObservableCollection<_File>();
+                Gcodes = files ?? [];
                 Location = location ?? Locations[0];
                 Target = target;
                 Server = OctoPrintClient.Instance;
@@ -90,7 +88,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

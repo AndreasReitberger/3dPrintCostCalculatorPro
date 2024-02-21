@@ -1,13 +1,6 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.WorkstepAdditions;
-using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -17,165 +10,61 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewWorkstepDialogViewModel : ViewModelBase
+    public partial class NewWorkstepDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string name = string.Empty;
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        CalculationType calculationType = CalculationType.PerPiece;
 
-        CalculationType _calcType = CalculationType.PerPiece;
-        public CalculationType CalculationType
-        {
-            get => _calcType;
-            set
-            {
-                if (_calcType == value) return;
-                _calcType = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        WorkstepType type = WorkstepType.Post;
 
-        WorkstepType _type = WorkstepType.Post;
-        public WorkstepType Type
-        {
-            get => _type;
-            set
-            {
-                if (_type == value) return;
-                _type = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        WorkstepCategory? category;
 
-        WorkstepCategory _category;
-        public WorkstepCategory Category
-        {
-            get => _category;
-            set
-            {
-                if (_category == value) return;
-                _category = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double amount = 0;
 
-        double _amount = 0;
-        public double Amount
-        {
-            get => _amount;
-            set
-            {
-                if (_amount == value) return;
-                _amount = value;
-                OnPropertyChanged();
-            }
-        }
-
-        TimeSpan _duration = TimeSpan.Zero;
-        public TimeSpan Duration
-        {
-            get => _duration;
-            set
-            {
-                if (_duration == value) return;
-                _duration = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        TimeSpan duration = TimeSpan.Zero;
         #endregion
 
         #region EnumCollections
 
         #region WorkstepTypes
-        ObservableCollection<WorkstepType> _workstepTypes = new(
+        [ObservableProperty]
+        ObservableCollection<WorkstepType> workstepTypes = new(
             Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
             );
-        public ObservableCollection<WorkstepType> WorkstepTypes
-        {
-            get => _workstepTypes;
-            set
-            {
-                if (_workstepTypes == value) return;
-                _workstepTypes = value;
-                OnPropertyChanged();
-            }
-        }
 
         #endregion
 
         #region CalculationTypes
-        ObservableCollection<CalculationType> _calculationTypes = new(
+        [ObservableProperty]
+        ObservableCollection<CalculationType> calculationTypes = new(
             Enum.GetValues(typeof(CalculationType)).Cast<CalculationType>().ToList()
             );
-        public ObservableCollection<CalculationType> CalculationTypes
-        {
-            get => _calculationTypes;
-            set
-            {
-                if (_calculationTypes == value) return;
-
-                _calculationTypes = value;
-                OnPropertyChanged();
-
-            }
-        }
 
         #endregion
 
         #endregion
 
         #region Settings
-        ObservableCollection<WorkstepCategory> _categories = new();
-        public ObservableCollection<WorkstepCategory> Categories
-        {
-            get => _categories;
-            set
-            {
-                if (_categories == value) return;
-                _categories = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<WorkstepCategory> categories = [];
         #endregion
 
         #region Constructor, LoadSettings
@@ -183,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewWorkstepDialogViewModel> saveCommand,
             Action<NewWorkstepDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Workstep workstep = null
+            Workstep? workstep = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -209,7 +98,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
