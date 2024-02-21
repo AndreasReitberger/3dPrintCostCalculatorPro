@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;

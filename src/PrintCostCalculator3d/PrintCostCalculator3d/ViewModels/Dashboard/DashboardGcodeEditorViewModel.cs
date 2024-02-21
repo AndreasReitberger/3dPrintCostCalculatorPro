@@ -30,7 +30,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
-    public class DashboardGcodeEditorViewModel : PaneViewModel
+    public partial class DashboardGcodeEditorViewModel : PaneViewModel
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -38,190 +38,82 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Properties
-        public DashboardTabContentType TabContentType { get; set; }
 
-        bool _isEdit;
-        public bool IsEdit
+        [ObservableProperty]
+        DashboardTabContentType tabContentType;
+
+        [ObservableProperty]
+        bool isEdit;
+
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
+
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+        partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
-
-                _isEdit = value;
-                OnPropertyChanged();
-            }
+            SharedCalculatorInstance.Gcodes = value;
         }
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
-        {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes == value)
-                {
-                    return;
-                }
-
-                _gcodes = value;
-                SharedCalculatorInstance.Gcodes = _gcodes;
-                OnPropertyChanged();
-            }
-        }
-
-        Gcode _gcode;
-        public Gcode Gcode
-        {
-            get => _gcode;
-            set
-            {
-                if (_gcode != value)
-                {
-                    _gcode = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        Gcode gcode;
 
         #region SyntaxHighlighter
-        string _filePath = string.Empty;
-        public string FilePath
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(FileName))]
+        [NotifyPropertyChangedFor(nameof(Title))]
+        string filePath = string.Empty;
+        partial void OnFilePathChanged(string value)
         {
-            get => _filePath;
-            set
-            {
-                if (_filePath == value)
-                    return;
-                _filePath = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(FileName));
-                OnPropertyChanged(nameof(Title));
-                ReadFile(FilePath);
-            }
+            ReadFile(value);
         }
 
-        public string FileName
+        public string FileName => string.IsNullOrEmpty(FilePath) ? 
+            string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty) : 
+            string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
+
+        [ObservableProperty]
+        TextDocument document = new();
+        partial void OnDocumentChanged(TextDocument value)
         {
-            get
-            {
-                if (string.IsNullOrEmpty(FilePath))
-                    return string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty);
-                return string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
-            }
+            IsDirty = true;
         }
 
-        TextDocument _document = new();
-        public TextDocument Document
+        [ObservableProperty]
+        IHighlightingDefinition? highlightDef = null;
+        partial void OnHighlightDefChanged(IHighlightingDefinition? value)
         {
-            get => _document;
-            set
-            {
-                if (_document == value)
-                    return;
-                _document = value;
-                OnPropertyChanged();
-                IsDirty = true;
-            }
-        }
-
-        IHighlightingDefinition _highlightdef = null;
-        public IHighlightingDefinition HighlightDef
-        {
-            get => _highlightdef;
-            set
-            {
-                if (_highlightdef == value)
-                    return;
-                _highlightdef = value;
-                OnPropertyChanged();
-                IsDirty = true;
-            }
+            IsDirty = true;
         }
 
         public new string Title
         {
-            get => Path.GetFileName(this.FilePath) + (IsDirty ? "*" : string.Empty);
+            get => Path.GetFileName(FilePath) + (IsDirty ? "*" : string.Empty);
             set => base.Title = value;
         }
 
-        bool _isDirty = false;
-        public bool IsDirty
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(Title))]
+        [NotifyPropertyChangedFor(nameof(FileName))]
+        bool isDirty = false;
+        partial void OnIsDirtyChanged(bool value)
         {
-            get { return _isDirty; }
-            set
-            {
-                if (_isDirty != value)
-                {
-                    _isDirty = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(Title));
-                    OnPropertyChanged(nameof(FileName));
-                }
-            }
         }
 
-        bool _isReadOnly = false;
-        public bool IsReadOnly
-        {
-            get => _isReadOnly;
+        [ObservableProperty]
+        bool isReadOnly = false;
 
-            protected set
-            {
-                if (_isReadOnly == value)
-                    return;
-                _isReadOnly = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string isReadOnlyReason = string.Empty;
 
-        string _IsReadOnlyReason = string.Empty;
-        public string IsReadOnlyReason
-        {
-            get => _IsReadOnlyReason;
-
-            protected set
-            {
-                if (_IsReadOnlyReason == value)
-                    return;
-                _IsReadOnlyReason = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions = new()
+        [ObservableProperty]
+        ICSharpCode.AvalonEdit.TextEditorOptions textOptions = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
         };
 
-        public ICSharpCode.AvalonEdit.TextEditorOptions TextOptions
-        {
-            get => _TextOptions;
-
-            set
-            {
-                if (_TextOptions == value)
-                    return;
-                _TextOptions = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Tabs
@@ -230,70 +122,42 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
+        [ObservableProperty]
+        int selectedTabIndex;
 
-                _selectedTabIndex = value;
-                //Gcode = Gcodes[SelectedTabIndex];
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
+
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
         {
-            get => _expandProfileView;
-            set
+            if (!IsLoading)
             {
-                if (value == _expandProfileView)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ExpandProfileView, value);
-                }
-
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                {
-                    ResizeProfile(false);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ExpandProfileView, value);
+            }
+            if (_canProfileWidthChange)
+            {
+                ResizeProfile(false);
             }
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
-                {
-                    // Do not save the size when collapsed
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ProfileWidth, value.Value);
-                }
-
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                {
-                    ResizeProfile(true);
-                }
-                OnPropertyChanged();
+                // Do not save the size when collapsed
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeViewer_ProfileWidth, value.Value);
+            }
+            if (_canProfileWidthChange)
+            {
+                ResizeProfile(true);
             }
         }
 
@@ -302,33 +166,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Settings
-        bool _WordWrap = false;
-        public bool WordWrap
-        {
-            get => _WordWrap;
 
-            set
-            {
-                if (_WordWrap == value)
-                    return;
-                _WordWrap = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool wordWrap = false;
 
-        bool _ShowLineNumbers = false;
-        public bool ShowLineNumbers
-        {
-            get => _ShowLineNumbers;
+        [ObservableProperty]
+        bool showLineNumbers = false;
 
-            set
-            {
-                if (_ShowLineNumbers == value)
-                    return;
-                _ShowLineNumbers = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -354,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 InterTabClient = new DragablzInterTabClient(ApplicationName.Dashboard);
                 if (Gcodes != null && Gcodes.Count > 0)
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>();
+                    TabItems = [];
                     foreach (Gcode file in Gcodes)
                     {
                         TabItems.Add(new DragablzTabItem(file.FileName, new CodeEditorViewTemplate(_tabId, file), _tabId));
@@ -363,10 +207,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>
-                    {
+                    TabItems =
+                    [
                         //new DragablzTabItem(Strings.NewTab, new CodeEditorViewTemplate(_tabId), _tabId)
-                    };
+                    ];
                 }
                 RegisterMessages();
             }
@@ -390,9 +234,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (msg != null && msg.GcodeFiles.Count > 0)
                 {
-                    foreach (var gcode in msg.GcodeFiles)
+                    foreach (Gcode gcode in msg.GcodeFiles)
                     {
-                        var tabItem = TabItems.FirstOrDefault(tab => tab.Header == gcode.FileName);
+                        DragablzTabItem? tabItem = TabItems.FirstOrDefault(tab => tab.Header == gcode.FileName);
                         if (tabItem == null)
                         {
                             TabItems.Add(new DragablzTabItem(gcode.FileName, new CodeEditorViewTemplate(_tabId, gcode), _tabId++));
@@ -422,12 +266,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             OnPropertyChanged(nameof(Gcodes));
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e.NewItems)
+                            foreach (var gc in e?.NewItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -437,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e.OldItems)
+                            foreach (var gc in e?.OldItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -784,10 +628,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     using (FileStream fs = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
                     {
                         using StreamReader reader = FileReader.OpenStream(fs, Encoding.UTF8);
-                        _document = new TextDocument(reader.ReadToEnd());
+                        Document = new TextDocument(reader.ReadToEnd());
                     }
 
-                    ContentId = _filePath;
+                    ContentId = FilePath;
                 }
             }
             catch (Exception exc)

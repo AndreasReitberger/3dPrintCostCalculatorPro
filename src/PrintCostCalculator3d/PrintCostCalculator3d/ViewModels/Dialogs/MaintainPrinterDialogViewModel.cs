@@ -1,9 +1,6 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
-using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
@@ -58,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<MaintainPrinterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Printer3d printer,
-            Maintenance3d maintenance = null
+            Maintenance3d? maintenance = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -68,10 +65,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             Printer = printer;
             IsEdit = maintenance != null;
@@ -91,11 +84,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-        }
-
-        void LoadSettings()
-        {
-
         }
         #endregion
 

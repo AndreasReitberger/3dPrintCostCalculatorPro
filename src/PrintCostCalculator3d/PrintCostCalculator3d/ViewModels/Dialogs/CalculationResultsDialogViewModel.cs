@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.Print3d.Utilities;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;

@@ -1,109 +1,39 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewManufacturerViewModel : ViewModelBase
+    public partial class NewManufacturerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string name = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string debitorNumber = string.Empty;
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string countryCode = string.Empty;
 
-        string _debitorNumber = string.Empty;
-        public string DebitorNumber
-        {
-            get => _debitorNumber;
-            set
-            {
-                if (_debitorNumber == value) return;
-                _debitorNumber = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string shopUri = string.Empty;
 
-        string _countryCode = string.Empty;
-        public string CountryCode
-        {
-            get => _countryCode;
-            set
-            {
-                if (_countryCode == value) return;
-                _countryCode = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isActive = true;
 
-        string _shopUri = string.Empty;
-        public string ShopUri
-        {
-            get => _shopUri;
-            set
-            {
-                if (_shopUri == value) return;
-                _shopUri = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _isActive = true;
-        public bool IsActive
-        {
-            get => _isActive;
-            set
-            {
-                if (_isActive == value) return;
-                _isActive = value;
-                OnPropertyChanged(nameof(IsActive));
-
-            }
-        }
         #endregion
 
         #region Constructors
@@ -111,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewManufacturerViewModel> saveCommand,
             Action<NewManufacturerViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Manufacturer manufacturer = null
+            Manufacturer? manufacturer = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));

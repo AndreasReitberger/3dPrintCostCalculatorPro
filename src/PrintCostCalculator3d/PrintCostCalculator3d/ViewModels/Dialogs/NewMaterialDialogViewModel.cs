@@ -1,15 +1,9 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -21,455 +15,131 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewMaterialDialogViewModel : ViewModelBase
+    public partial class NewMaterialDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Module
-        int _defaultAttributesTabIndex = 0;
-        public int DefaultAttributesTabIndex
-        {
-            get => _defaultAttributesTabIndex;
-            set
-            {
-                if (value == _defaultAttributesTabIndex)
-                    return;
+        [ObservableProperty]
+        int defaultAttributesTabIndex = 0;
 
-                _defaultAttributesTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
-        Material3d _material;
-        public Material3d Material
-        {
-            get => _material;
-            set
-            {
-                if (value == _material)
-                    return;
+        [ObservableProperty]
+        Material3d? _material;
 
-                _material = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string name = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string sKU = string.Empty;
 
-        string _name;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double price = 25;
 
-            }
-        }
+        [ObservableProperty]
+        Unit unit = Unit.Kilogram;
 
-        string _sku;
-        public string SKU
-        {
-            get => _sku;
-            set
-            {
-                if (_sku == value) return;
-                _sku = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double packageSize = 1;
 
-            }
-        }
+        [ObservableProperty]
+        double density = 1.20f;
 
-        double _price = 25;
-        public double Price
-        {
-            get { return _price; }
-            set
-            {
-                if (_price == value) return;
-                _price = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Material3dType? typeOfMaterial;
 
-        Unit _unit = Unit.Kilogram;
-        public Unit Unit
-        {
-            get => _unit;
-            set
-            {
-                if (_unit == value) return;
-                _unit = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        Material3dFamily materialFamily = Material3dFamily.Filament;
 
-            }
-        }
+        [ObservableProperty]
+        Manufacturer? manufacturer;
 
-        double _size = 1;
-        public double PackageSize
-        {
-            get => _size;
-            set
-            {
-                if (_size != value)
-                {
-                    _size = value;
-                    OnPropertyChanged(nameof(PackageSize));
-                }
-            }
-        }
+        [ObservableProperty]
+        Supplier? supplier;
 
-        double _density = 1.20f;
-        public double Density
-        {
-            get => _density;
-            set
-            {
-                if (_density == value) return;
-                _density = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string linkToReorder = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string attributeName = string.Empty;
 
-        Material3dType _typeOfMaterial;
-        public Material3dType TypeOfMaterial
-        {
-            get => _typeOfMaterial;
-            set
-            {
-                if (_typeOfMaterial == value) return;
-                _typeOfMaterial = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double attributeValue = 0;
 
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Material3dAttribute> attributes = [];
 
+        [ObservableProperty]
+        ObservableCollection<Material3dProcedureAttribute> procedureAttributes = [];
 
-        Material3dFamily _materialFamily = Material3dFamily.Filament;
-        public Material3dFamily MaterialFamily
-        {
-            get => _materialFamily;
-            set
-            {
-                if (_materialFamily == value) return;
-                _materialFamily = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Material3dAttribute? selectedAttribute;
 
-        Manufacturer _manufacturer;
-        public Manufacturer Manufacturer
-        {
-            get => _manufacturer;
-            set
-            {
-                if (_manufacturer == value) return;
-                _manufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedAttributes = new ArrayList();
 
-        Supplier _supplier;
-        public Supplier Supplier
-        {
-            get => _supplier;
-            set
-            {
-                if (_supplier == value) return;
-                _supplier = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double refreshingRate = 30;
 
-        string _linkShop;
-        public string LinkToReorder
-        {
-            get => _linkShop;
-            set
-            {
-                if (_linkShop == value) return;
-                _linkShop = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double factorLiterToKg = 1;
 
-        string _attributeName = "";
-        public string AttributeName
-        {
-            get => _attributeName;
-            set
-            {
-                if (_attributeName == value) return;
-                _attributeName = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string safetyDatasheet = string.Empty;
 
-        double _attributeValue = 0;
-        public double AttributeValue
-        {
-            get => _attributeValue;
-            set
-            {
-                if (_attributeValue == value) return;
-                _attributeValue = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string technicalDatasheet = string.Empty;
 
-        ObservableCollection<Material3dAttribute> _attributes = new();
-        public ObservableCollection<Material3dAttribute> Attributes
-        {
-            get => _attributes;
-            set
-            {
-                if (_attributes == value) return;
-                _attributes = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        ObservableCollection<Material3dProcedureAttribute> _procedureAttributes = new();
-        public ObservableCollection<Material3dProcedureAttribute> ProcedureAttributes
-        {
-            get => _procedureAttributes;
-            set
-            {
-                if (_procedureAttributes == value) return;
-                _procedureAttributes = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        Material3dAttribute _selectedMaterialView;
-        public Material3dAttribute SelectedAttribute
-        {
-            get => _selectedMaterialView;
-            set
-            {
-                if (_selectedMaterialView == value) return;
-
-                _selectedMaterialView = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        IList _selectedAttributes = new ArrayList();
-        public IList SelectedAttributes
-        {
-            get => _selectedAttributes;
-            set
-            {
-                if (_selectedAttributes == value) return;
-
-                _selectedAttributes = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        double _refreshingRate = 30;
-        public double RefreshingRate
-        {
-            get => _refreshingRate;
-            set
-            {
-                if (_refreshingRate == value) return;
-
-                _refreshingRate = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        double _factorLiterToKg = 1;
-        public double FactorLiterToKg
-        {
-            get => _factorLiterToKg;
-            set
-            {
-                if (_factorLiterToKg == value) return;
-
-                _factorLiterToKg = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        string _safetyDatasheet;
-        public string SafetyDatasheet
-        {
-            get => _safetyDatasheet;
-            set
-            {
-                if (_safetyDatasheet == value) return;
-                _safetyDatasheet = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _technicalDatasheet;
-        public string TechnicalDatasheet
-        {
-            get => _technicalDatasheet;
-            set
-            {
-                if (_technicalDatasheet == value) return;
-                _technicalDatasheet = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region EnumCollections
 
         #region MaterialFamilies
-        ObservableCollection<Material3dFamily> _materialFamilies = new(
+        [ObservableProperty]
+        ObservableCollection<Material3dFamily> materialFamilies = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
-        public ObservableCollection<Material3dFamily> MaterialFamilies
-        {
-            get => _materialFamilies;
-            set
-            {
-                if (_materialFamilies == value) return;
-
-                _materialFamilies = value;
-                OnPropertyChanged();
-
-            }
-        }
-
         #endregion
 
         #region Units
-        ObservableCollection<Unit> _units = new(
+        [ObservableProperty]
+        ObservableCollection<Unit> units = new(
             Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
             );
-        public ObservableCollection<Unit> Units
-        {
-            get => _units;
-            set
-            {
-                if (_units == value) return;
-
-                _units = value;
-                OnPropertyChanged();
-
-            }
-        }
-
         #endregion
 
         #endregion
 
         #region DefaultAttributes
-        ObservableCollection<string> _defaultAttributes = new();
-        public ObservableCollection<string> DefaultAttributes
+        [ObservableProperty]
+        ObservableCollection<string> defaultAttributes = [];
+        partial void OnDefaultAttributesChanged(ObservableCollection<string> value)
         {
-            get => _defaultAttributes;
-            set
+            if (!IsLoading)
             {
-                if (_defaultAttributes == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, value);
-                    //SettingsManager.Current.MaterialAttributes = value;
-                }
-                _defaultAttributes = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, value);
             }
         }
 
         #endregion
 
         #region Settings
-        ObservableCollection<Manufacturer> _manufactures = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufactures;
-            set
-            {
-                if (value == _manufactures) return;
-                _manufactures = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<Supplier> _suppliers = new();
-        public ObservableCollection<Supplier> Suppliers
-        {
-            get => _suppliers;
-            set
-            {
-                if (_suppliers == value) return;
-                _suppliers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<Supplier> suppliers = [];
 
-        ObservableCollection<Material3dType> _materialTypes = new();
-        public ObservableCollection<Material3dType> MaterialTypes
-        {
-            get => _materialTypes;
-            set
-            {
-                if (_materialTypes == value)
-                {
-                    return;
-                }
-                _materialTypes = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView MaterialTypeViews
-        {
-            get => _materialTypeViews;
-            set
-            {
-                if (_materialTypeViews != value)
-                {
-                    _materialTypeViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _materialTypeViews;
+        [ObservableProperty]
+        ICollectionView? materialTypeViews;
         #endregion
 
         #region Constructor, LoadSettings
@@ -478,7 +148,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewMaterialDialogViewModel> saveCommand,
             Action<NewMaterialDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Material3d material = null
+            Material3d? material = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -487,7 +157,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             IsEdit = material != null;
             Material = material;
-            /**/
             try
             {
                 Task.Run(async () =>

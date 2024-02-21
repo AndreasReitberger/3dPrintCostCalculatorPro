@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
@@ -17,131 +18,41 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintUploadModelDialogViewModel : ViewModelBase
+    public partial class OctoPrintUploadModelDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        readonly OctoPrintClient Server;
+        readonly OctoPrintClient? Server;
         #endregion
 
         #region Properties
-        bool _isUploading = false;
-        public bool IsUploading
-        {
-            get => _isUploading;
-            set
-            {
-                if (_isUploading == value)
-                    return;
-                _isUploading = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isUploading = false;
 
-        int _Progress = 0;
-        public int Progress
-        {
-            get => _Progress;
-            set
-            {
-                if (_Progress == value)
-                    return;
-                _Progress = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progress = 0;
 
-        string _uploadMessage = string.Empty;
-        public string UploadMessage
-        {
-            get => _uploadMessage;
-            set
-            {
-                if (_uploadMessage == value)
-                    return;
-                _uploadMessage = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string uploadMessage = string.Empty;
 
-        OctoPrintFileLocation _location;
-        public OctoPrintFileLocation Location
-        {
-            get => _location;
-            set
-            {
-                if (_location == value) return;
-                _location = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintFileLocation? location;
 
-        ObservableCollection<OctoPrintFileLocation> _locations = new();
-        public ObservableCollection<OctoPrintFileLocation> Locations
-        {
-            get => _locations; //OctoPrintFileLocation.GetList();
-            set
-            {
-                if (_locations == value) return;
-                _locations = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintFileLocation> locations = [];
 
-        _File _gcode;
-        public _File Gcode
-        {
-            get => _gcode;
-            set
-            {
-                if (_gcode != value)
-                {
-                    _gcode = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        _File? gcode;
 
-        ObservableCollection<_File> _gcodes = new();
-        public ObservableCollection<_File> Gcodes
-        {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes != value)
-                {
-                    _gcodes = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<_File> gcodes = [];
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                    return;
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
 
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string target = "local";
 
-        string _target = "local";
-        public string Target
-        {
-            get => _target;
-            set
-            {
-                if (_target == value)
-                    return;
-                _target = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -149,9 +60,9 @@ namespace PrintCostCalculator3d.ViewModels
             Action<OctoPrintUploadModelDialogViewModel> saveCommand,
             Action<OctoPrintUploadModelDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            OctoPrintFileLocation location = null,
+            OctoPrintFileLocation? location = null,
             string target = "",
-            ObservableCollection<_File> files = null)
+            ObservableCollection<_File>? files = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));

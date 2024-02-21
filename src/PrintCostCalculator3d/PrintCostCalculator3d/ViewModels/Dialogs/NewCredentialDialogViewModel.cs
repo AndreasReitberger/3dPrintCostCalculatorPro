@@ -1,129 +1,58 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using PrintCostCalculator3d.Models.Settings;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Security;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewCredentialDialogViewModel : ViewModelBase
+    public partial class NewCredentialDialogViewModel : ViewModelBase
     {
-        #region Properties
-        Guid _id;
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value)
-                    return;
-
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _name;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value)
-                    return;
-
-                _name = value;
-
-                if (!IsLoading)
-                    HasCredentialInfoChanged();
-
-                OnPropertyChanged();
-            }
-        }
-
-        string _username;
-        public string Username
-        {
-            get => _username;
-            set
-            {
-                if (_username == value)
-                    return;
-
-                _username = value;
-
-                if (!IsLoading)
-                    HasCredentialInfoChanged();
-
-                OnPropertyChanged();
-            }
-        }
-
-        SecureString _password = new();
-        public SecureString Password
-        {
-            get => _password;
-            set
-            {
-                if (value == _password)
-                    return;
-
-                _password = value;
-
-                if (!IsLoading)
-                {
-                    HasCredentialInfoChanged();
-                    ValidatePassword();
-                }
-
-                OnPropertyChanged();
-            }
-        }
+        #region Variables
 
         readonly CredentialInfo _credentialInfo;
+        #endregion
 
-        bool _credentialInfoChanged;
-        public bool CredentialInfoChanged
+        #region Properties
+        [ObservableProperty]
+        Guid id;
+
+        [ObservableProperty]
+        string name;
+        partial void OnNameChanged(string value)
         {
-            get => _credentialInfoChanged;
-            set
-            {
-                if (value == _credentialInfoChanged)
-                    return;
+            if (!IsLoading)
+                HasCredentialInfoChanged();
+        }
 
-                _credentialInfoChanged = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string username;
+        partial void OnUsernameChanged(string value)
+        {
+            if (!IsLoading)
+                HasCredentialInfoChanged();
+        }
+
+        [ObservableProperty]
+        SecureString password = new();
+        partial void OnPasswordChanged(SecureString value)
+        {
+            if (!IsLoading)
+            {
+                HasCredentialInfoChanged();
+                ValidatePassword();
             }
         }
 
-        bool _passwordIsEmpty;
-        public bool PasswordIsEmpty
-        {
-            get => _passwordIsEmpty;
-            set
-            {
-                if (value == _passwordIsEmpty)
-                    return;
 
-                _passwordIsEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool credentialInfoChanged;
 
-        bool _isEdited;
-        public bool IsEdited
-        {
-            get => _isEdited;
-            set
-            {
-                if (value == _isEdited)
-                    return;
+        [ObservableProperty]
+        bool passwordIsEmpty;
 
-                _isEdited = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdited;
+
         #endregion
 
         #region Constructor
@@ -131,7 +60,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewCredentialDialogViewModel> saveCommand,
             Action<NewCredentialDialogViewModel> cancelHandler,
             bool isEdited = false,
-            CredentialInfo credentialInfo = null
+            CredentialInfo? credentialInfo = null
             )
         {
             IsLoading = true;
@@ -139,7 +68,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            _isEdited = isEdited;
+            IsEdited = isEdited;
 
             _credentialInfo = credentialInfo ?? new CredentialInfo();
 

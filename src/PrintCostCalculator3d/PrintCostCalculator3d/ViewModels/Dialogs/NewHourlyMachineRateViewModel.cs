@@ -1,338 +1,154 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewHourlyMachineRateViewModel : ViewModelBase
+    public partial class NewHourlyMachineRateViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         #endregion
 
         #region Properties
-        Guid _id = Guid.NewGuid();
-        public Guid Id
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
+
+        [ObservableProperty]
+        bool isEdit = false;
+
+        [ObservableProperty]
+        Printer3d? printer;
+
+        [ObservableProperty]
+        string name = string.Empty;
+
+        [ObservableProperty]
+        double machineHours = 0;
+        partial void OnMachineHoursChanged(double value)
         {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _isEdit = false;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (_isEdit == value) return;
-
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Printer3d _printer;
-        public Printer3d Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer == value) return;
-                _printer = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _machineHours = 0;
-        public double MachineHours
-        {
-            get => _machineHours;
-            set
-            {
-                if (_machineHours == value) return;
-
-                _machineHours = value;
-                OnPropertyChanged();
-
-                // Dependencies
                 CalculateMachineHourRate();
                 CalculateTotalCosts();
-            }
         }
 
-        bool _isPerYear = false;
-        public bool IsPerYear
+        [ObservableProperty]
+        bool isPerYear = false;
+        partial void OnIsPerYearChanged(bool value)
         {
-            get => _isPerYear;
-            set
-            {
-                if (_isPerYear == value) return;
-
-                _isPerYear = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateDepreciation();
-                CalculateInterest();
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateDepreciation();
+            CalculateInterest();
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        int _usefulLifeYears = 4;
-        public int UsefulLifeYears
+        [ObservableProperty]
+        int usefulLifeYears = 4;
+        partial void OnUsefulLifeYearsChanged(int value)
         {
-            get => _usefulLifeYears;
-            set
-            {
-                if (_usefulLifeYears == value) return;
-
-                _usefulLifeYears = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateDepreciation();
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateDepreciation();
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _depreciation = 0;
-        public double Depreciation
+        [ObservableProperty]
+        double depreciation = 0;
+
+        [ObservableProperty]
+        double interestRate = 3;
+        partial void OnInterestRateChanged(double value)
         {
-            get => _depreciation;
-            set
-            {
-                if (_depreciation == value) return;
-
-                _depreciation = value;
-                OnPropertyChanged();
-
-            }
+            // Dependencies
+            CalculateInterest();
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _interestRate = 3;
-        public double InterestRate
+        [ObservableProperty]
+        double interest = 0;
+
+        [ObservableProperty]
+        double replacementCosts = 0;
+        partial void OnReplacementCostsChanged(double value)
         {
-            get => _interestRate;
-            set
-            {
-                if (_interestRate == value) return;
-
-                _interestRate = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateInterest();
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateDepreciation();
+            CalculateInterest();
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _interest = 0;
-        public double Interest
+        [ObservableProperty]
+        double maintenanceCosts = 0;
+        partial void OnMaintenanceCostsChanged(double value)
         {
-            get => _interest;
-            set
-            {
-                if (_interest == value) return;
-
-                _interest = value;
-                OnPropertyChanged();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
-
-        double _replacementCosts = 0;
-        public double ReplacementCosts
+        [ObservableProperty]
+        double locationCosts = 0;
+        partial void OnLocationCostsChanged(double value)
         {
-            get => _replacementCosts;
-            set
-            {
-                if (_replacementCosts == value) return;
-
-                _replacementCosts = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateDepreciation();
-                CalculateInterest();
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _maintenanceCosts = 0;
-        public double MaintenanceCosts
+        [ObservableProperty]
+        double energyCosts = 0;
+        partial void OnEnergyCostsChanged(double value)
         {
-            get => _maintenanceCosts;
-            set
-            {
-                if (_maintenanceCosts == value) return;
-
-                _maintenanceCosts = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _locationCosts = 0;
-        public double LocationCosts
+        [ObservableProperty]
+        double additionalCosts = 0;
+        partial void OnAdditionalCostsChanged(double value)
         {
-            get => _locationCosts;
-            set
-            {
-                if (_locationCosts == value) return;
-
-                _locationCosts = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _energyCosts = 0;
-        public double EnergyCosts
+        [ObservableProperty]
+        double maintenanceCostsVariable = 0;
+        partial void OnMaintenanceCostsVariableChanged(double value)
         {
-            get => _energyCosts;
-            set
-            {
-                if (_energyCosts == value) return;
-
-                _energyCosts = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _additionalCosts = 0;
-        public double AdditionalCosts
+        [ObservableProperty]
+        double energyCostsVariable = 0;
+        partial void OnEnergyCostsVariableChanged(double value)
         {
-            get => _additionalCosts;
-            set
-            {
-                if (_additionalCosts == value) return;
-
-                _additionalCosts = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _maintenanceCostsVariable = 0;
-        public double MaintenanceCostsVariable
+        [ObservableProperty]
+        double additionalCostsVariable = 0;
+        partial void OnAdditionalCostsVariableChanged(double value)
         {
-            get => _maintenanceCostsVariable;
-            set
-            {
-                if (_maintenanceCostsVariable == value) return;
-
-                _maintenanceCostsVariable = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
+            // Dependencies
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
-        double _energyCostsVariable = 0;
-        public double EnergyCostsVariable
-        {
-            get => _energyCostsVariable;
-            set
-            {
-                if (_energyCostsVariable == value) return;
+        [ObservableProperty]
+        double machineHourRate = 0;
 
-                _energyCostsVariable = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
-        }
-
-        double _additionalCostsVariable = 0;
-        public double AdditionalCostsVariable
-        {
-            get => _additionalCostsVariable;
-            set
-            {
-                if (_additionalCostsVariable == value) return;
-
-                _additionalCostsVariable = value;
-                OnPropertyChanged();
-
-                // Dependencies
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
-            }
-        }
-
-        double _machineHourRate = 0;
-        public double MachineHourRate
-        {
-            get => _machineHourRate;
-            set
-            {
-                if (_machineHourRate == value) return;
-
-                _machineHourRate = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        double _totalCosts = 0;
-        public double TotalCosts
-        {
-            get => _totalCosts;
-            set
-            {
-                if (_totalCosts == value) return;
-
-                _totalCosts = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        double totalCosts = 0;
 
         #endregion
 
@@ -342,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewHourlyMachineRateViewModel> saveCommand,
             Action<NewHourlyMachineRateViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            HourlyMachineRate hourlyMachineRate = null
+            HourlyMachineRate? hourlyMachineRate = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));

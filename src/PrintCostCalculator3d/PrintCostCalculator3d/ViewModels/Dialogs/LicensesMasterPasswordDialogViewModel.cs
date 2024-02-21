@@ -1,41 +1,19 @@
-﻿using PrintCostCalculator3d.Utilities;
-using System;
-using System.Security;
+﻿using System.Security;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class LicensesMasterPasswordDialogViewModel : ViewModelBase
+    public partial class LicensesMasterPasswordDialogViewModel : ViewModelBase
     {
         #region Properties
-        SecureString _password = new();
-        public SecureString Password
-        {
-            get => _password;
-            set
-            {
-                if (value == _password)
-                    return;
 
-                _password = value;
-                ValidatePassword();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        SecureString password = new();
+        partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
-        bool _isPasswordEmpty;
-        public bool IsPasswordEmpty
-        {
-            get => _isPasswordEmpty;
-            set
-            {
-                if (value == _isPasswordEmpty)
-                    return;
+        [ObservableProperty]
+        bool isPasswordEmpty;
 
-                _isPasswordEmpty = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor

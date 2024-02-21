@@ -1,10 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -12,7 +10,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
     public partial class BulkFileInfoInputDialogViewModel : ViewModelBase
     {
         #region Variables
-        //readonly IDialogCoordinator _dialogCoordinator;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
         #endregion
 
@@ -21,7 +18,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Files
 
         [ObservableProperty]
-        File3d file;
+        File3d? file;
 
         [ObservableProperty]
         IList selectedFiles = new ArrayList();

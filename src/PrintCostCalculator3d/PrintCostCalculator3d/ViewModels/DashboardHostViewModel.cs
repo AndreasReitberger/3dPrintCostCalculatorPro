@@ -98,353 +98,148 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                {
-                    ResizeProfile(false);
-                }
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ExpandView, value);
+            }
+            if (_canProfileWidthChange)
+            {
+                ResizeProfile(false);
             }
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
-                {
-                    // Do not save the size when collapsed
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ProfileWidth, value.Value);
-                }
-
-                _profileWidth = value;
-
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-
-                OnPropertyChanged();
+                // Do not save the size when collapsed
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
 
         #region Gcode
-        Gcode _gcode;
-        public Gcode Gcode
+
+        [ObservableProperty]
+        Gcode gcode;
+        partial void OnGcodeChanged(Gcode value)
         {
-            get => _gcode;
-            set
-            {
-                if (_gcode == value) return;
-                _gcode = value;
-                if (_gcode != SharedCalculatorInstance.Gcode)
-                    SharedCalculatorInstance.Gcode = value;
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.Gcode)
+                SharedCalculatorInstance.Gcode = value;
         }
 
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+        partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes == value) return;
-                _gcodes = value;
-                SharedCalculatorInstance.Gcodes = _gcodes;
-                OnPropertyChanged();
-            }
+            SharedCalculatorInstance.Gcodes = value;
         }
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                    return;
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
 
-        bool _isSendingGcode = false;
-        public bool IsSendingGcode
-        {
-            get => _isSendingGcode;
-            set
-            {
-                if (_isSendingGcode == value)
-                    return;
-                _isSendingGcode = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isSendingGcode = false;
+
         #endregion
 
         #region Stl
-        Stl _stlFile;
-        public Stl StlFile
-        {
-            get => _stlFile;
-            set
-            {
-                if (_stlFile == value) return;
-                _stlFile = value;
-                if (_stlFile != SharedCalculatorInstance.StlFile)
-                    SharedCalculatorInstance.StlFile = value;
-                OnPropertyChanged();
 
-            }
+        [ObservableProperty]
+        Stl stlFile;
+        partial void OnStlFileChanged(Stl value)
+        {
+            if (value != SharedCalculatorInstance.StlFile)
+                SharedCalculatorInstance.StlFile = value;
         }
 
-        ObservableCollection<Stl> _stlFiles = new();
-        public ObservableCollection<Stl> StlFiles
+        [ObservableProperty]
+        ObservableCollection<Stl> stlFiles = [];
+        partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-            get => _stlFiles;
-            set
-            {
-                if (_stlFiles == value) return;
-                _stlFiles = value;
-                SharedCalculatorInstance.StlFiles = _stlFiles;
-                OnPropertyChanged();
-            }
+                SharedCalculatorInstance.StlFiles = value;
         }
 
-        IList _selectedStlFiles = new ArrayList();
-        public IList SelectedStlFiles
-        {
-            get => _selectedStlFiles;
-            set
-            {
-                //TotalFileCount = SelectedGcodeFiles.Count + SelectedStlFiles.Count;
-                if (Equals(value, _selectedStlFiles))
-                    return;
+        [ObservableProperty]
+        IList selectedStlFiles = new ArrayList();
 
-                _selectedStlFiles = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region GcodeParser
-        int _progress = 0;
-        public int Progress
+
+        [ObservableProperty]
+        int progress = 0;
+
+        [ObservableProperty]
+        int progressLayerModel = 0;
+
+        [ObservableProperty]
+        bool isWorking = false;
+
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodesQueue = [];
+
+        [ObservableProperty]
+        bool preferValuesInCommentsFromKnownSlicers = true;
+        partial void OnPreferValuesInCommentsFromKnownSlicersChanged(bool value)
         {
-            get => _progress;
-            set
+            if (!IsLoading)
             {
-                if (_progress == value)
-                    return;
-                _progress = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
             }
         }
 
-        int _progressLayerModel = 0;
-        public int ProgressLayerModel
+        [ObservableProperty]
+        SlicerPrinterConfiguration printerConfig;
+        partial void OnPrinterConfigChanged(SlicerPrinterConfiguration value)
         {
-            get => _progressLayerModel;
-            set
+            if (!IsLoading)
             {
-                if (_progressLayerModel == value)
-                    return;
-                _progressLayerModel = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
             }
         }
 
-        bool _isWorking = false;
-        public bool IsWorking
+        [ObservableProperty]
+        ObservableCollection<SlicerPrinterConfiguration> printerConfigs = [];
+        partial void OnPrinterConfigsChanged(ObservableCollection<SlicerPrinterConfiguration> value)
         {
-            get => _isWorking;
-            set
+            if (!IsLoading)
             {
-                if (_isWorking == value)
-                    return;
-                _isWorking = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
             }
         }
 
-        ObservableCollection<Gcode> _gcodesQueue = new();
-        public ObservableCollection<Gcode> GcodesQueue
-        {
-            get => _gcodesQueue;
-            set
-            {
-                if (_gcodesQueue == value) return;
-                _gcodesQueue = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        float aMax_xy = 1000;
 
-            }
-        }
+        [ObservableProperty]
+        float aMax_z = 1000;
 
-        ObservableCollection<File3d> _files = new();
-        public ObservableCollection<File3d> Files
-        {
-            get => _files;
-            set
-            {
-                if (_files != value)
-                {
-                    _files = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        float aMax_e = 5000;
 
-        bool _preferValuesInCommentsFromKnownSlicers = true;
-        public bool PreferValuesInCommentsFromKnownSlicers
-        {
-            get => _preferValuesInCommentsFromKnownSlicers;
-            set
-            {
-                if (value == _preferValuesInCommentsFromKnownSlicers)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
-                }
-                _preferValuesInCommentsFromKnownSlicers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        float aMax_eExtrude = 1250;
 
-        SlicerPrinterConfiguration _printerConfig;
-        public SlicerPrinterConfiguration PrinterConfig
-        {
-            get => _printerConfig;
-            set
-            {
-                if (value == _printerConfig)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
-                }
-                _printerConfig = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        float aMax_eRetract = 1250;
 
-        ObservableCollection<SlicerPrinterConfiguration> _printerConfigs;
-        public ObservableCollection<SlicerPrinterConfiguration> PrinterConfigs
-        {
-            get => _printerConfigs;
-            set
-            {
-                if (value == _printerConfigs)
-                    return;
+        [ObservableProperty]
+        float printDurationCorrection = 1;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
-                }
-                _printerConfigs = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_xy = 1000;
-        public float AMax_xy
-        {
-            get => _aMax_xy;
-            set
-            {
-                if (value == _aMax_xy)
-                    return;
-                _aMax_xy = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_z = 1000;
-        public float AMax_z
-        {
-            get => _aMax_z;
-            set
-            {
-                if (value == _aMax_z)
-                    return;
-                _aMax_z = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_e = 5000;
-        public float AMax_e
-        {
-            get => _aMax_e;
-            set
-            {
-                if (value == _aMax_e)
-                    return;
-                _aMax_e = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_eExtrude = 1250;
-        public float AMax_eExtrude
-        {
-            get => _aMax_eExtrude;
-            set
-            {
-                if (value == _aMax_eExtrude)
-                    return;
-                _aMax_eExtrude = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_eRetract = 1250;
-        public float AMax_eRetract
-        {
-            get => _aMax_eRetract;
-            set
-            {
-                if (value == _aMax_eRetract)
-                    return;
-                _aMax_eRetract = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _printDurationCorrection = 1;
-        public float PrintDurationCorrection
-        {
-            get => _printDurationCorrection;
-            set
-            {
-                if (value == _printDurationCorrection)
-                    return;
-                _printDurationCorrection = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Calculation
@@ -1578,7 +1373,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
+        new public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
         async Task LoadCalculationsAction()
         {
             try
@@ -3653,7 +3448,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         //public async void AddTab(string host = null)
-        public async Task AddTab(string host = null)
+        public async Task AddTab(string? host = null)
         {
             try
             {
