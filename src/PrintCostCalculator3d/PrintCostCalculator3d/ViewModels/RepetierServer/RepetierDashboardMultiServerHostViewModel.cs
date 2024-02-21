@@ -1,27 +1,21 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Repetier;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class RepetierDashboardMultiServerHostViewModel : ViewModelBase
+    public partial class RepetierDashboardMultiServerHostViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -29,139 +23,62 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        bool _isStartup = true;
-        public bool IsStartup
-        {
-            get => _isStartup;
-            set
-            {
-                if (value == _isStartup)
-                    return;
+        [ObservableProperty]
+        bool isStartup = true;
 
-                _isStartup = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool hasServers = false;
 
-        bool _hasServers = false;
-        public bool HasServers
-        {
-            get => _hasServers;
-            set
-            {
-                if (value == _hasServers)
-                    return;
-
-                _hasServers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _pingCounter = 0;
-        public int pingCounter
-        {
-            get => _pingCounter;
-            set
-            {
-                if (_pingCounter == value) return;
-                _pingCounter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int pingCounter = 0;
 
         #region ModulState
 
-        bool _isFirstStart = true;
-        public bool IsFirstStart
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
             }
         }
 
-        bool _isInitialView = true;
-        public bool IsInitialView
-        {
-            get => _isInitialView;
-            set
-            {
-                if (_isInitialView == value)
-                    return;
-                _isInitialView = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isInitialView = true;
 
-        bool _ShowNote = true;
-        public bool ShowNote
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _ShowNote;
-            set
+            if (!IsLoading)
             {
-                if (_ShowNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
-                }
-                _ShowNote = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
             }
         }
         #endregion
 
         #region Servers
-        Guid _server;
-        public Guid LastUsedServerId
+        [ObservableProperty]
+        Guid lastUsedServerId = Guid.Empty;
+        partial void OnLastUsedServerIdChanged(Guid value)
         {
-            get => _server;
-            set
+            if (!IsLoading)
             {
-                if (_server == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
-                }
-                _server = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
             }
         }
 
-        ObservableCollection<RepetierClient> _servers = new();
-        public ObservableCollection<RepetierClient> Servers
+        [ObservableProperty]
+        ObservableCollection<RepetierClient> servers = [];
+        partial void OnServersChanged(ObservableCollection<RepetierClient> value)
         {
-            get => _servers;
-            set
+            if (!IsLoading)
             {
-                if (_servers == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, value);
-                }
-                _servers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, value);
             }
         }
         #endregion
@@ -172,19 +89,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
-
-                _selectedTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int selectedTabIndex;
         #endregion
 
         #endregion
@@ -194,10 +100,6 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsLoading = true;
-                LoadSettings();
-                IsLoading = false;
-
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
@@ -206,28 +108,7 @@ namespace PrintCostCalculator3d.ViewModels
                 _dialogCoordinator = dialogCoordinator;
                 InterTabClient = new DragablzInterTabClient("RepetierServerMultiServerDashboard");
 
-                TabItems = new();
-                /*
-                if (TabItems.Count > 0)
-                {
-                    if (TabItems[TabItems.Count - 1].View is RepetierDashboardHostView initView)
-                    {
-                        Task.Run(async () => await initView.OnViewVisibleAsync());
-                    }
-                }
-                else
-                {
-                    //If only one server is added
-                    if (Servers.Count == 1)
-                    {
-                        TabItems.Add(new DragablzTabItem(Servers[0].ServerAddress, new RepetierDashboardHostView(Servers[0].ServerAddress), _tabId));
-                        if (TabItems[TabItems.Count - 1].View is RepetierDashboardHostView initView)
-                        {
-                            Task.Run(async () => await initView.OnViewVisibleAsync());
-                        }
-                    }
-                }
-                */
+                TabItems = [];
             }
             catch (Exception exc)
             {
@@ -242,9 +123,6 @@ namespace PrintCostCalculator3d.ViewModels
             //SettingsManager.Save();
         }
 
-        void LoadSettings()
-        {
-        }
         #endregion
 
         #region Events

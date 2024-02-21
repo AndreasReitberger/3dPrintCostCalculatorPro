@@ -1,9 +1,7 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -12,7 +10,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsEULAViewModel : ViewModelBase
+    public partial class SettingsEULAViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -21,48 +19,28 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-        bool _eula_Agreed = false;
-        public bool EULA_Agreed
+        [ObservableProperty]
+        bool eULA_Agreed = false;
+        partial void OnEULA_AgreedChanged(bool value)
         {
-            get => _eula_Agreed;
-            set
+            if (!IsLoading)
             {
-                if (_eula_Agreed == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_Agreed, value);
-                }
-                _eula_Agreed = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_Agreed, value);
             }
         }
 
-        DateTime _eula_DateOfAgreement = DateTime.MinValue;
-        public DateTime EULA_DateOfAgreement
+        [ObservableProperty]
+        DateTime eULA_DateOfAgreement = DateTime.MinValue;
+        partial void OnEULA_DateOfAgreementChanged(DateTime value)
         {
-            get => _eula_DateOfAgreement;
-            set
+            if (!IsLoading)
             {
-                if (_eula_DateOfAgreement == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_DateOfAgreement, value);
-                }
-                _eula_DateOfAgreement = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EULA_DateOfAgreement, value);
             }
         }
 
-        string _eulaContent = string.Empty;
-        public string EULAContent
-        {
-            get => _eulaContent;
-            set
-            {
-                _eulaContent = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string eULAContent = string.Empty;
 
         #endregion
 

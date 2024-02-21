@@ -1,14 +1,9 @@
 ﻿using AndreasReitberger.API.LexOffice;
 using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Print3d.SQLite;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -17,7 +12,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsCustomersViewModel : ViewModelBase
+    public partial class SettingsCustomersViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -26,102 +21,56 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Module
-        bool _hasToken = false;
-        public bool HasToken
-        {
-            get => _hasToken;
-            set
-            {
-                if (value == _hasToken)
-                    return;
-                _hasToken = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool hasToken = false;
 
-        int _progress = 0;
-        public int Progress
-        {
-            get => _progress;
-            set
-            {
-                if (value == _progress)
-                    return;
-                _progress = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progress = 0;
+
         #endregion
 
         #region LexOffice
-        bool _enableLexOfficeSync = false;
-        public bool EnableLexOfficeSync
+        [ObservableProperty]
+        bool enableLexOfficeSync = false;
+        partial void OnEnableLexOfficeSyncChanged(bool value)
         {
-            get => _enableLexOfficeSync;
-            set
+            if (!IsLoading)
             {
-                if (value == _enableLexOfficeSync)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_EnableSync, value);
-                }
-                _enableLexOfficeSync = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_EnableSync, value);
             }
         }
 
-        string _lexOfficeToken = string.Empty;
-        public string LexOfficeToken
+        [ObservableProperty]
+        string lexOfficeToken = string.Empty;
+        partial void OnLexOfficeTokenChanged(string value)
         {
-            get => _lexOfficeToken;
-            set
+            if (!IsLoading)
             {
-                if (value == _lexOfficeToken)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_AccessToken, value);
-                }
-                _lexOfficeToken = value;
-                HasToken = !string.IsNullOrEmpty(value);
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_AccessToken, value);
+            }
+            HasToken = !string.IsNullOrEmpty(value);
+        }
+
+        [ObservableProperty]
+        bool enableSevDeskSync = false;
+        partial void OnEnableSevDeskSyncChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.SevDesk_EnableSync, value);
             }
         }
 
-        bool _enableSevDeskSync = false;
-        public bool EnableSevDeskSync
+        [ObservableProperty]
+        string sevDeskToken = string.Empty;
+        partial void OnSevDeskTokenChanged(string value)
         {
-            get => _enableSevDeskSync;
-            set
+            if (!IsLoading)
             {
-                if (value == _enableSevDeskSync)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.SevDesk_EnableSync, value);
-                }
-                _enableSevDeskSync = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.SevDesk_EnableSync, value);
             }
         }
 
-        string _sevDeskToken = string.Empty;
-        public string SevDeskToken
-        {
-            get => _sevDeskToken;
-            set
-            {
-                if (value == _sevDeskToken)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.SevDesk_EnableSync, value);
-                }
-                _sevDeskToken = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion   
@@ -130,8 +79,6 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsCustomersViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 

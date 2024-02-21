@@ -1,35 +1,27 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.Models;
-using Dragablz;
+﻿using AndreasReitberger.API.Repetier;
+using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Messaging;
+using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using Newtonsoft.Json;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
-using AndreasReitberger.API.Repetier;
-using AndreasReitberger.API.Repetier.Models;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class RepetierDashboardHostViewModel : ViewModelBase
+    public partial class RepetierDashboardHostViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -38,427 +30,203 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
-
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
         #region ModulState
 
-        bool _isFirstStart = true;
-        public bool IsFirstStart
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
             }
         }
 
-        int _pingCounter = 0;
-        public int PingCounter
+        [ObservableProperty]
+        int pingCounter = 0;
+
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _pingCounter;
-            set
+            if (!IsLoading)
             {
-                if (_pingCounter == value) return;
-                _pingCounter = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
             }
         }
 
-        bool _showNote = true;
-        public bool ShowNote
+        [ObservableProperty]
+        bool enableLogging = true;
+        partial void OnEnableLoggingChanged(bool value)
         {
-            get => _showNote;
-            set
+            if (!IsLoading)
             {
-                if (_showNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
-                }
-                _showNote = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableLogging, value);
             }
         }
 
-        bool _enableLogging = true;
-        public bool EnableLogging
+        [ObservableProperty]
+        bool showCurrentConnectionInfos = true;
+        partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
-            get => _enableLogging;
-            set
+            if (!IsLoading)
             {
-                if (_enableLogging == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableLogging, value);
-                }
-                _enableLogging = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, value);
             }
         }
 
-        bool _ShowCurrentConnectionInfos = true;
-        public bool ShowCurrentConnectionInfos
-        {
-            get => _ShowCurrentConnectionInfos;
-            set
-            {
-                if (_ShowCurrentConnectionInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, value);
-                }
-                _ShowCurrentConnectionInfos = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isConnecting = false;
 
-        bool _isConnecting = false;
-        public bool IsConnecting
-        {
-            get => _isConnecting;
-            set
-            {
-                if (_isConnecting == value)
-                    return;
-                _isConnecting = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isOnline = false;
 
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value)
-                    return;
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region WebSocket
-        EventSession _sessionId;
-        public EventSession SessionId
+        [ObservableProperty]
+        EventSession? sessionId;
+
+        [ObservableProperty]
+        int webSocketInterval;
+        partial void OnWebSocketIntervalChanged(int value)
         {
-            get => _sessionId;
-            set
+            if (!IsLoading)
             {
-                if (_sessionId == value) return;
-                _sessionId = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_UpdateInterval, value);
+            }
+            if (_dispatcherTimer is not null)
+            {
+                _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, value);
             }
         }
 
-        int _websocketInterval;
-        public int WebSocketInterval
-        {
-            get => _websocketInterval;
-            set
-            {
-                if (value == _websocketInterval)
-                    return;
+        [ObservableProperty]
+        bool isListeningToWebsocket = false;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_UpdateInterval, value);
-                }
-                _websocketInterval = value;
-                if (_dispatcherTimer != null)
-                {
-                    _dispatcherTimer.Interval = new TimeSpan(0, 0, 0, _websocketInterval);
-                }
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool closeWebSocketWhenLeaving = false;
 
-        bool _isListeningToWebSocket = false;
-        public bool IsListeningToWebsocket
-        {
-            get => _isListeningToWebSocket;
-            set
-            {
-                if (_isListeningToWebSocket == value)
-                    return;
-                _isListeningToWebSocket = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _closeWebSocketWhenLeaving = false;
-        public bool CloseWebSocketWhenLeaving
-        {
-            get => _closeWebSocketWhenLeaving;
-            set
-            {
-                if (_closeWebSocketWhenLeaving == value)
-                    return;
-                _closeWebSocketWhenLeaving = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Server
-        string _server;
-        public string Server
+        [ObservableProperty]
+        string server = string.Empty;
+
+        [ObservableProperty]
+        Guid lastUsedServerId;
+        partial void OnLastUsedServerIdChanged(Guid value)
         {
-            get => _server;
-            set
+            if (!IsLoading)
             {
-                if (_server == value) return;
-                _server = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
             }
         }
 
-        Guid _lastUsedServerId;
-        public Guid LastUsedServerId
-        {
-            get => _lastUsedServerId;
-            set
-            {
-                if (_lastUsedServerId == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, value);
-                }
-                _lastUsedServerId = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<RepetierClient> servers = [];
 
-        ObservableCollection<RepetierClient> _servers = new();
-        public ObservableCollection<RepetierClient> Servers
-        {
-            get => _servers;
-            set
-            {
-                if (_servers == value) return;
-                _servers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierClient? instance = RepetierClient.Instance;
 
-        RepetierClient _instance = RepetierClient.Instance;
-        public RepetierClient Instance
-        {
-            get => _instance;
-            set
-            {
-                if (_instance == value) return;
-                _instance = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _updateInterval = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
-        public int UpdateInterval
-        {
-            get => _updateInterval;
-            set
-            {
-                if (_updateInterval == value) return;
-                _updateInterval = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int updateInterval = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
 
         #endregion
 
         #region Properties
 
         #region PrintServerSettings
-        RepetierPrinterConfig _serverSettings;
-        public RepetierPrinterConfig ServerSettings
+
+        [ObservableProperty]
+        RepetierPrinterConfig serverSettings;
+        partial void OnServerSettingsChanged(RepetierPrinterConfig value)
         {
-            get => _serverSettings;
-            set
-            {
-                if (_serverSettings == value) return;
-                _serverSettings = value;
-                WeakReferenceMessenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
-                OnPropertyChanged();
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
         }
 
         #endregion
 
         #region Messages
-        ObservableCollection<RepetierMessage> _messages = new();
-        public ObservableCollection<RepetierMessage> RepetierMessages
+
+        [ObservableProperty]
+        ObservableCollection<RepetierMessage> repetierMessages = [];
+        partial void OnRepetierMessagesChanged(ObservableCollection<RepetierMessage> value)
         {
-            get => _messages;
-            set
-            {
-                if (_messages == value) return;
-                _messages = value;
-                WeakReferenceMessenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
-                OnPropertyChanged();
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
         }
+
         #endregion
 
         #region WebCalls
-        ObservableCollection<RepetierWebCallAction> _webCalls = new();
-        public ObservableCollection<RepetierWebCallAction> WebCalls
+        [ObservableProperty]
+        ObservableCollection<RepetierWebCallAction> webCalls = [];
+        partial void OnWebCallsChanged(ObservableCollection<RepetierWebCallAction> value)
         {
-            get => _webCalls;
-            set
-            {
-                if (_webCalls == value) return;
-                _webCalls = value;
-                WeakReferenceMessenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
-                OnPropertyChanged();
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
         }
+
         #endregion
 
         #region Files
 
-        ObservableCollection<RepetierModel> _files = new();
-        public ObservableCollection<RepetierModel> Files
+        [ObservableProperty]
+        new ObservableCollection<RepetierModel> files = [];
+        partial void OnFilesChanged(ObservableCollection<RepetierModel> value)
         {
-            get => _files;
-            set
-            {
-                if (_files == value) return;
-                _files = value;
-                WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
-                OnPropertyChanged();
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
         }
 
-        ObservableCollection<string> _modelGroups = new();
-        public ObservableCollection<string> ModelGroups
-        {
-            get => _modelGroups;
-            set
-            {
-                if (_modelGroups == value) return;
-                _modelGroups = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<string> modelGroups = [];
+
         #endregion
 
         #region JobInfo, PrinterState
-        bool _fetchPrinterDataViaTimer = false;
-        public bool FetchPrinterDataViaTimer
+
+        [ObservableProperty]
+        bool fetchPrinterDataViaTimer = false;
+
+        [ObservableProperty]
+        RepetierCurrentPrintInfo currentJobInfo;
+        partial void OnCurrentJobInfoChanged(RepetierCurrentPrintInfo value)
         {
-            get => _fetchPrinterDataViaTimer;
-            set
-            {
-                if (_fetchPrinterDataViaTimer == value) return;
-                _fetchPrinterDataViaTimer = value;
-                OnPropertyChanged();
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnCurrentJobInfoChanged.ToString());
         }
 
-        RepetierCurrentPrintInfo _currentJobInfo;
-        public RepetierCurrentPrintInfo CurrentJobInfo
+        [ObservableProperty]
+        RepetierPrinterState currentPrinterState;
+        partial void OnCurrentPrinterStateChanged(RepetierPrinterState value)
         {
-            get => _currentJobInfo;
-            set
-            {
-                if (_currentJobInfo == value) return;
-                // Notify other views           
-                _currentJobInfo = value;
-                WeakReferenceMessenger.Default.Send(_currentJobInfo, Messages.OnCurrentJobInfoChanged.ToString());
-                OnPropertyChanged();
-
-            }
-        }
-
-        RepetierPrinterState _currentPrinterState;
-        public RepetierPrinterState CurrentPrinterState
-        {
-            get => _currentPrinterState;
-            set
-            {
-                if (_currentPrinterState == value) return;
-                // Notify other views
-                WeakReferenceMessenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
-                _currentPrinterState = value;
-                OnPropertyChanged();
-
-            }
+            WeakReferenceMessenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
         }
         #endregion
 
         #region External Commands
-        ObservableCollection<ExternalCommand> _externalCommands = new();
-        public ObservableCollection<ExternalCommand> ExternalCommands
-        {
-            get => _externalCommands;
-            set
-            {
-                if (_externalCommands == value) return;
+        [ObservableProperty]
+        ObservableCollection<ExternalCommand> externalCommands = [];
 
-                _externalCommands = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #endregion
 
         #region Printers
-        string _defaultPrinter;
-        public string DefaultPrinter
+        [ObservableProperty]
+        string defaultPrinter = string.Empty;
+        partial void OnDefaultPrinterChanged(string value)
         {
-            get => _defaultPrinter;
-            set
+            if (!IsLoading)
             {
-                if (value == _defaultPrinter)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug, value);
-                }
-                _defaultPrinter = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug, value);
             }
         }
 
-        ObservableCollection<RepetierPrinter> _printers = new();
-        public ObservableCollection<RepetierPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<RepetierPrinter> printers = [];
+
         #endregion
 
         #region Tabs
@@ -467,64 +235,38 @@ namespace PrintCostCalculator3d.ViewModels
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
+        [ObservableProperty]
+        int selectedTabIndex = 0;
 
-                _selectedTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.Repetier_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.Repetier_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
@@ -565,7 +307,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
                     {
-                        _ = Task.Run(async () => await initView.OnViewVisibleAsync());
+                        _ = Task.Run(initView.OnViewVisibleAsync);
                     }
                 }
             }
@@ -581,8 +323,8 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
 
-                RepetierClient server = Servers?.FirstOrDefault(s => s.ServerName == Server);
-                if (server != null)
+                RepetierClient? server = Servers?.FirstOrDefault(s => s.ServerName == Server);
+                if (server is not null)
                 {
                     Instance = server;
                     Instance.Error += Server_Error;

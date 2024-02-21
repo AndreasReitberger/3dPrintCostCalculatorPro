@@ -1,12 +1,8 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -18,7 +14,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsGlobalConfigurationViewModel : ViewModelBase
+    public partial class SettingsGlobalConfigurationViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -27,284 +23,82 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Module
-        int _progress = 0;
-        public int Progress
-        {
-            get => _progress;
-            set
-            {
-                if (value == _progress)
-                    return;
-                _progress = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progress = 0;
+
         #endregion
 
         #region Settings
 
-        bool _syncOnStartup = true;
-        public bool SyncOnStartup
+        [ObservableProperty]
+        bool syncOnStartup = true;
+        partial void OnSyncOnStartupChanged(bool value)
         {
-            get => _syncOnStartup;
-            set
+            if (!IsLoading)
             {
-                if (value == _syncOnStartup)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_SyncOnStartup, value);
-                }
-                _syncOnStartup = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_SyncOnStartup, value);
             }
         }
 
-        bool _clearPresetsBeforeSyncing = false;
-        public bool ClearPresetsBeforeSyncing
+        [ObservableProperty]
+        bool clearPresetsBeforeSyncing = false;
+        partial void OnClearPresetsBeforeSyncingChanged(bool value)
         {
-            get => _clearPresetsBeforeSyncing;
-            set
+            if (!IsLoading)
             {
-                if (value == _clearPresetsBeforeSyncing)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, value);
-                }
-                _clearPresetsBeforeSyncing = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, value);
             }
         }
 
         #endregion
 
         #region Manufacturer
-        ObservableCollection<Manufacturer> _manufacturers = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufacturers;
-            set
-            {
-                if (value == _manufacturers)
-                    return;
-                _manufacturers = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Manufacturer _selectedManufacturer;
-        public Manufacturer SelectedManufacturer
-        {
-            get => _selectedManufacturer;
-            set
-            {
-                if (value == _selectedManufacturer)
-                    return;
+        [ObservableProperty]
+        Manufacturer? selectedManufacturer;
 
-                _selectedManufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedManufacturers = new ArrayList();
 
-        IList _selectedManufacturers = new ArrayList();
-        public IList SelectedManufacturers
-        {
-            get => _selectedManufacturers;
-            set
-            {
-                if (value == _selectedManufacturers)
-                    return;
-                _selectedManufacturers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView ManufacturerViews
-        {
-            get => _ManufacturerViews;
-            set
-            {
-                if (_ManufacturerViews != value)
-                {
-                    _ManufacturerViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _ManufacturerViews;
+        [ObservableProperty]
+        ICollectionView? manufacturerViews;
 
         #endregion
 
         #region MaterialTypes
-        ObservableCollection<Material3dType> _materialTypes = new();
-        public ObservableCollection<Material3dType> MaterialTypes
-        {
-            get => _materialTypes;
-            set
-            {
-                if (value == _materialTypes)
-                    return;
-                _materialTypes = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Material3dType _selectedMaterialType;
-        public Material3dType SelectedMaterialType
-        {
-            get => _selectedMaterialType;
-            set
-            {
-                if (value == _selectedMaterialType)
-                    return;
+        [ObservableProperty]
+        Material3dType? selectedMaterialType;
 
-                _selectedMaterialType = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedMaterialTypes = new ArrayList();
 
-        IList _selectedMaterialTypes = new ArrayList();
-        public IList SelectedMaterialTypes
-        {
-            get => _selectedMaterialTypes;
-            set
-            {
-                if (value == _selectedMaterialTypes)
-                    return;
-
-                _selectedMaterialTypes = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView MaterialTypesViews
-        {
-            get => _materialTypesViews;
-            set
-            {
-                if (_materialTypesViews != value)
-                {
-                    _materialTypesViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _materialTypesViews;
+        [ObservableProperty]
+        ICollectionView? materialTypesViews;
         #endregion
 
         #region Materials
-        ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials
-        {
-            get => _materials;
-            set
-            {
-                if (value == _materials)
-                    return;
-                _materials = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Material3d _selectedMaterial;
-        public Material3d SelectedMaterial
-        {
-            get => _selectedMaterial;
-            set
-            {
-                if (value == _selectedMaterial)
-                    return;
+        [ObservableProperty]
+        Material3d? selectedMaterial;
 
-                _selectedMaterial = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedMaterials = new ArrayList();
 
-        IList _selectedMaterials = new ArrayList();
-        public IList SelectedMaterials
-        {
-            get => _selectedMaterials;
-            set
-            {
-                if (value == _selectedMaterials)
-                    return;
-
-                _selectedMaterials = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView MaterialViews
-        {
-            get => _materialViews;
-            set
-            {
-                if (_materialViews != value)
-                {
-                    _materialViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _materialViews;
+        [ObservableProperty]
+        ICollectionView? materialViews;
         #endregion
 
         #region Printers
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (value == _printers)
-                    return;
-                _printers = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Printer3d _selectedPrinter;
-        public Printer3d SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (value == _selectedPrinter)
-                    return;
+        [ObservableProperty]
+        Printer3d? selectedPrinter;
 
-                _selectedPrinter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedPrinters = new ArrayList();
 
-        IList _selectedPrinters = new ArrayList();
-        public IList SelectedPrinters
-        {
-            get => _selectedPrinters;
-            set
-            {
-                if (value == _selectedPrinters)
-                    return;
-
-                _selectedPrinters = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView PrinterViews
-        {
-            get => _printerViews;
-            set
-            {
-                if (_printerViews != value)
-                {
-                    _printerViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _printerViews;
+        [ObservableProperty]
+        ICollectionView? printerViews;
         #endregion
 
         #endregion   

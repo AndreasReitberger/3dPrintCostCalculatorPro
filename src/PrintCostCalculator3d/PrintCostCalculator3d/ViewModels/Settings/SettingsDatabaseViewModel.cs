@@ -4,7 +4,6 @@ using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -12,7 +11,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsDatabaseViewModel : ViewModelBase
+    public partial class SettingsDatabaseViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -20,231 +19,71 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        string _databasePathData = "";
-        public string DatabasePathData
+        [ObservableProperty]
+        string databasePathData = "";
+        partial void OnDatabasePathDataChanged(string value)
         {
-            get => _databasePathData;
-            set
+            if (!IsLoading)
             {
-                if (value == _databasePathData)
-                    return;
+                SettingsManager.Current.Database_PathData = value;
+            }
+        }
 
-                if (!IsLoading)
+        [ObservableProperty]
+        bool storeDataInDatabase;
+        partial void OnStoreDataInDatabaseChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                SettingsManager.Current.Database_StoreDataInDatabase = value;
+            }
+        }
+
+        [ObservableProperty]
+        Action closeAction;
+
+        [ObservableProperty]
+        bool movingFiles;
+
+        [ObservableProperty]
+        bool isPortable;
+        partial void OnIsPortableChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                Task.Run(async () =>
                 {
-                    SettingsManager.Current.Database_PathData = value;
-                }
-                _databasePathData = value;
-                OnPropertyChanged();
+                    await MakePortable(DatabaseKind.Data, value);
+                    await MakePortable(DatabaseKind.Presets, value);
+                });
             }
         }
 
-        /*
-        string _databasePathSettings = "";
-        [Obsolete("Settings and data is stored in the same database")]
-        public string DatabasePathSettings
-        {
-            get => _databasePathSettings;
-            set
-            {
-                if (value == _databasePathSettings)
-                    return;
+        [ObservableProperty]
+        bool makingPortable;
 
-                if (!IsLoading)
-                {
-                    SettingsManager.Current.Database_PathSettings = value;
-                }
-                _databasePathSettings = value;
-                OnPropertyChanged();
-            }
-        }
-        
-        bool _storeSettingsInDatabase;
-        [Obsolete("Settings and data is stored in the same database")]
-        public bool StoreSettingsInDatabase
-        {
-            get => _storeSettingsInDatabase;
-            set
-            {
-                if (value == _storeSettingsInDatabase)
-                    return;
+        [ObservableProperty]
+        bool resetEverything;
 
-                if (!IsLoading)
-                {
-                    SettingsManager.Current.Database_StoreSettingsInDatabase = value;
-                }
-                _storeSettingsInDatabase = value;
-                OnPropertyChanged();
-            }
-        }
-        */
+        [ObservableProperty]
+        bool settingsExists;
 
-        bool _storeDataInDatabase;
-        public bool StoreDataInDatabase
-        {
-            get => _storeDataInDatabase;
-            set
-            {
-                if (value == _storeDataInDatabase)
-                    return;
+        [ObservableProperty]
+        [property: Obsolete("Settings are also stored in the Data database.")]
+        bool resetSettings;
 
-                if (!IsLoading)
-                {
-                    SettingsManager.Current.Database_StoreDataInDatabase = value;
-                }
-                _storeDataInDatabase = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool presetsExists;
 
-        public Action CloseAction { get; set; }
+        [ObservableProperty]
+        bool resetPresets;
 
-        bool _movingFiles;
-        public bool MovingFiles
-        {
-            get => _movingFiles;
-            set
-            {
-                if (value == _movingFiles)
-                    return;
-                _movingFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool dataExists;
 
-        bool _isPortable;
-        public bool IsPortable
-        {
-            get => _isPortable;
-            set
-            {
-                if (value == _isPortable)
-                    return;
+        [ObservableProperty]
+        bool resetData;
 
-                if (!IsLoading)
-                {
-                    Task.Run(async () =>
-                    {
-                        await MakePortable(DatabaseKind.Data, value);
-                        await MakePortable(DatabaseKind.Presets, value);
-                    });
-                }
-                _isPortable = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _makingPortable;
-        public bool MakingPortable
-        {
-            get => _makingPortable;
-            set
-            {
-                if (value == _makingPortable)
-                    return;
-
-                _makingPortable = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetEverything;
-        public bool ResetEverything
-        {
-            get => _resetEverything;
-            set
-            {
-                if (value == _resetEverything)
-                    return;
-
-                _resetEverything = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _settingsExists;
-        public bool SettingsExists
-        {
-            get => _settingsExists;
-            set
-            {
-                if (value == _settingsExists)
-                    return;
-
-                _settingsExists = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetSettings;
-        [Obsolete("Settings are also stored in the Data database.")]
-        public bool ResetSettings
-        {
-            get => _resetSettings;
-            set
-            {
-                if (value == _resetSettings)
-                    return;
-
-                _resetSettings = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _presetsExists;
-        public bool PresetsExists
-        {
-            get => _presetsExists;
-            set
-            {
-                if (value == _presetsExists)
-                    return;
-
-                _presetsExists = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetPresets;
-        public bool ResetPresets
-        {
-            get => _resetPresets;
-            set
-            {
-                if (value == _resetPresets)
-                    return;
-
-                _resetPresets = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _dataExists;
-        public bool DataExists
-        {
-            get => _dataExists;
-            set
-            {
-                if (value == _dataExists)
-                    return;
-
-                _dataExists = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetData;
-        public bool ResetData
-        {
-            get => _resetData;
-            set
-            {
-                if (value == _resetData)
-                    return;
-
-                _resetData = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor, LoadSettings

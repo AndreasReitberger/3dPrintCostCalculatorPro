@@ -2,9 +2,7 @@
 using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -13,7 +11,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class RepetierPrinterSelectionDialogViewModel : ViewModelBase
+    public partial class RepetierPrinterSelectionDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -21,125 +19,36 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        RepetierClient RepetierServerPro;
+        [ObservableProperty]
+        RepetierClient? repetierServerPro;
 
-        bool _isReady = false;
-        public bool IsReady
-        {
-            get => _isReady;
-            set
-            {
-                if (_isReady == value) return;
-                _isReady = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isReady = false;
 
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value) return;
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isOnline = false;
 
-        string _ip;
-        public string Ip
-        {
-            get => _ip;
-            set
-            {
-                if (_ip == value)
-                    return;
-                _ip = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string ip = string.Empty;
 
-        int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
-        public int Port
-        {
-            get => _port;
-            set
-            {
-                if (_port == value)
-                    return;
-                _port = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
 
-        string _api;
-        public string Api
-        {
-            get => _api;
-            set
-            {
-                if (_api == value)
-                    return;
-                _api = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string api = string.Empty;
 
-        bool _SecureConnection = false;
-        public bool SecureConnection
-        {
-            get => _SecureConnection;
-            set
-            {
-                if (_SecureConnection == value)
-                    return;
-                _SecureConnection = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool secureConnection = false;
 
-        RepetierPrinter _selectedPrinter;
-        public RepetierPrinter SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (_selectedPrinter != value)
-                {
-                    _selectedPrinter = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinter? selectedPrinter;
 
-        ObservableCollection<RepetierPrinter> _printers = new();
-        public ObservableCollection<RepetierPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<RepetierPrinter> printers = [];
 
-        string _printer;
-        public string Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer != value)
-                {
-                    _printer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string printer = string.Empty;
+
         #endregion
 
         #region Constructor
