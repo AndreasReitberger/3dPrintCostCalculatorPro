@@ -1,5 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -33,10 +32,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region ViewInfos 
 
         [ObservableProperty]
-        ICollectionView machineHourRateViews;
+        ICollectionView? machineHourRateViews;
 
         [ObservableProperty]
-        MachineHourRateViewInfo selectedMachineHourRateView;
+        MachineHourRateViewInfo? selectedMachineHourRateView;
 
         [ObservableProperty]
         IList selectedMachineHourRatesView = new ArrayList();
@@ -49,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
         string searchMachineHourRate = string.Empty;
         partial void OnSearchMachineHourRateChanged(string value)
         {
-            MachineHourRateViews.Refresh();
+            MachineHourRateViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MachineHourRateViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
@@ -69,7 +68,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         [ObservableProperty]
-        Printer3d printer;
+        Printer3d? printer;
 
         [ObservableProperty]
         HourlyMachineRate machine = new();
@@ -77,22 +76,17 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
-        {
-            get => _listViewItemTemplate;
-            set
-            {
-                if (_listViewItemTemplate == value) return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
+
         #endregion
 
         #region Constructor, LoadSettings

@@ -1,17 +1,14 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsPdfExporterViewModel : ViewModelBase
+    public partial class SettingsPdfExporterViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -19,226 +16,136 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        bool _addCompanyInfo = false;
-        public bool AddCompanyInfo
+        [ObservableProperty]
+        bool addCompanyInfo = false;
+        partial void OnAddCompanyInfoChanged(bool value)
         {
-            get => _addCompanyInfo;
-            set
+            if (!IsLoading)
             {
-                if (_addCompanyInfo == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
-                }
-                _addCompanyInfo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
             }
         }
 
-        bool _addLogo = false;
-        public bool AddLogo
+        [ObservableProperty]
+        bool addLogo = false;
+        partial void OnAddLogoChanged(bool value)
         {
-            get => _addLogo;
-            set
+            if (!IsLoading)
             {
-                if (_addLogo == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddLogo, value);
-                }
-                _addLogo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddLogo, value);
             }
         }
 
-        bool _addVatId = false;
-        public bool AddVatId
+        [ObservableProperty]
+        bool addVatId = false;
+        partial void OnAddVatIdChanged(bool value)
         {
-            get => _addVatId;
-            set
+            if (!IsLoading)
             {
-                if (_addVatId == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddVatId, value);
-                }
-                _addVatId = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddVatId, value);
             }
         }
 
-        bool _addPhoneNumber = false;
-        public bool AddPhoneNumber
+        [ObservableProperty]
+        bool addPhoneNumber = false;
+        partial void OnAddPhoneNumberChanged(bool value)
         {
-            get => _addPhoneNumber;
-            set
+            if (!IsLoading)
             {
-                if (_addPhoneNumber == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddPhoneNumber, value);
-                }
-                _addPhoneNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddPhoneNumber, value);
             }
         }
 
-        bool _addFaxNumber = false;
-        public bool AddFaxNumber
+        [ObservableProperty]
+        bool addFaxNumber = false;
+        partial void OnAddFaxNumberChanged(bool value)
         {
-            get => _addFaxNumber;
-            set
+            if (!IsLoading)
             {
-                if (_addFaxNumber == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFaxNumber, value);
-                }
-                _addFaxNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFaxNumber, value);
             }
         }
 
-        bool _addEmail = false;
-        public bool AddEmail
+        [ObservableProperty]
+        bool addEmail = false;
+        partial void OnAddEmailChanged(bool value)
         {
-            get => _addEmail;
-            set
+            if (!IsLoading)
             {
-                if (_addEmail == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddEmail, value);
-                }
-                _addEmail = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddEmail, value);
             }
         }
 
-        bool _addWebsite = false;
-        public bool AddWebsite
+        [ObservableProperty]
+        bool addWebsite = false;
+        partial void OnAddWebsiteChanged(bool value)
         {
-            get => _addWebsite;
-            set
+            if (!IsLoading)
             {
-                if (_addWebsite == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddWebsite, value);
-                }
-                _addWebsite = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddWebsite, value);
             }
         }
 
-        bool _addCustomer = false;
-        public bool AddCustomer
+        [ObservableProperty]
+        bool addCustomer = false;
+        partial void OnAddCustomerChanged(bool value)
         {
-            get => _addCustomer;
-            set
+            if (!IsLoading)
             {
-                if (_addCustomer == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCustomer, value);
-                }
-                _addCustomer = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCustomer, value);
             }
         }
 
-        bool _addDate = false;
-        public bool AddDate
+        [ObservableProperty]
+        bool addDate = false;
+        partial void OnAddDateChanged(bool value)
         {
-            get => _addDate;
-            set
+            if (!IsLoading)
             {
-                if (_addDate == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDate, value);
-                }
-                _addDate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDate, value);
             }
         }
 
-        bool _addDetailedCostBreakdown = false;
-        public bool AddDetailedCostBreakdown
+        [ObservableProperty]
+        bool addDetailedCostBreakdown = false;
+        partial void OnAddDetailedCostBreakdownChanged(bool value)
         {
-            get => _addDetailedCostBreakdown;
-            set
+            if (!IsLoading)
             {
-                if (_addDetailedCostBreakdown == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, value);
-                }
-                _addDetailedCostBreakdown = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, value);
             }
         }
 
-        bool _addFileList = false;
-        public bool AddFileList
+        [ObservableProperty]
+        bool addFileList = false;
+        partial void OnAddFileListChanged(bool value)
         {
-            get => _addFileList;
-            set
+            if (!IsLoading)
             {
-                if (_addFileList == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFileList, value);
-                }
-                _addFileList = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFileList, value);
             }
         }
 
-        bool _addAttributionLineToExportedFile = true;
-        public bool AddAttributionLineToExportedFile
+        [ObservableProperty]
+        bool addAttributionLineToExportedFile = true;
+        partial void OnAddAttributionLineToExportedFileChanged(bool value)
         {
-            get => _addAttributionLineToExportedFile;
-            set
+            if (!IsLoading)
             {
-                if (_addAttributionLineToExportedFile == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
-                }
-                _addAttributionLineToExportedFile = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
             }
         }
 
-        bool _addChart = false;
-        public bool AddChart
+        [ObservableProperty]
+        bool addChart = false;
+        partial void OnAddChartChanged(bool value)
         {
-            get => _addChart;
-            set
+            if (!IsLoading)
             {
-                if (_addChart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
-                }
-                _addChart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
             }
         }
+
         #endregion   
 
         #region Constructor, LoadSettings

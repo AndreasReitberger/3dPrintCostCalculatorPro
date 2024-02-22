@@ -2,153 +2,58 @@
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class SettingsSettingsViewModel : ViewModelBase
+    public partial class SettingsSettingsViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        public Action CloseAction { get; set; }
 
-        string _locationSelectedPath;
-        public string LocationSelectedPath
+        [ObservableProperty]
+        Action? closeAction;
+
+        [ObservableProperty]
+        string locationSelectedPath = string.Empty;
+
+        [ObservableProperty]
+        bool movingFiles;
+
+        [ObservableProperty]
+        bool isPortable;
+        partial void OnIsPortableChanged(bool value)
         {
-            get => _locationSelectedPath;
-            set
+            if (!IsLoading)
             {
-                if (value == _locationSelectedPath)
-                    return;
-                _locationSelectedPath = value;
-                OnPropertyChanged();
+                Task.Run(async () => await MakePortable(value));
             }
         }
 
-        bool _movingFiles;
-        public bool MovingFiles
-        {
-            get => _movingFiles;
-            set
-            {
-                if (value == _movingFiles)
-                    return;
+        [ObservableProperty]
+        bool makingPortable;
 
-                _movingFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool resetEverything;
 
-        bool _isPortable;
-        public bool IsPortable
-        {
-            get => _isPortable;
-            set
-            {
-                if (value == _isPortable)
-                    return;
+        [ObservableProperty]
+        bool settingsExists;
 
-                if (!IsLoading)
-                {
-                    Task.Run(async () => await MakePortable(value));
-                }
-                _isPortable = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool resetSettings;
 
-        bool _makingPortable;
-        public bool MakingPortable
-        {
-            get => _makingPortable;
-            set
-            {
-                if (value == _makingPortable)
-                    return;
+        [ObservableProperty]
+        bool profilesExists;
 
-                _makingPortable = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool resetProfiles;
 
-        bool _resetEverything;
-        public bool ResetEverything
-        {
-            get => _resetEverything;
-            set
-            {
-                if (value == _resetEverything)
-                    return;
-
-                _resetEverything = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _settingsExists;
-        public bool SettingsExists
-        {
-            get => _settingsExists;
-            set
-            {
-                if (value == _settingsExists)
-                    return;
-
-                _settingsExists = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetSettings;
-        public bool ResetSettings
-        {
-            get => _resetSettings;
-            set
-            {
-                if (value == _resetSettings)
-                    return;
-
-                _resetSettings = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _profilesExists;
-        public bool ProfilesExists
-        {
-            get => _profilesExists;
-            set
-            {
-                if (value == _profilesExists)
-                    return;
-
-                _profilesExists = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _resetProfiles;
-        public bool ResetProfiles
-        {
-            get => _resetProfiles;
-            set
-            {
-                if (value == _resetProfiles)
-                    return;
-
-                _resetProfiles = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor, LoadSettings
@@ -297,7 +202,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (forceRestart)
                 {
                     SettingsManager.ForceRestart = true;
-                    CloseAction();
+                    CloseAction?.Invoke();
                 }
             }
             catch (Exception exc)
@@ -357,7 +262,7 @@ namespace PrintCostCalculator3d.ViewModels
                 // Restart after reset or show a completed message
                 if (forceRestart)
                 {
-                    CloseAction();
+                    CloseAction?.Invoke();
                 }
                 else
                 {
@@ -402,7 +307,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
+                    LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex?.TargetSite, ex.Message);
                     await _dialogCoordinator.ShowMessageAsync(this, Strings.Error, ex.Message, MessageDialogStyle.Affirmative, AppearanceManager.MetroDialog);
                 }
             }

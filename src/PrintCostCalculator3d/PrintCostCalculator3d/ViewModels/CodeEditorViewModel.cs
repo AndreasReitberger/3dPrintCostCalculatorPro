@@ -10,249 +10,97 @@ using System.Text;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class CodeEditorViewModel : PaneViewModel
+    public partial class CodeEditorViewModel : PaneViewModel
     {
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int tabId = 0;
 
-        int _tabId = 0;
-        public int TabId
-        {
-            get => _tabId;
-            set
-            {
-                if (value == _tabId)
-                    return;
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-                _tabId = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Gcode? gcode;
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        Gcode _gcode;
-        public Gcode Gcode
-        {
-            get => _gcode;
-            set
-            {
-                if (_gcode != value)
-                {
-                    _gcode = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        List<GcodeCommandLine> _selectedLine = new();
-        public List<GcodeCommandLine> SelectedLine
-        {
-            get => _selectedLine;
-            set
-            {
-                if (_selectedLine == value)
-                    return;
-                _selectedLine = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        List<GcodeCommandLine> selectedLine = [];
 
         #region SyntaxHighlighter
-        string _filePath = string.Empty;
-        public string FilePath
-        {
-            get => _filePath;
-            set
-            {
-                if (_filePath == value)
-                    return;
-                _filePath = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(FileName));
-                OnPropertyChanged(nameof(Title));
-                ReadFile(FilePath);
-            }
-        }
 
-        //string _fileName = string.Empty;
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(Title))]
+        [NotifyPropertyChangedFor(nameof(FileName))]
+        string filePath = string.Empty;
+        partial void OnFilePathChanged(string value) => ReadFile(value);
+
         public string FileName => string.IsNullOrEmpty(FilePath)
                     ? string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty)
                     : string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
 
-        TextDocument _document = new();
-        public TextDocument Document
+        [ObservableProperty]
+        TextDocument document = new();
+        partial void OnDocumentChanged(TextDocument value)
         {
-            get => _document;
-            set
-            {
-                if (_document == value)
-                    return;
-                _document = value;
-                OnPropertyChanged();
-                IsDirty = true;
-            }
+            IsDirty = true;
         }
 
-        IHighlightingDefinition _highlightdef = null;
-        public IHighlightingDefinition HighlightDef
+        [ObservableProperty]
+        IHighlightingDefinition? highlightDef = null;
+        partial void OnHighlightDefChanged(IHighlightingDefinition? value)
         {
-            get => _highlightdef;
-            set
-            {
-                if (_highlightdef == value)
-                    return;
-                _highlightdef = value;
-                OnPropertyChanged();
-                IsDirty = true;
-            }
+            IsDirty = true;
         }
 
         public new string Title
         {
-            get
-            {
-                return Path.GetFileName(this.FilePath) + (IsDirty ? "*" : string.Empty);
-            }
-
+            get => Path.GetFileName(FilePath) + (IsDirty ? "*" : string.Empty);          
             set
             {
                 base.Title = value;
             }
         }
 
-        bool _isDirty = false;
-        public bool IsDirty
-        {
-            get { return _isDirty; }
-            set
-            {
-                if (_isDirty != value)
-                {
-                    _isDirty = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(Title));
-                    OnPropertyChanged(nameof(FileName));
-                }
-            }
-        }
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(Title))]
+        [NotifyPropertyChangedFor(nameof(FileName))]
+        bool isDirty = false;
 
-        bool _isReadOnly = false;
-        public bool IsReadOnly
-        {
-            get => _isReadOnly;
+        [ObservableProperty]
+        bool isReadOnly = false;
 
-            protected set
-            {
-                if (_isReadOnly == value)
-                    return;
-                _isReadOnly = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string isReadOnlyReason = string.Empty;
 
-        string _IsReadOnlyReason = string.Empty;
-        public string IsReadOnlyReason
-        {
-            get => _IsReadOnlyReason;
+        [ObservableProperty]
+        bool wordWrap = false;
 
-            protected set
-            {
-                if (_IsReadOnlyReason == value)
-                    return;
-                _IsReadOnlyReason = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool showLineNumbers = false;
 
-        bool _WordWrap = false;
-        public bool WordWrap
-        {
-            get => _WordWrap;
-
-            set
-            {
-                if (_WordWrap == value)
-                    return;
-                _WordWrap = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _ShowLineNumbers = false;
-        public bool ShowLineNumbers
-        {
-            get => _ShowLineNumbers;
-
-            set
-            {
-                if (_ShowLineNumbers == value)
-                    return;
-                _ShowLineNumbers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ICSharpCode.AvalonEdit.TextEditorOptions _TextOptions = new()
+        [ObservableProperty]
+        ICSharpCode.AvalonEdit.TextEditorOptions textOptions = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
         };
 
-        public ICSharpCode.AvalonEdit.TextEditorOptions TextOptions
-        {
-            get => _TextOptions;
-
-            set
-            {
-                if (_TextOptions == value)
-                    return;
-                _TextOptions = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
-
-        #endregion
-
-        #region Settings
 
         #endregion
 
         #region Constructor
-        public CodeEditorViewModel(int tabId, Gcode file = null)
+        public CodeEditorViewModel(int tabId, Gcode? file = null)
         {
             TabId = tabId;
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            this.Gcode = file;
-            if (Gcode != null)
+            Gcode = file;
+            if (Gcode is not null)
             {
                 ReadFile(Gcode.FilePath);
             }
@@ -284,10 +132,10 @@ namespace PrintCostCalculator3d.ViewModels
                 using (FileStream fs = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     using StreamReader reader = FileReader.OpenStream(fs, Encoding.UTF8);
-                    _document = new TextDocument(reader.ReadToEnd());
+                    Document = new TextDocument(reader.ReadToEnd());
                 }
 
-                ContentId = _filePath;
+                ContentId = FilePath;
             }
         }
         #endregion  

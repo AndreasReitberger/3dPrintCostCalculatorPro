@@ -3,7 +3,6 @@ using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Parser.Gcode;
 using AndreasReitberger.Parser.Gcode.Slicer;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
@@ -744,17 +743,17 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (Tabs == null || Tabs.Count == 0)
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>
-                    {
-                        new DragablzTabItem(Strings.Calculator, new DashboardCalculatorView(DashboardTabContentType.Calculator), _tabId),
-                        new DragablzTabItem(Strings.STLViewer, new DashboardStlViewerView(DashboardTabContentType.StlViewer), _tabId),
-                        new DragablzTabItem(Strings.GcodeViewer, new DashboardGcodeViewerView(DashboardTabContentType.GcodeViewer), _tabId),
-                    };
+                    TabItems =
+                    [
+                        new(Strings.Calculator, new DashboardCalculatorView(DashboardTabContentType.Calculator), _tabId),
+                        new(Strings.STLViewer, new DashboardStlViewerView(DashboardTabContentType.StlViewer), _tabId),
+                        new(Strings.GcodeViewer, new DashboardGcodeViewerView(DashboardTabContentType.GcodeViewer), _tabId),
+                    ];
                 }
                 else
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>();
-                    foreach (var type in Tabs)
+                    TabItems = [];
+                    foreach (DashboardTabContentType type in Tabs)
                     {
                         switch (type)
                         {
@@ -832,7 +831,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Tabs.Clear();
-                foreach (var tab in TabItems)
+                foreach (DragablzTabItem tab in TabItems)
                 {
                     switch (tab.View)
                     {
@@ -881,7 +880,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (!IsLoading)
             {
-                _ = Task.Run(async () => await LoadCalculationsAction());
+                _ = Task.Run(LoadCalculationsAction);
             }
         }
         #endregion
@@ -930,7 +929,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Calculations.Add(msg.Calculation);
                         break;
                     case MessagingAction.Remove:
-                        var calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
+                        Calculation3d? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
                         if (calculation != null)
                         {
                             Calculations.Remove(calculation);

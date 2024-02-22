@@ -1,94 +1,60 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class SettingsUpdateViewModel : ViewModelBase
+    public partial class SettingsUpdateViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _checkForUpdatesAtStartup;
-        public bool CheckForUpdatesAtStartup
+
+        [ObservableProperty]
+        bool checkForUpdatesAtStartup;
+        partial void OnCheckForUpdatesAtStartupChanged(bool value)
         {
-            get => _checkForUpdatesAtStartup;
-            set
+            if (!IsLoading)
             {
-                if (value == _checkForUpdatesAtStartup)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, value);
-                }
-                _checkForUpdatesAtStartup = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, value);
             }
         }
 
-        bool _useNewUpdater = true;
-        public bool UseNewUpdater
+        [ObservableProperty]
+        bool useNewUpdater = true;
+        partial void OnUseNewUpdaterChanged(bool value)
         {
-            get => _useNewUpdater;
-            set
+            if (!IsLoading)
             {
-                if (value == _useNewUpdater)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_UseNewUpdater, value);
-                }
-                _useNewUpdater = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_UseNewUpdater, value);
             }
         }
 
-        bool _includeAlphaVersions = false;
-        public bool IncludeAlphaVersions
+        [ObservableProperty]
+        bool includeAlphaVersions = false;
+        partial void OnIncludeAlphaVersionsChanged(bool value)
         {
-            get => _includeAlphaVersions;
-            set
+            if (!IsLoading)
             {
-                if (value == _includeAlphaVersions)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
-                }
-                _includeAlphaVersions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
             }
         }
 
-        bool _includeBetaVersions = true;
-        public bool IncludeBetaVersions
+        [ObservableProperty]
+        bool includeBetaVersions = true;
+        partial void OnIncludeBetaVersionsChanged(bool value)
         {
-            get => _includeBetaVersions;
-            set
+            if (!IsLoading)
             {
-                if (value == _includeBetaVersions)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
-                }
-                _includeBetaVersions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Update_IncludeBetaVersions, value);
             }
         }
+
         #endregion
 
         #region Constructor, LoadSettings

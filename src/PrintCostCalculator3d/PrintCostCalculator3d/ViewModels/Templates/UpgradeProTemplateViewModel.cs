@@ -1,8 +1,5 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 

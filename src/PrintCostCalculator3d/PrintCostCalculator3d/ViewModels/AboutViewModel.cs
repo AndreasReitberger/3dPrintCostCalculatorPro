@@ -13,129 +13,44 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class AboutViewModel : ViewModelBase
+    public partial class AboutViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
+        #endregion
 
+        #region Properties
         public string Version => $"{Strings.Version} {AssemblyManager.Current.Version}";
 
-        bool _useNewUpdateManager;
-        public bool UseNewUpdateManager
-        {
-            get => _useNewUpdateManager;
-            set
-            {
-                if (value == _useNewUpdateManager)
-                    return;
+        [ObservableProperty]
+        bool useNewUpdateManager;
 
-                _useNewUpdateManager = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isUpdateCheckRunning;
 
-        bool _isUpdateCheckRunning;
-        public bool IsUpdateCheckRunning
-        {
-            get => _isUpdateCheckRunning;
-            set
-            {
-                if (value == _isUpdateCheckRunning)
-                    return;
+        [ObservableProperty]
+        bool updateAvailable;
 
-                _isUpdateCheckRunning = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string updateText = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        bool showUpdaterMessage;
 
-        bool _updateAvailable;
-        public bool UpdateAvailable
-        {
-            get => _updateAvailable;
-            set
-            {
-                if (value == _updateAvailable)
-                    return;
+        [ObservableProperty]
+        string updaterMessage = string.Empty;
 
-                _updateAvailable = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? librariesView;
 
-        string _updateText;
-        public string UpdateText
-        {
-            get => _updateText;
-            set
-            {
-                if (value == _updateText)
-                    return;
+        [ObservableProperty]
+        LibraryInfo? selectedLibraryInfo;
 
-                _updateText = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? resourcesView;
 
-        bool _showUpdaterMessage;
-        public bool ShowUpdaterMessage
-        {
-            get => _showUpdaterMessage;
-            set
-            {
-                if (value == _showUpdaterMessage)
-                    return;
+        ResourceInfo? selectedResourceInfo;
 
-                _showUpdaterMessage = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _updaterMessage;
-        public string UpdaterMessage
-        {
-            get => _updaterMessage;
-            set
-            {
-                if (value == _updaterMessage)
-                    return;
-
-                _updaterMessage = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView LibrariesView { get; }
-
-        LibraryInfo _selectedLibraryInfo;
-        public LibraryInfo SelectedLibraryInfo
-        {
-            get => _selectedLibraryInfo;
-            set
-            {
-                if (value == _selectedLibraryInfo)
-                    return;
-
-                _selectedLibraryInfo = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView ResourcesView { get; }
-
-        ResourceInfo _selectedResourceInfo;
-        public ResourceInfo SelectedResourceInfo
-        {
-            get => _selectedResourceInfo;
-            set
-            {
-                if (value == _selectedResourceInfo)
-                    return;
-
-                _selectedResourceInfo = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -244,7 +159,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                Updater updater = new();
+                Updater? updater = new();
                 updater.UpdateAvailable += Updater_UpdateAvailable;
                 updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
                 updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion;
