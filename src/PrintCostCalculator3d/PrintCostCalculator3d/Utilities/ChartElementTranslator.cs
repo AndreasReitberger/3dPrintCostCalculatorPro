@@ -1,16 +1,14 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Utilities;
 using PrintCostCalculator3d.Resources.Localization;
-using System;
-using System.Collections.ObjectModel;
+using System.Collections.Generic;
 
 namespace PrintCostCalculator3d.Utilities
 {
     public static class ChartElementTranslator
     {
-        public static ObservableCollection<Calculation3dChartItem> TranslateCostElementNames(ObservableCollection<Calculation3dChartItem> source)
+        public static List<Calculation3dChartItem> TranslateCostElementNames(List<Calculation3dChartItem> source)
         {
-            ObservableCollection<Calculation3dChartItem> translatedCollection = new();
+            List<Calculation3dChartItem> translatedCollection = new();
             try
             {
                 foreach (Calculation3dChartItem element in source)
