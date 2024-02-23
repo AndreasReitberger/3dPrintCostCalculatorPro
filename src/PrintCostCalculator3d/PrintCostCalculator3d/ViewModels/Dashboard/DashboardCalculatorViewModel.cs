@@ -3631,7 +3631,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Filament,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
-
+                                    PerFile = true,
+                                    PerPiece = true,
                                 });
                         }
                     }
@@ -3665,6 +3666,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Filament,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                    PerFile = true,
+                                    PerPiece = true,
                                 });
                         }
                     }
@@ -3697,6 +3700,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Filament,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
                                 }
                             );
                         }
@@ -3718,6 +3723,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 Family = Material3dFamily.Filament,
                                 Parameters = parameters,
                                 Level = CalculationLevel.Calculation,
+                                PerFile = false,
+                                PerPiece = false,
                             }
                         );
                     }
@@ -3751,6 +3758,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Resin,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
                                 });
                         }
                     }
@@ -3783,6 +3792,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Resin,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
                                 });
                         }
                     }
@@ -3815,6 +3826,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Resin,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
                                 });
                         }
                     }
@@ -3843,7 +3856,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Resin,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Printer,
-
+                                    PerFile = false,
+                                    PerPiece = false,
                                 });
                         }
                     }
@@ -3874,6 +3888,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Family = Material3dFamily.Powder,
                                     Parameters = parameters,
                                     Level = CalculationLevel.Material,
+                                    PerFile = true,
+                                    PerPiece = true,
                                 });
                         }
                     }

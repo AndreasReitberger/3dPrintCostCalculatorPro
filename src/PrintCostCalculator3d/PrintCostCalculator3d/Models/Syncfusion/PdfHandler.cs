@@ -1586,7 +1586,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                         // Fill table
                         int j = 0;
-                        ObservableCollection<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation));
+                        List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation));
                         foreach (Calculation3dChartItem item in costs)
                         {
                             int alternate = j % 2;

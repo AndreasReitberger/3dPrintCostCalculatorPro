@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+#if AppCenter
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
+#endif
 using PrintCostCalculator3d.Enums;
 using System.Collections.ObjectModel;
 using System.Linq;
