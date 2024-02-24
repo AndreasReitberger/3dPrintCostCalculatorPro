@@ -1,9 +1,11 @@
 ﻿using log4net;
+#if AppCenter
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
-using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.AppCenter;
+#endif
+using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;

@@ -483,7 +483,7 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region Static
-        public static ObservableCollection<Calculation3dChartItem> GetLocalizedChartItems(ObservableCollection<Calculation3dChartItem> source)
+        public static List<Calculation3dChartItem> GetLocalizedChartItems(List<Calculation3dChartItem> source)
         {
             for (int i = 0; i < source?.Count; i++)
             {

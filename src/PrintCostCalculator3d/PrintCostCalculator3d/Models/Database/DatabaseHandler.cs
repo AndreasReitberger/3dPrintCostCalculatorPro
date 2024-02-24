@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.Models.Database
             typeof(Printer3dCalculation),
             typeof(Material3dCalculation),
             typeof(WorkstepCalculation),
-            typeof(WorkstepDurationCalculation),
+            //typeof(WorkstepDurationCalculation),
             typeof(CustomAdditionCalculation),
             typeof(Item3d),
             typeof(Item3dUsage),

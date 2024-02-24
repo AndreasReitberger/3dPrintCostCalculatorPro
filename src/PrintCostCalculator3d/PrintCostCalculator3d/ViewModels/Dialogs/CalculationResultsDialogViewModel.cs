@@ -1189,30 +1189,30 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             HasWorksteps = SelectedCalculation.WorkSteps.Count > 0;
             MaterialCostsCombined = SelectedCalculation.CombineMaterialCosts;
 
-            Costs = PrintCalculator3d.GetCosts(SelectedCalculation);
+            Costs = [.. PrintCalculator3d.GetCosts(SelectedCalculation)];
 
-            MaterialCosts = PrintCalculator3d.GetMaterialCosts(SelectedCalculation);
+            MaterialCosts = [.. PrintCalculator3d.GetMaterialCosts(SelectedCalculation)];
             TotalMaterialCosts = MaterialCosts.Sum(i => i.Value);
             foreach (var cost in MaterialCosts)
             {
                 Costs.Add(cost);
             }
 
-            MachineCosts = PrintCalculator3d.GetMachineCosts(SelectedCalculation);
+            MachineCosts = [.. PrintCalculator3d.GetMachineCosts(SelectedCalculation)];
             TotalMachineCosts = MachineCosts.Sum(i => i.Value);
             foreach (var cost in MachineCosts)
             {
                 Costs.Add(cost);
             }
 
-            Costs = SharedCalculatorInstance.GetLocalizedChartItems(Costs);
-            WorkstepCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetWorkstepCosts(SelectedCalculation));
+            Costs = [.. SharedCalculatorInstance.GetLocalizedChartItems(Costs.ToList())];
+            WorkstepCosts = [.. SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetWorkstepCosts(SelectedCalculation))];
             TotalWorkstepCosts = WorkstepCosts.Sum(i => i.Value);
 
-            CustomAdditionsCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetCustomAdditionsCosts(SelectedCalculation));
+            CustomAdditionsCosts = [.. SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetCustomAdditionsCosts(SelectedCalculation))];
             TotalCustomAdditionsCosts = CustomAdditionsCosts.Sum(i => i.Value);
 
-            RatesCosts = SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetRatesCosts(SelectedCalculation));
+            RatesCosts = [.. SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetRatesCosts(SelectedCalculation))];
             TotalRatesCosts = RatesCosts.Sum(i => i.Value);
         }
 
