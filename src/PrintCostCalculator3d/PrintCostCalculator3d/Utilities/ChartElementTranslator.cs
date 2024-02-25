@@ -8,7 +8,7 @@ namespace PrintCostCalculator3d.Utilities
     {
         public static List<Calculation3dChartItem> TranslateCostElementNames(List<Calculation3dChartItem> source)
         {
-            List<Calculation3dChartItem> translatedCollection = new();
+            List<Calculation3dChartItem> translatedCollection = [];
             try
             {
                 foreach (Calculation3dChartItem element in source)
