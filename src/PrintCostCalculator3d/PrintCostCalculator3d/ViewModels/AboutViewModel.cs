@@ -49,6 +49,7 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         ICollectionView? resourcesView;
 
+        [ObservableProperty]
         ResourceInfo? selectedResourceInfo;
 
         #endregion
