@@ -932,21 +932,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         string searchPrinter = string.Empty;
         partial void OnSearchPrinterChanged(string value)
         {
-                PrinterViews.Refresh();
+            PrinterViews.Refresh();
 
-                ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                view.Filter = o =>
+            ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
+            {
+                PrinterViewInfo? p = o as PrinterViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    PrinterViewInfo? p = o as PrinterViewInfo;
-                    string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                    if (patterns.Length == 1 || patterns.Length == 0)
-                        return p.Name.ToLower().Contains(value.ToLower());
-                    else
-                    {
-                        return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
-                    }
-                };
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
+                }
+            };
         }
 
         [ObservableProperty]
@@ -2513,9 +2513,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new List<CustomAddition>();
                 calculation.Rates =
                 [
-                    new() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = TaxRate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate},
-                    new() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true},
-                    new() {
+                    new() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = TaxRate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate },
+                    new() { Attribute = "Margin", Type = CalculationAttributeType.Margin, Value = Margin, IsPercentageValue = true },
+                    new()
+                    {
                         Attribute = "HandlingFee",
                         Type = CalculationAttributeType.FixCost,
                         Value = HandlingFee,

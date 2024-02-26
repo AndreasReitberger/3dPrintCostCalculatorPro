@@ -57,7 +57,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         ObservableCollection<Stl> stlFiles = [];
         partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-                SharedCalculatorInstance.StlFiles = value;
+            SharedCalculatorInstance.StlFiles = value;
         }
 
         [ObservableProperty]

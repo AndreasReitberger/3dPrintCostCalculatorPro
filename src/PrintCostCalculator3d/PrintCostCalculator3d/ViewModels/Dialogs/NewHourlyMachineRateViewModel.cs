@@ -30,8 +30,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         double machineHours = 0;
         partial void OnMachineHoursChanged(double value)
         {
-                CalculateMachineHourRate();
-                CalculateTotalCosts();
+            CalculateMachineHourRate();
+            CalculateTotalCosts();
         }
 
         [ObservableProperty]

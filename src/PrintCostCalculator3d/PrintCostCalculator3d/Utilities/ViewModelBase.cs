@@ -222,7 +222,7 @@ namespace PrintCostCalculator3d.Utilities
         FirebaseRemoteConfig remoteConfig;
         partial void OnRemoteConfigChanged(FirebaseRemoteConfig value)
         {
-            if(value is not null && !string.IsNullOrEmpty(value.LicenseServerUri))
+            if (value is not null && !string.IsNullOrEmpty(value.LicenseServerUri))
             {
                 //SharedLicenseManager.Instance = new(value.LicenseServerUri);
             }

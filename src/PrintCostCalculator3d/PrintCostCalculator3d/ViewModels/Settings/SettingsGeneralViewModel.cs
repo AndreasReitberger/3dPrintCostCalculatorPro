@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [ObservableProperty]
         string overwriteCultureCode;
-        partial void OnOverwriteCultureCodeChanged(string? oldValue, string newValue)       
+        partial void OnOverwriteCultureCodeChanged(string? oldValue, string newValue)
         {
             if (!IsLoading)
             {

@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels
         ObservableCollection<Stl> stlFiles = [];
         partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-                SharedCalculatorInstance.StlFiles = value;
+            SharedCalculatorInstance.StlFiles = value;
         }
 
         [ObservableProperty]
@@ -576,7 +576,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region PrintServer
         public bool CanBeSaved => Calculation is not null;
-        
+
         public bool CanSendGcode => (Gcode != null) && ((RepetierServerPro != null && RepetierServerPro.IsReady) || (OctoPrint != null && OctoPrint.IsReady));
 
         #region OctoPrint

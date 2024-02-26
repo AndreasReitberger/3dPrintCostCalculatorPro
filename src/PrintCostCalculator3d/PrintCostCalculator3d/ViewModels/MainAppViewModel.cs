@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels
         partial void OnSearchChanged(string value)
         {
             if (SelectedApplication != null)
-                    _filterLastViewName = SelectedApplication.Name;
+                _filterLastViewName = SelectedApplication.Name;
 
             Applications?.Refresh();
 

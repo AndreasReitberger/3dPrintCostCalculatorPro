@@ -113,7 +113,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         int selectedTabIndex;
         partial void OnSelectedTabIndexChanged(int value)
         {
-                Gcode = Gcodes[value];
+            Gcode = Gcodes[value];
         }
 
         #endregion
