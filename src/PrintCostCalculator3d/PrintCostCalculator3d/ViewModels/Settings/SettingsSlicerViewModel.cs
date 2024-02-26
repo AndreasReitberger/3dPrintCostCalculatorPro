@@ -91,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                SlicerViewInfo? p = o as SlicerViewInfo;
+                if (o is not SlicerViewInfo p) return false;
                 return p.Name.Contains(value);
             };
         }
@@ -109,7 +109,6 @@ namespace PrintCostCalculator3d.ViewModels
                 try
                 {
                     if (o is not Slicer3dCommand scmd) return false;
-
                     string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                     if (patterns.Length == 1 || patterns.Length == 0)
                         return scmd.Name.ToLower().Contains(value.ToLower());

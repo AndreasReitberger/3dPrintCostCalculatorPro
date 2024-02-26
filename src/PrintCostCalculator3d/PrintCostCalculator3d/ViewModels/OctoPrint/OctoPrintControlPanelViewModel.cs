@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                PrinterViewInfo? p = o as PrinterViewInfo;
+                if (o is not PrinterViewInfo p) return false;
                 return p.Name.Contains(value);
             };
         }

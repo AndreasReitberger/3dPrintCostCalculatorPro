@@ -783,8 +783,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Slicer3dCommand? cmd = o as Slicer3dCommand;
-                return cmd.Slicer.SlicerName == SlicerName.SlicerName;
+                if (o is not Slicer3dCommand p) return false;
+                return p.Slicer.SlicerName == SlicerName.SlicerName;
             };
         }
 

@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels
             view.Filter = o =>
             {
                 OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;
-                List<string> elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
+                List<string>? elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
 
                 if (elements?.Count == 0)
                 {

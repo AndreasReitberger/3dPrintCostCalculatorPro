@@ -650,7 +650,7 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                CalculationViewInfo? p = o as CalculationViewInfo;
+                if (o is not CalculationViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p.Name.ToLower().Contains(value.ToLower());
@@ -669,8 +669,8 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Stl? m = o as Stl;
-                return m.FileName.Contains(value) || m.StlFilePath.Contains(value) || Regex.IsMatch(m.FileName, value, RegexOptions.IgnoreCase);
+                if (o is not Stl p) return false;
+                return p.FileName.Contains(value) || p.StlFilePath.Contains(value) || Regex.IsMatch(p.FileName, value, RegexOptions.IgnoreCase);
             };
         }
 
@@ -682,8 +682,8 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Gcode? gc = o as Gcode;
-                return gc.FileName.Contains(value) || gc.FilePath.Contains(value) || Regex.IsMatch(gc.FileName, value, RegexOptions.IgnoreCase);
+                if (o is not Gcode p) return false;
+                return p.FileName.Contains(value) || p.FilePath.Contains(value) || Regex.IsMatch(p.FileName, value, RegexOptions.IgnoreCase);
             };
         }
         #endregion

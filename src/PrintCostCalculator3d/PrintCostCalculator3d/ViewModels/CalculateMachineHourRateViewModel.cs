@@ -54,7 +54,8 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                MachineHourRateViewInfo? p = o as MachineHourRateViewInfo;
+                if (o is not MachineHourRateViewInfo p) return false;
+
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p?.Name?.ToLower().Contains(value.ToLower()) is true;

@@ -68,13 +68,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                WorkstepViewInfo? m = o as WorkstepViewInfo;
+                if (o is not WorkstepViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
-                    return m.Name.ToLower().Contains(value.ToLower());
+                    return p.Name.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Workstep.Category.Name.ToLower().Contains);
                 }
             };
         }
