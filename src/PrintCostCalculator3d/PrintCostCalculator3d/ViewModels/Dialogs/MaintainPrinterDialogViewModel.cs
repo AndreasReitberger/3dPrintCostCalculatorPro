@@ -1,8 +1,6 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
@@ -10,137 +8,44 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class MaintainPrinterDialogViewModel : ViewModelBase
+    public partial class MaintainPrinterDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Printer3d _printer;
-        public Printer3d Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer == value) return;
-                _printer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Printer3d printer;
 
-        List<Printer3d> _printers = new();
-        public List<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string category = string.Empty;
 
-        string _category = string.Empty;
-        public string Category
-        {
-            get => _category;
-            set
-            {
-                if (_category == value) return;
-                _category = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string description = string.Empty;
 
-        string _description = string.Empty;
-        public string Description
-        {
-            get => _description;
-            set
-            {
-                if (_description == value) return;
-                _description = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        DateTimeOffset dateTime = DateTimeOffset.Now;
 
-        DateTimeOffset _dateTime = DateTimeOffset.Now;
-        public DateTimeOffset DateTime
-        {
-            get => _dateTime;
-            set
-            {
-                if (_dateTime == value) return;
-                _dateTime = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double duration = 0;
 
-        double _duration = 0;
-        public double Duration
-        {
-            get => _duration;
-            set
-            {
-                if (_duration == value) return;
-                _duration = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _additionalCosts = 0;
-        public double AdditionalCosts
-        {
-            get => _additionalCosts;
-            set
-            {
-                if (_additionalCosts == value) return;
-                _additionalCosts = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double additionalCosts = 0;
 
         #endregion
 
         #region Spareparts
-        ObservableCollection<Sparepart> _spareparts = new();
-        public ObservableCollection<Sparepart> Spareparts
-        {
-            get => _spareparts;
-            set
-            {
-                if (_spareparts == value) return;
-                _spareparts = value;
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        ObservableCollection<Sparepart> spareparts = [];
 
         #endregion
 
@@ -150,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<MaintainPrinterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Printer3d printer,
-            Maintenance3d maintenance = null
+            Maintenance3d? maintenance = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -160,10 +65,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             Printer = printer;
             IsEdit = maintenance != null;
@@ -184,15 +85,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 EventManager.Instance.LogError(exc);
             }
         }
-
-        void LoadSettings()
-        {
-
-        }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -224,7 +120,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Printers = printers;
+                Printers = [.. printers];
                 //LoadItem(printer);
             });
         }

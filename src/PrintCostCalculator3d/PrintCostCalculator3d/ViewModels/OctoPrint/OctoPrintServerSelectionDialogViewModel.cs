@@ -6,7 +6,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintServerSelectionDialogViewModel : ViewModelBase
+    public partial class OctoPrintServerSelectionDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -14,47 +14,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        OctoPrintClient _selectedServer;
-        public OctoPrintClient SelectedServer
-        {
-            get => _selectedServer;
-            set
-            {
-                if (_selectedServer != value)
-                {
-                    _selectedServer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintClient? selectedServer;
 
-        ObservableCollection<OctoPrintClient> _servers = new();
-        public ObservableCollection<OctoPrintClient> Servers
-        {
-            get => _servers;
-            set
-            {
-                if (_servers != value)
-                {
-                    _servers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> servers = [];
 
-        string _errorMessage;
-        public string ErrorMessage
-        {
-            get => _errorMessage;
-            set
-            {
-                if (_errorMessage == value) return;
+        [ObservableProperty]
+        string errorMessage = string.Empty;
 
-                _errorMessage = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
@@ -80,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

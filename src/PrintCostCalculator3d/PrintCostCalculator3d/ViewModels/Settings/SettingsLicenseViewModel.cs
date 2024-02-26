@@ -1,14 +1,10 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security;
@@ -17,138 +13,51 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsLicenseViewModel : ViewModelBase
+    public partial class SettingsLicenseViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _licenseFirstStart = true;
-        public bool LicenseFirstStart
+        [ObservableProperty]
+        bool licenseFirstStart = true;
+        partial void OnLicenseFirstStartChanged(bool value)
         {
-            get => _licenseFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (value == _licenseFirstStart)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.License_IsFirstStart, value);
-                }
-                _licenseFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.License_IsFirstStart, value);
             }
         }
 
-        bool _licensesFileExists;
-        public bool LicensesFileExists
-        {
-            get => _licensesFileExists;
-            set
-            {
-                if (value == _licensesFileExists)
-                    return;
+        [ObservableProperty]
+        bool licensesFileExists;
 
-                _licensesFileExists = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool licensesLoaded;
 
-        bool _licensesLoaded;
-        public bool LicensesLoaded
-        {
-            get => _licensesLoaded;
-            set
-            {
-                if (value == _licensesLoaded)
-                    return;
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasNoLicense))]
+        LicenseInfo? license;
 
-                _licensesLoaded = value;
-                OnPropertyChanged();
-            }
-        }
+        public bool HasNoLicense => License is null ? true : !License.IsLicenseActive;
 
-        public bool HasNoLicense
-        {
-            get
-            {
-                if (License == null)
-                {
-                    return true;
-                }
-                else
-                {
-                    return !License.IsLicenseActive;
-                }
-            }
+        [ObservableProperty]
+        SecureString? licenseKey;// = new();
+        partial void OnLicenseKeyChanged(SecureString value) => ValidateLicenseKey();
 
-        }
+        [ObservableProperty]
+        bool isLicenseKeyEmpty;
 
-        LicenseInfo _license;
-        public LicenseInfo License
-        {
-            get => _license;
-            set
-            {
-                if (value == _license)
-                    return;
+        [ObservableProperty]
+        TimeSpan timeRemaining;
 
-                _license = value;
-                OnPropertyChanged();
-            }
-        }
-
-        SecureString _licenseKey;// = new();
-        public SecureString LicenseKey
-        {
-            get => _licenseKey;
-            set
-            {
-                if (value == _licenseKey)
-                    return;
-                _licenseKey = value;
-
-                ValidateLicenseKey();
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isLicenseKeyEmpty;
-        public bool IsLicenseKeyEmpty
-        {
-            get => _isLicenseKeyEmpty;
-            set
-            {
-                if (value == _isLicenseKeyEmpty)
-                    return;
-
-                _isLicenseKeyEmpty = value;
-                OnPropertyChanged();
-            }
-        }
-
-        TimeSpan _timeRemaining;
-        public TimeSpan TimeRemaining
-        {
-            get => _timeRemaining;
-            set
-            {
-                if (value == _timeRemaining)
-                    return;
-
-                _timeRemaining = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion   
 
         #region Constructor, LoadSettings
         public SettingsLicenseViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            /**/
             IsLoading = true;
             InitLicenseInfo();
             IsLoading = false;
@@ -174,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -608,7 +517,6 @@ namespace PrintCostCalculator3d.ViewModels
             IsLocked = true;
         }
         #endregion
-
 
         #region Lifecycle
         public async Task OnViewVisibleAsync()

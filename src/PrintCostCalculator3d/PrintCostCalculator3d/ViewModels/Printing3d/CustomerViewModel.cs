@@ -1,11 +1,9 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
@@ -23,7 +21,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
-    public class CustomerViewModel : ViewModelBase
+    public partial class CustomerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -31,93 +29,36 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Properties
 
-        ObservableCollection<Customer3d> _customers = new();
-        public ObservableCollection<Customer3d> Customers
-        {
-            get => _customers;
-            set
-            {
-                if (_customers == value) return;
-                _customers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? customerViews;
 
-        public ICollectionView CustomerViews
-        {
-            get => _customerViews;
-            set
-            {
-                if (_customerViews != value)
-                {
-                    _customerViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _customerViews;
+        [ObservableProperty]
+        Customer3d? selectedCustomer;
 
-        Customer3d _selectedCustomer;
-        public Customer3d SelectedCustomer
-        {
-            get => _selectedCustomer;
-            set
-            {
-                if (_selectedCustomer != value)
-                {
-                    _selectedCustomer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        IList selectedCustomers = new ArrayList();
 
-        IList _selectedCustomers = new ArrayList();
-        public IList SelectedCustomers
-        {
-            get => _selectedCustomers;
-            set
-            {
-                if (Equals(value, _selectedCustomers))
-                {
-                    return;
-                }
-                _selectedCustomers = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
+
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
         {
-            get => _listViewItemTemplate;
-            set
+            if (!IsLoading)
             {
-                if (_listViewItemTemplate == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
         #endregion
 
         #region Search
-        string _searchText = string.Empty;
-        public string SearchText
-        {
-            get => _searchText;
-            set
-            {
-                if (_searchText == value) return;
-                _searchText = value;
-                UpdateSearchFilter();
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        string searchText = string.Empty;
+        partial void OnSearchTextChanged(string value) => UpdateSearchFilter();
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -133,7 +74,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -192,7 +133,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
+        new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
         async Task LoadCustomersAction()
         {
             try
@@ -579,14 +520,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
                 view.Filter = o =>
                 {
-                    Customer3d current = o as Customer3d;
+                    Customer3d? current = o as Customer3d;
                     List<bool> matches = new();
                     if (!string.IsNullOrEmpty(SearchText))
                     {
-                        string[] patterns = _searchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
+                        string[] patterns = SearchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
                         if (patterns.Length == 1 || patterns.Length == 0)
                         {
-                            string cleanedSearchText = patterns.FirstOrDefault() ?? _searchText;
+                            string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;
                             matches.Add(current.Id.ToString().ToLower().Contains(cleanedSearchText.ToLower())
                                 || current.Name.ToLower().Contains(cleanedSearchText.ToLower())
                                 || current.LastName.ToLower().Contains(cleanedSearchText.ToLower())

@@ -1,127 +1,52 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite.CalculationAdditions;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewCustomAdditionDialogViewModel : ViewModelBase
+    public partial class NewCustomAdditionDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get { return _name; }
-            set
-            {
-                _name = value;
-                OnPropertyChanged(nameof(Name));
-            }
-        }
+        [ObservableProperty]
+        string name = string.Empty;
 
-        int _order = 0;
-        public int Order
-        {
-            get => _order;
-            set
-            {
-                if (_order == value) return;
+        [ObservableProperty]
+        int order = 0;
 
-                _order = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        double percentage = 0;
 
-            }
-        }
+        [ObservableProperty]
+        CustomAdditionCalculationType calculationType = CustomAdditionCalculationType.AfterApplingMargin;
 
-        double _percentage = 0;
-        public double Percentage
-        {
-            get => _percentage;
-            set
-            {
-                if (_percentage == value) return;
-
-                _percentage = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        CustomAdditionCalculationType _calculationType = CustomAdditionCalculationType.AfterApplingMargin;
-        public CustomAdditionCalculationType CalculationType
-        {
-            get => _calculationType;
-            set
-            {
-                if (_calculationType != value)
-                {
-                    _calculationType = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
         #endregion
 
         #region EnumCollections
 
-        ObservableCollection<CustomAdditionCalculationType> _calculationTypes = new(
+        [ObservableProperty]
+        ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
             Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
             );
-        public ObservableCollection<CustomAdditionCalculationType> CalculationTypes
-        {
-            get => _calculationTypes;
-            set
-            {
-                if (_calculationTypes == value) return;
 
-                _calculationTypes = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
 
         public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand,
-            Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition addition = null)
+            Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition? addition = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
@@ -134,7 +59,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsEdit = addition != null;
             try
             {
-                var customAddition = addition ?? new CustomAddition();
+                CustomAddition customAddition = addition ?? new();
                 Name = customAddition.Name;
                 Percentage = customAddition.Percentage;
                 Order = customAddition.Order;
@@ -151,7 +76,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

@@ -1,8 +1,6 @@
 ﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -10,203 +8,65 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewCustomerDialogViewModel : ViewModelBase
+    public partial class NewCustomerDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
         #region Customer
 
-        string _customerId = string.Empty;
-        public string CustomerId
-        {
-            get => _customerId;
-            set
-            {
-                if (_customerId == value) return;
-                _customerId = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string customerId = string.Empty;
 
-        string _salutation = string.Empty;
-        public string Salutation
-        {
-            get => _salutation;
-            set
-            {
-                if (_salutation == value) return;
-                _salutation = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string salutation = string.Empty;
 
-        bool _isCompany = false;
-        public bool IsCompany
-        {
-            get => _isCompany;
-            set
-            {
-                if (_isCompany == value) return;
-                _isCompany = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool isCompany = false;
 
-            }
-        }
+        [ObservableProperty]
+        string name = string.Empty;
 
-        string _name;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string lastName = string.Empty;
 
-        string _lastName;
-        public string LastName
-        {
-            get => _lastName;
-            set
-            {
-                if (_lastName == value) return;
-                _lastName = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string vAT = string.Empty;
 
-        string _vat;
-        public string VAT
-        {
-            get => _vat;
-            set
-            {
-                if (_vat == value) return;
-                _vat = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ContactPerson? contactPerson;
 
-        ContactPerson _contactPerson;
-        public ContactPerson ContactPerson
-        {
-            get => _contactPerson;
-            set
-            {
-                if (_contactPerson == value) return;
-                _contactPerson = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        List<Address> addresses = [];
 
-            }
-        }
+        [ObservableProperty]
+        List<Email> emailAddresses = [];
 
-        List<Address> _addresses = new();
-        public List<Address> Addresses
-        {
-            get => _addresses;
-            set
-            {
-                if (_addresses == value) return;
-                _addresses = value;
-                OnPropertyChanged();
-            }
-        }
-
-        List<Email> _emailAddresses = new();
-        public List<Email> EmailAddresses
-        {
-            get { return _emailAddresses; }
-            set
-            {
-                if (_emailAddresses == value) return;
-                _emailAddresses = value;
-                OnPropertyChanged();
-            }
-        }
-
-        List<PhoneNumber> _phoneNumbers = new();
-        public List<PhoneNumber> PhoneNumbers
-        {
-            get => _phoneNumbers;
-            set
-            {
-                if (_phoneNumbers == value) return;
-                _phoneNumbers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        List<PhoneNumber> phoneNumbers = [];
 
         #endregion
 
         #region Input
 
-        string _phoneNumber = string.Empty;
-        public string PhoneNumber
-        {
-            get => _phoneNumber;
-            set
-            {
-                if (_phoneNumber == value) return;
-                _phoneNumber = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string phoneNumber = string.Empty;
 
-        string _email = string.Empty;
-        public string Email
-        {
-            get => _email;
-            set
-            {
-                if (_email == value) return;
-                _email = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string email = string.Empty;
 
-        Address _address;
-        public Address Address
-        {
-            get => _address;
-            set
-            {
-                if (_address == value) return;
-                _address = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Address? address;
+
         #endregion
 
         #endregion
@@ -216,16 +76,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewCustomerDialogViewModel> saveCommand,
             Action<NewCustomerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Customer3d customer = null
+            Customer3d? customer = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -247,15 +103,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 EventManager.Instance.LogError(exc);
             }
         }
-
-        void LoadSettings()
-        {
-
-        }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

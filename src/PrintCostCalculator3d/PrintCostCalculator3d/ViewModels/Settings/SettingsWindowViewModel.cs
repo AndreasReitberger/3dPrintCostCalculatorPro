@@ -1,17 +1,13 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsWindowViewModel : ViewModelBase
+    public partial class SettingsWindowViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -19,95 +15,56 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        bool _minimizeInsteadOfTerminating;
-        public bool MinimizeInsteadOfTerminating
+        [ObservableProperty]
+        bool minimizeInsteadOfTerminating;
+        partial void OnMinimizeInsteadOfTerminatingChanged(bool value)
         {
-            get => _minimizeInsteadOfTerminating;
-            set
+            if (!IsLoading)
             {
-                if (value == _minimizeInsteadOfTerminating)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, value);
-                }
-                _minimizeInsteadOfTerminating = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, value);
             }
         }
 
-        bool _minimizeToTrayInsteadOfTaskbar;
-        public bool MinimizeToTrayInsteadOfTaskbar
+        [ObservableProperty]
+        bool minimizeToTrayInsteadOfTaskbar;
+        partial void OnMinimizeToTrayInsteadOfTaskbarChanged(bool value)
         {
-            get => _minimizeToTrayInsteadOfTaskbar;
-            set
+            if (!IsLoading)
             {
-                if (value == _minimizeToTrayInsteadOfTaskbar)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar, value);
-                }
-                _minimizeToTrayInsteadOfTaskbar = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar, value);
             }
         }
 
-        bool _confirmClose;
-        public bool ConfirmClose
+        [ObservableProperty]
+        bool confirmClose;
+        partial void OnConfirmCloseChanged(bool value)
         {
-            get => _confirmClose;
-            set
+            if (!IsLoading)
             {
-                if (value == _confirmClose)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_ConfirmClose, value);
-                }
-                OnPropertyChanged();
-                _confirmClose = value;
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_ConfirmClose, value);
             }
         }
 
-        bool _multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
-        public bool MultipleInstances
+        [ObservableProperty]
+        bool multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+        partial void OnMultipleInstancesChanged(bool value)
         {
-            get => _multipleInstances;
-            set
+            if (!IsLoading)
             {
-                if (value == _multipleInstances)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MultipleInstances, value);
-                }
-                OnPropertyChanged();
-                _multipleInstances = value;
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MultipleInstances, value);
             }
         }
 
-        bool _alwaysShowIconInTray;
-        public bool AlwaysShowIconInTray
+        [ObservableProperty]
+        bool alwaysShowIconInTray;
+        partial void OnAlwaysShowIconInTrayChanged(bool value)
         {
-            get => _alwaysShowIconInTray;
-            set
+            if (!IsLoading)
             {
-                if (value == _alwaysShowIconInTray)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.TrayIcon_AlwaysShowIcon, value);
-                }
-                _alwaysShowIconInTray = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.TrayIcon_AlwaysShowIcon, value);
             }
         }
+
         #endregion
 
         #region Constructor, LoadSettings

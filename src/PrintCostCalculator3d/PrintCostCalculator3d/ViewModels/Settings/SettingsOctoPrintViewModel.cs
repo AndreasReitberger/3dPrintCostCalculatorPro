@@ -1,16 +1,10 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
-using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -23,7 +17,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsOctoPrintViewModel : ViewModelBase
+    public partial class SettingsOctoPrintViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -32,239 +26,121 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Servers
-        ObservableCollection<OctoPrintClient> _servers = new();
-        public ObservableCollection<OctoPrintClient> Servers
+
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> servers = [];
+        partial void OnServersChanged(ObservableCollection<OctoPrintClient> value)
         {
-            get => _servers;
-            set
+            if (!IsLoading)
             {
-                if (_servers == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
-                }
-                _servers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
             }
         }
 
-        OctoPrintClient _selectedServer;
-        public OctoPrintClient SelectedServer
-        {
-            get => _selectedServer;
-            set
-            {
-                if (_selectedServer == value) return;
-                _selectedServer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintClient? selectedServer;
 
-        IList _selectedServersList = new ArrayList();
-        public IList SelectedServersList
-        {
-            get => _selectedServersList;
-            set
-            {
-                if (Equals(value, _selectedServersList))
-                    return;
-                _selectedServersList = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedServersList = new ArrayList();
+
         #endregion
 
         #region Instance
 
-        OctoPrintClient OctoPrint;
+        [ObservableProperty]
+        OctoPrintClient? octoPrint;
 
-        int _updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
-        public int UpdateInterval
+        [ObservableProperty]
+        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
+        partial void OnUpdateIntervalChanged(int value)
         {
-            get => _updateInterval;
-            set
+            if (!IsLoading)
             {
-                if (_updateInterval == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_UpdateInterval, value);
-                }
-
-                _updateInterval = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_UpdateInterval, value);
             }
         }
 
-        int _updateMinInterval = GlobalStaticConfiguration.OctoPrint_MinUpdateInterval;
-        public int UpdateMinInterval
+        [ObservableProperty]
+        int updateMinInterval = GlobalStaticConfiguration.OctoPrint_MinUpdateInterval;
+
+        [ObservableProperty]
+        int updateMaxInterval = GlobalStaticConfiguration.OctoPrint_MaxUpdateInterval;
+
+        [ObservableProperty]
+        bool showOctoPrintFunctions = true;
+        partial void OnShowOctoPrintFunctionsChanged(bool value)
         {
-            get => _updateMinInterval;
-            set
+            if (!IsLoading)
             {
-                if (_updateMinInterval == value) return;
-                _updateMinInterval = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
             }
         }
 
-        int _updateMaxInterval = GlobalStaticConfiguration.OctoPrint_MaxUpdateInterval;
-        public int UpdateMaxInterval
+        [ObservableProperty]
+        string testfile = string.Empty;
+
+        [ObservableProperty]
+        string address = string.Empty;
+        partial void OnAddressChanged(string value)
         {
-            get => _updateMaxInterval;
-            set
+            if (!IsLoading)
             {
-                if (_updateMaxInterval == value) return;
-                _updateMaxInterval = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Address, value);
             }
         }
 
-        bool _showOctoPrintFunctions = true;
-        public bool ShowOctoPrintFunctions
+        [ObservableProperty]
+        int port = GlobalStaticConfiguration.OctoPrint_DefaultPort;
+
+        [ObservableProperty]
+        string aPI = string.Empty;
+        partial void OnAPIChanged(string value)
         {
-            get => _showOctoPrintFunctions;
-            set
+            if (!IsLoading)
             {
-                if (_showOctoPrintFunctions == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
-                }
-                _showOctoPrintFunctions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_API, value);
             }
         }
 
-        string _testfile = string.Empty;
-        public string Testfile
+        [ObservableProperty]
+        string printerSlug = string.Empty;
+        partial void OnPrinterSlugChanged(string value)
         {
-            get => _testfile;
-            set
+            if (!IsLoading)
             {
-                _testfile = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_LastUsedPrinter, value);
             }
         }
 
-        string _address;
-        public string Address
+        [ObservableProperty]
+        bool enableLogging = true;
+        partial void OnEnableLoggingChanged(bool value)
         {
-            get => _address;
-            set
+            if (!IsLoading)
             {
-                if (_address == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Address, value);
-                }
-                _address = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableLogging, value);
             }
         }
 
-        int _port = GlobalStaticConfiguration.OctoPrint_DefaultPort;
-        public int Port
+        [ObservableProperty]
+        bool enableSecureConnection = false;
+        partial void OnEnableSecureConnectionChanged(bool value)
         {
-            get => _port;
-            set
+            if (!IsLoading)
             {
-                if (_port == value) return;
-                _port = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _api;
-        public string API
-        {
-            get => _api;
-            set
-            {
-                if (_api == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_API, value);
-                }
-                _api = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _printerSlug;
-        public string PrinterSlug
-        {
-            get => _printerSlug;
-            set
-            {
-                if (_printerSlug == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_LastUsedPrinter, value);
-                }
-                _printerSlug = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _EnableLogging = true;
-        public bool EnableLogging
-        {
-            get => _EnableLogging;
-            set
-            {
-                if (_EnableLogging == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableLogging, value);
-                }
-                _EnableLogging = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _EnableSecureConnection = false;
-        public bool EnableSecureConnection
-        {
-            get => _EnableSecureConnection;
-            set
-            {
-                if (_EnableSecureConnection == value)
-                    return;
-                _EnableSecureConnection = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableSecureConnection, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_EnableSecureConnection, value);
             }
         }
         #endregion
 
         #region Dynamic
-        OctoPrintPrinter _selectedPrinterProfile;
-        public OctoPrintPrinter SelectedPrinterProfile
-        {
-            get => _selectedPrinterProfile;
-            set
-            {
-                if (_selectedPrinterProfile.Equals(value)) return;
-                _selectedPrinterProfile = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<OctoPrintPrinter> _printerProfiles = new();
-        public ObservableCollection<OctoPrintPrinter> PrinterProfiles
-        {
-            get => _printerProfiles;
-            set
-            {
-                if (_printerProfiles == value) return;
-                _printerProfiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinter? selectedPrinterProfile;
+
+        [ObservableProperty]
+        ObservableCollection<OctoPrintPrinter> printerProfiles = [];
+
         #endregion
 
         #endregion
@@ -380,7 +256,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
-                ObservableCollection<OctoPrintPrinter> res = await OctoPrint.GetAllPrinterProfilesAsync();
+                ObservableCollection<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
                 if (res != null)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -389,7 +265,7 @@ namespace PrintCostCalculator3d.ViewModels
                         if (PrinterProfiles != null)
                         {
                             OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id == PrinterSlug);
-                            SelectedPrinterProfile = profile ?? PrinterProfiles.ElementAt(0);
+                            SelectedPrinterProfile = profile ?? PrinterProfiles?.ElementAt(0);
                         }
                     });
                 }
@@ -434,7 +310,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                PrinterSlug = SelectedPrinterProfile.Id;
+                PrinterSlug = SelectedPrinterProfile?.Id;
             }
             catch (Exception exc)
             {

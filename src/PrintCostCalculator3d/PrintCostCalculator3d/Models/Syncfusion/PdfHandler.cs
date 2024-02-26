@@ -24,7 +24,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         #endregion
 
         #region Methods
-        public static void ExportToPdf(Calculation3d calculation, string target, CalculationExporterSettings settings, SfChart chart, CultureInfo culture = null) // Stream chartStream = null)
+        public static void ExportToPdf(Calculation3d calculation, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
         {
             culture ??= CultureInfo.CurrentCulture;
             PdfDocument document = new();
@@ -1015,7 +1015,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             document.Save(target);
             document.Close(true);
         }
-        public static void ExportToPdf(List<Calculation3d> calculations, string target, CalculationExporterSettings settings, SfChart chart, CultureInfo culture = null) // Stream chartStream = null)
+        public static void ExportToPdf(List<Calculation3d> calculations, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
         {
             culture ??= CultureInfo.CurrentCulture;
             PdfDocument document = new();

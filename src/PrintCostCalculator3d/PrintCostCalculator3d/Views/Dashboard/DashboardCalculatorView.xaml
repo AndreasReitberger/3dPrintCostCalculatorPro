@@ -675,7 +675,7 @@
                                                     x:Name="nudTaxRate" Minimum="0"  Margin="5" Width="Auto" HorizontalAlignment="Stretch"
                                                     ToolTip="{x:Static localization:Strings.TooltipTaxRate}">
                                                     <mah:NumericUpDown.Value>
-                                                        <Binding Path="Taxrate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                        <Binding Path="TaxRate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                             <Binding.ValidationRules>
                                                                 <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
                                                             </Binding.ValidationRules>

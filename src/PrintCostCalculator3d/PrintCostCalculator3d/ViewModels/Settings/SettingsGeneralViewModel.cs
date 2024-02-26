@@ -1,12 +1,8 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -18,362 +14,163 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsGeneralViewModel : ViewModelBase
+    public partial class SettingsGeneralViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        ObservableCollection<ApplicationViewInfo> _availableApplications = new();
-        public ObservableCollection<ApplicationViewInfo> AvailableApplications
+        [ObservableProperty]
+        ObservableCollection<ApplicationViewInfo> availableApplications = [];
+
+        [ObservableProperty]
+        ICollectionView? applications;
+
+        [ObservableProperty]
+        ApplicationName defaultApplicationSelectedName;
+        partial void OnDefaultApplicationSelectedNameChanged(ApplicationName value)
         {
-            get => _availableApplications;
-            set
+            if (!IsLoading)
             {
-                if (value == _availableApplications)
-                    return;
-                _availableApplications = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_DefaultApplicationViewName, value);
             }
         }
 
-        public ICollectionView Applications { get; set; }
-
-        ApplicationName _defaultApplicationSelectedName;
-        public ApplicationName DefaultApplicationSelectedName
+        [ObservableProperty]
+        ApplicationViewInfo? defaultApplicationSelectedItem;
+        partial void OnDefaultApplicationSelectedItemChanged(ApplicationViewInfo? value)
         {
-            get => _defaultApplicationSelectedName;
-            set
+            if (value is not null && !IsLoading)
             {
-                if (value == _defaultApplicationSelectedName)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_DefaultApplicationViewName, value);
-                }
-                _defaultApplicationSelectedName = value;
-                OnPropertyChanged();
+                DefaultApplicationSelectedName = value.Name;
             }
         }
 
-        ApplicationViewInfo _defaultApplicationSelectedItem;
-        public ApplicationViewInfo DefaultApplicationSelectedItem
-        {
-            get => _defaultApplicationSelectedItem;
-            set
-            {
-                if (value == _defaultApplicationSelectedItem)
-                    return;
+        [ObservableProperty]
+        ICollectionView? applicationsVisible;
 
-                if (value != null && !IsLoading)
-                {
-                    DefaultApplicationSelectedName = value.Name;
-                }
-                _defaultApplicationSelectedItem = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ApplicationViewInfo? visibleApplicationSelectedItem;
+        partial void OnVisibleApplicationSelectedItemChanged(ApplicationViewInfo? value) => ValidateHideVisibleApplications();
+
+        [ObservableProperty]
+        bool isVisibleToHideApplicationEnabled;
+
+        [ObservableProperty]
+        ICollectionView? applicationsHidden;
+
+        [ObservableProperty]
+        ApplicationViewInfo? hiddenApplicationSelectedItem;
+        partial void OnHiddenApplicationSelectedItemChanged(ApplicationViewInfo? value) => ValidateHideVisibleApplications();
+
+        [ObservableProperty]
+        bool isHideToVisibleApplicationEnabled;
+
+        [ObservableProperty]
+        int backgroundJobInterval;
+        partial void OnBackgroundJobIntervalChanged(int value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
             }
         }
 
-        ICollectionView _applicationsVisible;
-        public ICollectionView ApplicationsVisible
+        [ObservableProperty]
+        int historyListEntries;
+        partial void OnHistoryListEntriesChanged(int value)
         {
-            get => _applicationsVisible;
-            set
+            if (!IsLoading)
             {
-                if (_applicationsVisible == value) return;
-                _applicationsVisible = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_HistoryListEntries, value);
             }
         }
 
-        ApplicationViewInfo _visibleApplicationSelectedItem;
-        public ApplicationViewInfo VisibleApplicationSelectedItem
+        [ObservableProperty]
+        bool overwriteCurrencySymbol;
+        partial void OnOverwriteCurrencySymbolChanged(bool oldValue, bool newValue)
         {
-            get => _visibleApplicationSelectedItem;
-            set
+            if (!IsLoading)
             {
-                if (value == _visibleApplicationSelectedItem)
-                    return;
-
-                _visibleApplicationSelectedItem = value;
-                ValidateHideVisibleApplications();
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCurrencySymbol, newValue);
+                RestartRequired = oldValue != newValue;
             }
         }
 
-        bool _isVisibleToHideApplicationEnabled;
-        public bool IsVisibleToHideApplicationEnabled
+        [ObservableProperty]
+        bool overwriteNumberFormats;
+        partial void OnOverwriteNumberFormatsChanged(bool oldValue, bool newValue)
         {
-            get => _isVisibleToHideApplicationEnabled;
-            set
+            if (!IsLoading)
             {
-                if (value == _isVisibleToHideApplicationEnabled)
-                    return;
-                _isVisibleToHideApplicationEnabled = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteNumberFormats, newValue);
+                RestartRequired = oldValue != newValue;
             }
         }
 
-        ICollectionView _applicationsHidden;
-        public ICollectionView ApplicationsHidden
+        [ObservableProperty]
+        string currencySymbol;
+        partial void OnCurrencySymbolChanged(string value)
         {
-            get => _applicationsHidden;
-            set
+            if (!IsLoading)
             {
-                if (_applicationsHidden == value) return;
-                _applicationsHidden = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_CurrencySymbol, value);
             }
         }
 
-        ApplicationViewInfo _hiddenApplicationSelectedItem;
-        public ApplicationViewInfo HiddenApplicationSelectedItem
+        [ObservableProperty]
+        string overwriteCultureCode;
+        partial void OnOverwriteCultureCodeChanged(string? oldValue, string newValue)       
         {
-            get => _hiddenApplicationSelectedItem;
-            set
+            if (!IsLoading)
             {
-                if (value == _hiddenApplicationSelectedItem)
-                    return;
-
-                _hiddenApplicationSelectedItem = value;
-                ValidateHideVisibleApplications();
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCultureCode, newValue);
+                RestartRequired = oldValue != newValue;
             }
         }
 
-        bool _isHideToVisibleApplicationEnabled;
-        public bool IsHideToVisibleApplicationEnabled
+        [ObservableProperty]
+        bool restartRequired;
+
+        [ObservableProperty]
+        double exampleValue = 5;
+
+        [ObservableProperty]
+        DateTime exampleDateTime = DateTime.Now;
+
+        [ObservableProperty]
+        CultureInfo currentCulture = LocalizationManager.GetInstance().Culture;
+
+        [ObservableProperty]
+        CultureInfo selectedCulture = LocalizationManager.GetInstance().Culture;
+        partial void OnSelectedCultureChanged(CultureInfo value)
         {
-            get => _isHideToVisibleApplicationEnabled;
-            set
+            if (value is not null)
             {
-                if (value == _isHideToVisibleApplicationEnabled)
-                    return;
-
-                _isHideToVisibleApplicationEnabled = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _backgroundJobInterval;
-        public int BackgroundJobInterval
-        {
-            get => _backgroundJobInterval;
-            set
-            {
-                if (value == _backgroundJobInterval)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_BackgroundJobInterval, value);
-                }
-                _backgroundJobInterval = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _historyListEntries;
-        public int HistoryListEntries
-        {
-            get => _historyListEntries;
-            set
-            {
-                if (value == _historyListEntries)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_HistoryListEntries, value);
-                }
-                _historyListEntries = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _overwriteCurrencySymbol;
-        public bool OverwriteCurrencySymbol
-        {
-            get => _overwriteCurrencySymbol;
-            set
-            {
-                if (value == _overwriteCurrencySymbol)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCurrencySymbol, value);
-                    RestartRequired = (value != _overwriteCurrencySymbol);
-                }
-
-                _overwriteCurrencySymbol = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _overwriteNumberFormats;
-        public bool OverwriteNumberFormats
-        {
-            get => _overwriteNumberFormats;
-            set
-            {
-                if (value == _overwriteNumberFormats)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteNumberFormats, value);
-                    RestartRequired = (value != _overwriteNumberFormats);
-                }
-                _overwriteNumberFormats = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _CurrencySymbol;
-        public string CurrencySymbol
-        {
-            get => _CurrencySymbol;
-            set
-            {
-                if (value == _CurrencySymbol)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_CurrencySymbol, value);
-                }
-                _CurrencySymbol = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _OverwriteCultureCode;
-        public string OverwriteCultureCode
-        {
-            get => _OverwriteCultureCode;
-            set
-            {
-                if (value == _OverwriteCultureCode)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OverwriteCultureCode, value);
-                    RestartRequired = (value != _OverwriteCultureCode);
-                }
-                _OverwriteCultureCode = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _restartRequired;
-        public bool RestartRequired
-        {
-            get => _restartRequired;
-            set
-            {
-                if (value == _restartRequired)
-                    return;
-                _restartRequired = value;
-                OnPropertyChanged();
-            }
-        }
-
-
-        double _exampleValue = 5;
-        public double ExampleValue
-        {
-            get => _exampleValue;
-            set
-            {
-                if (value == _exampleValue)
-                    return;
-
-                _exampleValue = value;
-                OnPropertyChanged();
-            }
-        }
-
-        DateTime _exampleDateTime = DateTime.Now;
-        public DateTime ExampleDateTime
-        {
-            get => _exampleDateTime;
-            set
-            {
-                if (value == _exampleDateTime)
-                    return;
-
-                _exampleDateTime = value;
-                OnPropertyChanged();
-            }
-        }
-
-        CultureInfo _currentCulture = LocalizationManager.GetInstance().Culture;
-        public CultureInfo CurrentCulture
-        {
-            get => _currentCulture;
-            set
-            {
-                if (value == _currentCulture)
-                    return;
-
-                _currentCulture = value;
-                OnPropertyChanged();
-            }
-        }
-
-        CultureInfo _selectedCulture = LocalizationManager.GetInstance().Culture;
-        public CultureInfo SelectedCulture
-        {
-            get => _selectedCulture;
-            set
-            {
-                if (value == _selectedCulture)
-                    return;
-
-                _selectedCulture = value;
-                if (_selectedCulture != null)
-                {
-                    CurrencySymbol = _selectedCulture.NumberFormat.CurrencySymbol;
-                    OverwriteCultureCode = SelectedCulture.Name;
-                }
-                OnPropertyChanged();
+                CurrencySymbol = value.NumberFormat.CurrencySymbol;
+                OverwriteCultureCode = value.Name;
             }
         }
 
         #region Culture
-        ObservableCollection<CultureInfo> _cultures = new();
-        public ObservableCollection<CultureInfo> Cultures
-        {
-            get => _cultures;
-            set
-            {
-                if (_cultures == value) return;
-                _cultures = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<CultureInfo> cultures = [];
+
         #endregion
 
         #region Thirdparty
-        PrintServer _defaultPrintServer = PrintServer.RepetierServerPro;
-        public PrintServer DefaultPrinterServer
+
+        [ObservableProperty]
+        PrintServer defaultPrinterServer = PrintServer.RepetierServerPro;
+        partial void OnDefaultPrinterServerChanged(PrintServer value)
         {
-            get => _defaultPrintServer;
-            set
+            if (!IsLoading)
             {
-                if (_defaultPrintServer == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_PrintServer, value);
-                }
-                _defaultPrintServer = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_PrintServer, value);
             }
         }
+
         #endregion
 
         #endregion

@@ -1,12 +1,11 @@
 ﻿using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class RepetierMessageDialogViewModel : ViewModelBase
+    public partial class RepetierMessageDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -14,19 +13,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        RepetierMessage _message;
-        public RepetierMessage Message
-        {
-            get => _message;
-            set
-            {
-                if (_message != value)
-                {
-                    _message = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierMessage? message;
 
         #endregion
 
@@ -57,7 +45,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

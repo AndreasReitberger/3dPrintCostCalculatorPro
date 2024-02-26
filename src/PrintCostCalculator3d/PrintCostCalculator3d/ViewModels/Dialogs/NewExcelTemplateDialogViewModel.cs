@@ -3,9 +3,7 @@ using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,206 +13,63 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class NewExcelTemplateDialogViewModel : ViewModelBase
+    public partial class NewExcelTemplateDialogViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
+        
+        [ObservableProperty]
+        string name = string.Empty;
 
-        string _Name;
-        public string Name
-        {
-            get => _Name;
-            set
-            {
-                if (_Name != value)
-                {
-                    _Name = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string templatePath = string.Empty;
 
-        string _templatePath;
-        public string TemplatePath
-        {
-            get => _templatePath;
-            set
-            {
-                if (_templatePath != value)
-                {
-                    _templatePath = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string row = string.Empty;
 
-        string _row;
-        public string Row
-        {
-            get => _row;
-            set
-            {
-                if (_row != value)
-                {
-                    _row = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string worksheet = string.Empty;
 
-        string _worksheet;
-        public string Worksheet
-        {
-            get => _worksheet;
-            set
-            {
-                if (_worksheet != value)
-                {
-                    _worksheet = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ExporterTarget target;
 
-        ExporterTarget _target;
-        public ExporterTarget Target
-        {
-            get => _target;
-            set
-            {
-                if (_target != value)
-                {
-                    _target = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ExporterSettings? selectedSetting;
 
+        [ObservableProperty]
+        IList selectedSettings = new ArrayList();
 
-        ExporterSettings _selectedSetting;
-        public ExporterSettings SelectedSetting
-        {
-            get => _selectedSetting;
-            set
-            {
-                if (_selectedSetting != value)
-                {
-                    _selectedSetting = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        IList _selectedSettings = new ArrayList();
-        public IList SelectedSettings
-        {
-            get => _selectedSettings;
-            set
-            {
-                if (value == _selectedSettings)
-                    return;
+        [ObservableProperty]
+        ObservableCollection<ExporterSettings> settings = [];
 
-                _selectedSettings = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        List<string> excelSheets = [];
 
-        ObservableCollection<ExporterSettings> _settings = new ObservableCollection<ExporterSettings>();
-        public ObservableCollection<ExporterSettings> Settings
-        {
-            get => _settings;
-            set
-            {
-                if (_settings != value)
-                {
-                    _settings = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        List<string> _excelSheets = new List<string>();
-        public List<string> ExcelSheets
-        {
-            get => _excelSheets;
-            set
-            {
-                if (_excelSheets != value)
-                {
-                    _excelSheets = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        ExporterTemplate _template;
-        public ExporterTemplate Template
-        {
-            get => _template;
-            set
-            {
-                if (_template != value)
-                {
-                    _template = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
+        [ObservableProperty]
+        ExporterTemplate? template;
 
         #endregion
 
         #region EnumsCollection
 
-        ObservableCollection<ExporterTarget> _exporterTargets = new(
+        [ObservableProperty]
+        ObservableCollection<ExporterTarget> exporterTargets = new(
             Enum.GetValues(typeof(ExporterTarget)).Cast<ExporterTarget>().ToList()
             );
-        public ObservableCollection<ExporterTarget> ExporterTargets
-        {
-            get => _exporterTargets;
-            set
-            {
-                if (_exporterTargets == value) return;
-
-                _exporterTargets = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
         public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler,
-            ExporterTemplate template = null)
+            ExporterTemplate? template = null)
         {
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -275,7 +130,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

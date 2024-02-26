@@ -1,14 +1,9 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,7 +19,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsPrintersViewModel : ViewModelBase
+    public partial class SettingsPrintersViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -33,197 +28,82 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Manufacturer
-        ObservableCollection<Manufacturer> _manufacturers = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufacturers;
-            set
-            {
-                if (value == _manufacturers)
-                    return;
-                _manufacturers = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Manufacturer _selectedManufacturer;
-        public Manufacturer SelectedManufacturer
-        {
-            get => _selectedManufacturer;
-            set
-            {
-                if (value == _selectedManufacturer)
-                    return;
+        [ObservableProperty]
+        Manufacturer? selectedManufacturer;
 
-                _selectedManufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedManufacturers = new ArrayList();
 
-        IList _selectedManufacturers = new ArrayList();
-        public IList SelectedManufacturers
-        {
-            get => _selectedManufacturers;
-            set
-            {
-                if (value == _selectedManufacturers)
-                    return;
-                _selectedManufacturers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView ManufacturerViews
-        {
-            get => _ManufacturerViews;
-            set
-            {
-                if (_ManufacturerViews != value)
-                {
-                    _ManufacturerViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _ManufacturerViews;
+        [ObservableProperty]
+        ICollectionView? manufacturerViews;
 
         #endregion
 
         #region Suppliers
-        ObservableCollection<Supplier> _suppliers = new();
-        public ObservableCollection<Supplier> Suppliers
-        {
-            get => _suppliers;
-            set
-            {
-                if (value == _suppliers)
-                    return;
-                _suppliers = value;
-                OnPropertyChanged();
-            }
-        }
 
-        Supplier _selectedSupplier;
-        public Supplier SelectedSupplier
-        {
-            get => _selectedSupplier;
-            set
-            {
-                if (value == _selectedSupplier)
-                    return;
+        [ObservableProperty]
+        ObservableCollection<Supplier> suppliers = [];
 
-                _selectedSupplier = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Supplier? selectedSupplier;
 
-        IList _selectedSuppliers = new ArrayList();
-        public IList SelectedSuppliers
-        {
-            get => _selectedSuppliers;
-            set
-            {
-                if (value == _selectedSuppliers)
-                    return;
+        [ObservableProperty]
+        IList selectedSuppliers = new ArrayList();
 
-                _selectedSuppliers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        public ICollectionView SupplierViews
-        {
-            get => _supplierViews;
-            set
-            {
-                if (_supplierViews != value)
-                {
-                    _supplierViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _supplierViews;
+        [ObservableProperty]
+        ICollectionView? supplierViews;
         #endregion
 
-        bool _restartRequired;
-        public bool RestartRequired
-        {
-            get => _restartRequired;
-            set
-            {
-                if (value == _restartRequired)
-                    return;
+        [ObservableProperty]
+        bool restartRequired;
 
-                _restartRequired = value;
-                OnPropertyChanged();
-            }
-        }
-        #endregion   
+        #endregion
 
         #region Search
-        string _searchManufacturer = string.Empty;
-        public string SearchManufacturer
+
+        [ObservableProperty]
+        string searchManufacturer = string.Empty;
+        partial void OnSearchManufacturerChanged(string value)
         {
-            get => _searchManufacturer;
-            set
+            ManufacturerViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(ManufacturerViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchManufacturer != value)
+                Manufacturer? p = o as Manufacturer;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchManufacturer = value;
-
-                    if (ManufacturerViews == null) return;
-                    ManufacturerViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(ManufacturerViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Manufacturer p = o as Manufacturer;
-                        string[] patterns = _searchManufacturer.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchManufacturer.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
                 }
-            }
+            };
         }
 
-        string _searchSupplier = string.Empty;
-        public string SearchSupplier
+        [ObservableProperty]
+        string searchSupplier = string.Empty;
+        partial void OnSearchSupplierChanged(string value)
         {
-            get => _searchSupplier;
-            set
+            SupplierViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(SupplierViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchSupplier != value)
+                Supplier? p = o as Supplier;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchSupplier = value;
-
-                    if (SupplierViews == null) return;
-
-                    SupplierViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(SupplierViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Supplier p = o as Supplier;
-                        string[] patterns = _searchSupplier.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchSupplier.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -274,11 +154,11 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadManufacturersAction(),
                     LoadSuppliersAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsPrintersViewModel));
             }

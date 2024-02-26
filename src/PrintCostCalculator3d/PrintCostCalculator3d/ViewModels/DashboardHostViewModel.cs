@@ -11,7 +11,6 @@ using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
@@ -19,7 +18,6 @@ using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dashboard;
@@ -46,7 +44,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class DashboardHostViewModel : ViewModelBase
+    public partial class DashboardHostViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -62,61 +60,18 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region ModulState
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isConnecting = false;
 
-        bool _isConnecting = false;
-        public bool IsConnecting
-        {
-            get => _isConnecting;
-            set
-            {
-                if (_isConnecting == value)
-                    return;
+        [ObservableProperty]
+        bool isOnline = false;
 
-                _isConnecting = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isDragging = false;
 
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value)
-                    return;
-
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isDragging = false;
-        public bool IsDragging
-        {
-            get => _isDragging;
-            set
-            {
-                if (_isDragging == value)
-                    return;
-
-                _isDragging = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Tabs
@@ -126,1260 +81,635 @@ namespace PrintCostCalculator3d.ViewModels
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
+        [ObservableProperty]
+        int selectedTabIndex;
 
-                _selectedTabIndex = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        int selectedInfoTab = 0;
+        partial void OnSelectedInfoTabChanged(int value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SelectedInfoTab, value);
             }
         }
 
-        int _selectedInfoTab = 0;
-        public int SelectedInfoTab
-        {
-            get => _selectedInfoTab;
-            set
-            {
-                if (_selectedInfoTab == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_SelectedInfoTab, value);
-                }
-
-                _selectedInfoTab = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                {
-                    ResizeProfile(false);
-                }
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ExpandView, value);
+            }
+            if (_canProfileWidthChange)
+            {
+                ResizeProfile(false);
             }
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
-                {
-                    // Do not save the size when collapsed
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ProfileWidth, value.Value);
-                }
-
-                _profileWidth = value;
-
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-
-                OnPropertyChanged();
+                // Do not save the size when collapsed
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.AdvancedViewer_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
 
         #region Gcode
-        Gcode _gcode;
-        public Gcode Gcode
+
+        [ObservableProperty]
+        Gcode gcode;
+        partial void OnGcodeChanged(Gcode value)
         {
-            get => _gcode;
-            set
-            {
-                if (_gcode == value) return;
-                _gcode = value;
-                if (_gcode != SharedCalculatorInstance.Gcode)
-                    SharedCalculatorInstance.Gcode = value;
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.Gcode)
+                SharedCalculatorInstance.Gcode = value;
         }
 
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+        partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes == value) return;
-                _gcodes = value;
-                SharedCalculatorInstance.Gcodes = _gcodes;
-                OnPropertyChanged();
-            }
+            SharedCalculatorInstance.Gcodes = value;
         }
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                    return;
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
 
-        bool _isSendingGcode = false;
-        public bool IsSendingGcode
-        {
-            get => _isSendingGcode;
-            set
-            {
-                if (_isSendingGcode == value)
-                    return;
-                _isSendingGcode = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isSendingGcode = false;
+
         #endregion
 
         #region Stl
-        Stl _stlFile;
-        public Stl StlFile
-        {
-            get => _stlFile;
-            set
-            {
-                if (_stlFile == value) return;
-                _stlFile = value;
-                if (_stlFile != SharedCalculatorInstance.StlFile)
-                    SharedCalculatorInstance.StlFile = value;
-                OnPropertyChanged();
 
-            }
+        [ObservableProperty]
+        Stl stlFile;
+        partial void OnStlFileChanged(Stl value)
+        {
+            if (value != SharedCalculatorInstance.StlFile)
+                SharedCalculatorInstance.StlFile = value;
         }
 
-        ObservableCollection<Stl> _stlFiles = new();
-        public ObservableCollection<Stl> StlFiles
+        [ObservableProperty]
+        ObservableCollection<Stl> stlFiles = [];
+        partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-            get => _stlFiles;
-            set
-            {
-                if (_stlFiles == value) return;
-                _stlFiles = value;
-                SharedCalculatorInstance.StlFiles = _stlFiles;
-                OnPropertyChanged();
-            }
+                SharedCalculatorInstance.StlFiles = value;
         }
 
-        IList _selectedStlFiles = new ArrayList();
-        public IList SelectedStlFiles
-        {
-            get => _selectedStlFiles;
-            set
-            {
-                //TotalFileCount = SelectedGcodeFiles.Count + SelectedStlFiles.Count;
-                if (Equals(value, _selectedStlFiles))
-                    return;
+        [ObservableProperty]
+        IList selectedStlFiles = new ArrayList();
 
-                _selectedStlFiles = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region GcodeParser
-        int _progress = 0;
-        public int Progress
+
+        [ObservableProperty]
+        int progress = 0;
+
+        [ObservableProperty]
+        int progressLayerModel = 0;
+
+        [ObservableProperty]
+        bool isWorking = false;
+
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodesQueue = [];
+
+        [ObservableProperty]
+        bool preferValuesInCommentsFromKnownSlicers = true;
+        partial void OnPreferValuesInCommentsFromKnownSlicersChanged(bool value)
         {
-            get => _progress;
-            set
+            if (!IsLoading)
             {
-                if (_progress == value)
-                    return;
-                _progress = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
             }
         }
 
-        int _progressLayerModel = 0;
-        public int ProgressLayerModel
+        [ObservableProperty]
+        SlicerPrinterConfiguration printerConfig;
+        partial void OnPrinterConfigChanged(SlicerPrinterConfiguration value)
         {
-            get => _progressLayerModel;
-            set
+            if (!IsLoading)
             {
-                if (_progressLayerModel == value)
-                    return;
-                _progressLayerModel = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
             }
         }
 
-        bool _isWorking = false;
-        public bool IsWorking
+        [ObservableProperty]
+        ObservableCollection<SlicerPrinterConfiguration> printerConfigs = [];
+        partial void OnPrinterConfigsChanged(ObservableCollection<SlicerPrinterConfiguration> value)
         {
-            get => _isWorking;
-            set
+            if (!IsLoading)
             {
-                if (_isWorking == value)
-                    return;
-                _isWorking = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
             }
         }
 
-        ObservableCollection<Gcode> _gcodesQueue = new();
-        public ObservableCollection<Gcode> GcodesQueue
-        {
-            get => _gcodesQueue;
-            set
-            {
-                if (_gcodesQueue == value) return;
-                _gcodesQueue = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        float aMax_xy = 1000;
 
-            }
-        }
+        [ObservableProperty]
+        float aMax_z = 1000;
 
-        ObservableCollection<File3d> _files = new();
-        public ObservableCollection<File3d> Files
-        {
-            get => _files;
-            set
-            {
-                if (_files != value)
-                {
-                    _files = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        float aMax_e = 5000;
 
-        bool _preferValuesInCommentsFromKnownSlicers = true;
-        public bool PreferValuesInCommentsFromKnownSlicers
-        {
-            get => _preferValuesInCommentsFromKnownSlicers;
-            set
-            {
-                if (value == _preferValuesInCommentsFromKnownSlicers)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, value);
-                }
-                _preferValuesInCommentsFromKnownSlicers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        float aMax_eExtrude = 1250;
 
-        SlicerPrinterConfiguration _printerConfig;
-        public SlicerPrinterConfiguration PrinterConfig
-        {
-            get => _printerConfig;
-            set
-            {
-                if (value == _printerConfig)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
-                }
-                _printerConfig = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        float aMax_eRetract = 1250;
 
-        ObservableCollection<SlicerPrinterConfiguration> _printerConfigs;
-        public ObservableCollection<SlicerPrinterConfiguration> PrinterConfigs
-        {
-            get => _printerConfigs;
-            set
-            {
-                if (value == _printerConfigs)
-                    return;
+        [ObservableProperty]
+        float printDurationCorrection = 1;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
-                }
-                _printerConfigs = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_xy = 1000;
-        public float AMax_xy
-        {
-            get => _aMax_xy;
-            set
-            {
-                if (value == _aMax_xy)
-                    return;
-                _aMax_xy = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_z = 1000;
-        public float AMax_z
-        {
-            get => _aMax_z;
-            set
-            {
-                if (value == _aMax_z)
-                    return;
-                _aMax_z = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_e = 5000;
-        public float AMax_e
-        {
-            get => _aMax_e;
-            set
-            {
-                if (value == _aMax_e)
-                    return;
-                _aMax_e = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_eExtrude = 1250;
-        public float AMax_eExtrude
-        {
-            get => _aMax_eExtrude;
-            set
-            {
-                if (value == _aMax_eExtrude)
-                    return;
-                _aMax_eExtrude = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _aMax_eRetract = 1250;
-        public float AMax_eRetract
-        {
-            get => _aMax_eRetract;
-            set
-            {
-                if (value == _aMax_eRetract)
-                    return;
-                _aMax_eRetract = value;
-                OnPropertyChanged();
-            }
-        }
-
-        float _printDurationCorrection = 1;
-        public float PrintDurationCorrection
-        {
-            get => _printDurationCorrection;
-            set
-            {
-                if (value == _printDurationCorrection)
-                    return;
-                _printDurationCorrection = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Calculation
-        Calculation3d _calculation;
-        public Calculation3d Calculation
+
+        [ObservableProperty]
+        Calculation3d calculation;
+        partial void OnCalculationChanged(Calculation3d value)
         {
-            get => _calculation;
-            set
-            {
-                if (_calculation == value) return;
-                _calculation = value;
-                if (_calculation != SharedCalculatorInstance.Calculation)
-                    SharedCalculatorInstance.Calculation = value;
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.Calculation)
+                SharedCalculatorInstance.Calculation = value;
         }
 
-        ObservableCollection<Calculation3d> _calculations = new();
-        public ObservableCollection<Calculation3d> Calculations
+        [ObservableProperty]
+        new ObservableCollection<Calculation3d> calculations = [];
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
         {
-            get => _calculations;
-            set
-            {
-                if (_calculations == value) return;
-                _calculations = value;
-                SharedCalculatorInstance.Calculations = _calculations;
-                OnPropertyChanged();
-
-            }
+            SharedCalculatorInstance.Calculations = value;
         }
 
-        double? _totalPrice = 0;
-        public double? TotalPrice
-        {
-            get => _totalPrice;
-            set
-            {
-                if (_totalPrice == value) return;
-                _totalPrice = value;
-                OnPropertyChanged();
-            }
-        }
-        /*
-        public double TotalPrice
-        {
-            get
-            {
-                return Calculations.Sum(calc => calc.TotalCosts);
-            }
-        }
-        
-        public double TotalPrintTime
-        {
-            get
-            {
-                return Calculations.Sum(calc => calc.TotalPrintTime);
-            }
-        }*/
-        double? _totalPrintTime = 0;
-        public double? TotalPrintTime
-        {
-            get => _totalPrintTime;
-            set
-            {
-                if (_totalPrintTime == value) return;
-                _totalPrintTime = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double? totalPrice = 0;
 
-        bool _allCalcsSelected = false;
-        public bool AllCalcsSelected
-        {
-            get => _allCalcsSelected;
-            set
-            {
-                if (_allCalcsSelected == value)
-                    return;
-                _allCalcsSelected = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double? totalPrintTime = 0;
+
+        [ObservableProperty]
+        bool allCalcsSelected = false;
+
         #endregion
 
         #region CalculationViews
-        public ICollectionView CalculationViews
-        {
-            get => _CalculationViews;
-            set
-            {
-                if (_CalculationViews != value)
-                {
-                    _CalculationViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _CalculationViews;
 
-        CalculationViewInfo _selectedCalculationView;
-        public CalculationViewInfo SelectedCalculationView
-        {
-            get => _selectedCalculationView;
-            set
-            {
-                if (_selectedCalculationView != value)
-                {
-                    _selectedCalculationView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView calculationViews;
 
-        IList _selectedCalculationsView = new ArrayList();
-        public IList SelectedCalculationsView
-        {
-            get => _selectedCalculationsView;
-            set
-            {
-                if (Equals(value, _selectedCalculationsView))
-                    return;
+        [ObservableProperty]
+        CalculationViewInfo selectedCalculationView;
 
-                _selectedCalculationsView = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedCalculationsView = new ArrayList();
+
         #endregion
 
         #region Exporter
 
-        bool _writeToTemplate;
-        public bool WriteToTemplate
+        [ObservableProperty]
+        bool writeToTemplate;
+        partial void OnWriteToTemplateChanged(bool value)
         {
-            get => _writeToTemplate;
-            set
+            if (!IsLoading)
             {
-                if (value == _writeToTemplate)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
-                }
-                _writeToTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
             }
         }
 
-        bool _addCompanyInfo = false;
-        public bool AddCompanyInfo
+        [ObservableProperty]
+        bool addCompanyInfo = false;
+        partial void OnAddCompanyInfoChanged(bool value)
         {
-            get => _addCompanyInfo;
-            set
+            if (!IsLoading)
             {
-                if (_addCompanyInfo == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
-                }
-                _addCompanyInfo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
             }
         }
 
-        bool _addLogo = false;
-        public bool AddLogo
+        [ObservableProperty]
+        bool addLogo = false;
+        partial void OnAddLogoChanged(bool value)
         {
-            get => _addLogo;
-            set
+            if (!IsLoading)
             {
-                if (_addLogo == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddLogo, value);
-                }
-                _addLogo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddLogo, value);
             }
         }
 
-        bool _addVatId = false;
-        public bool AddVatId
+        [ObservableProperty]
+        bool addVatId = false;
+        partial void OnAddVatIdChanged(bool value)
         {
-            get => _addVatId;
-            set
+            if (!IsLoading)
             {
-                if (_addVatId == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddVatId, value);
-                }
-                _addVatId = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddVatId, value);
             }
         }
 
-        bool _addPhoneNumber = false;
-        public bool AddPhoneNumber
+        [ObservableProperty]
+        bool addPhoneNumber = false;
+        partial void OnAddPhoneNumberChanged(bool value)
         {
-            get => _addPhoneNumber;
-            set
+            if (!IsLoading)
             {
-                if (_addPhoneNumber == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddPhoneNumber, value);
-                }
-                _addPhoneNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddPhoneNumber, value);
             }
         }
 
-        bool _addFaxNumber = false;
-        public bool AddFaxNumber
+        [ObservableProperty]
+        bool addFaxNumber = false;
+        partial void OnAddFaxNumberChanged(bool value)
         {
-            get => _addFaxNumber;
-            set
+            if (!IsLoading)
             {
-                if (_addFaxNumber == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFaxNumber, value);
-                }
-                _addFaxNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFaxNumber, value);
             }
         }
 
-        bool _addEmail = false;
-        public bool AddEmail
+        [ObservableProperty]
+        bool addEmail = false;
+        partial void OnAddEmailChanged(bool value)
         {
-            get => _addEmail;
-            set
+            if (!IsLoading)
             {
-                if (_addEmail == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddEmail, value);
-                }
-                _addEmail = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddEmail, value);
             }
         }
 
-        bool _addWebsite = false;
-        public bool AddWebsite
+        [ObservableProperty]
+        bool addWebsite = false;
+        partial void OnAddWebsiteChanged(bool value)
         {
-            get => _addWebsite;
-            set
+            if (!IsLoading)
             {
-                if (_addWebsite == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddWebsite, value);
-                }
-                _addWebsite = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddWebsite, value);
             }
         }
 
-        bool _addCustomer = false;
-        public bool AddCustomer
+        [ObservableProperty]
+        bool addCustomer = false;
+        partial void OnAddCustomerChanged(bool value)
         {
-            get => _addCustomer;
-            set
+            if (!IsLoading)
             {
-                if (_addCustomer == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCustomer, value);
-                }
-                _addCustomer = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCustomer, value);
             }
         }
 
-        bool _addDate = false;
-        public bool AddDate
+        [ObservableProperty]
+        bool addDate = false;
+        partial void OnAddDateChanged(bool value)
         {
-            get => _addDate;
-            set
+            if (!IsLoading)
             {
-                if (_addDate == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDate, value);
-                }
-                _addDate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDate, value);
             }
         }
 
-        bool _addDetailedCostBreakdown = false;
-        public bool AddDetailedCostBreakdown
+        [ObservableProperty]
+        bool addDetailedCostBreakdown = false;
+        partial void OnAddDetailedCostBreakdownChanged(bool value)
         {
-            get => _addDetailedCostBreakdown;
-            set
+            if (!IsLoading)
             {
-                if (_addDetailedCostBreakdown == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, value);
-                }
-                _addDetailedCostBreakdown = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddDetailedCostBreakdown, value);
             }
         }
 
-        bool _addFileList = false;
-        public bool AddFileList
+        [ObservableProperty]
+        bool addFileList = false;
+        partial void OnAddFileListChanged(bool value)
         {
-            get => _addFileList;
-            set
+            if (!IsLoading)
             {
-                if (_addFileList == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFileList, value);
-                }
-                _addFileList = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddFileList, value);
             }
         }
 
-        bool _addAttributionLineToExportedFile = true;
-        public bool AddAttributionLineToExportedFile
+        [ObservableProperty]
+        bool addAttributionLineToExportedFile = true;
+        partial void OnAddAttributionLineToExportedFileChanged(bool value)
         {
-            get => _addAttributionLineToExportedFile;
-            set
+            if (!IsLoading)
             {
-                if (_addAttributionLineToExportedFile == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
-                }
-                _addAttributionLineToExportedFile = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddAttributionLine, value);
             }
         }
 
-        bool _showMarginOnCustomerExports = false;
-        public bool ShowMarginOnCustomerExports
+        [ObservableProperty]
+        bool showMarginOnCustomerExports = false;
+        partial void OnShowMarginOnCustomerExportsChanged(bool value)
         {
-            get => _showMarginOnCustomerExports;
-            set
+            if (!IsLoading)
             {
-                if (_showMarginOnCustomerExports == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, value);
-                }
-                _showMarginOnCustomerExports = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_ShowMarginOnCustomerExports, value);
             }
         }
 
-        bool _addChart = false;
-        public bool AddChart
+        [ObservableProperty]
+        bool addChart = false;
+        partial void OnAddChartChanged(bool value)
         {
-            get => _addChart;
-            set
+            if (!IsLoading)
             {
-                if (_addChart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
-                }
-                _addChart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddChart, value);
             }
         }
-        DateTime _date = DateTime.Now;
-        public DateTime Date
-        {
-            get => _date;
-            set
-            {
-                if (value == _date)
-                    return;
-                _date = value;
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        DateTime date = DateTime.Now;
 
         #region CompanyInfos
-        string _companyName = string.Empty;
-        public string CompanyName
+
+        [ObservableProperty]
+        string companyName = string.Empty;
+        partial void OnCompanyNameChanged(string value)
         {
-            get => _companyName;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyName)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Name, value);
-                }
-                _companyName = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Name, value);
             }
         }
 
-        string _companyAddress = string.Empty;
-        public string CompanyAddress
+        [ObservableProperty]
+        string companyAddress = string.Empty;
+        partial void OnCompanyAddressChanged(string value)
         {
-            get => _companyAddress;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyAddress)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Address, value);
-                }
-                _companyAddress = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Address, value);
             }
         }
 
-        string _companyCity = string.Empty;
-        public string CompanyCity
+        [ObservableProperty]
+        string companyCity = string.Empty;
+        partial void OnCompanyCityChanged(string value)
         {
-            get => _companyCity;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyCity)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_City, value);
-                }
-                _companyCity = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_City, value);
             }
         }
 
-        string _companyZipCode = string.Empty;
-        public string CompanyZipCode
+        [ObservableProperty]
+        string companyZipCode = string.Empty;
+        partial void OnCompanyZipCodeChanged(string value)
         {
-            get => _companyZipCode;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyZipCode)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_ZipCode, value);
-                }
-                _companyZipCode = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_ZipCode, value);
             }
         }
 
-        string _companyCountry = string.Empty;
-        public string CompanyCountry
+        [ObservableProperty]
+        string companyCountry = string.Empty;
+        partial void OnCompanyCountryChanged(string value)
         {
-            get => _companyCountry;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyCountry)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Country, value);
-                }
-                _companyCountry = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Country, value);
             }
         }
 
-        string _companyVatId = string.Empty;
-        public string CompanyVatId
+        [ObservableProperty]
+        string companyVatId = string.Empty;
+        partial void OnCompanyVatIdChanged(string value)
         {
-            get => _companyVatId;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyVatId)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_VatId, value);
-                }
-                _companyVatId = value;
-                OnPropertyChanged();
-            }
-        }
-        string _companyPhoneNumber = string.Empty;
-        public string CompanyPhoneNumber
-        {
-            get => _companyPhoneNumber;
-            set
-            {
-                if (value == _companyPhoneNumber)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Phone, value);
-                }
-                _companyPhoneNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_VatId, value);
             }
         }
 
-        string _companyFaxNumber = string.Empty;
-        public string CompanyFaxNumber
+        [ObservableProperty]
+        string companyPhoneNumber = string.Empty;
+        partial void OnCompanyPhoneNumberChanged(string value)
         {
-            get => _companyFaxNumber;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyFaxNumber)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Fax, value);
-                }
-                _companyFaxNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Phone, value);
             }
         }
 
-        string _companyWebsite = string.Empty;
-        public string CompanyWebsite
+        [ObservableProperty]
+        string companyFaxNumber = string.Empty;
+        partial void OnCompanyFaxNumberChanged(string value)
         {
-            get => _companyWebsite;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyWebsite)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Website, value);
-                }
-                _companyWebsite = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Fax, value);
             }
         }
 
-        string _companyEmail = string.Empty;
-        public string CompanyEmail
+        [ObservableProperty]
+        string companyWebsite = string.Empty;
+        partial void OnCompanyWebsiteChanged(string value)
         {
-            get => _companyEmail;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyEmail)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Email, value);
-                }
-                _companyEmail = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Website, value);
             }
         }
 
-        string _companyLogoPath = string.Empty;
-        public string CompanyLogoPath
+        [ObservableProperty]
+        string companyEmail = string.Empty;
+        partial void OnCompanyEmailChanged(string value)
         {
-            get => _companyLogoPath;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyLogoPath)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoPath, value);
-                }
-                _companyLogoPath = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Email, value);
             }
         }
 
-        byte[] _companyLogo = new byte[0];
-        public byte[] CompanyLogo
+        [ObservableProperty]
+        string companyLogoPath = string.Empty;
+        partial void OnCompanyLogoPathChanged(string value)
         {
-            get => _companyLogo;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyLogo)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Logo, value);
-                }
-                _companyLogo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoPath, value);
             }
         }
 
-        int _companyLogoWidth = 250;
-        public int CompanyLogoWidth
+        [ObservableProperty]
+        byte[] companyLogo = [];
+        partial void OnCompanyLogoChanged(byte[] value)
         {
-            get => _companyLogoWidth;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyLogoWidth)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
-                }
-                _companyLogoWidth = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Logo, value);
+            }
+        }
+
+        [ObservableProperty]
+        int companyLogoWidth = 250;
+        partial void OnCompanyLogoWidthChanged(int value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
             }
         }
         #endregion
+
         #endregion
 
         #endregion
 
         #region PrintServer
-        public bool CanBeSaved
-        {
-            get => Calculation != null;
-        }
-        public bool CanSendGcode
-        {
-            get => (Gcode != null) && ((RepetierServerPro != null && RepetierServerPro.IsReady) || (OctoPrint != null && OctoPrint.IsReady));
-        }
+        public bool CanBeSaved => Calculation is not null;
+        
+        public bool CanSendGcode => (Gcode != null) && ((RepetierServerPro != null && RepetierServerPro.IsReady) || (OctoPrint != null && OctoPrint.IsReady));
 
         #region OctoPrint
-        bool _octoPrintValid = false;
-        public bool OctoPrintValid
+
+        [ObservableProperty]
+        bool octoPrintValid = false;
+
+        [ObservableProperty]
+        bool showOctoPrintFunctions = true;
+        partial void OnShowOctoPrintFunctionsChanged(bool value)
         {
-            get => _octoPrintValid;
-            set
+            if (!IsLoading)
             {
-                if (_octoPrintValid == value)
-                    return;
-                _octoPrintValid = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
             }
         }
 
-        bool _showOctoPrintFunctions = true;
-        public bool ShowOctoPrintFunctions
-        {
-            get => _showOctoPrintFunctions;
-            set
-            {
-                if (_showOctoPrintFunctions == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowFunctions, value);
-                }
-
-                _showOctoPrintFunctions = value;
-                OnPropertyChanged();
-            }
-        }
-
-        OctoPrintClient _octoPrint;
-        public OctoPrintClient OctoPrint
-        {
-            get => _octoPrint;
-            set
-            {
-                if (_octoPrint != value)
-                {
-                    _octoPrint = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintClient octoPrint;
 
         #endregion
 
         #region RepetierServerPro
 
-        string _repetierServerCurrentPrinter = "";
-        public string RepetierServerCurrentPrinter
+        [ObservableProperty]
+        string repetierServerCurrentPrinter = "";
+
+        [ObservableProperty]
+        bool repetierServerProValid = false;
+
+        [ObservableProperty]
+        bool showRepetierServerProFunctions = true;
+        partial void OnShowRepetierServerProFunctionsChanged(bool value)
         {
-            get => _repetierServerCurrentPrinter;
-            set
+            if (!IsLoading)
             {
-                if (_repetierServerCurrentPrinter == value)
-                    return;
-                _repetierServerCurrentPrinter = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowFunctions, value);
             }
         }
 
-        bool _repetierServerProValid = false;
-        public bool RepetierServerProValid
-        {
-            get => _repetierServerProValid;
-            set
-            {
-                if (_repetierServerProValid == value)
-                    return;
-                _repetierServerProValid = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierClient repetierServerPro;
 
-        bool _showRepetierServerProFunctions = true;
-        public bool ShowRepetierServerProFunctions
-        {
-            get => _showRepetierServerProFunctions;
-            set
-            {
-                if (_showRepetierServerProFunctions == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowFunctions, value);
-                }
-
-                _showRepetierServerProFunctions = value;
-                OnPropertyChanged();
-            }
-        }
-
-        RepetierClient _repetierServerPro;
-        public RepetierClient RepetierServerPro
-        {
-            get => _repetierServerPro;
-            set
-            {
-                if (_repetierServerPro != value)
-                {
-                    _repetierServerPro = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
         #endregion
 
         #endregion
 
         #region Session
-        ObservableCollection<DashboardTabContentType> _tabs = new();
-        public ObservableCollection<DashboardTabContentType> Tabs
+
+        [ObservableProperty]
+        ObservableCollection<DashboardTabContentType> tabs = [];
+        partial void OnTabsChanged(ObservableCollection<DashboardTabContentType> value)
         {
-            get => _tabs;
-            set
+            if (!IsLoading)
             {
-                if (_tabs == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Dashboard_Tabs, value);
-                }
-                _tabs = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Dashboard_Tabs, value);
             }
         }
+
         #endregion
 
         #region Search
-        string _searchCalculation = string.Empty;
-        public string SearchCalculation
+
+        [ObservableProperty]
+        string searchCalculation = string.Empty;
+        partial void OnSearchCalculationChanged(string value)
         {
-            get => _searchCalculation;
-            set
+            CalculationViews.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchCalculation != value)
+                CalculationViewInfo? p = o as CalculationViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchCalculation = value;
-
-                    CalculationViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        CalculationViewInfo p = o as CalculationViewInfo;
-                        string[] patterns = _searchCalculation.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchCalculation.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Calculation.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Calculation.Name.ToLower().Contains);
                 }
-            }
+            };
         }
 
-        string _searchStlFiles = string.Empty;
-        public string SearchStlFiles
+        [ObservableProperty]
+        string searchStlFiles = string.Empty;
+        partial void OnSearchStlFilesChanged(string value)
         {
-            get => _searchStlFiles;
-            set
+            ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchStlFiles != value)
-                {
-                    _searchStlFiles = value;
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Stl m = o as Stl;
-                        return m.FileName.Contains(_searchStlFiles) || m.StlFilePath.Contains(_searchStlFiles) || Regex.IsMatch(m.FileName, _searchGCodeFiles, RegexOptions.IgnoreCase);
-                    };
-
-                    OnPropertyChanged();
-                }
-            }
+                Stl? m = o as Stl;
+                return m.FileName.Contains(value) || m.StlFilePath.Contains(value) || Regex.IsMatch(m.FileName, value, RegexOptions.IgnoreCase);
+            };
         }
 
-        string _searchGCodeFiles = string.Empty;
-        public string SearchGCodeFiles
+        [ObservableProperty]
+        string searchGCodeFiles = string.Empty;
+        partial void OnSearchGCodeFilesChanged(string value)
         {
-            get => _searchGCodeFiles;
-            set
+            ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchGCodeFiles != value)
-                {
-                    _searchGCodeFiles = value;
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        Gcode gc = o as Gcode;
-                        return gc.FileName.Contains(_searchGCodeFiles) || gc.FilePath.Contains(_searchGCodeFiles) || Regex.IsMatch(gc.FileName, _searchGCodeFiles, RegexOptions.IgnoreCase);
-                    };
-                    OnPropertyChanged();
-                }
-            }
+                Gcode? gc = o as Gcode;
+                return gc.FileName.Contains(value) || gc.FilePath.Contains(value) || Regex.IsMatch(gc.FileName, value, RegexOptions.IgnoreCase);
+            };
         }
         #endregion
 
         #region Settings
-        bool _reloadCalculationsOnStartup = true;
-        public bool ReloadCalculationsOnStartup
-        {
-            get => _reloadCalculationsOnStartup;
-            set
-            {
-                if (_reloadCalculationsOnStartup == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup, value);
-                }
 
-                _reloadCalculationsOnStartup = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool reloadCalculationsOnStartup = true;
+        partial void OnReloadCalculationsOnStartupChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup, value);
             }
         }
 
-        bool _setLoadedCalculationAsSelected = true;
-        public bool SetLoadedCalculationAsSelected
+        [ObservableProperty]
+        bool setLoadedCalculationAsSelected = true;
+        partial void OnSetLoadedCalculationAsSelectedChanged(bool value)
         {
-            get => _setLoadedCalculationAsSelected;
-            set
+            if (!IsLoading)
             {
-                if (_setLoadedCalculationAsSelected == value) return;
-                _setLoadedCalculationAsSelected = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_SetLoadedCalculationAsSelected, value);
-                }
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_SetLoadedCalculationAsSelected, value);
             }
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -1413,17 +743,17 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (Tabs == null || Tabs.Count == 0)
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>
-                    {
-                        new DragablzTabItem(Strings.Calculator, new DashboardCalculatorView(DashboardTabContentType.Calculator), _tabId),
-                        new DragablzTabItem(Strings.STLViewer, new DashboardStlViewerView(DashboardTabContentType.StlViewer), _tabId),
-                        new DragablzTabItem(Strings.GcodeViewer, new DashboardGcodeViewerView(DashboardTabContentType.GcodeViewer), _tabId),
-                    };
+                    TabItems =
+                    [
+                        new(Strings.Calculator, new DashboardCalculatorView(DashboardTabContentType.Calculator), _tabId),
+                        new(Strings.STLViewer, new DashboardStlViewerView(DashboardTabContentType.StlViewer), _tabId),
+                        new(Strings.GcodeViewer, new DashboardGcodeViewerView(DashboardTabContentType.GcodeViewer), _tabId),
+                    ];
                 }
                 else
                 {
-                    TabItems = new ObservableCollection<DragablzTabItem>();
-                    foreach (var type in Tabs)
+                    TabItems = [];
+                    foreach (DashboardTabContentType type in Tabs)
                     {
                         switch (type)
                         {
@@ -1501,7 +831,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Tabs.Clear();
-                foreach (var tab in TabItems)
+                foreach (DragablzTabItem tab in TabItems)
                 {
                     switch (tab.View)
                     {
@@ -1550,7 +880,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (!IsLoading)
             {
-                _ = Task.Run(async () => await LoadCalculationsAction());
+                _ = Task.Run(LoadCalculationsAction);
             }
         }
         #endregion
@@ -1599,7 +929,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Calculations.Add(msg.Calculation);
                         break;
                     case MessagingAction.Remove:
-                        var calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
+                        Calculation3d? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
                         if (calculation != null)
                         {
                             Calculations.Remove(calculation);
@@ -1616,7 +946,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid);
@@ -2042,7 +1372,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
+        new public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
         async Task LoadCalculationsAction()
         {
             try
@@ -4117,7 +3447,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         //public async void AddTab(string host = null)
-        public async Task AddTab(string host = null)
+        public async Task AddTab(string? host = null)
         {
             try
             {

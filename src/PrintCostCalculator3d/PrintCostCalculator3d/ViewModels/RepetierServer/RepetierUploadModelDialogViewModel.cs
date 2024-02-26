@@ -3,9 +3,7 @@ using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -17,174 +15,50 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class RepetierUploadModelDialogViewModel : ViewModelBase
+    public partial class RepetierUploadModelDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        readonly RepetierClient Server;
+        readonly RepetierClient? Server;
         #endregion
 
         #region Properties
-        bool _isUploading = false;
-        public bool IsUploading
-        {
-            get => _isUploading;
-            set
-            {
-                if (_isUploading == value)
-                    return;
-                _isUploading = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isUploading = false;
 
-        int _Progress = 0;
-        public int Progress
-        {
-            get => _Progress;
-            set
-            {
-                if (_Progress == value)
-                    return;
-                _Progress = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progress = 0;
 
-        string _uploadMessage = string.Empty;
-        public string UploadMessage
-        {
-            get => _uploadMessage;
-            set
-            {
-                if (_uploadMessage == value)
-                    return;
-                _uploadMessage = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string uploadMessage = string.Empty;
 
-        string _printerName = string.Empty;
-        public string PrinterName
-        {
-            get => _printerName;
-            set
-            {
-                if (_printerName == value)
-                    return;
-                _printerName = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string printerName = string.Empty;
 
-        _File _gcode;
-        public _File Gcode
-        {
-            get => _gcode;
-            set
-            {
-                if (_gcode != value)
-                {
-                    _gcode = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        _File? gcode;
 
-        ObservableCollection<_File> _gcodes = new();
-        public ObservableCollection<_File> Gcodes
-        {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes != value)
-                {
-                    _gcodes = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<_File> gcodes = [];
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                    return;
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
 
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string modelGroup = "#";
 
+        [ObservableProperty]
+        ObservableCollection<string> modelGroups = [];
 
-        string _ModelGroup = "#";
-        public string ModelGroup
-        {
-            get => _ModelGroup;
-            set
-            {
-                if (_ModelGroup == value)
-                    return;
-                _ModelGroup = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string selectedPrinterProfile = string.Empty;
 
-        ObservableCollection<string> _modelGroups = new();
-        public ObservableCollection<string> ModelGroups
-        {
-            get => _modelGroups;
-            set
-            {
-                if (_modelGroups == value)
-                    return;
-                _modelGroups = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinter? selectedPrinter;
 
-        string _selectedPrinterProfile;
-        public string SelectedPrinterProfile
-        {
-            get => _selectedPrinterProfile;
-            set
-            {
-                if (_selectedPrinterProfile == value) return;
+        [ObservableProperty]
+        new ObservableCollection<RepetierPrinter> printers = new();
 
-                _selectedPrinterProfile = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        RepetierPrinter _selectedPrinter;
-        public RepetierPrinter SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (_selectedPrinter == value) return;
-                _selectedPrinter = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        ObservableCollection<RepetierPrinter> _printers = new();
-        public ObservableCollection<RepetierPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
@@ -193,7 +67,7 @@ namespace PrintCostCalculator3d.ViewModels
             Action<RepetierUploadModelDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             string printerName = "",
-            ObservableCollection<_File> files = null
+            ObservableCollection<_File>? files = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -206,9 +80,9 @@ namespace PrintCostCalculator3d.ViewModels
             PrinterName = printerName;
             try
             {
-                Gcodes = files ?? new ObservableCollection<_File>();
+                Gcodes = files ?? [];
                 Server = RepetierClient.Instance;
-                Task.Run(async () => await RefreshPrinterListAction());
+                Task.Run(RefreshPrinterListAction);
             }
             catch (Exception exc)
             {
@@ -219,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

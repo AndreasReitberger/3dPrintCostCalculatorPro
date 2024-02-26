@@ -4,14 +4,11 @@ using AndreasReitberger.API.Repetier.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -20,7 +17,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsRepetierServerViewModel : ViewModelBase
+    public partial class SettingsRepetierServerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -29,206 +26,110 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Servers
-        ObservableCollection<RepetierClient> _servers = new();
-        public ObservableCollection<RepetierClient> Servers
+        [ObservableProperty]
+        ObservableCollection<RepetierClient> servers = [];
+        partial void OnServersChanged(ObservableCollection<RepetierClient> value)
         {
-            get => _servers;
-            set
+            if (!IsLoading)
             {
-                if (_servers == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, value);
-                }
-                _servers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, value);
             }
         }
 
-        RepetierClient _selectedServer;
-        public RepetierClient SelectedServer
-        {
-            get => _selectedServer;
-            set
-            {
-                if (_selectedServer == value) return;
-                _selectedServer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierClient? selectedServer;
 
-        IList _selectedServersList = new ArrayList();
-        public IList SelectedServersList
-        {
-            get => _selectedServersList;
-            set
-            {
-                if (Equals(value, _selectedServersList))
-                    return;
-                _selectedServersList = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedServersList = new ArrayList();
+
         #endregion
 
         #region Instance
-        RepetierClient RepetierServerPro;
+        [ObservableProperty]
+        RepetierClient? repetierServerPro;
 
-        bool _showRepetierServerFunctions = true;
-        public bool ShowRepetierServerFunctions
+        [ObservableProperty]
+        bool showRepetierServerFunctions = true;
+        partial void OnShowRepetierServerFunctionsChanged(bool value)
         {
-            get => _showRepetierServerFunctions;
-            set
+            if (!IsLoading)
             {
-                if (_showRepetierServerFunctions == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowFunctions, value);
-                }
-                _showRepetierServerFunctions = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowFunctions, value);
             }
         }
 
-        string _testfile = string.Empty;
-        public string Testfile
+        [ObservableProperty]
+        string testfile = string.Empty;
+
+        [ObservableProperty]
+        string address = string.Empty;
+        partial void OnAddressChanged(string value)
         {
-            get => _testfile;
-            set
+            if (!IsLoading)
             {
-                if (_testfile == value) return;
-                _testfile = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Address, value);
             }
         }
 
-        string _address;
-        public string Address
+        [ObservableProperty]
+        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
+        partial void OnPortChanged(int value)
         {
-            get => _address;
-            set
+            if (!IsLoading)
             {
-                if (_address == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Address, value);
-                }
-                _address = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Port, value);
             }
         }
 
-        int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
-        public int Port
+        [ObservableProperty]
+        string aPI = string.Empty;
+        partial void OnAPIChanged(string value)
         {
-            get => _port;
-            set
+            if (!IsLoading)
             {
-                if (_port == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Port, value);
-                }
-                _port = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_API, value);
             }
         }
 
-        string _api;
-        public string API
+        [ObservableProperty]
+        string printerSlug = string.Empty;
+        partial void OnPrinterSlugChanged(string value)
         {
-            get => _api;
-            set
+            if (!IsLoading)
             {
-                if (_api == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_API, value);
-                }
-                _api = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug, value);
             }
         }
 
-        string _printerSlug;
-        public string PrinterSlug
+        [ObservableProperty]
+        bool enableLogging = true;
+        partial void OnEnableLoggingChanged(bool value)
         {
-            get => _printerSlug;
-            set
+            if (!IsLoading)
             {
-                if (_printerSlug == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug, value);
-                }
-                _printerSlug = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableLogging, value);
             }
         }
 
-        bool _EnableLogging = true;
-        public bool EnableLogging
+        [ObservableProperty]
+        bool enableSecureConnection = false;
+        partial void OnEnableSecureConnectionChanged(bool value)
         {
-            get => _EnableLogging;
-            set
+            if (!IsLoading)
             {
-                if (_EnableLogging == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableLogging, value);
-                }
-                _EnableLogging = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableSecureConnection, value);
             }
         }
 
-        bool _EnableSecureConnection = false;
-        public bool EnableSecureConnection
-        {
-            get => _EnableSecureConnection;
-            set
-            {
-                if (_EnableSecureConnection == value)
-                    return;
-                _EnableSecureConnection = value;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_EnableSecureConnection, value);
-                }
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Dynamic
-        RepetierPrinter _selectedPrinter;
-        public RepetierPrinter SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (_selectedPrinter != value)
-                {
-                    _selectedPrinter = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinter? selectedPrinter;
 
-        ObservableCollection<RepetierPrinter> _printers = new();
-        public ObservableCollection<RepetierPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<RepetierPrinter> printers = [];
+
         #endregion
 
         #endregion

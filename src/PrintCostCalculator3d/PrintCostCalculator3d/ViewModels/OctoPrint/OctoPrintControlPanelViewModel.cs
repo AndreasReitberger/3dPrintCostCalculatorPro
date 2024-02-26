@@ -6,20 +6,15 @@ using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Applications;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -31,7 +26,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class OctoPrintControlPanelViewModel : ViewModelBase
+    public partial class OctoPrintControlPanelViewModel : ViewModelBase
     {
         #region Variables
         IDialogCoordinator _dialogCoordinator;
@@ -41,732 +36,255 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region ModulState
+        [ObservableProperty]
+        bool isDownloading = false;
 
-        bool _isDownloading = false;
-        public bool IsDownloading
+        [ObservableProperty]
+        bool enableEnhancedControl = false;
+
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isDownloading;
-            set
+            if (!IsLoading)
             {
-                if (_isDownloading == value)
-                    return;
-                _isDownloading = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
             }
         }
 
-        bool _EnableEnhancedControl = false;
-        public bool EnableEnhancedControl
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _EnableEnhancedControl;
-            set
+            if (!IsLoading)
             {
-                if (_EnableEnhancedControl == value)
-                    return;
-                _EnableEnhancedControl = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
             }
         }
 
-        bool _isFirstStart = true;
-        public bool IsFirstStart
-        {
-            get => _isFirstStart;
-            set
-            {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _ShowNote = true;
-        public bool ShowNote
-        {
-            get => _ShowNote;
-            set
-            {
-                if (_ShowNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
-                }
-                _ShowNote = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
         {
-            get => _expandProfileView;
-            set
+            if (!IsLoading)
             {
-                if (value == _expandProfileView)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Panel_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Panel_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
-
+ 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Panel_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Panel_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
 
         #region Printer
-        OctoPrintPrinter _printerProfile;
-        public OctoPrintPrinter PrinterProfile
-        {
-            get => _printerProfile;
-            set
-            {
-                if (_printerProfile == value) return;
-                _printerProfile = value;
-                OnPropertyChanged();
-            }
-        }
 
-        string _printer;
-        public string Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer == value) return;
-                _printer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinter? printerProfile;
 
-        bool _hasHeatedBed;
-        public bool HasHeatedBed
-        {
-            get => _hasHeatedBed;
-            set
-            {
-                if (_hasHeatedBed == value) return;
-                _hasHeatedBed = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string printer = string.Empty;
 
-        bool _hasHeatedChamber;
-        public bool HasHeatedChamber
-        {
-            get => _hasHeatedChamber;
-            set
-            {
-                if (_hasHeatedChamber == value) return;
-                _hasHeatedChamber = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool hasHeatedBed;
+
+        [ObservableProperty]
+        bool hasHeatedChamber;
+
         #endregion
 
         #region Ui
 
-        bool _ShowCurrentPrintInfos = true;
-        public bool ShowCurrentPrintInfos
+        [ObservableProperty]
+        bool showCurrentPrintInfos = true;
+        partial void OnShowCurrentPrintInfosChanged(bool value)
         {
-            get => _ShowCurrentPrintInfos;
-            set
+            if (!IsLoading)
             {
-                if (_ShowCurrentPrintInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowCurrentPrintInfos, value);
-                }
-                _ShowCurrentPrintInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowCurrentPrintInfos, value);
             }
         }
 
-        bool _ShowCurrentConnectionInfos = true;
-        public bool ShowCurrentConnectionInfos
+        [ObservableProperty]
+        bool showCurrentConnectionInfos = true;
+        partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
-            get => _ShowCurrentConnectionInfos;
-            set
+            if (!IsLoading)
             {
-                if (_ShowCurrentConnectionInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowCurrentConnectionInfos, value);
-                }
-                _ShowCurrentConnectionInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowCurrentConnectionInfos, value);
             }
         }
 
-        bool _ShowWebCam = true;
-        public bool ShowWebCam
+        [ObservableProperty]
+        bool showWebCam = true;
+        partial void OnShowWebCamChanged(bool value)
         {
-            get => _ShowWebCam;
-            set
+            if (!IsLoading)
             {
-                if (_ShowWebCam == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowWebCam, value);
-                }
-                _ShowWebCam = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowWebCam, value);
             }
         }
 
-        bool _isLoadingFiles = false;
-        public bool IsLoadingFiles
-        {
-            get => _isLoadingFiles;
-            set
-            {
-                if (_isLoadingFiles == value)
-                    return;
-                _isLoadingFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isLoadingFiles = false;
+
         #endregion
 
         #region Server
-        OctoPrintClient _instance;
-        public OctoPrintClient Instance
-        {
-            get => _instance;
-            set
-            {
-                if (_instance != value)
-                {
-                    _instance = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintClient? instance;
 
-        bool _isOnline = true;
-        public bool IsOnline
-        {
-            get => _isOnline;
-        }
+        [ObservableProperty]
+        bool isOnline = true;
 
-        OctoPrintFileLocation _location;
-        public OctoPrintFileLocation Location
-        {
-            get => _location;
-            set
-            {
-                if (_location == value) return;
-                _location = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintFileLocation? location;
 
-        ObservableCollection<OctoPrintFileLocation> _locations = new();
-        public ObservableCollection<OctoPrintFileLocation> Locations
-        {
-            get => _locations;
-            set
-            {
-                if (_locations == value)
-                {
-                    return;
-                }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintFileLocation> locations = [];
 
-                _locations = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
 
-        int _updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
-        public int UpdateInterval
-        {
-            get => _updateInterval;
-            set
-            {
-                if (_updateInterval == value)
-                {
-                    return;
-                }
-
-                _updateInterval = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Control
-        double _distanceMovement = 10;
-        public double DistanceMovement
-        {
-            get => _distanceMovement;
-            set
-            {
-                if (_distanceMovement != value)
-                {
-                    _distanceMovement = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        double distanceMovement = 10;
 
-        bool _hasDoubleExtruder = false;
-        public bool HasDoubleExtruder
-        {
-            get => _hasDoubleExtruder;
-            set
-            {
-                if (_hasDoubleExtruder != value)
-                {
-                    _hasDoubleExtruder = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool hasDoubleExtruder = false;
 
-        int _setExtruderTemp = 0;
-        public int SetExtruderTemp
-        {
-            get => _setExtruderTemp;
-            set
-            {
-                if (_setExtruderTemp != value)
-                {
-                    _setExtruderTemp = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setExtruderTemp = 0;
 
-        int _setExtruderTemp2 = 0;
-        public int SetExtruderTemp2
-        {
-            get => _setExtruderTemp2;
-            set
-            {
-                if (_setExtruderTemp2 != value)
-                {
-                    _setExtruderTemp2 = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setExtruderTemp2 = 0;
 
-        OctoPrintPrinterStateTemperatureInfo _extruder1 = new() { Actual = 0 };
-        public OctoPrintPrinterStateTemperatureInfo Extruder1
-        {
-            get => _extruder1;
-            set
-            {
-                if (_extruder1 == value) return;
-                _extruder1 = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinterStateTemperatureInfo? extruder1 = new() { Actual = 0 };
 
-        OctoPrintPrinterStateTemperatureInfo _extruder2 = new() { Actual = 0 };
-        public OctoPrintPrinterStateTemperatureInfo Extruder2
-        {
-            get => _extruder2;
-            set
-            {
-                if (_extruder2 == value) return;
-                _extruder2 = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinterStateTemperatureInfo? extruder2 = new() { Actual = 0 };
 
-        OctoPrintPrinterStateTemperatureInfo _heatbed = new() { Actual = 0 };
-        public OctoPrintPrinterStateTemperatureInfo Heatbed
-        {
-            get => _heatbed;
-            set
-            {
-                if (_heatbed == value) return;
-                _heatbed = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinterStateTemperatureInfo? heatbed = new() { Actual = 0 };
 
-        OctoPrintPrinterStateTemperatureInfo _heatedChamber = new() { Actual = 0 };
-        public OctoPrintPrinterStateTemperatureInfo HeatedChamber
-        {
-            get => _heatedChamber;
-            set
-            {
-                if (_heatedChamber == value) return;
-                _heatedChamber = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinterStateTemperatureInfo? heatedChamber = new() { Actual = 0 };
 
-        int _setHeatbedTemp = 0;
-        public int SetHeatbedTemp
-        {
-            get => _setHeatbedTemp;
-            set
-            {
-                if (_setHeatbedTemp != value)
-                {
-                    _setHeatbedTemp = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setHeatbedTemp = 0;
 
-        int _setHeatedChamberTemp = 0;
-        public int SetHeatedChamberTemp
-        {
-            get => _setHeatedChamberTemp;
-            set
-            {
-                if (_setHeatedChamberTemp != value)
-                {
-                    _setHeatedChamberTemp = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setHeatedChamberTemp = 0;
 
-        int _setFanSpeed = 0;
-        public int SetFanSpeed
-        {
-            get => _setFanSpeed;
-            set
-            {
-                if (_setFanSpeed != value)
-                {
-                    _setFanSpeed = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setFanSpeed = 0;
 
-        long _speedMultiplier = 100;
-        public long SpeedMultiplier
-        {
-            get => _speedMultiplier;
-            set
-            {
-                if (_speedMultiplier != value)
-                {
-                    _speedMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long speedMultiplier = 100;
 
-        int _setSpeedMultiplier = 0;
-        public int SetSpeedMultiplier
-        {
-            get => _setSpeedMultiplier;
-            set
-            {
-                if (_setSpeedMultiplier != value)
-                {
-                    _setSpeedMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setSpeedMultiplier = 0;
 
-        long _flowMultiplier = 100;
-        public long FlowMultiplier
-        {
-            get => _flowMultiplier;
-            set
-            {
-                if (_flowMultiplier != value)
-                {
-                    _flowMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long flowMultiplier = 100;
 
-        int _setFlowMultiplier = 0;
-        public int SetFlowMultiplier
-        {
-            get => _setFlowMultiplier;
-            set
-            {
-                if (_setFlowMultiplier != value)
-                {
-                    _setFlowMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int setFlowMultiplier = 0;
+
         #endregion
 
         #region PrinterProfile
 
-        OctoPrintPrinterProfiles _selectedPrinterProfile;
-        public OctoPrintPrinterProfiles SelectedPrinterProfile
-        {
-            get => _selectedPrinterProfile;
-            set
-            {
-                if (_selectedPrinterProfile != value)
-                {
-                    _selectedPrinterProfile = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinterProfiles? selectedPrinterProfile;
 
         #endregion
 
         #region Folders
-        bool _currentPathIsEmpty = false;
-        public bool CurrentPathIsEmpty
-        {
-            get => _currentPathIsEmpty;
-            set
-            {
-                if (value == _currentPathIsEmpty) return;
-                _currentPathIsEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool currentPathIsEmpty = false;
 
-        string _currentPath = string.Empty;
-        public string CurrentPath
-        {
-            get => _currentPath;
-            set
-            {
-                if (value == _currentPath) return;
-                _currentPath = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string currentPath = string.Empty;
 
-        Stack<string> _subfolders = new();
-        public Stack<string> SubFolders
-        {
-            get => _subfolders;
-            set
-            {
-                if (_subfolders == value)
-                {
-                    return;
-                }
+        [ObservableProperty]
+        Stack<string> subFolders = new();
 
-                _subfolders = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Models 
-        ObservableCollection<OctoPrintModel> _models = new();
-        public ObservableCollection<OctoPrintModel> Models
-        {
-            get => _models;
-            set
-            {
-                if (_models != value)
-                {
-                    _models = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintModel> models = [];
 
-        OctoPrintModelViewInfo _modelView;
-        public OctoPrintModelViewInfo ModelView
-        {
-            get => _modelView;
-            set
-            {
-                if (_modelView != value)
-                {
-                    _modelView = value;
+        [ObservableProperty]
+        OctoPrintModelViewInfo? modelView;
 
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? modelViews;
 
-        public ICollectionView ModelViews
-        {
-            get => _ModelViews;
-            set
-            {
-                if (_ModelViews != value)
-                {
-                    _ModelViews = value;
-                    //CurrentPathIsEmpty = _ModelViews.Cast<OctoPrintModelViewInfo>().Count() == 0;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _ModelViews;
+        [ObservableProperty]
+        OctoPrintModelViewInfo? selectedModelView;
 
-        OctoPrintModelViewInfo _selectedModelView;
-        public OctoPrintModelViewInfo SelectedModelView
-        {
-            get => _selectedModelView;
-            set
-            {
-                if (_selectedModelView != value)
-                {
-                    _selectedModelView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        IList selectedModelsView = new ArrayList();
 
-        IList _selectedModelsView = new ArrayList();
-        public IList SelectedModelsView
-        {
-            get => _selectedModelsView;
-            set
-            {
-                if (Equals(value, _selectedModelsView))
-                    return;
-
-                _selectedModelsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region CurrentStateObjects
-        bool _isPrinting = false;
-        public bool IsPrinting
-        {
-            get => _isPrinting;
-            set
-            {
-                if (_isPrinting != value)
-                {
-                    _isPrinting = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool isPrinting = false;
 
-        bool _isPaused = false;
-        public bool IsPaused
-        {
-            get => _isPaused;
-            set
-            {
-                if (_isPaused != value)
-                {
-                    _isPaused = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool isPaused = false;
 
-        OctoPrintJobInfo _currentJobInfo = new() { };
-        public OctoPrintJobInfo CurrentJobInfo
-        {
-            get => _currentJobInfo;
-            set
-            {
-                if (_currentJobInfo == value) return;
+        [ObservableProperty]
+        OctoPrintJobInfo? currentJobInfo = new() { };
 
-                _currentJobInfo = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        OctoPrintPrinterState? currentPrinterState;
 
-            }
-        }
+        [ObservableProperty]
+        OctoPrintToolState? currentToolState;
 
-        OctoPrintPrinterState _currentPrinterState;
-        public OctoPrintPrinterState CurrentPrinterState
-        {
-            get => _currentPrinterState;
-            set
-            {
-                if (_currentPrinterState == value) return;
-
-                _currentPrinterState = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        OctoPrintToolState _currentToolState;
-        public OctoPrintToolState CurrentToolState
-        {
-            get => _currentToolState;
-            set
-            {
-                if (_currentToolState == value) return;
-
-                _currentToolState = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Search
-        string _searchModel = string.Empty;
-        public string SearchModel
+
+        [ObservableProperty]
+        string searchModel = string.Empty;
+        partial void OnSearchModelChanged(string value)
         {
-            get => _searchModel;
-            set
+            ModelViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchModel != value)
-                {
-                    _searchModel = value;
-
-                    ModelViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        PrinterViewInfo p = o as PrinterViewInfo;
-                        return p.Name.Contains(_searchModel);
-                    };
-                    OnPropertyChanged();
-                }
-            }
+                PrinterViewInfo? p = o as PrinterViewInfo;
+                return p.Name.Contains(value);
+            };
         }
+
         #endregion
 
         #endregion
@@ -852,18 +370,18 @@ namespace PrintCostCalculator3d.ViewModels
 
         void FilterModelView()
         {
-            ModelViews.Refresh();
+            ModelViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
             IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                OctoPrintModelViewInfo modelInfo = o as OctoPrintModelViewInfo;
-                List<string> elements = modelInfo.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
+                OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;
+                List<string> elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
 
-                if (elements.Count == 0)
+                if (elements?.Count == 0)
                 {
-                    return modelInfo.Model.Location == Location.Location;
+                    return modelInfo?.Model.Location == Location?.Location;
                 }
                 else
                 {
@@ -889,11 +407,11 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                     }
                     return modelInfo.Model.Location == "sdcard" ?
-                        modelInfo.Model.Location == Location.Location :
-                        modelInfo.Model.Location == Location.Location && CurrentPath == sb.ToString();
+                        modelInfo.Model.Location == Location?.Location :
+                        modelInfo.Model.Location == Location?.Location && CurrentPath == sb.ToString();
                 }
             };
-            CurrentPathIsEmpty = _ModelViews.Cast<OctoPrintModelViewInfo>().Count() == 0;
+            CurrentPathIsEmpty = ModelViews.Cast<OctoPrintModelViewInfo>().Count() == 0;
         }
         #endregion
 
@@ -1854,7 +1372,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

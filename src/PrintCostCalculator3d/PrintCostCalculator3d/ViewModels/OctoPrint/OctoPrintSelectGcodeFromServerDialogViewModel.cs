@@ -1,16 +1,10 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
-using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,7 +18,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintSelectGcodeFromServerDialogViewModel : ViewModelBase
+    public partial class OctoPrintSelectGcodeFromServerDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -33,242 +27,67 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Severs
-        ObservableCollection<OctoPrintClient> _servers = new();
-        public ObservableCollection<OctoPrintClient> Servers
-        {
-            get => _servers;
-            set
-            {
-                if (_servers == value) return;
-                _servers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> servers = [];
 
-        OctoPrintClient _selectedServer;
-        public OctoPrintClient SelectedServer
-        {
-            get => _selectedServer;
-            set
-            {
-                if (_selectedServer == value) return;
-                _selectedServer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintClient? selectedServer;
 
-        ObservableCollection<OctoPrintPrinter> _printers = new();
-        public ObservableCollection<OctoPrintPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<OctoPrintPrinter> printers = [];
 
-        OctoPrintPrinter _selectedPrinter;
-        public OctoPrintPrinter SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (_selectedPrinter == value) return;
-                _selectedPrinter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinter? selectedPrinter;
 
-        bool _isConnecting = false;
-        public bool IsConnecting
-        {
-            get => _isConnecting;
-            set
-            {
-                if (_isConnecting == value)
-                    return;
+        [ObservableProperty]
+        bool isConnecting = false;
 
-                _isConnecting = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isLoadingFiles = false;
 
-        bool _isLoadingFiles = false;
-        public bool IsLoadingFiles
-        {
-            get => _isLoadingFiles;
-            set
-            {
-                if (_isLoadingFiles == value)
-                    return;
-
-                _isLoadingFiles = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value)
-                    return;
-
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isOnline = false;
 
         #endregion
 
         #region Models 
-        ObservableCollection<OctoPrintModel> _models = new();
-        public ObservableCollection<OctoPrintModel> Models
-        {
-            get => _models;
-            set
-            {
-                if (_models == value) return;
-                _models = value;
-                OnPropertyChanged();
-            }
-        }
 
-        OctoPrintModelViewInfo _modelView;
-        public OctoPrintModelViewInfo ModelView
-        {
-            get => _modelView;
-            set
-            {
-                if (_modelView != value)
-                {
-                    _modelView = value;
+        [ObservableProperty]
+        ObservableCollection<OctoPrintModel> models = [];
 
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintModelViewInfo? modelView;
 
-        public ICollectionView ModelViews
-        {
-            get => _ModelViews;
-            set
-            {
-                if (_ModelViews != value)
-                {
-                    _ModelViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _ModelViews;
+        [ObservableProperty]
+        ICollectionView? modelViews;
 
-        OctoPrintModelViewInfo _selectedModelView;
-        public OctoPrintModelViewInfo SelectedModelView
-        {
-            get => _selectedModelView;
-            set
-            {
-                if (_selectedModelView != value)
-                {
-                    _selectedModelView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintModelViewInfo? selectedModelView;
 
-        IList _selectedModelsView = new ArrayList();
-        public IList SelectedModelsView
-        {
-            get => _selectedModelsView;
-            set
-            {
-                if (Equals(value, _selectedModelsView))
-                    return;
+        [ObservableProperty]
+        IList selectedModelsView = new ArrayList();
 
-                _selectedModelsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Path
-        OctoPrintFileLocation _location;
-        public OctoPrintFileLocation Location
-        {
-            get => _location;
-            set
-            {
-                if (_location == value) return;
-                _location = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        OctoPrintFileLocation? location;
 
-        ObservableCollection<OctoPrintFileLocation> _locations = new();
-        public ObservableCollection<OctoPrintFileLocation> Locations
-        {
-            get => _locations;
-            set
-            {
-                if (_locations == value) return;
-                _locations = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<OctoPrintFileLocation> locations = [];
 
-        string _target = "";
-        public string Target
-        {
-            get => _target;
-            set
-            {
-                if (_target == value)
-                    return;
-                _target = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string target = string.Empty;
 
-        bool _currentPathIsEmpty = false;
-        public bool CurrentPathIsEmpty
-        {
-            get => _currentPathIsEmpty;
-            set
-            {
-                if (value == _currentPathIsEmpty) return;
-                _currentPathIsEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool currentPathIsEmpty = false;
 
-        string _currentPath = string.Empty;
-        public string CurrentPath
-        {
-            get => _currentPath;
-            set
-            {
-                if (value == _currentPath) return;
-                _currentPath = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string currentPath = string.Empty;
 
-        Stack<string> _subfolders = new();
-        public Stack<string> SubFolders
-        {
-            get => _subfolders;
-            set
-            {
-                if (_subfolders == value) return;
-                _subfolders = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Stack<string> _subFolders = new();
+
         #endregion
 
         #endregion
@@ -289,7 +108,7 @@ namespace PrintCostCalculator3d.ViewModels
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-                Task.Run(async () => await OnViewVisibleAsync());
+                Task.Run(OnViewVisibleAsync);
             }
             catch (Exception exc)
             {
@@ -305,7 +124,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -340,18 +159,18 @@ namespace PrintCostCalculator3d.ViewModels
 
         void FilterModelView()
         {
-            ModelViews.Refresh();
+            ModelViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                OctoPrintModelViewInfo modelInfo = o as OctoPrintModelViewInfo;
-                List<string> elements = modelInfo.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
+                OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;
+                List<string> elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
 
-                if (elements.Count == 0)
+                if (elements?.Count == 0)
                 {
-                    return modelInfo.Model.Location == Location.Location;
+                    return modelInfo?.Model.Location == Location?.Location;
                 }
                 else
                 {
@@ -359,22 +178,22 @@ namespace PrintCostCalculator3d.ViewModels
                     if (fileTypes.Any(filetype => elements[elements.Count - 1].EndsWith(filetype)))//elements[elements.Count - 1].EndsWith(".gcode"))
                     {
                         //Remove filename
-                        elements.RemoveAt(elements.Count - 1);
+                        elements?.RemoveAt(elements.Count - 1);
                     }
                     //Remove folder name
-                    if (elements.Count > 0 && modelInfo.Model.Type == "folder")
+                    if (elements?.Count > 0 && modelInfo?.Model.Type == "folder")
                         elements.RemoveAt(elements.Count - 1);
                     StringBuilder sb = new();
-                    for (int i = 0; i < elements.Count; i++)
+                    for (int i = 0; i < elements?.Count; i++)
                     {
                         sb.Append(elements[i]);
                         if (i < elements.Count - 1)
                             sb.Append("/");
                     }
-                    return modelInfo.Model.Location == Location.Location && CurrentPath == sb.ToString();
+                    return modelInfo?.Model.Location == Location?.Location && CurrentPath == sb.ToString();
                 }
             };
-            CurrentPathIsEmpty = _ModelViews.Cast<OctoPrintModelViewInfo>().Count() == 0;
+            CurrentPathIsEmpty = ModelViews?.Cast<OctoPrintModelViewInfo>().Count() == 0;
         }
 
         #endregion

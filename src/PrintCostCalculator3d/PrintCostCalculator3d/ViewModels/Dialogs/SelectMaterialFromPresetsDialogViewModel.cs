@@ -1,10 +1,6 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,7 +13,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class SelectMaterialFromPresetsDialogViewModel : ViewModelBase
+    public partial class SelectMaterialFromPresetsDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -25,89 +21,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
 
-        Manufacturer _selectedManufacturer;
-        public Manufacturer SelectedManufacturer
-        {
-            get => _selectedManufacturer;
-            set
-            {
-                if (value == _selectedManufacturer)
-                    return;
-                _selectedManufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Manufacturer? selectedManufacturer;
 
-        Material3d _selectedMaterial;
-        public Material3d SelectedMaterial
-        {
-            get => _selectedMaterial;
-            set
-            {
-                if (value == _selectedMaterial)
-                    return;
+        [ObservableProperty]
+        Material3d? selectedMaterial;
 
-                _selectedMaterial = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedMaterials = new ArrayList();
 
-        IList _SelectedMaterials = new ArrayList();
-        public IList SelectedMaterials
-        {
-            get => _SelectedMaterials;
-            set
-            {
-                if (value == _SelectedMaterials)
-                    return;
-
-                _SelectedMaterials = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Collections
-        ObservableCollection<Manufacturer> _manufacturers = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufacturers;
-            set
-            {
-                if (value == _manufacturers)
-                    return;
 
-                _manufacturers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? materialViews;
 
-        ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials
-        {
-            get => _materials;
-            set
-            {
-                if (value == _materials)
-                    return;
-
-                _materials = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ICollectionView _materialViews;
-        public ICollectionView MaterialViews
-        {
-            get => _materialViews;
-            set
-            {
-                if (value == _materialViews)
-                    return;
-                _materialViews = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor, LoadSettings
@@ -125,21 +54,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            Task.Run(async () => await OnDialogVisibleAsync());
+            Task.Run(OnDialogVisibleAsync);
         }
 
-        void LoadSettings()
-        {
 
-        }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

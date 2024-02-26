@@ -1,7 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Firebase;
-using PrintCostCalculator3d.Utilities;
 using System.Security;
 using System.Text.RegularExpressions;
 using System.Windows.Input;
@@ -9,7 +7,7 @@ using RegexHelper = PrintCostCalculator3d.Utilities.RegexHelper;
 
 namespace PrintCostCalculator3d.ViewModels.Firebase
 {
-    public class FirebaseRegisterDialogViewModel : ViewModelBase
+    public partial class FirebaseRegisterDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -18,112 +16,33 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region Properties
 
+        [ObservableProperty]
         string name = string.Empty;
-        public string Name
-        {
-            get => name;
-            set
-            {
-                if (name == value) return;
-                name = value;
-                OnPropertyChanged();
-            }
-        }
 
+        [ObservableProperty]
         string email = string.Empty;
-        public string Email
-        {
-            get => email;
-            set
-            {
-                if (email == value) return;
-                email = value;
-                ValidateEmail();
-                OnPropertyChanged();
-            }
-        }
+        partial void OnEmailChanged(string value) => ValidateEmail();
 
-        SecureString password;
-        public SecureString Password
-        {
-            get => password;
-            set
-            {
-                if (password == value) return;
-                password = value;
-                ValidatePassword();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        SecureString password = new();
+        partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
-        SecureString passwordRepeat;
-        public SecureString PasswordRepeat
-        {
-            get => passwordRepeat;
-            set
-            {
-                if (passwordRepeat == value) return;
-                passwordRepeat = value;
-                ValidatePassword();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        SecureString passwordRepeat = new();
+        partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
+        [ObservableProperty]
         bool isPasswordEmpty = true;
-        public bool IsPasswordIsEmpty
-        {
-            get => isPasswordEmpty;
-            set
-            {
-                if (value == isPasswordEmpty)
-                    return;
 
-                isPasswordEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isRepeatPasswordsEqual = false;
 
-        bool isRepeatPasswordsEqual;
-        public bool IsRepeatPasswordsEqual
-        {
-            get => isRepeatPasswordsEqual;
-            set
-            {
-                if (value == isRepeatPasswordsEqual)
-                    return;
+        [ObservableProperty]
+        bool isPasswordMinimumLengthReached = false;
 
-                isRepeatPasswordsEqual = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEmailValid = false;
 
-        bool isPasswordMinimumLengthReached;
-        public bool IsPasswordMinimumLengthReached
-        {
-            get => isPasswordMinimumLengthReached;
-            set
-            {
-                if (value == isPasswordMinimumLengthReached)
-                    return;
-
-                isPasswordMinimumLengthReached = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool isEmailValid;
-        public bool IsEmailValid
-        {
-            get => isEmailValid;
-            set
-            {
-                if (value == isEmailValid)
-                    return;
-
-                isEmailValid = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -143,7 +62,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -151,7 +70,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region iCommands & Actions
-        bool SaveCommand_CanExecute() => !IsPasswordIsEmpty && IsRepeatPasswordsEqual && IsPasswordMinimumLengthReached && !string.IsNullOrEmpty(Name) && IsEmailValid;
+        bool SaveCommand_CanExecute() => !IsPasswordEmpty && IsRepeatPasswordsEqual && IsPasswordMinimumLengthReached && !string.IsNullOrEmpty(Name) && IsEmailValid;
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }
@@ -160,9 +79,9 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #region Methods
         void ValidatePassword()
         {
-            IsPasswordIsEmpty = ((Password == null || Password.Length == 0) || (PasswordRepeat == null || PasswordRepeat.Length == 0));
+            IsPasswordEmpty = ((Password == null || Password.Length == 0) || (PasswordRepeat == null || PasswordRepeat.Length == 0));
             IsPasswordMinimumLengthReached = Password?.Length >= minimumPasswordLength;
-            IsRepeatPasswordsEqual = !IsPasswordIsEmpty && SecureStringHelper.ConvertToString(Password).Equals(SecureStringHelper.ConvertToString(PasswordRepeat));
+            IsRepeatPasswordsEqual = !IsPasswordEmpty && SecureStringHelper.ConvertToString(Password).Equals(SecureStringHelper.ConvertToString(PasswordRepeat));
         }
 
         void ValidateEmail()

@@ -32,7 +32,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
 
-    public class DashboardGcodeViewerViewModel : ViewModelBase
+    public partial class DashboardGcodeViewerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -47,159 +47,88 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Properties
 
         #region ModulState
-        public DashboardTabContentType TabContentType { get; set; }
+
+        [ObservableProperty]
+        DashboardTabContentType tabContentType;
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
-                {
-                    // Do not save the size when collapsed
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-                OnPropertyChanged();
+                // Do not save the size when collapsed
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
+
         #endregion
 
         #region Gcode
-        Gcode _gcode;
-        public Gcode Gcode
+
+        [ObservableProperty]
+        Gcode gcode;
+        partial void OnGcodeChanged(Gcode value)
         {
-            get => _gcode;
-            set
-            {
-                if (_gcode == value) return;
-                _gcode = value;
-                if (_gcode != SharedCalculatorInstance.Gcode)
-                    SharedCalculatorInstance.Gcode = value;
-                Task.Run(async () => await CreateGcodeModelAction(Gcode));
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.Gcode)
+                SharedCalculatorInstance.Gcode = value;
+            Task.Run(async () => await CreateGcodeModelAction(value));
         }
 
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+        partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes == value) return;
-                _gcodes = value;
-                SharedCalculatorInstance.Gcodes = _gcodes;
-                OnPropertyChanged();
-            }
+                SharedCalculatorInstance.Gcodes = value;
         }
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                {
-                    return;
-                }
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
 
-        int _progressLayerModel = 0;
-        public int ProgressLayerModel
-        {
-            get => _progressLayerModel;
-            set
-            {
-                if (_progressLayerModel == value)
-                    return;
-                _progressLayerModel = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progressLayerModel = 0;
 
-        bool _isWorking = false;
-        public bool IsWorking
-        {
-            get => _isWorking;
-            set
-            {
-                if (_isWorking == value)
-                    return;
-                _isWorking = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isWorking = false;
+
         #endregion
 
         #region 3dModel
         public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
-        public ObservableCollection<Animation> Animations { get; } = new ObservableCollection<Animation>();
+        public ObservableCollection<Animation> Animations { get; } = [];
 
         public TextureModel EnvironmentMap { get; }
 
-        bool _renderEnviromentMap = false;
-        public bool RenderEnvironmentMap
-        {
-            get => _renderEnviromentMap;
-            set
-            {
-                if (_renderEnviromentMap == value) return;
-                _renderEnviromentMap = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool renderEnviromentMap = false;
 
         #region GcodeViewer
-        EffectsManager _effectManager = GlobalStaticConfiguration.DefaulftEffectManager; //new DefaultEffectsManager();
-        public EffectsManager EffectsManager
-        {
-            get => _effectManager;
-            set
-            {
-                if (_effectManager == value)
-                    return;
-                _effectManager = value;
-                OnPropertyChanged();
-            }
-        }
 
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera _gcodeCamera = new()
+        [ObservableProperty]
+        EffectsManager effectManager = GlobalStaticConfiguration.DefaulftEffectManager; //new DefaultEffectsManager();
+
+        [ObservableProperty]
+        HelixToolkit.Wpf.SharpDX.PerspectiveCamera gcodeCamera = new()
         {
             LookDirection = new Vector3D(0, 0, -200),
             Position = new Point3D(100, 100, 200),
@@ -207,23 +136,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             FarPlaneDistance = 5000,
             NearPlaneDistance = 0.1f
         };
-        public HelixToolkit.Wpf.SharpDX.PerspectiveCamera GcodeCamera
-        {
-            get => _gcodeCamera;
-            set
-            {
-                if (_gcodeCamera == value)
-                {
-                    return;
-                }
 
-                _gcodeCamera = value;
-                OnPropertyChanged();
-            }
-        }
-
-
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera _gcode3dCamera = new()
+        [ObservableProperty]
+        HelixToolkit.Wpf.SharpDX.PerspectiveCamera gcode3dCamera = new()
         {
             LookDirection = new Vector3D(0, 500, -100),
             Position = new Point3D(100, -300, 100),
@@ -231,125 +146,31 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             FarPlaneDistance = 5000,
             NearPlaneDistance = 0.1f,
         };
-        public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Gcode3dCamera
-        {
-            get => _gcode3dCamera;
-            set
-            {
-                if (_gcode3dCamera == value)
-                {
-                    return;
-                }
-                _gcode3dCamera = value;
-                OnPropertyChanged();
-            }
-        }
 
+        [ObservableProperty]
+        LineGeometryModel3D gcodeLayerGeometry;
 
-        LineGeometryModel3D _gcodeLayerGeometry;
-        public LineGeometryModel3D GcodeLayerGeometry
-        {
-            get => _gcodeLayerGeometry;
-            set
-            {
-                if (_gcodeLayerGeometry == value)
-                {
-                    return;
-                }
+        [ObservableProperty]
+        ObservableElement3DCollection gcode3dLayerGeometry;
 
-                _gcodeLayerGeometry = value;
-                OnPropertyChanged();
-            }
+        [ObservableProperty]
+        MeshGeometryModel3D model;
 
-        }
+        [ObservableProperty]
+        ObservableCollection<MeshGeometryModel3D> models = [];
 
-        ObservableElement3DCollection _gcode3dLayerGeometry;
-        public ObservableElement3DCollection Gcode3dLayerGeometry
-        {
-            get => _gcode3dLayerGeometry;
-            set
-            {
-                if (_gcode3dLayerGeometry == value) return;
-                _gcode3dLayerGeometry = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Color gcodeColor = Colors.Orange;
 
-        MeshGeometryModel3D _model;
-        public MeshGeometryModel3D Model
-        {
-            get => _model;
-            set
-            {
-                if (_model == value) return;
-                _model = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int gcodeThickness = 4;
 
-        ObservableCollection<MeshGeometryModel3D> _models = new();
-        public ObservableCollection<MeshGeometryModel3D> Models
-        {
-            get => _models;
-            set
-            {
-                if (_models == value) return;
-                _models = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int gcodeLayer = 0;
 
-        Color _GcodeColor = Colors.Orange;
-        public Color GcodeColor
-        {
-            get => _GcodeColor;
-            set
-            {
-                if (_GcodeColor == value)
-                    return;
-                _GcodeColor = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int gcodeMaxLayer = 0;
 
-        int _GcodeThickness = 4;
-        public int GcodeThickness
-        {
-            get => _GcodeThickness;
-            set
-            {
-                if (_GcodeThickness == value)
-                    return;
-                _GcodeThickness = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _GcodeLayer = 0;
-        public int GcodeLayer
-        {
-            get => _GcodeLayer;
-            set
-            {
-                if (_GcodeLayer == value)
-                    return;
-                _GcodeLayer = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _GcodeMaxLayer = 0;
-        public int GcodeMaxLayer
-        {
-            get => _GcodeMaxLayer;
-            set
-            {
-                if (_GcodeMaxLayer == value)
-                    return;
-                _GcodeMaxLayer = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion
@@ -357,70 +178,44 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Settings 
-        bool _showCameraInfo = false;
-        public bool ShowCameraInfo
+
+        [ObservableProperty]
+        bool showCameraInfo = false;
+        partial void OnShowCameraInfoChanged(bool value)
         {
-            get => _showCameraInfo;
-            set
+            if (!IsLoading)
             {
-                if (_showCameraInfo == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
-                }
-                _showCameraInfo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
             }
         }
 
-        bool _viewerRotateAroundMouseDownPoint = true;
-        public bool ViewerRotateAroundMouseDownPoint
+        [ObservableProperty]
+        bool viewerRotateAroundMouseDownPoint = true;
+        partial void OnViewerRotateAroundMouseDownPointChanged(bool value)
         {
-            get => _viewerRotateAroundMouseDownPoint;
-            set
+            if (!IsLoading)
             {
-                if (_viewerRotateAroundMouseDownPoint == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, value);
-                }
-                _viewerRotateAroundMouseDownPoint = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, value);
             }
         }
 
-        bool _showGcodeInfos = false;
-        public bool ShowGcodeInfos
+        [ObservableProperty]
+        bool showGcodeInfos = false;
+        partial void OnShowGcodeInfosChanged(bool value)
         {
-            get => _showGcodeInfos;
-            set
+            if (!IsLoading)
             {
-                if (_showGcodeInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
-                }
-                _showGcodeInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
             }
         }
 
-        bool _showGcodeGrid = false;
-        public bool ShowGcodeGrid
+        [ObservableProperty]
+        bool showGcodeGrid = false;
+        partial void OnShowGcodeGridChanged(bool value)
         {
-            get => _showGcodeGrid;
-            set
+            if (!IsLoading)
             {
-                if (_showGcodeGrid == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
-                }
-                _showGcodeGrid = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
             }
         }
 
@@ -490,7 +285,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

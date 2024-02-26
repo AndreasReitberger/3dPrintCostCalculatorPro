@@ -1,8 +1,6 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -11,31 +9,20 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class LogWatcherViewModel : ViewModelBase
+    public partial class LogWatcherViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         Logger Logger = Logger.Instance;
-        public virtual Dispatcher DispatcherObject { get; protected set; }
+        public virtual Dispatcher? DispatcherObject { get; protected set; }
 
         #endregion
 
         #region Properties
 
         #region Events
-        Event _selectedEvent;
-        public Event SelectedEvent
-        {
-            get => _selectedEvent;
-            set
-            {
-                if (_selectedEvent != value)
-                {
-                    _selectedEvent = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        Event? selectedEvent;
 
         public ObservableCollection<Event> Events
         {
