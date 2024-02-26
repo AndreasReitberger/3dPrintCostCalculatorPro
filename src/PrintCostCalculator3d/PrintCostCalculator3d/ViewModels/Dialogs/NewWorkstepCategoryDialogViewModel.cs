@@ -1,25 +1,14 @@
 ﻿using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewWorkstepCategoryDialogViewModel : ViewModelBase
+    public partial class NewWorkstepCategoryDialogViewModel : ViewModelBase
     {
         #region Properties
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string name = string.Empty;
 
-            }
-        }
         #endregion
 
         #region Constructor
@@ -39,7 +28,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

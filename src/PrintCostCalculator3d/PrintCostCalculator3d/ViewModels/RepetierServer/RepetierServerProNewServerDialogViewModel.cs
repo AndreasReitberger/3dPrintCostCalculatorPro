@@ -1,121 +1,41 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Repetier;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class RepetierServerProNewServerDialogViewModel : ViewModelBase
+    public partial class RepetierServerProNewServerDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string serverName = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string address = string.Empty;
 
-        string _serverName;
-        public string ServerName
-        {
-            get => _serverName;
-            set
-            {
-                if (_serverName == value) return;
-                _serverName = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
 
-        string _address;
-        public string Address
-        {
-            get => _address;
-            set
-            {
-                if (_address == value) return;
-                _address = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string aPI = string.Empty;
 
-        int _port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
-        public int Port
-        {
-            get => _port;
-            set
-            {
-                if (_port == value) return;
-                _port = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string printerSlug = string.Empty;
 
-        string _api;
-        public string API
-        {
-            get => _api;
-            set
-            {
-                if (_api == value) return;
-                _api = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool sSL = false;
 
-            }
-        }
-
-        string _printerSlug;
-        public string PrinterSlug
-        {
-            get => _printerSlug;
-            set
-            {
-                if (_printerSlug == value) return;
-                _printerSlug = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _ssl = false;
-        public bool SSL
-        {
-            get => _ssl;
-            set
-            {
-                if (_ssl == value)
-                    return;
-                _ssl = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -157,7 +77,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

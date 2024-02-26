@@ -4,17 +4,14 @@ using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -27,7 +24,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsSlicerViewModel : ViewModelBase
+    public partial class SettingsSlicerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -36,186 +33,95 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Slicers
-        ObservableCollection<Slicer3d> _slicers = new();
-        public ObservableCollection<Slicer3d> Slicers
-        {
-            get => _slicers;
-            set
-            {
-                if (_slicers == value) return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, value);
-                }
-                _slicers = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ObservableCollection<Slicer3d> slicers = [];
+        partial void OnSlicersChanged(ObservableCollection<Slicer3d> value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, value);
             }
         }
 
-        ICollectionView _SlicerViews;
-        public ICollectionView SlicerViews
-        {
-            get => _SlicerViews;
-            set
-            {
-                if (_SlicerViews != value)
-                {
-                    _SlicerViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? slicerViews;
 
+        [ObservableProperty]
+        SlicerViewInfo? selectedSlicerView;
 
-        SlicerViewInfo _selectedSlicerView;
-        public SlicerViewInfo SelectedSlicerView
-        {
-            get => _selectedSlicerView;
-            set
-            {
-                if (_selectedSlicerView != value)
-                {
-                    _selectedSlicerView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        IList selectedSlicersView = new ArrayList();
 
-        IList _selectedSlicersView = new ArrayList();
-        public IList SelectedSlicersView
-        {
-            get => _selectedSlicersView;
-            set
-            {
-                if (Equals(value, _selectedSlicersView))
-                    return;
-                _selectedSlicersView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Commands
-        ObservableCollection<Slicer3dCommand> _slicerCommands;
-        public ObservableCollection<Slicer3dCommand> SlicerCommands
+        [ObservableProperty]
+        ObservableCollection<Slicer3dCommand> slicerCommands = [];
+        partial void OnSlicerCommandsChanged(ObservableCollection<Slicer3dCommand> value)
         {
-            get => _slicerCommands;
-            set
+            if (!IsLoading)
             {
-                if (_slicerCommands == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, value);
-                }
-                _slicerCommands = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, value);
             }
         }
 
-        ICollectionView _SlicerCommandViews;
-        public ICollectionView SlicerCommandViews
-        {
-            get => _SlicerCommandViews;
-            set
-            {
-                if (_SlicerCommandViews == value) return;
+        [ObservableProperty]
+        ICollectionView? slicerCommandViews;
 
-                _SlicerCommandViews = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        Slicer3dCommand? selectedSlicerCommandView;
 
-            }
-        }
+        [ObservableProperty]
+        IList selectedSlicerCommandsView = new ArrayList();
 
-        Slicer3dCommand _selectedSlicerCommandView;
-        public Slicer3dCommand SelectedSlicerCommandView
-        {
-            get => _selectedSlicerCommandView;
-            set
-            {
-                if (_selectedSlicerCommandView == value) return;
-                _selectedSlicerCommandView = value;
-                OnPropertyChanged();
-            }
-        }
-
-        IList _selectedSlicerCommandsView = new ArrayList();
-        public IList SelectedSlicerCommandsView
-        {
-            get => _selectedSlicerCommandsView;
-            set
-            {
-                if (Equals(value, _selectedSlicerCommandsView))
-                    return;
-
-                _selectedSlicerCommandsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion
 
         #region Search
-        string _searchSlicer = string.Empty;
-        public string SearchSlicer
+
+        [ObservableProperty]
+        string searchSlicer = string.Empty;
+        partial void OnSearchSlicerChanged(string value)
         {
-            get => _searchSlicer;
-            set
-            {
-                if (_searchSlicer != value)
+                SlicerViews?.Refresh();
+
+                ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
+                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+                view.Filter = o =>
                 {
-                    _searchSlicer = value;
-
-                    SlicerViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        SlicerViewInfo p = o as SlicerViewInfo;
-                        return p.Name.Contains(_searchSlicer);
-                    };
-                    OnPropertyChanged();
-                }
-            }
+                    SlicerViewInfo? p = o as SlicerViewInfo;
+                    return p.Name.Contains(value);
+                };
         }
 
-        string _searchSlicerCommand = string.Empty;
-        public string SearchSlicerCommand
+        [ObservableProperty]
+        string searchSlicerCommand = string.Empty;
+        partial void OnSearchSlicerCommandChanged(string value)
         {
-            get => _searchSlicerCommand;
-            set
+            SlicerCommandViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(SlicerCommandViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchSlicerCommand != value)
+                try
                 {
-                    _searchSlicerCommand = value;
+                    if (o is not Slicer3dCommand scmd) return false;
 
-                    SlicerCommandViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(SlicerCommandViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
+                    string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                    if (patterns.Length == 1 || patterns.Length == 0)
+                        return scmd.Name.ToLower().Contains(value.ToLower());
+                    else
                     {
-                        try
-                        {
-                            if (o is not Slicer3dCommand scmd) return false;
-
-                            string[] patterns = _searchSlicerCommand.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                            if (patterns.Length == 1 || patterns.Length == 0)
-                                return scmd.Name.ToLower().Contains(_searchSlicerCommand.ToLower());
-                            else
-                            {
-                                return (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Name.ToLower().Contains)) ||
-                                       (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Slicer.SlicerName.ToString().ToLower().Contains));
-                            }
-                        }
-                        catch (Exception)
-                        { return false; }
-                    };
-                    OnPropertyChanged();
+                        return (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Name.ToLower().Contains)) ||
+                                (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Slicer.SlicerName.ToString().ToLower().Contains));
+                    }
                 }
-            }
+                catch (Exception)
+                { return false; }
+            };
         }
         #endregion
 

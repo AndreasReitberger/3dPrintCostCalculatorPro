@@ -1,11 +1,7 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -15,7 +11,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class SettingsLanguageViewModel : ViewModelBase
+    public partial class SettingsLanguageViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -24,71 +20,38 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
         public ICollectionView Languages { get; private set; }
 
-        string _cultureCode = string.Empty;
-        public string CultureCode
+        [ObservableProperty]
+        string cultureCode = string.Empty;
+        partial void OnCultureCodeChanged(string value)
         {
-            get => _cultureCode;
-            set
+            if (!IsLoading)
             {
-                if (value == _cultureCode)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Localization_CultureCode, value);
-                }
-                _cultureCode = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Localization_CultureCode, value);
             }
         }
 
-        LocalizationInfo _selectedLanguage;
-        public LocalizationInfo SelectedLangauge
+        [ObservableProperty]
+        LocalizationInfo? selectedLanguage;
+        partial void OnSelectedLanguageChanged(LocalizationInfo? oldValue, LocalizationInfo? newValue)
         {
-            get => _selectedLanguage;
-            set
+            if (!IsLoading && newValue is not null) // Don't change if the value is null (can happen when a user searchs for a language....)
             {
-                if (value == _selectedLanguage)
-                    return;
-
-                if (!IsLoading && value != null) // Don't change if the value is null (can happen when a user searchs for a language....)
-                {
-                    LocalizationManager.GetInstance().Change(value);
-                    CultureCode = value.Code;
-                    RestartRequired = (value.Code != _cultureCode);
-                }
-                _selectedLanguage = value;
-                OnPropertyChanged();
+                LocalizationManager.GetInstance().Change(newValue);
+                CultureCode = newValue.Code;
+                RestartRequired = (newValue.Code != CultureCode);
             }
         }
 
-        string _search;
-        public string Search
+        [ObservableProperty]
+        string search;
+        partial void OnSearchChanged(string value)
         {
-            get => _search;
-            set
-            {
-                if (value == _search)
-                    return;
-                _search = value;
-                Languages?.Refresh();
-                OnPropertyChanged();
-            }
+            Languages?.Refresh();
         }
 
-        bool _restartRequired;
-        public bool RestartRequired
-        {
-            get => _restartRequired;
-            set
-            {
-                if (value == _restartRequired)
-                    return;
+        [ObservableProperty]
+        bool restartRequired;
 
-                _restartRequired = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Construtor, LoadSettings
@@ -121,7 +84,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return info.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1 || info.NativeName.IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1;
             };
 
-            SelectedLangauge = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == LocalizationManager.GetInstance().Current.Code);
+            SelectedLanguage = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == LocalizationManager.GetInstance().Current.Code);
         }
         #endregion
 

@@ -13,7 +13,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class SelectPrinterFromPresetsDialogViewModel : ViewModelBase
+    public partial class SelectPrinterFromPresetsDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -21,89 +21,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
 
-        Manufacturer _selectedManufacturer;
-        public Manufacturer SelectedManufacturer
-        {
-            get => _selectedManufacturer;
-            set
-            {
-                if (value == _selectedManufacturer)
-                    return;
-                _selectedManufacturer = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Manufacturer? selectedManufacturer;
 
-        Printer3d _selectedPrinter;
-        public Printer3d SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (value == _selectedPrinter)
-                    return;
+        [ObservableProperty]
+        Printer3d? selectedPrinter;
 
-                _selectedPrinter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedPrinters = new ArrayList();
 
-        IList _SelectedPrinters = new ArrayList();
-        public IList SelectedPrinters
-        {
-            get => _SelectedPrinters;
-            set
-            {
-                if (value == _SelectedPrinters)
-                    return;
-
-                _SelectedPrinters = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Collections
-        ObservableCollection<Manufacturer> _manufacturers = new();
-        public ObservableCollection<Manufacturer> Manufacturers
-        {
-            get => _manufacturers;
-            set
-            {
-                if (value == _manufacturers)
-                    return;
 
-                _manufacturers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? printerViews;
 
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (value == _printers)
-                    return;
-
-                _printers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ICollectionView _printerViews;
-        public ICollectionView PrinterViews
-        {
-            get => _printerViews;
-            set
-            {
-                if (value == _printerViews)
-                    return;
-                _printerViews = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor, LoadSettings
@@ -121,21 +54,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            Task.Run(async () => await OnDialogVisibleAsync());
+            Task.Run(OnDialogVisibleAsync);
         }
 
-        void LoadSettings()
-        {
-
-        }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

@@ -2,10 +2,10 @@
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsPrivacyPolicyViewModel : ViewModelBase
+    public partial class SettingsPrivacyPolicyViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         #endregion
 
         #region Constructor, Load Settings
@@ -13,10 +13,6 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = instance;
         }
-        #endregion
-
-        #region Methods
-
         #endregion
 
         #region Methods

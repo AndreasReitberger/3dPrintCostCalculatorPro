@@ -1,8 +1,5 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -27,7 +24,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

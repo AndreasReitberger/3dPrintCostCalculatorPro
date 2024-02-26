@@ -1,27 +1,21 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintDashboardMultiServerHostViewModel : ViewModelBase
+    public partial class OctoPrintDashboardMultiServerHostViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -29,124 +23,54 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdit;
 
-        bool _isStartup = true;
-        public bool IsStartup
-        {
-            get => _isStartup;
-            set
-            {
-                if (value == _isStartup)
-                    return;
+        [ObservableProperty]
+        bool isStartup = true;
 
-                _isStartup = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool hasServers = false;
 
-        bool _hasServers = false;
-        public bool HasServers
-        {
-            get => _hasServers;
-            set
-            {
-                if (value == _hasServers)
-                    return;
-
-                _hasServers = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _pingCounter = 0;
-        public int pingCounter
-        {
-            get => _pingCounter;
-            set
-            {
-                if (_pingCounter == value) return;
-                _pingCounter = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int pingCounter = 0;
 
         #region ModulState
 
-        bool _isFirstStart = true;
-        public bool IsFirstStart
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_FirstStart, value);
             }
         }
 
-        bool _isInitialView = true;
-        public bool IsInitialView
+        [ObservableProperty]
+        bool isInitialView = true;
+
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _isInitialView;
-            set
+            if (!IsLoading)
             {
-                if (_isInitialView == value)
-                    return;
-                _isInitialView = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
             }
         }
 
-        bool _ShowNote = true;
-        public bool ShowNote
-        {
-            get => _ShowNote;
-            set
-            {
-                if (_ShowNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_ShowNote, value);
-                }
-                _ShowNote = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Servers
-        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintClient> Servers
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> servers = [];
+        partial void OnServersChanged(ObservableCollection<OctoPrintClient> value)
         {
-            get => _octoPrintServers;
-            set
+            if (!IsLoading)
             {
-                if (_octoPrintServers == value) return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
-                }
-                _octoPrintServers = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, value);
             }
         }
         #endregion
@@ -157,19 +81,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         int _tabId;
 
-        int _selectedTabIndex;
-        public int SelectedTabIndex
-        {
-            get => _selectedTabIndex;
-            set
-            {
-                if (value == _selectedTabIndex)
-                    return;
+        [ObservableProperty]
+        int selectedTabIndex;
 
-                _selectedTabIndex = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion
@@ -188,12 +102,12 @@ namespace PrintCostCalculator3d.ViewModels
 
                 InterTabClient = new DragablzInterTabClient("OctoPrintMultiServerDashboard");
 
-                TabItems = new();
+                TabItems = [];
                 if (TabItems.Count > 0)
                 {
                     if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                     {
-                        Task.Run(async () => await initView.OnViewVisibleAsync());
+                        Task.Run(initView.OnViewVisibleAsync);
                     }
                 }
                 else
@@ -204,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
                         TabItems.Add(new DragablzTabItem(Servers[0].ServerAddress, new OctoPrintDashboardHostView(Servers[0].ServerAddress), _tabId));
                         if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                         {
-                            Task.Run(async () => await initView.OnViewVisibleAsync());
+                            Task.Run(initView.OnViewVisibleAsync);
                         }
                     }
                 }
@@ -225,7 +139,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -234,7 +148,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Methods
 
-        public async Task AddTab(string host = null)
+        public async Task AddTab(string? host = null)
         {
             try
             {
@@ -244,11 +158,11 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
+                    DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
                     if (item == null)
                     {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
-                        if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
+                        TabItems?.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
+                        if (TabItems?[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                         {
                             await initView.OnViewVisibleAsync();
                         }
@@ -257,7 +171,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        SelectedTabIndex = TabItems.IndexOf(item);
+                        SelectedTabIndex = TabItems?.IndexOf(item) ?? 0;
                     }
                 }, async instance =>
                 {

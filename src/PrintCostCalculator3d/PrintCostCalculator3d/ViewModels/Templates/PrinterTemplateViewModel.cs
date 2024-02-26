@@ -1,12 +1,7 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -28,12 +23,12 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -157,8 +152,8 @@ namespace PrintCostCalculator3d.ViewModels.Templates
         {
             try
             {
-                string uri = parameter as string;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
+                if (parameter is string uri)
+                    await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
             {

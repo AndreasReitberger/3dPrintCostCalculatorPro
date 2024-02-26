@@ -3,18 +3,17 @@ using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Firebase;
 using PrintCostCalculator3d.Views.Firebase;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -26,170 +25,85 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
+        [ObservableProperty]
         bool allowSync = false;
-        public bool AllowSync
-        {
-            get => allowSync;
-            set
-            {
-                if (value == allowSync)
-                    return;
-                allowSync = value;
-                OnPropertyChanged();
-            }
-        }
 
+        [ObservableProperty]
         bool loggedIn = false;
-        public bool LoggedIn
-        {
-            get => loggedIn;
-            set
-            {
-                if (value == loggedIn)
-                    return;
-                loggedIn = value;
-                OnPropertyChanged();
-            }
-        }
 
+        [ObservableProperty]
         string console = string.Empty;
-        public string Console
+
+        [ObservableProperty]
+        bool minimizeInsteadOfTerminating;
+        partial void OnMinimizeInsteadOfTerminatingChanged(bool value)
         {
-            get => console;
-            set
+            if (!IsLoading)
             {
-                if (value == console)
-                    return;
-                console = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, value);
             }
         }
 
-        bool _minimizeInsteadOfTerminating;
-        public bool MinimizeInsteadOfTerminating
+        [ObservableProperty]
+        bool minimizeToTrayInsteadOfTaskbar;
+        partial void OnMinimizeToTrayInsteadOfTaskbarChanged(bool value)
         {
-            get => _minimizeInsteadOfTerminating;
-            set
+            if (!IsLoading)
             {
-                if (value == _minimizeInsteadOfTerminating)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, value);
-                }
-                _minimizeInsteadOfTerminating = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar, value);
             }
         }
 
-        bool _minimizeToTrayInsteadOfTaskbar;
-        public bool MinimizeToTrayInsteadOfTaskbar
+        [ObservableProperty]
+        bool confirmClose;
+        partial void OnConfirmCloseChanged(bool value)
         {
-            get => _minimizeToTrayInsteadOfTaskbar;
-            set
+            if (!IsLoading)
             {
-                if (value == _minimizeToTrayInsteadOfTaskbar)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar, value);
-                }
-                _minimizeToTrayInsteadOfTaskbar = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_ConfirmClose, value);
             }
         }
 
-        bool _confirmClose;
-        public bool ConfirmClose
+        [ObservableProperty]
+        bool multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+        partial void OnMultipleInstancesChanged(bool value)
         {
-            get => _confirmClose;
-            set
+            if (!IsLoading)
             {
-                if (value == _confirmClose)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_ConfirmClose, value);
-                }
-                OnPropertyChanged();
-                _confirmClose = value;
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MultipleInstances, value);
             }
         }
 
-        bool _multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
-        public bool MultipleInstances
+        [ObservableProperty]
+        bool alwaysShowIconInTray;
+        partial void OnAlwaysShowIconInTrayChanged(bool value)
         {
-            get => _multipleInstances;
-            set
+            if (!IsLoading)
             {
-                if (value == _multipleInstances)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Window_MultipleInstances, value);
-                }
-                OnPropertyChanged();
-                _multipleInstances = value;
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.TrayIcon_AlwaysShowIcon, value);
             }
         }
 
-        bool _alwaysShowIconInTray;
-        public bool AlwaysShowIconInTray
+        [ObservableProperty]
+        string username = string.Empty;
+        partial void OnUsernameChanged(string value)
         {
-            get => _alwaysShowIconInTray;
-            set
+            if (!IsLoading)
             {
-                if (value == _alwaysShowIconInTray)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.TrayIcon_AlwaysShowIcon, value);
-                }
-                _alwaysShowIconInTray = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Username, value);
             }
         }
 
-        string username;
-        public string Username
+        [ObservableProperty]
+        string password = string.Empty;
+        partial void OnPasswordChanged(string value)
         {
-            get => username;
-            set
+            if (!IsLoading)
             {
-                if (value == username)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Username, value);
-                }
-                username = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Password, value);
             }
         }
 
-        string password;
-        public string Password
-        {
-            get => password;
-            set
-            {
-                if (value == password)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Password, value);
-                }
-                password = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor, LoadSettings

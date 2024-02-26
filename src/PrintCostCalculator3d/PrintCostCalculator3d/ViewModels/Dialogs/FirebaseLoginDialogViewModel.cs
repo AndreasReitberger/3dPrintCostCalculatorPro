@@ -2,16 +2,13 @@
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,7 +19,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class FirebaseLoginDialogViewModel : ViewModelBase
+    public partial class FirebaseLoginDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -307,7 +304,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

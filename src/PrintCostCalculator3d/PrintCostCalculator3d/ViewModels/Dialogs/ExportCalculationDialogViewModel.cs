@@ -1,10 +1,8 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,109 +13,43 @@ using System.Windows.Input;
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
 
-    class ExportCalculationDialogViewModel : ViewModelBase
+    public partial class ExportCalculationDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        ObservableCollection<Calculation3d> _calculations = new();
-        public ObservableCollection<Calculation3d> Calculations
+
+        [ObservableProperty]
+        ExporterTarget target;
+
+        [ObservableProperty]
+        ObservableCollection<ExporterTemplate> templates = [];
+
+        [ObservableProperty]
+        ExporterTemplate selectedTemplate;
+
+        [ObservableProperty]
+        IList selectedTemplates = new ArrayList();
+
+        [ObservableProperty]
+        string exportPath;
+        partial void OnExportPathChanged(string value)
         {
-            get => _calculations;
-            set
+            if (!IsLoading)
             {
-                if (_calculations == value)
-                    return;
-                _calculations = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportPath, value);
             }
         }
 
-        ExporterTarget _target;
-        public ExporterTarget Target
+        [ObservableProperty]
+        bool exportAsPdf = false;
+        partial void OnExportAsPdfChanged(bool value)
         {
-            get => _target;
-            set
+            if (!IsLoading)
             {
-                if (_target == value)
-                    return;
-                _target = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ObservableCollection<ExporterTemplate> _templates = new();
-        public ObservableCollection<ExporterTemplate> Templates
-        {
-            get => _templates;
-            set
-            {
-                if (_templates == value)
-                    return;
-                _templates = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ExporterTemplate _selectedTemplate;
-        public ExporterTemplate SelectedTemplate
-        {
-            get => _selectedTemplate;
-            set
-            {
-                if (_selectedTemplate == value)
-                    return;
-                _selectedTemplate = value;
-                OnPropertyChanged();
-            }
-        }
-
-        IList _selectedTemplates = new ArrayList();
-        public IList SelectedTemplates
-        {
-            get => _selectedTemplates;
-            set
-            {
-                if (_selectedTemplates == value)
-                    return;
-                _selectedTemplates = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _exportPath;
-        public string ExportPath
-        {
-            get => _exportPath;
-            set
-            {
-                if (_exportPath == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportPath, value);
-                }
-                _exportPath = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _exportAsPdf = false;
-        public bool ExportAsPdf
-        {
-            get => _exportAsPdf;
-            set
-            {
-                if (_exportAsPdf == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, value);
-                }
-                _exportAsPdf = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, value);
             }
         }
 
@@ -149,7 +81,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

@@ -57,7 +57,7 @@ namespace PrintCostCalculator3d.Utilities
         public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
 
-        #region GlobalProperties
+        #region Global Properties
         public SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 #if NET6_0_OR_GREATER
         [ObservableProperty]
@@ -245,7 +245,7 @@ namespace PrintCostCalculator3d.Utilities
         #region Collections
 
         [ObservableProperty]
-        protected ObservableCollection<Calculation3d> calculations = new();
+        protected ObservableCollection<Calculation3d> calculations = [];
         partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
         {
 #if FirebaseAuth
@@ -256,7 +256,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Customer3d> customers = new();
+        protected ObservableCollection<Customer3d> customers = [];
         partial void OnCustomersChanged(ObservableCollection<Customer3d> value)
         {
 #if FirebaseAuth
@@ -266,7 +266,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Manufacturer> manufacturers = new();
+        protected ObservableCollection<Manufacturer> manufacturers = [];
         partial void OnManufacturersChanged(ObservableCollection<Manufacturer> value)
         {
 #if FirebaseAuth
@@ -276,7 +276,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Printer3d> printers = new();
+        protected ObservableCollection<Printer3d> printers = [];
         partial void OnPrintersChanged(ObservableCollection<Printer3d> value)
         {
 #if FirebaseAuth
@@ -286,7 +286,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Material3d> materials = new();
+        protected ObservableCollection<Material3d> materials = [];
         partial void OnMaterialsChanged(ObservableCollection<Material3d> value)
         {
 #if FirebaseAuth
@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Material3dType> materialTypes = new();
+        protected ObservableCollection<Material3dType> materialTypes = [];
         partial void OnMaterialTypesChanged(ObservableCollection<Material3dType> value)
         {
 #if FirebaseAuth
@@ -306,7 +306,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Workstep> worksteps = new();
+        protected ObservableCollection<Workstep> worksteps = [];
         partial void OnWorkstepsChanged(ObservableCollection<Workstep> value)
         {
 #if FirebaseAuth
@@ -316,7 +316,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<WorkstepCategory> workstepCategories = new();
+        protected ObservableCollection<WorkstepCategory> workstepCategories = [];
         partial void OnWorkstepCategoriesChanged(ObservableCollection<WorkstepCategory> value)
         {
 #if FirebaseAuth
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<HourlyMachineRate> hourlyMachineRates = new();
+        protected ObservableCollection<HourlyMachineRate> hourlyMachineRates = [];
         partial void OnHourlyMachineRatesChanged(ObservableCollection<HourlyMachineRate> value)
         {
 #if FirebaseAuth
@@ -336,7 +336,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<File3d> files = new();
+        protected ObservableCollection<File3d> files = [];
         partial void OnFilesChanged(ObservableCollection<File3d> value)
         {
 #if FirebaseAuth
@@ -346,7 +346,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Calculation3dProfile> calculationProfiles = new();
+        protected ObservableCollection<Calculation3dProfile> calculationProfiles = [];
         partial void OnCalculationProfilesChanged(ObservableCollection<Calculation3dProfile> value)
         {
 #if FirebaseAuth
@@ -356,7 +356,7 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Item3d> items = new();
+        protected ObservableCollection<Item3d> items = [];
         partial void OnItemsChanged(ObservableCollection<Item3d> value)
         {
 #if FirebaseAuth
@@ -366,28 +366,28 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<File3d> calculationFiles = new();
+        protected ObservableCollection<File3d> calculationFiles = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Maintenance3d> maintenances = new();
+        protected ObservableCollection<Maintenance3d> maintenances = [];
 
         [ObservableProperty]
-        protected ObservableCollection<CustomAddition> customAdditions = new();
+        protected ObservableCollection<CustomAddition> customAdditions = [];
         #endregion
 
         #region Defaults
 
         [ObservableProperty]
-        protected ObservableCollection<Material3d> defaultMaterials = new();
+        protected ObservableCollection<Material3d> defaultMaterials = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Material3dType> defaultMaterialTypes = new();
+        protected ObservableCollection<Material3dType> defaultMaterialTypes = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Printer3d> defaultPrinters = new();
+        protected ObservableCollection<Printer3d> defaultPrinters = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Manufacturer> defaultManufacturers = new();
+        protected ObservableCollection<Manufacturer> defaultManufacturers = [];
         #endregion
 
         #region Ctor
@@ -401,7 +401,7 @@ namespace PrintCostCalculator3d.Utilities
             //FirebaseHandler.Instance = new();
 
             if (FirebaseHandler.Instance?.Config == null)
-                FirebaseHandler.Instance.UseDefaultConfig();
+                FirebaseHandler.Instance?.UseDefaultConfig();
 
             FirebaseHandler.Instance.CurrentUserChanged += Instance_CurrentUserChanged;
             FirebaseHandler.Instance.UserDataChanged += Instance_UserDataChanged;

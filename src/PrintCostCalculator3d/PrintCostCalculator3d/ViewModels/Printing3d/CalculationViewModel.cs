@@ -1,24 +1,17 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Messaging;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -28,7 +21,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
-    public class CalculationViewModel : ViewModelBase
+    public partial class CalculationViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -36,112 +29,45 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Properties
 
-        ObservableCollection<Calculation3d> _calculations = new();
-        public ObservableCollection<Calculation3d> Calculations
-        {
-            get => _calculations;
-            set
-            {
-                if (_calculations == value) return;
-                _calculations = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? calculationViews;
 
-        public ICollectionView CalculationViews
-        {
-            get => _calculationViews;
-            set
-            {
-                if (_calculationViews != value)
-                {
-                    _calculationViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _calculationViews;
+        [ObservableProperty]
+        Calculation3d? selectedCalculation;
 
-        Calculation3d _selectedCalculation;
-        public Calculation3d SelectedCalculation
-        {
-            get => _selectedCalculation;
-            set
-            {
-                if (_selectedCalculation != value)
-                {
-                    _selectedCalculation = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        IList selectedCalculations = new ArrayList();
 
-        IList _selectedCalculations = new ArrayList();
-        public IList SelectedCalculations
-        {
-            get => _selectedCalculations;
-            set
-            {
-                if (Equals(value, _selectedCalculations))
-                {
-                    return;
-                }
-                _selectedCalculations = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
         {
-            get => _listViewItemTemplate;
-            set
+            if (!IsLoading)
             {
-                if (_listViewItemTemplate == value) return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
 
-        bool _writeToTemplate;
-        public bool WriteToTemplate
+        [ObservableProperty]
+        bool writeToTemplate;
+        partial void OnWriteToTemplateChanged(bool value)
         {
-            get => _writeToTemplate;
-            set
+            if (!IsLoading)
             {
-                if (value == _writeToTemplate)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
-                }
-                _writeToTemplate = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
             }
         }
-
         #endregion
 
         #region Search
-        string _searchText = string.Empty;
-        public string SearchText
-        {
-            get => _searchText;
-            set
-            {
-                if (_searchText == value) return;
-                _searchText = value;
-                UpdateSearchFilter();
-                OnPropertyChanged();
-            }
-        }
+
+        [ObservableProperty]
+        string searchText = string.Empty;
+        partial void OnSearchTextChanged(string value) => UpdateSearchFilter();
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -157,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -220,7 +146,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
+        new public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
         async Task LoadCalculationsAction()
         {
             try
@@ -676,14 +602,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
                 view.Filter = o =>
                 {
-                    Calculation3d current = o as Calculation3d;
-                    List<bool> matches = new();
+                    Calculation3d? current = o as Calculation3d;
+                    List<bool> matches = [];
                     if (!string.IsNullOrEmpty(SearchText))
                     {
-                        string[] patterns = _searchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
+                        string[] patterns = SearchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
                         if (patterns.Length == 1 || patterns.Length == 0)
                         {
-                            string cleanedSearchText = patterns.FirstOrDefault() ?? _searchText;
+                            string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;
                             matches.Add(current.Id.ToString().ToLower().Contains(cleanedSearchText.ToLower())
                                 || current.Name.ToLower().Contains(cleanedSearchText.ToLower())
                                 || current.Printers.Any(item => item.Name.ToLower().Contains(cleanedSearchText.ToLower()))

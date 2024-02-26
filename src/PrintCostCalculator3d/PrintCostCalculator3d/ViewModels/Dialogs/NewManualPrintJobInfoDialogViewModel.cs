@@ -1,13 +1,7 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using SharpDX.Direct3D9;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -16,126 +10,45 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewManualPrintJobInfoDialogViewModel : ViewModelBase
+    public partial class NewManualPrintJobInfoDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
+
+        [ObservableProperty]
+        bool isEdit;
+
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
+
+        [ObservableProperty]
+        string name = string.Empty;
+
+        [ObservableProperty]
+        double volume = 0;
+
+        [ObservableProperty]
+        double weight = 0;
+
+        [ObservableProperty]
+        Unit unit = Unit.Gram;
+
+        [ObservableProperty]
+        int quantity = 1;
+
+        [ObservableProperty]
+        double duration = 0;
+
+        [ObservableProperty]
+        bool useVolumeForCalculation = true;
+        partial void OnUseVolumeForCalculationChanged(bool value)
         {
-            get => _isEdit;
-            set
+            if (!IsLoading)
             {
-                if (value == _isEdit)
-                    return;
-
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _volume = 0;
-        public double Volume
-        {
-            get => _volume;
-            set
-            {
-                if (_volume == value) return;
-                _volume = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _weight = 0;
-        public double Weight
-        {
-            get => _weight;
-            set
-            {
-                if (_weight == value) return;
-                _weight = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Unit _unit = Unit.Gram;
-        public Unit Unit
-        {
-            get => _unit;
-            set
-            {
-                if (_unit == value) return;
-                _unit = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _quantity = 1;
-        public int Quantity
-        {
-            get => _quantity;
-            set
-            {
-                if (_quantity == value) return;
-                _quantity = value;
-                OnPropertyChanged();
-            }
-        }
-
-        double _duration = 0;
-        public double Duration
-        {
-            get => _duration;
-            set
-            {
-                if (_duration == value) return;
-                _duration = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _useVolumeForCalculation = true;
-        public bool UseVolumeForCalculation
-        {
-            get => _useVolumeForCalculation;
-            set
-            {
-                if (value == _useVolumeForCalculation)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
-                }
-                _useVolumeForCalculation = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
             }
         }
         #endregion
@@ -143,22 +56,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region EnumCollections
 
         #region Units
-        ObservableCollection<Unit> _units = new(
+        [ObservableProperty]
+        ObservableCollection<Unit> units = new(
             Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
             );
-        public ObservableCollection<Unit> Units
-        {
-            get => _units;
-            set
-            {
-                if (_units == value)
-                {
-                    return;
-                }
-                _units = value;
-                OnPropertyChanged();
-            }
-        }
 
         #endregion
 
@@ -169,7 +70,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewManualPrintJobInfoDialogViewModel> saveCommand,
             Action<NewManualPrintJobInfoDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            File3d file = null
+            File3d? file = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
@@ -198,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

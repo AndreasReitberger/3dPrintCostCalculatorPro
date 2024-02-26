@@ -1,20 +1,14 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
-using AndreasReitberger.Models;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class OctoPrintPrinterProfileSelectionDialogViewModel : ViewModelBase
+    public partial class OctoPrintPrinterProfileSelectionDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -22,87 +16,27 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        OctoPrintClient OctoPrintServer;
+        [ObservableProperty]
+        OctoPrintClient? octoPrintServer;
 
-        bool _isReady = false;
-        public bool IsReady
-        {
-            get => _isReady;
-            set
-            {
-                if (_isReady == value) return;
-                _isReady = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isReady = false;
 
-        bool _isOnline = false;
-        public bool IsOnline
-        {
-            get => _isOnline;
-            set
-            {
-                if (_isOnline == value) return;
-                _isOnline = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isOnline = false;
 
-        OctoPrintPrinter _selectedPrinter;
-        public OctoPrintPrinter SelectedPrinter
-        {
-            get => _selectedPrinter;
-            set
-            {
-                if (_selectedPrinter != value)
-                {
-                    _selectedPrinter = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        OctoPrintPrinter? selectedPrinter;
 
-        ObservableCollection<OctoPrintPrinter> _printers = new();
-        public ObservableCollection<OctoPrintPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<OctoPrintPrinter> printers = [];
 
-        string _printer;
-        public string Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer != value)
-                {
-                    _printer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string _printer = string.Empty;
 
-        string _errorMessage;
-        public string ErrorMessage
-        {
-            get => _errorMessage;
-            set
-            {
-                if (_errorMessage == value) return;
+        [ObservableProperty]
+        string errorMessage = string.Empty;
 
-                _errorMessage = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
@@ -127,7 +61,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

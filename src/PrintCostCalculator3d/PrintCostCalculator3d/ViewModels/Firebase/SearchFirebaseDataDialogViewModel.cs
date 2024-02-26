@@ -1,7 +1,6 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
@@ -12,7 +11,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Firebase
 {
-    public class SearchFirebaseDataDialogViewModel : ViewModelBase
+    public partial class SearchFirebaseDataDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -20,207 +19,49 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string name = string.Empty;
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string debitorNumber = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string shopUri = string.Empty;
 
-        string _debitorNumber = string.Empty;
-        public string DebitorNumber
-        {
-            get => _debitorNumber;
-            set
-            {
-                if (_debitorNumber == value) return;
-                _debitorNumber = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool isActive = true;
 
-            }
-        }
-
-        string _shopUri = string.Empty;
-        public string ShopUri
-        {
-            get => _shopUri;
-            set
-            {
-                if (_shopUri == value) return;
-                _shopUri = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _isActive = true;
-        public bool IsActive
-        {
-            get => _isActive;
-            set
-            {
-                if (_isActive == value) return;
-                _isActive = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Printers
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value)
-                {
-                    return;
-                }
 
-                _printers = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ICollectionView? printerViews;
 
-            }
+        [ObservableProperty]
+        PrinterViewInfo? selectedPrinterView;
 
-        }
+        [ObservableProperty]
+        IList selectedPrintersView = new ArrayList();
 
-        public ICollectionView PrinterViews
-        {
-            get => _PrinterViews;
-            set
-            {
-                if (_PrinterViews != value)
-                {
-                    _PrinterViews = value;
-                    OnPropertyChanged(nameof(PrinterViews));
-                }
-            }
-        }
-        ICollectionView _PrinterViews;
-
-        PrinterViewInfo _selectedPrinterView;
-        public PrinterViewInfo SelectedPrinterView
-        {
-            get => _selectedPrinterView;
-            set
-            {
-                if (_selectedPrinterView != value)
-                {
-                    _selectedPrinterView = value;
-                    OnPropertyChanged(nameof(SelectedPrinterView));
-                }
-            }
-        }
-
-        IList _selectedPrintersView = new ArrayList();
-        public IList SelectedPrintersView
-        {
-            get => _selectedPrintersView;
-            set
-            {
-                if (Equals(value, _selectedPrintersView))
-                    return;
-
-                _selectedPrintersView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Materials
 
-        ObservableCollection<Material3d> _material = new();
-        public ObservableCollection<Material3d> Materials
-        {
-            get => _material;
-            set
-            {
-                if (_material == value)
-                {
-                    return;
-                }
+        [ObservableProperty]
+        ICollectionView? materialViews;
 
-                _material = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        MaterialViewInfo? selectedMaterialView;
 
-        public ICollectionView MaterialViews
-        {
-            get => _MaterialViews;
-            set
-            {
-                if (_MaterialViews != value)
-                {
-                    _MaterialViews = value;
-                    OnPropertyChanged(nameof(MaterialViews));
-                }
-            }
-        }
-        ICollectionView _MaterialViews;
-
-        MaterialViewInfo _selectedMaterialView;
-        public MaterialViewInfo SelectedMaterialView
-        {
-            get => _selectedMaterialView;
-            set
-            {
-                if (_selectedMaterialView != value)
-                {
-                    _selectedMaterialView = value;
-                    OnPropertyChanged(nameof(SelectedMaterialView));
-                }
-            }
-        }
-
-        IList _selectedMaterialsView = new ArrayList();
-        public IList SelectedMaterialsView
-        {
-            get => _selectedMaterialsView;
-            set
-            {
-                if (_selectedMaterialsView != value)
-                {
-                    _selectedMaterialsView = value;
-                    OnPropertyChanged(nameof(SelectedMaterialsView));
-                }
-            }
-        }
-
+        [ObservableProperty]
+        IList selectedMaterialsView = new ArrayList();
         #endregion
 
         #region Constructor
@@ -236,12 +77,12 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
             // Auth key goes here
             Firebase = new FirebaseHandler("");
-            _ = Task.Run(async () => await LoadDataFromFirebase());
+            _ = Task.Run(LoadDataFromFirebase);
         }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -295,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region Methods
-        async Task LoadDataFromFirebase()
+        new async Task LoadDataFromFirebase()
         {
             try
             {

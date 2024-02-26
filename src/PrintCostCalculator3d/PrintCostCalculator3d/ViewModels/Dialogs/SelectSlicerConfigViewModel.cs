@@ -1,8 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Dispatch;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,15 +11,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
     public partial class SelectSlicerConfigViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
+        readonly IDialogCoordinator? _dialogCoordinator;
         #endregion
 
         #region Properties
         [ObservableProperty]
-        ObservableCollection<Printer3dSlicerConfig> configs = new();
+        ObservableCollection<Printer3dSlicerConfig> configs = [];
 
         [ObservableProperty]
-        Printer3dSlicerConfig selectedConfig;
+        Printer3dSlicerConfig? selectedConfig;
 
         [ObservableProperty]
         IList selectedConfigs = new ArrayList();
@@ -62,7 +59,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

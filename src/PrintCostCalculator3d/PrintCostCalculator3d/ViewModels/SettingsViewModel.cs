@@ -1,11 +1,8 @@
 ﻿using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
-using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -15,69 +12,36 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class SettingsViewModel : ViewModelBase
+    public partial class SettingsViewModel : ViewModelBase
     {
         #region Properties
-        public ICollectionView SettingsViews { get; set; }
 
-        string _search;
-        public string Search
+        [ObservableProperty]
+        ICollectionView? settingsViews;
+
+        [ObservableProperty]
+        string search = string.Empty;
+        partial void OnSearchChanged(string value)
         {
-            get => _search;
-            set
-            {
-                if (value == _search)
-                    return;
-
-                _search = value;
-                SettingsViews.Refresh();
-                // Show note when there was nothing found
-                SearchNothingFound = !SettingsViews.Cast<SettingsViewInfo>().Any();
-                OnPropertyChanged();
-            }
+            SettingsViews?.Refresh();
+            // Show note when there was nothing found
+            SearchNothingFound = !SettingsViews?.Cast<SettingsViewInfo>().Any() ?? true;
         }
 
-        bool _searchNothingFound;
-        public bool SearchNothingFound
+        [ObservableProperty]
+        bool searchNothingFound;
+
+        [ObservableProperty]
+        UserControl? settingsContent;
+
+        [ObservableProperty]
+        SettingsViewInfo? selectedSettingsView;
+        partial void OnSelectedSettingsViewChanged(SettingsViewInfo? value)
         {
-            get => _searchNothingFound;
-            set
-            {
-                if (value == _searchNothingFound)
-                    return;
-                _searchNothingFound = value;
-                OnPropertyChanged();
-            }
+            if (value is not null)
+                ChangeSettingsContent(value);
         }
 
-        UserControl _settingsContent;
-        public UserControl SettingsContent
-        {
-            get => _settingsContent;
-            set
-            {
-                if (Equals(value, _settingsContent))
-                    return;
-                _settingsContent = value;
-                OnPropertyChanged();
-            }
-        }
-
-        SettingsViewInfo _selectedSettingsView;
-        public SettingsViewInfo SelectedSettingsView
-        {
-            get => _selectedSettingsView;
-            set
-            {
-                if (value == _selectedSettingsView)
-                    return;
-
-                if (value != null)
-                    ChangeSettingsContent(value);
-                _selectedSettingsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Views
@@ -91,8 +55,6 @@ namespace PrintCostCalculator3d.ViewModels
         SettingsCalculationView _settingsCalculationsView;
         SettingsPrintersView _settingsPrintersView;
         SettingsCustomersView _settingsCustomersView;
-        //SettingsHotKeysView _settingsHotKeysView;
-        //SettingsAutostartView _settingsAutostartView;
         SettingsRepetierServerView _settingsRepetier;
         SettingsOctoPrintView _settingsOctoPrint;
         SettingsSlicerView _settingsSlicer;
@@ -159,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -365,7 +327,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #region Methods
+        #region LifeCycle
         public void OnViewVisible()
         {
 

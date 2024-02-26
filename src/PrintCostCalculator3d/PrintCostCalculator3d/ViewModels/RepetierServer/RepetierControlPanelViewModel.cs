@@ -5,16 +5,13 @@ using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -27,7 +24,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class RepetierControlPanelViewModel : ViewModelBase
+    public partial class RepetierControlPanelViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -37,1307 +34,428 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region ModulState
-
-        bool _isFirstStart = true;
-        public bool IsFirstStart
+        [ObservableProperty]
+        bool isFirstStart = true;
+        partial void OnIsFirstStartChanged(bool value)
         {
-            get => _isFirstStart;
-            set
+            if (!IsLoading)
             {
-                if (_isFirstStart == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
-                }
-                _isFirstStart = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_FirstStart, value);
             }
         }
+        [ObservableProperty]
+        bool printerIsOnline = true;
 
-        bool _printerIsOnline = true;
-        public bool PrinterIsOnline
+        [ObservableProperty]
+        bool showNote = true;
+        partial void OnShowNoteChanged(bool value)
         {
-            get => _printerIsOnline;
-            set
+            if (!IsLoading)
             {
-                if (_printerIsOnline == value)
-                    return;
-                _printerIsOnline = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
             }
         }
+        [ObservableProperty]
+        double progress = 0;
 
-        bool _ShowNote = true;
-        public bool ShowNote
-        {
-            get => _ShowNote;
-            set
-            {
-                if (_ShowNote == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowNote, value);
-                }
-                _ShowNote = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        double remainingPrintTime = 0;
 
-        double _progress = 0;
-        public double Progress
-        {
-            get => _progress;
-            set
-            {
-                if (_progress != value)
-                {
-                    _progress = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        EventSession? sessionId;
 
-        double _remainingPrintTime = 0;
-        public double RemainingPrintTime
-        {
-            get => _remainingPrintTime;
-            set
-            {
-                if (_remainingPrintTime != value)
-                {
-                    _remainingPrintTime = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        EventSession _sessionId;
-        public EventSession SessionId
-        {
-            get => _sessionId;
-            set
-            {
-                if (_sessionId == value) return;
-                _sessionId = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Panel_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Panel_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Panel_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Panel_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
 
         #region Server
-        RepetierClient _server; // = RepetierServerPro.Instance;
-        public RepetierClient Server
-        {
-            get => _server;
-            set
-            {
-                if (_server == value) return;
-                _server = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierClient? server;
 
-        bool _isOnline = true;
-        public bool IsOnline
-        {
-            get => _isOnline;
-        }
+        [ObservableProperty]
+        bool isOnline = true;
+
         #endregion
 
         #region PrintServerSettings
-        RepetierPrinterState _printersState;
-        public RepetierPrinterState PrintersState
-        {
-            get => _printersState;
-            set
-            {
-                if (_printersState == value) return;
-                _printersState = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        RepetierPrinterState? printersState;
 
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterConfig? serverSettings;
 
-        RepetierPrinterConfig _serverSettings;
-        public RepetierPrinterConfig ServerSettings
-        {
-            get => _serverSettings;
-            set
-            {
-                if (_serverSettings == value) return;
-                _serverSettings = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool hasWebCams = false;
 
-        bool _hasWebCams = false;
-        public bool HasWebCams
-        {
-            get => _hasWebCams;
-            set
-            {
-                if (_hasWebCams == value) return;
-                _hasWebCams = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<RepetierPrinterConfigWebcam> webCams = [];
 
-        ObservableCollection<RepetierPrinterConfigWebcam> _WebCams = new();
-        public ObservableCollection<RepetierPrinterConfigWebcam> WebCams
-        {
-            get => _WebCams;
-            set
-            {
-                if (_WebCams == value)
-                    return;
-                _WebCams = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterConfigWebcam? selectedWebCam;
 
-        RepetierPrinterConfigWebcam _selectedWebCam;
-        public RepetierPrinterConfigWebcam SelectedWebCam
-        {
-            get => _selectedWebCam;
-            set
-            {
-                if (_selectedWebCam == value)
-                    return;
-                _selectedWebCam = value;
-                OnPropertyChanged();
-            }
-        }
-
-        byte[] _thumb;
-        public byte[] Thumbnail
-        {
-            get => _thumb;
-            set
-            {
-                if (_thumb == value)
-                    return;
-                _thumb = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        byte[] thumb = [];
 
         #region PrinterSetup
-        int _currentExtruder = 0;
-        public int CurrentExtruder
-        {
-            get => _currentExtruder;
-            set
-            {
-                if (_currentExtruder == value) return;
-                _currentExtruder = value;
 
-                SetSelectedExtruder(value);
-                OnPropertyChanged();
+        [ObservableProperty]
+        int currentExtruder = 0;
+        partial void OnCurrentExtruderChanged(int value) => SetSelectedExtruder(value);
 
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterHeaterComponent? selectedExtruder;
 
-        RepetierPrinterHeaterComponent _selectedExtruder;
-        public RepetierPrinterHeaterComponent SelectedExtruder
-        {
-            get => _selectedExtruder;
-            set
-            {
-                if (_selectedExtruder == value) return;
-                _selectedExtruder = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<RepetierPrinterHeaterComponent> extruders = [];
 
-        ObservableCollection<RepetierPrinterHeaterComponent> _extruders = new();
-        public ObservableCollection<RepetierPrinterHeaterComponent> Extruders
-        {
-            get => _extruders;
-            set
-            {
-                if (_extruders == value) return;
-                _extruders = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int currentHeatedBed = 0;
+        partial void OnCurrentHeatedBedChanged(int value) => SetSelectedHeatedBed(value);
 
-        int _currentHeatedBed = 0;
-        public int CurrentHeatedBed
-        {
-            get => _currentHeatedBed;
-            set
-            {
-                if (_currentHeatedBed == value) return;
-                _currentHeatedBed = value;
-                SetSelectedHeatedBed(value);
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterHeaterComponent? selectedHeatedBed;
 
-        RepetierPrinterHeaterComponent _selectedHeatedbed;
-        public RepetierPrinterHeaterComponent SelectedHeatedBed
-        {
-            get => _selectedHeatedbed;
-            set
-            {
-                if (_selectedHeatedbed == value) return;
-                _selectedHeatedbed = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<RepetierPrinterHeaterComponent> heatedBeds = [];
 
-        ObservableCollection<RepetierPrinterHeaterComponent> _heatbeds = new();
-        public ObservableCollection<RepetierPrinterHeaterComponent> HeatedBeds
-        {
-            get => _heatbeds;
-            set
-            {
-                if (_heatbeds == value) return;
-                _heatbeds = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        int currentHeatedChamber = 0;
+        partial void OnCurrentHeatedChamberChanged(int value) => SetSelectedHeatedChamber(value);
 
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterHeaterComponent? selectedHeatedChamber;
 
-        int _currentHeatedChamber = 0;
-        public int CurrentHeatedChamber
-        {
-            get => _currentHeatedChamber;
-            set
-            {
-                if (_currentHeatedChamber == value) return;
-                _currentHeatedChamber = value;
-                SetSelectedHeatedChamber(value);
-                OnPropertyChanged();
+        [ObservableProperty]
+        ObservableCollection<RepetierPrinterHeaterComponent> heatedChambers = [];
 
-            }
-        }
+        [ObservableProperty]
+        int currentFan = 0;
+        partial void OnCurrentFanChanged(int value) => SetSelectedFan(value);
 
-        RepetierPrinterHeaterComponent _selectedHeatedChamber;
-        public RepetierPrinterHeaterComponent SelectedHeatedChamber
-        {
-            get => _selectedHeatedChamber;
-            set
-            {
-                if (_selectedHeatedChamber == value) return;
-                _selectedHeatedChamber = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterFan? selectedFan;
 
-        ObservableCollection<RepetierPrinterHeaterComponent> _heatchambers = new();
-        public ObservableCollection<RepetierPrinterHeaterComponent> HeatedChambers
-        {
-            get => _heatchambers;
-            set
-            {
-                if (_heatchambers == value) return;
-                _heatchambers = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        ObservableCollection<RepetierPrinterFan> fans = [];
 
-            }
-        }
-
-        int _currentFan = 0;
-        public int CurrentFan
-        {
-            get => _currentFan;
-            set
-            {
-                if (_currentFan == value) return;
-                _currentFan = value;
-                SetSelectedFan(value);
-                OnPropertyChanged();
-
-            }
-        }
-
-        RepetierPrinterFan _selectedFan;
-        public RepetierPrinterFan SelectedFan
-        {
-            get => _selectedFan;
-            set
-            {
-                if (_selectedFan == value) return;
-                _selectedFan = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ObservableCollection<RepetierPrinterFan> _fans = new();
-        public ObservableCollection<RepetierPrinterFan> Fans
-        {
-            get => _fans;
-            set
-            {
-                if (_fans == value) return;
-                _fans = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Directions
-        bool _hasXHome = false;
-        public bool HasXHome
-        {
-            get => _hasXHome;
-            set
-            {
-                if (_hasXHome != value)
-                {
-                    _hasXHome = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
 
-        bool _hasYHome = false;
-        public bool HasYHome
-        {
-            get => _hasYHome;
-            set
-            {
-                if (_hasYHome != value)
-                {
-                    _hasYHome = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool hasXHome = false;
 
+        [ObservableProperty]
+        bool hasYHome = false;
 
-        bool _hasZHome = false;
-        public bool HasZHome
-        {
-            get => _hasZHome;
-            set
-            {
-                if (_hasZHome != value)
-                {
-                    _hasZHome = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool hasZHome = false;
 
-        long _x = 0;
-        public long X
-        {
-            get => _x;
-            set
-            {
-                if (_x != value)
-                {
-                    _x = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long x = 0;
 
-        long _y = 0;
-        public long Y
-        {
-            get => _y;
-            set
-            {
-                if (_y != value)
-                {
-                    _y = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long y = 0;
 
-        long _z = 0;
-        public long Z
-        {
-            get => _z;
-            set
-            {
-                if (_z != value)
-                {
-                    _z = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long z = 0;
+
         #endregion
 
         #region States
-        bool _powerOn = false;
-        public bool PowerOn
-        {
-            get => _powerOn;
-            set
-            {
-                if (_powerOn != value)
-                {
-                    _powerOn = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool powerOn = false;
 
-        bool _rec = false;
-        public bool Rec
-        {
-            get => _rec;
-            set
-            {
-                if (_rec != value)
-                {
-                    _rec = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool rec = false;
 
-        bool _volumetric = false;
-        public bool Volumetric
-        {
-            get => _volumetric;
-            set
-            {
-                if (_volumetric != value)
-                {
-                    _volumetric = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool volumetric = false;
 
-        bool _sdCardMounted = false;
-        public bool SdCardMounted
-        {
-            get => _sdCardMounted;
-            set
-            {
-                if (_sdCardMounted != value)
-                {
-                    _sdCardMounted = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        bool sdCardMounted = false;
 
         #endregion
 
         #region CurrentStateObjects
-        bool _isPrinting = false;
-        public bool IsPrinting
-        {
-            get => _isPrinting;
-            set
-            {
-                if (_isPrinting == value) return;
-                _isPrinting = value;
-                OnPropertyChanged();
 
-            }
-        }
+        [ObservableProperty]
+        bool isPrinting = false;
 
-        bool _isPaused = false;
-        public bool IsPaused
-        {
-            get => _isPaused;
-            set
-            {
-                if (_isPaused == value) return;
+        [ObservableProperty]
+        bool isPaused = false;
 
-                _isPaused = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        RepetierCurrentPrintInfo currentJobInfo = new() { Active = false, Jobid = 0 };
 
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterState? currentPrinterState;
 
-        RepetierCurrentPrintInfo _currentJobInfo = new() { Active = false, Jobid = 0 };
-        public RepetierCurrentPrintInfo CurrentJobInfo
-        {
-            get => _currentJobInfo;
-            set
-            {
-                if (_currentJobInfo == value)
-                {
-                    return;
-                }
-                _currentJobInfo = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        int fanSpeed = 0;
 
-            }
-        }
-
-        RepetierPrinterState _currentPrinterState;
-        public RepetierPrinterState CurrentPrinterState
-        {
-            get => _currentPrinterState;
-            set
-            {
-                if (_currentPrinterState == value) return;
-
-                _currentPrinterState = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        int _FanSpeed = 0;
-        public int FanSpeed
-        {
-            get => _FanSpeed;
-            set
-            {
-                if (_FanSpeed == value) return;
-
-                _FanSpeed = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Printer Control
-        int _SelectedStepSize = 1;
-        public int SelectedStepSize
-        {
-            get => _SelectedStepSize;
-            set
-            {
-                if (_SelectedStepSize == value) return;
-                _SelectedStepSize = value;
-                OnPropertyChanged();
 
-            }
-        }
+        [ObservableProperty]
+        int selectedStepSize = 1;
 
-        ObservableCollection<string> _steps = new()
-        {
+        [ObservableProperty]
+        ObservableCollection<string> steps =
+        [
             "0.1",
             "1",
             "10",
             "100",
-        };
-        public ObservableCollection<string> Steps
-        {
-            get => _steps;
-            set
-            {
-                if (_steps == value) return;
-                _steps = value;
-                OnPropertyChanged();
+        ];
 
-            }
+        [ObservableProperty]
+        double distanceMovement = 10;
+
+        [ObservableProperty]
+        bool hasDoubleExtruder = false;
+
+        [ObservableProperty]
+        bool hasHeatedChamber = false;
+
+        [ObservableProperty]
+        bool hasHeatedBed = false;
+
+        [ObservableProperty]
+        long setExtruderTemp = 0;
+
+        [ObservableProperty]
+        long setExtruderTemp2 = 0;
+
+        [ObservableProperty]
+        long heatbedTemp = 0;
+
+        [ObservableProperty]
+        long setHeatbedTemp = 0;
+
+        [ObservableProperty]
+        long heatedChamberTemp = 0;
+
+        [ObservableProperty]
+        long setHeatedChamberTemp = 0;
+
+        [ObservableProperty]
+        bool isFanRunning = false;
+
+        [ObservableProperty]
+        int setFanSpeed = 0;
+        partial void OnSetFanSpeedChanged(int value)
+        {
+            if (SetFanCommand.CanExecute(null))
+                SetFanCommand.Execute(null);
         }
 
-        double _distanceMovement = 10;
-        public double DistanceMovement
-        {
-            get => _distanceMovement;
-            set
-            {
-                if (_distanceMovement != value)
-                {
-                    _distanceMovement = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long speedMultiplier = 100;
 
-        bool _hasDoubleExtruder = false;
-        public bool HasDoubleExtruder
-        {
-            get => _hasDoubleExtruder;
-            set
-            {
-                if (_hasDoubleExtruder == value) return;
+        [ObservableProperty]
+        int setSpeedMultiplier = 100;
 
-                _hasDoubleExtruder = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        long flowMultiplier = 100;
 
-            }
-        }
+        [ObservableProperty]
+        int setFlowMultiplier = 100;
 
-        bool _hasHeatedChamber = false;
-        public bool HasHeatedChamber
-        {
-            get => _hasHeatedChamber;
-            set
-            {
-                if (_hasHeatedChamber == value) return;
-
-                _hasHeatedChamber = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _hasHeatedBed = false;
-        public bool HasHeatedBed
-        {
-            get => _hasHeatedBed;
-            set
-            {
-                if (_hasHeatedBed == value) return;
-                _hasHeatedBed = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _setExtruderTemp = 0;
-        public long SetExtruderTemp
-        {
-            get => _setExtruderTemp;
-            set
-            {
-                if (_setExtruderTemp == value) return;
-                _setExtruderTemp = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _setExtruderTemp2 = 0;
-        public long SetExtruderTemp2
-        {
-            get => _setExtruderTemp2;
-            set
-            {
-                if (_setExtruderTemp2 == value) return;
-                _setExtruderTemp2 = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _HeatbedTemp = 0;
-        public long HeatbedTemp
-        {
-            get => _HeatbedTemp;
-            set
-            {
-                if (_HeatbedTemp == value) return;
-                _HeatbedTemp = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _setHeatbedTemp = 0;
-        public long SetHeatbedTemp
-        {
-            get => _setHeatbedTemp;
-            set
-            {
-                if (_setHeatbedTemp == value) return;
-                _setHeatbedTemp = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _HeatedChamberTemp = 0;
-        public long HeatedChamberTemp
-        {
-            get => _HeatedChamberTemp;
-            set
-            {
-                if (_HeatedChamberTemp == value) return;
-                _HeatedChamberTemp = value;
-                OnPropertyChanged();
-
-            }
-        }
-        long _setHeatedChamberTemp = 0;
-        public long SetHeatedChamberTemp
-        {
-            get => _setHeatedChamberTemp;
-            set
-            {
-                if (_setHeatedChamberTemp == value) return;
-                _setHeatedChamberTemp = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _isFanRunning = false;
-        public bool IsFanRunning
-        {
-            get => _isFanRunning;
-            set
-            {
-                if (_isFanRunning == value) return;
-                _isFanRunning = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        int _setFanSpeed = 0;
-        public int SetFanSpeed
-        {
-            get => _setFanSpeed;
-            set
-            {
-                if (_setFanSpeed == value) return;
-
-                _setFanSpeed = value;
-                if (SetFanCommand.CanExecute(null))
-                    SetFanCommand.Execute(null);
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _speedMultiplier = 100;
-        public long SpeedMultiplier
-        {
-            get => _speedMultiplier;
-            set
-            {
-                if (_speedMultiplier != value)
-                {
-                    _speedMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        int _setSpeedMultiplier = 100;
-        public int SetSpeedMultiplier
-        {
-            get => _setSpeedMultiplier;
-            set
-            {
-                if (_setSpeedMultiplier == value) return;
-                _setSpeedMultiplier = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        long _flowMultiplier = 100;
-        public long FlowMultiplier
-        {
-            get => _flowMultiplier;
-            set
-            {
-                if (_flowMultiplier == value) return;
-                _flowMultiplier = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        int _setFlowMultiplier = 100;
-        public int SetFlowMultiplier
-        {
-            get => _setFlowMultiplier;
-            set
-            {
-                if (_setFlowMultiplier != value)
-                {
-                    _setFlowMultiplier = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
         #endregion
 
         #region Files
-        bool _isLoadingFiles = false;
-        public bool IsLoadingFiles
-        {
-            get => _isLoadingFiles;
-            set
-            {
-                if (_isLoadingFiles == value)
-                    return;
-                _isLoadingFiles = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<RepetierModel> _files = new();
-        public ObservableCollection<RepetierModel> Files
-        {
-            get => _files;
-            set
-            {
-                if (_files == value) return;
-                _files = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isLoadingFiles = false;
 
-        ObservableCollection<string> _modelGroups = new();
-        public ObservableCollection<string> ModelGroups
-        {
-            get => _modelGroups;
-            set
-            {
-                if (_modelGroups == value)
-                    return;
-                _modelGroups = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<RepetierModel> files = [];
+
+        [ObservableProperty]
+        ObservableCollection<string> modelGroups = [];
+
         #endregion
 
         #region Folders
-        bool _currentPathIsEmpty = false;
-        public bool CurrentPathIsEmpty
-        {
-            get => _currentPathIsEmpty;
-            set
-            {
-                if (value == _currentPathIsEmpty) return;
-                _currentPathIsEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool currentPathIsEmpty = false;
 
-        string _currentPath = string.Empty;
-        public string CurrentPath
-        {
-            get => _currentPath;
-            set
-            {
-                if (value == _currentPath) return;
-                _currentPath = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string currentPath = string.Empty;
+
         #endregion
 
         #region Messages
-        RepetierMessage _selectedMessage;
-        public RepetierMessage SelectedMessage
-        {
-            get => _selectedMessage;
-            set
-            {
-                if (_selectedMessage == value)
-                    return;
-                _selectedMessage = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        RepetierMessage? selectedMessage;
 
-        ObservableCollection<RepetierMessage> _messages = new();
-        public ObservableCollection<RepetierMessage> RepetierMessages
-        {
-            get => _messages;
-            set
-            {
-                if (_messages == value) return;
-                _messages = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasMessages))]
+        ObservableCollection<RepetierMessage> repetierMessages = [];
 
-        public bool HasMessages
-        {
-            get => RepetierMessages.Count > 0;
-        }
+        public bool HasMessages => RepetierMessages?.Count > 0;
+
         #endregion
 
         #region External Commands
-        ObservableCollection<ExternalCommand> _externalCommands = new();
-        public ObservableCollection<ExternalCommand> ExternalCommands
-        {
-            get => _externalCommands;
-            set
-            {
-                if (_externalCommands != value)
-                {
-                    _externalCommands = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+
+        [ObservableProperty]
+        ObservableCollection<ExternalCommand> externalCommands = [];
         #endregion
 
         #region Misc
-        long _numberOfExtruders = 0;
-        public long NumberOfExtruders
-        {
-            get => _numberOfExtruders;
-            set
-            {
-                if (_numberOfExtruders != value)
-                {
-                    _numberOfExtruders = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long numberOfExtruders = 0;
 
-        long _activeExtruder = 0;
-        public long ActiveExtruder
-        {
-            get => _activeExtruder;
-            set
-            {
-                if (_activeExtruder != value)
-                {
-                    _activeExtruder = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long activeExtruder = 0;
 
-        long _layer = 0;
-        public long Layer
-        {
-            get => _layer;
-            set
-            {
-                if (_layer != value)
-                {
-                    _layer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long layer = 0;
 
-        long _lights = 0;
-        public long Lights
-        {
-            get => _lights;
-            set
-            {
-                if (_lights != value)
-                {
-                    _lights = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long lights = 0;
 
-        long _debugLevel = 0;
-        public long DebugLevel
-        {
-            get => _debugLevel;
-            set
-            {
-                if (_debugLevel != value)
-                {
-                    _debugLevel = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        long debugLevel = 0;
+
         #endregion
 
         #endregion
 
         #region Ui
-        string _printer;
-        public string Printer
+        [ObservableProperty]
+        string printer = string.Empty;
+
+        [ObservableProperty]
+        bool showCurrentPrintInfos = true;
+        partial void OnShowCurrentPrintInfosChanged(bool value)
         {
-            get => _printer;
-            set
+            if (!IsLoading)
             {
-                if (_printer == value) return;
-                _printer = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentPrintInfos, value);
             }
         }
 
-        bool _ShowCurrentPrintInfos = true;
-        public bool ShowCurrentPrintInfos
+        [ObservableProperty]
+        bool showCurrentConnectionInfos = true;
+        partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
-            get => _ShowCurrentPrintInfos;
-            set
+            if (!IsLoading)
             {
-                if (_ShowCurrentPrintInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentPrintInfos, value);
-                }
-
-                _ShowCurrentPrintInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, value);
             }
         }
 
-        bool _ShowCurrentConnectionInfos = true;
-        public bool ShowCurrentConnectionInfos
+        [ObservableProperty]
+        bool showWebCam = true;
+        partial void OnShowWebCamChanged(bool value)
         {
-            get => _ShowCurrentConnectionInfos;
-            set
+            if (!IsLoading)
             {
-                if (_ShowCurrentConnectionInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, value);
-                }
-                _ShowCurrentConnectionInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowWebCam, value);
             }
         }
-
-        bool _ShowWebCam = true;
-        public bool ShowWebCam
-        {
-            get => _ShowWebCam;
-            set
-            {
-                if (_ShowWebCam == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_ShowWebCam, value);
-                }
-                _ShowWebCam = value;
-                OnPropertyChanged();
-            }
-        }
-
         #endregion
 
         #region Printers
-        bool _isPrinterOnline = true;
-        public bool IsPrinterOnline
-        {
-            get => _isPrinterOnline;
-            set
-            {
-                if (_isPrinterOnline == value) return;
-                _isPrinterOnline = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isPrinterOnline = true;
 
-        ObservableCollection<RepetierPrinter> _printers = new();
-        public ObservableCollection<RepetierPrinter> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers != value)
-                {
-                    _printers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        new ObservableCollection<RepetierPrinter> printers = [];
 
-        RepetierPrinterViewInfo _printerView;
-        public RepetierPrinterViewInfo PrinterView
-        {
-            get => _printerView;
-            set
-            {
-                if (_printerView != value)
-                {
-                    _printerView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterViewInfo? printerView;
 
-        public ICollectionView PrinterViews
-        {
-            get => _PrinterViews;
-            set
-            {
-                if (_PrinterViews != value)
-                {
-                    _PrinterViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _PrinterViews;
+        [ObservableProperty]
+        ICollectionView? printerViews;
 
-        RepetierPrinterViewInfo _selectedPrinterView;
-        public RepetierPrinterViewInfo SelectedPrinterView
-        {
-            get => _selectedPrinterView;
-            set
-            {
-                if (_selectedPrinterView != value)
-                {
-                    _selectedPrinterView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierPrinterViewInfo? selectedPrinterView;
 
-        IList _selectedPrintersView = new ArrayList();
-        public IList SelectedPrintersView
-        {
-            get => _selectedPrintersView;
-            set
-            {
-                if (Equals(value, _selectedPrintersView))
-                    return;
+        [ObservableProperty]
+        IList selectedPrintersView = new ArrayList();
 
-                _selectedPrintersView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region ModelViews 
 
-        RepetierModelViewInfo _modelView;
-        public RepetierModelViewInfo ModelView
-        {
-            get => _modelView;
-            set
-            {
-                if (_modelView != value)
-                {
-                    _modelView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierModelViewInfo? modelView;
 
-        public ICollectionView ModelViews
-        {
-            get => _ModelViews;
-            set
-            {
-                if (_ModelViews != value)
-                {
-                    _ModelViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _ModelViews;
+        [ObservableProperty]
+        ICollectionView? modelViews;
 
-        RepetierModelViewInfo _selectedModelView;
-        public RepetierModelViewInfo SelectedModelView
-        {
-            get => _selectedModelView;
-            set
-            {
-                if (_selectedModelView != value)
-                {
-                    _selectedModelView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierModelViewInfo? selectedModelView;
 
-        IList _selectedModelsView = new ArrayList();
-        public IList SelectedModelsView
-        {
-            get => _selectedModelsView;
-            set
-            {
-                if (Equals(value, _selectedModelsView))
-                    return;
+        [ObservableProperty]
+        IList selectedModelsView = new ArrayList();
 
-                _selectedModelsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Search
-        string _searchModel = string.Empty;
-        public string SearchModel
+
+        [ObservableProperty]
+        string searchModel = string.Empty;
+        partial void OnSearchModelChanged(string value)
         {
-            get => _searchModel;
-            set
+            ModelViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchModel != value)
-                {
-                    _searchModel = value;
-
-                    ModelViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        PrinterViewInfo p = o as PrinterViewInfo;
-                        return p.Name.Contains(_searchModel);
-                    };
-                    OnPropertyChanged(nameof(_searchModel));
-                }
-            }
+                PrinterViewInfo? p = o as PrinterViewInfo;
+                return p.Name.Contains(value);
+            };
         }
-        string _searchPrinter = string.Empty;
-        public string SearchPrinter
+
+        [ObservableProperty]
+        string searchPrinter = string.Empty;
+        partial void OnSearchPrinterChanged(string value)
         {
-            get => _searchPrinter;
-            set
+            PrinterViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchPrinter != value)
-                {
-                    _searchPrinter = value;
-
-                    PrinterViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        PrinterViewInfo p = o as PrinterViewInfo;
-                        return p.Name.Contains(_searchPrinter);
-                    };
-                    OnPropertyChanged(nameof(_searchPrinter));
-                }
-            }
+                PrinterViewInfo? p = o as PrinterViewInfo;
+                return p.Name.Contains(value);
+            };
         }
         #endregion
 
@@ -1373,11 +491,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             // Notification on changes
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierCurrentPrintInfo, string>(this, Messages.OnCurrentJobInfoChanged.ToString(),
-                static (r, m) => r.OnCurrentJobInfoChanged(m));
+                static (r, m) => r.OnCurrentJobInfoChangedMsg(m));
 
 
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, ObservableCollection<RepetierModel>, string>(this, Messages.OnFilesChanged.ToString(),
-                static (r, m) => r.OnFilesChanged(m));
+                static (r, m) => r.OnFilesChangedMsg(m));
 
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierPrinterConfig, string>(this, Messages.OnPrintServerSettingsChanged.ToString(),
             static (r, m) => r.OnPrintServerSettingsChanged(m));
@@ -1389,7 +507,7 @@ namespace PrintCostCalculator3d.ViewModels
                 static (r, m) => r.OnMessagesChanged(m));
 
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, EventSession, string>(this, Messages.OnSessionIdChanged.ToString(),
-            static (r, m) => r.OnSessionIdChanged(m));
+            static (r, m) => r.OnSessionIdChangedMsg(m));
 
             // Actions
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierClient, string>(this, Messages.OnRefreshData.ToString(),
@@ -1447,7 +565,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OnCurrentJobInfoChanged(RepetierCurrentPrintInfo instance)
+        void OnCurrentJobInfoChangedMsg(RepetierCurrentPrintInfo? instance)
         {
             try
             {
@@ -1484,7 +602,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
         }
-        void OnPrinterStateChanged(RepetierPrinterState stateObject)
+        void OnPrinterStateChanged(RepetierPrinterState? stateObject)
         {
             try
             {
@@ -1558,7 +676,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OnFilesChanged(ObservableCollection<RepetierModel> files)
+        void OnFilesChangedMsg(ObservableCollection<RepetierModel> files)
         {
             try
             {
@@ -1603,12 +721,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OnSessionIdChanged(EventSession instance)
+        void OnSessionIdChangedMsg(EventSession instance)
         {
             try
             {
                 SessionId = instance;
-                if (SessionId != null)
+                if (SessionId is not null && Server is not null)
                 {
                     Server.SessionId = SessionId.Session;
                     RepetierClient.Instance = Server;
@@ -1716,7 +834,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 RepetierCurrentPrintInfo printInfo = await Server.GetCurrentPrintInfoForPrinterAsync(Printer);
-                OnCurrentJobInfoChanged(printInfo);
+                OnCurrentJobInfoChangedMsg(printInfo);
             }
             catch (Exception exc)
             {
@@ -1894,7 +1012,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             try
                             {
-                                OnCurrentJobInfoChanged(CurrentJobInfo);
+                                OnCurrentJobInfoChangedMsg(CurrentJobInfo);
                             }
                             catch (Exception exc)
                             {
@@ -2691,7 +1809,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

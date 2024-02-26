@@ -1,9 +1,7 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -13,127 +11,43 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class NewSlicerDialogViewModel : ViewModelBase
+    public partial class NewSlicerDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        Slicer slicerName = Slicer.Unkown;
 
-        Slicer _slicerName = Slicer.Unkown;
-        public Slicer SlicerName
-        {
-            get => _slicerName;
-            set
-            {
-                if (_slicerName != value)
-                {
-                    _slicerName = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        SlicerExecutionType slicerGroup = SlicerExecutionType.GUI;
 
-        SlicerExecutionType _slicergroup = SlicerExecutionType.GUI;
-        public SlicerExecutionType SlicerGroup
-        {
-            get => _slicergroup;
-            set
-            {
-                if (_slicergroup != value)
-                {
-                    _slicergroup = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string slicerPath = string.Empty;
 
-        string _slicerPath = string.Empty;
-        public string SlicerPath
-        {
-            get => _slicerPath;
-            set
-            {
-                if (_slicerPath != value)
-                {
-                    _slicerPath = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        string _downloadUri = string.Empty;
-        public string DownloadUri
-        {
-            get => _downloadUri;
-            set
-            {
-                if (_downloadUri != value)
-                {
-                    _downloadUri = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string downloadUri = string.Empty;
+
         #endregion
 
         #region EnumCollections
-        ObservableCollection<SlicerExecutionType> _slicerGroups = new(
+        [ObservableProperty]
+        ObservableCollection<SlicerExecutionType> slicerGroups = new(
             Enum.GetValues(typeof(SlicerExecutionType)).Cast<SlicerExecutionType>().ToList()
             );
-        public ObservableCollection<SlicerExecutionType> SlicerGroups
-        {
-            get => _slicerGroups;
-            set
-            {
-                if (_slicerGroups == value) return;
 
-                _slicerGroups = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ObservableCollection<Slicer> _slicerNames = new(
+        [ObservableProperty]
+        ObservableCollection<Slicer> slicerNames = new(
             Enum.GetValues(typeof(Slicer)).Cast<Slicer>().ToList()
             );
-        public ObservableCollection<Slicer> SlicerNames
-        {
-            get => _slicerNames;
-            set
-            {
-                if (_slicerNames == value) return;
-
-                _slicerNames = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Settings
@@ -161,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewSlicerDialogViewModel> saveCommand,
             Action<NewSlicerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Slicer3d slicer = null)
+            Slicer3d? slicer = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
@@ -223,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

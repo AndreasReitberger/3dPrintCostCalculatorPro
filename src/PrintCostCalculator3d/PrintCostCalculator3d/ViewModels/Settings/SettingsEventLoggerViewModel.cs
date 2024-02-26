@@ -1,53 +1,37 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsEventLoggerViewModel : ViewModelBase
+    public partial class SettingsEventLoggerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _enableLogging = true;
-        public bool EnableLogging
+
+        [ObservableProperty]
+        bool enableLogging = true;
+        partial void OnEnableLoggingChanged(bool value)
         {
-            get => _enableLogging;
-            set
+            if (!IsLoading)
             {
-                if (value == _enableLogging)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_EnableLogging, value);
-                }
-                _enableLogging = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_EnableLogging, value);
             }
         }
-        int _storedEvents = 100;
-        public int StoredEvents
+
+        [ObservableProperty]
+        int storedEvents = 100;
+        partial void OnStoredEventsChanged(int value)
         {
-            get => _storedEvents;
-            set
+            if (!IsLoading)
             {
-                if (value == _storedEvents)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_AmountSavedLogs, value);
-                }
-                _storedEvents = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.EventLogger_AmountSavedLogs, value);
             }
         }
 
@@ -56,15 +40,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Constructor, Load Settings
         public SettingsEventLoggerViewModel(IDialogCoordinator instance)
         {
-
             _dialogCoordinator = instance;
-
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
-        #endregion
-
-        #region Methods
-
         #endregion
 
         #region Commands

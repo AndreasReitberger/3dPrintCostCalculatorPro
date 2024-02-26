@@ -1,11 +1,7 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -45,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Printer3dSlicerConfig printerConfig;
+        Printer3dSlicerConfig? printerConfig;
         partial void OnPrinterConfigChanged(Printer3dSlicerConfig value)
         {
             if (!IsLoading)
@@ -56,27 +52,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<Printer3dSlicerConfig> printerConfigs = new();
-        /*
-        public ObservableCollection<Printer3dSlicerConfig> PrinterConfigs
+        ObservableCollection<Printer3dSlicerConfig> printerConfigs = [];
+        partial void OnPrinterConfigsChanged(ObservableCollection<Printer3dSlicerConfig> value)
         {
-            get => printerConfigs;
-            set
+            if (!IsLoading)
             {
-                if (value == printerConfigs)
-                {
-                    return;
-                }
-                
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
-                
-                printerConfigs = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfigs, value);
             }
         }
-        */
 
         [ObservableProperty]
         string name = "";
@@ -100,8 +83,8 @@ namespace PrintCostCalculator3d.ViewModels
         double printDurationCorrection = 1;
 
         [ObservableProperty]
-        ObservableCollection<Slicer3d> knownSlicers = new()
-        {
+        ObservableCollection<Slicer3d> knownSlicers =
+        [
             new Slicer3d() { SlicerName = Slicer.Slic3r, RepoUri = "https://github.com/slic3r/Slic3r" },
             new Slicer3d() { SlicerName = Slicer.PrusaSlicer, RepoUri = "https://github.com/prusa3d/PrusaSlicer" },
             new Slicer3d() { SlicerName = Slicer.Simplify3D },
@@ -111,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels
             new Slicer3d() { SlicerName = Slicer.Cura, RepoUri = "https://github.com/Ultimaker/Cura" },
             new Slicer3d() { SlicerName = Slicer.OrcaSlicer, RepoUri = "https://github.com/SoftFever/OrcaSlicer" },
             new Slicer3d() { SlicerName = Slicer.BambuStudio, RepoUri = "https://github.com/bambulab/BambuStudio" },
-        };
+        ];
         #endregion   
 
         #region Constructor, LoadSettings

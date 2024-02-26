@@ -1,12 +1,7 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -17,90 +12,46 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
-//using DatabaseHandler = PrintCostCalculator3d.Models.Database.DatabaseHandler;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class SelectHourlyMachineRateDialogViewModel : ViewModelBase
+    public partial class SelectHourlyMachineRateDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        MachineHourRateViewInfo _machineView;
-        public MachineHourRateViewInfo MachineView
-        {
-            get => _machineView;
-            set
-            {
-                if (_machineView != value)
-                {
-                    _machineView = value;
-                    OnPropertyChanged(nameof(MachineView));
-                }
-            }
-        }
+        [ObservableProperty]
+        MachineHourRateViewInfo? machineView;
 
-        ICollectionView _mhrViews;
-        public ICollectionView MHRViews
-        {
-            get => _mhrViews;
-            set
-            {
-                if (_mhrViews != value)
-                {
-                    _mhrViews = value;
-                    OnPropertyChanged(nameof(MHRViews));
-                }
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? mHRViews;
 
-        #endregion
-
-        #region Settings
-        ObservableCollection<HourlyMachineRate> _hourlyMachineRates = new();
-        public ObservableCollection<HourlyMachineRate> HourlyMachineRates
-        {
-            get => _hourlyMachineRates;
-            set
-            {
-                if (_hourlyMachineRates == value) return;
-                _hourlyMachineRates = value;
-            }
-        }
         #endregion
 
         #region Search
-        string _searchMachineRate = string.Empty;
-        public string SearchMachineRate
+        [ObservableProperty]
+        string searchMachineRate = string.Empty;
+        partial void OnSearchMachineRateChanged(string value)
         {
-            get => _searchMachineRate;
-            set
+            MHRViews.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(MHRViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchMachineRate != value)
+                MachineHourRateViewInfo? p = o as MachineHourRateViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p.Name.ToLower().Contains(value.ToLower());
+                else
                 {
-                    _searchMachineRate = value;
-
-                    MHRViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(MHRViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        MachineHourRateViewInfo p = o as MachineHourRateViewInfo;
-                        string[] patterns = _searchMachineRate.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchMachineRate.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.MachineHourRate.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.MachineHourRate.Name.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -117,13 +68,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            Task.Run(async () => await OnDialogVisibleAsync());
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            Task.Run(OnDialogVisibleAsync);
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

@@ -1,12 +1,8 @@
 ﻿using ControlzEx.Theming;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -15,7 +11,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class SettingsAppearanceViewModel : ViewModelBase
+    public partial class SettingsAppearanceViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -23,85 +19,44 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        bool _darkThemes = false;
-        public bool DarkThemes
+        [ObservableProperty]
+        bool darkThemes = false;
+        partial void OnDarkThemesChanged(bool value) => UpdateTheme();
+
+        [ObservableProperty]
+        ObservableCollection<Theme> themes = [];
+
+        [ObservableProperty]
+        Theme? appThemeSelectedItem;
+        partial void OnAppThemeSelectedItemChanged(Theme? value)
         {
-            get => _darkThemes;
-            set
+            if (!IsLoading && value != null)
             {
-                if (_darkThemes == value) return;
-                _darkThemes = value;
-                UpdateTheme();
-                OnPropertyChanged();
+                AppearanceManager.ChangeAppTheme(value.Name);
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_AppTheme, value.Name);
             }
         }
 
-        ObservableCollection<Theme> _themes = new();
-        public ObservableCollection<Theme> Themes
+        [ObservableProperty]
+        bool enableTransparency;
+        partial void OnEnableTransparencyChanged(bool value)
         {
-            get => _themes;
-            set
+            if (!IsLoading)
             {
-                if (_themes.Equals(value)) return;
-                _themes = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_EnableTransparency, value);
             }
         }
 
-        Theme _appThemeSelectedItem;
-        public Theme AppThemeSelectedItem
+        [ObservableProperty]
+        int opacity;
+        partial void OnOpacityChanged(int value)
         {
-            get => _appThemeSelectedItem;
-            set
+            if (!IsLoading)
             {
-                if (value == _appThemeSelectedItem)
-                    return;
-
-                if (!IsLoading && value != null)
-                {
-                    AppearanceManager.ChangeAppTheme(value.Name);
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_AppTheme, value.Name);
-                }
-                _appThemeSelectedItem = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_Opacity, (double)value / 100);
             }
         }
 
-        bool _enableTransparency;
-        public bool EnableTransparency
-        {
-            get => _enableTransparency;
-            set
-            {
-                if (value == _enableTransparency)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_EnableTransparency, value);
-                }
-                _enableTransparency = value;
-                OnPropertyChanged();
-            }
-        }
-
-        int _opacity;
-        public int Opacity
-        {
-            get => _opacity;
-            set
-            {
-                if (value == _opacity)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_Opacity, (double)value / 100);
-                }
-                _opacity = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion        
 
         #region Constructor, LoadSettings
@@ -183,10 +138,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void UpdateTheme()
         {
-            Theme current = AppThemeSelectedItem;
-            Themes = new ObservableCollection<Theme>(ThemeManager.Current.Themes.Where(theme => theme.BaseColorScheme == (_darkThemes ? "Dark" : "Light")));
+            Theme? current = AppThemeSelectedItem;
+            Themes = new ObservableCollection<Theme>(ThemeManager.Current.Themes.Where(theme => theme.BaseColorScheme == (DarkThemes ? "Dark" : "Light")));
             // Set theme
-            AppThemeSelectedItem = Themes.FirstOrDefault(th => th.ColorScheme == current.ColorScheme);
+            AppThemeSelectedItem = Themes.FirstOrDefault(th => th?.ColorScheme == current?.ColorScheme);
         }
         #endregion
 

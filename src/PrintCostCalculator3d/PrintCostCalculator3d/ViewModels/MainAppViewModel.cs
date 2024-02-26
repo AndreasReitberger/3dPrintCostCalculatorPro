@@ -6,7 +6,6 @@ using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Settings;
@@ -36,7 +35,7 @@ namespace PrintCostCalculator3d.ViewModels
     [Export]
     public class MainAppViewModel : ViewModel<IMainAppView>, INotifyPropertyChanged
 #else
-    public class MainAppViewModel : ViewModelBase
+    public partial class MainAppViewModel : ViewModelBase
 #endif
     {
         #region Variables
@@ -73,64 +72,20 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        bool _closeApplication;
-        public bool CloseApplication
-        {
-            get => _closeApplication;
-            set
-            {
-                if (value == _closeApplication)
-                    return;
-                _closeApplication = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool closeApplication;
 
-        // Indicates a restart message, when settings changed
-        string _cultureCode; // = GlobalStaticConfiguration.DefaultLanguageCode;
-        public string CultureCode
-        {
-            get => _cultureCode;
-            set
-            {
-                if (value == _cultureCode)
-                    return;
-                _cultureCode = value;
-                OnPropertyChanged();
-            }
-        }
 
-        bool _overwriteCurrency = false;
-        public bool OverwriteCurrency
-        {
-            get => _overwriteCurrency;
-            set
-            {
-                if (value == _overwriteCurrency)
-                    return;
-                _overwriteCurrency = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string cultureCode = string.Empty;
 
         [ObservableProperty]
         ApplicationName? currentApplicationViewName;
-
         [ObservableProperty]
         ObservableCollection<ApplicationViewInfo> availableApplications = [];
 
-        ICollectionView _applications;
-        public ICollectionView Applications
-        {
-            get => _applications;
-            set
-            {
-                if (value == _applications)
-                    return;
-                _applications = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView applications;
 
         [ObservableProperty]
         bool isCheckingLicenseInfo = true;
@@ -149,270 +104,124 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        bool _isApplicationListOpen;
-        public bool IsApplicationListOpen
+        [ObservableProperty]
+        bool isApplicationListOpen;
+        partial void OnIsApplicationListOpenChanged(bool value)
         {
-            get => _isApplicationListOpen;
-            set
+            if (!value)
             {
-                if (value == _isApplicationListOpen)
-                    return;
-
-                if (!value)
-                {
-                    ClearSearchOnApplicationListMinimize();
-                }
-
-                _isApplicationListOpen = value;
-                OnPropertyChanged();
+                ClearSearchOnApplicationListMinimize();
             }
         }
 
-        bool _isTextBoxSearchFocused;
-        public bool IsTextBoxSearchFocused
+        [ObservableProperty]
+        bool isTextBoxSearchFocused;
+        partial void OnIsTextBoxSearchFocusedChanged(bool value)
         {
-            get => _isTextBoxSearchFocused;
-            set
+            if (!value)
             {
-                if (value == _isTextBoxSearchFocused)
-                    return;
-
-                if (!value)
-                {
-                    ClearSearchOnApplicationListMinimize();
-                }
-                _isTextBoxSearchFocused = value;
-                OnPropertyChanged();
+                ClearSearchOnApplicationListMinimize();
             }
         }
 
-        bool _isMouseOverApplicationList;
-        public bool IsMouseOverApplicationList
+        [ObservableProperty]
+        bool isMouseOverApplicationList;
+        partial void OnIsMouseOverApplicationListChanged(bool value)
         {
-            get => _isMouseOverApplicationList;
-            set
+            if (!value)
             {
-                if (value == _isMouseOverApplicationList)
-                    return;
-
-                if (!value)
-                {
-                    ClearSearchOnApplicationListMinimize();
-                }
-                _isMouseOverApplicationList = value;
-                OnPropertyChanged();
+                ClearSearchOnApplicationListMinimize();
             }
         }
 
-        ApplicationViewInfo _selectedApplication;
-        public ApplicationViewInfo SelectedApplication
+        [ObservableProperty]
+        ApplicationViewInfo? selectedApplication;
+        partial void OnSelectedApplicationChanged(ApplicationViewInfo? value)
         {
-            get => _selectedApplication;
-            set
+            if (value is not null)
             {
-                if (value == _selectedApplication)
-                    return;
-
-                if (value != null)
-                {
-                    ChangeApplicationView(value.Name);
-                }
-                _selectedApplication = value;
-                OnPropertyChanged();
+                ChangeApplicationView(value.Name);
             }
         }
 
         ApplicationName _filterLastViewName;
         int? _filterLastCount;
 
-        string _search = string.Empty;
-        public string Search
+        [ObservableProperty]
+        string search = string.Empty;
+        partial void OnSearchChanged(string value)
         {
-            get => _search;
-            set
-            {
-                if (value == _search)
-                    return;
-
-                _search = value;
-
-                if (SelectedApplication != null)
+            if (SelectedApplication != null)
                     _filterLastViewName = SelectedApplication.Name;
 
-                Applications.Refresh();
+            Applications?.Refresh();
 
-                var sourceCollection = Applications.SourceCollection.Cast<ApplicationViewInfo>();
-                var filteredCollection = Applications.Cast<ApplicationViewInfo>();
+            var sourceCollection = Applications.SourceCollection.Cast<ApplicationViewInfo>();
+            var filteredCollection = Applications.Cast<ApplicationViewInfo>();
 
-                var sourceInfos = sourceCollection as ApplicationViewInfo[] ?? sourceCollection.ToArray();
-                var filteredInfos = filteredCollection as ApplicationViewInfo[] ?? filteredCollection.ToArray();
+            var sourceInfos = sourceCollection as ApplicationViewInfo[] ?? sourceCollection.ToArray();
+            var filteredInfos = filteredCollection as ApplicationViewInfo[] ?? filteredCollection.ToArray();
 
-                if (_filterLastCount == null)
-                    _filterLastCount = sourceInfos.Length;
+            if (_filterLastCount == null)
+                _filterLastCount = sourceInfos.Length;
 
-                SelectedApplication = _filterLastCount > filteredInfos.Length ? filteredInfos.FirstOrDefault() : sourceInfos.FirstOrDefault(x => x.Name == _filterLastViewName);
+            SelectedApplication = _filterLastCount > filteredInfos.Length ? filteredInfos.FirstOrDefault() : sourceInfos.FirstOrDefault(x => x.Name == _filterLastViewName);
 
-                _filterLastCount = filteredInfos.Length;
+            _filterLastCount = filteredInfos.Length;
 
-                // Show note when there was nothing found
-                SearchNothingFound = filteredInfos.Length == 0;
-
-                OnPropertyChanged();
-            }
+            // Show note when there was nothing found
+            SearchNothingFound = filteredInfos.Length == 0;
         }
 
-        bool _searchNothingFound;
-        public bool SearchNothingFound
-        {
-            get => _searchNothingFound;
-            set
-            {
-                if (value == _searchNothingFound)
-                    return;
+        [ObservableProperty]
+        bool searchNothingFound;
 
-                _searchNothingFound = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isUpdateAvailable;
 
-        bool _isUpdateAvailable;
-        public bool IsUpdateAvailable
-        {
-            get => _isUpdateAvailable;
-            set
-            {
-                if (value == _isUpdateAvailable)
-                    return;
+        [ObservableProperty]
+        bool useNewUpdateManager;
 
-                _isUpdateAvailable = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string updateText = string.Empty;
 
-        bool _useNewUpdateManager;
-        public bool UseNewUpdateManager
-        {
-            get => _useNewUpdateManager;
-            set
-            {
-                if (value == _useNewUpdateManager)
-                    return;
+        [ObservableProperty]
+        bool showSettingsView;
 
-                _useNewUpdateManager = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _updateText;
-        public string UpdateText
-        {
-            get => _updateText;
-            set
-            {
-                if (value == _updateText)
-                    return;
-
-                _updateText = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _showSettingsView;
-        public bool ShowSettingsView
-        {
-            get => _showSettingsView;
-            set
-            {
-                if (value == _showSettingsView)
-                    return;
-                _showSettingsView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region PrintServers
 
         #region OctoPrint
-        Guid _octoPrintLastServerId = Guid.Empty;
-        public Guid OctoPrintLastServerId
-        {
-            get => _octoPrintLastServerId;
-            set
-            {
-                if (_octoPrintLastServerId == value) return;
-                _octoPrintLastServerId = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<OctoPrintClient> _octoPrintServers = new();
-        public ObservableCollection<OctoPrintClient> OctoPrintServers
-        {
-            get => _octoPrintServers;
-            set
-            {
-                if (_octoPrintServers == value) return;
-                _octoPrintServers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid octoPrintLastServerId = Guid.Empty;
+
+        [ObservableProperty]
+        ObservableCollection<OctoPrintClient> octoPrintServers = [];
+
         #endregion
 
         #region RepetierServer
-        Guid _repetierServerLastServerId = Guid.Empty;
-        public Guid RepetierServerLastServerId
-        {
-            get => _repetierServerLastServerId;
-            set
-            {
-                if (_repetierServerLastServerId == value) return;
-                _repetierServerLastServerId = value;
-                OnPropertyChanged();
-            }
-        }
 
-        ObservableCollection<RepetierClient> _repetierServerServers = new();
-        public ObservableCollection<RepetierClient> RepetierServerServers
-        {
-            get => _repetierServerServers;
-            set
-            {
-                if (_repetierServerServers == value) return;
-                _repetierServerServers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid repetierServerLastServerId = Guid.Empty;
+
+        [ObservableProperty]
+        ObservableCollection<RepetierClient> repetierServerServers = [];
+
         #endregion
 
         #endregion
 
         #region Updater
-        bool _includeAlphaVersions = false;
-        public bool IncludeAlphaVersions
-        {
-            get => _includeAlphaVersions;
-            set
-            {
-                if (value == _includeAlphaVersions)
-                    return;
-                _includeAlphaVersions = value;
-                OnPropertyChanged();
-            }
-        }
 
-        bool _includeBetaVersions = true;
-        public bool IncludeBetaVersions
-        {
-            get => _includeBetaVersions;
-            set
-            {
-                if (value == _includeBetaVersions)
-                    return;
-                _includeBetaVersions = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool includeAlphaVersions = false;
+
+        [ObservableProperty]
+        bool includeBetaVersions = true;
+
         #endregion
 
 #if MEF
@@ -455,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Events
 
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null)
             {
@@ -736,7 +545,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 }
 
-                _closeApplication = true;
+                CloseApplication = true;
                 MainWindow.Close();
             }
             catch (Exception exc)
@@ -1533,7 +1342,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand CloseApplicationCommand => new RelayCommand(p => CloseApplicationAction());
         void CloseApplicationAction()
         {
-            _closeApplication = true;
+            CloseApplication = true;
             MainWindow.Close();
         }
 

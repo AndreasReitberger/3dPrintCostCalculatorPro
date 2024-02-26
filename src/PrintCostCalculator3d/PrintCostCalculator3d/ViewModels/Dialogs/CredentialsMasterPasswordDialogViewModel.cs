@@ -1,47 +1,20 @@
-﻿using PrintCostCalculator3d.Utilities;
-using System;
-using System.Security;
+﻿using System.Security;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class CredentialsMasterPasswordDialogViewModel : ViewModelBase
+    public partial class CredentialsMasterPasswordDialogViewModel : ViewModelBase
     {
-        public ICommand OkCommand { get; }
+        #region Properties
+        [ObservableProperty]
+        SecureString password = new();
+        partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
-        public ICommand CancelCommand { get; }
+        [ObservableProperty]
+        bool isPasswordEmpty;
+        #endregion
 
-        SecureString _password = new();
-        public SecureString Password
-        {
-            get => _password;
-            set
-            {
-                if (value == _password)
-                    return;
-
-                _password = value;
-
-                ValidatePassword();
-
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isPasswordEmpty;
-        public bool IsPasswordEmpty
-        {
-            get => _isPasswordEmpty;
-            set
-            {
-                if (value == _isPasswordEmpty)
-                    return;
-
-                _isPasswordEmpty = value;
-                OnPropertyChanged();
-            }
-        }
-
+        #region Ctor
         public CredentialsMasterPasswordDialogViewModel(
             Action<CredentialsMasterPasswordDialogViewModel> okCommand,
             Action<CredentialsMasterPasswordDialogViewModel> cancelHandler
@@ -50,10 +23,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             OkCommand = new RelayCommand(p => okCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
         }
+        #endregion
 
+        #region Commands
+        public ICommand OkCommand { get; }
+
+        public ICommand CancelCommand { get; }
+
+        #endregion
+
+        #region Methods
         void ValidatePassword()
         {
             IsPasswordEmpty = (Password == null || Password.Length == 0);
         }
+        #endregion
     }
 }

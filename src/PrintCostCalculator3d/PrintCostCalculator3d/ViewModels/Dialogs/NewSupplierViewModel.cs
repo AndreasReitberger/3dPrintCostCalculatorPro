@@ -1,103 +1,44 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewSupplierViewModel : ViewModelBase
+    public partial class NewSupplierViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string name = string.Empty;
 
-        string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set
-            {
-                if (_name == value) return;
-                _name = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        string debitorNumber = string.Empty;
 
-            }
-        }
+        [ObservableProperty]
+        string shopUri = string.Empty;
 
-        string _debitorNumber = string.Empty;
-        public string DebitorNumber
-        {
-            get => _debitorNumber;
-            set
-            {
-                if (_debitorNumber == value) return;
-                _debitorNumber = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool isActive = true;
 
-            }
-        }
-
-        string _shopUri = string.Empty;
-        public string ShopUri
-        {
-            get => _shopUri;
-            set
-            {
-                if (_shopUri == value) return;
-                _shopUri = value;
-                OnPropertyChanged();
-
-            }
-        }
-
-        bool _isActive = true;
-        public bool IsActive
-        {
-            get => _isActive;
-            set
-            {
-                if (_isActive == value) return;
-                _isActive = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
-        public NewSupplierViewModel(Action<NewSupplierViewModel> saveCommand, Action<NewSupplierViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, Supplier supplier = null)
+        public NewSupplierViewModel(
+            Action<NewSupplierViewModel> saveCommand,
+            Action<NewSupplierViewModel> cancelHandler,
+            IDialogCoordinator dialogCoordinator,
+            Supplier? supplier = null)
         {
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
@@ -122,7 +63,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

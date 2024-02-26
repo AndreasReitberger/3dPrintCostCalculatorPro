@@ -1,18 +1,14 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsCompanyInfoViewModel : ViewModelBase
+    public partial class SettingsCompanyInfoViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -21,288 +17,165 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         #region Module
-        int _progress = 0;
-        public int Progress
-        {
-            get => _progress;
-            set
-            {
-                if (value == _progress)
-                    return;
-                _progress = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        int progress = 0;
+
         #endregion
 
         #region CompanyInfos
-        bool _addCompanyInfoToExport = true;
-        public bool AddCompanyInfoToExport
+        [ObservableProperty]
+        bool addCompanyInfoToExport = true;
+        partial void OnAddCompanyInfoToExportChanged(bool value)
         {
-            get => _addCompanyInfoToExport;
-            set
+            if (!IsLoading)
             {
-                if (value == _addCompanyInfoToExport)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
-                }
-                _addCompanyInfoToExport = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Exporter_AddCompanyInfo, value);
             }
         }
 
-        bool _enableLexOfficeSync = false;
-        public bool EnableLexOfficeSync
+        [ObservableProperty]
+        bool enableLexOfficeSync = false;
+        partial void OnEnableLexOfficeSyncChanged(bool value)
         {
-            get => _enableLexOfficeSync;
-            set
+            if (!IsLoading)
             {
-                if (value == _enableLexOfficeSync)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_EnableLexOfficeSync, value);
-                }
-                _enableLexOfficeSync = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.LexOffice_EnableLexOfficeSync, value);
             }
         }
 
-        bool _darkBackground = false;
-        public bool DarkBackground
+        [ObservableProperty]
+        bool darkBackground = false;
+
+        [ObservableProperty]
+        string companyName = string.Empty;
+        partial void OnCompanyNameChanged(string value)
         {
-            get => _darkBackground;
-            set
+            if (!IsLoading)
             {
-                if (value == _darkBackground)
-                    return;
-                _darkBackground = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Name, value);
             }
         }
 
-        string _companyName = string.Empty;
-        public string CompanyName
+        [ObservableProperty]
+        string companyAddress = string.Empty;
+        partial void OnCompanyAddressChanged(string value)
         {
-            get => _companyName;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyName)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Name, value);
-                }
-                _companyName = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Address, value);
             }
         }
 
-        string _companyAddress = string.Empty;
-        public string CompanyAddress
+        [ObservableProperty]
+        string companyCity = string.Empty;
+        partial void OnCompanyCityChanged(string value)
         {
-            get => _companyAddress;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyAddress)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Address, value);
-                }
-                _companyAddress = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_City, value);
             }
         }
 
-        string _companyCity = string.Empty;
-        public string CompanyCity
+        [ObservableProperty]
+        string companyZipCode = string.Empty;
+        partial void OnCompanyZipCodeChanged(string value)
         {
-            get => _companyCity;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyCity)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_City, value);
-                }
-                _companyCity = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_ZipCode, value);
             }
         }
 
-        string _companyZipCode = string.Empty;
-        public string CompanyZipCode
+        [ObservableProperty]
+        string companyCountry = string.Empty;
+        partial void OnCompanyCountryChanged(string value)
         {
-            get => _companyZipCode;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyZipCode)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_ZipCode, value);
-                }
-                _companyZipCode = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Country, value);
             }
         }
 
-        string _companyCountry = string.Empty;
-        public string CompanyCountry
+        [ObservableProperty]
+        string companyVatId = string.Empty;
+        partial void OnCompanyVatIdChanged(string value)
         {
-            get => _companyCountry;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyCountry)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Country, value);
-                }
-                _companyCountry = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_VatId, value);
             }
         }
 
-        string _companyVatId = string.Empty;
-        public string CompanyVatId
+        [ObservableProperty]
+        string companyPhoneNumber = string.Empty;
+        partial void OnCompanyPhoneNumberChanged(string value)
         {
-            get => _companyVatId;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyVatId)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_VatId, value);
-                }
-                _companyVatId = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Phone, value);
             }
         }
 
-        string _companyPhoneNumber = string.Empty;
-        public string CompanyPhoneNumber
+        [ObservableProperty]
+        string companyFaxNumber = string.Empty;
+        partial void OnCompanyFaxNumberChanged(string value)
         {
-            get => _companyPhoneNumber;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyPhoneNumber)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Phone, value);
-                }
-                _companyPhoneNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Fax, value);
             }
         }
 
-        string _companyFaxNumber = string.Empty;
-        public string CompanyFaxNumber
+        [ObservableProperty]
+        string companyWebsite = string.Empty;
+        partial void OnCompanyWebsiteChanged(string value)
         {
-            get => _companyFaxNumber;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyFaxNumber)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Fax, value);
-                }
-                _companyFaxNumber = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Website, value);
             }
         }
 
-        string _companyWebsite = string.Empty;
-        public string CompanyWebsite
+        [ObservableProperty]
+        string companyEmail = string.Empty;
+        partial void OnCompanyEmailChanged(string value)
         {
-            get => _companyWebsite;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyWebsite)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Website, value);
-                }
-                _companyWebsite = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Email, value);
             }
         }
 
-        string _companyEmail = string.Empty;
-        public string CompanyEmail
+        [ObservableProperty]
+        string companyLogoPath = string.Empty;
+        partial void OnCompanyLogoPathChanged(string value)
         {
-            get => _companyEmail;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyEmail)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Email, value);
-                }
-                _companyEmail = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoPath, value);
             }
         }
 
-        string _companyLogoPath = string.Empty;
-        public string CompanyLogoPath
+        [ObservableProperty]
+        byte[] companyLogo = [];
+        partial void OnCompanyLogoChanged(byte[] value)
         {
-            get => _companyLogoPath;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyLogoPath)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoPath, value);
-                }
-                _companyLogoPath = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Logo, value);
             }
         }
 
-        byte[] _companyLogo = new byte[0];
-        public byte[] CompanyLogo
+        [ObservableProperty]
+        int maxLogoWidth = 250;
+        partial void OnMaxLogoWidthChanged(int value)
         {
-            get => _companyLogo;
-            set
+            if (!IsLoading)
             {
-                if (value == _companyLogo)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_Logo, value);
-                }
-                _companyLogo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
             }
         }
 
-        int _maxLogoWidth = 250;
-        public int MaxLogoWidth
-        {
-            get => _maxLogoWidth;
-            set
-            {
-                if (value == _maxLogoWidth)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Company_LogoWidth, value);
-                }
-                _maxLogoWidth = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #endregion   
@@ -311,8 +184,6 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsCompanyInfoViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 

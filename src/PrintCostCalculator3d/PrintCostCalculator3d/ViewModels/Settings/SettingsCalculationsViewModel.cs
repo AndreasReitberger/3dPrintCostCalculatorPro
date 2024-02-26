@@ -1,11 +1,6 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,200 +10,88 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsCalculationsViewModel : ViewModelBase
+    public partial class SettingsCalculationsViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
+
+        [ObservableProperty]
+        Printer3d? selectedPrinter;
+
+        [ObservableProperty]
+        IList selectedPrinters = new ArrayList();
+        partial void OnSelectedPrintersChanged(IList value)
         {
-            get => _printers;
-            set
+            if (!IsLoading)
             {
-                if (value == _printers)
-                    return;
-                _printers = value;
-                OnPropertyChanged();
+                List<Printer3d> _printerSelection =
+                    new(value.Cast<Printer3d>()?.ToList() ?? new());
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultPrintersLib, _printerSelection);
             }
         }
 
-        Printer3d _SelectedPrinter;
-        public Printer3d SelectedPrinter
+        [ObservableProperty]
+        Material3d? selectedMaterial;
+
+        [ObservableProperty]
+        IList selectedMaterials = new ArrayList();
+        partial void OnSelectedMaterialsChanged(IList value)
         {
-            get => _SelectedPrinter;
-            set
+            if (!IsLoading)
             {
-                if (value == _SelectedPrinter)
-                    return;
-                _SelectedPrinter = value;
-                OnPropertyChanged();
+                List<Material3d> _materialsSelection =
+                    new(value.Cast<Material3d>()?.ToList() ?? new());
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultMaterialsLib, _materialsSelection);
             }
         }
 
-        IList _SelectedPrinters = new ArrayList();
-        public IList SelectedPrinters
+        [ObservableProperty]
+        Workstep? selectedWorkstep;
+
+        [ObservableProperty]
+        IList selectedWorksteps = new ArrayList();
+        partial void OnSelectedWorkstepsChanged(IList value)
         {
-            get => _SelectedPrinters;
-            set
+            if (!IsLoading)
             {
-                if (!IsLoading)
-                {
-                    List<Printer3d> _printerSelection =
-                        new(value.Cast<Printer3d>()?.ToList() ?? new());
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultPrintersLib, _printerSelection);
-                }
-                _SelectedPrinters = value;
-                OnPropertyChanged();
+                List<Workstep> _workstepsSelection =
+                    new(value.Cast<Workstep>()?.ToList() ?? new());
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, _workstepsSelection);
             }
         }
 
-        ObservableCollection<Material3d> _materials = new();
-        public ObservableCollection<Material3d> Materials
+        [ObservableProperty]
+        bool openCalculationResultView;
+        partial void OnOpenCalculationResultViewChanged(bool value)
         {
-            get => _materials;
-            set
+            if (!IsLoading)
             {
-                if (value == _materials)
-                    return;
-
-                _materials = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OpenCalculationResultView, value);
             }
         }
 
-        Material3d _SelectedMaterial;
-        public Material3d SelectedMaterial
+        [ObservableProperty]
+        bool useVolumeForCalculation = true;
+        partial void OnUseVolumeForCalculationChanged(bool value)
         {
-            get => _SelectedMaterial;
-            set
+            if (!IsLoading)
             {
-                if (value == _SelectedMaterial)
-                    return;
-                _SelectedMaterial = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
             }
         }
 
-        IList _SelectedMaterials = new ArrayList();
-        public IList SelectedMaterials
-        {
-            get => _SelectedMaterials;
-            set
-            {
-                if (!IsLoading)
-                {
-                    List<Material3d> _materialsSelection =
-                        new(value.Cast<Material3d>()?.ToList() ?? new());
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultMaterialsLib, _materialsSelection);
-                }
-                _SelectedMaterials = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool restartRequired;
 
-        ObservableCollection<Workstep> _worksteps = new();
-        public ObservableCollection<Workstep> Worksteps
-        {
-            get => _worksteps;
-            set
-            {
-                if (value == _worksteps)
-                    return;
-
-                _worksteps = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Workstep _SelectedWorkstep;
-        public Workstep SelectedWorkstep
-        {
-            get => _SelectedWorkstep;
-            set
-            {
-                if (value == _SelectedWorkstep)
-                    return;
-                _SelectedWorkstep = value;
-                OnPropertyChanged();
-            }
-        }
-
-        IList _SelectedWorksteps = new ArrayList();
-        public IList SelectedWorksteps
-        {
-            get => _SelectedWorksteps;
-            set
-            {
-                if (!IsLoading)
-                {
-                    List<Workstep> _workstepsSelection =
-                        new(value.Cast<Workstep>()?.ToList() ?? new());
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, _workstepsSelection);
-                }
-                _SelectedWorksteps = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _openCalculationResultView;
-        public bool OpenCalculationResultView
-        {
-            get => _openCalculationResultView;
-            set
-            {
-                if (value == _openCalculationResultView)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_OpenCalculationResultView, value);
-                }
-                _openCalculationResultView = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _useVolumeForCalculation = true;
-        public bool UseVolumeForCalculation
-        {
-            get => _useVolumeForCalculation;
-            set
-            {
-                if (value == _useVolumeForCalculation)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
-                }
-                _useVolumeForCalculation = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _restartRequired;
-        public bool RestartRequired
-        {
-            get => _restartRequired;
-            set
-            {
-                if (value == _restartRequired)
-                    return;
-
-                _restartRequired = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion   
 
         #region Constructor, LoadSettings
         public SettingsCalculationsViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion
 
@@ -221,12 +104,12 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadPrintersAction(),
                     LoadMaterialsAction(),
                     LoadWorkstepsAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
 
                 await Task.Run(async () =>
@@ -277,7 +160,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
         async Task LoadPrintersAction()
         {
             try
@@ -308,7 +191,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
         async Task LoadMaterialsAction()
         {
             try
@@ -339,7 +222,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
         async Task LoadWorkstepsAction()
         {
             try

@@ -1,71 +1,27 @@
 ﻿using AndreasReitberger.Core.Utilities;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Security;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class CredentialsSetMasterPasswordDialogViewModel : ViewModelBase
+    public partial class CredentialsSetMasterPasswordDialogViewModel : ViewModelBase
     {
         #region Properties
-        SecureString _password = new();
-        public SecureString Password
-        {
-            get => _password;
-            set
-            {
-                if (value == _password)
-                    return;
 
-                _password = value;
-                ValidatePassword();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        SecureString password = new();
+        partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
-        SecureString _passwordRepeat = new();
-        public SecureString PasswordRepeat
-        {
-            get => _passwordRepeat;
-            set
-            {
-                if (value == _passwordRepeat)
-                    return;
+        [ObservableProperty]
+        SecureString passwordRepeat = new();
+        partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
-                _passwordRepeat = value;
-                ValidatePassword();
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isPasswordEmpty = true;
 
-        bool _isPasswordEmpty = true;
-        public bool IsPasswordIsEmpty
-        {
-            get => _isPasswordEmpty;
-            set
-            {
-                if (value == _isPasswordEmpty)
-                    return;
+        [ObservableProperty]
+        bool isRepeatPasswordsEqual;
 
-                _isPasswordEmpty = value;
-                OnPropertyChanged();
-            }
-        }
-
-        bool _isRepeatPasswordsEqual;
-        public bool IsRepeatPasswordsEqual
-        {
-            get => _isRepeatPasswordsEqual;
-            set
-            {
-                if (value == _isRepeatPasswordsEqual)
-                    return;
-
-                _isRepeatPasswordsEqual = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -88,8 +44,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Methods
         void ValidatePassword()
         {
-            IsPasswordIsEmpty = ((Password == null || Password.Length == 0) || (PasswordRepeat == null || PasswordRepeat.Length == 0));
-            IsRepeatPasswordsEqual = !IsPasswordIsEmpty && SecureStringHelper.ConvertToString(Password).Equals(SecureStringHelper.ConvertToString(PasswordRepeat));
+            IsPasswordEmpty = ((Password == null || Password.Length == 0) || (PasswordRepeat == null || PasswordRepeat.Length == 0));
+            IsRepeatPasswordsEqual = !IsPasswordEmpty && SecureStringHelper.ConvertToString(Password).Equals(SecureStringHelper.ConvertToString(PasswordRepeat));
         }
         #endregion
     }

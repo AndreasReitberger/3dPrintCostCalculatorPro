@@ -1,16 +1,11 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,7 +21,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    public class CalculateMachineHourRateViewModel : ViewModelBase
+    public partial class CalculateMachineHourRateViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -34,155 +29,64 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        ObservableCollection<HourlyMachineRate> _hourlyMachineRates = new();
-        public ObservableCollection<HourlyMachineRate> HourlyMachineRates
-        {
-            get => _hourlyMachineRates;
-            set
-            {
-                if (_hourlyMachineRates == value) return;
-                _hourlyMachineRates = value;
-                OnPropertyChanged();
-            }
-        }
-
         #region ViewInfos 
 
-        public ICollectionView MachineHourRateViews
-        {
-            get => _MachineHourRateViews;
-            set
-            {
-                if (_MachineHourRateViews != value)
-                {
-                    _MachineHourRateViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        ICollectionView _MachineHourRateViews;
+        [ObservableProperty]
+        ICollectionView? machineHourRateViews;
 
-        MachineHourRateViewInfo _selectedMachineHourRateView;
-        public MachineHourRateViewInfo SelectedMachineHourRateView
-        {
-            get => _selectedMachineHourRateView;
-            set
-            {
-                if (_selectedMachineHourRateView != value)
-                {
-                    _selectedMachineHourRateView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        MachineHourRateViewInfo? selectedMachineHourRateView;
 
-        IList _selectedMachineHourRatesView = new ArrayList();
-        public IList SelectedMachineHourRatesView
-        {
-            get => _selectedMachineHourRatesView;
-            set
-            {
-                if (Equals(value, _selectedMachineHourRatesView))
-                    return;
+        [ObservableProperty]
+        IList selectedMachineHourRatesView = new ArrayList();
 
-                _selectedMachineHourRatesView = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Search
-        string _searchMachineHourRate = string.Empty;
-        public string SearchMachineHourRate
+
+        [ObservableProperty]
+        string searchMachineHourRate = string.Empty;
+        partial void OnSearchMachineHourRateChanged(string value)
         {
-            get => _searchMachineHourRate;
-            set
+            MachineHourRateViews?.Refresh();
+
+            ICollectionView view = CollectionViewSource.GetDefaultView(MachineHourRateViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
             {
-                if (_searchMachineHourRate != value)
+                MachineHourRateViewInfo? p = o as MachineHourRateViewInfo;
+                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
+                if (patterns.Length == 1 || patterns.Length == 0)
+                    return p?.Name?.ToLower().Contains(value.ToLower()) is true;
+                else
                 {
-                    _searchMachineHourRate = value;
-
-                    MachineHourRateViews.Refresh();
-
-                    ICollectionView view = CollectionViewSource.GetDefaultView(MachineHourRateViews);
-                    IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                    view.Filter = o =>
-                    {
-                        MachineHourRateViewInfo p = o as MachineHourRateViewInfo;
-                        string[] patterns = _searchMachineHourRate.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                            return p.Name.ToLower().Contains(_searchMachineHourRate.ToLower());
-                        else
-                        {
-                            return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.MachineHourRate.Name.ToLower().Contains);
-                        }
-                    };
-                    OnPropertyChanged();
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.MachineHourRate.Name.ToLower().Contains);
                 }
-            }
+            };
         }
+
         #endregion
 
-        ObservableCollection<Printer3d> _printers = new();
-        public ObservableCollection<Printer3d> Printers
-        {
-            get => _printers;
-            set
-            {
-                if (_printers == value) return;
-                _printers = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        Printer3d? printer;
 
-
-        Printer3d _printer;
-        public Printer3d Printer
-        {
-            get => _printer;
-            set
-            {
-                if (_printer != value)
-                {
-                    _printer = value;
-                    OnPropertyChanged(nameof(Printer));
-                }
-            }
-        }
-
-        HourlyMachineRate _machine = new();
-        public HourlyMachineRate Machine
-        {
-            get => _machine;
-            set
-            {
-                if (_machine != value)
-                {
-                    _machine = value;
-                    OnPropertyChanged(nameof(Machine));
-                }
-            }
-        }
+        [ObservableProperty]
+        HourlyMachineRate machine = new();
 
         #endregion
 
         #region Settings
-        bool _listViewItemTemplate = true;
-        public bool ListViewItemTemplate
-        {
-            get => _listViewItemTemplate;
-            set
-            {
-                if (_listViewItemTemplate == value) return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
-                }
-                _listViewItemTemplate = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool listViewItemTemplate = true;
+        partial void OnListViewItemTemplateChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ListViewItemTemplate, value);
             }
         }
+
         #endregion
 
         #region Constructor, LoadSettings
@@ -199,7 +103,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -282,7 +186,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        public new ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
         async Task LoadPrintersAction()
         {
             try

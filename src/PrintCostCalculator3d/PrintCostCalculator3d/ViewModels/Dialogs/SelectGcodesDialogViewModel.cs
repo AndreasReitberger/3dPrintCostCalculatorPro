@@ -1,10 +1,7 @@
 ﻿using AndreasReitberger.Parser.Gcode;
-using CommunityToolkit.Mvvm.ComponentModel;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -26,109 +23,52 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Gcode
 
-        Gcode _gcode;
-        public Gcode Gcode
+        [ObservableProperty]
+        Gcode? gcode;
+        partial void OnGcodeChanged(Gcode? value)
         {
-            get => _gcode;
-            set
-            {
-                if (_gcode == value) return;
-                _gcode = value;
-                if (_gcode != SharedCalculatorInstance.Gcode)
-                    SharedCalculatorInstance.Gcode = value;
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.Gcode)
+                SharedCalculatorInstance.Gcode = value;
         }
 
-        ObservableCollection<Gcode> _gcodes = new();
-        public ObservableCollection<Gcode> Gcodes
+        [ObservableProperty]
+        ObservableCollection<Gcode> gcodes = [];
+        partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            get => _gcodes;
-            set
-            {
-                if (_gcodes == value)
-                {
-                    return;
-                }
-
-                _gcodes = value;
-                SharedCalculatorInstance.Gcodes = _gcodes;
-                OnPropertyChanged();
-            }
+            SharedCalculatorInstance.Gcodes = value;
         }
 
-        IList _selectedGcodeFiles = new ArrayList();
-        public IList SelectedGcodeFiles
-        {
-            get => _selectedGcodeFiles;
-            set
-            {
-                if (Equals(value, _selectedGcodeFiles))
-                {
-                    return;
-                }
-                _selectedGcodeFiles = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        IList selectedGcodeFiles = new ArrayList();
+
         #endregion
 
         #region Stl
 
-        Stl stlFile;
-        public Stl StlFile
+        [ObservableProperty]
+        Stl? stlFile;
+        partial void OnStlFileChanged(Stl? value)
         {
-            get => stlFile;
-            set
-            {
-                if (stlFile == value) return;
-                stlFile = value;
-                if (stlFile != SharedCalculatorInstance.StlFile)
-                    SharedCalculatorInstance.StlFile = value;
-                OnPropertyChanged();
-            }
+            if (value != SharedCalculatorInstance.StlFile)
+                SharedCalculatorInstance.StlFile = value;
         }
 
-        ObservableCollection<Stl> stlFiles = new();
-        public ObservableCollection<Stl> StlFiles
+        [ObservableProperty]
+        ObservableCollection<Stl> stlFiles = [];
+        partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-            get => stlFiles;
-            set
-            {
-                if (stlFiles == value)
-                {
-                    return;
-                }
-
-                stlFiles = value;
-                SharedCalculatorInstance.StlFiles = stlFiles;
-                OnPropertyChanged();
-            }
+                SharedCalculatorInstance.StlFiles = value;
         }
 
+        [ObservableProperty]
         IList selectedStlFiles = new ArrayList();
-        public IList SelectedStlFiles
-        {
-            get => selectedStlFiles;
-            set
-            {
-                if (Equals(value, selectedStlFiles))
-                {
-                    return;
-                }
-                selectedStlFiles = value;
-                OnPropertyChanged();
-            }
-        }
+
         #endregion
 
         #region Files
 
         [ObservableProperty]
-        File3d file;
-
-        [ObservableProperty]
-        ObservableCollection<File3d> files = new();
+        File3d? file;
 
         [ObservableProperty]
         IList selectedFiles = new ArrayList();
@@ -149,13 +89,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
             SharedCalculatorInstance.OnGcodesChanged += SharedCalculatorInstance_OnGcodesChanged;
-            SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged; ;
-            //SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
+            SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged;
 
             Task.Run(OnDialogVisibleAsync);
         }
@@ -175,25 +110,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
             SharedCalculatorInstance.OnGcodesChanged += SharedCalculatorInstance_OnGcodesChanged;
-            SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged; ;
-            //SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
+            SharedCalculatorInstance.OnStlsChanged += SharedCalculatorInstance_OnStlsChanged;
 
             Task.Run(OnDialogVisibleAsync);
-        }
-
-        void LoadSettings()
-        {
-
         }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -208,7 +133,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e.NewItems)
+                            foreach (var gc in e?.NewItems)
                             {
                                 Stl newItem = (Stl)gc;
                                 if (newItem == null)
@@ -218,7 +143,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e.OldItems)
+                            foreach (var gc in e?.OldItems)
                             {
                                 Stl newItem = (Stl)gc;
                                 if (newItem == null)
@@ -254,7 +179,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e.NewItems)
+                            foreach (var gc in e?.NewItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -264,7 +189,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e.OldItems)
+                            foreach (var gc in e?.OldItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)

@@ -1,158 +1,53 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    class NewExcelExporterSettingDialogViewModel : ViewModelBase
+    public partial class NewExcelExporterSettingDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
+        [ObservableProperty]
+        bool isEdit;
+
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
+
+        [ObservableProperty]
+        string column = string.Empty;
+        partial void OnColumnChanged(string value)
+        {
+            Column = value.ToUpper();
         }
 
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id != value)
-                {
-                    _id = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        int row = 0;
 
-        string _column;
-        public string Column
-        {
-            get => _column;
-            set
-            {
-                if (_column != value)
-                {
-                    _column = value.ToUpper();
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        string worksheet = string.Empty;
 
-        int _row;
-        public int Row
-        {
-            get => _row;
-            set
-            {
-                if (_row != value)
-                {
-                    _row = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ExporterAttribute? property;
 
-        string _worksheet;
-        public string Worksheet
-        {
-            get => _worksheet;
-            set
-            {
-                if (_worksheet != value)
-                {
-                    _worksheet = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        List<ExporterAttribute> attributes = [];
 
-        ExporterAttribute _property;
-        public ExporterAttribute Property
-        {
-            get => _property;
-            set
-            {
-                if (_property != value)
-                {
-                    _property = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ExporterSettings? settings;
 
-        List<ExporterAttribute> _attributes = new();
-        public List<ExporterAttribute> Attributes
-        {
-            get => _attributes;
-            set
-            {
-                if (_attributes == value) return;
-                _attributes = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ExporterTarget target;
 
-        ExporterSettings _settings;
-        public ExporterSettings Settings
-        {
-            get => _settings;
-            set
-            {
-                if (_settings != value)
-                {
-                    _settings = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        ExporterTarget _target;
-        public ExporterTarget Target
-        {
-            get => _target;
-            set
-            {
-                if (_target != value)
-                {
-                    _target = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        List<string> _excelSheets = new();
-        public List<string> ExcelSheets
-        {
-            get => _excelSheets;
-            set
-            {
-                if (_excelSheets != value)
-                {
-                    _excelSheets = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        List<string> excelSheets = [];
 
         #endregion
 
@@ -162,8 +57,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewExcelExporterSettingDialogViewModel> cancelHandler,
             List<string> excelSheets,
             ExporterTarget target,
-            ExporterSettings settings = null,
-            IDialogCoordinator dialogCoordinator = null
+            ExporterSettings? settings = null,
+            IDialogCoordinator? dialogCoordinator = null
             )
         {
             _dialogCoordinator = dialogCoordinator ?? DialogCoordinator.Instance;
@@ -216,7 +111,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

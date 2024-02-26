@@ -1,13 +1,12 @@
 ﻿using AndreasReitberger.API.Repetier;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class RepetierServerSelectionDialogViewModel : ViewModelBase
+    public partial class RepetierServerSelectionDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -15,47 +14,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        RepetierClient _selectedServer;
-        public RepetierClient SelectedServer
-        {
-            get => _selectedServer;
-            set
-            {
-                if (_selectedServer != value)
-                {
-                    _selectedServer = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        RepetierClient? selectedServer;
 
-        ObservableCollection<RepetierClient> _servers = new();
-        public ObservableCollection<RepetierClient> Servers
-        {
-            get => _servers;
-            set
-            {
-                if (_servers != value)
-                {
-                    _servers = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        [ObservableProperty]
+        ObservableCollection<RepetierClient> servers = [];
 
-        string _errorMessage;
-        public string ErrorMessage
-        {
-            get => _errorMessage;
-            set
-            {
-                if (_errorMessage == value) return;
+        [ObservableProperty]
+        string errorMessage = string.Empty;
 
-                _errorMessage = value;
-                OnPropertyChanged();
-
-            }
-        }
         #endregion
 
         #region Constructor
@@ -81,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

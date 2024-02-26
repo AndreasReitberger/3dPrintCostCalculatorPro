@@ -1,110 +1,41 @@
 ﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewAddressDialogViewModel : ViewModelBase
+    public partial class NewAddressDialogViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
         #endregion
 
         #region Properties
-        bool _isEdit;
-        public bool IsEdit
-        {
-            get => _isEdit;
-            set
-            {
-                if (value == _isEdit)
-                    return;
+        [ObservableProperty]
+        bool isEdit;
 
-                _isEdit = value;
-                OnPropertyChanged();
-            }
-        }
-
-        Guid _id = Guid.NewGuid();
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value) return;
-                _id = value;
-                OnPropertyChanged();
-
-            }
-        }
+        [ObservableProperty]
+        Guid id = Guid.NewGuid();
 
         #region Address
 
-        string _supplement = string.Empty;
-        public string Supplement
-        {
-            get => _supplement;
-            set
-            {
-                if (_supplement == value) return;
-                _supplement = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string supplement = string.Empty;
 
-        string _street = string.Empty;
-        public string Street
-        {
-            get => _street;
-            set
-            {
-                if (_street == value) return;
-                _street = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string street = string.Empty;
 
-        string _zip = string.Empty;
-        public string Zip
-        {
-            get => _zip;
-            set
-            {
-                if (_zip == value) return;
-                _zip = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string zip = string.Empty;
 
-        string _city = string.Empty;
-        public string City
-        {
-            get => _city;
-            set
-            {
-                if (_city == value) return;
-                _city = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string city = string.Empty;
 
-        string _countryCode = string.Empty;
-        public string CountryCode
-        {
-            get => _countryCode;
-            set
-            {
-                if (_countryCode == value) return;
-                _countryCode = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        string countryCode = string.Empty;
+
         #endregion
 
         #endregion
@@ -114,16 +45,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewAddressDialogViewModel> saveCommand,
             Action<NewAddressDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Address address = null
+            Address? address = null
             )
         {
             SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -145,14 +72,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        void LoadSettings()
-        {
-
-        }
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

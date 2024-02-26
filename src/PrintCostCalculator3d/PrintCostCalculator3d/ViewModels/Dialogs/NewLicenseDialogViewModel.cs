@@ -1,141 +1,54 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
-using System;
 using System.Security;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
-    public class NewLicenseDialogViewModel : ViewModelBase
+    public partial class NewLicenseDialogViewModel : ViewModelBase
     {
-        #region Properties
-        Guid _id = Guid.Empty;
-        public Guid Id
-        {
-            get => _id;
-            set
-            {
-                if (_id == value)
-                    return;
-
-                _id = value;
-                OnPropertyChanged();
-            }
-        }
-        string uniqueIdentifier = string.Empty;
-        public string UniqueIdentifier
-        {
-            get => uniqueIdentifier;
-            set
-            {
-                if (uniqueIdentifier == value)
-                    return;
-
-                uniqueIdentifier = value;
-                OnPropertyChanged();
-            }
-        }
-
-        string _name = "License";
-        public string Name
-        {
-            get => _name;
-        }
-
-        string _text = string.Empty;
-        public string Text
-        {
-            get => _text;
-            set
-            {
-                if (value == _text)
-                    return;
-
-                _text = value;
-                OnPropertyChanged();
-            }
-        }
-
-        SecureString _license = new();
-        public SecureString License
-        {
-            get => _license;
-            set
-            {
-                if (value == _license)
-                    return;
-
-                _license = value;
-
-                if (!IsLoading)
-                {
-                    HasCredentialInfoChanged();
-                    ValidatePassword();
-                }
-
-                OnPropertyChanged();
-            }
-        }
+        #region Variables
 
         readonly CredentialInfo _credentialInfo;
+        #endregion
 
-        bool _credentialInfoChanged;
-        public bool CredentialInfoChanged
+        #region Properties
+        [ObservableProperty]
+        Guid id = Guid.Empty;
+
+        [ObservableProperty]
+        string uniqueIdentifier = string.Empty;
+
+        [ObservableProperty]
+        string name = "License";
+
+        [ObservableProperty]
+        string text = string.Empty;
+
+        [ObservableProperty]
+        SecureString license = new();
+        partial void OnLicenseChanged(SecureString value)
         {
-            get => _credentialInfoChanged;
-            set
+            if (!IsLoading)
             {
-                if (value == _credentialInfoChanged)
-                    return;
-
-                _credentialInfoChanged = value;
-                OnPropertyChanged();
+                HasCredentialInfoChanged();
+                ValidatePassword();
             }
         }
 
-        bool _passwordIsEmpty;
-        public bool PasswordIsEmpty
-        {
-            get => _passwordIsEmpty;
-            set
-            {
-                if (value == _passwordIsEmpty)
-                    return;
+        [ObservableProperty]
+        bool credentialInfoChanged;
 
-                _passwordIsEmpty = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool passwordIsEmpty;
 
-        bool _licenseFormatIsValid;
-        public bool LicenseFormatIsValid
-        {
-            get => _licenseFormatIsValid;
-            set
-            {
-                if (value == _licenseFormatIsValid)
-                    return;
+        [ObservableProperty]
+        bool licenseFormatIsValid;
 
-                _licenseFormatIsValid = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isEdited;
 
-        bool _isEdited;
-        public bool IsEdited
-        {
-            get => _isEdited;
-            set
-            {
-                if (value == _isEdited)
-                    return;
-
-                _isEdited = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor
@@ -151,7 +64,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            _isEdited = isEdited;
+            IsEdited = isEdited;
 
             _credentialInfo = new CredentialInfo();
             IsLoading = false;
@@ -159,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, Models.Events.LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
@@ -183,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             PasswordIsEmpty = License == null || License.Length == 0;
             LicenseFormatIsValid = LicenseManager.FormatCheck.IsMatch(SecureStringHelper.ConvertToString(License))
                 || LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(License));
-            Text = !_licenseFormatIsValid ? Strings.LicenseFormatInvalid : Strings.LicenseFormatValid;
+            Text = !LicenseFormatIsValid ? Strings.LicenseFormatInvalid : Strings.LicenseFormatValid;
         }
         #endregion
     }

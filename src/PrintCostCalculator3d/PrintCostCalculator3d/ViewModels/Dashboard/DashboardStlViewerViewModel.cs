@@ -35,7 +35,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
-    public class DashboardStlViewerViewModel : ViewModelBase
+    public partial class DashboardStlViewerViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -45,51 +45,38 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Properties
 
         #region ModulState
-        public DashboardTabContentType TabContentType { get; set; }
+
+        [ObservableProperty]
+        DashboardTabContentType tabContentType;
         #endregion
 
         #region Expander
-        bool _expandProfileView;
-        public bool ExpandProfileView
-        {
-            get => _expandProfileView;
-            set
-            {
-                if (value == _expandProfileView)
-                    return;
 
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ExpandView, value);
-                }
-                _expandProfileView = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(false);
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool expandProfileView;
+        partial void OnExpandProfileViewChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ExpandView, value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(false);
         }
 
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 
-        GridLength _profileWidth;
-        public GridLength ProfileWidth
+        [ObservableProperty]
+        GridLength profileWidth;
+        partial void OnProfileWidthChanged(GridLength value)
         {
-            get => _profileWidth;
-            set
+            if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
             {
-                if (value == _profileWidth)
-                    return;
-
-                if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ProfileWidth, value.Value);
-                }
-                _profileWidth = value;
-                if (_canProfileWidthChange)
-                    ResizeProfile(true);
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeInfo_ProfileWidth, value.Value);
             }
+            if (_canProfileWidthChange)
+                ResizeProfile(true);
         }
 
         #endregion
@@ -97,39 +84,20 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region 3dModel
         HelixToolkitScene scene;
         public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
-        public ObservableCollection<Animation> Animations { get; } = new ObservableCollection<Animation>();
+        public ObservableCollection<Animation> Animations { get; } = [];
 
-        //NodeAnimationUpdater animationUpdater;
         readonly CompositionTargetEx compositeHelper = new();
 
         public TextureModel EnvironmentMap { get; }
 
-        bool _renderEnviromentMap = false;
-        public bool RenderEnvironmentMap
-        {
-            get => _renderEnviromentMap;
-            set
-            {
-                if (_renderEnviromentMap == value) return;
-                _renderEnviromentMap = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool renderEnvironmentMap = false;
 
-        EffectsManager _effectManager = GlobalStaticConfiguration.DefaulftEffectManager;
-        public EffectsManager EffectsManager
-        {
-            get => _effectManager;
-            set
-            {
-                if (_effectManager == value)
-                    return;
-                _effectManager = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        EffectsManager effectManager = GlobalStaticConfiguration.DefaulftEffectManager;
 
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera _stl3dCamera = new()
+        [ObservableProperty]
+        HelixToolkit.Wpf.SharpDX.PerspectiveCamera stl3dCamera = new()
         {
             LookDirection = new Vector3D(0, -10, -10),
             Position = new Point3D(0, 125, 125),
@@ -138,157 +106,86 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             NearPlaneDistance = 0.1f,
 
         };
-        public HelixToolkit.Wpf.SharpDX.PerspectiveCamera Stl3dCamera
-        {
-            get => _stl3dCamera;
-            set
-            {
-                if (_stl3dCamera == value)
-                    return;
-                _stl3dCamera = value;
-                OnPropertyChanged();
-            }
-        }
 
         #endregion
 
         #region Stl
 
-        bool _isLoadingStl = false;
-        public bool IsLoadingStl
-        {
-            get => _isLoadingStl;
-            set
-            {
-                if (_isLoadingStl == value)
-                    return;
-                _isLoadingStl = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        bool isLoadingStl = false;
 
-        Stl _stlFile;
-        public Stl StlFile
+        [ObservableProperty]
+        Stl stlFile;
+        partial void OnStlFileChanged(Stl value)
         {
-            get => _stlFile;
-            set
+            if (value != SharedCalculatorInstance.StlFile)
+                SharedCalculatorInstance.StlFile = value;
+            if (value is not null)
             {
-                if (_stlFile == value) return;
-                _stlFile = value;
-                if (_stlFile != SharedCalculatorInstance.StlFile)
-                    SharedCalculatorInstance.StlFile = value;
-                if (_stlFile != null)
+                if (!IsLoadingStl)
                 {
-                    if (!IsLoadingStl)
-                    {
-                        string path = _stlFile.StlFilePath;
-                        Read3dFile(path);
-                    }
+                    Read3dFile(value.StlFilePath);
                 }
-                else
-                {
-                    Clear3dViewer();
-                }
-                OnPropertyChanged();
             }
-        }
-
-        ObservableCollection<Stl> _stlFiles = new();
-        public ObservableCollection<Stl> StlFiles
-        {
-            get => _stlFiles;
-            set
+            else
             {
-                if (_stlFiles == value) return;
-                _stlFiles = value;
-                SharedCalculatorInstance.StlFiles = _stlFiles;
-                OnPropertyChanged();
-
+                Clear3dViewer();
             }
         }
 
-        IList _selectedStlFiles = new ArrayList();
-        public IList SelectedStlFiles
+        [ObservableProperty]
+        ObservableCollection<Stl> stlFiles = [];
+        partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
-            get => _selectedStlFiles;
-            set
-            {
-                if (Equals(value, _selectedStlFiles))
-                    return;
-                _selectedStlFiles = value;
-                OnPropertyChanged();
-            }
+            SharedCalculatorInstance.StlFiles = value;
         }
+
+        [ObservableProperty]
+        IList selectedStlFiles = new ArrayList();
+
         #endregion
 
         #endregion
 
         #region Settings 
-        bool _showCameraInfo = false;
-        public bool ShowCameraInfo
+
+        [ObservableProperty]
+        bool showCameraInfo = false;
+        partial void OnShowCameraInfoChanged(bool value)
         {
-            get => _showCameraInfo;
-            set
+            if (!IsLoading)
             {
-                if (_showCameraInfo == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
-                }
-                _showCameraInfo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_ShowCameraInfo, value);
             }
         }
 
-        bool _viewerRotateAroundMouseDownPoint = true;
-        public bool ViewerRotateAroundMouseDownPoint
+        [ObservableProperty]
+        bool viewerRotateAroundMouseDownPoint = true;
+        partial void OnViewerRotateAroundMouseDownPointChanged(bool value)
         {
-            get => _viewerRotateAroundMouseDownPoint;
-            set
+            if (!IsLoading)
             {
-                if (_viewerRotateAroundMouseDownPoint == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, value);
-                }
-                _viewerRotateAroundMouseDownPoint = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, value);
             }
         }
 
-        bool _showGcodeInfos = false;
-        public bool ShowGcodeInfos
+        [ObservableProperty]
+        bool showGcodeInfos = false;
+        partial void OnShowGcodeInfosChanged(bool value)
         {
-            get => _showGcodeInfos;
-            set
+            if (!IsLoading)
             {
-                if (_showGcodeInfos == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
-                }
-                _showGcodeInfos = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeInfos, value);
             }
         }
 
-        bool _showGcodeGrid = false;
-        public bool ShowGcodeGrid
+        [ObservableProperty]
+        bool showGcodeGrid = false;
+        partial void OnShowGcodeGridChanged(bool value)
         {
-            get => _showGcodeGrid;
-            set
+            if (!IsLoading)
             {
-                if (_showGcodeGrid == value)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
-                }
-                _showGcodeGrid = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_ShowGcodeGrid, value);
             }
         }
 
@@ -359,7 +256,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Events
-        void LicenseManager_OnLicenseStateChanged(object sender, LicenseStateChangedEventArgs e)
+        void LicenseManager_OnLicenseStateChanged(object? sender, LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;

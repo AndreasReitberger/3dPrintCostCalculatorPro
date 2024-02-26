@@ -11,7 +11,6 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
@@ -29,9 +28,9 @@ namespace PrintCostCalculator3d
 #endif
     {
         #region PropertyChangedEventHandler
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

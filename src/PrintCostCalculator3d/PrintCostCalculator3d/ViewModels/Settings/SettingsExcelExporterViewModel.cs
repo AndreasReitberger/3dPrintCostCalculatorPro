@@ -1,15 +1,11 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Database;
-using PrintCostCalculator3d.Models.Dispatch;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -20,7 +16,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
-    class SettingsExcelExporterViewModel : ViewModelBase
+    public partial class SettingsExcelExporterViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -28,139 +24,54 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
 
-        string _LocationExcelTemplatedPath;
-        public string LocationExcelTemplatedPath
+        [ObservableProperty]
+        string locationExcelTemplatedPath = string.Empty;
+        partial void OnLocationExcelTemplatedPathChanged(string value)
         {
-            get => _LocationExcelTemplatedPath;
-            set
+            if (!IsLoading)
             {
-                if (value == _LocationExcelTemplatedPath)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_TemplatePath, value);
-                }
-
-                _LocationExcelTemplatedPath = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_TemplatePath, value);
             }
         }
 
-        ObservableCollection<ExporterTemplate> _templates = new();
-        public ObservableCollection<ExporterTemplate> Templates
+        [ObservableProperty]
+        ObservableCollection<ExporterTemplate> templates = [];
+        partial void OnTemplatesChanged(ObservableCollection<ExporterTemplate> value)
         {
-            get => _templates;
-            set
+            if (!IsLoading)
             {
-                if (value == _templates)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_Templates, value);
-                }
-                _templates = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_Templates, value);
             }
         }
 
-        string _Name;
-        public string Name
-        {
-            get => _Name;
-            set
-            {
-                if (value == _Name)
-                    return;
+        [ObservableProperty]
+        string name = string.Empty;
 
-                _Name = value;
-                OnPropertyChanged();
-            }
-        }
-        List<string> _excelSheets = new();
-        public List<string> ExcelSheets
-        {
-            get => _excelSheets;
-            set
-            {
-                if (value == _excelSheets)
-                    return;
+        [ObservableProperty]
+        List<string> excelSheets = [];
 
-                _excelSheets = value;
-                OnPropertyChanged();
+        [ObservableProperty]
+        bool writeToTemplate = true;
+        partial void OnWriteToTemplateChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
             }
         }
 
-        bool _writeToTemplate = true;
-        public bool WriteToTemplate
-        {
-            get => _writeToTemplate;
-            set
-            {
-                if (value == _writeToTemplate)
-                    return;
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, value);
-                }
+        [ObservableProperty]
+        bool showTemplateParameters = true;
 
-                _writeToTemplate = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ICollectionView? templateViews;
 
-        bool _showTemplateParameters = true;
-        public bool ShowTemplateParameters
-        {
-            get => _showTemplateParameters;
-            set
-            {
-                if (value == _showTemplateParameters)
-                    return;
+        [ObservableProperty]
+        ExporterSettings? selectedSetting;
 
-                _showTemplateParameters = value;
-                OnPropertyChanged();
-            }
-        }
+        [ObservableProperty]
+        ExporterTemplate? selectedTemplateView;
 
-        ICollectionView _templateViews;
-        public ICollectionView TemplateViews
-        {
-            get => _templateViews;
-            set
-            {
-                if (_templateViews != value)
-                {
-                    _templateViews = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        ExporterSettings _selectedSetting;
-        public ExporterSettings SelectedSetting
-        {
-            get => _selectedSetting;
-            set
-            {
-                if (_selectedSetting == value) return;
-                _selectedSetting = value;
-                OnPropertyChanged();
-            }
-        }
-
-        ExporterTemplate _selectedTemplateView;
-        public ExporterTemplate SelectedTemplateView
-        {
-            get => _selectedTemplateView;
-            set
-            {
-                if (_selectedTemplateView != value)
-                {
-                    _selectedTemplateView = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
         #endregion   
 
         #region Constructor, LoadSettings
