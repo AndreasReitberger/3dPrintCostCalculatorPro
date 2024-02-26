@@ -69,8 +69,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             ReadFile(value);
         }
 
-        public string FileName => string.IsNullOrEmpty(FilePath) ? 
-            string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty) : 
+        public string FileName => string.IsNullOrEmpty(FilePath) ?
+            string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty) :
             string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
 
         [ObservableProperty]

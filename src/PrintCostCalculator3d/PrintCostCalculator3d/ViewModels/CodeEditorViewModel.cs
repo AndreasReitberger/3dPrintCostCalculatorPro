@@ -57,7 +57,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         public new string Title
         {
-            get => Path.GetFileName(FilePath) + (IsDirty ? "*" : string.Empty);          
+            get => Path.GetFileName(FilePath) + (IsDirty ? "*" : string.Empty);
             set
             {
                 base.Title = value;

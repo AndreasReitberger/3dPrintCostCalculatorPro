@@ -85,15 +85,15 @@ namespace PrintCostCalculator3d.ViewModels
         string searchSlicer = string.Empty;
         partial void OnSearchSlicerChanged(string value)
         {
-                SlicerViews?.Refresh();
+            SlicerViews?.Refresh();
 
-                ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
-                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                view.Filter = o =>
-                {
-                    SlicerViewInfo? p = o as SlicerViewInfo;
-                    return p.Name.Contains(value);
-                };
+            ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
+            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            view.Filter = o =>
+            {
+                SlicerViewInfo? p = o as SlicerViewInfo;
+                return p.Name.Contains(value);
+            };
         }
 
         [ObservableProperty]

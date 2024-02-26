@@ -76,7 +76,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (_canProfileWidthChange)
                 ResizeProfile(false);
         }
- 
+
         bool _canProfileWidthChange = true;
         double _tempProfileWidth;
 

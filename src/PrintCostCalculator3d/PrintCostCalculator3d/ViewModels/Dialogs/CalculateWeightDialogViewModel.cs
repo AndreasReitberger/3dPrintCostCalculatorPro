@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         ObservableCollection<Unit> units = new(
             Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
             );
-   
+
         #endregion
 
         #endregion

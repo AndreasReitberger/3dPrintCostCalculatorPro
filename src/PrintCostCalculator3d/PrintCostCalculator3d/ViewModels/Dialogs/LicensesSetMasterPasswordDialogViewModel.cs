@@ -26,7 +26,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Constructor
         public LicensesSetMasterPasswordDialogViewModel(
-            Action<LicensesSetMasterPasswordDialogViewModel> saveCommand, 
+            Action<LicensesSetMasterPasswordDialogViewModel> saveCommand,
             Action<LicensesSetMasterPasswordDialogViewModel> cancelHandler
             )
         {

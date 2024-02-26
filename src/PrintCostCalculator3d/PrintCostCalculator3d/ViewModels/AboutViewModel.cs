@@ -187,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels
         void LicenseManager_OnLicenseStateChanged(object? sender, Models.Events.LicenseStateChangedEventArgs e)
         {
             if (e == null) return;
-            DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid );
+            DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid);
         }
         void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
         {

@@ -26,7 +26,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         Guid id = Guid.NewGuid();
-        
+
         [ObservableProperty]
         string name = string.Empty;
 

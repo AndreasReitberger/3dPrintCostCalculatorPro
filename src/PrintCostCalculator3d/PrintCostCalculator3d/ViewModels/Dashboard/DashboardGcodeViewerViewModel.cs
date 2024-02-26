@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         ObservableCollection<Gcode> gcodes = [];
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-                SharedCalculatorInstance.Gcodes = value;
+            SharedCalculatorInstance.Gcodes = value;
         }
 
         [ObservableProperty]
