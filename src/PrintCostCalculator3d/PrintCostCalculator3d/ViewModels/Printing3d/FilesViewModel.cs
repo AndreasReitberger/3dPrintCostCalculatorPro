@@ -69,13 +69,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
                 view.Filter = o =>
                 {
-                    FileViewInfo? m = o as FileViewInfo;
+                    if (o is not FileViewInfo p) return false;
                     string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                     if (patterns.Length == 1 || patterns.Length == 0)
-                        return m.Name.ToLower().Contains(value.ToLower());
+                        return p.Name.ToLower().Contains(value.ToLower());
                     else
                     {
-                        return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.File.FilePath.ToLower().Contains);
+                        return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.File.FilePath.ToLower().Contains);
                     }
                 };
             }

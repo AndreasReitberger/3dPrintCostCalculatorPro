@@ -540,14 +540,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 // Possible to be called on a background task
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
-                    MaterialTypeViews.Refresh();
+                    MaterialTypeViews?.Refresh();
                     ICollectionView view = CollectionViewSource.GetDefaultView(MaterialTypeViews);
                     IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
 
                     view.Filter = o =>
                     {
-                        Material3dType? type = o as Material3dType;
-                        return type?.Family == materialKind;
+                        if (o is not Material3dType p) return false;
+                        return p?.Family == materialKind;
                     };
 
                     List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();

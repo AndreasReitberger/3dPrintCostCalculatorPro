@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Manufacturer? p = o as Manufacturer;
+                if (o is not Manufacturer p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p.Name.ToLower().Contains(value.ToLower());
@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Supplier? p = o as Supplier;
+                if (o is not Supplier p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p.Name.ToLower().Contains(value.ToLower());

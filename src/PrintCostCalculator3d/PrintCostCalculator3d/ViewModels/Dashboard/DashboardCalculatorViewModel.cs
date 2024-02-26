@@ -938,7 +938,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                PrinterViewInfo? p = o as PrinterViewInfo;
+                if (o is not PrinterViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p.Name.ToLower().Contains(value.ToLower());
@@ -959,7 +959,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                CalculationViewInfo? p = o as CalculationViewInfo;
+                if (o is not CalculationViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
                     return p.Name.ToLower().Contains(value.ToLower());
@@ -980,13 +980,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                MaterialViewInfo? m = o as MaterialViewInfo;
+                if (o is not MaterialViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
-                    return m.Name.ToLower().Contains(value.ToLower()) || m.Material.SKU.ToLower().Contains(value.ToLower());
+                    return p.Name.ToLower().Contains(value.ToLower()) || p.Material.SKU.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Material.SKU.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Material.SKU.ToLower().Contains);
                 }
             };
         }
@@ -1001,13 +1001,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                WorkstepViewInfo? m = o as WorkstepViewInfo;
+                if (o is not WorkstepViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
-                    return m.Name.ToLower().Contains(value.ToLower());
+                    return p.Name.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(m.Name.ToLower().Contains) || patterns.Any(m.Workstep.Category.Name.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Workstep.Category.Name.ToLower().Contains);
                 }
             };
         }
@@ -1020,8 +1020,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Stl? m = o as Stl;
-                return m.FileName.Contains(value) || m.StlFilePath.Contains(value) || Regex.IsMatch(m.FileName, value, RegexOptions.IgnoreCase);
+                if (o is not Stl p) return false;
+                return p.FileName.Contains(value) || p.StlFilePath.Contains(value) || Regex.IsMatch(p.FileName, value, RegexOptions.IgnoreCase);
             };
         }
 
@@ -1033,8 +1033,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
-                Gcode? gc = o as Gcode;
-                return gc.FileName.Contains(value) || gc.FilePath.Contains(value) || Regex.IsMatch(gc.FileName, value, RegexOptions.IgnoreCase);
+                if (o is not Gcode p) return false;
+                return p.FileName.Contains(value) || p.FilePath.Contains(value) || Regex.IsMatch(p.FileName, value, RegexOptions.IgnoreCase);
             };
         }
 

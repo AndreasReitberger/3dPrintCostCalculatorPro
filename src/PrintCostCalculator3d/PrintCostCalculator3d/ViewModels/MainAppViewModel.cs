@@ -41,6 +41,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Variables
         IDialogCoordinator _dialogCoordinator;
         readonly Logger Logger = Logger.Instance;
+        ApplicationName? _filterLastViewName;
+        int? _filterLastCount;
         #endregion
 
         #region Fields
@@ -75,12 +77,15 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         bool closeApplication;
 
-
         [ObservableProperty]
         string cultureCode = string.Empty;
 
         [ObservableProperty]
+        bool overwriteCurrency = false;
+
+        [ObservableProperty]
         ApplicationName? currentApplicationViewName;
+
         [ObservableProperty]
         ObservableCollection<ApplicationViewInfo> availableApplications = [];
 
@@ -143,9 +148,6 @@ namespace PrintCostCalculator3d.ViewModels
                 ChangeApplicationView(value.Name);
             }
         }
-
-        ApplicationName _filterLastViewName;
-        int? _filterLastCount;
 
         [ObservableProperty]
         string search = string.Empty;
