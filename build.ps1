@@ -25,7 +25,7 @@ if (Test-Path -Path $BuildPath) {
 $Date = Get-Date
 $Patch = 0
 $VersionString = "$($Date.Year).$($Date.Month).$($Date.Day).$Patch"
-$VersionString = "1.4.8.$Patch"
+$VersionString = "1.5.0.$Patch"
 
 # Update assembly version
 $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
