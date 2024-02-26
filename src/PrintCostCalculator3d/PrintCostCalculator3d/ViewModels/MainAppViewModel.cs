@@ -113,10 +113,11 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        ApplicationName? _currentApplicationViewName;
+        [ObservableProperty]
+        ApplicationName? currentApplicationViewName;
 
-
-        ObservableCollection<ApplicationViewInfo> _availableApplications;
+        [ObservableProperty]
+        ObservableCollection<ApplicationViewInfo> availableApplications = [];
 
         ICollectionView _applications;
         public ICollectionView Applications
@@ -131,40 +132,22 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public bool IsCheckingLicenseInfo
+        [ObservableProperty]
+        bool isCheckingLicenseInfo = true;
+
+        [ObservableProperty]
+        bool expandApplicationView;
+        partial void OnExpandApplicationViewChanged(bool value)
         {
-            get => _isCheckingLicenseInfo;
-            set
+            if (!IsLoading)
             {
-                if (value == _isCheckingLicenseInfo)
-                    return;
-                _isCheckingLicenseInfo = value;
-                OnPropertyChanged();
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Application_ExpandApplicationView, value);
+            }
+            if (!value)
+            {
+                ClearSearchOnApplicationListMinimize();
             }
         }
-        bool _isCheckingLicenseInfo = true;
-
-        public bool ExpandApplicationView
-        {
-            get => _expandApplicationView;
-            set
-            {
-                if (value == _expandApplicationView)
-                    return;
-
-                if (!IsLoading)
-                {
-                    DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Application_ExpandApplicationView, value);
-                }
-                if (!value)
-                {
-                    ClearSearchOnApplicationListMinimize();
-                }
-                _expandApplicationView = value;
-                OnPropertyChanged();
-            }
-        }
-        bool _expandApplicationView;
 
         bool _isApplicationListOpen;
         public bool IsApplicationListOpen
@@ -1167,18 +1150,18 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
             bool listUpdated = false;
-            _availableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
-            if (_availableApplications == null || _availableApplications.Count == 0)
+            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
+            if (AvailableApplications == null || AvailableApplications.Count == 0)
             {
-                _availableApplications = new ObservableCollection<ApplicationViewInfo>(ApplicationViewManager.GetList());
-                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, _availableApplications);
+                AvailableApplications = new ObservableCollection<ApplicationViewInfo>(ApplicationViewManager.GetList());
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
             }
             else
             {
                 foreach (ApplicationViewInfo info in ApplicationViewManager.GetList())
                 {
                     bool isInList = false;
-                    foreach (ApplicationViewInfo app in _availableApplications)
+                    foreach (ApplicationViewInfo app in AvailableApplications)
                     {
                         if (info.Name == app.Name)
                         {
@@ -1188,17 +1171,17 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     if (!isInList)
                     {
-                        _availableApplications.Add(info);
+                        AvailableApplications.Add(info);
                         listUpdated = true;
                     }
                 }
             }
             if (listUpdated)
             {
-                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, _availableApplications);
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
             }
 
-            Applications = new CollectionViewSource { Source = _availableApplications }.View;
+            Applications = new CollectionViewSource { Source = AvailableApplications }.View;
             Applications.SortDescriptions.Add(new SortDescription(nameof(ApplicationViewInfo.Name), ListSortDirection.Ascending)); // Always have the same order, even if it is translated...
             Applications.Filter = o =>
             {
@@ -1217,7 +1200,7 @@ namespace PrintCostCalculator3d.ViewModels
                 regex.Replace(info.Name.ToString(), "").IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
             };
 
-            _availableApplications.CollectionChanged += (sender, args) => Applications.Refresh();
+            AvailableApplications.CollectionChanged += (sender, args) => Applications.Refresh();
 
             Applications.CollectionChanged += (sender, args) => Applications.Refresh();
 
@@ -1249,10 +1232,10 @@ namespace PrintCostCalculator3d.ViewModels
             Stopwatch watch = new();
             StopWatchHelper.Start(ref watch, methodName, logger);
 #endif
-            if (!refresh && _currentApplicationViewName == name)
+            if (!refresh && CurrentApplicationViewName == name)
                 return;
 
-            switch (_currentApplicationViewName)
+            switch (CurrentApplicationViewName)
             {
                 case ApplicationName.RepetierServerProDashboard:
                     _repetierDashboardView?.OnViewHide();
@@ -1367,7 +1350,7 @@ namespace PrintCostCalculator3d.ViewModels
                 default:
                     throw new ArgumentOutOfRangeException(nameof(name), name, null);
             }
-            _currentApplicationViewName = name;
+            CurrentApplicationViewName = name;
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, methodName, logger);
             watch = null;

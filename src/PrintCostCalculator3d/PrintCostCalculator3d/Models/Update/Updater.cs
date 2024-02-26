@@ -100,9 +100,10 @@ namespace PrintCostCalculator3d.Models.Update
                           }
                       });
                   }
-                  catch (Exception)
+                  catch (Exception exc)
                   {
                       OnError();
+                      EventManager.Instance.LogError(exc, true);
                   }
               });
         }

@@ -85,7 +85,6 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (value == _showUpdaterMessage)
                     return;
-
                 _showUpdaterMessage = value;
                 OnPropertyChanged();
             }
@@ -123,19 +122,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         public ICollectionView ResourcesView { get; }
 
-        ResourceInfo _selectedResourceInfo;
-        public ResourceInfo SelectedResourceInfo
-        {
-            get => _selectedResourceInfo;
-            set
-            {
-                if (value == _selectedResourceInfo)
-                    return;
+        [ObservableProperty]
+        ResourceInfo? selectedResourceInfo;
 
-                _selectedResourceInfo = value;
-                OnPropertyChanged();
-            }
-        }
         #endregion
 
         #region Constructor

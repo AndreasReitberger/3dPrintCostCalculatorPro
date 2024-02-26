@@ -184,7 +184,7 @@
                             </DataTemplate>
                         </CustomControls:MultiSelectListBox.ItemTemplate>
                         <CustomControls:MultiSelectListBox.ItemContainerStyle>
-                            <Style TargetType="{x:Type ListBoxItem}">
+                            <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                                 <Setter Property="IsSelected" Value="{Binding Selected}"/>
                                 <Setter Property="Template">
@@ -268,13 +268,6 @@
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
                                 <Setter Property="Text" Value="{x:Static localization:Strings.UseSelectedMaterial}"/>
-                                <Style.Triggers>
-                                    <DataTrigger 
-                                        Binding="{Binding IsEdit}"
-                                        Value="True">
-                                        <Setter Property="Text" Value="{x:Static localization:Strings.SaveChanges}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>

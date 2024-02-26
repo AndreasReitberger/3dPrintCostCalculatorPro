@@ -79,7 +79,7 @@
                             </DataTemplate>
                         </CustomControls:MultiSelectListBox.ItemTemplate>
                         <CustomControls:MultiSelectListBox.ItemContainerStyle>
-                            <Style TargetType="{x:Type ListBoxItem}">
+                            <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                 <Setter Property="Padding" Value="0"/>
                                 <Setter Property="Margin" Value="6"/>
                                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
