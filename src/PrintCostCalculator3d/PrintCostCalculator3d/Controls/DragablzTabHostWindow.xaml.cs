@@ -1,10 +1,7 @@
-﻿using System;
-using Dragablz;
-using PrintCostCalculator3d.Views;
+﻿using Dragablz;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.Controls
 {
@@ -14,9 +11,9 @@ namespace PrintCostCalculator3d.Controls
     public partial class DragablzTabHostWindow : INotifyPropertyChanged
     {
         #region PropertyChangedEventHandler
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

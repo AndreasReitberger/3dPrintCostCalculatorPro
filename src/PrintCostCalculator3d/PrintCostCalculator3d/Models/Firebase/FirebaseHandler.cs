@@ -109,7 +109,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             }
         }
 
-        public void SubscribeUserSettings(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public void SubscribeUserSettings(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task>? onDataChanged = null)
         {
             try
             {

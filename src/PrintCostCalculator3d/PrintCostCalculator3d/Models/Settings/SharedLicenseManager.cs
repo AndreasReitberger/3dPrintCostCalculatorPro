@@ -977,14 +977,14 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Private
-        async Task<string> BaseRestApiCallAsync(
+        async Task<string?> BaseRestApiCallAsync(
             string command,
             Method method = Method.Get,
-            Dictionary<string, string> parameters = null,
-            CancellationTokenSource cts = default
+            Dictionary<string, string>? parameters = null,
+            CancellationTokenSource? cts = default
             )
         {
-            string result = string.Empty;
+            string? result = string.Empty;
             if (cts == default)
             {
                 cts = new(10000);
@@ -1011,13 +1011,13 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        async Task<string> BaseEnvatoRestApiCallAsync(
+        async Task<string?> BaseEnvatoRestApiCallAsync(
             string command,
             Method method = Method.Get,
-            Dictionary<string, string> parameters = null,
-            CancellationTokenSource cts = default)
+            Dictionary<string, string>? parameters = null,
+            CancellationTokenSource? cts = default)
         {
-            string result = string.Empty;
+            string? result = string.Empty;
             if (cts == default)
             {
                 cts = new(10000);
@@ -1047,7 +1047,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
+        async Task<ActivationResponseWooSl[]?> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
             try
             {
@@ -1070,7 +1070,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     parameters.Add("domain", license.ID.ToString());
                 }
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
+                string? jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
 #if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
@@ -1080,7 +1080,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     ));
 #endif
 
-                ActivationResponseWooSl[] result = JsonConvertHelper.ToObject<ActivationResponseWooSl[]>(jsonResult);
+                ActivationResponseWooSl[] result = JsonConvertHelper.ToObject<ActivationResponseWooSl[]>(jsonResult ?? "");
                 return result;
             }
             catch (Exception exc)
@@ -1104,7 +1104,7 @@ namespace PrintCostCalculator3d.Models.Settings
         /// </summary>
         /// <param name="action">The action.</param>
         /// <returns></returns>
-        async Task<CodeVersionResponseWooSl[]> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license = null)
+        async Task<CodeVersionResponseWooSl[]?> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo? license = null)
         {
             try
             {
@@ -1123,7 +1123,7 @@ namespace PrintCostCalculator3d.Models.Settings
                         parameters.Add("domain", license.ID.ToString());
                     }
                 }
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
+                string? jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
                 CodeVersionResponseWooSl[] result = JsonConvertHelper.ToObject<CodeVersionResponseWooSl[]>(jsonResult);
                 return result;
             }
@@ -1182,7 +1182,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return string.Empty;
         }
 
-        public async Task<bool> IsLicenseValidAsync(LicenseInfo License)
+        public async Task<bool> IsLicenseValidAsync(LicenseInfo? License)
         {
             try
             {

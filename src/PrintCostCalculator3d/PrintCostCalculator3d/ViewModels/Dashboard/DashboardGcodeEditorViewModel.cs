@@ -645,7 +645,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         #endregion
 
-        public void AddTab(string host = null)
+        public void AddTab(string? host = null)
         {
             _tabId++;
 

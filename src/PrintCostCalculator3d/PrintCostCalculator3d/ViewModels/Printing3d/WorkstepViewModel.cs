@@ -177,7 +177,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
                         CreateViewInfos();
                         IsLoadingWorksteps = false;
                     });

@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 await client
                     .Child("users")
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     .Child(child)
                     .PutAsync(settings);
             }
@@ -128,7 +128,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 EventManager.Instance.LogError(exc);
             }
         }
-        public async Task AddOrUpdateUserDataAsync<T>(T data, string child = null, bool appendData = true)
+        public async Task AddOrUpdateUserDataAsync<T>(T data, string? child = null, bool appendData = true)
         {
             try
             {
@@ -150,13 +150,13 @@ namespace PrintCostCalculator3d.Models.Firebase
                 if (child is not null)
                     await client
                         .Child("users")
-                        .Child(CurrentUser.User.Uid)
+                        .Child(CurrentUser?.User?.Uid)
                         .Child(child)
                         .PutAsync(data);
                 else
                     await client
                         .Child("users")
-                        .Child(CurrentUser.User.Uid)
+                        .Child(CurrentUser?.User?.Uid)
                         .PutAsync(data);
             }
             catch (Exception exc)
@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
         public async Task<Dictionary<string, Tuple<object, Type>>> GetAppSettingsDictionaryAsync(string child = "settings")
         {
-            Dictionary<string, Tuple<object, Type>> result = new();
+            Dictionary<string, Tuple<object, Type>> result = [];
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client
                     .Child("users")
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     .Child(child)
                     ;
                 string listJson = await t.OnceAsJsonAsync();
@@ -244,9 +244,9 @@ namespace PrintCostCalculator3d.Models.Firebase
             }
             return result;
         }
-        public async Task<T> GetUserDataAsync<T>(string child = null, string userPath = "users")
+        public async Task<T?> GetUserDataAsync<T>(string? child = null, string userPath = "users")
         {
-            T result = default;
+            T? result = default;
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -254,11 +254,11 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = child is not null ? client
                     .Child(userPath)
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     .Child(child)
                     : client
                     .Child(userPath)
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     ;
                 string listJson = await t.OnceAsJsonAsync();
                 result = JsonConvertHelper.ToObject<T>(listJson);
@@ -271,9 +271,9 @@ namespace PrintCostCalculator3d.Models.Firebase
             }
             return result;
         }
-        public async Task<T> GetDefaultDataAsync<T>(string child)
+        public async Task<T?> GetDefaultDataAsync<T>(string child)
         {
-            T result = default;
+            T? result = default;
             try
             {
                 // Don't sync user data if logged out

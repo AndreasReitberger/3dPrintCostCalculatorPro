@@ -289,7 +289,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
 
         }
-        public void AddTab(string host = null)
+        public void AddTab(string? host = null)
         {
             _tabId++;
 

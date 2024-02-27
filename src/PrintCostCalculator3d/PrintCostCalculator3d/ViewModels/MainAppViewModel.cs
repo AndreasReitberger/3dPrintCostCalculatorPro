@@ -425,11 +425,11 @@ namespace PrintCostCalculator3d.ViewModels
                 // Search for updates...
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, true))
                 {
-                    List<Task> tasks = new()
-                    {
+                    List<Task> tasks =
+                    [
                         CheckForUpdatesAsync(),
                         CheckForNewConfigAsync(),
-                    };
+                    ];
                     // Don't await this, it keeps the tool from rendering. Process should be done in background
                     // and awaiting here is not necessary
                     //await Task.WhenAll(tasks);

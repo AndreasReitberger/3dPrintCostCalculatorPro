@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.Utilities
             return false;
         }
 
-        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string title = null, string content = null)
+        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string? title = null, string? content = null)
         {
             try
             {
