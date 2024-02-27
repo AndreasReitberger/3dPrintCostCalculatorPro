@@ -163,7 +163,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
         async Task LoadWorkstepsAction()
         {
             try

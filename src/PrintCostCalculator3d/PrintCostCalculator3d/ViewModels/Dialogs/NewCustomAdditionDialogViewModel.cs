@@ -1,7 +1,5 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -31,15 +29,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         CustomAdditionCalculationType calculationType = CustomAdditionCalculationType.AfterApplingMargin;
-
-        #endregion
-
-        #region EnumCollections
-
-        [ObservableProperty]
-        ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
-            Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
-            );
 
         #endregion
 

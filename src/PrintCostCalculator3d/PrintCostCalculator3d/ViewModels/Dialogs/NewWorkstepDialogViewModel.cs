@@ -3,7 +3,6 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -40,26 +39,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         TimeSpan duration = TimeSpan.Zero;
-        #endregion
-
-        #region EnumCollections
-
-        #region WorkstepTypes
-        [ObservableProperty]
-        ObservableCollection<WorkstepType> workstepTypes = new(
-            Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
-            );
-
-        #endregion
-
-        #region CalculationTypes
-        [ObservableProperty]
-        ObservableCollection<CalculationType> calculationTypes = new(
-            Enum.GetValues(typeof(CalculationType)).Cast<CalculationType>().ToList()
-            );
-
-        #endregion
-
         #endregion
 
         #region Settings

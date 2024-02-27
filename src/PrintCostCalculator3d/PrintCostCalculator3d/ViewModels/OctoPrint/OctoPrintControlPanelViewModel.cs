@@ -26,6 +26,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
 {
+    [SupportedOSPlatform("windows")]
     public partial class OctoPrintControlPanelViewModel : ViewModelBase
     {
         #region Variables

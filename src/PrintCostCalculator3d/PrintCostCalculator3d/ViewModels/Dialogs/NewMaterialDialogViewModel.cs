@@ -102,24 +102,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        #region EnumCollections
-
-        #region MaterialFamilies
-        [ObservableProperty]
-        ObservableCollection<Material3dFamily> materialFamilies = new(
-            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
-            );
-        #endregion
-
-        #region Units
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-        #endregion
-
-        #endregion
-
         #region DefaultAttributes
         [ObservableProperty]
         ObservableCollection<string> defaultAttributes = [];

@@ -1,5 +1,5 @@
 ﻿#define FirebaseAuth
-using CommunityToolkit.Mvvm.ComponentModel;
+using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
 using log4net;
@@ -8,21 +8,17 @@ using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
-using System.Collections.ObjectModel;
-using System.Threading.Tasks;
-using System.Windows;
-using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using Application = System.Windows.Application;
-using System.Linq;
-using PrintCostCalculator3d.Models.Dispatch;
 using System.Collections.Generic;
-using AndreasReitberger.API.OctoPrint.Models;
-using System.Windows.Threading;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using Application = System.Windows.Application;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.Utilities
 {
 #if NET6_0_OR_GREATER
+    [SupportedOSPlatform("windows")]
     public partial class ViewModelBase : ObservableObject//, INotifyPropertyChanged
 #else
     public partial class ViewModelBase : INotifyPropertyChanged
@@ -391,6 +387,21 @@ namespace PrintCostCalculator3d.Utilities
         [ObservableProperty]
         protected ObservableCollection<Printer3dType> printerTypes = new(
             Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
+            );
+
+        #endregion
+
+        #region MaterialFamilies
+        [ObservableProperty]
+        ObservableCollection<Material3dFamily> materialFamilies = new(
+            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
+            );
+        #endregion
+
+        #region WorkstepTypes
+        [ObservableProperty]
+        ObservableCollection<WorkstepType> workstepTypes = new(
+            Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
             );
 
         #endregion

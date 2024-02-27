@@ -52,6 +52,7 @@
 	<BeautyEnableDebugging>False</BeautyEnableDebugging>
 	<BeautyUsePatch>False</BeautyUsePatch>
 	<BeautyLogLevel>Info</BeautyLogLevel>
+	
 </PropertyGroup>
 
 <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

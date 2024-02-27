@@ -1,15 +1,13 @@
 ﻿using ICSharpCode.AvalonEdit;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.Versioning;
 using System.Windows;
 
 namespace PrintCostCalculator3d.Models.SyntaxHighlighting
 {
     // https://stackoverflow.com/questions/12344367/making-avalonedit-mvvm-compatible
+
+    [SupportedOSPlatform("windows")]
     public class MvvmTextEditor : TextEditor, INotifyPropertyChanged
     {
         public static DependencyProperty CaretOffsetProperty =
@@ -42,7 +40,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
             base.OnTextChanged(e);
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         public void RaisePropertyChanged(string info)
         {
             if (PropertyChanged is not null)

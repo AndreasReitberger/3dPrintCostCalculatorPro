@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
         async Task LoadMaterialsAction()
         {
             try
@@ -265,7 +265,7 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
         async Task LoadPrintersAction()
         {
             try

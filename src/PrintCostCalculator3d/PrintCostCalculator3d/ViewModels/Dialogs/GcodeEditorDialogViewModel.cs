@@ -18,6 +18,7 @@ using System.Xml;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
+    [SupportedOSPlatform("windows")]
     public partial class GcodeEditorDialogViewModel : PaneViewModel
     {
         #region Variables

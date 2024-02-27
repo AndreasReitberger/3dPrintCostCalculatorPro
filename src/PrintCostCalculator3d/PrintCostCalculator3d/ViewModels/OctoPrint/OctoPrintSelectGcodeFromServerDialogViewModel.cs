@@ -18,6 +18,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
+    [SupportedOSPlatform("windows")]
     public partial class OctoPrintSelectGcodeFromServerDialogViewModel : ViewModelBase
     {
         #region Variables

@@ -3,7 +3,6 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -51,18 +50,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_UseVolumeForCalculation, value);
             }
         }
-        #endregion
-
-        #region EnumCollections
-
-        #region Units
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-
-        #endregion
-
         #endregion
 
         #region Constructor, LoadSettings

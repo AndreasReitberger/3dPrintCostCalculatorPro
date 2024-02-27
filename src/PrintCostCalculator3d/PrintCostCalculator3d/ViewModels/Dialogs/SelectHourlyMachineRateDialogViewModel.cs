@@ -15,6 +15,7 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
+    [SupportedOSPlatform("windows")]
     public partial class SelectHourlyMachineRateDialogViewModel : ViewModelBase
     {
         #region Variables
