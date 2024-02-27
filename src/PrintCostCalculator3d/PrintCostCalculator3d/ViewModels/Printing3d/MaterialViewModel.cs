@@ -386,7 +386,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedMaterialsCommand => new RelayCommand(async (p) => await DeleteSelectedMaterialsAction(), p => DeleteSelectedMaterialsCommand_CanExecute());
-        bool DeleteSelectedMaterialsCommand_CanExecute() => SelectedMaterialsView != null;
+        bool DeleteSelectedMaterialsCommand_CanExecute() => SelectedMaterialsView is not null;
         async Task DeleteSelectedMaterialsAction()
         {
             try
@@ -421,7 +421,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedMaterialCommand => new RelayCommand(async (p) => await EditSelectedMaterialAction(), p => EditSelectedMaterialCommand_CanExecute());
-        bool EditSelectedMaterialCommand_CanExecute() => SelectedMaterialView != null && SelectedMaterialsView?.Count == 1;
+        bool EditSelectedMaterialCommand_CanExecute() => SelectedMaterialView is not null && SelectedMaterialsView?.Count == 1;
         async Task EditSelectedMaterialAction()
         {
             try

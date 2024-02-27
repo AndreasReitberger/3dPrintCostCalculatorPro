@@ -19,12 +19,12 @@ namespace PrintCostCalculator3d.Views
 
         void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_viewModel.CloseAction != null)
+            if (_viewModel.CloseAction is not null)
                 return;
 
             var window = Window.GetWindow(this);
 
-            if (window != null)
+            if (window is not null)
                 _viewModel.CloseAction = window.Close;
         }
 
@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.Views
 
             var files = (string[])e.Data.GetData(DataFormats.FileDrop);
 
-            if (files != null)
+            if (files is not null)
                 _viewModel.SetLocationPathFromDragDrop(files[0]);
         }
 

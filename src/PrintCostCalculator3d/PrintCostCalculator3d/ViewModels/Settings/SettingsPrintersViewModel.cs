@@ -361,7 +361,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand EditSelectedManufacturerCommand => new RelayCommand(async (p) => await EditSelectedManufacturerAction(), p => EditSelectedManufacturerCommand_CanExecute());
         bool EditSelectedManufacturerCommand_CanExecute()
         {
-            return SelectedManufacturer != null && SelectedManufacturers?.Count == 1;
+            return SelectedManufacturer is not null && SelectedManufacturers?.Count == 1;
         }
         async Task EditSelectedManufacturerAction()
         {

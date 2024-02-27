@@ -168,7 +168,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = hourlyMachineRate != null;
+            IsEdit = hourlyMachineRate is not null;
             try
             {
                 LoadItem(hourlyMachineRate ?? new HourlyMachineRate());
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(HourlyMachineRate machineRate)
         {
             // Load Id if material is not null
-            if (machineRate != null)
+            if (machineRate is not null)
                 Id = machineRate.Id;
 
             Name = machineRate.Name;

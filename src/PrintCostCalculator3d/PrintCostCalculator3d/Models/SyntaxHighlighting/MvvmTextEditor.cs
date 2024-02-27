@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
         public event PropertyChangedEventHandler PropertyChanged;
         public void RaisePropertyChanged(string info)
         {
-            if (PropertyChanged != null)
+            if (PropertyChanged is not null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(info));
             }

@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.WpfHelper
 
             var property = binding.DataItem.GetType().GetProperty(binding.ParentBinding.Path.Path);
 
-            if (property != null)
+            if (property is not null)
                 property.SetValue(binding.DataItem, AssociatedObject.SecurePassword, null);
         }
     }

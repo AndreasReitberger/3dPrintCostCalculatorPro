@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = server != null;
+            IsEdit = server is not null;
             try
             {
                 LoadItem(server ?? new OctoPrintClient() { Port = GlobalStaticConfiguration.OctoPrint_DefaultPort });
@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.ViewModels
         void LoadItem(OctoPrintClient server)
         {
             // Load Id if material is not null
-            if (server != null && server.Id != Guid.Empty)
+            if (server is not null && server.Id != Guid.Empty)
             {
                 Id = server.Id;
             }

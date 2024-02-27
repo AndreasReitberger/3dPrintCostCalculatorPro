@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.Controls
         {
             MultiSelectListBox clb = d as MultiSelectListBox;
             var selectedItems = e.NewValue as IList;
-            if (selectedItems != null)
+            if (selectedItems is not null)
             {
                 clb.SetSelectedItems(selectedItems);
             }

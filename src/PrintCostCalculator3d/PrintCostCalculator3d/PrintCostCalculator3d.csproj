@@ -59,6 +59,10 @@
 </PropertyGroup>
 
 	<ItemGroup>
+		<SupportedPlatform Include="Windows" />
+	</ItemGroup>
+
+	<ItemGroup>
     <None Remove="IconApp.ico" />
     <None Remove="log4net.config" />
     <None Remove="Resources\Images\firebase.png" />

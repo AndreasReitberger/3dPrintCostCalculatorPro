@@ -1,9 +1,7 @@
 ﻿//using IWshRuntimeLibrary;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -20,13 +18,13 @@ namespace PrintCostCalculator3d.Models.Files
         {
             try
             {
-                string root = string.Empty, filename = string.Empty;
+                string? root = string.Empty, filename = string.Empty;
                 if (!string.IsNullOrEmpty(file))
                 {
                     file = StringHelper.ReplaceInvalidChars(file);
                     FileInfo fileInfo = new(file);
-                    root = fileInfo.DirectoryName;
-                    filename = fileInfo.Name;
+                    root = fileInfo?.DirectoryName;
+                    filename = fileInfo?.Name;
                 }
                 System.Windows.Forms.SaveFileDialog dialog = new();
                 if (File.Exists(file))
@@ -119,12 +117,13 @@ namespace PrintCostCalculator3d.Models.Files
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            return new();
+            return [];
         }
 
-        public static bool OpenFileOrParentFolder(string path, bool openFolder = false)
+        public static bool OpenFileOrParentFolder(string? path, bool openFolder = false)
         {
             // Check first if the passed path is already a folder or not
+            if (string.IsNullOrEmpty(path)) return false;
             FileInfo fileInfo = new(path);
             if (!openFolder)
             {
@@ -147,7 +146,7 @@ namespace PrintCostCalculator3d.Models.Files
             }
             else
             {
-                string folder = fileInfo.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
+                string? folder = fileInfo?.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
                 if (Directory.Exists(folder))
                 {
 #if NET6_0_OR_GREATER

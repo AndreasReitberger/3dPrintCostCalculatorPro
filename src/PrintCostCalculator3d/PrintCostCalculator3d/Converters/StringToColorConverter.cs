@@ -20,12 +20,11 @@ namespace PrintCostCalculator3d.Converters
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             Color c = (Color)value;
-            if ((c != null))
+            try
             {
                 return c.ToString();
             }
-            else return string.Empty;
-            //throw new NotImplementedException();
+            catch (Exception) { return string.Empty; }
         }
     }
 }

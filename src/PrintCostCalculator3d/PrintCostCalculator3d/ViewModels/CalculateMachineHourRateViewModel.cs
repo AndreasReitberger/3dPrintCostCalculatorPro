@@ -272,7 +272,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => HourlyMachineRates.Add(Machine));
-                if (Printer != null)
+                if (Printer is not null)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogSaveMachineHourRateHeadline,

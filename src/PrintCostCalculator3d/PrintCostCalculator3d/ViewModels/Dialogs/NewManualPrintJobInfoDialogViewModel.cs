@@ -81,7 +81,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = file != null;
+            IsEdit = file is not null;
             try
             {
                 LoadItem(file ?? new File3d());
@@ -235,14 +235,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(File3d file)
         {
             // Load Id if material is not null
-            if (file != null && file.Id != Guid.Empty)
+            if (file is not null && file.Id != Guid.Empty)
                 Id = file.Id;
 
             Name = file.Name;
             //Name = file.FileName;
             Duration = file.PrintTime;
             Volume = file.Volume;
-            if (file.Weight != null)
+            if (file.Weight is not null)
             {
                 Weight = file.Weight.Weight;
                 Unit = Units.FirstOrDefault(unit => unit == file.Weight.Unit);

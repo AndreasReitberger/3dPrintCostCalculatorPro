@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.Parser.Gcode;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -23,6 +22,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        CancellationTokenSource cts;
+        CancellationTokenSource? cts;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
 
         #endregion
@@ -59,7 +59,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region ModulState
         [ObservableProperty]
-        DashboardTabContentType tabContentType;
+        DashboardTabContentType tabContentType = DashboardTabContentType.Calculator;
 
         [ObservableProperty]
         bool showSelectedFiles = false;
@@ -127,27 +127,42 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         new ObservableCollection<Printer3d> defaultPrinters = [];
         partial void OnDefaultPrintersChanged(ObservableCollection<Printer3d> value)
         {
-            SelectedPrintersView = new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
-                            .Where(printerview => value.Contains(printerview.Printer))
-                            ?.ToList());
+            if (PrinterViews
+                .OfType<PrinterViewInfo>()?
+                .Where(printerview => value.Contains(printerview.Printer))?
+                .ToList() is List<PrinterViewInfo> list)
+            {
+                SelectedPrintersView = new ArrayList(list);
+            }
+            else SelectedPrintersView = new ArrayList();
         }
 
         [ObservableProperty]
         new ObservableCollection<Material3d> defaultMaterials = [];
         partial void OnDefaultMaterialsChanged(ObservableCollection<Material3d> value)
         {
-            SelectedMaterialsView = new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
-                            .Where(materialview => value.Contains(materialview.Material))
-                            ?.ToList());
+            if (MaterialViews
+                .OfType<MaterialViewInfo>()?
+                .Where(materialview => value.Contains(materialview.Material))?
+                .ToList() is List<MaterialViewInfo> list)
+            {
+                SelectedMaterialsView = new ArrayList(list);
+            }
+            else SelectedMaterialsView = new ArrayList();
         }
 
         [ObservableProperty]
         ObservableCollection<Workstep> defaultWorksteps = [];
         partial void OnDefaultWorkstepsChanged(ObservableCollection<Workstep> value)
         {
-            SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
-                            .Where(workstepview => value.Contains(workstepview.Workstep))
-                            ?.ToList());
+            if (WorkstepViews
+                .OfType<WorkstepViewInfo>()?
+                .Where(workstepview => value.Contains(workstepview.Workstep))?
+                .ToList() is List<WorkstepViewInfo> list)
+            {
+                SelectedWorkstepsView = new ArrayList(list);
+            }
+            else SelectedWorkstepsView = new ArrayList();
         }
 
         #endregion
@@ -155,8 +170,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Calculation
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanBeSaved))]
-        Calculation3d calculation;
-        partial void OnCalculationChanged(Calculation3d value) => SharedCalculatorInstance.Calculation = value;
+        Calculation3d? calculation;
+        partial void OnCalculationChanged(Calculation3d? value) => SharedCalculatorInstance.Calculation = value;
 
         public bool CanBeSaved => Calculation is not null;
 
@@ -177,24 +192,24 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Profiles
 
         [ObservableProperty]
-        Calculation3dProfile calculationProfile;
+        Calculation3dProfile? calculationProfile;
 
         #endregion
 
         #region Customers
 
         [ObservableProperty]
-        Customer3d selectedCustomer;
+        Customer3d? selectedCustomer;
 
         #endregion
 
         #region CalculationViews
 
         [ObservableProperty]
-        ICollectionView calculationViews;
+        ICollectionView? calculationViews;
 
         [ObservableProperty]
-        CalculationViewInfo selectedCalculationView;
+        CalculationViewInfo? selectedCalculationView;
 
         [ObservableProperty]
         IList selectedCalculationsView = new ArrayList();
@@ -204,10 +219,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region PrinterViews
 
         [ObservableProperty]
-        ICollectionView printerViews;
+        ICollectionView? printerViews;
 
         [ObservableProperty]
-        PrinterViewInfo selectedPrinterView;
+        PrinterViewInfo? selectedPrinterView;
 
         [ObservableProperty]
         IList selectedPrintersView = new ArrayList();
@@ -215,10 +230,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region MaterialViews
         [ObservableProperty]
-        ICollectionView materialViews;
+        ICollectionView? materialViews;
 
         [ObservableProperty]
-        MaterialViewInfo selectedMaterialView;
+        MaterialViewInfo? selectedMaterialView;
 
         [ObservableProperty]
         IList selectedMaterialsView = new ArrayList();
@@ -228,10 +243,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region WorkstepViews
 
         [ObservableProperty]
-        ICollectionView workstepViews;
+        ICollectionView? workstepViews;
 
         [ObservableProperty]
-        WorkstepViewInfo selectedWorkstepView;
+        WorkstepViewInfo? selectedWorkstepView;
 
         [ObservableProperty]
         IList selectedWorkstepsView = new ArrayList();
@@ -244,17 +259,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [NotifyPropertyChangedFor(nameof(TotalPrice))]
         [NotifyPropertyChangedFor(nameof(TotalPrintTime))]
         new ObservableCollection<Calculation3d> calculations = [];
-        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.Calculations = value;
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.SharedCalculations = value;
 
         public double TotalPrice => Calculations?.Sum(calc => calc.TotalCosts) ?? 0;
 
         public double TotalPrintTime => Calculations?.Sum(calc => calc.TotalPrintTime) ?? 0;
 
         [ObservableProperty]
-        string name;
+        string name = string.Empty;
 
         [ObservableProperty]
-        Material3d material;
+        Material3d? material;
 
         [ObservableProperty]
         double margin = 30;
@@ -699,13 +714,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Gcode
         [ObservableProperty]
-        Gcode gcode;
+        Gcode? gcode;
 
         [ObservableProperty]
         ObservableCollection<Gcode> gcodes = [];
 
         [ObservableProperty]
-        File3d singleFile;
+        File3d? singleFile;
 
         [ObservableProperty]
         IList selectedFiles = new ArrayList();
@@ -725,7 +740,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Stl
 
         [ObservableProperty]
-        Stl stlFile;
+        Stl? stlFile;
 
         [ObservableProperty]
         ObservableCollection<Stl> stlFiles = [];
@@ -810,7 +825,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         int procedureTabIndex = 0;
 
         [ObservableProperty]
-        int _selectedInfoTab = 0;
+        int selectedInfoTab = 0;
         partial void OnSelectedInfoTabChanged(int value)
         {
             if (!IsLoading)
@@ -840,7 +855,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        CustomAddition customAddition;
+        CustomAddition? customAddition;
 
         [ObservableProperty]
         IList selectedCustomAdditions = new ArrayList();
@@ -932,7 +947,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         string searchPrinter = string.Empty;
         partial void OnSearchPrinterChanged(string value)
         {
-            PrinterViews.Refresh();
+            PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
@@ -953,7 +968,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         string searchOffer = string.Empty;
         partial void OnSearchOfferChanged(string value)
         {
-            CalculationViews.Refresh();
+            CalculationViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
@@ -974,7 +989,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         string searchMaterial = string.Empty;
         partial void OnSearchMaterialChanged(string value)
         {
-            MaterialViews.Refresh();
+            MaterialViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
@@ -995,7 +1010,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         string searchWorksteps = string.Empty;
         partial void OnSearchWorkstepsChanged(string value)
         {
-            WorkstepViews.Refresh();
+            WorkstepViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
             IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
@@ -1040,44 +1055,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #endregion
 
-        #region EnumCollections
-
-        #region CalculationTypes
-
-        [ObservableProperty]
-        ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
-            Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
-            );
-
-        #endregion
-
-        #region PrinterTypes
-
-        [ObservableProperty]
-        ObservableCollection<Printer3dType> printerTypes = new(
-            Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
-            );
-
-        #endregion
-
-        #region Procedures
-
-        [ObservableProperty]
-        ObservableCollection<Material3dFamily> procedures = new(
-            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
-            );
-
-        #endregion
-
-        #region Units
-
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
-
-        #endregion
-
-        #endregion
-
         #region Constructor
         public DashboardCalculatorViewModel(IDialogCoordinator dialog, DashboardTabContentType TabName)
         {
@@ -1099,18 +1076,19 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             Materials.CollectionChanged += Materials_CollectionChanged;
             Worksteps.CollectionChanged += Worksteps_CollectionChanged;
 
-            Calculations = SharedCalculatorInstance.Calculations;
+            Calculations = SharedCalculatorInstance.SharedCalculations;
             Calculations.CollectionChanged += Calculations_CollectionChanged;
 
             Gcode = SharedCalculatorInstance.Gcode;
-            Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.Gcodes);
+            Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.GcodeFiles);
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
             //StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
+#if WINDOWS7_0_OR_GREATER
             CreatePrinterViewInfos();
             CreateMaterialViewInfos();
             CreateWorkstepViewInfos();
-
+#endif
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
@@ -1128,21 +1106,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Messages
         void SettingsChangedAction(SettingsChangedEventArgs msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
 
             }
         }
         async Task CalculationReceivedAsync(Calculation3d msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
                 await LoadCalculation(msg);
             }
         }
         async Task GcodeParseActionAsync(GcodesParseMessage msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
                 cts = new CancellationTokenSource();
                 foreach (List<string> files in msg.GcodeFiles)
@@ -1195,7 +1173,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         void CalculationsChangedAction(CalculationsChangedMessage msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
                 if (msg.Calculation == null)
                 {
@@ -1212,8 +1190,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                         break;
                     case MessagingAction.Remove:
-                        Calculation3d calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
-                        if (calculation != null)
+                        Calculation3d? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
+                        if (calculation is not null)
                         {
                             _ = Calculations.Remove(calculation);
                         }
@@ -1234,14 +1212,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (msg != null)
+                if (msg is not null)
                 {
                     if (msg.CalculationId == Guid.Empty)
                     {
                         return;
                     }
-                    Calculation3d calc = Calculations.FirstOrDefault(c => c.Id == msg.CalculationId);
-                    if (calc == null)
+                    Calculation3d? calc = Calculations.FirstOrDefault(c => c.Id == msg.CalculationId);
+                    if (calc is null)
                     {
                         return;
                     }
@@ -1294,23 +1272,23 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void CustomAdditions_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void CustomAdditions_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(CustomAdditions));
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_CustomAdditions, CustomAdditions);
         }
 
-        void StlFiles_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void StlFiles_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(StlFiles));
         }
 
-        void Gcodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Gcodes_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(Gcodes));
         }
 
-        void Calculations_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Calculations_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(Calculations));
             OnPropertyChanged(nameof(TotalPrice));
@@ -1318,12 +1296,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             CreateCalculationViewInfos();
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var calc in e.NewItems)
+                            foreach (object? calc in e?.NewItems)
                             {
                                 Calculation3d newItem = (Calculation3d)calc;
                                 if (newItem == null)
@@ -1334,7 +1312,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var calc in e.OldItems)
+                            foreach (object? calc in e?.OldItems)
                             {
                                 Calculation3d newItem = (Calculation3d)calc;
                                 if (newItem == null)
@@ -1348,7 +1326,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         case NotifyCollectionChangedAction.Move:
                             break;
                         case NotifyCollectionChangedAction.Reset:
-                            SharedCalculatorInstance.Calculations.Clear();
+                            SharedCalculatorInstance.SharedCalculations.Clear();
                             break;
                         default:
                             break;
@@ -1362,27 +1340,27 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        void Worksteps_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Worksteps_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             CreateWorkstepViewInfos();
             //SettingsManager.Save();
         }
 
-        void Materials_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Materials_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             CreateMaterialViewInfos();
             //SettingsManager.Save();
         }
-        void Printers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Printers_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             CreatePrinterViewInfos();
             //SettingsManager.Save();
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedCalculationChanged(object sender, CalculationChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedCalculationChanged(object? sender, CalculationChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 Calculation = e.NewCalculation;
                 /*
@@ -1399,26 +1377,26 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        void SharedCalculatorInstance_OnCalculationsChanged(object sender, CalculationsChangedEventArgs e)
+        void SharedCalculatorInstance_OnCalculationsChanged(object? sender, CalculationsChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Calculation3d calc in e.NewItems)
                             {
                                 // Check if item has not been added already
                                 var item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
-                                if (item != null) continue;
+                                if (item is not null) continue;
                                 Calculations.Add(calc);
                             }
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Calculation3d calc in e.OldItems)
                             {
@@ -1441,28 +1419,28 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, GcodeChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 Gcode = e.NewGcode;
             }
         }
 
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, GcodesChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
                                 var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
-                                if (item != null) continue;
+                                if (item is not null) continue;
                                 Files.Add(new File3d()
                                 {
                                     Id = gc.Id,
@@ -1478,7 +1456,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
@@ -1990,12 +1968,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? new();
-                        if (CalculationProfile == null)
-                        {
-                            CalculationProfile = CalculationProfiles?.FirstOrDefault();
-                        }
-                        //CreateViewInfos();
+                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? [];
+                        CalculationProfile ??= CalculationProfiles?.FirstOrDefault();
                     });
                 });
 #if PERFORMANCECHECK
@@ -2021,7 +1995,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                Calculation3dProfile newProfile = null;
+                Calculation3dProfile? newProfile = null;
                 if (parameter is Calculation3dProfile profile)
                 {
                     MessageDialogResult overwrite = await _dialogCoordinator.ShowMessageAsync(this,
@@ -2187,7 +2161,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplySLSRefreshing = ApplySLSRefreshing,
                         PowderInBuildArea = PowderInBuildArea,
                     };
-                    if (SelectedCustomer != null)
+                    if (SelectedCustomer is not null)
                     {
                         newProfile.Customers = new() { SelectedCustomer };
                     }
@@ -2383,7 +2357,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
         void OpenDocumentationAction(object parameter)
         {
-            string modul = parameter as string;
+            string? modul = parameter as string;
             if (string.IsNullOrEmpty(modul))
             {
                 return;
@@ -2432,7 +2406,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     SelectedWorkstepsView = DefaultWorksteps.Count == 0 ? new ArrayList() : new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
                                     .Where(workstepview => DefaultWorksteps.Contains(workstepview.Workstep))
                                     .ToList());
-                    Files = new ObservableCollection<File3d>();
+                    Files = [];
                     Volume = 0;
                     Duration = 0;
                     Pieces = 1;
@@ -2455,12 +2429,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                List<Gcode> failedGcodes = new();
-                string printServer = parameter as string;
+                List<Gcode> failedGcodes = [];
+                string? printServer = parameter as string;
                 if (string.IsNullOrEmpty(printServer)) return;
-
-                //Message to Host to send files
-
             }
             catch (Exception exc)
             {
@@ -2474,8 +2445,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                Calculation3d calculation = Calculations?.FirstOrDefault(calc => calc.Id == Calculation?.Id);
-                if (calculation == null || NewCalculationWhenCalculate)
+                Calculation3d? calculation = Calculations?.FirstOrDefault(calc => calc.Id == Calculation?.Id);
+                if (calculation is null || NewCalculationWhenCalculate)
                 {
                     calculation = new()
                     {
@@ -2483,12 +2454,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     };
                 }
 
-                ObservableCollection<Printer3d> printers = SelectedPrintersView != null ?
+                ObservableCollection<Printer3d> printers = SelectedPrintersView is not null ?
                                 new ObservableCollection<Printer3d>(SelectedPrintersView.OfType<PrinterViewInfo>().ToList().Select(p => p.Printer).ToList()) :
-                                new ObservableCollection<Printer3d>();
-                ObservableCollection<Material3d> materials = SelectedMaterialsView != null ?
+                                [];
+                ObservableCollection<Material3d> materials = SelectedMaterialsView is not null ?
                                 new ObservableCollection<Material3d>(SelectedMaterialsView.OfType<MaterialViewInfo>().ToList().Select(p => p.Material).ToList()) :
-                                new ObservableCollection<Material3d>();
+                                [];
 
                 calculation.Name = Name;
                 calculation.Customer = SelectedCustomer;
@@ -2496,21 +2467,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.PowerLevel = PowerLevel;
                 calculation.EnergyCostsPerkWh = Convert.ToDouble(EnergyCosts);
                 calculation.ApplyEnergyCost = ApplyEnergyCosts;
-                calculation.Printers = printers?.ToList();
-                calculation.Materials = materials?.ToList();
-                calculation.WorkSteps = SelectedWorkstepsView != null ?
+                calculation.Printers = printers?.ToList() ?? [];
+                calculation.Materials = materials?.ToList() ?? [];
+                calculation.WorkSteps = SelectedWorkstepsView is not null ?
                                 new List<Workstep>(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()) :
-                                new List<Workstep>();
+                                [];
 
                 calculation.WorkStepDurations = calculation.WorkSteps?.Count > 0 ?
                     new List<WorkstepDuration>(calculation?.WorkSteps
                         ?.Where(ws => ws?.CalculationType == CalculationType.PerHour)
                         ?.Select(ws => new WorkstepDuration() { Duration = ws.Duration, WorkstepId = ws.Id })) :
-                        new List<WorkstepDuration>();
+                        [];
 
-                calculation.CustomAdditions = SelectedCustomAdditions != null && ApplyCustomAdditions ?
+                calculation.CustomAdditions = SelectedCustomAdditions is not null && ApplyCustomAdditions ?
                                 new List<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
-                                new List<CustomAddition>();
+                                [];
                 calculation.Rates =
                 [
                     new() { Attribute = "TaxRate", Type = CalculationAttributeType.Tax, Value = TaxRate, IsPercentageValue = true, SkipForCalculation = !ApplyTaxRate },
@@ -2524,9 +2495,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplyPerFile = ApplyHandlingFeePerFile,
                     },
                 ];
-                calculation.Files = Files?.ToList() ?? new();
+                calculation.Files = Files?.ToList() ?? [];
 
-                calculation.ProcedureAttributes = new ObservableCollection<CalculationProcedureAttribute>();
+                calculation.ProcedureAttributes = [];
                 calculation.ApplyProcedureSpecificAdditions = ApplyProcedureSpecificAdditions;
                 if (calculation.ApplyProcedureSpecificAdditions)
                 {
@@ -2539,22 +2510,20 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (NozzleWearFactorPerPrintJob > 0 && NozzleReplacementCosts > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new() {
+                            additionalInfo = [
                                 new("replacementcosts", NozzleReplacementCosts),
                                 new("wearfactor", NozzleWearFactorPerPrintJob)
-                            };
+                            ];
 
-                            //List<CalculationProcedureParameter> paramters = new List<CalculationProcedureParameter>();
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.NozzleWearCosts,
                                     Value = NozzleWearCostsPerPrintJob,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
 
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
@@ -2573,23 +2542,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (PrintSheetWearFactorPerPrintJob > 0 && PrintSheetReplacementCosts > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new()
-                            {
+                            additionalInfo =
+                            [
                                 new("replacementcosts", PrintSheetReplacementCosts),
                                 new("wearfactor", PrintSheetWearFactorPerPrintJob),
-                            };
+                            ];
 
-                            //List<CalculationProcedureParameter> paramters = new List<CalculationProcedureParameter>();
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.PrintSheetWearCosts,
                                     Value = PrintSheetWearCostsPerPrintJob,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
 
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
@@ -2608,22 +2575,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (MultiMaterialChangesPerPrint > 0 && MultiMaterialChangeCosts > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new()
-                            {
+                            additionalInfo =
+                            [
                                 new("materialchanges", MultiMaterialChangesPerPrint),
                                 new("materialchangecosts", MultiMaterialChangeCosts),
-                            };
+                            ];
 
                             //List<CalculationProcedureParameter> paramters = new List<CalculationProcedureParameter>();
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.MultiMaterialChangeCosts,
                                     Value = MultiMaterialChangeCosts * MultiMaterialChangesPerPrint,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
 
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
@@ -2638,15 +2605,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             );
                         }
 
-                        parameters = new List<CalculationProcedureParameter>
-                        {
-                            new CalculationProcedureParameter()
+                        parameters =
+                        [
+                            new()
                             {
                                 Type = ProcedureParameter.MultiMaterialCalculation,
                                 Value = MultiMaterialAllSelectetMaterialsAreUsed ? 1 : 0,
-                                Additions = new(),
+                                Additions = [],
                             }
-                        };
+                        ];
 
                         calculation.ProcedureAttributes.Add(
                             new CalculationProcedureAttribute()
@@ -2666,23 +2633,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (CostPerGlove > 0 && GlovesPerPrintJob > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new()
-                            {
+                            additionalInfo =
+                            [
                                 new("amount", GlovesInPackage),
                                 new("price", GlovesPackagePrice),
                                 new("perjob", GlovesPerPrintJob),
-                            };
+                            ];
 
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.GloveCosts,
                                     Value = GlovesPerPrintJob * CostPerGlove,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
                                 {
@@ -2700,23 +2666,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (CostPerLiterIsopropanol > 0 && IsopropanolPerPrintJob > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new()
-                            {
+                            additionalInfo =
+                            [
                                 new("amount", IsopropanolContainerContent),
                                 new("price", IsopropanolContainerPrice),
                                 new("perjob", IsopropanolPerPrintJob),
-                            };
+                            ];
 
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.WashingCosts,
                                     Value = CostPerLiterIsopropanol * IsopropanolPerPrintJob,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
                                 {
@@ -2734,23 +2699,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (CostPerFilter > 0 && FiltersPerPrintJob > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new()
-                            {
+                            additionalInfo =
+                            [
                                 new("amount", FiltersInPackage),
                                 new("price", FiltersPackagePrice),
                                 new("perjob", FiltersPerPrintJob),
-                            };
+                            ];
 
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.FilterCosts,
                                     Value = CostPerFilter * FiltersPerPrintJob,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
                                 {
@@ -2768,19 +2732,19 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (ResinTankWearFactorPerPrintJob > 0 && ResinTankReplacementCosts > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new() {
+                            additionalInfo = [
                                 new("replacementcosts", ResinTankReplacementCosts),
                                 new("wearfactor", ResinTankWearFactorPerPrintJob)
-                            };
-                            parameters = new List<CalculationProcedureParameter>
-                            {
-                                new CalculationProcedureParameter()
+                            ];
+                            parameters =
+                            [
+                                new()
                                 {
                                     Type = ProcedureParameter.ResinTankWearCosts,
                                     Value = ResinTankWearCostsPerPrintJob,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
                                 {
@@ -2800,19 +2764,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (PowderInBuildArea > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo = new();
+                            additionalInfo =[];
 
-                            //List<CalculationProcedureParameter> paramters = new List<CalculationProcedureParameter>();
-                            parameters = new List<CalculationProcedureParameter>
-                            {
+                            parameters =
+                            [
                                 new CalculationProcedureParameter()
                                 {
                                     Type = ProcedureParameter.MinPowderNeeded,
                                     Value = PowderInBuildArea,
-                                    //AdditionalInformation = additionalInfo,
                                     Additions = additionalInfo,
                                 }
-                            };
+                            ];
                             calculation.ProcedureAttributes.Add(
                                 new CalculationProcedureAttribute()
                                 {
@@ -2849,8 +2811,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     else
                     {
-                        //OnPropertyChanged(nameof(Calculation));
-                        SharedCalculatorInstance.Calculations = Calculations;
+                        SharedCalculatorInstance.SharedCalculations = Calculations ?? [];
                         SharedCalculatorInstance.InvokeUpdate();
                     }
                     SelectedInfoTab = 0;
@@ -2886,10 +2847,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         public ICommand SelectedCalculationChangedCommand => new RelayCommand(async (p) => await SelectedCalculationChangedAction(p));
-        async Task SelectedCalculationChangedAction(object p)
+        async Task SelectedCalculationChangedAction(object? p)
         {
             try
             {
+                if (p is Calculation3d calc)
+                {
+
+                }
                 if (Calculation is not null)
                 {
                     await LoadCalculation(Calculation);
@@ -2903,7 +2868,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p as Calculation3d));
-        async Task ShowCalculationResult(Calculation3d calc)
+        async Task ShowCalculationResult(Calculation3d? calc)
 
         {
             try
@@ -2922,12 +2887,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CalculationResultsDialogViewModel calcResultViewModel = new(async instance =>
                 {
 
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await _dialogCoordinator?.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsShowingCalculationResult = false);
 
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _dialogCoordinator?.HideMetroDialogAsync(this, _dialog);
                     DispatchManager.UpdateUIThreadSave(() => IsShowingCalculationResult = false);
                 }
                 , calc
@@ -2956,7 +2921,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (Calculation != null)
+                if (Calculation is not null)
                 {
                     System.Windows.Forms.SaveFileDialog saveFileDialog = new()
                     {
@@ -2979,7 +2944,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     });
                                 if (res == MessageDialogResult.Affirmative)
                                 {
-                                    string folder = Path.GetDirectoryName(saveFileDialog.FileName);
+                                    string? folder = Path.GetDirectoryName(saveFileDialog.FileName);
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
@@ -3063,7 +3028,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                Gcode gcode = Gcode;
+                Gcode? gcode = Gcode;
                 // Update 2D/3D viewers
                 WeakReferenceMessenger.Default.Send(new GcodesChangedMessage() { Gcode = gcode, Action = MessagingAction.SetSelected });
             }
@@ -3311,7 +3276,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else if (SelectedStlFiles?.Count == 1)
                 {
-                    string path = Path.GetDirectoryName(StlFile.StlFilePath);
+                    string? path = Path.GetDirectoryName(StlFile?.StlFilePath);
                     FileManager.OpenFileOrParentFolder(path);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                 }
@@ -3321,11 +3286,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
-                    if (res == MessageDialogResult.Affirmative)
+                    if (res == MessageDialogResult.Affirmative && SelectedStlFiles is not null)
                     {
                         foreach (Stl file in SelectedStlFiles)
                         {
-                            string path = Path.GetDirectoryName(file.StlFilePath);
+                            string? path = Path.GetDirectoryName(file.StlFilePath);
                             FileManager.OpenFileOrParentFolder(path);
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                         }
@@ -3391,7 +3356,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else if (SelectedGcodeFiles?.Count == 1)
                 {
-                    string path = Path.GetDirectoryName(Gcode.FilePath);
+                    string? path = Path.GetDirectoryName(Gcode?.FilePath);
                     FileManager.OpenFileOrParentFolder(path);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                 }
@@ -3401,11 +3366,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
-                    if (res == MessageDialogResult.Affirmative)
+                    if (res == MessageDialogResult.Affirmative && SelectedGcodeFiles is not null)
                     {
                         foreach (Gcode file in SelectedGcodeFiles)
                         {
-                            string path = Path.GetDirectoryName(file.FilePath);
+                            string? path = Path.GetDirectoryName(file.FilePath);
                             FileManager.OpenFileOrParentFolder(path);
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenFolderFormated, path));
                         }
@@ -3603,7 +3568,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         // Either use the volume or the weight
                         double volume = -1;
-                        ModelWeight weight = null;
+                        ModelWeight? weight = null;
                         if (instance.UseVolumeForCalculation)
                         {
                             volume = instance.Volume;
@@ -3623,7 +3588,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         file.FileName = instance.Name;
                         file.PrintTime = instance.Duration;
                         file.Volume = volume;
-                        file.Weight = weight;
+                        file.Weight = weight ?? new();
                         file.Quantity = instance.Quantity;
                         // Save changes back to the database
                         await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
@@ -3655,9 +3620,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculationsView != null ?
+                ObservableCollection<Calculation3d> calculations = SelectedCalculationsView is not null ?
                     new ObservableCollection<Calculation3d>(SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()) :
-                    new ObservableCollection<Calculation3d>();
+                    [];
                 if (calculations.Count == 0) return;
 
                 //If write to template is set
@@ -3686,7 +3651,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     });
                             if (res == MessageDialogResult.Affirmative)
                             {
-                                string folder = Path.GetDirectoryName(instance.ExportPath);
+                                string? folder = Path.GetDirectoryName(instance.ExportPath);
                                 FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                             }
                         }
@@ -3731,7 +3696,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(filePath);
+                                    string? folder = Path.GetDirectoryName(filePath);
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
@@ -3836,7 +3801,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 }
                                 else if (res == MessageDialogResult.FirstAuxiliary)
                                 {
-                                    string folder = Path.GetDirectoryName(filePath);
+                                    string? folder = Path.GetDirectoryName(filePath);
                                     FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                                 }
                             }
@@ -3888,7 +3853,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             }
                             else if (res == MessageDialogResult.FirstAuxiliary)
                             {
-                                string folder = Path.GetDirectoryName(filePath);
+                                string? folder = Path.GetDirectoryName(filePath);
                                 FileManager.OpenFileOrParentFolder(folder, openFolder: true);
                             }
                         }
@@ -3990,7 +3955,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
                 }
 
-                string printServer = parameter as string;
+                string? printServer = parameter as string;
                 if (string.IsNullOrEmpty(printServer))
                 {
                     return;
@@ -4046,7 +4011,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Either use the volume or the weight
                     double volume = -1;
-                    ModelWeight weight = null;
+                    ModelWeight? weight = null;
                     if (instance.UseVolumeForCalculation)
                     {
                         volume = instance.Volume;
@@ -4066,7 +4031,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         FileName = instance.Name,
                         PrintTime = instance.Duration,
                         Volume = volume,
-                        Weight = weight,
+                        Weight = weight ?? new(),
                         Quantity = instance.Quantity,
                     };
                     await DispatchManager.UpdateUIThreadSaveAsync(() => Files?.Add(file));
@@ -4143,9 +4108,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        foreach (File3d file in instance?.Files)
+                        if (instance?.Files is not null)
                         {
-                            Files.Add(file);
+                            foreach (File3d? file in instance?.Files)
+                            {
+                                Files.Add(file);
+                            }
                         }
                     });
                 }, instance =>
@@ -4184,8 +4152,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         try
                         {
-                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
-                            if (existingFile != null)
+                            File3d? existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile is not null)
                             {
                                 existingFile.Quantity += 1;
                             }
@@ -4219,8 +4187,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             string? printTime = null;
                             bool retry = false;
                             // If the file already exists, just update the quantity
-                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
-                            if (existingFile != null)
+                            File3d? existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile is not null)
                             {
                                 existingFile.Quantity += 1;
                             }
@@ -4239,7 +4207,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     {
                                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                                         {
-                                            Files.Add(new File3d()
+                                            Files?.Add(new File3d()
                                             {
                                                 Id = file.Id,
                                                 FileName = file.FileName,
@@ -4257,7 +4225,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         //printTime = null;
                                     }
                                 }
-                                while (retry && printTime != null);
+                                while (retry && printTime is not null);
                             }
                         }
                         catch (Exception exc)
@@ -4272,19 +4240,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         try
                         {
                             // If the file already exists, just update the quantity
-                            File3d existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
-                            if (existingFile != null)
+                            File3d? existingFile = Files?.FirstOrDefault(f => f?.Id == file?.Id);
+                            if (existingFile is not null)
                             {
                                 existingFile.Quantity += 1;
                             }
                             else
                             {
                                 // It's needed to copy the file here, otherwise it will be unlinked from the previous calculation
-                                File3d newFile = file.Clone() as File3d;
-                                newFile.Id = Guid.NewGuid();
-                                newFile.CalculationId = Guid.Empty;
-                                newFile.Quantity = 1;
-                                await DispatchManager.UpdateUIThreadSaveAsync(() => Files.Add(newFile));
+                                File3d? newFile = file.Clone() as File3d;
+                                if (newFile is not null)
+                                {
+                                    newFile.Id = Guid.NewGuid();
+                                    newFile.CalculationId = Guid.Empty;
+                                    newFile.Quantity = 1;
+                                    await DispatchManager.UpdateUIThreadSaveAsync(() => Files?.Add(newFile));
+                                }
                             }
                         }
                         catch (Exception exc)
@@ -4432,7 +4403,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
-                    if (maintenanceRecord != null)
+                    if (maintenanceRecord is not null)
                     {
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);
@@ -4570,7 +4541,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                string uri = parameter as string;
+                string? uri = parameter as string;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
@@ -4644,7 +4615,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public ICommand DeleteSelectedCalculationsCommand => new RelayCommand(async (p) => await DeleteSelectedCalculationsAction(), p => DeleteSelectedCalculationsCommand_CanExecute());
         bool DeleteSelectedCalculationsCommand_CanExecute()
         {
-            return SelectedCalculationsView != null;
+            return SelectedCalculationsView is not null;
         }
         async Task DeleteSelectedCalculationsAction()
         {
@@ -4803,6 +4774,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Views
+        [SupportedOSPlatform("windows")]
         void CreatePrinterViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>
@@ -4828,6 +4800,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     .ToList());
             });
         }
+
+        [SupportedOSPlatform("windows")]
         void CreateCalculationViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>
@@ -4853,6 +4827,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     .ToList());
             });
         }
+        [SupportedOSPlatform("windows")]
         void CreateMaterialViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>
@@ -4878,6 +4853,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     .ToList());
             });
         }
+        [SupportedOSPlatform("windows")]
         void CreateWorkstepViewInfos()
         {
             Application.Current.Dispatcher.Invoke(() =>
@@ -4910,7 +4886,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (calculation != null)
+                if (calculation is not null)
                 {
                     Calculation = calculation;
                     Name = Calculation.Name;
@@ -4938,8 +4914,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 case ProcedureAttribute.HeatedBedTemperature:
                                     break;
                                 case ProcedureAttribute.MaterialRefreshingRatio:
-                                    CalculationProcedureParameter ratio = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.MinPowderNeeded);
-                                    if (ratio != null)
+                                    CalculationProcedureParameter? ratio = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.MinPowderNeeded);
+                                    if (ratio is not null)
                                     {
                                         PowderInBuildArea = ratio.Value;
                                         ApplySLSRefreshing = true;
@@ -4948,8 +4924,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplySLSRefreshing = false;
                                     break;
                                 case ProcedureAttribute.NozzleWear:
-                                    CalculationProcedureParameter nozzleWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.NozzleWearCosts);
-                                    if (nozzleWearCosts != null)
+                                    CalculationProcedureParameter? nozzleWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.NozzleWearCosts);
+                                    if (nozzleWearCosts is not null)
                                     {
                                         ApplyNozzleWearCosts = true;
                                     }
@@ -4957,8 +4933,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyNozzleWearCosts = false;
                                     break;
                                 case ProcedureAttribute.PrintSheetWear:
-                                    CalculationProcedureParameter printSheetWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.PrintSheetWearCosts);
-                                    if (printSheetWearCosts != null)
+                                    CalculationProcedureParameter? printSheetWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.PrintSheetWearCosts);
+                                    if (printSheetWearCosts is not null)
                                     {
                                         ApplyPrintSheetWearCosts = true;
                                     }
@@ -4966,8 +4942,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyPrintSheetWearCosts = false;
                                     break;
                                 case ProcedureAttribute.ResinTankWear:
-                                    CalculationProcedureParameter resinTankWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.ResinTankWearCosts);
-                                    if (resinTankWearCosts != null)
+                                    CalculationProcedureParameter? resinTankWearCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.ResinTankWearCosts);
+                                    if (resinTankWearCosts is not null)
                                     {
                                         ApplyResinTankWearCosts = true;
                                     }
@@ -4975,8 +4951,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyResinTankWearCosts = false;
                                     break;
                                 case ProcedureAttribute.CuringCosts:
-                                    CalculationProcedureParameter curingCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.CuringCosts);
-                                    if (curingCosts != null)
+                                    CalculationProcedureParameter? curingCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.CuringCosts);
+                                    if (curingCosts is not null)
                                     {
                                         ApplyResinCuringCosts = true;
                                     }
@@ -4984,8 +4960,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyResinCuringCosts = false;
                                     break;
                                 case ProcedureAttribute.GlovesCosts:
-                                    CalculationProcedureParameter gloveCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.GloveCosts);
-                                    if (gloveCosts != null)
+                                    CalculationProcedureParameter? gloveCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.GloveCosts);
+                                    if (gloveCosts is not null)
                                     {
                                         ApplyResinGlovesCosts = true;
                                     }
@@ -4993,8 +4969,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyResinGlovesCosts = false;
                                     break;
                                 case ProcedureAttribute.WashingCosts:
-                                    CalculationProcedureParameter washingCost = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.WashingCosts);
-                                    if (washingCost != null)
+                                    CalculationProcedureParameter? washingCost = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.WashingCosts);
+                                    if (washingCost is not null)
                                     {
                                         ApplyResinWashingCosts = true;
                                     }
@@ -5002,8 +4978,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                         ApplyResinWashingCosts = false;
                                     break;
                                 case ProcedureAttribute.FilterCosts:
-                                    CalculationProcedureParameter filterCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.FilterCosts);
-                                    if (filterCosts != null)
+                                    CalculationProcedureParameter? filterCosts = attr.Parameters.FirstOrDefault(para => para.Type == ProcedureParameter.FilterCosts);
+                                    if (filterCosts is not null)
                                     {
                                         ApplyResinFilterCosts = true;
                                     }
@@ -5028,54 +5004,56 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                     }
 
-                    CalculationAttribute margin = Calculation.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.Margin);
-                    if (margin != null)
+                    CalculationAttribute? margin = Calculation?.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.Margin);
+                    if (margin is not null)
                         Margin = margin.Value;
                     //CalculationAttribute handling = Calculation.FixCosts.FirstOrDefault(rate => rate.Type == CalculationAttributeType.FixCost && rate.Attribute == "HandlingFee");
-                    CalculationAttribute handling = Calculation.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.FixCost && rate.Attribute == "HandlingFee");
-                    if (handling != null)
+                    CalculationAttribute? handling = Calculation?.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.FixCost && rate.Attribute == "HandlingFee");
+                    if (handling is not null)
                         HandlingFee = handling.Value;
 
-                    CalculationAttribute tax = Calculation.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.Tax);
-                    if (tax != null)
+                    CalculationAttribute? tax = Calculation?.Rates.FirstOrDefault(rate => rate.Type == CalculationAttributeType.Tax);
+                    if (tax is not null)
                     {
                         ApplyTaxRate = !tax.SkipForCalculation;
                         TaxRate = tax.Value;
                     }
 
-                    SelectedPrintersView = new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
-                        .Where(printerview => Calculation.Printers.Contains(printerview.Printer))
-                        .ToList());
+                    SelectedPrintersView = new ArrayList(PrinterViews?.OfType<PrinterViewInfo>()
+                        .Where(printerview => Calculation?.Printers.Contains(printerview.Printer) is true)
+                        .ToList() ?? []);
 
-                    SelectedMaterialsView = new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
-                        .Where(materialview => Calculation.Materials.Contains(materialview.Material))
-                        .ToList());
+                    SelectedMaterialsView = new ArrayList(MaterialViews?.OfType<MaterialViewInfo>()
+                        .Where(materialview => Calculation?.Materials.Contains(materialview.Material) is true)
+                        .ToList() ?? []);
 
-                    SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
-                        .Where(workstepview => Calculation.WorkSteps.Contains(workstepview.Workstep))
-                        .ToList());
+                    SelectedWorkstepsView = new ArrayList(WorkstepViews?.OfType<WorkstepViewInfo>()
+                        .Where(workstepview => Calculation?.WorkSteps.Contains(workstepview.Workstep) is true)
+                        .ToList() ?? []);
                     bool updateWorksteps = false;
                     foreach (Workstep ws in Worksteps)
                     {
-                        WorkstepDuration workstepDuration = Calculation.WorkStepDurations?.FirstOrDefault(wsd => wsd.WorkstepId == ws.Id);
-                        if (workstepDuration != null)
+                        WorkstepDuration? workstepDuration = Calculation?.WorkStepDurations?.FirstOrDefault(wsd => wsd.WorkstepId == ws.Id);
+                        if (workstepDuration is not null)
                         {
                             ws.Duration = workstepDuration.Duration;
                             updateWorksteps = true;
                         }
                     }
+#if WINDOWS7_0_OR_GREATER
                     if (updateWorksteps)
                         CreateWorkstepViewInfos();
-                    Files = new(Calculation.Files);
+#endif
+                    Files = new(Calculation?.Files ?? []);
 
                     SelectedInfoTab = 0;
                     OnPropertyChanged(nameof(Calculation));
                     OnPropertyChanged(nameof(CanBeSaved));
-                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationLoadedFormated, Calculation.Name, calculation.Name));
+                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationLoadedFormated, Calculation?.Name, calculation.Name));
                     if (ShowCalculationResultPopup)
                     {
-                        if (!Calculation.IsCalculated)
-                            Calculation.CalculateCosts();
+                        if (Calculation?.IsCalculated is false)
+                            Calculation?.CalculateCosts();
                         await ShowCalculationResult(Calculation);
                     }
                 }

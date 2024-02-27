@@ -209,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs? args = p as DragEventArgs;
-                if (args != null)
+                if (args is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {

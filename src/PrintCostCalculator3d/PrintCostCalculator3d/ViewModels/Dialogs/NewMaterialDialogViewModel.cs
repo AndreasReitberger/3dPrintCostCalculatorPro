@@ -155,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
-            IsEdit = material != null;
+            IsEdit = material is not null;
             Material = material;
             try
             {
@@ -204,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Material3d material)
         {
             // Load Id if material is not null
-            if (material != null && material.Id != Guid.Empty)
+            if (material is not null && material.Id != Guid.Empty)
             {
                 Id = material.Id;
             }
@@ -227,7 +227,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (material.ProcedureAttributes.Count > 0)
             {
                 Material3dProcedureAttribute refreshingRatio = material.ProcedureAttributes.FirstOrDefault(attr => attr.Attribute == ProcedureAttribute.MaterialRefreshingRatio);
-                if (refreshingRatio != null)
+                if (refreshingRatio is not null)
                 {
                     RefreshingRate = refreshingRatio.Value;
                 }

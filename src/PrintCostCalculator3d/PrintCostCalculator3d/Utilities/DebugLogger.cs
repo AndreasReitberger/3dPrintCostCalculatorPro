@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Utilities
             while (exceptions.Count > 0)
             {
                 Exception innerException = exceptions.Pop()?.InnerException;
-                if (innerException != null)
+                if (innerException is not null)
                 {
                     exceptions.Push(innerException);
                 }

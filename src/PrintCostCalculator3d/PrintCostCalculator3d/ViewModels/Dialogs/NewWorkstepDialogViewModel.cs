@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = workstep != null;
+            IsEdit = workstep is not null;
             try
             {
                 LoadItem(workstep ?? new Workstep());
@@ -204,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Workstep workstep)
         {
             // Load Id if material is not null
-            if (workstep != null && workstep.Id != Guid.Empty)
+            if (workstep is not null && workstep.Id != Guid.Empty)
                 Id = workstep.Id;
 
             Name = workstep.Name;

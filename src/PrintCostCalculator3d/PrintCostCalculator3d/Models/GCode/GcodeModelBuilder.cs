@@ -77,7 +77,7 @@ namespace PrintCostCalculator3d.Models.GCode
                                 gcodeLayers.Add(z, builder);
                             }));
 
-                            if (prog != null)
+                            if (prog is not null)
                             {
                                 double test = (((double)i / Commands.Count) * 100f);
                                 if (i < Commands.Count - 1)
@@ -138,7 +138,7 @@ namespace PrintCostCalculator3d.Models.GCode
                                     //layers.Add(new LinesVisual3D() { Points = new Point3DCollection(pointsPerLayer) });
                                 }));
                             }
-                            if (prog != null)
+                            if (prog is not null)
                             {
                                 float test = (((float)i / Commands.Count) * 100f);
                                 if (i < Commands.Count - 1)
@@ -278,7 +278,7 @@ namespace PrintCostCalculator3d.Models.GCode
                             }));
                         }
                         */
-                        if (prog != null)
+                        if (prog is not null)
                         {
                             double test = (((double)i / Commands.Count) * 100f);
                             if (i < Commands.Count - 1)

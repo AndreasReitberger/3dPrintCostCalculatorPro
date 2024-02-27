@@ -36,7 +36,7 @@ namespace PrintCostCalculator3d.Views
 
             var files = (string[])e.Data.GetData(DataFormats.FileDrop);
 
-            if (files != null)
+            if (files is not null)
                 _viewModel.SetLocationPathFromDragDrop(files[0]);
         }
 

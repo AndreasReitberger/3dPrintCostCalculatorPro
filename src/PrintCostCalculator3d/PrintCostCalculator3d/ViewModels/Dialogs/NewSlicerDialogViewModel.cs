@@ -84,11 +84,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = slicer != null;
+            IsEdit = slicer is not null;
             try
             {
                 Slicer3d slicerInfo = slicer ?? new();
-                if (slicer != null)
+                if (slicer is not null)
                     Id = slicerInfo.Id;
                 //Price = printerInfo.Price;
                 SlicerName = slicerInfo.SlicerName;

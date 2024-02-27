@@ -501,7 +501,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
@@ -763,7 +763,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 OctoPrintJobInfoFile file = CurrentJobInfo.Job.File;
-                if (file != null)
+                if (file is not null)
                 {
                     OctoPrintFile model = await Instance.GetFileAsync(file.Origin, file.Path);
                     if (model == null)
@@ -796,7 +796,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (parameter is OctoPrintModelViewInfo info)
                 {
                     OctoPrintFile file = info.Model.File;
-                    if (file != null)
+                    if (file is not null)
                     {
                         OctoPrintFileChildRefs refs = file.Refs;
                         if (refs == null)
@@ -804,7 +804,7 @@ namespace PrintCostCalculator3d.ViewModels
                             return;
                         }
 
-                        if (refs.Download != null)
+                        if (refs.Download is not null)
                         {
                             string filename = Path.GetFileName(refs.Download.LocalPath);
 
@@ -816,7 +816,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 string targetUri = refs.Download.OriginalString;
                                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = true);
                                 byte[] fileArray = await Instance.DownloadFileFromUriAsync(targetUri, 100000);
-                                if (fileArray != null)
+                                if (fileArray is not null)
                                 {
                                     try
                                     {
@@ -1355,7 +1355,7 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintModel model = SelectedModelView.Model;
                 if (!model.IsFolder)
                 {
-                    if (model.File != null)
+                    if (model.File is not null)
                     {
                         _ = await Instance.SelectFileAsync(model.File, false);
                     }
@@ -1383,7 +1383,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 CurrentJobInfo = await Instance.GetJobInfoAsync();
-                if (CurrentJobInfo != null)
+                if (CurrentJobInfo is not null)
                 {
                     if (!string.IsNullOrEmpty(CurrentJobInfo.State))
                     {
@@ -1395,7 +1395,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 CurrentPrinterState = await Instance.GetCurrentPrinterStateAsync(true, 2);
-                if (CurrentPrinterState != null)
+                if (CurrentPrinterState is not null)
                 {
                     if (CurrentPrinterState.Temperature == null)
                     {
@@ -1411,7 +1411,7 @@ namespace PrintCostCalculator3d.ViewModels
                     HeatedChamber = CurrentPrinterState.Temperature.Chamber ?? new OctoPrintPrinterStateTemperatureInfo() { Actual = 0, Target = 0 };
                     SetHeatedChamberTemp = Convert.ToInt32(HeatedChamber.Target);
 
-                    HasDoubleExtruder = CurrentPrinterState.Temperature.Tool1 != null;
+                    HasDoubleExtruder = CurrentPrinterState.Temperature.Tool1 is not null;
                     if (HasDoubleExtruder)
                     {
                         Extruder2 = CurrentPrinterState.Temperature.Tool1;
@@ -1447,7 +1447,7 @@ namespace PrintCostCalculator3d.ViewModels
                     _dispatcherTimer.Start();
 
                     PrinterProfile = await Instance.GetPrinterProfileAsync(Printer);
-                    if (PrinterProfile != null)
+                    if (PrinterProfile is not null)
                     {
                         HasHeatedBed = PrinterProfile.HasHeatedBed;
                         HasHeatedChamber = PrinterProfile.HasHeatedChamber;

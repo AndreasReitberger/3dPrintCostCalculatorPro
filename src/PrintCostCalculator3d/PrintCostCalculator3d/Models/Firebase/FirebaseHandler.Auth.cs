@@ -12,40 +12,40 @@ namespace PrintCostCalculator3d.Models.Firebase
     {
         #region Variables
 
-        protected FirebaseAuthClient authClient;
+        protected FirebaseAuthClient? authClient;
 
         #endregion
 
         #region Properties
 
         [ObservableProperty]
-        FirebaseAuthConfig config;
-        partial void OnConfigChanged(FirebaseAuthConfig value)
+        FirebaseAuthConfig? config;
+        partial void OnConfigChanged(FirebaseAuthConfig? value)
         {
             authClient = new(value);
         }
 
         [ObservableProperty]
-        UserCredential currentUser;
-        partial void OnCurrentUserChanged(UserCredential value)
+        UserCredential? currentUser;
+        partial void OnCurrentUserChanged(UserCredential? value)
         {
             OnCurrentUserChangedEvent(new()
             {
                 User = value,
-                LoggedIn = value?.OperationType == OperationType.SignIn && value?.User != null,
+                LoggedIn = value?.OperationType == OperationType.SignIn && value?.User is not null,
             });
             if (value is null)
             {
                 Token = string.Empty;
             }
         }
-        partial void OnCurrentUserChanging(UserCredential value)
+        partial void OnCurrentUserChanging(UserCredential? value)
         {
             Unsubscribe<object>();
         }
 
         [ObservableProperty]
-        string token;
+        string token = string.Empty;
         partial void OnTokenChanged(string value)
         {
             //Unsubscribe<object>();
@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             });
         }
 
-        public async Task<UserCredential> LoginAnonymouslyAsync()
+        public async Task<UserCredential?> LoginAnonymouslyAsync()
         {
             CurrentUser = await authClient?.SignInAnonymouslyAsync();
             Token = await GetUserTokenAsync(CurrentUser);
@@ -145,13 +145,13 @@ namespace PrintCostCalculator3d.Models.Firebase
             return Token;
         }
 
-        public async Task<string> LoginAndGetTokenAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public async Task<string> LoginAndGetTokenAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task>? onDataChanged = null)
         {
             UserCredential user = await LoginWithEmailAndPasswordAsync(username, password, onDataChanged);
             return await user?.User?.GetIdTokenAsync();
         }
 
-        public async Task<UserCredential> LoginWithEmailAndPasswordAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public async Task<UserCredential> LoginWithEmailAndPasswordAsync(string username, string password, Func<Tuple<string, Tuple<object, Type>>, Task>? onDataChanged = null)
         {
             CurrentUser = await authClient?.SignInWithEmailAndPasswordAsync(username, password);
             Token = await GetUserTokenAsync(CurrentUser);
@@ -161,7 +161,7 @@ namespace PrintCostCalculator3d.Models.Firebase
             return CurrentUser;
         }
 
-        public async Task<UserCredential> RegisterWithEmailAndPasswordAsync(string username, string password, string displayName, Func<Tuple<string, Tuple<object, Type>>, Task> onDataChanged = null)
+        public async Task<UserCredential> RegisterWithEmailAndPasswordAsync(string username, string password, string displayName, Func<Tuple<string, Tuple<object, Type>>, Task>? onDataChanged = null)
         {
             CurrentUser = await authClient?.CreateUserWithEmailAndPasswordAsync(username, password, displayName);
             Token = await GetUserTokenAsync(CurrentUser);

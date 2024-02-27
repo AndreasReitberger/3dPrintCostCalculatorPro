@@ -67,7 +67,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             Printer = printer;
-            IsEdit = maintenance != null;
+            IsEdit = maintenance is not null;
             try
             {
                 Id = maintenance?.Id ?? Guid.NewGuid();

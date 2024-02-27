@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.ViewModels
         Theme? appThemeSelectedItem;
         partial void OnAppThemeSelectedItemChanged(Theme? value)
         {
-            if (!IsLoading && value != null)
+            if (!IsLoading && value is not null)
             {
                 AppearanceManager.ChangeAppTheme(value.Name);
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_AppTheme, value.Name);
@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels
         void LoadThemes()
         {
             AppThemeSelectedItem = ThemeManager.Current.DetectTheme();
-            if (AppThemeSelectedItem != null)
+            if (AppThemeSelectedItem is not null)
             {
                 DarkThemes = AppThemeSelectedItem.BaseColorScheme == "Dark";
             }

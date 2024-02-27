@@ -333,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedWorkstepsCommand => new RelayCommand(async (p) => await DeleteSelectedWorkstepsAction(), p => DeleteSelectedWorkstepsCommand_CanExecute());
-        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;
+        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView is not null;
         async Task DeleteSelectedWorkstepsAction()
         {
             try
@@ -366,7 +366,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedWorkstepCommand => new RelayCommand(async (p) => await EditSelectedWorkstepAction(), p => EditSelectedWorkstepCommand_CanExecute());
-        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
+        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView is not null && SelectedWorkstepsView?.Count == 1;
         async Task EditSelectedWorkstepAction()
         {
             try

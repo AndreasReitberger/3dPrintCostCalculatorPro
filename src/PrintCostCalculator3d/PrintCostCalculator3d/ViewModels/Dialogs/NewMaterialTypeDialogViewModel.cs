@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
-            IsEdit = materialType != null;
+            IsEdit = materialType is not null;
             try
             {
                 LoadItem(materialType ?? new Material3dType());
@@ -83,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Material3dType materialType)
         {
             // Load Id if material is not null
-            if (materialType != null && materialType.Id != Guid.Empty)
+            if (materialType is not null && materialType.Id != Guid.Empty)
             {
                 Id = materialType.Id;
             }

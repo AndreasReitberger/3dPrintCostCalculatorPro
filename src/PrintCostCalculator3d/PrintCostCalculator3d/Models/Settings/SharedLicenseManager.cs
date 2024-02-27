@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 if (_licenses == value) return;
                 _licenses = value;
-                if (Licenses != null)
+                if (Licenses is not null)
                 {
                     Licenses.CollectionChanged -= Licenses_CollectionChanged;
                     Licenses.CollectionChanged += Licenses_CollectionChanged;
@@ -309,7 +309,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             ));
 #endif
                         LicenseInfo? lic = Licenses?.FirstOrDefault(l => l?.ID == license?.ID);
-                        if (lic != null)
+                        if (lic is not null)
                         {
                             Licenses?.Remove(lic);
                             //lic = license;
@@ -800,7 +800,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 if (ar == null)
                 {
                     DateTime dt = DateTime.Now.AddDays(-5);
-                    if (lic.LastLicenseCheck != null && lic.LastLicenseCheck > dt)
+                    if (lic?.LastLicenseCheck > dt)
                     {
                         return new(true, "No internet connection available, however the date of the last check is valid");
                     }
@@ -1114,7 +1114,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     { "woo_sl_action", action.Value },
                     { "product_unique_id", GlobalStaticConfiguration.LicenseProductName },
                 };
-                if (license?.License != null)
+                if (license?.License is not null)
                 {
                     parameters.Add(
                     "licence_key", SecureStringHelper.ConvertToString(license.License));

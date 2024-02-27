@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d
         async void MetroWindowMain_Closing(object sender, CancelEventArgs e)
         {
             // Can happen if multiple instances are disallowed
-            if (_viewModel != null)
+            if (_viewModel is not null)
                 await _viewModel?.OnWindowCloseAsync(e);
         }
 

@@ -407,7 +407,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServersAction(), p => DeleteSelectedServerCommand_CanExecute());
         bool DeleteSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task DeleteSelectedServersAction()
         {
@@ -444,7 +444,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServerAction(), p => EditSelectedServerCommand_CanExecute());
         bool EditSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task EditSelectedServerAction()
         {

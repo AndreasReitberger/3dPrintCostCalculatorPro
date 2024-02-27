@@ -137,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 GetHighlightingDefinitions();
 
                 InterTabClient = new DragablzInterTabClient(ApplicationName.Dashboard);
-                if (files != null)
+                if (files is not null)
                 {
                     TabItems = [];
                     foreach (Gcode file in files)
@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             GetHighlightingDefinitions();
-            if (gcode != null)
+            if (gcode is not null)
             {
                 try
                 {
@@ -198,7 +198,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             GetHighlightingDefinitions();
 
-            if (gcode != null)
+            if (gcode is not null)
             {
                 try
                 {

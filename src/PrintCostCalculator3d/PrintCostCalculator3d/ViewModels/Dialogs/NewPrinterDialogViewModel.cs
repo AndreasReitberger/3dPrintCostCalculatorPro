@@ -229,7 +229,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = printer != null;
+            IsEdit = printer is not null;
             try
             {
                 Task.Run(OnDialogVisibleAsync);
@@ -262,7 +262,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Printer3d printer)
         {
             // Load Id if material is not null
-            if (printer != null && printer.Id != Guid.Empty)
+            if (printer is not null && printer.Id != Guid.Empty)
                 Id = printer.Id;
 
             Price = printer.Price;
@@ -274,7 +274,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             PowerConsumption = printer.PowerConsumption;
             LinkToReorder = printer.Uri;
             //UseFixedMachineHourRating = printer.UseFixedMachineHourRating;
-            if (printer.HourlyMachineRate != null)
+            if (printer.HourlyMachineRate is not null)
                 MachineHourRate = printer.HourlyMachineRate.FixMachineHourRate;
             MachineHourRateCalculation = printer.HourlyMachineRate;
             Attributes = new ObservableCollection<Printer3dAttribute>(printer.Attributes);
@@ -283,7 +283,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Depth = printer.Depth;
             Height = printer.Height;
 
-            if (printer.SlicerConfig != null)
+            if (printer.SlicerConfig is not null)
             {
                 AMax_xy = printer.SlicerConfig.AMax_xy;
                 AMax_z = printer.SlicerConfig.AMax_z;
@@ -528,7 +528,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         SlicerConfig = instance.SelectedConfig;
-                        if (SlicerConfig != null)
+                        if (SlicerConfig is not null)
                         {
                             PrintDurationCorrection = SlicerConfig.PrintDurationCorrection;
                             AMax_z = SlicerConfig.AMax_z;

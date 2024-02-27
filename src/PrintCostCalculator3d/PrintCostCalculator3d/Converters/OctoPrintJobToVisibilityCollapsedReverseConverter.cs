@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return value is OctoPrintJobInfoJob job && job != null && job.File.Name != null ? Visibility.Collapsed : Visibility.Visible;
+            return value is OctoPrintJobInfoJob job && job is not null && job.File.Name is not null ? Visibility.Collapsed : Visibility.Visible;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

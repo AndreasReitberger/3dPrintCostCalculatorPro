@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels
                     });
                     if (!string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password))
                     {
-                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
+                        UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
                         if (userInfo is null) await OnLoginFailedAsync();
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels
                     password = loginData.Password;
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
-                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
+                        UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: OnLoginFailedAsync);
                         //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
@@ -244,7 +244,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (CurrentUser is not null)
                 {
-                    await LogoutFirebase();
+                    LogoutFirebase();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
                 }
             }

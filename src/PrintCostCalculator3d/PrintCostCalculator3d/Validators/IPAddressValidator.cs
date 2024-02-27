@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Validators
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            if (value != null && (Regex.IsMatch((string)value, RegexHelper.IPv4AddressRegex) || Regex.IsMatch((string)value, RegexHelper.IPv6AddressRegex)))
+            if (value is not null && (Regex.IsMatch((string)value, RegexHelper.IPv4AddressRegex) || Regex.IsMatch((string)value, RegexHelper.IPv6AddressRegex)))
                 return ValidationResult.ValidResult;
 
             return new ValidationResult(false, Resources.Localization.Strings.EnterValidIPAddress);

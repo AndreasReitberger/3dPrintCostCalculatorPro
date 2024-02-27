@@ -304,7 +304,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculation != null ?
+                ObservableCollection<Calculation3d> calculations = SelectedCalculation is not null ?
                     new ObservableCollection<Calculation3d>() { SelectedCalculation } :
                     new ObservableCollection<Calculation3d>();
                 if (calculations.Count == 0) return;

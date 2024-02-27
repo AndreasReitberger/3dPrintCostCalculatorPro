@@ -48,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = supplier != null;
+            IsEdit = supplier is not null;
             try
             {
                 LoadItem(supplier ?? new Supplier() { IsActive = true });
@@ -119,7 +119,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Supplier supplier)
         {
             // Load Id if material is not null
-            if (supplier != null && supplier.Id != Guid.Empty)
+            if (supplier is not null && supplier.Id != Guid.Empty)
                 Id = supplier.Id;
 
             Name = supplier.Name;

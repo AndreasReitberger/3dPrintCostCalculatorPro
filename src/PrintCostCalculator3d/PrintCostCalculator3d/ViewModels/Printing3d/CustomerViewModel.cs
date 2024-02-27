@@ -384,7 +384,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedCustomersCommand => new RelayCommand(async (p) => await DeleteSelectedCustomersAction(), p => DeleteSelectedCustomersCommand_CanExecute());
-        bool DeleteSelectedCustomersCommand_CanExecute() => SelectedCustomers != null;
+        bool DeleteSelectedCustomersCommand_CanExecute() => SelectedCustomers is not null;
         async Task DeleteSelectedCustomersAction()
         {
             try
@@ -418,7 +418,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedCustomerCommand => new RelayCommand(async (p) => await EditSelectedCustomerAction(), p => EditSelectedCustomerCommand_CanExecute());
-        bool EditSelectedCustomerCommand_CanExecute() => SelectedCustomer != null;
+        bool EditSelectedCustomerCommand_CanExecute() => SelectedCustomer is not null;
         async Task EditSelectedCustomerAction()
         {
             try

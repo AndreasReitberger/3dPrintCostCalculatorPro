@@ -351,8 +351,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void ValidateHideVisibleApplications()
         {
-            IsVisibleToHideApplicationEnabled = ApplicationsVisible?.Cast<ApplicationViewInfo>().Count() > 1 && VisibleApplicationSelectedItem != null;
-            IsHideToVisibleApplicationEnabled = (ApplicationsHidden?.Cast<ApplicationViewInfo>().Any() ?? false) && HiddenApplicationSelectedItem != null;
+            IsVisibleToHideApplicationEnabled = ApplicationsVisible?.Cast<ApplicationViewInfo>().Count() > 1 && VisibleApplicationSelectedItem is not null;
+            IsHideToVisibleApplicationEnabled = (ApplicationsHidden?.Cast<ApplicationViewInfo>().Any() ?? false) && HiddenApplicationSelectedItem is not null;
 
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.General_ApplicationList, AvailableApplications);
         }

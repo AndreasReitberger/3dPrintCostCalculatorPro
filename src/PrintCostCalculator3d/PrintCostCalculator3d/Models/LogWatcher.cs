@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.Models
             LoggingEvent[] events = memoryAppender.GetEvents();
 
             // Check that there are events to return
-            if (events != null && events.Length > 0)
+            if (events is not null && events.Length > 0)
             {
                 // If there are events, we clear them from the logger, since we're done with them  
                 memoryAppender.Clear();

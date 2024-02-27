@@ -219,8 +219,8 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Firebase
         [ObservableProperty]
-        FirebaseRemoteConfig remoteConfig;
-        partial void OnRemoteConfigChanged(FirebaseRemoteConfig value)
+        FirebaseRemoteConfig? remoteConfig;
+        partial void OnRemoteConfigChanged(FirebaseRemoteConfig? value)
         {
             if (value is not null && !string.IsNullOrEmpty(value.LicenseServerUri))
             {
@@ -235,10 +235,10 @@ namespace PrintCostCalculator3d.Utilities
         bool isLoadingData = false;
 
         [ObservableProperty]
-        UserCredential currentUser;
-        partial void OnCurrentUserChanged(UserCredential value)
+        UserCredential? currentUser;
+        partial void OnCurrentUserChanged(UserCredential? value)
         {
-            IsLoggedIn = value?.OperationType == OperationType.SignIn && value?.User != null;
+            IsLoggedIn = value?.OperationType == OperationType.SignIn && value?.User is not null;
         }
         #endregion
 
@@ -375,6 +375,44 @@ namespace PrintCostCalculator3d.Utilities
         protected ObservableCollection<CustomAddition> customAdditions = [];
         #endregion
 
+        #region EnumCollections
+
+        #region CalculationTypes
+
+        [ObservableProperty]
+        protected ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
+            Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
+            );
+
+        #endregion
+
+        #region PrinterTypes
+
+        [ObservableProperty]
+        protected ObservableCollection<Printer3dType> printerTypes = new(
+            Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
+            );
+
+        #endregion
+
+        #region Procedures
+
+        [ObservableProperty]
+        protected ObservableCollection<Material3dFamily> procedures = new(
+            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
+            );
+
+        #endregion
+
+        #region Units
+
+        [ObservableProperty]
+        protected ObservableCollection<Unit> units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
+
+        #endregion
+
+        #endregion
+
         #region Defaults
 
         [ObservableProperty]
@@ -399,17 +437,17 @@ namespace PrintCostCalculator3d.Utilities
         protected void InitializeFirebase()
         {
             //FirebaseHandler.Instance = new();
-
+            //FirebaseHandler.Instance ??= new();
             if (FirebaseHandler.Instance?.Config == null)
                 FirebaseHandler.Instance?.UseDefaultConfig();
 
             FirebaseHandler.Instance.CurrentUserChanged += Instance_CurrentUserChanged;
             FirebaseHandler.Instance.UserDataChanged += Instance_UserDataChanged;
-            IsLoggedIn = FirebaseHandler.Instance.CurrentUser != null;
+            IsLoggedIn = FirebaseHandler.Instance.CurrentUser is not null;
             CurrentUser = FirebaseHandler.Instance.CurrentUser;
         }
 
-        protected void Instance_CurrentUserChanged(object sender, EventArgs e)
+        protected void Instance_CurrentUserChanged(object? sender, EventArgs e)
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -421,7 +459,7 @@ namespace PrintCostCalculator3d.Utilities
             });
         }
 
-        protected void Instance_UserDataChanged(object sender, EventArgs e)
+        protected void Instance_UserDataChanged(object? sender, EventArgs e)
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
@@ -694,7 +732,7 @@ namespace PrintCostCalculator3d.Utilities
 
 
         [RelayCommand]
-        protected async Task LogoutFirebase()
+        protected void LogoutFirebase()
         {
             try
             {
@@ -868,14 +906,14 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Firebase
 
-        protected async Task<UserCredential> LoginFirebaseAnonymouslyAsync(Func<Task> onSuccess = null, Func<Task> onFail = null)
+        protected async Task<UserCredential?> LoginFirebaseAnonymouslyAsync(Func<Task>? onSuccess = null, Func<Task>? onFail = null)
         {
-            UserCredential userInfo = null;
+            UserCredential? userInfo = null;
             try
             {
                 userInfo = await FirebaseHandler.Instance.LoginAnonymouslyAsync();
                 await DispatchManager.UpdateUIThreadSaveAsync(() => CurrentUser = userInfo);
-                if (userInfo != null)
+                if (userInfo is not null)
                 {
                     // Null check with ? throws an exception if onSuccess is null...?!
                     if (onSuccess is not null) await onSuccess?.Invoke();
@@ -893,19 +931,15 @@ namespace PrintCostCalculator3d.Utilities
             }
             return userInfo;
         }
-        protected async Task<UserCredential> LoginFirebaseWithCredentialsAsync(string username, string password, Func<Task> onSuccess = null, Func<Task> onFail = null)
+        protected async Task<UserCredential?> LoginFirebaseWithCredentialsAsync(string username, string password, Func<Task>? onSuccess = null, Func<Task>? onFail = null)
         {
-            UserCredential userInfo = null;
+            UserCredential? userInfo = null;
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) return userInfo;
             try
             {
-                userInfo = await FirebaseHandler.Instance.LoginWithEmailAndPasswordAsync(username, password, onDataChanged: async (p) =>
-                {
-                    // Save the users settings on any changes
-                    //await SettingsApp.LoadSettingsAsync(p.Item1, p.Item2);
-                });
+                userInfo = await FirebaseHandler.Instance.LoginWithEmailAndPasswordAsync(username, password, onDataChanged: null);
                 await DispatchManager.UpdateUIThreadSaveAsync(() => CurrentUser = userInfo);
-                if (userInfo != null)
+                if (userInfo is not null)
                 {
                     // Null check with ? throws an exception if onSuccess is null...?!
                     if (onSuccess is not null) await onSuccess?.Invoke();
@@ -930,18 +964,14 @@ namespace PrintCostCalculator3d.Utilities
             }
             return userInfo;
         }
-        protected async Task<UserCredential> RegisterFirebaseWithCredentialsAsync(string email, string username, string password, Func<Task> onSuccess = null, Func<Task> onFail = null)
+        protected async Task<UserCredential?> RegisterFirebaseWithCredentialsAsync(string email, string username, string password, Func<Task>? onSuccess = null, Func<Task>? onFail = null)
         {
-            UserCredential userInfo = null;
+            UserCredential? userInfo = null;
             try
             {
-                userInfo = await FirebaseHandler.Instance.RegisterWithEmailAndPasswordAsync(email, password, username, onDataChanged: async (p) =>
-                {
-                    // Save the users settings on any changes
-                    //await SettingsApp.LoadSettingsAsync(p.Item1, p.Item2);
-                });
+                userInfo = await FirebaseHandler.Instance.RegisterWithEmailAndPasswordAsync(email, password, username, onDataChanged: null);
                 await DispatchManager.UpdateUIThreadSaveAsync(() => CurrentUser = userInfo);
-                if (userInfo != null)
+                if (userInfo is not null)
                 {
                     if (onSuccess is not null) await onSuccess?.Invoke();
                 }

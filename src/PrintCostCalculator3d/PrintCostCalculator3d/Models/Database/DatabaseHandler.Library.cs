@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.Models.Database
         public int? SetMaterialType(Material3dType materialType)
         {
             Material3dType item = GetMaterialType(materialType.Id);
-            return item != null ?
+            return item is not null ?
                 Database?.Update(materialType) :
                 Database?.Insert(materialType);
         }
@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetPrinterWithChildrenAsync(Printer3d printer)
         {
-            if (printer?.SlicerConfig != null)
+            if (printer?.SlicerConfig is not null)
             {
                 await SetSlicerConfigWithChildrenAsync(printer.SlicerConfig).ConfigureAwait(false);
             }

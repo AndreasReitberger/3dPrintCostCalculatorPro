@@ -257,12 +257,12 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
                 ObservableCollection<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
-                if (res != null)
+                if (res is not null)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         PrinterProfiles = res;
-                        if (PrinterProfiles != null)
+                        if (PrinterProfiles is not null)
                         {
                             OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id == PrinterSlug);
                             SelectedPrinterProfile = profile ?? PrinterProfiles?.ElementAt(0);
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServersAction(), p => DeleteSelectedServerCommand_CanExecute());
         bool DeleteSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task DeleteSelectedServersAction()
         {
@@ -460,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServerAction(), p => EditSelectedServerCommand_CanExecute());
         bool EditSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task EditSelectedServerAction()
         {

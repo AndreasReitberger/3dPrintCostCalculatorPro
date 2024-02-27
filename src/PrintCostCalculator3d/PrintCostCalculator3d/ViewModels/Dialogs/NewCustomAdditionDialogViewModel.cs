@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = addition != null;
+            IsEdit = addition is not null;
             try
             {
                 CustomAddition customAddition = addition ?? new();

@@ -595,7 +595,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                     string filePath = string.Empty;
                     string fileName = SelectedCalculation?.Name;
-                    if (SelectedCalculation?.Customer != null)
+                    if (SelectedCalculation?.Customer is not null)
                     {
                         fileName += $"_{SelectedCalculation.Customer?.FullName}";
                     }
@@ -751,7 +751,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 // Reload details
-                if (SelectedCalculation?.Printer != null)
+                if (SelectedCalculation?.Printer is not null)
                 {
                     LoadDetails();
                 }
@@ -769,7 +769,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 // Reload details
-                if (SelectedCalculation?.Material != null)
+                if (SelectedCalculation?.Material is not null)
                 {
                     SelectedCalculation.CalculateCosts();
                     LoadDetails();

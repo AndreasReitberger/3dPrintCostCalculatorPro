@@ -570,7 +570,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 //Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnCurrentJobInfoChanged), nameof(RepetierServerProControlPanelViewModel)));
-                if (instance != null)
+                if (instance is not null)
                 {
                     // Get job infos from the printer 
                     CurrentJobInfo = instance;
@@ -610,13 +610,13 @@ namespace PrintCostCalculator3d.ViewModels
                 //Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnPrinterStateChanged), nameof(RepetierServerProControlPanelViewModel)));
 
                 PrintersState = stateObject;
-                if (PrintersState != null)
+                if (PrintersState is not null)
                 {
                     Extruders = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.Extruder);
                     HeatedBeds = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedBeds);
                     HeatedChambers = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedChambers);
                     Fans = new ObservableCollection<RepetierPrinterFan>(PrintersState.Fans);
-                    //HasFan = Fans != null && Fans.Count > 0;
+                    //HasFan = Fans is not null && Fans.Count > 0;
 
                     FlowMultiplier = PrintersState.FlowMultiply;
                     SpeedMultiplier = PrintersState.SpeedMultiply;
@@ -642,14 +642,14 @@ namespace PrintCostCalculator3d.ViewModels
 
 
                     SetSelectedExtruder(CurrentExtruder);
-                    HasDoubleExtruder = Extruders != null && Extruders.Count > 1;
+                    HasDoubleExtruder = Extruders is not null && Extruders.Count > 1;
 
                     SetSelectedHeatedBed(CurrentHeatedBed);
-                    HasHeatedBed = HeatedBeds != null && HeatedBeds.Count > 0;
+                    HasHeatedBed = HeatedBeds is not null && HeatedBeds.Count > 0;
 
 
                     SetSelectedHeatedChamber(CurrentHeatedChamber);
-                    HasHeatedChamber = HeatedChambers != null && HeatedChambers.Count > 0;
+                    HasHeatedChamber = HeatedChambers is not null && HeatedChambers.Count > 0;
 
                     SetSelectedFan(CurrentFan);
                 }
@@ -697,7 +697,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (settings == null) return;
                 ServerSettings = settings;
-                if (ServerSettings != null)
+                if (ServerSettings is not null)
                 {
 
                     //SelectedWebCam = config.Webcam;
@@ -705,7 +705,7 @@ namespace PrintCostCalculator3d.ViewModels
                     //WebCams.CollectionChanged += WebCams_CollectionChanged;
                     if (WebCams.Count > 0)
                         SelectedWebCam = WebCams[0];
-                    HasWebCams = WebCams != null && WebCams.Count > 0;
+                    HasWebCams = WebCams is not null && WebCams.Count > 0;
                     if (!HasWebCams)
                         ShowWebCam = false;
                     else
@@ -817,7 +817,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 RepetierPrinterState state = await Server.GetStateForPrinterAsync(Printer);
-                if (state != null)
+                if (state is not null)
                 {
                     OnPrinterStateChanged(state);
                 }
@@ -1041,7 +1041,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Server.IsOnline)
                     {
                         RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
-                        if (state != null)
+                        if (state is not null)
                         {
                             await DispatchManager.UpdateUIThreadSaveAsync(() =>
                             {
@@ -1159,7 +1159,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
@@ -1766,7 +1766,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (result == MessageDialogResult.Affirmative)
                 {
                     ExternalCommand restart = ExternalCommands.FirstOrDefault(command => command.Name == "Reboot Server");
-                    if (restart != null)
+                    if (restart is not null)
                     {
                         _ = await Server.RunExternalCommandAsync(restart);
                     }
@@ -1791,7 +1791,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (result == MessageDialogResult.Affirmative)
                 {
                     ExternalCommand shutdown = ExternalCommands.FirstOrDefault(command => command.Name == "Shutdown Server");
-                    if (shutdown != null)
+                    if (shutdown is not null)
                     {
                         _ = await Server.RunExternalCommandAsync(shutdown);
                         await Server.CheckOnlineAsync();

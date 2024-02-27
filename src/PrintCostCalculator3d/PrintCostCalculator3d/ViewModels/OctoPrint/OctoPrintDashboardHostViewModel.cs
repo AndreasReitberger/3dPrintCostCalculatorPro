@@ -315,7 +315,7 @@ namespace PrintCostCalculator3d.ViewModels
         void InitServer(string Printer = "")
         {
             OctoPrintClient server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
-            if (server != null)
+            if (server is not null)
             {
                 Instance = server;
             }
@@ -492,21 +492,21 @@ namespace PrintCostCalculator3d.ViewModels
 
                             VersionInfo = versionInfo;
                             ConnectionSettings = connectionSettings;
-                            if (ConnectionSettings != null)
+                            if (ConnectionSettings is not null)
                             {
-                                if (ConnectionSettings.Options != null)
+                                if (ConnectionSettings.Options is not null)
                                 {
                                     Ports = new ObservableCollection<string>(ConnectionSettings.Options.Ports);
                                     Baudrates = new ObservableCollection<long>(ConnectionSettings.Options.Baudrates);
                                     PrinterProfiles = new ObservableCollection<OctoPrintConnectionSettingsPrinterProfile>(ConnectionSettings.Options.PrinterProfiles);
                                 }
-                                if (ConnectionSettings.Current != null)
+                                if (ConnectionSettings.Current is not null)
                                 {
                                     SelectedSerialPort = ConnectionSettings.Current.Port ?? ConnectionSettings.Options.PortPreference.ToString();
                                     SelectedBaudrate = ConnectionSettings.Current.Baudrate != 0 ? ConnectionSettings.Current.Baudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference);
                                     SelectedPrinterProfile = PrinterProfiles.FirstOrDefault(pp =>
                                         pp.Id == (string.IsNullOrEmpty(ConnectionSettings.Current.PrinterProfile) ? ConnectionSettings.Options.PrinterProfilePreference : ConnectionSettings.Current.PrinterProfile));
-                                    if (SelectedPrinterProfile != null)
+                                    if (SelectedPrinterProfile is not null)
                                     {
                                         if (IsInitialView)
                                         {

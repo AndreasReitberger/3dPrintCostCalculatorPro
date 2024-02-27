@@ -370,7 +370,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client.Child(child);
                 IReadOnlyCollection<FirebaseObject<Material3dType>> list = await t.OnceAsListAsync<Material3dType>();
-                if (list != null)
+                if (list is not null)
                 {
                     result = new ObservableCollection<Material3dType>(
                         list.Select(item => item.Object)
@@ -412,7 +412,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client.Child(child);
                 IReadOnlyCollection<FirebaseObject<Manufacturer>> manufacturers = await t.OnceAsListAsync<Manufacturer>();
-                if (manufacturers != null)
+                if (manufacturers is not null)
                 {
                     result = new ObservableCollection<Manufacturer>(
                        manufacturers.Select(manufacturer => manufacturer.Object)
@@ -437,7 +437,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client.Child(child);
                 IReadOnlyCollection<FirebaseObject<Material3d>> list = await t.OnceAsListAsync<Material3d>();
-                if (list != null)
+                if (list is not null)
                 {
                     result = new ObservableCollection<Material3d>(
                        list.Select(item => item.Object)
@@ -462,7 +462,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client.Child(child);
                 IReadOnlyCollection<FirebaseObject<Printer3d>> list = await t.OnceAsListAsync<Printer3d>();
-                if (list != null)
+                if (list is not null)
                 {
                     result = new ObservableCollection<Printer3d>(
                        list.Select(item => item.Object)

@@ -437,7 +437,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         void Server_SessionChanged(object sender, RepetierEventSessionChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
                 SessionId = e.Sesson;
         }
 
@@ -745,7 +745,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
                 var state = await Instance.GetStateObjectAsync();
-                if (state != null)
+                if (state is not null)
                     CurrentPrinterState = state.Printer;
             }
             catch (Exception exc)
@@ -891,7 +891,7 @@ namespace PrintCostCalculator3d.ViewModels
                         if (!string.IsNullOrEmpty(DefaultPrinter))
                         {
                             RepetierPrinter? defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
-                            if (defaultPrinter != null)
+                            if (defaultPrinter is not null)
                             {
                                 SelectedTabIndex = await AddTabByNameAsync(defaultPrinter.Slug);
                             }

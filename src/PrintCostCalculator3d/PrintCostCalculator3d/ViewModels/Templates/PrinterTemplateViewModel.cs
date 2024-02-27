@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
-                    if (maintenanceRecord != null)
+                    if (maintenanceRecord is not null)
                     {
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);

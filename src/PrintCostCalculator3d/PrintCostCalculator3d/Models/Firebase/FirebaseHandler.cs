@@ -2,7 +2,6 @@
 using Firebase.Database.Query;
 using Newtonsoft.Json.Linq;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Models.Firebase
@@ -15,11 +14,11 @@ namespace PrintCostCalculator3d.Models.Firebase
         readonly string authKey = FirebaseSetup.AuthKey();
         readonly string baseUri = FirebaseSetup.BaseUri();
 
-        protected FirebaseClient client;
+        protected FirebaseClient? client;
         #endregion
 
         #region Instance
-        static FirebaseHandler _instance;
+        static FirebaseHandler? _instance;
         public static FirebaseHandler Instance
         {
             get
@@ -120,7 +119,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                     {
                         bool fire = false;
                         Tuple<object, Type> data = JsonConvertHelper.ToObject<Tuple<object, Type>>(json.ToString());
-                        if (CloudSettings.TryGetValue(p.Item1, out Tuple<object, Type> value))
+                        if (CloudSettings.TryGetValue(p.Item1, out Tuple<object, Type>? value))
                         {
                             if (!value.Equals(data))
                             {

@@ -91,7 +91,7 @@ namespace PrintCostCalculator3d
         public static void InvalidateByName(ApplicationName ApplicationName)
         {
             ApplicationViewInfo app = GetList().Find(x => x.Name == ApplicationName);
-            if (app != null)
+            if (app is not null)
             {
 
             }
@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d
         public static void Invalidate(ApplicationViewInfo AppName)
         {
             ApplicationViewInfo app = GetList().Find(x => x.Name == AppName.Name);
-            if (app != null)
+            if (app is not null)
             {
 
             }

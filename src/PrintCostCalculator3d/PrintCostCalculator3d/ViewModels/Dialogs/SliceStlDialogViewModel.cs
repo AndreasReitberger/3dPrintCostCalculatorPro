@@ -470,7 +470,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (!string.IsNullOrEmpty(SlicerCommand))
                 {
-                    if (SelectedSlicerCommand != null)
+                    if (SelectedSlicerCommand is not null)
                     {
                         Slicer3dCommand oldCMD = SelectedSlicerCommand;
                         MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,

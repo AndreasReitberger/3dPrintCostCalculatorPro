@@ -164,7 +164,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             // Customer
             if (settings.AddCustomer)
             {
-                if (calculation.Customer != null)
+                if (calculation.Customer is not null)
                 {
 
                     if (settings.AddCompanyInfo)
@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             // Diagram
             /* */
-            if (settings.AddChart && chart != null)
+            if (settings.AddChart && chart is not null)
             {
                 string chartString = Strings.Chart;
                 SizeF chartStringSize = fontBodyBold.MeasureString(chartString);
@@ -390,7 +390,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
                         double value = item.Sum(item => item.Value);
                         File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
-                        if (file != null)
+                        if (file is not null)
                         {
                             // Remove the file name from the attribute
                             name = name?.Replace($"({file.Name})", string.Empty);
@@ -1161,7 +1161,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Customer
-            var calculation = calculations.FirstOrDefault(calc => calc.Customer != null);
+            var calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
             if (settings.AddCustomer && calculation is not null)
             {
                 if (settings.AddCompanyInfo)
@@ -1461,7 +1461,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     // Customer
                     if (settings.AddCustomer)
                     {
-                        if (calculation.Customer != null)
+                        if (calculation.Customer is not null)
                         {
                             if (settings.AddCompanyInfo)
                             {

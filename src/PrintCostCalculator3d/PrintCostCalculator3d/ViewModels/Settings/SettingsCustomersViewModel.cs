@@ -169,9 +169,9 @@ namespace PrintCostCalculator3d.ViewModels
                                         {
                                             Id = customer.Id,
                                             Handler = LexOfficeClient.HandlerName,
-                                            IsCompany = customer.Company != null,
-                                            Name = customer.Company != null ? customer.Company.Name : customer.Person.FirstName,
-                                            LastName = customer.Person != null ? customer.Person.LastName : "",
+                                            IsCompany = customer.Company is not null,
+                                            Name = customer.Company is not null ? customer.Company.Name : customer.Person.FirstName,
+                                            LastName = customer.Person is not null ? customer.Person.LastName : "",
                                             EmailAddresses = customer.EmailAddresses?
                                                 .SelectMany(emailList => emailList.Value.Select(email => new Email()
                                                 {
@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     InitialPassword = LexOfficeToken,
                                 });
 
-                            if (input != null)
+                            if (input is not null)
                             {
                                 await DispatchManager.UpdateUIThreadSaveAsync(() => LexOfficeToken = input.Password);
                             }

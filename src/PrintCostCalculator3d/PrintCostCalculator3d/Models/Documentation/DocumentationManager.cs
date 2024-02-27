@@ -37,7 +37,7 @@ namespace PrintCostCalculator3d.Models.Documentation
 
             var url = DocumentationBaseUrl;
 
-            if (info != null)
+            if (info is not null)
                 url += info.Path;
 
             return url;
@@ -64,7 +64,7 @@ namespace PrintCostCalculator3d.Models.Documentation
 
         static void OpenDocumentationAction(object documentationIdentifier)
         {
-            if (documentationIdentifier != null)
+            if (documentationIdentifier is not null)
                 OpenDocumentation((DocumentationIdentifier)documentationIdentifier);
         }
 

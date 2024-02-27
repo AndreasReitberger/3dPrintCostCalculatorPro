@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Properties
 
         [ObservableProperty]
-        DashboardTabContentType tabContentType;
+        DashboardTabContentType tabContentType = DashboardTabContentType.GcodeEditor;
 
         [ObservableProperty]
         bool isEdit;
@@ -52,11 +52,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         ObservableCollection<Gcode> gcodes = [];
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            SharedCalculatorInstance.Gcodes = value;
+            SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
-        Gcode gcode;
+        Gcode? gcode;
 
         #region SyntaxHighlighter
 
@@ -192,11 +192,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
 
                 Gcode = SharedCalculatorInstance.Gcode;
-                Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.Gcodes);
+                Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.GcodeFiles);
                 Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
                 InterTabClient = new DragablzInterTabClient(ApplicationName.Dashboard);
-                if (Gcodes != null && Gcodes.Count > 0)
+                if (Gcodes is not null && Gcodes.Count > 0)
                 {
                     TabItems = [];
                     foreach (Gcode file in Gcodes)
@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (msg != null && msg.GcodeFiles.Count > 0)
+                if (msg is not null && msg.GcodeFiles.Count > 0)
                 {
                     foreach (Gcode gcode in msg.GcodeFiles)
                     {
@@ -261,7 +261,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void Gcodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Gcodes_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(Gcodes));
             try
@@ -271,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e?.NewItems)
+                            foreach (object? gc in e?.NewItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -281,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e?.OldItems)
+                            foreach (object? gc in e?.OldItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -294,7 +294,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         case NotifyCollectionChangedAction.Move:
                             break;
                         case NotifyCollectionChangedAction.Reset:
-                            SharedCalculatorInstance.Gcodes.Clear();
+                            SharedCalculatorInstance.GcodeFiles.Clear();
                             break;
                         default:
                             break;
@@ -309,28 +309,28 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, Models.Events.GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, Models.Events.GcodeChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 Gcode = e.NewGcode;
             }
         }
 
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, Models.Events.GcodesChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
-                                if (item != null) continue;
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                if (item is not null) continue;
                                 Gcodes.Add(gc);
 
                                 // Add Tab
@@ -345,19 +345,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
 
                                 // Remove Tab
-                                var tabItem = TabItems.FirstOrDefault(tab => tab.Header == item.FileName);
-                                TabItems.Remove(tabItem);
-                                Gcodes.Remove(item);
+                                DragablzTabItem? tabItem = TabItems.FirstOrDefault(tab => tab.Header == item.FileName);
+                                if (tabItem is not null)
+                                {
+                                    TabItems.Remove(tabItem);
+                                    Gcodes.Remove(item);
 
-                                SelectedTabIndex = TabItems.Count - 1;
+                                    SelectedTabIndex = TabItems.Count - 1;
+                                }
                             }
                         }
                         break;
@@ -511,7 +514,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {

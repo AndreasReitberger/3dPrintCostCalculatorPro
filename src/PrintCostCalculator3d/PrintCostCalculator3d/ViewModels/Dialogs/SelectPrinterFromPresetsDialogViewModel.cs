@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         public ICommand SaveCommand { get; }
-        bool SaveCommand_CanExecute() => SelectedPrinter != null;
+        bool SaveCommand_CanExecute() => SelectedPrinter is not null;
         public ICommand CancelCommand { get; }
 
         #endregion

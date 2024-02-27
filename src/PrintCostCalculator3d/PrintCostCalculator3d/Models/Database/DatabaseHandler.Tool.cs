@@ -36,7 +36,7 @@ namespace PrintCostCalculator3d.Models.Database
                 .GetProperties()
                 .Where(pi =>
                      !typeof(IEnumerable).IsAssignableFrom(pi.PropertyType) &&
-                    pi.GetGetMethod() != null)
+                    pi.GetGetMethod() is not null)
                 .Select(pi => new DatabaseSettingsKeyValuePair()
                 {
                     Key = pi.Name,
@@ -205,14 +205,14 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int> SetSettingsAsync(DatabaseSettingsKeyValuePair setting)
         {
             DatabaseSettingsKeyValuePair item = await GetSettingAsync(setting.Key);
-            return item != null ?
+            return item is not null ?
                 await DatabaseAsync.UpdateAsync(setting) :
                 await DatabaseAsync.InsertAsync(setting);
         }
         public int? SetSettings(DatabaseSettingsKeyValuePair setting)
         {
             DatabaseSettingsKeyValuePair item = GetSetting(setting.Key);
-            return item != null ?
+            return item is not null ?
                 Database?.Update(setting) :
                 Database?.Insert(setting);
         }

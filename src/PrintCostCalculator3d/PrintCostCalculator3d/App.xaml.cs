@@ -62,7 +62,7 @@ namespace PrintCostCalculator3d
         #region Methods
 
         //async void Application_Startup(object sender, StartupEventArgs e)
-        async void Application_Startup(object sender, StartupEventArgs e)
+        void Application_Startup(object sender, StartupEventArgs e)
         {
             try
             {
@@ -135,7 +135,7 @@ namespace PrintCostCalculator3d
                             }
                             else
                             {
-                                Directory.CreateDirectory(fileInfo.DirectoryName);
+                                Directory.CreateDirectory(fileInfo?.DirectoryName);
                             }
                         }
                     }
@@ -149,7 +149,7 @@ namespace PrintCostCalculator3d
                         }
                         catch (Exception exc)
                         {
-
+                            EventManager.Instance.LogError(exc);
                         }
                         LogHelper.LogInfoThreadSave(logger, $"Database successfully initialized: {database}");
                         //EventManager.Instance.LogInfo(new AppInfoEvent() { Message = $"Database successfully initialized: {database}" });
@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d
                     culture.NumberFormat.CurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_CurrencySymbol, GlobalStaticConfiguration.DefaultCurrencySymbol);
 
                     string overwriteCultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
-                    CultureInfo temp = CultureInfo
+                    CultureInfo? temp = CultureInfo
                                 .GetCultures(CultureTypes.AllCultures)
                                 .Where(c => !c.IsNeutralCulture && c.Name == overwriteCultureCode).FirstOrDefault();
 
@@ -193,7 +193,7 @@ namespace PrintCostCalculator3d
                     {
                         culture.NumberFormat = temp.NumberFormat;
                     }
-                    if (temp != null && !string.IsNullOrEmpty(overwriteCultureCode))
+                    if (temp is not null && !string.IsNullOrEmpty(overwriteCultureCode))
                     {
                         FrameworkElement.LanguageProperty.OverrideMetadata(
                         typeof(FrameworkElement),
