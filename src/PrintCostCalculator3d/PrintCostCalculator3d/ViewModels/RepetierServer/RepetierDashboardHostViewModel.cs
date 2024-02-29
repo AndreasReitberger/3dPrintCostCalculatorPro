@@ -454,7 +454,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     SessionId = JsonConvert.DeserializeObject<EventSession>(message);
                 }
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
                 {
                     LogHelper.LogInfoFormatThreadSave(logger, Strings.EventWebSocketMessageReceivedFormated, message);
                 }
@@ -823,21 +823,21 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
 
-                            ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
-                            IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
+                            ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
+                            IsFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
 
-                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ExpandView);
-                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.RepetierServerPro_ProfileWidth);
+                            ExpandProfileView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.RepetierServerPro_ProfileWidth);
                             ProfileWidth = ExpandProfileView ?
                                 new GridLength(_tempProfileWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
-                            DefaultPrinter = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug);
-                            ShowCurrentConnectionInfos = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, true);
+                            DefaultPrinter = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.RepetierServerPro_LastPrinterSlug);
+                            ShowCurrentConnectionInfos = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowCurrentConnectionInfos, true);
 
-                            UpdateInterval = WebSocketInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.RepetierServerPro_UpdateInterval, GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval);
+                            UpdateInterval = WebSocketInterval = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.RepetierServerPro_UpdateInterval, GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(RepetierDashboardHostViewModel));

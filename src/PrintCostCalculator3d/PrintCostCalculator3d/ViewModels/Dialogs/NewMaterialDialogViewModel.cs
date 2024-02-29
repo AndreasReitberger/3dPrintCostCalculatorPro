@@ -264,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            DefaultAttributes = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
+                            DefaultAttributes = DatabaseHandler.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
                             DefaultAttributes.CollectionChanged += DefaultAttributes_CollectionChanged;
 
                             if (AttributeName == null)

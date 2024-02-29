@@ -371,19 +371,19 @@ namespace PrintCostCalculator3d.ViewModels
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
                 // Transparency
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false))
                 {
                     MainWindow.AllowsTransparency = true;
-                    MainWindow.Opacity = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0);
+                    MainWindow.Opacity = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0);
                     ConfigurationManager.Current.IsTransparencyEnabled = true;
                 }
                 //LoadApplicationList();
-                ExpandApplicationView = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Application_ExpandApplicationView, false);
+                ExpandApplicationView = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Application_ExpandApplicationView, false);
 
                 // Updater
-                UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_UseNewUpdater, false);
-                IncludeAlphaVersions = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_IncludeAlphaVersions, false);
-                IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_IncludeBetaVersions, false);
+                UseNewUpdateManager = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Update_UseNewUpdater, false);
+                IncludeAlphaVersions = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Update_IncludeAlphaVersions, false);
+                IncludeBetaVersions = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Update_IncludeBetaVersions, false);
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
                 watch = null;
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.ViewModels
                 LoadApplicationList();
 
                 // Search for updates...
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, true))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, true))
                 {
                     List<Task> tasks =
                     [
@@ -499,16 +499,16 @@ namespace PrintCostCalculator3d.ViewModels
             Stopwatch watch = new();
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
-            OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
-            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
+            OctoPrintLastServerId = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
+            OctoPrintServers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
             if (OctoPrintServers.Count > 0)
             {
                 OctoPrintClient octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
                 OctoPrintClient.Instance = octo ?? OctoPrintServers[0];
             }
 
-            RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
-            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
+            RepetierServerLastServerId = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
+            RepetierServerServers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
             if (RepetierServerServers?.Count > 0)
             {
                 RepetierClient? repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
@@ -572,7 +572,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             // Hide the application to tray
             if (!CloseApplication &&
-                (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false) &&
+                (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false) &&
                 MainWindow.WindowState != WindowState.Minimized)
                 )
             {
@@ -582,7 +582,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             // Confirm close
-            if (!CloseApplication && DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_ConfirmClose, false))
+            if (!CloseApplication && DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Window_ConfirmClose, false))
             {
                 e.Cancel = true;
 
@@ -712,7 +712,7 @@ namespace PrintCostCalculator3d.ViewModels
                 else
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false);
-                    if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
+                    if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
                     {
                         await EnterLicenseAction();
                     }
@@ -847,7 +847,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
                 {
                     Func<Task> onSuccess = async () =>
                     {
@@ -909,8 +909,8 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             // General
-                            user = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+                            user = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
@@ -961,7 +961,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
             bool listUpdated = false;
-            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
+            AvailableApplications = DatabaseHandler.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
             if (AvailableApplications == null || AvailableApplications.Count == 0)
             {
                 AvailableApplications = new ObservableCollection<ApplicationViewInfo>(ApplicationViewManager.GetList());
@@ -1018,7 +1018,7 @@ namespace PrintCostCalculator3d.ViewModels
             // Get application from settings
             SelectedApplication = Applications.SourceCollection
                 .Cast<ApplicationViewInfo>()
-                .FirstOrDefault(x => x.Name == DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard)
+                .FirstOrDefault(x => x.Name == DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard)
                 );
 
             // Scroll into view
@@ -1036,7 +1036,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
         }
 
-        void ChangeApplicationView(ApplicationName name, bool refresh = false)
+        void ChangeApplicationView(ApplicationName? name, bool refresh = false)
         {
 #if PERFORMANCECHECK
             string methodName = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
@@ -1057,92 +1057,62 @@ namespace PrintCostCalculator3d.ViewModels
             switch (name)
             {
                 case ApplicationName.Dashboard:
-                    if (_dashboardView == null)
-                    {
-                        _dashboardView = new();
-                    }
+                    _dashboardView ??= new();
 
                     Task.Run(_dashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _dashboardView;
                     break;
                 case ApplicationName.Materials:
-                    if (_materialView == null)
-                    {
-                        _materialView = new();
-                    }
+                    _materialView ??= new();
 
                     Task.Run(_materialView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _materialView;
                     break;
                 case ApplicationName.Customers:
-                    if (_customerView == null)
-                    {
-                        _customerView = new();
-                    }
+                    _customerView ??= new();
 
                     Task.Run(_customerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _customerView;
                     break;
                 case ApplicationName.Calcualtions:
-                    if (_calculationView == null)
-                    {
-                        _calculationView = new();
-                    }
+                    _calculationView ??= new();
 
                     Task.Run(_calculationView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _calculationView;
                     break;
 
                 case ApplicationName.Printers:
-                    if (_printerView == null)
-                    {
-                        _printerView = new();
-                    }
+                    _printerView ??= new();
 
                     Task.Run(_printerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _printerView;
                     break;
                 case ApplicationName.Worksteps:
-                    if (_workstepView == null)
-                    {
-                        _workstepView = new();
-                    }
+                    _workstepView ??= new();
 
                     Task.Run(_workstepView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _workstepView;
                     break;
                 case ApplicationName.Files:
-                    if (_filesView == null)
-                    {
-                        _filesView = new();
-                    }
+                    _filesView ??= new();
 
                     Task.Run(_filesView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _filesView;
                     break;
                 case ApplicationName.MachineHourRateCalc:
-                    if (_machineHourView == null)
-                    {
-                        _machineHourView = new();
-                    }
+                    _machineHourView ??= new();
 
                     Task.Run(_machineHourView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _machineHourView;
                     break;
                 case ApplicationName.RepetierServerProDashboard:
-                    if (_repetierDashboardView == null)
-                    {
-                        _repetierDashboardView = new();
-                    }
+                    _repetierDashboardView ??= new();
 
                     Task.Run(_repetierDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _repetierDashboardView;
                     break;
                 case ApplicationName.OctoPrintDashboard:
-                    if (_octoPrintDashboardView == null)
-                    {
-                        _octoPrintDashboardView = new();
-                    }
+                    _octoPrintDashboardView ??= new();
 
                     Task.Run(_octoPrintDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _octoPrintDashboardView;
@@ -1192,14 +1162,14 @@ namespace PrintCostCalculator3d.ViewModels
             // Save current language code
             if (string.IsNullOrEmpty(CultureCode))
             {
-                CultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                CultureCode = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
             }
-            OverwriteCurrency = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+            OverwriteCurrency = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
 
             // Init settings view
             if (_settingsView == null)
             {
-                _settingsView = new SettingsView(SelectedApplication.Name);
+                _settingsView = new SettingsView(SelectedApplication?.Name);
                 MainWindow.ContentControlSettings.Content = _settingsView;
             }
             else // Change view
@@ -1219,9 +1189,9 @@ namespace PrintCostCalculator3d.ViewModels
             // Save current language code
             if (string.IsNullOrEmpty(CultureCode))
             {
-                CultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                CultureCode = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
             }
-            OverwriteCurrency = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+            OverwriteCurrency = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
 
             // Init settings view
             if (_settingsView == null)
@@ -1246,10 +1216,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             ShowSettingsView = false;
             // Ask the user to restart (if he has changed the language)
-            string newCultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
-            if (CultureCode != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode)
-                || OverwriteCurrency != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false)
-                || MainWindow.AllowsTransparency != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false)
+            string newCultureCode = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+            if (CultureCode != DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode)
+                || OverwriteCurrency != DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false)
+                || MainWindow.AllowsTransparency != DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false)
                 )
             {
                 ShowWindowAction();
@@ -1273,14 +1243,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             // Change the transparency
-            if (MainWindow.AllowsTransparency != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false)
-                || MainWindow.Opacity != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
+            if (MainWindow.AllowsTransparency != DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false)
+                || MainWindow.Opacity != DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
                 )
             {
                 MainWindow.Opacity = !MainWindow.AllowsTransparency ||
-                    !DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false) ?
+                    !DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false) ?
                     1 :
-                    DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
+                    DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_Opacity, 1.0)
                     ;
             }
             LoadApplicationList();

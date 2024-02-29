@@ -28,8 +28,8 @@ namespace PrintCostCalculator3d.ViewModels
         ICollectionView? applications;
 
         [ObservableProperty]
-        ApplicationName defaultApplicationSelectedName;
-        partial void OnDefaultApplicationSelectedNameChanged(ApplicationName value)
+        ApplicationName? defaultApplicationSelectedName;
+        partial void OnDefaultApplicationSelectedNameChanged(ApplicationName? value)
         {
             if (!IsLoading)
             {
@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (value is not null && !IsLoading)
             {
-                DefaultApplicationSelectedName = value.Name;
+                DefaultApplicationSelectedName = value?.Name;
             }
         }
 
@@ -246,24 +246,24 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(settings, ApplicationSettingsKey.General_ApplicationList, new(ApplicationViewManager.GetList()));
+                            AvailableApplications = DatabaseHandler.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(settings, ApplicationSettingsKey.General_ApplicationList, new(ApplicationViewManager.GetList()));
                             LogHelper.LogInfoThreadSave(logger, $"ApplicationList.Count = {AvailableApplications?.Count}");
                             InitApplicationList();
 
                             AvailableApplications.CollectionChanged += General_ApplicationList_CollectionChanged;
 
-                            DefaultApplicationSelectedName = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard);
+                            DefaultApplicationSelectedName = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.General_DefaultApplicationViewName, ApplicationName.Dashboard);
                             DefaultApplicationSelectedItem = AvailableApplications?.FirstOrDefault(app => app.Name == DefaultApplicationSelectedName);
 
-                            BackgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_BackgroundJobInterval);
-                            HistoryListEntries = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_HistoryListEntries);
-                            DefaultPrinterServer = DatabaseHandler.Instance.GetSettingsObject<PrintServer>(settings, ApplicationSettingsKey.General_PrintServer);
+                            BackgroundJobInterval = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_BackgroundJobInterval);
+                            HistoryListEntries = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.General_HistoryListEntries);
+                            DefaultPrinterServer = DatabaseHandler.GetSettingsObject<PrintServer>(settings, ApplicationSettingsKey.General_PrintServer);
 
-                            OverwriteCurrencySymbol = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
-                            CurrencySymbol = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_CurrencySymbol);
+                            OverwriteCurrencySymbol = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+                            CurrencySymbol = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_CurrencySymbol);
 
-                            OverwriteNumberFormats = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteNumberFormats, false);
-                            OverwriteCultureCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_OverwriteCultureCode, string.Empty);
+                            OverwriteNumberFormats = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OverwriteNumberFormats, false);
+                            OverwriteCultureCode = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.General_OverwriteCultureCode, string.Empty);
 
                             if (!string.IsNullOrEmpty(OverwriteCultureCode))
                             {

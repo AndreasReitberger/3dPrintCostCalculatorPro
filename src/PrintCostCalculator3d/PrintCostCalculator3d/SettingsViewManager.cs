@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace PrintCostCalculator3d
 {
-    [SupportedOSPlatform("windows")]
     public static class SettingsViewManager
     {
         // List of all applications
@@ -101,8 +100,6 @@ namespace PrintCostCalculator3d
                 _ => Resources.Localization.Strings.SettingsGroupNotFound,
             };
         }
-
-
         public enum Group
         {
             General,

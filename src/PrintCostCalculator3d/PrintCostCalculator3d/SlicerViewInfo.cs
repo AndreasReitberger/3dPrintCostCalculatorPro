@@ -1,21 +1,26 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class SlicerViewInfo
+    public partial class SlicerViewInfo : ObservableObject
     {
-        public string Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public SlicerViewManager.Group Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public Slicer3d Slicer
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+        [ObservableProperty]
+        string translatedName = string.Empty;
+        [ObservableProperty]
+        Canvas? icon;
+        [ObservableProperty]
+        SlicerViewManager.Group group;
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+        [ObservableProperty]
+        bool isVisible;
+        [ObservableProperty]
+        bool selected;
+        [ObservableProperty]
+        Slicer3d? slicer;
 
         public SlicerViewInfo()
         {

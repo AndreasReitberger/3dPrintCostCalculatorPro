@@ -3,34 +3,46 @@ using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class FileViewInfo
+    public partial class FileViewInfo : ObservableObject
     {
-        public string Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public string Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public File3d File
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+
+        [ObservableProperty]
+        string translatedName = string.Empty;
+
+        [ObservableProperty]
+        Canvas? icon;
+
+        [ObservableProperty]
+        string group = string.Empty;
+
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+
+        [ObservableProperty]
+        bool isVisible;
+
+        [ObservableProperty]
+        bool selected;
+
+        [ObservableProperty]
+        File3d? file;
 
         public FileViewInfo()
         {
 
         }
 
-        public FileViewInfo(String name, Canvas icon, string group)
+        public FileViewInfo(string name, Canvas icon, string group)
         {
             Name = TranslatedName = name;
             Icon = icon;
             Group = group;
             TranslatedGroup = group;
-            //TranslatedGroup = WorkstepViewManager.TranslateGroup(group);
         }
 
-        public FileViewInfo(String name, UIElement uiElement, string group)
+        public FileViewInfo(string name, UIElement uiElement, string group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();
@@ -38,7 +50,6 @@ namespace PrintCostCalculator3d
             Icon = canvas;
             Group = group;
             TranslatedGroup = group;
-            //TranslatedGroup = WorkstepViewManager.TranslateGroup(group);
         }
     }
 }

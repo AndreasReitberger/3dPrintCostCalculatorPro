@@ -109,13 +109,13 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            EnableLexOfficeSync = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
+                            EnableLexOfficeSync = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
                             //EnableLexOfficeSyncOnStartup = JsonConvert.DeserializeObject<bool>(enableSyncOnStartup?.JsonValue ?? "\"false\"");
-                            LexOfficeToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
+                            LexOfficeToken = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
-                            EnableSevDeskSync = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
+                            EnableSevDeskSync = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
                             //EnableLexOfficeSyncOnStartup = JsonConvert.DeserializeObject<bool>(enableSyncOnStartup?.JsonValue ?? "\"false\"");
-                            SevDeskToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
+                            SevDeskToken = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCustomersViewModel));

@@ -1,5 +1,4 @@
 ﻿using MahApps.Metro.IconPacks;
-using System;
 using System.Collections.Generic;
 using System.Windows.Controls;
 
@@ -10,7 +9,7 @@ namespace PrintCostCalculator3d
         // List of all applications
         public static List<ApplicationViewInfo> GetList()
         {
-            List<ApplicationViewInfo> list = new();
+            List<ApplicationViewInfo> list = [];
             foreach (ApplicationName name in Enum.GetValues(typeof(ApplicationName)))
             {
                 if (name != ApplicationName.None)
@@ -21,7 +20,7 @@ namespace PrintCostCalculator3d
             return list;
         }
 
-        public static string GetTranslatedNameByName(ApplicationName name)
+        public static string GetTranslatedNameByName(ApplicationName? name)
         {
             return name switch
             {
@@ -40,10 +39,14 @@ namespace PrintCostCalculator3d
             };
         }
 
-        public static Canvas GetIconByName(ApplicationName name)
+        public static Canvas GetIconByName(ApplicationName? name)
         {
-            var canvas = new Canvas();
-
+            Canvas canvas = new();
+            if (name is null)
+            {
+                canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AlertCircleOutline });
+                return canvas;
+            }
             switch (name)
             {
                 case ApplicationName.Dashboard:
@@ -83,14 +86,13 @@ namespace PrintCostCalculator3d
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.AlertCircleOutline });
                     break;
             }
-
             return canvas;
         }
 
         //Application Names
         public static void InvalidateByName(ApplicationName ApplicationName)
         {
-            ApplicationViewInfo app = GetList().Find(x => x.Name == ApplicationName);
+            ApplicationViewInfo? app = GetList().Find(x => x.Name == ApplicationName);
             if (app is not null)
             {
 
@@ -98,7 +100,7 @@ namespace PrintCostCalculator3d
         }
         public static void Invalidate(ApplicationViewInfo AppName)
         {
-            ApplicationViewInfo app = GetList().Find(x => x.Name == AppName.Name);
+            ApplicationViewInfo? app = GetList().Find(x => x.Name == AppName.Name);
             if (app is not null)
             {
 

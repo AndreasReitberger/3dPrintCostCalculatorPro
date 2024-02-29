@@ -105,8 +105,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            EnableTransparency = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Appearance_EnableTransparency);
-                            Opacity = (int)(DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Appearance_Opacity, 1.0) * 100);
+                            EnableTransparency = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Appearance_EnableTransparency);
+                            Opacity = (int)(DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Appearance_Opacity, 1.0) * 100);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsAppearanceViewModel));

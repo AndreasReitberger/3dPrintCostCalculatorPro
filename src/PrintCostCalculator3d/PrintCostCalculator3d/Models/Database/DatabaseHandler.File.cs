@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.Models.Database
             return Task.Run(() => MoveDatabase(sourceLocation, targedLocation, overwrite, filesTargedLocation));
         }
 
-        static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
+        static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[]? filesTargedLocation = null)
         {
             if (!Directory.Exists(sourceLocation)) return;
             string[] sourceFiles = Directory.GetFiles(sourceLocation);

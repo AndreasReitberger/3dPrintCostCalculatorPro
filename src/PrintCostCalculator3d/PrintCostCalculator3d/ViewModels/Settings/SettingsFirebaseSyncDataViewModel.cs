@@ -148,15 +148,15 @@ namespace PrintCostCalculator3d.ViewModels
                             RemoteConfig = config;
                             AllowSync = RemoteConfig?.AllowMauiMigration ?? false;
 
-                            MinimizeInsteadOfTerminating = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
-                            MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
-                            ConfirmClose = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
-                            MultipleInstances = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
+                            MinimizeInsteadOfTerminating = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
+                            MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
+                            ConfirmClose = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
+                            MultipleInstances = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
-                            AlwaysShowIconInTray = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
+                            AlwaysShowIconInTray = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
 
-                            Username = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            Password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+                            Username = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            Password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsWindowViewModel));

@@ -68,7 +68,7 @@ namespace PrintCostCalculator3d.Models.Documentation
                 OpenDocumentation((DocumentationIdentifier)documentationIdentifier);
         }
 
-        public static DocumentationIdentifier GetIdentifierByAppliactionName(ApplicationName name)
+        public static DocumentationIdentifier GetIdentifierByAppliactionName(ApplicationName? name)
         {
             switch (name)
             {

@@ -1,30 +1,33 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class WorkstepViewInfo
+    public partial class WorkstepViewInfo : ObservableObject
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public WorkstepType Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public Workstep Workstep
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+        [ObservableProperty]
+        string translatedName = string.Empty;
+        [ObservableProperty]
+        Canvas? icon;
+        [ObservableProperty]
+        WorkstepType group;
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+        [ObservableProperty]
+        bool isVisible;
+        [ObservableProperty]
+        bool selected;
+        [ObservableProperty]
+        Workstep? workstep;
 
         public WorkstepViewInfo()
         {
 
         }
 
-        public WorkstepViewInfo(String name, Canvas icon, WorkstepType group)
+        public WorkstepViewInfo(string name, Canvas icon, WorkstepType group)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -32,7 +35,7 @@ namespace PrintCostCalculator3d
             TranslatedGroup = WorkstepViewManager.TranslateGroup(group);
         }
 
-        public WorkstepViewInfo(String name, UIElement uiElement, WorkstepType group)
+        public WorkstepViewInfo(string name, UIElement uiElement, WorkstepType group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

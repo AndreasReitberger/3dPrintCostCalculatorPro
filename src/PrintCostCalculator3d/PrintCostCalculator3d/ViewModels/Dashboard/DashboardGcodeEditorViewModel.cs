@@ -404,8 +404,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             IsLoading = true;
 
                             // View
-                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeViewer_ExpandProfileView);
-                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeViewer_ProfileWidth);
+                            ExpandProfileView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeViewer_ExpandProfileView);
+                            _tempProfileWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeViewer_ProfileWidth);
                             ProfileWidth = ExpandProfileView ?
                                 new GridLength(_tempProfileWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);

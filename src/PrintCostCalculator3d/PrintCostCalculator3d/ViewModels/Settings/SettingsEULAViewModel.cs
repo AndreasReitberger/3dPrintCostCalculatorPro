@@ -93,10 +93,10 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            //EULA_Agreed = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.EULA_Agreed, true);
+                            //EULA_Agreed = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.EULA_Agreed, true);
                             // Must be agreed during installation
                             EULA_Agreed = true;
-                            EULA_DateOfAgreement = DatabaseHandler.Instance.GetSettingsObject<DateTime>(settings, ApplicationSettingsKey.EULA_DateOfAgreement, DateTime.MinValue);
+                            EULA_DateOfAgreement = DatabaseHandler.GetSettingsObject<DateTime>(settings, ApplicationSettingsKey.EULA_DateOfAgreement, DateTime.MinValue);
 
                             IsLoading = false;
 

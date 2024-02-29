@@ -111,7 +111,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            LicenseFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.License_IsFirstStart, true);
+                            LicenseFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.License_IsFirstStart, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsLicenseViewModel));

@@ -1139,7 +1139,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     gc.Progress = percent;
                                 });
 
-                                bool preferSlicerCommentRead = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+                                bool preferSlicerCommentRead = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
                                 gc = await GcodeParser.Instance.FromGcodeAsync(
                                     gc, prog, cts.Token, preferSlicerCommentRead, msg.SlicerConfig);
 
@@ -1599,12 +1599,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             IsLoading = true;
 
                             // General
-                            NewCalculationWhenCalculate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_NewCalculationWhenCalculate);
-                            ShowCalculationResultPopup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView);
+                            NewCalculationWhenCalculate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_NewCalculationWhenCalculate);
+                            ShowCalculationResultPopup = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView);
 
                             // View
-                            ExpandGcodeMultiParserView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeMultiParse_ExpandView);
-                            _tempGcodeMultiParseWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeMultiParse_ProfileWidth);
+                            ExpandGcodeMultiParserView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeMultiParse_ExpandView);
+                            _tempGcodeMultiParseWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeMultiParse_ProfileWidth);
                             GcodeMultiParserWidth = ExpandGcodeMultiParserView ?
                                 new GridLength(_tempGcodeMultiParseWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
@@ -1612,81 +1612,81 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             // Defaults
                             if (IsInitialVisit)
                             {
-                                DefaultMaterials = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
-                                DefaultPrinters = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
-                                DefaultWorksteps = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+                                DefaultMaterials = DatabaseHandler.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
+                                DefaultPrinters = DatabaseHandler.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
+                                DefaultWorksteps = DatabaseHandler.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
                             }
                             // Calculation
-                            ApplyCustomer = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomer);
-                            SelectedInfoTab = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_SelectedInfoTab, 0);
-                            ShowGcodeInfos = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ShowGcodeInfos);
-                            ShowGcodeGrid = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ShowGcodeGrid);
-                            Margin = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Margin, 50);
-                            FailRate = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_FailRate, 5);
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate);
+                            ApplyCustomer = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomer);
+                            SelectedInfoTab = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_SelectedInfoTab, 0);
+                            ShowGcodeInfos = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ShowGcodeInfos);
+                            ShowGcodeGrid = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ShowGcodeGrid);
+                            Margin = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Margin, 50);
+                            FailRate = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_FailRate, 5);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate);
 
-                            ApplyEnergyCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnergyCosts);
-                            EnergyCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_EnergyCosts, 0.3);
-                            PowerLevel = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_PowerLevel, 75);
-                            HandlingFee = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_HandlingFee, 5);
+                            ApplyEnergyCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnergyCosts);
+                            EnergyCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_EnergyCosts, 0.3);
+                            PowerLevel = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_PowerLevel, 75);
+                            HandlingFee = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_HandlingFee, 5);
 
-                            ApplyTaxRate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyTaxRate);
-                            TaxRate = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_TaxRate, 19);
+                            ApplyTaxRate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyTaxRate);
+                            TaxRate = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_TaxRate, 19);
 
-                            ApplyEnhancedMarginSettings = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings);
-                            ExcludeWorkstepsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation);
-                            ExcludeHandlingFeeFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, true);
-                            ExcludePrinterCostsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation);
-                            ExcludeMaterialCostsFromMarginCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation);
-                            ApplyHandlingFeePerFile = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, false);
+                            ApplyEnhancedMarginSettings = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyEnhancedMarginSettings);
+                            ExcludeWorkstepsFromMarginCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeWorkstepsFromMarginCalculation);
+                            ExcludeHandlingFeeFromMarginCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeHandlingFeeFromMarginCalculation, true);
+                            ExcludePrinterCostsFromMarginCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludePrinterCostsFromMarginCalculation);
+                            ExcludeMaterialCostsFromMarginCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ExcludeMaterialCostsFromMarginCalculation);
+                            ApplyHandlingFeePerFile = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyHandlingFeePerFile, false);
 
-                            ApplyProcedureSpecificAdditions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions);
-                            Procedure = DatabaseHandler.Instance.GetSettingsObject<Material3dFamily>(settings, ApplicationSettingsKey.Calculation_LastProcedure);
+                            ApplyProcedureSpecificAdditions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyProcedureSpecificAdditions);
+                            Procedure = DatabaseHandler.GetSettingsObject<Material3dFamily>(settings, ApplicationSettingsKey.Calculation_LastProcedure);
 
-                            ApplySLSRefreshing = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_SLS_ApplyRefreshing);
+                            ApplySLSRefreshing = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_SLS_ApplyRefreshing);
 
-                            ApplyResinGlovesCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyGlovesCosts);
-                            GlovesPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesPerPrintJob, 2);
-                            GlovesInPackage = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesInPackage, 50);
-                            GlovesPackagePrice = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesPackagePrice, 20);
+                            ApplyResinGlovesCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyGlovesCosts);
+                            GlovesPerPrintJob = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesPerPrintJob, 2);
+                            GlovesInPackage = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesInPackage, 50);
+                            GlovesPackagePrice = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_GlovesPackagePrice, 20);
 
-                            ApplyResinFilterCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyFilterCosts);
-                            FiltersPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersPerPrintJob, 1);
-                            FiltersInPackage = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersInPackage, 100);
-                            FiltersPackagePrice = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersPackagePrice, 10);
+                            ApplyResinFilterCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyFilterCosts);
+                            FiltersPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersPerPrintJob, 1);
+                            FiltersInPackage = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersInPackage, 100);
+                            FiltersPackagePrice = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_FiltersPackagePrice, 10);
 
-                            ApplyResinWashingCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyWashingCosts);
-                            IsopropanolContainerContent = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerContent, 5);
-                            IsopropanolContainerPrice = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerPrice, 50);
-                            IsopropanolPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolPerPrintJob, 0.25);
+                            ApplyResinWashingCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyWashingCosts);
+                            IsopropanolContainerContent = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerContent, 5);
+                            IsopropanolContainerPrice = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolContainerPrice, 50);
+                            IsopropanolPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_IsopropanolPerPrintJob, 0.25);
 
-                            ApplyResinCuringCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyCuringCosts);
-                            CuringCostsPerHour = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, 5);
-                            CuringDurationInMintues = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringDurationInMinutes, 10);
+                            ApplyResinCuringCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyCuringCosts);
+                            CuringCostsPerHour = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringCostsPerHour, 5);
+                            CuringDurationInMintues = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_CuringDurationInMinutes, 10);
 
-                            ApplyResinTankWearCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts);
-                            ResinTankReplacementCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, 50);
-                            ResinTankWearFactorPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, 1);
+                            ApplyResinTankWearCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Resin_ApplyResinTankWearCosts);
+                            ResinTankReplacementCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankReplacementCosts, 50);
+                            ResinTankWearFactorPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Resin_ResinTankWearFactorPerPrintJob, 1);
 
-                            ApplyNozzleWearCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts);
-                            NozzleReplacementCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts, 20);
-                            NozzleWearFactorPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_NozzleWearFactorPerPrintJob, 1);
+                            ApplyNozzleWearCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyNozzleWearCosts);
+                            NozzleReplacementCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_NozzleReplacementCosts, 20);
+                            NozzleWearFactorPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_NozzleWearFactorPerPrintJob, 1);
 
-                            ApplyPrintSheetWearCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyPrintSheetWearCosts);
-                            PrintSheetReplacementCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_PrintSheetReplacementCosts, 40);
-                            PrintSheetWearFactorPerPrintJob = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_PrintSheetWearFactorPerPrintJob, 1);
+                            ApplyPrintSheetWearCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyPrintSheetWearCosts);
+                            PrintSheetReplacementCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_PrintSheetReplacementCosts, 40);
+                            PrintSheetWearFactorPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_PrintSheetWearFactorPerPrintJob, 1);
 
-                            ApplyMultiMaterialCosts = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyMultiMaterialCosts, false);
-                            MultiMaterialChangeCosts = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, 1);
-                            MultiMaterialChangesPerPrint = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, 0);
-                            MultiMaterialAllSelectetMaterialsAreUsed = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, true);
+                            ApplyMultiMaterialCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyMultiMaterialCosts, false);
+                            MultiMaterialChangeCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, 1);
+                            MultiMaterialChangesPerPrint = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, 0);
+                            MultiMaterialAllSelectetMaterialsAreUsed = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, true);
 
-                            ApplyCustomAdditions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomAdditions, false);
-                            //CustomAdditions = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<CustomAddition>>(settings, ApplicationSettingsKey.Calculation_CustomAdditions, new());
+                            ApplyCustomAdditions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomAdditions, false);
+                            //CustomAdditions = DatabaseHandler.GetSettingsObject<ObservableCollection<CustomAddition>>(settings, ApplicationSettingsKey.Calculation_CustomAdditions, new());
                             CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
 
                             // OctoPrint
-                            ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
+                            ShowOctoPrintFunctions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
@@ -3627,7 +3627,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                 //If write to template is set
                 //if (SettingsManager.Current.ExporterExcel_WriteToTemplate)
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
@@ -3729,7 +3729,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     return;
                 }
-                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
+                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>

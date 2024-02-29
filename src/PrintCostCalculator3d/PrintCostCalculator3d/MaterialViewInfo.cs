@@ -1,31 +1,40 @@
-﻿using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
-using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class MaterialViewInfo
+    public partial class MaterialViewInfo : ObservableObject
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public Material3dTypes Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public string ComponentName { get; set; }
-        public bool Selected
-        { get; set; }
-        //public _3dPrinterMaterial Material
-        public Material3d Material
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+
+        [ObservableProperty]
+        string translatedName = string.Empty;
+
+        [ObservableProperty]
+        Canvas? icon;
+
+        [ObservableProperty]
+        Material3dTypes group;
+
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+
+        [ObservableProperty]
+        string componentName = string.Empty;
+
+        [ObservableProperty]
+        bool selected;
+
+        [ObservableProperty]
+        Material3d? material;
 
         public MaterialViewInfo()
         {
 
         }
 
-        public MaterialViewInfo(String name, Canvas icon, Material3dTypes group)
+        public MaterialViewInfo(string name, Canvas icon, Material3dTypes group)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -33,7 +42,7 @@ namespace PrintCostCalculator3d
             TranslatedGroup = MaterialViewManager.TranslateGroup(group);
         }
 
-        public MaterialViewInfo(String name, UIElement uiElement, Material3dTypes group)
+        public MaterialViewInfo(string name, UIElement uiElement, Material3dTypes group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

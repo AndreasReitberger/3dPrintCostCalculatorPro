@@ -140,8 +140,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            SyncOnStartup = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_SyncOnStartup, true);
-                            ClearPresetsBeforeSyncing = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, false);
+                            SyncOnStartup = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_SyncOnStartup, true);
+                            ClearPresetsBeforeSyncing = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing, false);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsGlobalConfigurationViewModel));

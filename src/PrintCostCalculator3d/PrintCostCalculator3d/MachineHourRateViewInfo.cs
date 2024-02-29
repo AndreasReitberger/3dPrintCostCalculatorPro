@@ -1,29 +1,40 @@
-﻿using AndreasReitberger.Print3d.SQLite;
-using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class MachineHourRateViewInfo
+    public partial class MachineHourRateViewInfo : ObservableObject
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public MachineHourRateViewManager.Group Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public HourlyMachineRate MachineHourRate
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+
+        [ObservableProperty]
+        string translatedName = string.Empty;
+
+        [ObservableProperty]
+        Canvas? icon;
+
+        [ObservableProperty]
+        MachineHourRateViewManager.Group group;
+
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+
+        [ObservableProperty]
+        bool isVisible;
+
+        [ObservableProperty]
+        bool selected;
+
+        [ObservableProperty]
+        HourlyMachineRate? machineHourRate;
 
         public MachineHourRateViewInfo()
         {
 
         }
 
-        public MachineHourRateViewInfo(String name, Canvas icon, MachineHourRateViewManager.Group group)
+        public MachineHourRateViewInfo(string name, Canvas icon, MachineHourRateViewManager.Group group)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -31,7 +42,7 @@ namespace PrintCostCalculator3d
             TranslatedGroup = MachineHourRateViewManager.TranslateGroup(group);
         }
 
-        public MachineHourRateViewInfo(String name, UIElement uiElement, MachineHourRateViewManager.Group group)
+        public MachineHourRateViewInfo(string name, UIElement uiElement, MachineHourRateViewManager.Group group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

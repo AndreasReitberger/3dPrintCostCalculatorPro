@@ -67,7 +67,7 @@ namespace PrintCostCalculator3d
         public static double GcodeMultiParser_DefaultWidthExpanded => 250;
         public static double GcodeMultiParser_MaxWidthExpanded => 450;
 
-        public static string[] Gcode_ValidFileTypes = new string[] { ".gcode", ".gco", ".gc" };
+        public static string[] Gcode_ValidFileTypes = [".gcode", ".gco", ".gc"];
         // Calculation Viewer
         public static double CalculationView_WidthCollapsed => 40;
         public static double CalculationView_DefaultWidthExpanded => 450;
@@ -153,8 +153,8 @@ namespace PrintCostCalculator3d
         public static string DefaultLanguageCode = "en-US";
         public static string DefaultCurrencySymbol = "$";
 
-        public static List<Material3dType> DefaultMaterialTypes = new()
-        {
+        public static List<Material3dType> DefaultMaterialTypes =
+        [
             // Filaments
             new Material3dType(Guid.Parse("8e484dcc-c4d5-46ab-beeb-af51cb3a68ed"), Material3dFamily.Filament, "PLA"),
             new Material3dType(Guid.Parse("622260a0-b22f-46e0-b374-a910e3e235a6"), Material3dFamily.Filament, "ABS"),
@@ -212,10 +212,10 @@ namespace PrintCostCalculator3d
 
             // Misc 
             new Material3dType(Guid.Parse("349e42d7-b475-4862-a3ba-76c7dd1a1be6"), Material3dFamily.Misc, "MISC"),
-        };
+        ];
 
-        public static List<string> MaterialAttributes = new()
-        {
+        public static List<string> MaterialAttributes =
+        [
             // Filaments
             Strings.TemperatureNozzle,
             Strings.TemperatureHeatedBed,
@@ -224,10 +224,10 @@ namespace PrintCostCalculator3d
 
             // Resin
             Strings.DurationCuring,
-        };
+        ];
 
-        public static List<Manufacturer> DefaultManufacturers = new()
-        {
+        public static List<Manufacturer> DefaultManufacturers =
+        [
             new Manufacturer()
             {
                 Id = Guid.Parse("7a6cf9b5-d45f-4a85-93f9-501ba27c1063"),
@@ -298,10 +298,10 @@ namespace PrintCostCalculator3d
                 Website = "https://zortrax.com/",
                 CountryCode = "PL"
             },
-        };
+        ];
 
-        public static List<ExporterTemplate> DefaultTemplates = new()
-        {
+        public static List<ExporterTemplate> DefaultTemplates =
+        [
             new ExporterTemplate()
             {
                 Id = Guid.NewGuid(),
@@ -310,15 +310,15 @@ namespace PrintCostCalculator3d
                 TemplatePath = @"Resources\TemplatesExporter\export_template.xlsx",
 
                 ExporterTarget = ExporterTarget.List,
-                Settings = new ObservableCollection<ExporterSettings>()
-                {
+                Settings =
+                [
                     new ExporterSettings() {
                         Id = Guid.NewGuid(),
                         Coordinates = new ExcelCoordinates() {Column = "B", Row = 23},
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationList && attr.Target == ExporterTarget.List),
                         WorkSheetName = "OfferTemplate"
                     }
-                }
+                ]
             },
             new ExporterTemplate()
             {
@@ -327,8 +327,8 @@ namespace PrintCostCalculator3d
                 Name = Strings.DefaultExcelSingleCalculationTemplate,
                 TemplatePath = @"Resources\TemplatesExporter\export_single_template.xlsx",
                 ExporterTarget = ExporterTarget.Single,
-                Settings = new ObservableCollection<ExporterSettings>()
-                {
+                Settings =
+                [
                     new ExporterSettings() {
                         Id = Guid.NewGuid(),
                         Coordinates = new ExcelCoordinates() {Column = "B", Row = 3},
@@ -370,9 +370,9 @@ namespace PrintCostCalculator3d
                         Coordinates = new ExcelCoordinates() {Column = "B", Row = 9},
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationMargin && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"}
-                }
+                ]
             }
-        };
+        ];
         #endregion
     }
 }

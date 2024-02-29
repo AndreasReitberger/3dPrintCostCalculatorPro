@@ -1,16 +1,12 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using AndreasReitberger.Print3d.SQLite.Settings;
-using CommunityToolkit.Mvvm.ComponentModel;
 using Firebase.Database;
 using Firebase.Database.Query;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Models.Firebase
@@ -18,9 +14,9 @@ namespace PrintCostCalculator3d.Models.Firebase
     public partial class FirebaseHandler : ObservableObject
     {
         #region Settings Sync
-        public async Task<T> GetDataAsync<T>(string child)
+        public async Task<T?> GetDataAsync<T>(string child)
         {
-            T result = default;
+            T? result = default;
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -63,7 +59,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 await client
                     .Child("users")
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     .Child(child)
                     .PutAsync(settings);
             }
@@ -84,7 +80,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true) return;
                 bool update = false;
                 CloudSettings = await GetAppSettingsConcurrentDictionaryAsync(child: child);
-                if (CloudSettings.TryGetValue(key, out Tuple<object, Type> value))
+                if (CloudSettings.TryGetValue(key, out Tuple<object, Type>? value))
                 {
                     if (!value.Equals(settings.Item2))
                     {
@@ -108,12 +104,12 @@ namespace PrintCostCalculator3d.Models.Firebase
                 EventManager.Instance.LogError(exc);
             }
         }
-        public async Task AddOrUpdateAppSettingsConcurrentDictionaryAsync(ConcurrentDictionary<string, Tuple<object, Type>> settings, string child = "settings")
+        public async Task AddOrUpdateAppSettingsConcurrentDictionaryAsync(ConcurrentDictionary<string, Tuple<object, Type>>? settings, string child = "settings")
         {
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
-                if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true) return;
+                if (CurrentUser is null || CurrentUser?.User?.IsAnonymous == true || settings is null) return;
                 client ??= ConnectWithToken(Token);
                 await client
                     .Child("users")
@@ -230,7 +226,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 client ??= ConnectWithToken(Token);
                 ChildQuery t = client
                     .Child("users")
-                    .Child(CurrentUser.User.Uid)
+                    .Child(CurrentUser?.User?.Uid)
                     .Child(child)
                     ;
                 string listJson = await t.OnceAsJsonAsync();
@@ -309,18 +305,18 @@ namespace PrintCostCalculator3d.Models.Firebase
         public Task AddOrUpdateCalculationProfilesAsync(List<Calculation3dProfile> profiles, string child = "calculation_profiles") => AddOrUpdateUserDataAsync(profiles, child);
         public Task AddOrUpdateItemsAsync(List<Item3d> items, string child = "items") => AddOrUpdateUserDataAsync(items, child);
 
-        public Task<List<Printer3d>> GetPrintersAsync(string child = "printers") => GetUserDataAsync<List<Printer3d>>(child);
-        public Task<List<Material3d>> GetMaterialsAsync(string child = "materials") => GetUserDataAsync<List<Material3d>>(child);
-        public Task<List<Material3dType>> GetMaterialTypesAsync(string child = "materials_types") => GetUserDataAsync<List<Material3dType>>(child);
-        public Task<List<Manufacturer>> GetManufacturersAsync(string child = "manufacturers") => GetUserDataAsync<List<Manufacturer>>(child);
-        public Task<List<Customer3d>> GetCustomersAsync(string child = "customers") => GetUserDataAsync<List<Customer3d>>(child);
-        public Task<List<Calculation3d>> GetCalculationsAsync(string child = "calculations") => GetUserDataAsync<List<Calculation3d>>(child);
-        public Task<List<File3d>> GetFilesAsync(string child = "files") => GetUserDataAsync<List<File3d>>(child);
-        public Task<List<Workstep>> GetWorkstepsAsync(string child = "worksteps") => GetUserDataAsync<List<Workstep>>(child);
-        public Task<List<WorkstepCategory>> GetWorkstepCategoriesAsync(string child = "workstep_categories") => GetUserDataAsync<List<WorkstepCategory>>(child);
-        public Task<List<HourlyMachineRate>> GetHourlyMachineRatesAsync(string child = "hourlymachinerates") => GetUserDataAsync<List<HourlyMachineRate>>(child);
-        public Task<List<Calculation3dProfile>> GetCalculationProfilesAsync(string child = "calculation_profiles") => GetUserDataAsync<List<Calculation3dProfile>>(child);
-        public Task<List<Item3d>> GetItemsAsync(string child = "items") => GetUserDataAsync<List<Item3d>>(child);
+        public Task<List<Printer3d>?> GetPrintersAsync(string child = "printers") => GetUserDataAsync<List<Printer3d>>(child);
+        public Task<List<Material3d>?> GetMaterialsAsync(string child = "materials") => GetUserDataAsync<List<Material3d>>(child);
+        public Task<List<Material3dType>?> GetMaterialTypesAsync(string child = "materials_types") => GetUserDataAsync<List<Material3dType>>(child);
+        public Task<List<Manufacturer>?> GetManufacturersAsync(string child = "manufacturers") => GetUserDataAsync<List<Manufacturer>>(child);
+        public Task<List<Customer3d>?> GetCustomersAsync(string child = "customers") => GetUserDataAsync<List<Customer3d>>(child);
+        public Task<List<Calculation3d>?> GetCalculationsAsync(string child = "calculations") => GetUserDataAsync<List<Calculation3d>>(child);
+        public Task<List<File3d>?> GetFilesAsync(string child = "files") => GetUserDataAsync<List<File3d>>(child);
+        public Task<List<Workstep>?> GetWorkstepsAsync(string child = "worksteps") => GetUserDataAsync<List<Workstep>>(child);
+        public Task<List<WorkstepCategory>?> GetWorkstepCategoriesAsync(string child = "workstep_categories") => GetUserDataAsync<List<WorkstepCategory>>(child);
+        public Task<List<HourlyMachineRate>?> GetHourlyMachineRatesAsync(string child = "hourlymachinerates") => GetUserDataAsync<List<HourlyMachineRate>>(child);
+        public Task<List<Calculation3dProfile>?> GetCalculationProfilesAsync(string child = "calculation_profiles") => GetUserDataAsync<List<Calculation3dProfile>>(child);
+        public Task<List<Item3d>?> GetItemsAsync(string child = "items") => GetUserDataAsync<List<Item3d>>(child);
         #endregion
 
         #region Default Data

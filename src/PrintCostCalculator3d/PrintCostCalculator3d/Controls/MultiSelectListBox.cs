@@ -29,11 +29,11 @@ namespace PrintCostCalculator3d.Controls
             new PropertyMetadata(new ArrayList(), new PropertyChangedCallback(OnSelectionChanged)));
         public static void OnSelectionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            MultiSelectListBox clb = d as MultiSelectListBox;
-            var selectedItems = e.NewValue as IList;
+            MultiSelectListBox? clb = d as MultiSelectListBox;
+            IList? selectedItems = e.NewValue as IList;
             if (selectedItems is not null)
             {
-                clb.SetSelectedItems(selectedItems);
+                clb?.SetSelectedItems(selectedItems);
             }
         }
     }

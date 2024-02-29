@@ -130,12 +130,12 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            SelectedMaterials = DatabaseHandler.Instance.GetSettingsObject<List<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
-                            SelectedPrinters = DatabaseHandler.Instance.GetSettingsObject<List<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
-                            SelectedWorksteps = DatabaseHandler.Instance.GetSettingsObject<List<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+                            SelectedMaterials = DatabaseHandler.GetSettingsObject<List<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
+                            SelectedPrinters = DatabaseHandler.GetSettingsObject<List<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
+                            SelectedWorksteps = DatabaseHandler.GetSettingsObject<List<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
 
-                            OpenCalculationResultView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView, true);
-                            UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
+                            OpenCalculationResultView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView, true);
+                            UseVolumeForCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCalculationsViewModel));

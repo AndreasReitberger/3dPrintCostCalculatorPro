@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels
                         try
                         {
                             IsLoading = true;
-                            UseNewUpdateManager = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
+                            UseNewUpdateManager = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Update_UseNewUpdater, true);
                             IsLoading = false;
 
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(AboutViewModel));

@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Instance
-        static DatabasePresetsHandler _instance = null;
+        static DatabasePresetsHandler? _instance = null;
         static readonly object Lock = new();
         public static DatabasePresetsHandler Instance
         {
@@ -33,10 +33,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 lock (Lock)
                 {
-                    if (_instance == null)
-                    {
-                        _instance = new DatabasePresetsHandler();
-                    }
+                    _instance ??= new DatabasePresetsHandler();
                 }
                 return _instance;
             }
@@ -306,7 +303,7 @@ namespace PrintCostCalculator3d.Models.Database
             return Task.Run(() => MoveDatabase(sourceLocation, targedLocation, overwrite, filesTargedLocation));
         }
 
-        static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
+        static void MoveDatabase(string sourceLocation, string targedLocation, bool overwrite, string[]? filesTargedLocation = null)
         {
 
             string[] sourceFiles = Directory.GetFiles(sourceLocation);
@@ -393,7 +390,7 @@ namespace PrintCostCalculator3d.Models.Database
             Instance = this;
         }
 
-        public void OpenDatabase(string databasePath = null)
+        public void OpenDatabase(string? databasePath = null)
         {
             if (!string.IsNullOrEmpty(databasePath))
                 DatabasePath = databasePath;
@@ -404,7 +401,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task CloseDatabaseAsync()
         {
             Database.Close();
-            await DatabaseAsync?.CloseAsync();
+            await DatabaseAsync.CloseAsync();
         }
 
         public List<TableMapping> GetTableMappings(string databasePath = "")
@@ -413,7 +410,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 InitDatabase(databasePath);
             }
-            return DatabaseAsync?.TableMappings.ToList();
+            return DatabaseAsync.TableMappings.ToList();
         }
 
         public async Task RebuildAllTableAsync()
@@ -423,13 +420,10 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task DropAllTableAsync()
         {
-            //List<Task> tasks = new();
             foreach (TableMapping mapping in DatabaseAsync.TableMappings)
             {
-                await DatabaseAsync?.DropTableAsync(mapping);
-                //tasks.Add(Database?.DeleteAllAsync(mapping));
+                await DatabaseAsync.DropTableAsync(mapping);
             }
-            //await Task.WhenAll(tasks);
         }
 
         public async Task TryDropAllTableAsync()
@@ -438,7 +432,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 try
                 {
-                    await DatabaseAsync?.DropTableAsync(mapping);
+                    await DatabaseAsync.DropTableAsync(mapping);
                 }
                 catch (Exception)
                 {
@@ -451,7 +445,7 @@ namespace PrintCostCalculator3d.Models.Database
         {
             try
             {
-                int result = await DatabaseAsync?.DropTableAsync(mapping);
+                int result = await DatabaseAsync.DropTableAsync(mapping);
                 return result > 0;
             }
             catch (Exception)
@@ -465,13 +459,13 @@ namespace PrintCostCalculator3d.Models.Database
         {
             foreach (TableMapping mapping in DatabaseAsync.TableMappings)
             {
-                await DatabaseAsync?.DeleteAllAsync(mapping);
+                await DatabaseAsync.DeleteAllAsync(mapping);
             }
         }
 
         public async Task ClearTableAsync(TableMapping mapping)
         {
-            await DatabaseAsync?.DeleteAllAsync(mapping);
+            await DatabaseAsync.DeleteAllAsync(mapping);
         }
 
         public async Task TryClearAllTableAsync()
@@ -480,7 +474,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 try
                 {
-                    await DatabaseAsync?.DeleteAllAsync(mapping);
+                    await DatabaseAsync.DeleteAllAsync(mapping);
                 }
                 catch (Exception)
                 {
@@ -489,16 +483,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public async Task BackupDatabaseAsync(string targetFolder, string databaseName)
-        {
-            await DatabaseAsync?.BackupAsync(targetFolder, databaseName);
-        }
-
-        public void BackupDatabase(string targetFolder, string databaseName)
-        {
-            Database?.Backup(targetFolder, databaseName);
-        }
-
+        public Task BackupDatabaseAsync(string targetFolder, string databaseName) => DatabaseAsync.BackupAsync(targetFolder, databaseName);
+        
+        public void BackupDatabase(string targetFolder, string databaseName) =>  Database?.Backup(targetFolder, databaseName);
+        
         public void Dispose()
         {
             Database?.Close();

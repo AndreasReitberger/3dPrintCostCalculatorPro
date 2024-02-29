@@ -162,7 +162,7 @@ namespace PrintCostCalculator3d.ViewModels
                         try
                         {
                             IsLoading = true;
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
                             IsLoading = false;
 
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventPageRefreshedFormated, nameof(CalculateMachineHourRateViewModel)));

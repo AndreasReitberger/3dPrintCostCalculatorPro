@@ -58,25 +58,25 @@ namespace PrintCostCalculator3d.Models.Database
             return Database.Table<DatabaseSettingsKeyValuePair>().ToList();
         }
 
-        public async Task<DatabaseSettingsKeyValuePair> GetSettingAsync(string key)
+        public async Task<DatabaseSettingsKeyValuePair?> GetSettingAsync(string key)
         {
             return await DatabaseAsync.Table<DatabaseSettingsKeyValuePair>()
                             .Where(i => i.Key == key)
                             .FirstOrDefaultAsync();
         }
-        public DatabaseSettingsKeyValuePair GetSetting(string key)
+        public DatabaseSettingsKeyValuePair? GetSetting(string key)
         {
             return Database.Table<DatabaseSettingsKeyValuePair>()
                             .Where(i => i.Key == key)
                             .FirstOrDefault();
         }
 
-        public async Task<DatabaseSettingsKeyValuePair> GetSettingAsync(ApplicationSettingsKey key)
+        public async Task<DatabaseSettingsKeyValuePair?> GetSettingAsync(ApplicationSettingsKey key)
         {
             string keyName = key.ToString();
             return await GetSettingAsync(keyName);
         }
-        public DatabaseSettingsKeyValuePair GetSetting(ApplicationSettingsKey key)
+        public DatabaseSettingsKeyValuePair? GetSetting(ApplicationSettingsKey key)
         {
             string keyName = key.ToString();
             return GetSetting(keyName);
@@ -204,26 +204,24 @@ namespace PrintCostCalculator3d.Models.Database
         */
         public async Task<int> SetSettingsAsync(DatabaseSettingsKeyValuePair setting)
         {
-            DatabaseSettingsKeyValuePair item = await GetSettingAsync(setting.Key);
+            DatabaseSettingsKeyValuePair? item = await GetSettingAsync(setting.Key);
             return item is not null ?
                 await DatabaseAsync.UpdateAsync(setting) :
                 await DatabaseAsync.InsertAsync(setting);
         }
         public int? SetSettings(DatabaseSettingsKeyValuePair setting)
         {
-            DatabaseSettingsKeyValuePair item = GetSetting(setting.Key);
+            DatabaseSettingsKeyValuePair? item = GetSetting(setting.Key);
             return item is not null ?
                 Database?.Update(setting) :
                 Database?.Insert(setting);
         }
 
-        public async Task<int> SetSettingsAsync(ApplicationSettingsKey key, object value)
+        public Task<int> SetSettingsAsync(ApplicationSettingsKey key, object value) => SetSettingsAsync(GetSettingsKeyValuePair(key, value));
+        
+        public void SetSettings(ApplicationSettingsKey key, object? value, bool inNewTask = false)
         {
-            return await SetSettingsAsync(GetSettingsKeyValuePair(key, value));
-        }
-
-        public void SetSettings(ApplicationSettingsKey key, object value, bool inNewTask = false)
-        {
+            if (value is null) return;
             if (inNewTask)
             {
                 Task.Run(async () =>
@@ -236,12 +234,9 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public T GetSettingsObject<T>(string jsonString)
-        {
-            return JsonConvertHelper.ToObject<T>(jsonString);
-        }
-
-        public T GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T defaultValue = default)
+        public static T GetSettingsObject<T>(string jsonString) => JsonConvertHelper.ToObject<T>(jsonString);
+        
+        public static T? GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T? defaultValue = default)
         {
             try
             {
@@ -255,11 +250,11 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public async Task<T> GetSettingsObjectAsync<T>(ApplicationSettingsKey key, T defaultValue = default)
+        public async Task<T?> GetSettingsObjectAsync<T>(ApplicationSettingsKey key, T? defaultValue = default)
         {
             try
             {
-                DatabaseSettingsKeyValuePair keyValuePair = await GetSettingAsync(key);
+                DatabaseSettingsKeyValuePair? keyValuePair = await GetSettingAsync(key);
                 return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue);
             }
             catch (Exception)
@@ -268,11 +263,11 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public T GetSettingsObject<T>(ApplicationSettingsKey key, T defaultValue = default)
+        public T? GetSettingsObject<T>(ApplicationSettingsKey key, T? defaultValue = default)
         {
             try
             {
-                DatabaseSettingsKeyValuePair keyValuePair = GetSetting(key);
+                DatabaseSettingsKeyValuePair? keyValuePair = GetSetting(key);
                 return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue);
             }
             catch (Exception)
@@ -281,21 +276,13 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public T GetSettingsObject<T>(object obj)
-        {
-            return (T)(obj ?? new());
-        }
-
-        public async Task<int> DeleteSettingAsync(DatabaseSettingsKeyValuePair setting)
-        {
-            return await DatabaseAsync?.DeleteAsync(setting);
-        }
-        public int? DeleteSetting(DatabaseSettingsKeyValuePair setting)
-        {
-            return Database?.Delete(setting);
-        }
-
-        T ParseDatabaseValue<T>(object value, T defaultValue = default)
+        public static T GetSettingsObject<T>(object obj) =>  (T)(obj ?? new());
+        
+        public Task<int> DeleteSettingAsync(DatabaseSettingsKeyValuePair setting) => DatabaseAsync.DeleteAsync(setting);
+        
+        public int? DeleteSetting(DatabaseSettingsKeyValuePair setting) => Database?.Delete(setting);
+        
+        static T? ParseDatabaseValue<T>(object? value, T? defaultValue = default)
         {
             if (value == null)
             {
@@ -340,7 +327,7 @@ namespace PrintCostCalculator3d.Models.Database
             else
             {
                 //var type = value.GetType();
-                return (T)(value);
+                return (T?)(value);
             }
         }
         #endregion
