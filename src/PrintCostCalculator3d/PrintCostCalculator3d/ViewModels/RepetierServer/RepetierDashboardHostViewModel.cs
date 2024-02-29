@@ -454,7 +454,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     SessionId = JsonConvert.DeserializeObject<EventSession>(message);
                 }
-                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
+                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_EnableLogging, true))
                 {
                     LogHelper.LogInfoFormatThreadSave(logger, Strings.EventWebSocketMessageReceivedFormated, message);
                 }

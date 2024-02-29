@@ -174,21 +174,21 @@ namespace PrintCostCalculator3d
                     Models.EventLogger.EventManager.Instance.LogError(exc);
                 }
                 // Load localization (requires settings to be loaded first)               
-                string cultureCode = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
-                bool overwriteCurrencySymbol = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
+                string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                bool overwriteCurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
 
                 CultureInfo culture = LocalizationManager.GetInstance(cultureCode).Culture;
                 if (overwriteCurrencySymbol)
                 {
                     culture = new CultureInfo(culture.Name, true);
-                    culture.NumberFormat.CurrencySymbol = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_CurrencySymbol, GlobalStaticConfiguration.DefaultCurrencySymbol);
+                    culture.NumberFormat.CurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_CurrencySymbol, GlobalStaticConfiguration.DefaultCurrencySymbol);
 
-                    string overwriteCultureCode = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                    string overwriteCultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
                     CultureInfo? temp = CultureInfo
                                 .GetCultures(CultureTypes.AllCultures)
                                 .Where(c => !c.IsNeutralCulture && c.Name == overwriteCultureCode).FirstOrDefault();
 
-                    bool overwriteNumberFormats = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_OverwriteNumberFormats, false);
+                    bool overwriteNumberFormats = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteNumberFormats, false);
                     if (overwriteNumberFormats)
                     {
                         culture.NumberFormat = temp.NumberFormat;
@@ -231,10 +231,10 @@ namespace PrintCostCalculator3d
                     _mutex.ReleaseMutex();
                 }
 
-                bool multipleInstances = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Window_MultipleInstances, false);
+                bool multipleInstances = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MultipleInstances, false);
                 if (multipleInstances || mutexIsAcquired)
                 {
-                    int backgroundJobInterval = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.General_BackgroundJobInterval, 0);
+                    int backgroundJobInterval = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_BackgroundJobInterval, 0);
                     if (backgroundJobInterval != 0)
                     {
                         _dispatcherTimer = new DispatcherTimer

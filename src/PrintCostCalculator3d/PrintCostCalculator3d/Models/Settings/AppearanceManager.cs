@@ -35,7 +35,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
             // Change the AppTheme if it is not empty and different from the currently loaded
-            string appThemeName = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.Appearance_AppTheme, string.Empty);
+            string appThemeName = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_AppTheme, string.Empty);
             if (!string.IsNullOrEmpty(appThemeName) && appThemeName != ThemeManager.Current.DetectTheme().Name)
             {
                 ChangeAppTheme(appThemeName);

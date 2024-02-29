@@ -190,7 +190,7 @@ namespace PrintCostCalculator3d.Models
         #region Methods
         void LogWatcher_Updated(object sender, EventArgs e)
         {
-            if (!DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.EventLogger_EnableLogging, true))
+            if (!DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_EnableLogging, true))
             {
                 return;
             }
@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.Models
                 EventManager.Instance.LogInfo(new AppInfoEvent() { Message = tempEvent.FullMessage });
             }
 #endif
-            int maxLogs = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
+            int maxLogs = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
             if (DispatcherObject.Thread != Thread.CurrentThread)
             {
                 DispatcherObject.Invoke(new Action(() => Events.Add(tempEvent)));
