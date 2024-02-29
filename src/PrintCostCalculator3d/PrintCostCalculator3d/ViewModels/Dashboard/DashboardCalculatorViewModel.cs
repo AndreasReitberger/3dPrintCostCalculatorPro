@@ -1139,7 +1139,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     gc.Progress = percent;
                                 });
 
-                                bool preferSlicerCommentRead = DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+                                bool preferSlicerCommentRead = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
                                 gc = await GcodeParser.Instance.FromGcodeAsync(
                                     gc, prog, cts.Token, preferSlicerCommentRead, msg.SlicerConfig);
 
@@ -3627,7 +3627,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                 //If write to template is set
                 //if (SettingsManager.Current.ExporterExcel_WriteToTemplate)
-                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
+                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
@@ -3729,7 +3729,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     return;
                 }
-                if (DatabaseHandler.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
+                if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false))
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
