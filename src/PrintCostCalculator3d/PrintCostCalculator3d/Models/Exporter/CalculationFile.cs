@@ -7,11 +7,11 @@ using System.Xml.Serialization;
 
 namespace PrintCostCalculator3d.Models.Exporter
 {
+    [Obsolete("Not needed anymore with database saving")]
     public class CalculationFile
     {
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static DESCryptoServiceProvider key = new();
         static string secString = "U4fRwU^K#.fA+$8y";
         public static bool Save(Calculation3d calc, string path)
         {
@@ -63,13 +63,11 @@ namespace PrintCostCalculator3d.Models.Exporter
                 XmlSerializer mySerializer = new(typeof(Calculation3d));
                 // To read the file, create a FileStream.  
 
-                using (FileStream myFileStream = new(path, FileMode.Open))
-                {
-                    // Call the Deserialize method and cast to the object type.  
-                    Calculation3d retval = (Calculation3d)mySerializer.Deserialize(myFileStream);
-                    myFileStream.Close();
-                    calc = retval;
-                }
+                using FileStream myFileStream = new(path, FileMode.Open);
+                // Call the Deserialize method and cast to the object type.  
+                Calculation3d retval = (Calculation3d)mySerializer.Deserialize(myFileStream);
+                myFileStream.Close();
+                calc = retval;
                 return true;
             }
             catch (Exception exc)
@@ -108,7 +106,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = new DESCryptoServiceProvider();
+                var key = DES.Create();
                 var e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Create);
                 using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
@@ -127,7 +125,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = new DESCryptoServiceProvider();
+                var key = DES.Create();
                 var e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Create);
                 using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
@@ -144,11 +142,11 @@ namespace PrintCostCalculator3d.Models.Exporter
             }
         }
 
-        public static Calculation3d DecryptAndDeserialize(string filename)
+        public static Calculation3d? DecryptAndDeserialize(string filename)
         {
             try
             {
-                var key = new DESCryptoServiceProvider();
+                var key = DES.Create();
                 var d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Open);
                 using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
@@ -163,11 +161,11 @@ namespace PrintCostCalculator3d.Models.Exporter
                 return null;
             }
         }
-        public static Calculation3d[] DecryptAndDeserializeArray(string filename)
+        public static Calculation3d[]? DecryptAndDeserializeArray(string filename)
         {
             try
             {
-                var key = new DESCryptoServiceProvider();
+                var key = DES.Create();
                 var d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Open);
                 using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
