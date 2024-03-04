@@ -17,7 +17,6 @@ namespace PrintCostCalculator3d.Utilities
             {
                 if (!string.IsNullOrEmpty(uri))
                 {
-#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {
@@ -26,9 +25,6 @@ namespace PrintCostCalculator3d.Utilities
                             UseShellExecute = true
                         }
                     }.Start();
-#else
-                    _ = Process.Start(uri);
-#endif
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
                     return true;
                 }
@@ -41,7 +37,7 @@ namespace PrintCostCalculator3d.Utilities
             return false;
         }
 
-        public static async Task<bool> OpenExternalUriAsync(string uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string? title = null, string? content = null)
+        public static async Task<bool> OpenExternalUriAsync(string? uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true, string? title = null, string? content = null)
         {
             try
             {
@@ -51,14 +47,13 @@ namespace PrintCostCalculator3d.Utilities
                     if (confirm)
                     {
                         res = await dialogCoordinator.ShowMessageAsync(context,
-                            title == null ? Strings.DialogOpenExternalUriHeadline : title,
-                            content == null ? string.Format(Strings.DialogOpenExternalUriFormatedContent, uri) : content,
+                            title ?? Strings.DialogOpenExternalUriHeadline,
+                            content ?? string.Format(Strings.DialogOpenExternalUriFormatedContent, uri),
                             MessageDialogStyle.AffirmativeAndNegative
                             );
                     }
                     if (res == MessageDialogResult.Affirmative)
                     {
-#if NET6_0_OR_GREATER
                         // Source: https://stackoverflow.com/a/54763978/10083577
                         new Process
                         {
@@ -67,9 +62,6 @@ namespace PrintCostCalculator3d.Utilities
                                 UseShellExecute = true
                             }
                         }.Start();
-#else
-                        _ = Process.Start(uri);
-#endif
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
                         return true;
                     }
@@ -83,14 +75,9 @@ namespace PrintCostCalculator3d.Utilities
             return false;
         }
 
-        public static async Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true)
-        {
-            return await OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm);
-        }
+        public static Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true) => OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm);     
 
-        public static async Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, string title, string content, bool confirm = true)
-        {
-            return await OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm, title: title, content: content);
-        }
+        public static Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, string title, string content, bool confirm = true) => OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm, title: title, content: content);
+        
     }
 }

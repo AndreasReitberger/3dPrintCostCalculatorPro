@@ -2,14 +2,9 @@
 #define USE_HELIX
 using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Messaging;
-#if NETFRAMEWORK
-using HelixToolkit.Wpf.SharpDX;
-using HelixToolkit.Wpf.SharpDX.Animations;
-#else
 using HelixToolkit.SharpDX.Core;
 using HelixToolkit.SharpDX.Core.Animations;
 using HelixToolkit.Wpf.SharpDX;
-#endif
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Documentation;
@@ -31,7 +26,6 @@ using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
 {
-
     public partial class DashboardGcodeViewerViewModel : ViewModelBase
     {
         #region Variables

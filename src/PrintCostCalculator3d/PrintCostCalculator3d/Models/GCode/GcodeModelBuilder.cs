@@ -3,13 +3,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media.Media3D;
-
 using HelixToolkit.Wpf;
-#if NETFRAMEWORK
-using HelixToolkit.Wpf.SharpDX;
-#else
 using HelixToolkit.SharpDX.Core;
-#endif
 using PrintCostCalculator3d.Resources.Localization;
 using log4net;
 using AndreasReitberger.Parser.Gcode.Interfaces;
