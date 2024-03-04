@@ -454,7 +454,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         isCompany ? currentCustomer.Name : $"{currentCustomer.LastName}, {currentCustomer.Name}";
 
                     Address mainAddress = currentCustomer.Addresses?.FirstOrDefault();
-                    if (mainAddress != null)
+                    if (mainAddress is not null)
                     {
                         worksheet.Range[string.Format("B{0}", currentRow)].Text = mainAddress.Street;
                         worksheet.Range[string.Format("C{0}", currentRow)].Text = mainAddress.Supplement;
@@ -464,13 +464,13 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     worksheet.Range[string.Format("F{0}", currentRow)].Text = currentCustomer.VAT;
 
                     Email emailAddress = currentCustomer.EmailAddresses?.FirstOrDefault();
-                    if (emailAddress != null)
+                    if (emailAddress is not null)
                     {
                         worksheet.Range[string.Format("G{0}", currentRow)].Text = emailAddress.EmailAddress;
                     }
 
                     PhoneNumber phoneNumber = currentCustomer.PhoneNumbers?.FirstOrDefault();
-                    if (phoneNumber != null)
+                    if (phoneNumber is not null)
                     {
                         worksheet.Range[string.Format("H{0}", currentRow)].Text = phoneNumber.Phone;
                     }

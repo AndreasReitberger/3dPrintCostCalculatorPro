@@ -9,16 +9,16 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Properties
         public Guid Id { get; set; }
         public bool IsDefault { get; set; }
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;    
         public ExporterTarget ExporterTarget { get; set; }
-        public string TemplatePath { get; set; }
+        public string TemplatePath { get; set; } = string.Empty;
         public ObservableCollection<ExporterSettings> Settings { get; set; }
         #endregion
 
         #region Constructor
         public ExporterTemplate()
         {
-            Settings = new ObservableCollection<ExporterSettings>();
+            Settings = [];
         }
         #endregion
 
@@ -33,12 +33,9 @@ namespace PrintCostCalculator3d.Models.Exporter
     {
         #region Properties
         public Guid Id { get; set; }
-        public ExcelCoordinates Coordinates { get; set; }
-        //public ExporterProperty Property { get; set; }
-        public ExporterAttribute Attribute { get; set; }
-        //public bool IsNumericValue { get; set; }
-        //public string FormatString { get; set; }
-        public string WorkSheetName { get; set; }
+        public ExcelCoordinates? Coordinates { get; set; }
+        public ExporterAttribute? Attribute { get; set; }
+        public string WorkSheetName { get; set; } = string.Empty;
         #endregion
 
         #region Constructor
@@ -48,25 +45,24 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Overrides
         public override string ToString()
         {
-            return string.Format("{0} ({1}:{2}@{3})", this.Attribute.Property, this.Coordinates.Column, this.Coordinates.Row, this.WorkSheetName);
+            return string.Format("{0} ({1}:{2}@{3})", Attribute?.Property, Coordinates?.Column, Coordinates?.Row, WorkSheetName);
         }
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
-            var item = obj as ExporterSettings;
-            if (item == null)
+            if (obj is not ExporterSettings item)
                 return false;
-            return this.Id.Equals(item.Id);
+            return Id.Equals(item.Id);
         }
         public override int GetHashCode()
         {
-            return this.Id.GetHashCode();
+            return Id.GetHashCode();
         }
         #endregion
     }
     public class ExcelCoordinates
     {
         #region Properties
-        public string Column { get; set; }
+        public string Column { get; set; } = string.Empty;
         public int Row { get; set; }
         #endregion
 
@@ -81,6 +77,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         }
         #endregion
     }
+
     #region Enums
     public enum ExporterTarget
     {
@@ -103,8 +100,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         #endregion
 
         #region Static
-        public static List<ExporterAttribute> Attributes = new List<ExporterAttribute>()
-        {
+        public static List<ExporterAttribute> Attributes =
+        [
             // List
             new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CalculationList},
             /* Add with later feature
@@ -134,25 +131,24 @@ namespace PrintCostCalculator3d.Models.Exporter
             new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPrintTime},
             new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationQuantity},
 
-        };
+        ];
         #endregion
 
         #region Overrides
         public override string ToString()
         {
-            return string.Format("{0}", this.Property);
+            return string.Format("{0}", Property);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
-            var item = obj as ExporterAttribute;
-            if (item == null)
+            if (obj is not ExporterAttribute item)
                 return false;
-            return this.Id.Equals(item.Id);
+            return Id.Equals(item.Id);
         }
         public override int GetHashCode()
         {
-            return this.Id.GetHashCode();
+            return Id.GetHashCode();
         }
         #endregion
     }

@@ -27,7 +27,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
         }
 
         #region Methods
-        void ContextMenu_Opened(object sender, System.Windows.RoutedEventArgs e)
+        void ContextMenu_Opened(object? sender, System.Windows.RoutedEventArgs e)
         {
             if (sender is ContextMenu menu)
                 menu.DataContext = _viewModel;

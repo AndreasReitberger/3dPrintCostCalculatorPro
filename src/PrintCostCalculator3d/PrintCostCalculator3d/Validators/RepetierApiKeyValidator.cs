@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Validators
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            if (value != null && (Regex.IsMatch((string)value, RegexHelper.RepetierServerProApiKey)))
+            if (value is not null && (Regex.IsMatch((string)value, RegexHelper.RepetierServerProApiKey)))
                 return ValidationResult.ValidResult;
 
             return new ValidationResult(false, Resources.Localization.Strings.EnterValidRepetierApiKey);

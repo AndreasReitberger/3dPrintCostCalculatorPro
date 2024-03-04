@@ -78,11 +78,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             SaveCommand = new RelayCommand(p => saveCommand(this));
             CancelCommand = new RelayCommand(p => cancelHandler(this));
 
-            IsEdit = template != null;
+            IsEdit = template is not null;
             try
             {
                 var temp = template ?? new ExporterTemplate();
-                if (temp != null & IsEdit)
+                if (temp is not null & IsEdit)
                     Id = temp.Id; //materialInfo.Id;
                 Name = temp.Name;
                 TemplatePath = temp.TemplatePath;
@@ -108,11 +108,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = template != null;
+            IsEdit = template is not null;
             try
             {
                 var temp = template ?? new ExporterTemplate();
-                if (temp != null && IsEdit)
+                if (temp is not null && IsEdit)
                     Id = temp.Id; //materialInfo.Id;
                 Name = temp.Name;
                 TemplatePath = temp.TemplatePath;

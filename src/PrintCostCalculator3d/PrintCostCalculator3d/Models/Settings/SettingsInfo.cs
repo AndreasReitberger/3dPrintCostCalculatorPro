@@ -158,7 +158,7 @@ namespace PrintCostCalculator3d.Models.Settings
             General_ApplicationList.CollectionChanged += CollectionChanged;
         }
 
-        void CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             SettingsChanged = true;
         }

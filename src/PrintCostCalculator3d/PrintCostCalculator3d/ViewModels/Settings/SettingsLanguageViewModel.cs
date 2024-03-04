@@ -110,7 +110,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            CultureCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Localization_CultureCode, "en-US");
+                            CultureCode = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Localization_CultureCode, "en-US");
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsLanguageViewModel));

@@ -18,6 +18,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.Versioning;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Folding;
 
@@ -26,6 +27,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
     /// <summary>
     /// Allows producing foldings from a document based on braces.
     /// </summary>
+    [SupportedOSPlatform("windows")]
     public class BraceFoldingStrategy : AbstractFoldingStrategy
     {
         /// <summary>
@@ -43,8 +45,8 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
         /// </summary>
         public BraceFoldingStrategy()
         {
-            this.OpeningBrace = '{';
-            this.ClosingBrace = '}';
+            OpeningBrace = '{';
+            ClosingBrace = '}';
         }
 
         /// <summary>
@@ -61,12 +63,12 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
         /// </summary>
         public IEnumerable<NewFolding> CreateNewFoldings(ITextSource document)
         {
-            List<NewFolding> newFoldings = new List<NewFolding>();
+            List<NewFolding> newFoldings = [];
 
-            Stack<int> startOffsets = new Stack<int>();
+            Stack<int> startOffsets = new();
             int lastNewLineOffset = 0;
-            char openingBrace = this.OpeningBrace;
-            char closingBrace = this.ClosingBrace;
+            char openingBrace = OpeningBrace;
+            char closingBrace = ClosingBrace;
             for (int i = 0; i < document.TextLength; i++)
             {
                 char c = document.GetCharAt(i);

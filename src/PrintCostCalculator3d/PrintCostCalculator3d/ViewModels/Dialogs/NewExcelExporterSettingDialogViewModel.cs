@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Worksheet = ExcelSheets[0];
             }
 
-            IsEdit = settings != null;
+            IsEdit = settings is not null;
             try
             {
                 Target = target;
@@ -84,7 +84,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     Coordinates = new ExcelCoordinates() { Column = "A", Row = 1 }
                 };
-                if (temp != null && IsEdit)
+                if (temp is not null && IsEdit)
                 {
                     Id = temp.Id; //materialInfo.Id;
                 }

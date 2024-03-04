@@ -18,6 +18,7 @@ using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
+    [SupportedOSPlatform("windows")]
     public partial class OctoPrintSelectGcodeFromServerDialogViewModel : ViewModelBase
     {
         #region Variables
@@ -117,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void Models_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Models_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateModelViewInfos();
         }
@@ -221,7 +222,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             SelectedServer = Servers?.FirstOrDefault();
 
                             Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());

@@ -3,7 +3,6 @@ using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -42,26 +41,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         TimeSpan duration = TimeSpan.Zero;
         #endregion
 
-        #region EnumCollections
-
-        #region WorkstepTypes
-        [ObservableProperty]
-        ObservableCollection<WorkstepType> workstepTypes = new(
-            Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
-            );
-
-        #endregion
-
-        #region CalculationTypes
-        [ObservableProperty]
-        ObservableCollection<CalculationType> calculationTypes = new(
-            Enum.GetValues(typeof(CalculationType)).Cast<CalculationType>().ToList()
-            );
-
-        #endregion
-
-        #endregion
-
         #region Settings
         [ObservableProperty]
         ObservableCollection<WorkstepCategory> categories = [];
@@ -82,7 +61,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = workstep != null;
+            IsEdit = workstep is not null;
             try
             {
                 LoadItem(workstep ?? new Workstep());
@@ -204,7 +183,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Workstep workstep)
         {
             // Load Id if material is not null
-            if (workstep != null && workstep.Id != Guid.Empty)
+            if (workstep is not null && workstep.Id != Guid.Empty)
                 Id = workstep.Id;
 
             Name = workstep.Name;

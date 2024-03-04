@@ -1,14 +1,14 @@
 ﻿namespace PrintCostCalculator3d
 {
-    public class ApplicationViewInfo
+    public partial class ApplicationViewInfo : ObservableObject
     {
-        public ApplicationName Name { get; set; }
-        public bool IsVisible { get; set; }
+        [ObservableProperty]
+        ApplicationName? name;
 
-        public ApplicationViewInfo()
-        {
+        [ObservableProperty]
+        bool isVisible;
 
-        }
+        public ApplicationViewInfo() { }
 
         public ApplicationViewInfo(ApplicationName name)
         {

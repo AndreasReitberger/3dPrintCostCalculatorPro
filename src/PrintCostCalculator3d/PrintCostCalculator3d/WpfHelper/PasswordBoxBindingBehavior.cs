@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.WpfHelper
 
         public static readonly DependencyProperty PasswordProperty = DependencyProperty.Register(nameof(Password), typeof(SecureString), typeof(PasswordBoxBindingBehavior), new PropertyMetadata(null));
 
-        void OnPasswordBoxValueChanged(object sender, RoutedEventArgs e)
+        void OnPasswordBoxValueChanged(object? sender, RoutedEventArgs e)
         {
             var binding = BindingOperations.GetBindingExpression(this, PasswordProperty);
 
@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.WpfHelper
 
             var property = binding.DataItem.GetType().GetProperty(binding.ParentBinding.Path.Path);
 
-            if (property != null)
+            if (property is not null)
                 property.SetValue(binding.DataItem, AssociatedObject.SecurePassword, null);
         }
     }

@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Models.Settings
             {
                 if (_licenses == value) return;
                 _licenses = value;
-                if (Licenses != null)
+                if (Licenses is not null)
                 {
                     Licenses.CollectionChanged -= Licenses_CollectionChanged;
                     Licenses.CollectionChanged += Licenses_CollectionChanged;
@@ -148,7 +148,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Events
-        void Licenses_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Licenses_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             LicensesChanged = true;
             if (sender is not ObservableCollection<LicenseInfo> col || col.Count == 0)
@@ -309,7 +309,7 @@ namespace PrintCostCalculator3d.Models.Settings
                             ));
 #endif
                         LicenseInfo? lic = Licenses?.FirstOrDefault(l => l?.ID == license?.ID);
-                        if (lic != null)
+                        if (lic is not null)
                         {
                             Licenses?.Remove(lic);
                             //lic = license;
@@ -800,7 +800,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 if (ar == null)
                 {
                     DateTime dt = DateTime.Now.AddDays(-5);
-                    if (lic.LastLicenseCheck != null && lic.LastLicenseCheck > dt)
+                    if (lic?.LastLicenseCheck > dt)
                     {
                         return new(true, "No internet connection available, however the date of the last check is valid");
                     }
@@ -977,14 +977,14 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Private
-        async Task<string> BaseRestApiCallAsync(
+        async Task<string?> BaseRestApiCallAsync(
             string command,
             Method method = Method.Get,
-            Dictionary<string, string> parameters = null,
-            CancellationTokenSource cts = default
+            Dictionary<string, string>? parameters = null,
+            CancellationTokenSource? cts = default
             )
         {
-            string result = string.Empty;
+            string? result = string.Empty;
             if (cts == default)
             {
                 cts = new(10000);
@@ -1011,13 +1011,13 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        async Task<string> BaseEnvatoRestApiCallAsync(
+        async Task<string?> BaseEnvatoRestApiCallAsync(
             string command,
             Method method = Method.Get,
-            Dictionary<string, string> parameters = null,
-            CancellationTokenSource cts = default)
+            Dictionary<string, string>? parameters = null,
+            CancellationTokenSource? cts = default)
         {
-            string result = string.Empty;
+            string? result = string.Empty;
             if (cts == default)
             {
                 cts = new(10000);
@@ -1047,7 +1047,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return result;
         }
 
-        async Task<ActivationResponseWooSl[]> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
+        async Task<ActivationResponseWooSl[]?> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
             try
             {
@@ -1070,7 +1070,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     parameters.Add("domain", license.ID.ToString());
                 }
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
+                string? jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
 
 #if DEBUG || EnhancedDebugging
                 LogHelper.LogInfoThreadSave(logger, string.Format(
@@ -1080,7 +1080,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     ));
 #endif
 
-                ActivationResponseWooSl[] result = JsonConvertHelper.ToObject<ActivationResponseWooSl[]>(jsonResult);
+                ActivationResponseWooSl[] result = JsonConvertHelper.ToObject<ActivationResponseWooSl[]>(jsonResult ?? "");
                 return result;
             }
             catch (Exception exc)
@@ -1104,7 +1104,7 @@ namespace PrintCostCalculator3d.Models.Settings
         /// </summary>
         /// <param name="action">The action.</param>
         /// <returns></returns>
-        async Task<CodeVersionResponseWooSl[]> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license = null)
+        async Task<CodeVersionResponseWooSl[]?> CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo? license = null)
         {
             try
             {
@@ -1114,7 +1114,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     { "woo_sl_action", action.Value },
                     { "product_unique_id", GlobalStaticConfiguration.LicenseProductName },
                 };
-                if (license?.License != null)
+                if (license?.License is not null)
                 {
                     parameters.Add(
                     "licence_key", SecureStringHelper.ConvertToString(license.License));
@@ -1123,7 +1123,7 @@ namespace PrintCostCalculator3d.Models.Settings
                         parameters.Add("domain", license.ID.ToString());
                     }
                 }
-                string jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
+                string? jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
                 CodeVersionResponseWooSl[] result = JsonConvertHelper.ToObject<CodeVersionResponseWooSl[]>(jsonResult);
                 return result;
             }
@@ -1182,7 +1182,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return string.Empty;
         }
 
-        public async Task<bool> IsLicenseValidAsync(LicenseInfo License)
+        public async Task<bool> IsLicenseValidAsync(LicenseInfo? License)
         {
             try
             {

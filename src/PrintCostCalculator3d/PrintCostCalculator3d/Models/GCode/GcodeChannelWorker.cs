@@ -57,12 +57,12 @@ namespace PrintCostCalculator3d.Models.GCode
                                 {
                                     return;
                                 }
-                                if (gc != null)
+                                if (gc is not null)
                                 {
 
                                     gcodes.Add(gc);
                                     filesDone++;
-                                    if (overallProg != null)
+                                    if (overallProg is not null)
                                     {
                                         try
                                         {

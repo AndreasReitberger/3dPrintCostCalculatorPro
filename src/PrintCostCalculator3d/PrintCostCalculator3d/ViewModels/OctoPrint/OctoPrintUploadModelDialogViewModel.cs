@@ -141,7 +141,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
@@ -234,7 +234,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
 
                     }
-                    if (prog != null)
+                    if (prog is not null)
                     {
                         float test = (float)i / Gcodes.Count * 100f;
                         if (i < Gcodes.Count - 1)

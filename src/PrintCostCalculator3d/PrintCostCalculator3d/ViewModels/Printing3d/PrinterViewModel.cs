@@ -126,7 +126,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             IsLoading = true;
 
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(PrinterViewModel));
@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
+        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
         async Task LoadPrintersAction()
         {
             try
@@ -333,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedPrintersCommand => new RelayCommand(async (p) => await DeleteSelectedPrintersAction(), p => DeleteSelectedPrintersCommand_CanExecute());
-        bool DeleteSelectedPrintersCommand_CanExecute() => SelectedPrintersView != null;
+        bool DeleteSelectedPrintersCommand_CanExecute() => SelectedPrintersView is not null;
         async Task DeleteSelectedPrintersAction()
         {
             try
@@ -369,7 +369,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedPrinterCommand => new RelayCommand(async (p) => await EditSelectedPrinterAction(), p => EditSelectedPrinterCommand_CanExecute());
-        bool EditSelectedPrinterCommand_CanExecute() => SelectedPrinterView != null && SelectedPrintersView?.Count == 1;
+        bool EditSelectedPrinterCommand_CanExecute() => SelectedPrinterView is not null && SelectedPrintersView?.Count == 1;
         async Task EditSelectedPrinterAction()
         {
             try
@@ -472,7 +472,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
-                    if (maintenanceRecord != null)
+                    if (maintenanceRecord is not null)
                     {
                         selectedPrinter.Maintenances.Add(maintenanceRecord);
                         await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(selectedPrinter);

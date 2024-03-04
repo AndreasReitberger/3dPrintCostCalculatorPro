@@ -221,20 +221,20 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            AddCompanyInfoToExport = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Exporter_AddCompanyInfo);
-                            CompanyName = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Name);
-                            CompanyAddress = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Address);
-                            CompanyCity = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_City);
-                            CompanyZipCode = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_ZipCode);
-                            CompanyCountry = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Country);
-                            CompanyVatId = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_VatId);
-                            CompanyPhoneNumber = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Phone);
-                            CompanyFaxNumber = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Fax);
-                            CompanyWebsite = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
-                            CompanyEmail = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
-                            CompanyLogoPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
-                            CompanyLogo = DatabaseHandler.Instance.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
-                            MaxLogoWidth = DatabaseHandler.Instance.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
+                            AddCompanyInfoToExport = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Exporter_AddCompanyInfo);
+                            CompanyName = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Name);
+                            CompanyAddress = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Address);
+                            CompanyCity = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_City);
+                            CompanyZipCode = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_ZipCode);
+                            CompanyCountry = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Country);
+                            CompanyVatId = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_VatId);
+                            CompanyPhoneNumber = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Phone);
+                            CompanyFaxNumber = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Fax);
+                            CompanyWebsite = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
+                            CompanyEmail = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
+                            CompanyLogoPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
+                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            MaxLogoWidth = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCompanyInfoViewModel));

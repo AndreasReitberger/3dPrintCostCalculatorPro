@@ -131,14 +131,14 @@ namespace PrintCostCalculator3d.ViewModels
             //Task.Run(async () => await OnViewVisibleAsync());
         }
 
-        void SlicerCommands_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void SlicerCommands_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerCommandViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, SlicerCommands);
             //SettingsManager.Save();
         }
 
-        void Slicers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Slicers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, Slicers);
@@ -169,11 +169,11 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
                             Slicers.CollectionChanged += Slicers_CollectionChanged;
                             CreateSlicerViewInfos();
 
-                            SlicerCommands = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
+                            SlicerCommands = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
                             SlicerCommands.CollectionChanged += SlicerCommands_CollectionChanged;
                             CreateSlicerCommandViewInfos();
 
@@ -209,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs? args = p as DragEventArgs;
-                if (args != null)
+                if (args is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {

@@ -6,8 +6,8 @@ namespace PrintCostCalculator3d
     public static class SettingsViewManager
     {
         // List of all applications
-        public static List<SettingsViewInfo> List => new()
-        {
+        public static List<SettingsViewInfo> List =>
+        [
             // General
             new SettingsViewInfo(SettingsViewName.General, new PackIconMaterial{ Kind = PackIconMaterialKind.Layers }, Group.General),
             new SettingsViewInfo(SettingsViewName.Company, new PackIconMaterial{ Kind = PackIconMaterialKind.OfficeBuildingOutline }, Group.General),
@@ -49,7 +49,7 @@ namespace PrintCostCalculator3d
 
             // Privacy
             new SettingsViewInfo(SettingsViewName.PrivacyPolicy,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Privacy),
-        };
+        ];
 
         public static string TranslateName(SettingsViewName name)
         {
@@ -100,8 +100,6 @@ namespace PrintCostCalculator3d
                 _ => Resources.Localization.Strings.SettingsGroupNotFound,
             };
         }
-
-
         public enum Group
         {
             General,

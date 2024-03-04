@@ -40,7 +40,7 @@ namespace PrintCostCalculator3d.Models
                 typeof(DescriptionAttribute),
                 false);
 
-            if (attributes != null &&
+            if (attributes is not null &&
                 attributes.Length > 0)
                 return attributes[0].Description;
             else

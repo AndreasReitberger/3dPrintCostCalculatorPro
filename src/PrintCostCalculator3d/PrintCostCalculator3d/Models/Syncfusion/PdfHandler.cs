@@ -2,21 +2,21 @@
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using Syncfusion.Pdf;
 using Syncfusion.Pdf.Graphics;
 using Syncfusion.Pdf.Grid;
 using Syncfusion.UI.Xaml.Charts;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Windows.Media.Imaging;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
 {
+    [SupportedOSPlatform("windows")]
     public class PdfHandler
     {
         #region Variables
@@ -71,7 +71,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     graphics.DrawImage(image, new PointF(0, currentY));
                 }
                 // Add company infos
-                string companyName = settings?.CompanyName;
+                string? companyName = settings?.CompanyName;
                 if (!string.IsNullOrEmpty(companyName))
                 {
                     SizeF companyNameSize = fontBodyBold.MeasureString(companyName);
@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     currentY += companyNameSize.Height;
                 }
 
-                string companyStreet = settings?.CompanyAddress;
+                string? companyStreet = settings?.CompanyAddress;
                 if (!string.IsNullOrEmpty(companyStreet))
                 {
                     SizeF companyStreetSize = fontBody.MeasureString(companyStreet);
@@ -89,7 +89,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     currentY += companyStreetSize.Height;
                 }
 
-                string companyLocation = string.Format("{0} {1}", settings.CompanyZip, settings.CompanyCity);
+                string companyLocation = string.Format("{0} {1}", settings?.CompanyZip, settings?.CompanyCity);
                 if (!string.IsNullOrEmpty(companyLocation))
                 {
                     SizeF companyLocationSize = fontBody.MeasureString(companyLocation);
@@ -164,7 +164,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             // Customer
             if (settings.AddCustomer)
             {
-                if (calculation.Customer != null)
+                if (calculation.Customer is not null)
                 {
 
                     if (settings.AddCompanyInfo)
@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
             // Diagram
             /* */
-            if (settings.AddChart && chart != null)
+            if (settings.AddChart && chart is not null)
             {
                 string chartString = Strings.Chart;
                 SizeF chartStringSize = fontBodyBold.MeasureString(chartString);
@@ -390,7 +390,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
                         double value = item.Sum(item => item.Value);
                         File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
-                        if (file != null)
+                        if (file is not null)
                         {
                             // Remove the file name from the attribute
                             name = name?.Replace($"({file.Name})", string.Empty);
@@ -1161,7 +1161,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Customer
-            var calculation = calculations.FirstOrDefault(calc => calc.Customer != null);
+            var calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
             if (settings.AddCustomer && calculation is not null)
             {
                 if (settings.AddCompanyInfo)
@@ -1461,7 +1461,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     // Customer
                     if (settings.AddCustomer)
                     {
-                        if (calculation.Customer != null)
+                        if (calculation.Customer is not null)
                         {
                             if (settings.AddCompanyInfo)
                             {

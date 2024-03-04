@@ -86,7 +86,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = customer != null;
+            IsEdit = customer is not null;
             try
             {
                 Id = customer?.Id ?? Guid.NewGuid();

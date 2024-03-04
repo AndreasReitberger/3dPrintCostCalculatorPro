@@ -87,8 +87,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Gcode
 
         [ObservableProperty]
-        Gcode gcode;
-        partial void OnGcodeChanged(Gcode value)
+        Gcode? gcode;
+        partial void OnGcodeChanged(Gcode? value)
         {
             if (value != SharedCalculatorInstance.Gcode)
                 SharedCalculatorInstance.Gcode = value;
@@ -99,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         ObservableCollection<Gcode> gcodes = [];
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            SharedCalculatorInstance.Gcodes = value;
+            SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
@@ -236,7 +236,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             SharedCalculatorInstance.OnSelectedGcodeChanged += SharedCalculatorInstance_OnSelectedGcodeChanged;
 
             Gcode = SharedCalculatorInstance.Gcode;
-            Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.Gcodes);
+            Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.GcodeFiles);
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
@@ -252,14 +252,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Messages
         void SettingsChangedAction(SettingsChangedEventArgs msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
 
             }
         }
         async Task GcodesChangedActionAsync(GcodesChangedMessage msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
                 if (msg.Gcode == null) return;
                 switch (msg.Action)
@@ -296,17 +296,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             ProgressLayerModel = progress;
         }
 
-        void Gcodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Gcodes_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(Gcodes));
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e.NewItems)
+                            foreach (object? gc in e.NewItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -316,7 +316,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e.OldItems)
+                            foreach (object? gc in e?.OldItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -329,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         case NotifyCollectionChangedAction.Move:
                             break;
                         case NotifyCollectionChangedAction.Reset:
-                            SharedCalculatorInstance.Gcodes.Clear();
+                            SharedCalculatorInstance.GcodeFiles.Clear();
                             break;
                         default:
                             break;
@@ -344,39 +344,39 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, Models.Events.GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, Models.Events.GcodeChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 Gcode = e.NewGcode;
             }
         }
 
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, Models.Events.GcodesChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e?.NewItems is not null)
                         {
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
-                                if (item != null) continue;
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                if (item is not null) continue;
                                 Gcodes.Add(gc);
                             }
 
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e?.OldItems is not null)
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
                                 Gcodes.Remove(item);
                             }
@@ -424,11 +424,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             IsLoading = true;
 
-                            ShowCameraInfo = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_ShowCameraInfo, true);
-                            ViewerRotateAroundMouseDownPoint = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, true);
+                            ShowCameraInfo = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_ShowCameraInfo, true);
+                            ViewerRotateAroundMouseDownPoint = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, true);
 
-                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeInfo_ExpandView);
-                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeInfo_ProfileWidth);
+                            ExpandProfileView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeInfo_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeInfo_ProfileWidth);
                             ProfileWidth = ExpandProfileView ?
                                 new GridLength(_tempProfileWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
@@ -662,11 +662,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            if (viewGcode2d != null)
+            if (viewGcode2d is not null)
             {
                 viewGcode2d.ZoomExtents();
             }
-            if (viewGcode3d != null)
+            if (viewGcode3d is not null)
             {
                 viewGcode3d.ZoomExtents();
             }

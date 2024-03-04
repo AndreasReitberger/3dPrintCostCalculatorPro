@@ -1,12 +1,11 @@
-﻿using System;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
     public class ConfigurationInfo : INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
@@ -14,10 +13,10 @@ namespace PrintCostCalculator3d.Models.Settings
         }
 
         public bool IsAdmin { get; set; }
-        public string ExecutionPath { get; set; }
-        public string ApplicationFullName { get; set; }
-        public string ApplicationName { get; set; }
-        public Version OSVersion { get; set; }
+        public string ExecutionPath { get; set; } = string.Empty;
+        public string ApplicationFullName { get; set; } = string.Empty;
+        public string ApplicationName { get; set; } = string.Empty;
+        public Version? OSVersion { get; set; }
         public bool IsTransparencyEnabled { get; set; }
         public bool ShowSettingsResetNoteOnStartup { get; set; }
 

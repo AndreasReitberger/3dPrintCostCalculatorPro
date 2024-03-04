@@ -88,10 +88,10 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            CheckForUpdatesAtStartup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, true);
-                            UseNewUpdater = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
-                            IncludeAlphaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
-                            IncludeBetaVersions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
+                            CheckForUpdatesAtStartup = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, true);
+                            UseNewUpdater = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
+                            IncludeAlphaVersions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
+                            IncludeBetaVersions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsUpdateViewModel));

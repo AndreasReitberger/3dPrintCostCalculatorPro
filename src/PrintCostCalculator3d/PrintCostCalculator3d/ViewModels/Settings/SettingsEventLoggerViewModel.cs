@@ -67,8 +67,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            EnableLogging = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.EventLogger_EnableLogging, true);
-                            StoredEvents = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
+                            EnableLogging = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.EventLogger_EnableLogging, true);
+                            StoredEvents = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsEventLoggerViewModel));

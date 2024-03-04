@@ -59,7 +59,7 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             Theme theme = ThemeManager.Current.Themes.FirstOrDefault(mahappTheme => mahappTheme.Name == name);
             // If user has renamed / removed a custom theme --> fallback default
-            if (theme != null)
+            if (theme is not null)
             {
                 try
                 {

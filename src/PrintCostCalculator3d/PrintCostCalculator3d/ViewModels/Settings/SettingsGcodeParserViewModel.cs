@@ -48,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.GcodeParser_PrinterConfig, value);
             }
-            IsEdit = value != null;
+            IsEdit = value is not null;
         }
 
         [ObservableProperty]
@@ -129,9 +129,9 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
-                            //PrinterConfigs = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
-                            PrinterConfig = DatabaseHandler.Instance.GetSettingsObject<Printer3dSlicerConfig>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
+                            PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+                            //PrinterConfigs = DatabaseHandler.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
+                            PrinterConfig = DatabaseHandler.GetSettingsObject<Printer3dSlicerConfig>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsGcodeParserViewModel));
@@ -277,7 +277,7 @@ namespace PrintCostCalculator3d.ViewModels
         bool ReplaceCommand_CanExecute()
         {
             bool execute =
-                PrinterConfig != null &&
+                PrinterConfig is not null &&
                 AMax_z > 0 &&
                 AMax_xy > 0 &&
                 AMax_e > 0 &&

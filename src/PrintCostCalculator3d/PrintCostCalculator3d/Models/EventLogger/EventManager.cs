@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Models.EventLogger
     public partial class EventManager : ObservableObject
     {
         #region Instance
-        static EventManager _instance = null;
+        static EventManager? _instance = null;
         static readonly object Lock = new();
         /// <summary>
         /// A static instance of the <c>EventManager</c>

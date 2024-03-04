@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Templates
     public partial class CodeEditorViewTemplate : UserControl
     {
         readonly CodeEditorViewModel _viewModel;
-        public CodeEditorViewTemplate(int tabId, Gcode file = null)
+        public CodeEditorViewTemplate(int tabId, Gcode? file = null)
         {
             InitializeComponent();
             _viewModel = new CodeEditorViewModel(tabId, file);

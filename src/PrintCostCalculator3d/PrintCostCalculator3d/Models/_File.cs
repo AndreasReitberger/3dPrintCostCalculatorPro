@@ -1,16 +1,18 @@
 ﻿
 using MahApps.Metro.IconPacks;
+using System.Runtime.Versioning;
 
 namespace PrintCostCalculator3d.Models
 {
+    [SupportedOSPlatform("windows")]
     public class _File
     {
         #region Properties
         public string FileName
-        { get; set; }
+        { get; set; } = string.Empty;
 
         public string FilePath
-        { get; set; }
+        { get; set; } = string.Empty;
 
         public int Matches
         {
@@ -60,10 +62,10 @@ namespace PrintCostCalculator3d.Models
         #region Constructor
         public _File() { }
 
-        public _File(string FileName, string Path)
+        public _File(string fileName, string path)
         {
-            this.FileName = FileName;
-            this.FilePath = Path;
+            FileName = fileName;
+            FilePath = path;
         }
         #endregion
     }

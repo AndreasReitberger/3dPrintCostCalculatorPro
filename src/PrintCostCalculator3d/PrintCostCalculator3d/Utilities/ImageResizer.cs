@@ -3,6 +3,7 @@ using System.IO;
 
 namespace PrintCostCalculator3d.Utilities
 {
+    [SupportedOSPlatform("windows")]
     public static class ImageResizer
     {
         #region Methods

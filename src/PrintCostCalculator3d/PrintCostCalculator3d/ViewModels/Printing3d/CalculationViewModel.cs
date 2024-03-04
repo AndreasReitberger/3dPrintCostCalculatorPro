@@ -119,9 +119,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             IsLoading = true;
 
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
                             // Exporter
-                            WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
+                            WriteToTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(CalculationViewModel));
@@ -304,7 +304,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculation != null ?
+                ObservableCollection<Calculation3d> calculations = SelectedCalculation is not null ?
                     new ObservableCollection<Calculation3d>() { SelectedCalculation } :
                     new ObservableCollection<Calculation3d>();
                 if (calculations.Count == 0) return;

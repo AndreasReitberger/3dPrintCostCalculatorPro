@@ -109,13 +109,13 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            EnableLexOfficeSync = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
+                            EnableLexOfficeSync = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
                             //EnableLexOfficeSyncOnStartup = JsonConvert.DeserializeObject<bool>(enableSyncOnStartup?.JsonValue ?? "\"false\"");
-                            LexOfficeToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
+                            LexOfficeToken = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
-                            EnableSevDeskSync = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
+                            EnableSevDeskSync = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.LexOffice_EnableSync);
                             //EnableLexOfficeSyncOnStartup = JsonConvert.DeserializeObject<bool>(enableSyncOnStartup?.JsonValue ?? "\"false\"");
-                            SevDeskToken = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
+                            SevDeskToken = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.LexOffice_AccessToken);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsCustomersViewModel));
@@ -169,9 +169,9 @@ namespace PrintCostCalculator3d.ViewModels
                                         {
                                             Id = customer.Id,
                                             Handler = LexOfficeClient.HandlerName,
-                                            IsCompany = customer.Company != null,
-                                            Name = customer.Company != null ? customer.Company.Name : customer.Person.FirstName,
-                                            LastName = customer.Person != null ? customer.Person.LastName : "",
+                                            IsCompany = customer.Company is not null,
+                                            Name = customer.Company is not null ? customer.Company.Name : customer.Person.FirstName,
+                                            LastName = customer.Person is not null ? customer.Person.LastName : "",
                                             EmailAddresses = customer.EmailAddresses?
                                                 .SelectMany(emailList => emailList.Value.Select(email => new Email()
                                                 {
@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     InitialPassword = LexOfficeToken,
                                 });
 
-                            if (input != null)
+                            if (input is not null)
                             {
                                 await DispatchManager.UpdateUIThreadSaveAsync(() => LexOfficeToken = input.Password);
                             }

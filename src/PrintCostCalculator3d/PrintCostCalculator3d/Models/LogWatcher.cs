@@ -55,7 +55,7 @@ namespace PrintCostCalculator3d.Models
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public void HandleUpdate(object sender, EventArgs e)
+        public void HandleUpdate(object? sender, EventArgs e)
         {
             logContent = GetEvents(memoryAppender);
             // Then alert the Updated event that the LogWatcher has been updated
@@ -82,7 +82,7 @@ namespace PrintCostCalculator3d.Models
             LoggingEvent[] events = memoryAppender.GetEvents();
 
             // Check that there are events to return
-            if (events != null && events.Length > 0)
+            if (events is not null && events.Length > 0)
             {
                 // If there are events, we clear them from the logger, since we're done with them  
                 memoryAppender.Clear();
@@ -107,9 +107,9 @@ namespace PrintCostCalculator3d.Models
     public class Logger : INotifyPropertyChanged
     {
         #region Events
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -188,7 +188,7 @@ namespace PrintCostCalculator3d.Models
         #endregion
 
         #region Methods
-        void LogWatcher_Updated(object sender, EventArgs e)
+        void LogWatcher_Updated(object? sender, EventArgs e)
         {
             if (!DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_EnableLogging, true))
             {

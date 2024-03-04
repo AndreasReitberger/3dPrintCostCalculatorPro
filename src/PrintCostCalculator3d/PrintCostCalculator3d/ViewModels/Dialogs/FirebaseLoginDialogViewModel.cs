@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        void Commands_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Commands_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerCommandViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, Commands);
@@ -309,11 +309,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void StlFiles_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void StlFiles_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(StlFiles));
         }
-        void FilesForImport_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void FilesForImport_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(FilesForImport));
         }
@@ -342,9 +342,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
                             SlicerName = Slicers?.FirstOrDefault();
-                            Commands = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
+                            Commands = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
                             IsLoading = false;
@@ -622,7 +622,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 if (!string.IsNullOrEmpty(SlicerCommand))
                 {
-                    if (SelectedSlicerCommand != null)
+                    if (SelectedSlicerCommand is not null)
                     {
                         Slicer3dCommand oldCMD = SelectedSlicerCommand;
                         MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,

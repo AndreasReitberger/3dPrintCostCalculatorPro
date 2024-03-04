@@ -102,24 +102,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        #region EnumCollections
-
-        #region MaterialFamilies
-        [ObservableProperty]
-        ObservableCollection<Material3dFamily> materialFamilies = new(
-            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
-            );
-        #endregion
-
-        #region Units
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-        #endregion
-
-        #endregion
-
         #region DefaultAttributes
         [ObservableProperty]
         ObservableCollection<string> defaultAttributes = [];
@@ -155,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
-            IsEdit = material != null;
+            IsEdit = material is not null;
             Material = material;
             try
             {
@@ -181,19 +163,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void Manufacturers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Manufacturers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(Manufacturers));
         }
 
-        void Suppliers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Suppliers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(Suppliers));
         }
 
-        void DefaultAttributes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void DefaultAttributes_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(DefaultAttributes));
@@ -204,7 +186,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Material3d material)
         {
             // Load Id if material is not null
-            if (material != null && material.Id != Guid.Empty)
+            if (material is not null && material.Id != Guid.Empty)
             {
                 Id = material.Id;
             }
@@ -227,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (material.ProcedureAttributes.Count > 0)
             {
                 Material3dProcedureAttribute refreshingRatio = material.ProcedureAttributes.FirstOrDefault(attr => attr.Attribute == ProcedureAttribute.MaterialRefreshingRatio);
-                if (refreshingRatio != null)
+                if (refreshingRatio is not null)
                 {
                     RefreshingRate = refreshingRatio.Value;
                 }
@@ -282,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            DefaultAttributes = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
+                            DefaultAttributes = DatabaseHandler.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
                             DefaultAttributes.CollectionChanged += DefaultAttributes_CollectionChanged;
 
                             if (AttributeName == null)

@@ -22,13 +22,13 @@ namespace PrintCostCalculator3d.Views
         }
 
 
-        void ContextMenu_Opened(object sender, RoutedEventArgs e)
+        void ContextMenu_Opened(object? sender, RoutedEventArgs e)
         {
             if (sender is ContextMenu menu)
                 menu.DataContext = _viewModel;
         }
 
-        void ListBoxItem_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        void ListBoxItem_MouseDoubleClick(object? sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (e.ChangedButton == System.Windows.Input.MouseButton.Left)
             {

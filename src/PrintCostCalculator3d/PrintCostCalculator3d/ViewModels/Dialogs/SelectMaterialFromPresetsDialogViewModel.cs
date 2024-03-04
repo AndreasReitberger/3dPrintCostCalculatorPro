@@ -131,7 +131,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
+        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
         async Task LoadMaterialsAction()
         {
             try
@@ -185,7 +185,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         public ICommand SaveCommand { get; }
-        bool SaveCommand_CanExecute() => SelectedMaterial != null;
+        bool SaveCommand_CanExecute() => SelectedMaterial is not null;
 
         public ICommand CancelCommand { get; }
 

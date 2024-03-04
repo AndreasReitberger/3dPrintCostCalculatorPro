@@ -33,18 +33,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         partial void OnVolumeChanged(double value) => CalculateWeight();
         #endregion
 
-        #region EnumCollections
-
-        #region Units
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-
-        #endregion
-
-        #endregion
-
         #region Constructor, LoadSettings
         public CalculateWeightDialogViewModel(Action<CalculateWeightDialogViewModel> saveCommand, Action<CalculateWeightDialogViewModel> cancelHandler)
         {

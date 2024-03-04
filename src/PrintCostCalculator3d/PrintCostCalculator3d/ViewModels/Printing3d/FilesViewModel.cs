@@ -129,7 +129,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             IsLoading = true;
 
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
-        bool DeleteSelectedFilesCommand_CanExecute() => SelectedFilesView != null;
+        bool DeleteSelectedFilesCommand_CanExecute() => SelectedFilesView is not null;
         async Task DeleteSelectedFilesAction()
         {
             try
@@ -360,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFileAction(), p => EditSelectedFileCommand_CanExecute());
-        bool EditSelectedFileCommand_CanExecute() => SelectedFileView != null && SelectedFilesView?.Count == 1;
+        bool EditSelectedFileCommand_CanExecute() => SelectedFileView is not null && SelectedFilesView?.Count == 1;
         async Task EditSelectedFileAction()
         {
             try

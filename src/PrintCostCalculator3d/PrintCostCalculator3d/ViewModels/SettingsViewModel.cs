@@ -45,36 +45,36 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Views
-        SettingsGeneralView _settingsGerneralView;
-        SettingsWindowView _settingsWindowView;
-        SettingsAppearanceView _settingsApperanceView;
-        SettingsLanguageView _settingsLanguageView;
-        SettingsUpdateView _settingsUpdateView;
-        SettingsSettingsView _settingsSettingsView;
-        SettingsGlobalConfigurationView _settingsGlobalConfigurationView;
-        SettingsCalculationView _settingsCalculationsView;
-        SettingsPrintersView _settingsPrintersView;
-        SettingsCustomersView _settingsCustomersView;
-        SettingsRepetierServerView _settingsRepetier;
-        SettingsOctoPrintView _settingsOctoPrint;
-        SettingsSlicerView _settingsSlicer;
-        SettingsExcelExporterView _settingsExporterExcel;
-        SettingsPdfExporterView _settingsPdfExcel;
-        SettingsGcodeParserView _settingsGcode;
-        SettingsLicenseView _settingsLicense;
-        SettingsEULAView _settingsEULA;
-        SettingsEventLoggerView _settingsEventLogger;
-        SettingsPrivacyPolicyView _settingsPrivacy;
-        SettingsCompanyInfoView _settingsCompany;
-        SettingsDatabaseView _settingsDatabase;
-        SettingsFirebaseSyncDataView _settingsFirebaseData;
+        SettingsGeneralView? _settingsGerneralView;
+        SettingsWindowView? _settingsWindowView;
+        SettingsAppearanceView? _settingsApperanceView;
+        SettingsLanguageView? _settingsLanguageView;
+        SettingsUpdateView? _settingsUpdateView;
+        SettingsSettingsView? _settingsSettingsView;
+        SettingsGlobalConfigurationView? _settingsGlobalConfigurationView;
+        SettingsCalculationView? _settingsCalculationsView;
+        SettingsPrintersView? _settingsPrintersView;
+        SettingsCustomersView? _settingsCustomersView;
+        SettingsRepetierServerView? _settingsRepetier;
+        SettingsOctoPrintView? _settingsOctoPrint;
+        SettingsSlicerView? _settingsSlicer;
+        SettingsExcelExporterView? _settingsExporterExcel;
+        SettingsPdfExporterView? _settingsPdfExcel;
+        SettingsGcodeParserView? _settingsGcode;
+        SettingsLicenseView? _settingsLicense;
+        SettingsEULAView? _settingsEULA;
+        SettingsEventLoggerView? _settingsEventLogger;
+        SettingsPrivacyPolicyView? _settingsPrivacy;
+        SettingsCompanyInfoView? _settingsCompany;
+        SettingsDatabaseView? _settingsDatabase;
+        SettingsFirebaseSyncDataView? _settingsFirebaseData;
 
         #endregion
 
         #region Contructor, load settings
         public SettingsViewModel()
         { }
-        public SettingsViewModel(ApplicationName applicationName)
+        public SettingsViewModel(ApplicationName? applicationName)
         {
             IsLoading = true;
             LoadSettingsApplicationList();
@@ -85,7 +85,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             ChangeSettingsView(applicationName);
         }
-        public SettingsViewModel(SettingsViewName settingsName)
+        public SettingsViewModel(SettingsViewName? settingsName)
         {
             IsLoading = true;
             LoadSettingsApplicationList();
@@ -153,25 +153,25 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        public void ChangeSettingsView(ApplicationName applicationName)
+        public void ChangeSettingsView(ApplicationName? applicationName)
         {
             // Don't change the view, if the user has filtered the settings...
             if (!string.IsNullOrEmpty(Search))
                 return;
 
             SelectedSettingsView = Enum.GetNames(typeof(SettingsViewName)).Contains(applicationName.ToString()) && ApplicationName.None.ToString() != applicationName.ToString()
-                ? SettingsViews.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name.ToString() == applicationName.ToString())
-                : SettingsViews.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name == SettingsViewName.General);
+                ? SettingsViews?.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name.ToString() == applicationName.ToString())
+                : SettingsViews?.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name == SettingsViewName.General);
         }
-        public void ChangeSettingsView(SettingsViewName settingsName)
+        public void ChangeSettingsView(SettingsViewName? settingsName)
         {
             // Don't change the view, if the user has filtered the settings...
             if (!string.IsNullOrEmpty(Search))
                 return;
 
             SelectedSettingsView = Enum.GetNames(typeof(SettingsViewName)).Contains(settingsName.ToString())
-                ? SettingsViews.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name.ToString() == settingsName.ToString())
-                : SettingsViews.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name == SettingsViewName.General);
+                ? SettingsViews?.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name.ToString() == settingsName.ToString())
+                : SettingsViews?.SourceCollection.Cast<SettingsViewInfo>().FirstOrDefault(x => x.Name == SettingsViewName.General);
         }
 
         void ChangeSettingsContent(SettingsViewInfo settingsViewInfo)
@@ -179,143 +179,120 @@ namespace PrintCostCalculator3d.ViewModels
             switch (settingsViewInfo.Name)
             {
                 case SettingsViewName.General:
-                    if (_settingsGerneralView == null)
-                        _settingsGerneralView = new();
-                    Task.Run(async () => await _settingsGerneralView?.OnViewVisibleAsync());
+                    _settingsGerneralView ??= new();
+                    Task.Run(async () => await _settingsGerneralView.OnViewVisibleAsync());
                     SettingsContent = _settingsGerneralView;
                     break;
 
                 case SettingsViewName.Window:
-                    if (_settingsWindowView == null)
-                        _settingsWindowView = new();
-                    Task.Run(async () => await _settingsWindowView?.OnViewVisibleAsync());
+                    _settingsWindowView ??= new();
+                    Task.Run(async () => await _settingsWindowView.OnViewVisibleAsync());
                     SettingsContent = _settingsWindowView;
                     break;
 
                 case SettingsViewName.Appearance:
-                    if (_settingsApperanceView == null)
-                        _settingsApperanceView = new();
-                    Task.Run(async () => await _settingsApperanceView?.OnViewVisibleAsync());
+                    _settingsApperanceView ??= new();
+                    Task.Run(async () => await _settingsApperanceView.OnViewVisibleAsync());
                     SettingsContent = _settingsApperanceView;
                     break;
 
                 case SettingsViewName.Language:
-                    if (_settingsLanguageView == null)
-                        _settingsLanguageView = new();
-                    Task.Run(async () => await _settingsLanguageView?.OnViewVisibleAsync());
+                    _settingsLanguageView ??= new();
+                    Task.Run(async () => await _settingsLanguageView.OnViewVisibleAsync());
                     SettingsContent = _settingsLanguageView;
                     break;
                 case SettingsViewName.Update:
-                    if (_settingsUpdateView == null)
-                        _settingsUpdateView = new();
-                    Task.Run(async () => await _settingsUpdateView?.OnViewVisibleAsync());
+                    _settingsUpdateView ??= new();
+                    Task.Run(async () => await _settingsUpdateView.OnViewVisibleAsync());
                     SettingsContent = _settingsUpdateView;
                     break;
                 case SettingsViewName.Settings:
-                    if (_settingsSettingsView == null)
-                        _settingsSettingsView = new();
+                    _settingsSettingsView ??= new();
                     //Task.Run(async () => await _settingsSettingsView?.OnViewVisibleAsync());
                     SettingsContent = _settingsSettingsView;
                     break;
                 case SettingsViewName.GlobalConfiguration:
-                    if (_settingsGlobalConfigurationView == null)
-                        _settingsGlobalConfigurationView = new();
-                    Task.Run(async () => await _settingsGlobalConfigurationView?.OnViewVisibleAsync());
+                    _settingsGlobalConfigurationView ??= new();
+                    Task.Run(async () => await _settingsGlobalConfigurationView.OnViewVisibleAsync());
                     SettingsContent = _settingsGlobalConfigurationView;
                     break;
                 case SettingsViewName.Calculation:
-                    if (_settingsCalculationsView == null)
-                        _settingsCalculationsView = new();
-                    Task.Run(async () => await _settingsCalculationsView?.OnViewVisibleAsync());
+                    _settingsCalculationsView ??= new();
+                    Task.Run(async () => await _settingsCalculationsView.OnViewVisibleAsync());
                     SettingsContent = _settingsCalculationsView;
                     break;
                 case SettingsViewName.Printer:
-                    if (_settingsPrintersView == null)
-                        _settingsPrintersView = new();
+                    _settingsPrintersView ??= new();
                     Task.Run(async () => await _settingsPrintersView.OnViewVisibleAsync());
                     SettingsContent = _settingsPrintersView;
                     break;
                 case SettingsViewName.Customer:
-                    if (_settingsCustomersView == null)
-                        _settingsCustomersView = new();
+                    _settingsCustomersView ??= new();
                     Task.Run(async () => await _settingsCustomersView.OnViewVisibleAsync());
                     SettingsContent = _settingsCustomersView;
                     break;
                 case SettingsViewName.Repetier:
-                    if (_settingsRepetier == null)
-                        _settingsRepetier = new();
+                    _settingsRepetier ??= new();
                     Task.Run(async () => await _settingsRepetier.OnViewVisibleAsync());
                     SettingsContent = _settingsRepetier;
                     break;
                 case SettingsViewName.OctoPrint:
-                    if (_settingsOctoPrint == null)
-                        _settingsOctoPrint = new();
+                    _settingsOctoPrint ??= new();
                     Task.Run(async () => await _settingsOctoPrint.OnViewVisibleAsync());
                     SettingsContent = _settingsOctoPrint;
                     break;
                 case SettingsViewName.Slicer:
-                    if (_settingsSlicer == null)
-                        _settingsSlicer = new();
+                    _settingsSlicer ??= new();
                     Task.Run(async () => await _settingsSlicer.OnViewVisibleAsync());
                     SettingsContent = _settingsSlicer;
                     break;
                 case SettingsViewName.Gcode:
-                    if (_settingsGcode == null)
-                        _settingsGcode = new();
+                    _settingsGcode ??= new();
                     Task.Run(async () => await _settingsGcode.OnViewVisibleAsync());
                     SettingsContent = _settingsGcode;
                     break;
                 case SettingsViewName.ExcelExporter:
-                    if (_settingsExporterExcel == null)
-                        _settingsExporterExcel = new();
+                    _settingsExporterExcel ??= new();
                     Task.Run(async () => await _settingsExporterExcel.OnViewVisibleAsync());
                     SettingsContent = _settingsExporterExcel;
                     break;
                 case SettingsViewName.PdfExporter:
-                    if (_settingsPdfExcel == null)
-                        _settingsPdfExcel = new();
+                    _settingsPdfExcel ??= new();
                     Task.Run(async () => await _settingsPdfExcel.OnViewVisibleAsync());
                     SettingsContent = _settingsPdfExcel;
                     break;
                 case SettingsViewName.License:
-                    if (_settingsLicense == null)
-                        _settingsLicense = new();
+                    _settingsLicense ??= new();
                     Task.Run(async () => await _settingsLicense.OnViewVisibleAsync());
                     SettingsContent = _settingsLicense;
                     break;
                 case SettingsViewName.EULA:
-                    if (_settingsEULA == null)
-                        _settingsEULA = new();
+                    _settingsEULA ??= new();
                     Task.Run(async () => await _settingsEULA.OnViewVisibleAsync());
                     SettingsContent = _settingsEULA;
                     break;
                 case SettingsViewName.EventLogger:
-                    if (_settingsEventLogger == null)
-                        _settingsEventLogger = new();
+                    _settingsEventLogger ??= new();
                     Task.Run(async () => await _settingsEventLogger.OnViewVisibleAsync());
                     SettingsContent = _settingsEventLogger;
                     break;
                 case SettingsViewName.PrivacyPolicy:
-                    if (_settingsPrivacy == null)
-                        _settingsPrivacy = new();
+                    _settingsPrivacy ??= new();
                     //Task.Run(async () => await _settingsPrivacy.OnViewVisibleAsync());
                     SettingsContent = _settingsPrivacy;
                     break;
                 case SettingsViewName.Company:
-                    if (_settingsCompany == null)
-                        _settingsCompany = new();
+                    _settingsCompany ??= new();
                     Task.Run(async () => await _settingsCompany.OnViewVisibleAsync());
                     SettingsContent = _settingsCompany;
                     break;
                 case SettingsViewName.Database:
-                    if (_settingsDatabase == null)
-                        _settingsDatabase = new();
+                    _settingsDatabase ??= new();
                     Task.Run(async () => await _settingsDatabase.OnViewVisibleAsync());
                     SettingsContent = _settingsDatabase;
                     break;
                 case SettingsViewName.FirebaseData:
-                    if (_settingsFirebaseData == null)
-                        _settingsFirebaseData = new();
+                    _settingsFirebaseData ??= new();
                     Task.Run(async () => await _settingsFirebaseData.OnViewVisibleAsync());
                     SettingsContent = _settingsFirebaseData;
                     break;

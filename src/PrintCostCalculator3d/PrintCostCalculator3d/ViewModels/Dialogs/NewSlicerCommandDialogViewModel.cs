@@ -67,11 +67,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             try
             {
-                IsEdit = cmd != null;
+                IsEdit = cmd is not null;
                 try
                 {
                     Slicer3dCommand tempCMD = cmd ?? new Slicer3dCommand();
-                    if (tempCMD != null)
+                    if (tempCMD is not null)
                     {
                         Name = tempCMD.Name;
                         Slicer = tempCMD.Slicer;
@@ -129,10 +129,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            Slicers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
                             //Slicers.CollectionChanged += Slicers_CollectionChanged;
 
-                            Slicer = DatabaseHandler.Instance.GetSettingsObject<Slicer3d>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs);
+                            Slicer = DatabaseHandler.GetSettingsObject<Slicer3d>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewSlicerCommandDialogViewModel));

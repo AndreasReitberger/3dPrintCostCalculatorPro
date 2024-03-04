@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger.Print3d.Utilities;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -30,19 +29,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         double volume = 0;
-
-        #endregion
-
-        #region EnumCollections
-
-        #region Units
-
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-
-        #endregion
 
         #endregion
 

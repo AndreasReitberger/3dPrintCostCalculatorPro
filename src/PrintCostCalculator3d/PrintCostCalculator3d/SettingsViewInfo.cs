@@ -3,13 +3,18 @@ using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class SettingsViewInfo
+    public partial class SettingsViewInfo : ObservableObject
     {
-        public SettingsViewName Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public SettingsViewManager.Group Group { get; set; }
-        public string TranslatedGroup { get; set; }
+        [ObservableProperty]
+        SettingsViewName name;
+        [ObservableProperty]
+        string translatedName = string.Empty;
+        [ObservableProperty]
+        Canvas? icon;
+        [ObservableProperty]
+        SettingsViewManager.Group group;
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
 
         public SettingsViewInfo()
         {

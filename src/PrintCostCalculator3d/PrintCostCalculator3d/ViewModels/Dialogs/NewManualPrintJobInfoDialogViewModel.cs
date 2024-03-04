@@ -3,7 +3,6 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -53,18 +52,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
-        #region EnumCollections
-
-        #region Units
-        [ObservableProperty]
-        ObservableCollection<Unit> units = new(
-            Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList()
-            );
-
-        #endregion
-
-        #endregion
-
         #region Constructor, LoadSettings
         public NewManualPrintJobInfoDialogViewModel(
             Action<NewManualPrintJobInfoDialogViewModel> saveCommand,
@@ -81,7 +68,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = file != null;
+            IsEdit = file is not null;
             try
             {
                 LoadItem(file ?? new File3d());
@@ -131,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            UseVolumeForCalculation = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
+                            UseVolumeForCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewManualPrintJobInfoDialog));
@@ -235,14 +222,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(File3d file)
         {
             // Load Id if material is not null
-            if (file != null && file.Id != Guid.Empty)
+            if (file is not null && file.Id != Guid.Empty)
                 Id = file.Id;
 
             Name = file.Name;
             //Name = file.FileName;
             Duration = file.PrintTime;
             Volume = file.Volume;
-            if (file.Weight != null)
+            if (file.Weight is not null)
             {
                 Weight = file.Weight.Weight;
                 Unit = Units.FirstOrDefault(unit => unit == file.Weight.Unit);

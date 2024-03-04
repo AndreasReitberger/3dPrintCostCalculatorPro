@@ -113,10 +113,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            ExportPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_LastExportPath);
-                            ExportAsPdf = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, false);
+                            ExportPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_LastExportPath);
+                            ExportAsPdf = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, false);
 
-                            ObservableCollection<ExporterTemplate> templates = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
+                            ObservableCollection<ExporterTemplate> templates = DatabaseHandler.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
                             Templates = new ObservableCollection<ExporterTemplate>(templates
                                 .Where(template => template.ExporterTarget == Target)
                                 .ToList()

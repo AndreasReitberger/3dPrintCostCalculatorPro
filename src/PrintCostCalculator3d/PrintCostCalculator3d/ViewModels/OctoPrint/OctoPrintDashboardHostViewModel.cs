@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        async void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             try
             {
@@ -315,7 +315,7 @@ namespace PrintCostCalculator3d.ViewModels
         void InitServer(string Printer = "")
         {
             OctoPrintClient server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
-            if (server != null)
+            if (server is not null)
             {
                 Instance = server;
             }
@@ -407,21 +407,21 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
 
-                            ShowNote = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
-                            IsFirstStart = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
+                            ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
+                            IsFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
 
-                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ExpandView);
-                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.OctoPrint_ProfileWidth);
+                            ExpandProfileView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.OctoPrint_ProfileWidth);
                             ProfileWidth = ExpandProfileView ?
                                 new GridLength(_tempProfileWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
 
-                            AutoconnectOnStartup = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, true);
-                            SaveConnectionSettings = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, true);
+                            AutoconnectOnStartup = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_AutoConnectOnStartup, true);
+                            SaveConnectionSettings = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_SaveSettingsOnServer, true);
 
-                            UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
+                            UpdateInterval = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(OctoPrintDashboardHostViewModel));
@@ -492,21 +492,21 @@ namespace PrintCostCalculator3d.ViewModels
 
                             VersionInfo = versionInfo;
                             ConnectionSettings = connectionSettings;
-                            if (ConnectionSettings != null)
+                            if (ConnectionSettings is not null)
                             {
-                                if (ConnectionSettings.Options != null)
+                                if (ConnectionSettings.Options is not null)
                                 {
                                     Ports = new ObservableCollection<string>(ConnectionSettings.Options.Ports);
                                     Baudrates = new ObservableCollection<long>(ConnectionSettings.Options.Baudrates);
                                     PrinterProfiles = new ObservableCollection<OctoPrintConnectionSettingsPrinterProfile>(ConnectionSettings.Options.PrinterProfiles);
                                 }
-                                if (ConnectionSettings.Current != null)
+                                if (ConnectionSettings.Current is not null)
                                 {
                                     SelectedSerialPort = ConnectionSettings.Current.Port ?? ConnectionSettings.Options.PortPreference.ToString();
                                     SelectedBaudrate = ConnectionSettings.Current.Baudrate != 0 ? ConnectionSettings.Current.Baudrate : Convert.ToInt64(ConnectionSettings.Options.BaudratePreference);
                                     SelectedPrinterProfile = PrinterProfiles.FirstOrDefault(pp =>
                                         pp.Id == (string.IsNullOrEmpty(ConnectionSettings.Current.PrinterProfile) ? ConnectionSettings.Options.PrinterProfilePreference : ConnectionSettings.Current.PrinterProfile));
-                                    if (SelectedPrinterProfile != null)
+                                    if (SelectedPrinterProfile is not null)
                                     {
                                         if (IsInitialView)
                                         {

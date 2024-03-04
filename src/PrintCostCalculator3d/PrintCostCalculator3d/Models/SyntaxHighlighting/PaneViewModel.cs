@@ -1,10 +1,10 @@
 ﻿// https://www.codeproject.com/Articles/719143/AvalonDock-Tutorial-Part-Load-Save-Layout
 
 using System.Windows.Media;
-using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.Models.SyntaxHighlighting
 {
+    [SupportedOSPlatform("windows")]
     public class PaneViewModel : ViewModelBase
     {
         public PaneViewModel()
@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
 
         #region Title
 
-        string _title = null;
+        string _title = string.Empty;
         public string Title
         {
             get { return _title; }
@@ -29,7 +29,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
 
         #endregion
 
-        public ImageSource IconSource
+        public ImageSource? IconSource
         {
             get;
             protected set;

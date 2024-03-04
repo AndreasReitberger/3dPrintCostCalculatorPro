@@ -1,18 +1,5 @@
 ﻿using PrintCostCalculator3d.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PrintCostCalculator3d.Views
 {
@@ -23,32 +10,32 @@ namespace PrintCostCalculator3d.Views
     {
         readonly SettingsViewModel _viewModel = new();
 
-        public SettingsView(ApplicationName applicationName)
+        public SettingsView(ApplicationName? applicationName)
         {
             InitializeComponent();
             _viewModel = new SettingsViewModel(applicationName);
             DataContext = _viewModel;
         }
-        public SettingsView(SettingsViewName settingsName)
+        public SettingsView(SettingsViewName? settingsName)
         {
             InitializeComponent();
             _viewModel = new SettingsViewModel(settingsName);
             DataContext = _viewModel;
         }
 
-        void ScrollViewer_ManipulationBoundaryFeedback(object sender, System.Windows.Input.ManipulationBoundaryFeedbackEventArgs e)
+        void ScrollViewer_ManipulationBoundaryFeedback(object? sender, System.Windows.Input.ManipulationBoundaryFeedbackEventArgs e)
         {
             e.Handled = true;
         }
 
-        public void ChangeSettingsView(ApplicationName name)
+        public void ChangeSettingsView(ApplicationName? name)
         {
             _viewModel.ChangeSettingsView(name);
 
             // Scroll into view
             //ListBoxSettings.ScrollIntoView(_viewModel.SelectedSettingsView);
         }
-        public void ChangeSettingsView(SettingsViewName name)
+        public void ChangeSettingsView(SettingsViewName? name)
         {
             _viewModel.ChangeSettingsView(name);
 

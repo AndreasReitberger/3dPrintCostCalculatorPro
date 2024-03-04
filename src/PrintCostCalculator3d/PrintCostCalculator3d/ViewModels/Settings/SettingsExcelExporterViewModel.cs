@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = instance;
         }
 
-        void Templates_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Templates_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateTemplateViewSource();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_Templates, Templates);
@@ -123,9 +123,9 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            LocationExcelTemplatedPath = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_TemplatePath);
-                            WriteToTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
-                            Templates = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
+                            LocationExcelTemplatedPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_TemplatePath);
+                            WriteToTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
+                            Templates = DatabaseHandler.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
                             Templates.CollectionChanged += Templates_CollectionChanged;
 
                             IsLoading = false;

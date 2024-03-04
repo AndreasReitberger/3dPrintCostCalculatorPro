@@ -1,7 +1,5 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -34,15 +32,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        #region EnumCollections
-
-        [ObservableProperty]
-        ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
-            Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
-            );
-
-        #endregion
-
         #region Constructor
 
         public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand,
@@ -56,7 +45,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = addition != null;
+            IsEdit = addition is not null;
             try
             {
                 CustomAddition customAddition = addition ?? new();

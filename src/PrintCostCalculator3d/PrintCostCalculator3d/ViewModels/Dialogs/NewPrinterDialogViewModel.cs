@@ -174,26 +174,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        #region EnumCollections
-
-        #region MaterialFamilies
-        [ObservableProperty]
-        ObservableCollection<Material3dFamily> materialFamilies = new(
-            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
-            );
-
-        #endregion
-
-        #region PrinterTypes
-        [ObservableProperty]
-        ObservableCollection<Printer3dType> printerTypes = new(
-            Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
-            );
-
-        #endregion
-
-        #endregion
-
         #region DefaultAttributes
         [ObservableProperty]
         ObservableCollection<string> defaultAttributes = [];
@@ -229,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsEdit = printer != null;
+            IsEdit = printer is not null;
             try
             {
                 Task.Run(OnDialogVisibleAsync);
@@ -251,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = e.IsLicenseValid;
         }
 
-        void DefaultAttributes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void DefaultAttributes_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, DefaultAttributes);
             OnPropertyChanged(nameof(DefaultAttributes));
@@ -262,7 +242,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void LoadItem(Printer3d printer)
         {
             // Load Id if material is not null
-            if (printer != null && printer.Id != Guid.Empty)
+            if (printer is not null && printer.Id != Guid.Empty)
                 Id = printer.Id;
 
             Price = printer.Price;
@@ -274,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             PowerConsumption = printer.PowerConsumption;
             LinkToReorder = printer.Uri;
             //UseFixedMachineHourRating = printer.UseFixedMachineHourRating;
-            if (printer.HourlyMachineRate != null)
+            if (printer.HourlyMachineRate is not null)
                 MachineHourRate = printer.HourlyMachineRate.FixMachineHourRate;
             MachineHourRateCalculation = printer.HourlyMachineRate;
             Attributes = new ObservableCollection<Printer3dAttribute>(printer.Attributes);
@@ -283,7 +263,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Depth = printer.Depth;
             Height = printer.Height;
 
-            if (printer.SlicerConfig != null)
+            if (printer.SlicerConfig is not null)
             {
                 AMax_xy = printer.SlicerConfig.AMax_xy;
                 AMax_z = printer.SlicerConfig.AMax_z;
@@ -323,7 +303,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             IsLoading = true;
 
-                            DefaultAttributes = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
+                            DefaultAttributes = DatabaseHandler.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
                             DefaultAttributes.CollectionChanged += DefaultAttributes_CollectionChanged;
 
                             if (AttributeName == null)
@@ -528,7 +508,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         SlicerConfig = instance.SelectedConfig;
-                        if (SlicerConfig != null)
+                        if (SlicerConfig is not null)
                         {
                             PrintDurationCorrection = SlicerConfig.PrintDurationCorrection;
                             AMax_z = SlicerConfig.AMax_z;

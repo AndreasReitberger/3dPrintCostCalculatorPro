@@ -35,7 +35,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         ObservableCollection<Gcode> gcodes = [];
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
-            SharedCalculatorInstance.Gcodes = value;
+            SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
@@ -128,12 +128,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             OnPropertyChanged(nameof(StlFiles));
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e?.NewItems)
+                            foreach (object? gc in e?.NewItems)
                             {
                                 Stl newItem = (Stl)gc;
                                 if (newItem == null)
@@ -143,7 +143,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e?.OldItems)
+                            foreach (object? gc in e?.OldItems)
                             {
                                 Stl newItem = (Stl)gc;
                                 if (newItem == null)
@@ -156,7 +156,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         case NotifyCollectionChangedAction.Move:
                             break;
                         case NotifyCollectionChangedAction.Reset:
-                            SharedCalculatorInstance.Gcodes.Clear();
+                            SharedCalculatorInstance.GcodeFiles.Clear();
                             break;
                         default:
                             break;
@@ -169,17 +169,17 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 EventManager.Instance.LogError(exc);
             }
         }
-        void Gcodes_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Gcodes_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(Gcodes));
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var gc in e?.NewItems)
+                            foreach (object? gc in e?.NewItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -189,7 +189,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var gc in e?.OldItems)
+                            foreach (object? gc in e?.OldItems)
                             {
                                 Gcode newItem = (Gcode)gc;
                                 if (newItem == null)
@@ -202,7 +202,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         case NotifyCollectionChangedAction.Move:
                             break;
                         case NotifyCollectionChangedAction.Reset:
-                            SharedCalculatorInstance.Gcodes.Clear();
+                            SharedCalculatorInstance.GcodeFiles.Clear();
                             break;
                         default:
                             break;
@@ -217,9 +217,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, Models.Events.GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, Models.Events.GcodeChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 Gcode = e.NewGcode;
             }
@@ -227,25 +227,25 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         private void SharedCalculatorInstance_OnStlsChanged(object? sender, Models.Events.StlsChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Stl gc in e.NewItems)
                             {
                                 // Check if item has not been added already
                                 var item = StlFiles.FirstOrDefault(c => c.Id == gc.Id);
-                                if (item != null) continue;
+                                if (item is not null) continue;
                                 StlFiles.Add(gc);
                             }
 
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Stl gc in e.OldItems)
                             {
@@ -268,27 +268,27 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, Models.Events.GcodesChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
                                 var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
-                                if (item != null) continue;
+                                if (item is not null) continue;
                                 Gcodes.Add(gc);
                             }
 
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
@@ -326,7 +326,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Gcodes = SharedCalculatorInstance.Gcodes;
+                Gcodes = SharedCalculatorInstance.GcodeFiles;
                 Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
                 StlFiles = SharedCalculatorInstance.StlFiles;

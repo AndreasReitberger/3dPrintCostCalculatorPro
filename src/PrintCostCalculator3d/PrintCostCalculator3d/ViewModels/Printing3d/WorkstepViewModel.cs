@@ -92,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
-        void Worksteps_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Worksteps_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateViewInfos();
             SettingsManager.Save();
@@ -137,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         {
                             IsLoading = true;
 
-                            ListViewItemTemplate = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
+                            ListViewItemTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ListViewItemTemplate, true);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(WorkstepViewModel));
@@ -163,7 +163,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
         async Task LoadWorkstepsAction()
         {
             try
@@ -177,7 +177,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
                         CreateViewInfos();
                         IsLoadingWorksteps = false;
                     });
@@ -333,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand DeleteSelectedWorkstepsCommand => new RelayCommand(async (p) => await DeleteSelectedWorkstepsAction(), p => DeleteSelectedWorkstepsCommand_CanExecute());
-        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView != null;
+        bool DeleteSelectedWorkstepsCommand_CanExecute() => SelectedWorkstepsView is not null;
         async Task DeleteSelectedWorkstepsAction()
         {
             try
@@ -366,7 +366,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         public ICommand EditSelectedWorkstepCommand => new RelayCommand(async (p) => await EditSelectedWorkstepAction(), p => EditSelectedWorkstepCommand_CanExecute());
-        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView != null && SelectedWorkstepsView?.Count == 1;
+        bool EditSelectedWorkstepCommand_CanExecute() => SelectedWorkstepView is not null && SelectedWorkstepsView?.Count == 1;
         async Task EditSelectedWorkstepAction()
         {
             try

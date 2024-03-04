@@ -187,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
@@ -230,9 +230,9 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DragEventArgs args = p as DragEventArgs;
-                if (p != null)
+                if (p is not null)
                 {
-                    if (SelectedPrinter != null)
+                    if (SelectedPrinter is not null)
                     {
                         await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterName = SelectedPrinter.Slug);
                         await Server.SetPrinterActiveAsync(PrinterName);
@@ -307,7 +307,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         RepetierErrorCodes res = await Server.SendAndMoveGcodeAsync(PrinterName, f.FilePath, ModelGroup);
                     }
-                    if (prog != null)
+                    if (prog is not null)
                     {
                         float test = (float)i / Gcodes.Count * 100f;
                         if (i < Gcodes.Count - 1)
@@ -348,7 +348,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == PrinterName);
-                        if (SelectedPrinter != null)
+                        if (SelectedPrinter is not null)
                         {
                             SelectedPrinterProfile = SelectedPrinter.Slug;
                         }

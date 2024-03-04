@@ -4,40 +4,47 @@ using System.Windows.Controls;
 
 namespace PrintCostCalculator3d
 {
-    public class RepetierModelViewInfo
+    public partial class RepetierModelViewInfo : ObservableObject
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public RepetierModelViewManager.Group Group { get; set; }
-        public string GroupName { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public RepetierModel Model
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+        [ObservableProperty]
+        string translatedName = string.Empty;
+        [ObservableProperty]
+        Canvas? icon;
+        [ObservableProperty]
+        RepetierModelViewManager.Group group;
+        [ObservableProperty]
+        string groupName = string.Empty;
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+        [ObservableProperty]
+        bool isVisible;
+        [ObservableProperty]
+        bool selected;
+        [ObservableProperty]
+        RepetierModel? model;
 
         public RepetierModelViewInfo()
         {
 
         }
 
-        public RepetierModelViewInfo(String name, Canvas icon, RepetierModelViewManager.Group group)
+        public RepetierModelViewInfo(string name, Canvas icon, RepetierModelViewManager.Group group)
         {
             Name = TranslatedName = name;
             Icon = icon;
             Group = group;
             TranslatedGroup = RepetierModelViewManager.TranslateGroup(group);
         }
-        public RepetierModelViewInfo(String name, Canvas icon, string group)
+        public RepetierModelViewInfo(string name, Canvas icon, string group)
         {
             Name = TranslatedName = name;
             Icon = icon;
             GroupName = group;
         }
 
-        public RepetierModelViewInfo(String name, UIElement uiElement, RepetierModelViewManager.Group group)
+        public RepetierModelViewInfo(string name, UIElement uiElement, RepetierModelViewManager.Group group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();
@@ -46,7 +53,7 @@ namespace PrintCostCalculator3d
             Group = group;
             TranslatedGroup = RepetierModelViewManager.TranslateGroup(group);
         }
-        public RepetierModelViewInfo(String name, UIElement uiElement, string group)
+        public RepetierModelViewInfo(string name, UIElement uiElement, string group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

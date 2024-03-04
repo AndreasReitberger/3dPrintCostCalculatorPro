@@ -151,7 +151,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = instance;
         }
 
-        void Servers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Servers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, Servers);
             //SettingsManager.Save();
@@ -199,17 +199,17 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
                             Servers.CollectionChanged += Servers_CollectionChanged;
 
-                            ShowOctoPrintFunctions = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
-                            EnableLogging = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableLogging, true);
-                            EnableSecureConnection = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableSecureConnection, true);
+                            ShowOctoPrintFunctions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
+                            EnableLogging = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableLogging, true);
+                            EnableSecureConnection = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_EnableSecureConnection, true);
 
-                            PrinterSlug = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_LastUsedPrinter);
-                            API = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_API);
-                            Address = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_Address);
-                            UpdateInterval = DatabaseHandler.Instance.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
+                            PrinterSlug = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_LastUsedPrinter);
+                            API = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_API);
+                            Address = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.OctoPrint_Address);
+                            UpdateInterval = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.OctoPrint_UpdateInterval, GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsOctoPrintViewModel));
@@ -257,12 +257,12 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
                 ObservableCollection<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
-                if (res != null)
+                if (res is not null)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         PrinterProfiles = res;
-                        if (PrinterProfiles != null)
+                        if (PrinterProfiles is not null)
                         {
                             OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id == PrinterSlug);
                             SelectedPrinterProfile = profile ?? PrinterProfiles?.ElementAt(0);
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServersAction(), p => DeleteSelectedServerCommand_CanExecute());
         bool DeleteSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task DeleteSelectedServersAction()
         {
@@ -460,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServerAction(), p => EditSelectedServerCommand_CanExecute());
         bool EditSelectedServerCommand_CanExecute()
         {
-            return SelectedServer != null;
+            return SelectedServer is not null;
         }
         async Task EditSelectedServerAction()
         {

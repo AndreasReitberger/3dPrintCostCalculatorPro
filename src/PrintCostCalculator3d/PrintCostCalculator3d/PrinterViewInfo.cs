@@ -1,30 +1,33 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using AndreasReitberger.Print3d.Enums;
-using AndreasReitberger.Print3d.SQLite;
 
 namespace PrintCostCalculator3d
 {
-    public class PrinterViewInfo
+    public partial class PrinterViewInfo : ObservableObject
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
-        public Printer3dType Group { get; set; }
-        public string TranslatedGroup { get; set; }
-        public bool IsVisible { get; set; }
-        public bool Selected
-        { get; set; }
-        public Printer3d Printer
-        { get; set; }
+        [ObservableProperty]
+        string name = string.Empty;
+        [ObservableProperty]
+        string translatedName = string.Empty;
+        [ObservableProperty]
+        Canvas? icon;
+        [ObservableProperty]
+        Printer3dType group;
+        [ObservableProperty]
+        string translatedGroup = string.Empty;
+        [ObservableProperty]
+        bool isVisible;
+        [ObservableProperty]
+        bool selected;
+        [ObservableProperty]
+        Printer3d? printer;
 
         public PrinterViewInfo()
         {
 
         }
 
-        public PrinterViewInfo(String name, Canvas icon, Printer3dType group)
+        public PrinterViewInfo(string name, Canvas icon, Printer3dType group)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -32,7 +35,7 @@ namespace PrintCostCalculator3d
             TranslatedGroup = PrinterViewManager.TranslateGroup(group);
         }
 
-        public PrinterViewInfo(String name, UIElement uiElement, Printer3dType group)
+        public PrinterViewInfo(string name, UIElement uiElement, Printer3dType group)
         {
             Name = TranslatedName = name;
             var canvas = new Canvas();

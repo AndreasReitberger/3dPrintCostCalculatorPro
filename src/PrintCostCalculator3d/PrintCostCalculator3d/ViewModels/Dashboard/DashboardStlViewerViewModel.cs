@@ -115,8 +115,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         bool isLoadingStl = false;
 
         [ObservableProperty]
-        Stl stlFile;
-        partial void OnStlFileChanged(Stl value)
+        Stl? stlFile;
+        partial void OnStlFileChanged(Stl? value)
         {
             if (value != SharedCalculatorInstance.StlFile)
                 SharedCalculatorInstance.StlFile = value;
@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Messages
         void SettingsChangedAction(SettingsChangedEventArgs msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
 
             }
@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         void StlReceivedAsync(Stl msg)
         {
-            if (msg != null)
+            if (msg is not null)
             {
                 StlFile = msg;
                 Read3dFile(StlFile.StlFilePath);
@@ -261,17 +261,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void StlFiles_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void StlFiles_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(StlFiles));
             try
             {
-                if (e != null)
+                if (e is not null)
                 {
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var item in e.NewItems)
+                            foreach (object? item in e?.NewItems)
                             {
                                 Stl newItem = (Stl)item;
                                 if (newItem == null)
@@ -282,7 +282,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var item in e.NewItems)
+                            foreach (object? item in e?.NewItems)
                             {
                                 Stl newItem = (Stl)item;
                                 if (newItem == null)
@@ -311,33 +311,33 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedStlChanged(object sender, StlChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedStlChanged(object? sender, StlChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 StlFile = e.NewStl;
             }
         }
-        void SharedCalculatorInstance_OnStlsChanged(object sender, StlsChangedEventArgs e)
+        void SharedCalculatorInstance_OnStlsChanged(object? sender, StlsChangedEventArgs e)
         {
-            if (e != null)
+            if (e is not null)
             {
                 switch (e.Action)
                 {
                     case NotifyCollectionChangedAction.Add:
-                        if (e.NewItems != null)
+                        if (e.NewItems is not null)
                         {
                             foreach (Stl file in e.NewItems)
                             {
                                 // Check if item has not been added already
                                 var item = StlFiles.FirstOrDefault(c => c.Id == file.Id);
-                                if (item != null) continue;
+                                if (item is not null) continue;
                                 StlFiles.Add(file);
                             }
                         }
                         break;
                     case NotifyCollectionChangedAction.Remove:
-                        if (e.OldItems != null)
+                        if (e.OldItems is not null)
                         {
                             foreach (Stl file in e.OldItems)
                             {
@@ -390,11 +390,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             IsLoading = true;
 
-                            ShowCameraInfo = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_ShowCameraInfo, true);
-                            ViewerRotateAroundMouseDownPoint = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, true);
+                            ShowCameraInfo = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_ShowCameraInfo, true);
+                            ViewerRotateAroundMouseDownPoint = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint, true);
 
-                            ExpandProfileView = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeInfo_ExpandView);
-                            _tempProfileWidth = DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeInfo_ProfileWidth);
+                            ExpandProfileView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeInfo_ExpandView);
+                            _tempProfileWidth = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.GcodeInfo_ProfileWidth);
                             ProfileWidth = ExpandProfileView ?
                                 new GridLength(_tempProfileWidth) :
                                 new GridLength(GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed);
@@ -487,10 +487,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             compositeHelper.Rendering -= CompositeHelper_Rendering;
         }
 
-        void CompositeHelper_Rendering(object sender, RenderingEventArgs e)
+        void CompositeHelper_Rendering(object? sender, RenderingEventArgs e)
         {
             /*
-            if (animationUpdater != null)
+            if (animationUpdater is not null)
             {
                 animationUpdater.Update(Stopwatch.GetTimestamp(), Stopwatch.Frequency);
             }
@@ -527,9 +527,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                           scene = result.Result;
                           Animations.Clear();
                           GroupModel.Clear();
-                          if (scene != null)
+                          if (scene is not null)
                           {
-                              if (scene.Root != null)
+                              if (scene.Root is not null)
                               {
                                   foreach (SceneNode node in scene.Root.Traverse())
                                   {
@@ -572,7 +572,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                           }
                       }
                   }
-                  else if (result.IsFaulted && result.Exception != null)
+                  else if (result.IsFaulted && result.Exception is not null)
                   {
                       LogHelper.LogErrorThreadSave(logger, $"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
                       EventManager.Instance.LogError(result.Exception);
@@ -582,7 +582,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
               }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 
-        void Loader_AssimpExceptionOccurred(object sender, Exception e)
+        void Loader_AssimpExceptionOccurred(object? sender, Exception e)
         {
             LogHelper.LogErrorThreadSave(logger, e.Message, e);
             EventManager.Instance.LogError(e);
@@ -592,7 +592,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (scene != null)
+                if (scene is not null)
                 {
                     Animations.Clear();
                     GroupModel.Clear();

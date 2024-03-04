@@ -70,7 +70,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (SelectedEvent != null)
+                if (SelectedEvent is not null)
                 {
                     Clipboard.SetText(SelectedEvent.FullMessage);
                     //LogHelper.LogInfoThreadSave(logger, Strings.EventFormCleared);

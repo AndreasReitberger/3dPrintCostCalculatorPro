@@ -148,15 +148,15 @@ namespace PrintCostCalculator3d.ViewModels
                             RemoteConfig = config;
                             AllowSync = RemoteConfig?.AllowMauiMigration ?? false;
 
-                            MinimizeInsteadOfTerminating = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
-                            MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
-                            ConfirmClose = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
-                            MultipleInstances = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
+                            MinimizeInsteadOfTerminating = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false);
+                            MinimizeToTrayInsteadOfTaskbar = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar);
+                            ConfirmClose = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_ConfirmClose);
+                            MultipleInstances = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Window_MultipleInstances);
 
-                            AlwaysShowIconInTray = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
+                            AlwaysShowIconInTray = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
 
-                            Username = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            Password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+                            Username = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            Password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsWindowViewModel));
@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels
                     });
                     if (!string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password))
                     {
-                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
+                        UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
                         if (userInfo is null) await OnLoginFailedAsync();
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels
                     password = loginData.Password;
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
-                        UserCredential userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
+                        UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
                                 onSuccess: OnLoginSuccessAsync,
                                 onFail: OnLoginFailedAsync);
                         //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
@@ -244,7 +244,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (CurrentUser is not null)
                 {
-                    await LogoutFirebase();
+                    LogoutFirebase();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoggedIn = LoggedIn = false);
                 }
             }

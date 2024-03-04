@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.ViewModels
         Theme? appThemeSelectedItem;
         partial void OnAppThemeSelectedItemChanged(Theme? value)
         {
-            if (!IsLoading && value != null)
+            if (!IsLoading && value is not null)
             {
                 AppearanceManager.ChangeAppTheme(value.Name);
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Appearance_AppTheme, value.Name);
@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels
         void LoadThemes()
         {
             AppThemeSelectedItem = ThemeManager.Current.DetectTheme();
-            if (AppThemeSelectedItem != null)
+            if (AppThemeSelectedItem is not null)
             {
                 DarkThemes = AppThemeSelectedItem.BaseColorScheme == "Dark";
             }
@@ -105,8 +105,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            EnableTransparency = DatabaseHandler.Instance.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Appearance_EnableTransparency);
-                            Opacity = (int)(DatabaseHandler.Instance.GetSettingsObject<double>(settings, ApplicationSettingsKey.Appearance_Opacity, 1.0) * 100);
+                            EnableTransparency = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Appearance_EnableTransparency);
+                            Opacity = (int)(DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Appearance_Opacity, 1.0) * 100);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsAppearanceViewModel));

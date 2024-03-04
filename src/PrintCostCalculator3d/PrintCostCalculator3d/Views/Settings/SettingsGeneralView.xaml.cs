@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Views
             await _viewModel?.OnViewVisibleAsync();
         }
 
-        void ListBoxVisibleToHide_OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        void ListBoxVisibleToHide_OnMouseDoubleClick(object? sender, MouseButtonEventArgs e)
         {
             if (!_viewModel.IsVisibleToHideApplicationEnabled)
                 return;
@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.Views
                 _viewModel.VisibleToHideApplicationCommand.Execute(null);
         }
 
-        void ListBoxHideToVisible_OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        void ListBoxHideToVisible_OnMouseDoubleClick(object? sender, MouseButtonEventArgs e)
         {
             if (!_viewModel.IsHideToVisibleApplicationEnabled)
                 return;

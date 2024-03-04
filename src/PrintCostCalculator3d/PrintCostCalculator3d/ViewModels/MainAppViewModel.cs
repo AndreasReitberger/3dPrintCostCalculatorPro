@@ -153,7 +153,7 @@ namespace PrintCostCalculator3d.ViewModels
         string search = string.Empty;
         partial void OnSearchChanged(string value)
         {
-            if (SelectedApplication != null)
+            if (SelectedApplication is not null)
                 _filterLastViewName = SelectedApplication.Name;
 
             Applications?.Refresh();
@@ -278,7 +278,7 @@ namespace PrintCostCalculator3d.ViewModels
             //MainWindow.Title = IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName;
         }
 
-        void EventSystem_RedirectToApplicationEvent(object sender, EventArgs e)
+        void EventSystem_RedirectToApplicationEvent(object? sender, EventArgs e)
         {
             if (e is not EventSystemRedirectApplicationArgs data)
                 return;
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void EventSystem_RedirectToSettingsEvent(object sender, EventArgs e)
+        void EventSystem_RedirectToSettingsEvent(object? sender, EventArgs e)
         {
             if (e is not EventSystemRedirectSettingsArgs data)
                 OpenSettings();
@@ -425,11 +425,11 @@ namespace PrintCostCalculator3d.ViewModels
                 // Search for updates...
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Update_CheckForUpdatesAtStartup, true))
                 {
-                    List<Task> tasks = new()
-                    {
+                    List<Task> tasks =
+                    [
                         CheckForUpdatesAsync(),
                         CheckForNewConfigAsync(),
-                    };
+                    ];
                     // Don't await this, it keeps the tool from rendering. Process should be done in background
                     // and awaiting here is not necessary
                     //await Task.WhenAll(tasks);
@@ -700,7 +700,7 @@ namespace PrintCostCalculator3d.ViewModels
                     else
                     {
                         license.LastLicenseCheck = DateTime.Now;
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => LicenseManager.SaveToDatabase());
+                        await DispatchManager.UpdateUIThreadSaveAsync(LicenseManager.SaveToDatabase);
                     }
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -909,8 +909,8 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             // General
-                            user = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            password = DatabaseHandler.Instance.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+                            user = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
+                            password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
@@ -1036,7 +1036,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
         }
 
-        void ChangeApplicationView(ApplicationName name, bool refresh = false)
+        void ChangeApplicationView(ApplicationName? name, bool refresh = false)
         {
 #if PERFORMANCECHECK
             string methodName = System.Reflection.MethodBase.GetCurrentMethod()?.Name ?? string.Empty;
@@ -1057,92 +1057,62 @@ namespace PrintCostCalculator3d.ViewModels
             switch (name)
             {
                 case ApplicationName.Dashboard:
-                    if (_dashboardView == null)
-                    {
-                        _dashboardView = new();
-                    }
+                    _dashboardView ??= new();
 
                     Task.Run(_dashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _dashboardView;
                     break;
                 case ApplicationName.Materials:
-                    if (_materialView == null)
-                    {
-                        _materialView = new();
-                    }
+                    _materialView ??= new();
 
                     Task.Run(_materialView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _materialView;
                     break;
                 case ApplicationName.Customers:
-                    if (_customerView == null)
-                    {
-                        _customerView = new();
-                    }
+                    _customerView ??= new();
 
                     Task.Run(_customerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _customerView;
                     break;
                 case ApplicationName.Calcualtions:
-                    if (_calculationView == null)
-                    {
-                        _calculationView = new();
-                    }
+                    _calculationView ??= new();
 
                     Task.Run(_calculationView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _calculationView;
                     break;
 
                 case ApplicationName.Printers:
-                    if (_printerView == null)
-                    {
-                        _printerView = new();
-                    }
+                    _printerView ??= new();
 
                     Task.Run(_printerView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _printerView;
                     break;
                 case ApplicationName.Worksteps:
-                    if (_workstepView == null)
-                    {
-                        _workstepView = new();
-                    }
+                    _workstepView ??= new();
 
                     Task.Run(_workstepView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _workstepView;
                     break;
                 case ApplicationName.Files:
-                    if (_filesView == null)
-                    {
-                        _filesView = new();
-                    }
+                    _filesView ??= new();
 
                     Task.Run(_filesView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _filesView;
                     break;
                 case ApplicationName.MachineHourRateCalc:
-                    if (_machineHourView == null)
-                    {
-                        _machineHourView = new();
-                    }
+                    _machineHourView ??= new();
 
                     Task.Run(_machineHourView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _machineHourView;
                     break;
                 case ApplicationName.RepetierServerProDashboard:
-                    if (_repetierDashboardView == null)
-                    {
-                        _repetierDashboardView = new();
-                    }
+                    _repetierDashboardView ??= new();
 
                     Task.Run(_repetierDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _repetierDashboardView;
                     break;
                 case ApplicationName.OctoPrintDashboard:
-                    if (_octoPrintDashboardView == null)
-                    {
-                        _octoPrintDashboardView = new();
-                    }
+                    _octoPrintDashboardView ??= new();
 
                     Task.Run(_octoPrintDashboardView.OnViewVisibleAsync);
                     MainWindow.ContentControlApplication.Content = _octoPrintDashboardView;
@@ -1199,7 +1169,7 @@ namespace PrintCostCalculator3d.ViewModels
             // Init settings view
             if (_settingsView == null)
             {
-                _settingsView = new SettingsView(SelectedApplication.Name);
+                _settingsView = new SettingsView(SelectedApplication?.Name);
                 MainWindow.ContentControlSettings.Content = _settingsView;
             }
             else // Change view

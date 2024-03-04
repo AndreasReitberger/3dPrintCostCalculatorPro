@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Controls
             SelectionChanged += DataGridMultiItemSelect_SelectionChanged;
         }
 
-        void DataGridMultiItemSelect_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        void DataGridMultiItemSelect_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             SelectedItemsList = SelectedItems;
         }
@@ -29,11 +29,11 @@ namespace PrintCostCalculator3d.Controls
             new PropertyMetadata(new ArrayList(), new PropertyChangedCallback(OnSelectionChanged)));
         public static void OnSelectionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            MultiSelectListBox clb = d as MultiSelectListBox;
-            var selectedItems = e.NewValue as IList;
-            if (selectedItems != null)
+            MultiSelectListBox? clb = d as MultiSelectListBox;
+            IList? selectedItems = e.NewValue as IList;
+            if (selectedItems is not null)
             {
-                clb.SetSelectedItems(selectedItems);
+                clb?.SetSelectedItems(selectedItems);
             }
         }
     }

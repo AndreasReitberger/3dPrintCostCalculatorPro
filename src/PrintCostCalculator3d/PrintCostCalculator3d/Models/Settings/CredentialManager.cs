@@ -68,7 +68,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 SetMasterPassword(pasword);
 
                 // Check if array is empty...
-                if (xml != null && xml.Length > 0)
+                if (xml is not null && xml.Length > 0)
                     DeserializeFromByteArray(xml);
 
                 Credentials.CollectionChanged += Credentials_CollectionChanged;
@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return memoryStream.ToArray();
         }
 
-        static void Credentials_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        static void Credentials_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CredentialsChanged = true;
         }

@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Views.Firebase
             InitializeComponent();
         }
 
-        void UserControl_Loaded(object sender, RoutedEventArgs e)
+        void UserControl_Loaded(object? sender, RoutedEventArgs e)
         {
             // Need to be in loaded event, focusmanger won't work...
             //PasswordBoxPassword.Focus();
