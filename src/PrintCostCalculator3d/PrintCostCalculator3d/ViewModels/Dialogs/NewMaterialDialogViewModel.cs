@@ -163,19 +163,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void Manufacturers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Manufacturers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(Manufacturers));
         }
 
-        void Suppliers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Suppliers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(Suppliers));
         }
 
-        void DefaultAttributes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void DefaultAttributes_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             SettingsManager.Save();
             OnPropertyChanged(nameof(DefaultAttributes));

@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        async void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             try
             {

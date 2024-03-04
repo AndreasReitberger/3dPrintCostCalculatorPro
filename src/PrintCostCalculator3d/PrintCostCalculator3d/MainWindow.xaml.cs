@@ -93,14 +93,14 @@ namespace PrintCostCalculator3d
 
         #region Events
 
-        async void MetroWindowMain_Closing(object sender, CancelEventArgs e)
+        async void MetroWindowMain_Closing(object? sender, CancelEventArgs e)
         {
             // Can happen if multiple instances are disallowed
             if (_viewModel is not null)
                 await _viewModel?.OnWindowCloseAsync(e);
         }
 
-        void MetroWindowMain_StateChanged(object sender, EventArgs e)
+        void MetroWindowMain_StateChanged(object? sender, EventArgs e)
         {
             if (WindowState != WindowState.Minimized)
                 return;
@@ -113,7 +113,7 @@ namespace PrintCostCalculator3d
         #endregion
 
         #region Bugfixes
-        void ScrollViewer_ManipulationBoundaryFeedback(object sender, ManipulationBoundaryFeedbackEventArgs e)
+        void ScrollViewer_ManipulationBoundaryFeedback(object? sender, ManipulationBoundaryFeedbackEventArgs e)
         {
             e.Handled = true;
         }
@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d
 
         #region Window helper
         // Move the window when the user hold the title...
-        void HeaderBorder_MouseDown(object sender, MouseButtonEventArgs e)
+        void HeaderBorder_MouseDown(object? sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton == MouseButton.Left)
                 DragMove();

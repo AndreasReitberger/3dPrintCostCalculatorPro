@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d.Views
             DataContext = _viewModel;
         }
 
-        void ScrollViewer_ManipulationBoundaryFeedback(object sender, System.Windows.Input.ManipulationBoundaryFeedbackEventArgs e)
+        void ScrollViewer_ManipulationBoundaryFeedback(object? sender, System.Windows.Input.ManipulationBoundaryFeedbackEventArgs e)
         {
             e.Handled = true;
         }

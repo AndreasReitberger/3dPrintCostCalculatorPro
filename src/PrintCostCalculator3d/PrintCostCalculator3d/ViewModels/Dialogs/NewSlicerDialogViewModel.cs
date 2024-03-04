@@ -142,7 +142,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void Slicers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Slicers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             //SettingsManager.Save();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, Slicers);

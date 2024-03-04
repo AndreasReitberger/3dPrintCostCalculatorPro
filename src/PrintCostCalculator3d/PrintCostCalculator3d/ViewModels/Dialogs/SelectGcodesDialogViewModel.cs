@@ -217,7 +217,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         #region SharedInstance
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, Models.Events.GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, Models.Events.GcodeChangedEventArgs e)
         {
             if (e is not null)
             {
@@ -268,7 +268,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, Models.Events.GcodesChangedEventArgs e)
         {
             if (e is not null)
             {

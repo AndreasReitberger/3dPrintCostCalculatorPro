@@ -517,18 +517,18 @@ namespace PrintCostCalculator3d.ViewModels
             static (r, m) => r.OnRefreshSettings(m));
         }
 
-        void Messages_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Messages_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(RepetierMessages));
             OnPropertyChanged(nameof(HasMessages));
         }
 
-        void Printers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Printers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreatePrinterViewInfos();
         }
 
-        void Models_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Models_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateModelViewInfos();
         }
@@ -1814,7 +1814,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        async void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             try
             {

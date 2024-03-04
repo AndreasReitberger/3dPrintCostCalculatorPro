@@ -231,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = e.IsLicenseValid;
         }
 
-        void DefaultAttributes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void DefaultAttributes_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Material_DefaultAttributes, DefaultAttributes);
             OnPropertyChanged(nameof(DefaultAttributes));

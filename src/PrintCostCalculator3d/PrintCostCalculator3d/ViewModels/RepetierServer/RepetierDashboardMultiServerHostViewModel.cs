@@ -117,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void Servers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Servers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.RepetierServerPro_Servers, Servers);
             //SettingsManager.Save();

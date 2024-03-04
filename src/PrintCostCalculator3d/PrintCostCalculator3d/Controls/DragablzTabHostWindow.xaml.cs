@@ -129,21 +129,21 @@ namespace PrintCostCalculator3d.Controls
         #endregion
 
         #region Events
-        void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        void SettingsManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
         }
         #endregion
 
         #region Window helper
         // Move the window when the user hold the title...
-        void HeaderBorder_MouseDown(object sender, MouseButtonEventArgs e)
+        void HeaderBorder_MouseDown(object? sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton == MouseButton.Left)
                 DragMove();
         }
         #endregion
 
-        void MetroWindow_Loaded(object sender, System.Windows.RoutedEventArgs e)
+        void MetroWindow_Loaded(object? sender, System.Windows.RoutedEventArgs e)
         {
             foreach (var item in TabsContainer.Items)
             {

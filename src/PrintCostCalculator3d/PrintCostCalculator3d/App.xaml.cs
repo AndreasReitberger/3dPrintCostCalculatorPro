@@ -61,8 +61,8 @@ namespace PrintCostCalculator3d
 
         #region Methods
 
-        //async void Application_Startup(object sender, StartupEventArgs e)
-        void Application_Startup(object sender, StartupEventArgs e)
+        //async void Application_Startup(object? sender, StartupEventArgs e)
+        void Application_Startup(object? sender, StartupEventArgs e)
         {
             try
             {
@@ -262,11 +262,11 @@ namespace PrintCostCalculator3d
             }
         }
 
-        void DispatcherTimer_Tick(object sender, EventArgs e)
+        void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             Save();
         }
-        void Application_Exit(object sender, ExitEventArgs e)
+        void Application_Exit(object? sender, ExitEventArgs e)
         {
             // Save settings, when the application is normally closed
             if (_singleInstanceClose)

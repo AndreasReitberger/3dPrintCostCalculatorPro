@@ -92,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
-        void Worksteps_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Worksteps_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateViewInfos();
             SettingsManager.Save();

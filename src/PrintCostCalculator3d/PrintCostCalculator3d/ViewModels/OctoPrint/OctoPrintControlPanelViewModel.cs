@@ -311,7 +311,7 @@ namespace PrintCostCalculator3d.ViewModels
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
-        void Models_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Models_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateModelViewInfos();
         }
@@ -1379,7 +1379,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsLicenseValid = e.IsLicenseValid;
         }
 
-        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        async void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             try
             {

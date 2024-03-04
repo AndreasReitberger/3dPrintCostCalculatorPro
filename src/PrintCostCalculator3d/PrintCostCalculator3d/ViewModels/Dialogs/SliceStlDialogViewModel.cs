@@ -144,7 +144,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        void Commands_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Commands_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerCommandViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, Commands);
@@ -157,11 +157,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void StlFiles_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void StlFiles_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(StlFiles));
         }
-        void FilesForImport_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void FilesForImport_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged(nameof(FilesForImport));
         }

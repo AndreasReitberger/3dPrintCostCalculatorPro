@@ -148,7 +148,7 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Events
-        void Licenses_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Licenses_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             LicensesChanged = true;
             if (sender is not ObservableCollection<LicenseInfo> col || col.Count == 0)

@@ -487,7 +487,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             compositeHelper.Rendering -= CompositeHelper_Rendering;
         }
 
-        void CompositeHelper_Rendering(object sender, RenderingEventArgs e)
+        void CompositeHelper_Rendering(object? sender, RenderingEventArgs e)
         {
             /*
             if (animationUpdater is not null)
@@ -582,7 +582,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
               }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 
-        void Loader_AssimpExceptionOccurred(object sender, Exception e)
+        void Loader_AssimpExceptionOccurred(object? sender, Exception e)
         {
             LogHelper.LogErrorThreadSave(logger, e.Message, e);
             EventManager.Instance.LogError(e);

@@ -278,7 +278,7 @@ namespace PrintCostCalculator3d.ViewModels
             //MainWindow.Title = IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName;
         }
 
-        void EventSystem_RedirectToApplicationEvent(object sender, EventArgs e)
+        void EventSystem_RedirectToApplicationEvent(object? sender, EventArgs e)
         {
             if (e is not EventSystemRedirectApplicationArgs data)
                 return;
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void EventSystem_RedirectToSettingsEvent(object sender, EventArgs e)
+        void EventSystem_RedirectToSettingsEvent(object? sender, EventArgs e)
         {
             if (e is not EventSystemRedirectSettingsArgs data)
                 OpenSettings();
@@ -700,7 +700,7 @@ namespace PrintCostCalculator3d.ViewModels
                     else
                     {
                         license.LastLicenseCheck = DateTime.Now;
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => LicenseManager.SaveToDatabase());
+                        await DispatchManager.UpdateUIThreadSaveAsync(LicenseManager.SaveToDatabase);
                     }
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {

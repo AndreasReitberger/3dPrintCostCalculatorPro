@@ -17,7 +17,7 @@ namespace PrintCostCalculator3d.Views
             DataContext = _viewModel;
         }
 
-        void UserControl_Loaded(object sender, RoutedEventArgs e)
+        void UserControl_Loaded(object? sender, RoutedEventArgs e)
         {
             if (_viewModel.CloseAction is not null)
                 return;
@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.Views
             _viewModel.SaveAndCheckSettings();
         }
 
-        void TextBoxLocation_Drop(object sender, DragEventArgs e)
+        void TextBoxLocation_Drop(object? sender, DragEventArgs e)
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
@@ -44,7 +44,7 @@ namespace PrintCostCalculator3d.Views
                 _viewModel.SetLocationPathFromDragDrop(files[0]);
         }
 
-        void TextBoxLocation_PreviewDragOver(object sender, DragEventArgs e)
+        void TextBoxLocation_PreviewDragOver(object? sender, DragEventArgs e)
         {
             e.Effects = DragDropEffects.Copy;
             e.Handled = true;

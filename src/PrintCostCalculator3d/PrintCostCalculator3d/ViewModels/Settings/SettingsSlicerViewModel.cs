@@ -131,14 +131,14 @@ namespace PrintCostCalculator3d.ViewModels
             //Task.Run(async () => await OnViewVisibleAsync());
         }
 
-        void SlicerCommands_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void SlicerCommands_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerCommandViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Commands, SlicerCommands);
             //SettingsManager.Save();
         }
 
-        void Slicers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Slicers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateSlicerViewInfos();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_Slicers, Slicers);

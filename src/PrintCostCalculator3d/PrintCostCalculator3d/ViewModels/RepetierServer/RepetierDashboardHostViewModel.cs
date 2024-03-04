@@ -415,27 +415,27 @@ namespace PrintCostCalculator3d.ViewModels
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        void Server_Error(object sender, EventArgs e)
+        void Server_Error(object? sender, EventArgs e)
         {
-            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, "RepetierServerPanel", e.ToString());
+            LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, "RepetierServerPanel", e?.ToString());
         }
 
-        void Server_MessagesChanged(object sender, RepetierMessagesChangedEventArgs e)
+        void Server_MessagesChanged(object? sender, RepetierMessagesChangedEventArgs e)
         {
             // Update messages
             WeakReferenceMessenger.Default.Send(new Tuple<RepetierClient, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
 
-        void Server_JobsChanged(object sender, RepetierJobsChangedEventArgs e)
+        void Server_JobsChanged(object? sender, RepetierJobsChangedEventArgs e)
         {
             // Update jobstates
             WeakReferenceMessenger.Default.Send(new Tuple<RepetierClient, string>(Instance, e.Printer), Messages.OnRefreshMessages.ToString());
         }
-        void Server_JobFinished(object sender, RepetierJobFinishedEventArgs e)
+        void Server_JobFinished(object? sender, RepetierJobFinishedEventArgs e)
         {
 
         }
-        void Server_SessionChanged(object sender, RepetierEventSessionChangedEventArgs e)
+        void Server_SessionChanged(object? sender, RepetierEventSessionChangedEventArgs e)
         {
             if (e is not null)
                 SessionId = e.Sesson;
@@ -445,8 +445,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                IsListeningToWebsocket = Instance.IsListeningToWebsocket;
-                PingCounter = Instance.PingCounter;
+                IsListeningToWebsocket = Instance?.IsListeningToWebsocket ?? false;
+                PingCounter = Instance?.PingCounter ?? 0;
                 if (e.Message == null)
                     return;
                 string message = e.Message;
@@ -467,7 +467,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        async void DispatcherTimer_Tick(object sender, EventArgs e)
+        async void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             try
             {
@@ -477,11 +477,11 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 await Task.Run(async () =>
                 {
-                    await Instance.CheckOnlineAsync();
+                    await Instance?.CheckOnlineAsync();
                     if (Instance.IsOnline)
                     {
                         FetchPrinterDataViaTimer = true;
-                        List<Task> tasks = new();
+                        List<Task> tasks = [];
                         foreach (DragablzTabItem tab in TabItems)
                         {
                             tasks.Add(OnRefreshPrinterState(new Tuple<RepetierClient, string>(Instance, tab.Header)));
@@ -1030,13 +1030,13 @@ namespace PrintCostCalculator3d.ViewModels
 
         async Task<int> AddTabByNameAsync(string name)
         {
-            DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == name);
-            if (item == null)
+            DragablzTabItem? item = TabItems.FirstOrDefault(i => i.Header == name);
+            if (item is null)
             {
                 TabItems.Add(new DragablzTabItem(name, new RepetierServerProControlPanelView(name, Instance), _tabId));
                 if (TabItems[TabItems.Count - 1].View is RepetierServerProControlPanelView initView)
                 {
-                    await Task.Run(async () => await initView.OnViewVisibleAsync());
+                    await Task.Run(initView.OnViewVisibleAsync);
                 }
                 return TabItems.Count - 1;
             }
@@ -1117,7 +1117,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public async Task AddTab(string host = null)
+        public async Task AddTab(string? host = null)
         {
             try
             {
@@ -1131,7 +1131,7 @@ namespace PrintCostCalculator3d.ViewModels
                     //SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
                     await Application.Current.Dispatcher.InvokeAsync(async () =>
                     {
-                        SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
+                        SelectedTabIndex = await AddTabByNameAsync(instance?.SelectedPrinter?.Slug);
                     });
                     /*
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedPrinter.Name);

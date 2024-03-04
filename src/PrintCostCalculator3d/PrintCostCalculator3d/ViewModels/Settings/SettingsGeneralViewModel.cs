@@ -181,7 +181,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = instance;
             Cultures = new ObservableCollection<CultureInfo>(CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture).ToList());
         }
-        void General_ApplicationList_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void General_ApplicationList_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             ApplicationsVisible.Refresh();
             ApplicationsHidden.Refresh();

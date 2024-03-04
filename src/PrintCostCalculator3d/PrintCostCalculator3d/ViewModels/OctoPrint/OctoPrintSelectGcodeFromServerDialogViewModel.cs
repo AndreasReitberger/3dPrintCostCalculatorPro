@@ -118,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void Models_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Models_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateModelViewInfos();
         }

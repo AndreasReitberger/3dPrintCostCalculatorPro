@@ -121,7 +121,7 @@ namespace PrintCostCalculator3d.Models.Settings
             return memoryStream.ToArray();
         }
 
-        static void Credentials_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        static void Credentials_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CredentialsChanged = true;
         }

@@ -130,7 +130,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OctoPrintServers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void OctoPrintServers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.OctoPrint_Servers, Servers);
             //SettingsManager.Save();

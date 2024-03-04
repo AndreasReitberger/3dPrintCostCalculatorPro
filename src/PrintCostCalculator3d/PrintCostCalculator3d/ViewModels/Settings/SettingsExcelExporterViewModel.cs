@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = instance;
         }
 
-        void Templates_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        void Templates_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CreateTemplateViewSource();
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.ExporterExcel_Templates, Templates);

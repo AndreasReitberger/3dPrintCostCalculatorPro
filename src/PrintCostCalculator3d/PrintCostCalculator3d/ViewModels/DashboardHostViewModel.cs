@@ -825,7 +825,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void TabItems_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void TabItems_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             if (IsLoading) return;
             try
@@ -859,7 +859,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void Tabs_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void Tabs_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Dashboard_Tabs, Tabs);
         }
@@ -876,7 +876,7 @@ namespace PrintCostCalculator3d.ViewModels
             DatabaseHandler.Instance.CalculationsChanged += Instance_CalculationsChanged;
         }
 
-        private void Instance_CalculationsChanged(object sender, AndreasReitberger.Models.Database.Events.CalculationChangedDatabaseEventArgs e)
+        private void Instance_CalculationsChanged(object? sender, AndreasReitberger.Models.Database.Events.CalculationChangedDatabaseEventArgs e)
         {
             if (!IsLoading)
             {
@@ -1055,14 +1055,14 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region SharedInstance
 
-        void SharedCalculatorInstance_OnSelectedCalculationChanged(object sender, Models.Events.CalculationChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedCalculationChanged(object? sender, Models.Events.CalculationChangedEventArgs e)
         {
             if (e is not null)
             {
                 DispatchManager.UpdateUIThreadSave(() => Calculation = e.NewCalculation);
             }
         }
-        void SharedCalculatorInstance_OnCalculationsChanged(object sender, Models.Events.CalculationsChangedEventArgs e)
+        void SharedCalculatorInstance_OnCalculationsChanged(object? sender, Models.Events.CalculationsChangedEventArgs e)
         {
             if (e is not null)
             {
@@ -1108,14 +1108,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void SharedCalculatorInstance_OnSelectedGcodeChanged(object sender, Models.Events.GcodeChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedGcodeChanged(object? sender, Models.Events.GcodeChangedEventArgs e)
         {
             if (e is not null)
             {
                 DispatchManager.UpdateUIThreadSave(() => Gcode = e.NewGcode);
             }
         }
-        void SharedCalculatorInstance_OnGcodesChanged(object sender, Models.Events.GcodesChangedEventArgs e)
+        void SharedCalculatorInstance_OnGcodesChanged(object? sender, Models.Events.GcodesChangedEventArgs e)
         {
             if (e is not null)
             {
@@ -1157,14 +1157,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void SharedCalculatorInstance_OnSelectedStlChanged(object sender, StlChangedEventArgs e)
+        void SharedCalculatorInstance_OnSelectedStlChanged(object? sender, StlChangedEventArgs e)
         {
             if (e is not null)
             {
                 DispatchManager.UpdateUIThreadSave(() => StlFile = e.NewStl);
             }
         }
-        void SharedCalculatorInstance_OnStlsChanged(object sender, StlsChangedEventArgs e)
+        void SharedCalculatorInstance_OnStlsChanged(object? sender, StlsChangedEventArgs e)
         {
             if (e is not null)
             {

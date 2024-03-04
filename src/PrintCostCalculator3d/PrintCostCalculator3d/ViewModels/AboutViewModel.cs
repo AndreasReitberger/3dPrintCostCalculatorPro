@@ -189,7 +189,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (e == null) return;
             DispatchManager.UpdateUIThreadSave(() => IsLicenseValid = e.IsLicenseValid);
         }
-        void Updater_UpdateAvailable(object sender, UpdateAvailableArgs e)
+        void Updater_UpdateAvailable(object? sender, UpdateAvailableArgs e)
         {
             DispatchManager.UpdateUIThreadSave(() =>
             {
@@ -199,7 +199,7 @@ namespace PrintCostCalculator3d.ViewModels
             });
         }
 
-        void Updater_NoUpdateAvailable(object sender, EventArgs e)
+        void Updater_NoUpdateAvailable(object? sender, EventArgs e)
         {
             DispatchManager.UpdateUIThreadSave(() =>
             {
@@ -209,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels
             });
         }
 
-        void Updater_ClientIncompatibleWithNewVersion(object sender, EventArgs e)
+        void Updater_ClientIncompatibleWithNewVersion(object? sender, EventArgs e)
         {
             DispatchManager.UpdateUIThreadSave(() =>
             {
@@ -219,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels
             });
         }
 
-        void Updater_Error(object sender, EventArgs e)
+        void Updater_Error(object? sender, EventArgs e)
         {
             DispatchManager.UpdateUIThreadSave(() =>
             {

@@ -72,7 +72,7 @@ namespace PrintCostCalculator3d.ViewModels
             CheckLicensesLoaded();
         }
 
-        void DispatcherTimer_Tick(object sender, EventArgs e)
+        void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
             if (TimeRemaining == TimeSpan.Zero)
             {
