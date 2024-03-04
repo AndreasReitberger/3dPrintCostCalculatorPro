@@ -271,7 +271,8 @@ namespace PrintCostCalculator3d.Utilities
                 EventManager.Instance.LogError(exc);
             }
         }
-
+        
+        [Obsolete("Will be removed")]
         public void LoadLastSessionCalculations(string filePath)
         {
             try
