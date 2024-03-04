@@ -33,19 +33,15 @@ namespace PrintCostCalculator3d.Models.Documentation
         // Get localized documentation url (if available), else return the english page
         public static string CreateUrl(DocumentationIdentifier documentationIdentifier)
         {
-            var info = List.FirstOrDefault(x => x.Identifier == documentationIdentifier);
-
-            var url = DocumentationBaseUrl;
-
+            DocumentationInfo? info = List.FirstOrDefault(x => x.Identifier == documentationIdentifier);
+            string url = DocumentationBaseUrl;
             if (info is not null)
                 url += info.Path;
-
             return url;
         }
 
         public static void OpenDocumentation(DocumentationIdentifier documentationIdentifier)
         {
-#if NET6_0_OR_GREATER
             // Source: https://stackoverflow.com/a/54763978/10083577
             new Process
             {
@@ -54,9 +50,6 @@ namespace PrintCostCalculator3d.Models.Documentation
                     UseShellExecute = true
                 }
             }.Start();
-#else
-            Process.Start(CreateUrl(documentationIdentifier));
-#endif
         }
 
         #region ICommands & Actions

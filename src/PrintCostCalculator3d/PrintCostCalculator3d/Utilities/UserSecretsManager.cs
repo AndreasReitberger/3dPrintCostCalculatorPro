@@ -1,5 +1,4 @@
-﻿#if NET6_0_OR_GREATER
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using System.IO;
 using System.Reflection;
 
@@ -9,8 +8,8 @@ namespace PrintCostCalculator3d.Utilities
     // Changed: Yes
     public class UserSecretsManager
     {
-        private static UserSecretsManager _instance;
-        private JObject _secrets;
+        private static UserSecretsManager? _instance;
+        private JObject? _secrets;
 
         // Default namespace of the project
         private const string Namespace = "PrintCostCalculator3d";
@@ -23,7 +22,7 @@ namespace PrintCostCalculator3d.Utilities
             try
             {
                 Assembly assembly = IntrospectionExtensions.GetTypeInfo(typeof(UserSecretsManager)).Assembly;
-                Stream stream = assembly.GetManifestResourceStream($"{Namespace}.{UserSecretsFileName}");
+                Stream? stream = assembly.GetManifestResourceStream($"{Namespace}.{UserSecretsFileName}");
                 using StreamReader reader = new(stream);
                 string json = reader.ReadToEnd();
                 _secrets = JObject.Parse(json);
@@ -66,4 +65,3 @@ namespace PrintCostCalculator3d.Utilities
         }
     }
 }
-#endif

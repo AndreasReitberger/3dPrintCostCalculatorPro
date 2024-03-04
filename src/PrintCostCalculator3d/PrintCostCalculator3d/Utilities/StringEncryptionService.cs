@@ -36,16 +36,11 @@ namespace PrintCostCalculator3d.Utilities
             var iterations = 1000;
             var desiredKeyLength = 16; // 16 bytes equal 128 bits.
             var hashMethod = HashAlgorithmName.SHA384;
-#if NETFRAMEWORK
-            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(encoding.GetBytes(password), salt, iterations, hashMethod);
-            return rfc2898DeriveBytes.GetBytes(desiredKeyLength); // 128 Bits / 8 Bits = 16 Bytes
-#else
             return Rfc2898DeriveBytes.Pbkdf2(encoding.GetBytes(password),
                                              salt,
                                              iterations,
                                              hashMethod,
                                              desiredKeyLength);
-#endif
         }
 
         public async Task<byte[]> EncryptAsync(string clearText, string passphrase)
@@ -59,14 +54,8 @@ namespace PrintCostCalculator3d.Utilities
             using MemoryStream output = new();
             using CryptoStream cryptoStream = new(output, aes.CreateEncryptor(), CryptoStreamMode.Write);
 
-#if NETFRAMEWORK
-            byte[] buffer = encoding.GetBytes(clearText);
-            await cryptoStream.WriteAsync(buffer, 0, buffer.Length);
-            cryptoStream.FlushFinalBlock();
-#else
             await cryptoStream.WriteAsync(encoding.GetBytes(clearText));
             await cryptoStream.FlushFinalBlockAsync();
-#endif
             return output.ToArray();
         }
 
@@ -81,14 +70,8 @@ namespace PrintCostCalculator3d.Utilities
             using MemoryStream output = new();
             using CryptoStream cryptoStream = new(output, aes.CreateEncryptor(), CryptoStreamMode.Write);
 
-#if NETFRAMEWORK
-            byte[] buffer = encoding.GetBytes(clearText);
-            cryptoStream.Write(buffer, 0, buffer.Length);
-            cryptoStream.FlushFinalBlock();
-#else
             cryptoStream.Write(encoding.GetBytes(clearText));
             cryptoStream.FlushFinalBlock();
-#endif
             return output.ToArray();
         }
 

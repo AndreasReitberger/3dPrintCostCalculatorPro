@@ -129,7 +129,6 @@ namespace PrintCostCalculator3d.Models.Files
             {
                 if (File.Exists(path) || fileInfo.Extension == string.Empty)
                 {
-#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {
@@ -138,9 +137,6 @@ namespace PrintCostCalculator3d.Models.Files
                             UseShellExecute = true
                         }
                     }.Start();
-#else
-                    _ = Process.Start(path);
-#endif
                     return true;
                 }
             }
@@ -149,7 +145,6 @@ namespace PrintCostCalculator3d.Models.Files
                 string? folder = fileInfo?.Extension == string.Empty ? fileInfo.FullName : Path.GetDirectoryName(path);
                 if (Directory.Exists(folder))
                 {
-#if NET6_0_OR_GREATER
                     // Source: https://stackoverflow.com/a/54763978/10083577
                     new Process
                     {
@@ -158,9 +153,6 @@ namespace PrintCostCalculator3d.Models.Files
                             UseShellExecute = true
                         }
                     }.Start();
-#else
-                    _ = Process.Start(folder);
-#endif
                     return true;
                 }
             }

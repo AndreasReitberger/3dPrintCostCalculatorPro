@@ -755,7 +755,7 @@ namespace PrintCostCalculator3d.ViewModels
                     info.LastLicenseCheck = DateTime.Now;
                     return info;
                 }
-#if NET6_0_OR_GREATER && DEBUG
+#if DEBUG
                 else
                 {
                     info = new()

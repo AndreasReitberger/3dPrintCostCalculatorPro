@@ -1,13 +1,8 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-#if NETFRAMEWORK
-using HelixToolkit.Wpf.SharpDX;
-#else
 using HelixToolkit.SharpDX.Core;
-#endif
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace PrintCostCalculator3d

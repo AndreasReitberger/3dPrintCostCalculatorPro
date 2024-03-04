@@ -35,19 +35,14 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
             // Change the AppTheme if it is not empty and different from the currently loaded
-            string appThemeName = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_AppTheme, string.Empty);
-            if (!string.IsNullOrEmpty(appThemeName) && appThemeName != ThemeManager.Current.DetectTheme().Name)
+            string? appThemeName = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_AppTheme, string.Empty);
+            if (!string.IsNullOrEmpty(appThemeName) && appThemeName != ThemeManager.Current?.DetectTheme()?.Name)
             {
                 ChangeAppTheme(appThemeName);
             }
-
             MetroDialog.CustomResourceDictionary = new ResourceDictionary
             {
-#if NET6_0_OR_GREATER
                 Source = new Uri("PrintCostCalculator3d;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
-#else
-                Source = new Uri("3dPrintCostCalculator2;component/Resources/Styles/MetroDialogStyles.xaml", UriKind.RelativeOrAbsolute)
-#endif
             };
         }
 
@@ -57,7 +52,7 @@ namespace PrintCostCalculator3d.Models.Settings
         /// <param name="name">Name of the AppTheme</param>
         public static void ChangeAppTheme(string name)
         {
-            Theme theme = ThemeManager.Current.Themes.FirstOrDefault(mahappTheme => mahappTheme.Name == name);
+            Theme? theme = ThemeManager.Current.Themes.FirstOrDefault(mahappTheme => mahappTheme.Name == name);
             // If user has renamed / removed a custom theme --> fallback default
             if (theme is not null)
             {
