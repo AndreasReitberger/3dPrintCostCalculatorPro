@@ -74,7 +74,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        double volume = 0; 
+        double volume = 0;
 
         [ObservableProperty]
         double machineHourRate = 0;

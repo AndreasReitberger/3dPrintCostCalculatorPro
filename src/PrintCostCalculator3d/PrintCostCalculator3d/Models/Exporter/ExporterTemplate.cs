@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Properties
         public Guid Id { get; set; }
         public bool IsDefault { get; set; }
-        public string Name { get; set; } = string.Empty;    
+        public string Name { get; set; } = string.Empty;
         public ExporterTarget ExporterTarget { get; set; }
         public string TemplatePath { get; set; } = string.Empty;
         public ObservableCollection<ExporterSettings> Settings { get; set; }
@@ -103,7 +103,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         public static List<ExporterAttribute> Attributes =
         [
             // List
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CalculationList},
+            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CalculationList },
             /* Add with later feature
             new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CompanyName},
             new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerAddressCity},
@@ -117,19 +117,19 @@ namespace PrintCostCalculator3d.Models.Exporter
             new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.UstId},
             */
             // Single
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationFailrate},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationMargin},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationMaterial},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceEnergy},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceHandling},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPricePrinter},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceMaterial},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceTax},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceTotal},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceWorksteps},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPrinter},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPrintTime},
-            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationQuantity},
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationFailrate },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationMargin },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationMaterial },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceEnergy },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceHandling },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPricePrinter },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceMaterial },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceTax },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceTotal },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPriceWorksteps },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPrinter },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationPrintTime },
+            new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationQuantity },
 
         ];
         #endregion

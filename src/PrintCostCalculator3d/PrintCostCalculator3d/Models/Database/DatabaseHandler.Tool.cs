@@ -218,7 +218,7 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         public Task<int> SetSettingsAsync(ApplicationSettingsKey key, object value) => SetSettingsAsync(GetSettingsKeyValuePair(key, value));
-        
+
         public void SetSettings(ApplicationSettingsKey key, object? value, bool inNewTask = false)
         {
             if (value is null) return;
@@ -235,7 +235,7 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         public static T GetSettingsObject<T>(string jsonString) => JsonConvertHelper.ToObject<T>(jsonString);
-        
+
         public static T? GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T? defaultValue = default)
         {
             try
@@ -276,12 +276,12 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public static T GetSettingsObject<T>(object obj) =>  (T)(obj ?? new());
-        
+        public static T GetSettingsObject<T>(object obj) => (T)(obj ?? new());
+
         public Task<int> DeleteSettingAsync(DatabaseSettingsKeyValuePair setting) => DatabaseAsync.DeleteAsync(setting);
-        
+
         public int? DeleteSetting(DatabaseSettingsKeyValuePair setting) => Database?.Delete(setting);
-        
+
         static T? ParseDatabaseValue<T>(object? value, T? defaultValue = default)
         {
             if (value == null)

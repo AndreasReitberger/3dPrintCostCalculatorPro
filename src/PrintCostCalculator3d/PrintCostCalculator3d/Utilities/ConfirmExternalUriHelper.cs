@@ -75,9 +75,9 @@ namespace PrintCostCalculator3d.Utilities
             return false;
         }
 
-        public static Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true) => OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm);     
+        public static Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, bool confirm = true) => OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm);
 
         public static Task<bool> OpenExternalUriAsync(Uri uri, object context, IDialogCoordinator dialogCoordinator, string title, string content, bool confirm = true) => OpenExternalUriAsync(uri?.OriginalString, context, dialogCoordinator, confirm, title: title, content: content);
-        
+
     }
 }

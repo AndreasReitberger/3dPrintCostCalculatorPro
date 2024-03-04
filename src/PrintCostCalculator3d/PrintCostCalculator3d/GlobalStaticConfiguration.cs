@@ -307,9 +307,10 @@ namespace PrintCostCalculator3d
                 ExporterTarget = ExporterTarget.List,
                 Settings =
                 [
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 23},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 23 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationList && attr.Target == ExporterTarget.List),
                         WorkSheetName = "OfferTemplate"
                     }
@@ -324,47 +325,55 @@ namespace PrintCostCalculator3d
                 ExporterTarget = ExporterTarget.Single,
                 Settings =
                 [
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 3},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 3 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPriceMaterial && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 4},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 4 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPriceEnergy && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 5},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 5 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPricePrinter && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 6},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 6 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPriceWorksteps && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 7},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 7 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPriceTax && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 8},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 8 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationPriceHandling && attr.Target == ExporterTarget.Single),
                         WorkSheetName = "Data"
                     },
-                    new ExporterSettings() {
+                    new ExporterSettings()
+                    {
                         Id = Guid.NewGuid(),
-                        Coordinates = new ExcelCoordinates() {Column = "B", Row = 9},
+                        Coordinates = new ExcelCoordinates() { Column = "B", Row = 9 },
                         Attribute = ExporterAttribute.Attributes.FirstOrDefault(attr => attr.Property == ExporterProperty.CalculationMargin && attr.Target == ExporterTarget.Single),
-                        WorkSheetName = "Data"}
+                        WorkSheetName = "Data"
+                    }
                 ]
             }
         ];

@@ -2764,7 +2764,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         if (PowderInBuildArea > 0)
                         {
                             // Needed if the calculation is reloaded later
-                            additionalInfo =[];
+                            additionalInfo = [];
 
                             parameters =
                             [
