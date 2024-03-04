@@ -609,7 +609,7 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         public void Dispose() => Close();
-        
+
         #endregion
 
         #endregion

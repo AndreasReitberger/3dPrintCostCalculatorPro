@@ -9,8 +9,8 @@ namespace PrintCostCalculator3d
         public static List<SettingsViewInfo> List =>
         [
             // General
-            new SettingsViewInfo(SettingsViewName.General, new PackIconMaterial{ Kind = PackIconMaterialKind.Layers }, Group.General),
-            new SettingsViewInfo(SettingsViewName.Company, new PackIconMaterial{ Kind = PackIconMaterialKind.OfficeBuildingOutline }, Group.General),
+            new SettingsViewInfo(SettingsViewName.General, new PackIconMaterial { Kind = PackIconMaterialKind.Layers }, Group.General),
+            new SettingsViewInfo(SettingsViewName.Company, new PackIconMaterial { Kind = PackIconMaterialKind.OfficeBuildingOutline }, Group.General),
             new SettingsViewInfo(SettingsViewName.Window, new PackIconPicolIcons { Kind = PackIconPicolIconsKind.BrowserWindow }, Group.General),
             new SettingsViewInfo(SettingsViewName.Appearance, new PackIconMaterial { Kind = PackIconMaterialKind.Palette }, Group.General),
             new SettingsViewInfo(SettingsViewName.Language, new PackIconMaterial { Kind = PackIconMaterialKind.Translate }, Group.General),
@@ -23,32 +23,32 @@ namespace PrintCostCalculator3d
 
             // Applications
             new SettingsViewInfo(SettingsViewName.Repetier, new PackIconMaterial { Kind = PackIconMaterialKind.RemoteDesktop }, Group.Applications),
-            new SettingsViewInfo(SettingsViewName.OctoPrint, new PackIconSimpleIcons{ Kind = PackIconSimpleIconsKind.OctopusDeploy }, Group.Applications),
-            new SettingsViewInfo(SettingsViewName.Slicer,new PackIconModern{ Kind = PackIconModernKind.Slice }, Group.Applications),
-            new SettingsViewInfo(SettingsViewName.Gcode,new PackIconModern{ Kind = PackIconModernKind.PageCode }, Group.Applications),
+            new SettingsViewInfo(SettingsViewName.OctoPrint, new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.OctopusDeploy }, Group.Applications),
+            new SettingsViewInfo(SettingsViewName.Slicer, new PackIconModern { Kind = PackIconModernKind.Slice }, Group.Applications),
+            new SettingsViewInfo(SettingsViewName.Gcode, new PackIconModern { Kind = PackIconModernKind.PageCode }, Group.Applications),
 
             // Database
-            new SettingsViewInfo(SettingsViewName.Database,new PackIconMaterial{ Kind = PackIconMaterialKind.DatabaseSettingsOutline }, Group.Database),
+            new SettingsViewInfo(SettingsViewName.Database, new PackIconMaterial { Kind = PackIconMaterialKind.DatabaseSettingsOutline }, Group.Database),
 
             // Firebase
-            new SettingsViewInfo(SettingsViewName.FirebaseData,new PackIconMaterial{ Kind = PackIconMaterialKind.Firebase }, Group.Firebase),
-            
+            new SettingsViewInfo(SettingsViewName.FirebaseData, new PackIconMaterial { Kind = PackIconMaterialKind.Firebase }, Group.Firebase),
+
             // Customer
-            new SettingsViewInfo(SettingsViewName.Customer,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Customer),
-            
+            new SettingsViewInfo(SettingsViewName.Customer, new PackIconMaterial { Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Customer),
+
             // Exporter
-            new SettingsViewInfo(SettingsViewName.PdfExporter, new PackIconFileIcons{ Kind = PackIconFileIconsKind.AdobeAcrobat }, Group.Exporter),
-            new SettingsViewInfo(SettingsViewName.ExcelExporter,new PackIconFileIcons { Kind = PackIconFileIconsKind.Excel }, Group.Exporter),
+            new SettingsViewInfo(SettingsViewName.PdfExporter, new PackIconFileIcons { Kind = PackIconFileIconsKind.AdobeAcrobat }, Group.Exporter),
+            new SettingsViewInfo(SettingsViewName.ExcelExporter, new PackIconFileIcons { Kind = PackIconFileIconsKind.Excel }, Group.Exporter),
 
             // License
-            new SettingsViewInfo(SettingsViewName.License,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountKey }, Group.License),
-            new SettingsViewInfo(SettingsViewName.EULA,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountCheckOutline }, Group.License),
+            new SettingsViewInfo(SettingsViewName.License, new PackIconMaterial { Kind = PackIconMaterialKind.AccountKey }, Group.License),
+            new SettingsViewInfo(SettingsViewName.EULA, new PackIconMaterial { Kind = PackIconMaterialKind.AccountCheckOutline }, Group.License),
 
             // Debug
-            new SettingsViewInfo(SettingsViewName.EventLogger,new PackIconMaterial{ Kind = PackIconMaterialKind.BugCheckOutline }, Group.Debug),
+            new SettingsViewInfo(SettingsViewName.EventLogger, new PackIconMaterial { Kind = PackIconMaterialKind.BugCheckOutline }, Group.Debug),
 
             // Privacy
-            new SettingsViewInfo(SettingsViewName.PrivacyPolicy,new PackIconMaterial{ Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Privacy),
+            new SettingsViewInfo(SettingsViewName.PrivacyPolicy, new PackIconMaterial { Kind = PackIconMaterialKind.AccountHeartOutline }, Group.Privacy),
         ];
 
         public static string TranslateName(SettingsViewName name)

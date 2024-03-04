@@ -484,9 +484,9 @@ namespace PrintCostCalculator3d.Models.Database
         }
 
         public Task BackupDatabaseAsync(string targetFolder, string databaseName) => DatabaseAsync.BackupAsync(targetFolder, databaseName);
-        
-        public void BackupDatabase(string targetFolder, string databaseName) =>  Database?.Backup(targetFolder, databaseName);
-        
+
+        public void BackupDatabase(string targetFolder, string databaseName) => Database?.Backup(targetFolder, databaseName);
+
         public void Dispose()
         {
             Database?.Close();
