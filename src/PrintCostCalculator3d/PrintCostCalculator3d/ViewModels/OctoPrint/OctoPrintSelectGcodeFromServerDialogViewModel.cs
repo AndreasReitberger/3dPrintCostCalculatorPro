@@ -270,38 +270,40 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true);
-                if (SelectedServer == null) return;
-                if (SelectedServer.IsReady)
+                if (SelectedServer is not null)
                 {
-                    await SelectedServer.CheckOnlineAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
-                    if (SelectedServer.IsOnline)
+                    if (SelectedServer.IsReady)
                     {
-                        ObservableCollection<OctoPrintPrinter> printers = await SelectedServer.GetAllPrinterProfilesAsync();
-                        await DispatchManager.UpdateUIThreadSaveAsync(async () =>
+                        await SelectedServer.CheckOnlineAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
+                        if (SelectedServer.IsOnline)
                         {
-                            Printers = printers;
-                            if (Printers.Count > 0)
+                            ObservableCollection<OctoPrintPrinter> printers = await SelectedServer.GetAllPrinterProfilesAsync();
+                            await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                             {
-                                SelectedPrinter = Printers[0];
-                                await RefreshModelListAction();
-                            }
-                        });
+                                Printers = printers;
+                                if (Printers.Count > 0)
+                                {
+                                    SelectedPrinter = Printers[0];
+                                    await RefreshModelListAction();
+                                }
+                            });
+                        }
+                        else
+                        {
+                            _ = await _dialogCoordinator.ShowMessageAsync(this,
+                                Strings.DialogOctoPrintServerOfflineHeadline,
+                                Strings.DialogOctoPrintServerOfflineContent
+                                );
+                        }
                     }
                     else
                     {
                         _ = await _dialogCoordinator.ShowMessageAsync(this,
-                            Strings.DialogOctoPrintServerOfflineHeadline,
-                            Strings.DialogOctoPrintServerOfflineContent
+                            Strings.DialogOctoPrintServerNotConfiguredHeadline,
+                            Strings.DialogOctoPrintServerNotConfiguredContent
                             );
                     }
-                }
-                else
-                {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
-                        Strings.DialogOctoPrintServerNotConfiguredHeadline,
-                        Strings.DialogOctoPrintServerNotConfiguredContent
-                        );
                 }
             }
             catch (Exception exc)
