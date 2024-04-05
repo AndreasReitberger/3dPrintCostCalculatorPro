@@ -68,10 +68,9 @@ namespace PrintCostCalculator3d
             {
 #if DEBUG
                 _ = new BindingErrorListener(msg =>
-                {
+                {                 
                     Debugger.Break();
-                }
-                );
+                });
 #endif
                 // Register Syncfusion license
                 Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense(SyncfusionLicenseManager.LicenseKey());

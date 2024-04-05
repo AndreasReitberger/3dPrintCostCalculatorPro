@@ -261,8 +261,11 @@
 
 
             <!-- Checkbox -->
-            <CheckBox Grid.Column="0" Grid.Row="0" Content="" IsEnabled="False"
-            IsChecked="{Binding Selected}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <CheckBox
+                Content="" 
+                IsEnabled="False"
+                IsChecked="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Grid>
     </Border>
 </UserControl>

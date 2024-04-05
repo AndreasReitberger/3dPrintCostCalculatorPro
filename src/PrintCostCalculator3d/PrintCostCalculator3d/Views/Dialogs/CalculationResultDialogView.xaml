@@ -206,7 +206,6 @@
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -378,7 +377,6 @@
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -584,7 +582,6 @@
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -763,7 +760,6 @@
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -872,9 +868,8 @@
                                     <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                     <Setter Property="Padding" Value="0"/>
                                     <Setter Property="Margin" Value="0"/>
-                                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                    <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
-                                    <Setter Property="Template">
+                                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                        <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                 <Border Background="Transparent" BorderThickness="0">
@@ -1057,7 +1052,6 @@
                                             <Setter Property="Padding" Value="0"/>
                                             <Setter Property="Margin" Value="0"/>
                                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -1246,7 +1240,6 @@
                                                 <Setter Property="Padding" Value="0"/>
                                                 <Setter Property="Margin" Value="0"/>
                                                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                                <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                                 <Setter Property="Template">
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">

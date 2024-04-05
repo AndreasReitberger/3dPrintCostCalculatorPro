@@ -100,6 +100,7 @@
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextBlock}">
                                 <Setter Property="Text" Value="{x:Static localization:Strings.AddWorkstepCategory}"/>
+                                <!--
                                 <Style.Triggers>
                                     <DataTrigger 
                                         Binding="{Binding IsEdit}"
@@ -107,6 +108,7 @@
                                         <Setter Property="Text" Value="{x:Static localization:Strings.SaveChanges}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
+                                -->
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>

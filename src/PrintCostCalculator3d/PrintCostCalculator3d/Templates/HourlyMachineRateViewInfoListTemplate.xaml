@@ -377,7 +377,7 @@
             <!-- Selection Indicator -->
             <CheckBox 
                 IsEnabled="False"
-                IsChecked="{Binding Selected}" 
+                IsChecked="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 />

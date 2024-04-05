@@ -276,7 +276,8 @@
             <!-- Checkbox -->
             <CheckBox 
                 Content="" IsEnabled="False"
-                IsChecked="{Binding Selected}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                IsChecked="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
                 />
 
         </Grid>

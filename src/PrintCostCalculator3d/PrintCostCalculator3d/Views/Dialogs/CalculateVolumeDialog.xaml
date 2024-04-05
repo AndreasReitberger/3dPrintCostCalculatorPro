@@ -69,20 +69,20 @@
                             <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBox}">
                                 <Setter Property="IsEnabled" Value="True"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Calculations.Count}" Value="0">
+                                    <DataTrigger Binding="{Binding Materials.Count}" Value="0">
                                         <Setter Property="IsEnabled" Value="False"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </ComboBox.Style>
-                        <!-- Mahapps 2.x -->
+                        <!-- Mahapps 2.x 
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
                                 <behaviors:InvokeCommandAction 
                                     Command="{Binding SelectedMaterialChanged}" 
                                     CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
                             </behaviors:EventTrigger>
-                        </behaviors:Interaction.Triggers>
+                        </behaviors:Interaction.Triggers>-->
                     </ComboBox>
                 </DockPanel>
 

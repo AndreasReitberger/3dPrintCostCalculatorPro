@@ -210,7 +210,7 @@
                             </TextBlock>
                         </DockPanel>
                     </StackPanel>
-                    
+
                     <!-- Density -->
                     <StackPanel Grid.Column="2" Grid.Row="2">
                         <Rectangle Width="16" Height="16"
@@ -240,7 +240,7 @@
                                    Style="{StaticResource TextBlockItemTemplate}">
                         </TextBlock>
                     </StackPanel>
-                    
+
                     <!-- Type -->
                     <StackPanel>
                         <Rectangle Width="16" Height="16"
@@ -258,10 +258,14 @@
                 </Grid>
             </StackPanel>
 
-
             <!-- Checkbox -->
-            <CheckBox Grid.Column="0" Grid.Row="0" Content="" IsEnabled="False"
-                      IsChecked="{Binding Selected}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <CheckBox
+                Content="" 
+                IsEnabled="False"
+                IsChecked="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                />
         </Grid>
     </Border>
 </UserControl>

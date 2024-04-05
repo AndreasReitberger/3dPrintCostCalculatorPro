@@ -55,12 +55,12 @@
                     Style="{StaticResource AccentTextBlock}"
                     />
                     <ListBox
-                    x:Name="lbPrinters"
-                    Margin="4"
-                    ItemsSource="{Binding Manufacturers}" 
-                    SelectedItem="{Binding SelectedManufacturer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                    SelectionMode="Single"
-                    >
+                        x:Name="lbPrinters"
+                        Margin="4"
+                        ItemsSource="{Binding Manufacturers}" 
+                        SelectedItem="{Binding SelectedManufacturer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                        SelectionMode="Single"
+                        >
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
                                 <behaviors:InvokeCommandAction
@@ -97,7 +97,6 @@
                         <ListBox.ItemContainerStyle>
                             <Style TargetType="{x:Type ListBoxItem}">
                                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                <Setter Property="IsSelected" Value="{Binding Selected}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -152,12 +151,12 @@
                     Style="{StaticResource AccentTextBlock}"
                     />
                     <CustomControls:MultiSelectListBox
-                    Margin="4"
-                    ItemsSource="{Binding MaterialViews}" 
-                    SelectedItem="{Binding SelectedMaterial, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                    SelectedItemsList="{Binding SelectedMaterials, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                    SelectionMode="Single"
-                    >
+                        Margin="4"
+                        ItemsSource="{Binding MaterialViews}" 
+                        SelectedItem="{Binding SelectedMaterial, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                        SelectedItemsList="{Binding SelectedMaterials, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                        SelectionMode="Single"
+                        >
                         <CustomControls:MultiSelectListBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel>
@@ -186,7 +185,6 @@
                         <CustomControls:MultiSelectListBox.ItemContainerStyle>
                             <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                <Setter Property="IsSelected" Value="{Binding Selected}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
