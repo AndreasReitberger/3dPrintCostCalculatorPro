@@ -7,12 +7,16 @@ namespace PrintCostCalculator3d
     {
         [ObservableProperty]
         SettingsViewName name;
+
         [ObservableProperty]
         string translatedName = string.Empty;
+
         [ObservableProperty]
         Canvas? icon;
+
         [ObservableProperty]
         SettingsViewManager.Group group;
+
         [ObservableProperty]
         string translatedGroup = string.Empty;
 

@@ -6,16 +6,10 @@
              
              xmlns:local="clr-namespace:PrintCostCalculator3d"
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
-             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-             xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
-             xmlns:CSMSControls="clr-namespace:PrintCostCalculator3d.Controls"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels"
              xmlns:Converters="clr-namespace:PrintCostCalculator3d.Converters"
-             xmlns:Models="clr-namespace:PrintCostCalculator3d.Models"
-             xmlns:System="clr-namespace:System;assembly=mscorlib"
              xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization"
-             xmlns:CSMS="clr-namespace:PrintCostCalculator3d"
              xmlns:views="clr-namespace:PrintCostCalculator3d.Views"
              
              dialogs:DialogParticipation.Register="{Binding}"
@@ -90,7 +84,7 @@
                                                         </Style>
                                                     </Rectangle.Style>
                                                 </Rectangle>
-                                                <TextBlock Grid.Column="1" Text="{Binding (CSMS:SettingsViewInfo.TranslatedName)}" >
+                                                <TextBlock Grid.Column="1" Text="{Binding TranslatedName}" >
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
@@ -98,10 +92,10 @@
                                                             <Setter Property="VerticalAlignment" Value="Center" />
                                                             <Setter Property="FontSize" Value="14" />
                                                             <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding Path=IsMouseOver,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                <DataTrigger Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
                                                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
                                                                 </DataTrigger>
-                                                                <DataTrigger Binding="{Binding Path=IsSelected,RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
+                                                                <DataTrigger Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" >
                                                                     <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
@@ -168,29 +162,6 @@
                                 </Button>
                                 <TextBlock Grid.Row="1" Style="{StaticResource HeaderTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray3}" Text="{x:Static localization:Strings.SearchedSettingsNotFound}" Margin="10,0" TextWrapping="Wrap" TextAlignment="Center" />
                             </Grid>
-                            <!--
-                            <Button Margin="10" Grid.Row="2" VerticalAlignment="Top" Height="38"
-                                Command="{Binding OpenSettingsLocationCommand}" DockPanel.Dock="Right"
-                                >
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageButton}">
-                                        <Setter Property="IsEnabled" Value="True" />
-                                    </Style>
-                                </Button.Style>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition  />
-                                    </Grid.ColumnDefinitions>
-                                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                                        <Rectangle.OpacityMask>
-                                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=OpenInNew}" />
-                                        </Rectangle.OpacityMask>
-                                    </Rectangle>
-                                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.OpenSettingsLocation}" TextAlignment="Center" Margin="10,5" />
-                                </Grid>
-                            </Button>
-                            -->
                         </Grid>
                     </Border>
                     <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" Margin="10">
