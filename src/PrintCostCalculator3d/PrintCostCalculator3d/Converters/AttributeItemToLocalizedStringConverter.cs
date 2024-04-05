@@ -20,6 +20,7 @@ namespace PrintCostCalculator3d.Converters
                 CalculationAttributeItem.PowderRefresh => Strings.Refresh,
                 CalculationAttributeItem.Default => Strings.Default,
                 CalculationAttributeItem.FailRate => Strings.Failrate,
+                CalculationAttributeItem.File => Strings.File,
                 _ => type.ToString(),
             };
             return tabName;

@@ -15,6 +15,7 @@
         <converters:CostElementLocalizedNameConverter x:Key="CostElementLocalizedNameConverter"/>
         <converters:AttributeItemToLocalizedStringConverter x:Key="AttributeItemToLocalizedStringConverter"/>
         <converters:AttributeTypeToLocalizedStringConverter x:Key="AttributeTypeToLocalizedStringConverter"/>
+        <converters:AttributeTargetToLocalizedStringConverter x:Key="AttributeTargetToLocalizedStringConverter"/>
     </UserControl.Resources>
     <Border
         BorderBrush="{DynamicResource MahApps.Brushes.Gray9}"
@@ -97,6 +98,33 @@
                     <Label
                         Margin="0,2,10,0"
                         Content="{Binding AttributeItem, Converter={StaticResource AttributeItemToLocalizedStringConverter}}"
+                        Style="{StaticResource MahApps.Styles.Label}"
+                        FontSize="10"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        />
+                    <Label
+                        Margin="0"
+                        Padding="0"
+                        Content="("
+                        Style="{StaticResource MahApps.Styles.Label}"
+                        FontSize="10"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        />
+                    <Label
+                        Margin="0"
+                        Padding="0"
+                        Content="{Binding AttributeTarget, Converter={StaticResource AttributeTargetToLocalizedStringConverter}}"
+                        Style="{StaticResource MahApps.Styles.Label}"
+                        FontSize="10"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        />
+                    <Label
+                        Margin="0"
+                        Padding="0"
+                        Content=")"
                         Style="{StaticResource MahApps.Styles.Label}"
                         FontSize="10"
                         VerticalContentAlignment="Center"
