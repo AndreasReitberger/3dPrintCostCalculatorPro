@@ -72,12 +72,13 @@
                             <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBox}">
                                 <Setter Property="IsEnabled" Value="True"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Calculations.Count}" Value="0">
+                                    <DataTrigger Binding="{Binding Materials.Count}" Value="0">
                                         <Setter Property="IsEnabled" Value="False"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </ComboBox.Style>
+                        <!--
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
                                 <behaviors:InvokeCommandAction 
@@ -85,6 +86,7 @@
                                     CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
                             </behaviors:EventTrigger>
                         </behaviors:Interaction.Triggers>
+                        -->
                     </ComboBox>
                 </DockPanel>
 

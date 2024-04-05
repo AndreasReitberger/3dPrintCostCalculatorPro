@@ -110,11 +110,6 @@
                         <TextBox.Style>
                             <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource BrowseFolderTextBox}">
                                 <Setter Property="IsEnabled" Value="True" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ElementName=ToggleSwitchIsPortable,Path=IsChecked}" Value="True" >
-                                        <Setter Property="IsEnabled" Value="False" />
-                                    </DataTrigger>
-                                </Style.Triggers>
                             </Style>
                         </TextBox.Style>
                     </TextBox>
