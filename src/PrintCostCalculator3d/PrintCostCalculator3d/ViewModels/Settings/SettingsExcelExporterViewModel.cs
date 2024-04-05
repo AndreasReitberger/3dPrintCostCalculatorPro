@@ -184,7 +184,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddExcelCoordinateCommand => new RelayCommand(async (p) => await AddExcelCoordinateAction());
+        public ICommand AddExcelCoordinateCommand => new RelayCommand(async (p) => await AddExcelCoordinateAction(), p => AddExcelCoordinateCommand_CanExecute());
+        bool AddExcelCoordinateCommand_CanExecute() => SelectedTemplateView is not null;
         async Task AddExcelCoordinateAction()
         {
             try
@@ -195,7 +196,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        SelectedTemplateView.Settings.Add(new ExporterSettings()
+                        SelectedTemplateView?.Settings?.Add(new ExporterSettings()
                         {
                             Id = instance.Id,
                             WorkSheetName = instance.Worksheet,
@@ -205,12 +206,12 @@ namespace PrintCostCalculator3d.ViewModels
                         });
                     });
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated,
-                        SelectedTemplateView.Settings[SelectedTemplateView.Settings.Count - 1].ToString()));
+                        SelectedTemplateView?.Settings?[SelectedTemplateView.Settings.Count - 1]?.ToString()));
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , ExcelHandler.GetWorksheetsFromFile(SelectedTemplateView.TemplatePath)
+                , ExcelHandler.GetWorksheetsFromFile(SelectedTemplateView?.TemplatePath)
                 , SelectedTemplateView.ExporterTarget
                 );
 
