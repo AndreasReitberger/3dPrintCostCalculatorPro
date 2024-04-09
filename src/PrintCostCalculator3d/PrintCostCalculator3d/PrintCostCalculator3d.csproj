@@ -140,7 +140,7 @@
 	<PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.3" />
 	-->
     <PackageReference Include="3dPrintCalculatorLibrary.SQLite" Version="1.2.3.1" />
-    <PackageReference Include="CsvHelper" Version="31.0.2" />
+    <PackageReference Include="CsvHelper" Version="31.0.3" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
     <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
@@ -154,7 +154,7 @@
     <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.25.0" />
-    <PackageReference Include="log4net" Version="2.0.15" />
+    <PackageReference Include="log4net" Version="2.0.17" />
     <PackageReference Include="MahApps.Metro" Version="2.4.10" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="4.11.0" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
@@ -162,9 +162,9 @@
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
     <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="24.2.8" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="24.2.8" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="24.2.8" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="25.1.38" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="25.1.38" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="25.1.38" />
     <PackageReference Include="System.Management" Version="8.0.0" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.4" />
   </ItemGroup>
