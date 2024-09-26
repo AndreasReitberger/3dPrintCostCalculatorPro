@@ -118,7 +118,7 @@
                     <DockPanel>
                         <ComboBox
                             x:Name="cbCalculationTypes"
-                            ItemsSource="{Binding CalculationTypes}" 
+                            ItemsSource="{Binding CustomAdditionCalculationTypes}" 
                             SelectedItem="{Binding CalculationType}"
                             Margin="5"
                             Height="38">
