@@ -274,7 +274,7 @@ namespace PrintCostCalculator3d.Utilities
         #region CalculationTypes
 
         [ObservableProperty]
-        protected ObservableCollection<CustomAdditionCalculationType> calculationTypes = new(
+        protected ObservableCollection<CustomAdditionCalculationType> customAdditionCalculationTypes = new(
             Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
             );
 
@@ -302,6 +302,10 @@ namespace PrintCostCalculator3d.Utilities
             Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
             );
 
+        [ObservableProperty]
+        protected ObservableCollection<CalculationType> calculationTypes = new(
+            Enum.GetValues(typeof(CalculationType)).Cast<CalculationType>().ToList()
+            );
         #endregion
 
         #region Procedures
