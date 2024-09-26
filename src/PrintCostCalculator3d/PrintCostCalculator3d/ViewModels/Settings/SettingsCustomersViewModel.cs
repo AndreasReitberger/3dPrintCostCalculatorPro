@@ -163,7 +163,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 try
                                 {
                                     LexOfficeClient handler = new(SecureStringHelper.ConvertToSecureString(LexOfficeToken));
-                                    ObservableCollection<LexContact> customers = await handler.GetContactsAsync(LexContactType.Customer);
+                                    List<LexContact> customers = await handler.GetContactsAsync(LexContactType.Customer);
                                     List<Customer3d>? parsedCustomers =
                                         customers?.Select(customer => new Customer3d()
                                         {

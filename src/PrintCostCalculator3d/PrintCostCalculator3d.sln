@@ -5,8 +5,6 @@ VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LexOfficeSharpApi", "..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj", "{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{583778A7-2BD0-4000-AAE7-0DD5DCBE12F0}"
 	ProjectSection(SolutionItems) = preProject
 		GlobalAssemblyInfo.cs = GlobalAssemblyInfo.cs
@@ -51,26 +49,6 @@ Global
 		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Release|x64.Build.0 = Release|Any CPU
 		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Release|x86.ActiveCfg = Release|Any CPU
 		{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}.Release|x86.Build.0 = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|ARM.ActiveCfg = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|ARM.Build.0 = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|ARM64.ActiveCfg = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|ARM64.Build.0 = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|x64.Build.0 = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Debug|x86.Build.0 = Debug|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|ARM.ActiveCfg = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|ARM.Build.0 = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|ARM64.ActiveCfg = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|ARM64.Build.0 = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|x64.ActiveCfg = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|x64.Build.0 = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|x86.ActiveCfg = Release|Any CPU
-		{C914CDCC-D8A6-4F68-A9AC-26655F9A16A5}.Release|x86.Build.0 = Release|Any CPU
 		{D454EA90-2617-4148-9559-B16E5923BC4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D454EA90-2617-4148-9559-B16E5923BC4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D454EA90-2617-4148-9559-B16E5923BC4D}.Debug|ARM.ActiveCfg = Debug|Any CPU
