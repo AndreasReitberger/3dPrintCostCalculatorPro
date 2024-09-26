@@ -42,7 +42,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [ObservableProperty]
         Printer3dSlicerConfig? printerConfig;
-        partial void OnPrinterConfigChanged(Printer3dSlicerConfig value)
+        partial void OnPrinterConfigChanged(Printer3dSlicerConfig? value)
         {
             if (!IsLoading)
             {

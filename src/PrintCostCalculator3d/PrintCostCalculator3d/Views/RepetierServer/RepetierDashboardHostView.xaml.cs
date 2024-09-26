@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.Views
         }
         public void AddTab(string host)
         {
-            _viewModel.AddTab(host);
+            _ = _viewModel.AddTab(host);
         }
 
         public void OnViewHide()
