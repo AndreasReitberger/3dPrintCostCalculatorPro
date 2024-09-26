@@ -131,7 +131,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="DeviceId" Version="6.6.0" />
+	<PackageReference Include="DeviceId" Version="6.7.0" />
 	<PackageReference Include="DeviceId.Windows" Version="6.6.0" />
 	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.6.0" />
 	<!-- AppCenter 
@@ -140,37 +140,34 @@
 	<PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.3" />
 	-->
     <PackageReference Include="3dPrintCalculatorLibrary.SQLite" Version="1.2.3.1" />
-    <PackageReference Include="CsvHelper" Version="31.0.3" />
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
     <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
+    <PackageReference Include="LexOfficeSharpApi" Version="1.0.7-preview" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.0" />
 	<PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
     <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
-    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.6.0" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.6.1" />
     <PackageReference Include="FirebaseDatabase.net" Version="4.2.0" />
     <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.25.0" />
-    <PackageReference Include="log4net" Version="2.0.17" />
+    <PackageReference Include="log4net" Version="3.0.0" />
     <PackageReference Include="MahApps.Metro" Version="2.4.10" />
-    <PackageReference Include="MahApps.Metro.IconPacks" Version="4.11.0" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="5.0.0" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
     <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="25.1.38" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="25.1.38" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="25.1.38" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.1.50" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.1.50" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.1.50" />
     <PackageReference Include="System.Management" Version="8.0.0" />
-	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.4" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\..\LexOfficeClientSharp\source\LexOfficeSharpApi\LexOfficeSharpApi\LexOfficeSharpApi.csproj" />
+	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.5" />
   </ItemGroup>
 
   <ItemGroup>
