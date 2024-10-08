@@ -155,7 +155,7 @@
     <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.25.0" />
     <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.25.0" />
-    <PackageReference Include="log4net" Version="3.0.0" />
+    <PackageReference Include="log4net" Version="3.0.1" />
     <PackageReference Include="MahApps.Metro" Version="2.4.10" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="5.0.0" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
@@ -163,9 +163,9 @@
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
     <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.1.50" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.1.50" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.1.50" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.1.52" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.1.52" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.1.52" />
     <PackageReference Include="System.Management" Version="8.0.0" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.5" />
   </ItemGroup>
