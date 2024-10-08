@@ -262,9 +262,6 @@
     <value>Repetier Server Pro Dashboard</value>
     <comment>0.0.3-beta</comment>
   </data>
-  <data name="AppNameSubversionServer" xml:space="preserve">
-    <value>SVN</value>
-  </data>
   <data name="AreYouSure" xml:space="preserve">
     <value>Er du sikker?</value>
     <comment>0.0.7-beta</comment>
@@ -395,10 +392,6 @@
   <data name="Clear" xml:space="preserve">
     <value>Klar</value>
   </data>
-  <data name="ClearEventList" xml:space="preserve">
-    <value>Tydelige hendelser</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="ClearFilter" xml:space="preserve">
     <value>Fjern filter</value>
   </data>
@@ -450,9 +443,6 @@
   <data name="CopyEventInformationToClipboard" xml:space="preserve">
     <value>Kopiere til utklippstavle</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="CreateCopies" xml:space="preserve">
-    <value>Lag kopier</value>
   </data>
   <data name="CredentialWithThisNameAlreadyExists" xml:space="preserve">
     <value>Dette navnet eksisterer allerede</value>
@@ -1805,10 +1795,6 @@
   <data name="LabelPrintingTime" xml:space="preserve">
     <value>Est. utskriftstid:</value>
   </data>
-  <data name="LabelProgress" xml:space="preserve">
-    <value>Framgang:</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="LabelProjectNameMandatory" xml:space="preserve">
     <value>Prosjektnavn:*</value>
     <comment>0.1.0-beta</comment>
@@ -1829,12 +1815,6 @@
   </data>
   <data name="LabelReplacemenCostsManadatory" xml:space="preserve">
     <value>Erstatningskostnader *:</value>
-  </data>
-  <data name="LabelReplaceWith" xml:space="preserve">
-    <value>Erstatt med:</value>
-  </data>
-  <data name="LabelSearchFor" xml:space="preserve">
-    <value>Søk etter:</value>
   </data>
   <data name="LabelSelectCurrentCalculationMandatory" xml:space="preserve">
     <value>Velg beregningen *:</value>
@@ -2093,10 +2073,6 @@
     <value>Materiale</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="MaterialIsSealed" xml:space="preserve">
-    <value>Materiale er forseglet</value>
-    <comment>0.1.0-beta</comment>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>materialer</value>
   </data>
@@ -2243,10 +2219,6 @@
     <value>Tilbuds-id</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="OfferIdLabel" xml:space="preserve">
-    <value>Tilbuds-id:</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="Official" xml:space="preserve">
     <value>Offisielt</value>
     <comment>0.0.8-beta</comment>
@@ -2336,10 +2308,6 @@
   <data name="Overwrite" xml:space="preserve">
     <value>Overskriv</value>
     <comment>0.0.7-beta</comment>
-  </data>
-  <data name="OverwriteCurrencySymbol" xml:space="preserve">
-    <value>Overskriv valutasymbol</value>
-    <comment>0.0.6-beta</comment>
   </data>
   <data name="PackageSize" xml:space="preserve">
     <value>pakkestørrelse</value>
@@ -2515,17 +2483,6 @@
   <data name="Row" xml:space="preserve">
     <value>Rad</value>
     <comment>0.0.9-beta</comment>
-  </data>
-  <data name="RunChecker" xml:space="preserve">
-    <value>Kjør sjekker</value>
-  </data>
-  <data name="RunSearchAndReplace" xml:space="preserve">
-    <value>Kjør Søk og erstatt</value>
-  </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Start slicer
-</value>
-    <comment>0.0.7-beta</comment>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Lagre</value>
@@ -2812,9 +2769,6 @@
   <data name="STLViewer" xml:space="preserve">
     <value>STL Viser</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="String1" xml:space="preserve">
-    <value />
   </data>
   <data name="SupplierIsInvalidForPurchase" xml:space="preserve">
     <value>Leverandør er låst</value>
@@ -3140,5 +3094,28 @@
   </data>
   <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
     <value>Systemoperativsystemet ditt er ikke kompatibelt med den nyeste versjonen!</value>
+  </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value>Tydelige hendelser</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value>Framgang:</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value>Materiale er forseglet</value>
+    <comment>0.1.0-beta</comment>
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value>Tilbuds-id:</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Overskriv valutasymbol</value>
+    <comment>0.0.6-beta</comment>
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Lag kopier</value>
   </data>
 </root>

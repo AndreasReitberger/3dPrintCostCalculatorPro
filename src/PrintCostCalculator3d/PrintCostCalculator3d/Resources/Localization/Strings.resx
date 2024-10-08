@@ -5380,10 +5380,6 @@
     <value>Row</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Run slicer</value>
-    <comment>0.0.7-beta</comment>
-  </data>
   <data name="Russia" xml:space="preserve">
     <value>Russia</value>
     <comment>0.0.0_Country</comment>
@@ -6780,76 +6776,55 @@
     <value />
   </data>
   <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
-    <value />
+    <value>The currency symbol '{0}' cannot be linked to an available culture.</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="LabelProgress" xml:space="preserve">
-    <value />
+    <value>Progress:</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="LabelSpoolWeight" xml:space="preserve">
-    <value />
+    <value>Spool weight:</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="LabelSpoolWeightUnit" xml:space="preserve">
-    <value />
+    <value>Spool weight unit:</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="MaterialIsSealed" xml:space="preserve">
-    <value />
+    <value>Material is sealed</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="OfferIdLabel" xml:space="preserve">
-    <value />
+    <value>Offer Id:</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="OpenInSlicer" xml:space="preserve">
-    <value />
+    <value>Open in slicer</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="Operational" xml:space="preserve">
-    <value />
+    <value>Operational</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="OverwriteCurrencySymbol" xml:space="preserve">
-    <value />
+    <value>Overwrite currency symbol</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
-    <value />
+    <value>Set loaded calculation automatically as selected?</value>
+    <comment>1.1.8-beta</comment>
   </data>
   <data name="SpoolWeight" xml:space="preserve">
-    <value />
-  </data>
-  <data name="FileFilterDatabase1" xml:space="preserve">
-    <value />
-  </data>
-  <data name="SelectTargetFileForDatabaseDataStorage1" xml:space="preserve">
-    <value />
-  </data>
-  <data name="SelectTargetFileForDatabaseSettingsStorage1" xml:space="preserve">
-    <value />
-  </data>
-  <data name="SettingsDatabase1" xml:space="preserve">
-    <value />
-  </data>
-  <data name="SettingsGroupDatabase1" xml:space="preserve">
-    <value />
+    <value>Spool weight</value>
+    <comment>v1.2.11</comment>
   </data>
   <data name="ToolTip_GcodeFiles1" xml:space="preserve">
     <value />
   </data>
-  <data name="RunChecker" xml:space="preserve">
-    <value />
-  </data>
-  <data name="AppNameSubversionServer" xml:space="preserve">
-    <value />
-  </data>
   <data name="CreateCopies" xml:space="preserve">
-    <value />
-  </data>
-  <data name="LabelReplaceWith" xml:space="preserve">
-    <value />
-  </data>
-  <data name="LabelSearchFor" xml:space="preserve">
-    <value />
-  </data>
-  <data name="RunSearchAndReplace" xml:space="preserve">
-    <value />
-  </data>
-  <data name="String1" xml:space="preserve">
-    <value />
+    <value>Create copies</value>
+    <comment>1.5.1</comment>
   </data>
   <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
     <value>No worksheets found!</value>
@@ -6858,5 +6833,9 @@
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>No Excel worksheets have been found in the selected template file. Please check if the file is not opened by Excel or locked by another process. Then, please try again.</value>
     <comment>1.5.1</comment>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Run slicer</value>
+    <comment>0.0.7-beta</comment>
   </data>
 </root>

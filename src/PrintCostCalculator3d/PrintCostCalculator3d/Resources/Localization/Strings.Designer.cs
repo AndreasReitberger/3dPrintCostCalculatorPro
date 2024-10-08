@@ -925,15 +925,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string AppNameSubversionServer {
-            get {
-                return ResourceManager.GetString("AppNameSubversionServer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Are you sure? ähnelt.
         /// </summary>
         public static string AreYouSure {
@@ -2086,7 +2077,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Create copies ähnelt.
         /// </summary>
         public static string CreateCopies {
             get {
@@ -5011,7 +5002,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die The currency symbol &apos;{0}&apos; cannot be linked to an available culture. ähnelt.
         /// </summary>
         public static string EventCurrencySymbolNotFoundFormated {
             get {
@@ -5727,15 +5718,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string FileFilterDatabase {
             get {
                 return ResourceManager.GetString("FileFilterDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string FileFilterDatabase1 {
-            get {
-                return ResourceManager.GetString("FileFilterDatabase1", resourceCulture);
             }
         }
         
@@ -8476,7 +8458,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Progress: ähnelt.
         /// </summary>
         public static string LabelProgress {
             get {
@@ -8566,29 +8548,11 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string LabelReplaceWith {
-            get {
-                return ResourceManager.GetString("LabelReplaceWith", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Safety datasheet: ähnelt.
         /// </summary>
         public static string LabelSafetyDatasheet {
             get {
                 return ResourceManager.GetString("LabelSafetyDatasheet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string LabelSearchFor {
-            get {
-                return ResourceManager.GetString("LabelSearchFor", resourceCulture);
             }
         }
         
@@ -8836,7 +8800,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Spool weight: ähnelt.
         /// </summary>
         public static string LabelSpoolWeight {
             get {
@@ -8845,7 +8809,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Spool weight unit: ähnelt.
         /// </summary>
         public static string LabelSpoolWeightUnit {
             get {
@@ -9826,7 +9790,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Material is sealed ähnelt.
         /// </summary>
         public static string MaterialIsSealed {
             get {
@@ -10825,7 +10789,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Offer Id: ähnelt.
         /// </summary>
         public static string OfferIdLabel {
             get {
@@ -10978,7 +10942,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Open in slicer ähnelt.
         /// </summary>
         public static string OpenInSlicer {
             get {
@@ -11068,7 +11032,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Operational ähnelt.
         /// </summary>
         public static string Operational {
             get {
@@ -11122,7 +11086,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Overwrite currency symbol ähnelt.
         /// </summary>
         public static string OverwriteCurrencySymbol {
             get {
@@ -12058,24 +12022,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string RunChecker {
-            get {
-                return ResourceManager.GetString("RunChecker", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string RunSearchAndReplace {
-            get {
-                return ResourceManager.GetString("RunSearchAndReplace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Run slicer ähnelt.
         /// </summary>
         public static string RunSlicer {
@@ -12454,29 +12400,11 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string SelectTargetFileForDatabaseDataStorage1 {
-            get {
-                return ResourceManager.GetString("SelectTargetFileForDatabaseDataStorage1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Select a target where you want to store the database file for the tool settings storage. ähnelt.
         /// </summary>
         public static string SelectTargetFileForDatabaseSettingsStorage {
             get {
                 return ResourceManager.GetString("SelectTargetFileForDatabaseSettingsStorage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string SelectTargetFileForDatabaseSettingsStorage1 {
-            get {
-                return ResourceManager.GetString("SelectTargetFileForDatabaseSettingsStorage1", resourceCulture);
             }
         }
         
@@ -12598,7 +12526,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Set loaded calculation automatically as selected? ähnelt.
         /// </summary>
         public static string SetLoadedCalculationAutomaticallyAsSelected {
             get {
@@ -12648,15 +12576,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SettingsDatabase {
             get {
                 return ResourceManager.GetString("SettingsDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string SettingsDatabase1 {
-            get {
-                return ResourceManager.GetString("SettingsDatabase1", resourceCulture);
             }
         }
         
@@ -12747,15 +12666,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SettingsGroupDatabase {
             get {
                 return ResourceManager.GetString("SettingsGroupDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string SettingsGroupDatabase1 {
-            get {
-                return ResourceManager.GetString("SettingsGroupDatabase1", resourceCulture);
             }
         }
         
@@ -13408,7 +13318,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Spool weight ähnelt.
         /// </summary>
         public static string SpoolWeight {
             get {
@@ -13476,15 +13386,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Street {
             get {
                 return ResourceManager.GetString("Street", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string String1 {
-            get {
-                return ResourceManager.GetString("String1", resourceCulture);
             }
         }
         

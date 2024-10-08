@@ -20,10 +20,10 @@ namespace PrintCostCalculator3d.Models.Settings
             return _instance;
         }
 
-        public static Uri GetImageUri(string cultureCode) => new Uri(_baseFlagImageUri + cultureCode + ".png", UriKind.Relative);
+        public static Uri GetImageUri(string cultureCode) => new(_baseFlagImageUri + cultureCode + ".png", UriKind.Relative);
 
-        public static List<LocalizationInfo> List => new()
-        {
+        public static List<LocalizationInfo> List =>
+        [
             //new LocalizationInfo("English", "English", GetImageUri("en-US"), "Andreas", "en-US",100, true),
             //https://www.fincher.org/Utilities/CountryLanguageList.shtml
             new LocalizationInfo("English", "English", GetImageUri("en-US"), "Andreas", "en-US", 100, true),
@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d.Models.Settings
             new LocalizationInfo("Hungarian", "Magyar", GetImageUri("hu-HU"), "", "hu-HU", Strings.ResourceManager.GetPercantageTranslationProgress(new CultureInfo("hu-HU")), false),
             new LocalizationInfo("Brazilian", "Brasileira", GetImageUri("pt-BR"), "Raphael", "pt-BR", Strings.ResourceManager.GetPercantageTranslationProgress(new CultureInfo("pt-BR")), false),
 
-        };
+        ];
 
 
         public LocalizationInfo Current { get; set; } = new LocalizationInfo();

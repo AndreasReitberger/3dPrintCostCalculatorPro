@@ -541,9 +541,6 @@
   <data name="Clear" xml:space="preserve">
     <value>Tühjenda</value>
   </data>
-  <data name="ClearEventList" xml:space="preserve">
-    <value>Sündmuste kustutamine</value>
-  </data>
   <data name="ClearFilter" xml:space="preserve">
     <value>Tühjenda filter</value>
   </data>
@@ -1562,9 +1559,6 @@
   <data name="EventCouldNotReadFileInformation" xml:space="preserve">
     <value>Ei saanud lugeda failiinfot '{0}' jaoks.</value>
   </data>
-  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
-    <value>Valuuta sümbolit {0}' ei saanud seostada ühegi kultuuri infoga</value>
-  </data>
   <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
     <value>Laaditi andmed asukohast '{0}' asukohas {1}</value>
   </data>
@@ -2569,9 +2563,6 @@
   <data name="LabelProfile" xml:space="preserve">
     <value>Profiil:</value>
   </data>
-  <data name="LabelProgress" xml:space="preserve">
-    <value>Progress:</value>
-  </data>
   <data name="LabelProjectNameMandatory" xml:space="preserve">
     <value>Projekti nimi:*</value>
   </data>
@@ -2682,12 +2673,6 @@
   </data>
   <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
     <value>Määra uus valuuta sümbol</value>
-  </data>
-  <data name="LabelSpoolWeight" xml:space="preserve">
-    <value>Rulli kaal:</value>
-  </data>
-  <data name="LabelSpoolWeightUnit" xml:space="preserve">
-    <value>Ühiku rulli kaal:</value>
   </data>
   <data name="LabelStl" xml:space="preserve">
     <value>STL:</value>
@@ -2960,9 +2945,6 @@
   <data name="MaterialCosts" xml:space="preserve">
     <value>Materjali kulu</value>
   </data>
-  <data name="MaterialIsSealed" xml:space="preserve">
-    <value>Materjal on suletud</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Materjalid</value>
   </data>
@@ -3224,9 +3206,6 @@
   <data name="OfferId" xml:space="preserve">
     <value>Pakkumise id</value>
   </data>
-  <data name="OfferIdLabel" xml:space="preserve">
-    <value>Pakkumise id:</value>
-  </data>
   <data name="Official" xml:space="preserve">
     <value>Ametlik</value>
   </data>
@@ -3272,9 +3251,6 @@
   <data name="OpenInBrowser" xml:space="preserve">
     <value>Ava brauseris</value>
   </data>
-  <data name="OpenInSlicer" xml:space="preserve">
-    <value>Ava sliceris</value>
-  </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Ava litsents</value>
   </data>
@@ -3302,9 +3278,6 @@
   <data name="OpenWebsite" xml:space="preserve">
     <value>Ava veebileht</value>
   </data>
-  <data name="Operational" xml:space="preserve">
-    <value>Operatiivne</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>või</value>
   </data>
@@ -3319,9 +3292,6 @@
   </data>
   <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
     <value>Kirjuta üle kogu numbrite formaat valitud lokalisatsiooniga</value>
-  </data>
-  <data name="OverwriteCurrencySymbol" xml:space="preserve">
-    <value>Valuutasümboli ülekirjutamine</value>
   </data>
   <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
     <value>Kirjuta üle hetkel aktiivse keele vaikimisi valuuta sümbol?</value>
@@ -3598,12 +3568,6 @@
   <data name="Row" xml:space="preserve">
     <value>Rida</value>
   </data>
-  <data name="RunChecker" xml:space="preserve">
-    <value>Käivita kontrollija</value>
-  </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Slicer käivitamine</value>
-  </data>
   <data name="SafetyDatasheet" xml:space="preserve">
     <value>Ohutuse andmeleht</value>
   </data>
@@ -3734,9 +3698,6 @@
   </data>
   <data name="SetFlow" xml:space="preserve">
     <value>Set Flow</value>
-  </data>
-  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
-    <value>Märgi laetud kalkulatsioonid automaatselt märgistatuks</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Määra peamine parool</value>
@@ -3974,9 +3935,6 @@
   </data>
   <data name="Speed" xml:space="preserve">
     <value>Kiirus</value>
-  </data>
-  <data name="SpoolWeight" xml:space="preserve">
-    <value>Rulli kaal</value>
   </data>
   <data name="StartupApplication" xml:space="preserve">
     <value>Käivitaimse programm</value>
@@ -4482,5 +4440,44 @@
   </data>
   <data name="ZipCode" xml:space="preserve">
     <value>Postiindeks</value>
+  </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value>Sündmuste kustutamine</value>
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Valuuta sümbolit {0}' ei saanud seostada ühegi kultuuri infoga</value>
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value>Progress:</value>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Rulli kaal:</value>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Ühiku rulli kaal:</value>
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value>Materjal on suletud</value>
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value>Pakkumise id:</value>
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value>Ava sliceris</value>
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value>Operatiivne</value>
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Valuutasümboli ülekirjutamine</value>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Märgi laetud kalkulatsioonid automaatselt märgistatuks</value>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Rulli kaal</value>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Slicer käivitamine</value>
   </data>
 </root>
