@@ -829,11 +829,11 @@ namespace PrintCostCalculator3d.Utilities
                 if (userInfo is not null)
                 {
                     // Null check with ? throws an exception if onSuccess is null...?!
-                    if (onSuccess is not null) await onSuccess?.Invoke();
+                    if (onSuccess is not null) await onSuccess.Invoke();
                 }
                 else
                 {
-                    if (onFail is not null) await onFail?.Invoke();
+                    if (onFail is not null) await onFail.Invoke();
                 }
             }
             catch (Exception exc)
