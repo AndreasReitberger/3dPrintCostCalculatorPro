@@ -468,10 +468,6 @@
     <value>Repetier Server Pro Dashboard</value>
     <comment>0.0.3-beta</comment>
   </data>
-  <data name="AppNameSubversionServer" xml:space="preserve">
-    <value>SVN</value>
-    <comment>0.0.1-beta</comment>
-  </data>
   <data name="AreYouSure" xml:space="preserve">
     <value>Sei sicuro</value>
     <comment>0.0.7-beta</comment>
@@ -672,10 +668,6 @@
     <value>Svuotare</value>
     <comment>0.0.1-beta</comment>
   </data>
-  <data name="ClearEventList" xml:space="preserve">
-    <value>Eventi vuoti</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="ClearFilter" xml:space="preserve">
     <value>Svuotare il filtro</value>
     <comment>0.0.1-beta</comment>
@@ -799,10 +791,6 @@
   <data name="CreateAccount" xml:space="preserve">
     <value>Creare un account</value>
     <comment>v1.2.10</comment>
-  </data>
-  <data name="CreateCopies" xml:space="preserve">
-    <value>Redigere una copia</value>
-    <comment>0.0.1-beta</comment>
   </data>
   <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
     <value>Creare un nuovo calcolo quando si fa clic sul pulsante Calcola?</value>
@@ -2022,10 +2010,6 @@ Abilita registrazione eventi globale (consigliata)</value>
   <data name="EventCouldNotReadFileInformation" xml:space="preserve">
     <value>Impossibile leggere le informazioni sul file per "{0}"</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
-    <value>Non è stato possibile collegare il simbolo di valuta '{0}' a un'informazione culturale disponibile.</value>
-    <comment>1.1.3-beta</comment>
   </data>
   <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
     <value>Dati caricati da '{0}' in {1}</value>
@@ -3335,10 +3319,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Profilo:</value>
     <comment>v1.2.10</comment>
   </data>
-  <data name="LabelProgress" xml:space="preserve">
-    <value>Progresso:</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="LabelProjectNameMandatory" xml:space="preserve">
     <value>Nome del progetto: *</value>
     <comment>0.1.0-beta</comment>
@@ -3377,17 +3357,9 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Costi di sostituzione *:</value>
     <comment>0.0.1-beta</comment>
   </data>
-  <data name="LabelReplaceWith" xml:space="preserve">
-    <value>Sostituisci con:</value>
-    <comment>0.0.1-beta</comment>
-  </data>
   <data name="LabelSafetyDatasheet" xml:space="preserve">
     <value>Scheda di sicurezza:</value>
     <comment>v1.2.11</comment>
-  </data>
-  <data name="LabelSearchFor" xml:space="preserve">
-    <value>Cerca:</value>
-    <comment>0.0.1-beta</comment>
   </data>
   <data name="LabelSelectCurrentCalculationMandatory" xml:space="preserve">
     <value>Scegli il calcolo *:</value>
@@ -3497,14 +3469,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
     <value>Specifica nuovo simbolo di valuta</value>
     <comment>1.1.3-beta</comment>
-  </data>
-  <data name="LabelSpoolWeight" xml:space="preserve">
-    <value>Peso della bobina:</value>
-    <comment>v1.2.11</comment>
-  </data>
-  <data name="LabelSpoolWeightUnit" xml:space="preserve">
-    <value>Peso unitario della bobina:</value>
-    <comment>v1.2.11</comment>
   </data>
   <data name="LabelStl" xml:space="preserve">
     <value>STL:</value>
@@ -3853,11 +3817,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Costi del materiale</value>
     <comment>1.1.8-beta</comment>
   </data>
-  <data name="MaterialIsSealed" xml:space="preserve">
-    <value>Il materiale è chiuso
-</value>
-    <comment>0.1.0-beta</comment>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Materiali</value>
     <comment>0.0.1-beta</comment>
@@ -4194,11 +4153,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
 </value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="OfferIdLabel" xml:space="preserve">
-    <value>Numero dell'offerta:
-</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="Official" xml:space="preserve">
     <value>Ufficialmente</value>
     <comment>0.0.8-beta</comment>
@@ -4260,10 +4214,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Apri nel browser</value>
     <comment>1.1.4-beta</comment>
   </data>
-  <data name="OpenInSlicer" xml:space="preserve">
-    <value>Apri in slicer</value>
-    <comment>0.1.1-beta</comment>
-  </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Apri licenza</value>
     <comment>0.0.1-beta</comment>
@@ -4300,10 +4250,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Apri il sito web</value>
     <comment>0.0.1-beta</comment>
   </data>
-  <data name="Operational" xml:space="preserve">
-    <value>Pronto</value>
-    <comment>0.1.1-beta</comment>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>O</value>
     <comment>0.0.1-beta</comment>
@@ -4323,10 +4269,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
     <value>Sovrascrivere il formato numerico completo con la localizzazione selezionata?</value>
     <comment>1.1.3-beta</comment>
-  </data>
-  <data name="OverwriteCurrencySymbol" xml:space="preserve">
-    <value>Sovrascrivi il simbolo di valuta</value>
-    <comment>0.0.6-beta</comment>
   </data>
   <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
     <value>Sovrascrivere il simbolo di valuta predefinito della lingua impostata?</value>
@@ -4659,18 +4601,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
     <value>Fila</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="RunChecker" xml:space="preserve">
-    <value>Inizia il controllo preliminare</value>
-    <comment>0.0.1-beta</comment>
-  </data>
-  <data name="RunSearchAndReplace" xml:space="preserve">
-    <value>Inizia la ricerca e la sostituzione</value>
-    <comment>0.0.1-beta</comment>
-  </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Partire Slicer</value>
-    <comment>0.0.7-beta</comment>
-  </data>
   <data name="SafetyDatasheet" xml:space="preserve">
     <value>Scheda di sicurezza</value>
     <comment>v1.2.11</comment>
@@ -4834,10 +4764,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="SetFlow" xml:space="preserve">
     <value>Impostare il flusso</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
-    <value>Impostare automaticamente i calcoli caricati come selezionati?</value>
-    <comment>1.1.8-beta</comment>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Imposta la password principale</value>
@@ -5136,10 +5062,6 @@ Attiva la registrazione per la connessione di Repetier Server Pro</value>
   <data name="Speed" xml:space="preserve">
     <value>Velocità</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="SpoolWeight" xml:space="preserve">
-    <value>Peso della bobina</value>
-    <comment>v1.2.11</comment>
   </data>
   <data name="StartupApplication" xml:space="preserve">
     <value>Applicazione start</value>
@@ -5792,5 +5714,62 @@ di stampa?</value>
   <data name="ZipCode" xml:space="preserve">
     <value>Codice Postale:</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value>Eventi vuoti</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Non è stato possibile collegare il simbolo di valuta '{0}' a un'informazione culturale disponibile.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value>Progresso:</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Peso della bobina:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Peso unitario della bobina:</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value>Il materiale è chiuso
+</value>
+    <comment>0.1.0-beta</comment>
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value>Numero dell'offerta:
+</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value>Apri in slicer</value>
+    <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value>Pronto</value>
+    <comment>0.1.1-beta</comment>
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Sovrascrivi il simbolo di valuta</value>
+    <comment>0.0.6-beta</comment>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Impostare automaticamente i calcoli caricati come selezionati?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Peso della bobina</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Redigere una copia</value>
+    <comment>0.0.1-beta</comment>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Partire Slicer</value>
   </data>
 </root>

@@ -434,9 +434,6 @@
     <value>Tableau de bord Repetier Server Pro</value>
     <comment>0.0.3-beta</comment>
   </data>
-  <data name="AppNameSubversionServer" xml:space="preserve">
-    <value>SVN</value>
-  </data>
   <data name="AreYouSure" xml:space="preserve">
     <value>T'es sûr de toi ?</value>
     <comment>0.0.7-beta</comment>
@@ -619,10 +616,6 @@
   <data name="Clear" xml:space="preserve">
     <value>Effacer</value>
   </data>
-  <data name="ClearEventList" xml:space="preserve">
-    <value>Effacer les événements</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="ClearFilter" xml:space="preserve">
     <value>Effacer le filtre</value>
   </data>
@@ -742,9 +735,6 @@
   <data name="CreateAccount" xml:space="preserve">
     <value>Créer un compte</value>
     <comment>v1.2.10</comment>
-  </data>
-  <data name="CreateCopies" xml:space="preserve">
-    <value>Créer des copies</value>
   </data>
   <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
     <value>Créer un nouveau calcul en cliquant sur le bouton "calculer" ?</value>
@@ -1854,10 +1844,6 @@
   <data name="EventCouldNotReadFileInformation" xml:space="preserve">
     <value>Impossible de lire les informations de fichier pour'{0}''.</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
-    <value>Le symbole monétaire "{0}" ne peut pas être lié à une information culturelle disponible.</value>
-    <comment>1.1.3-beta</comment>
   </data>
   <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
     <value>Données chargées de '{0}' dans {1}</value>
@@ -3062,10 +3048,6 @@
     <value>Profil :</value>
     <comment>v1.2.10</comment>
   </data>
-  <data name="LabelProgress" xml:space="preserve">
-    <value>Progression :</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="LabelProjectNameMandatory" xml:space="preserve">
     <value>Nom du projet:*</value>
     <comment>0.1.0-beta</comment>
@@ -3099,15 +3081,9 @@
   <data name="LabelReplacemenCostsManadatory" xml:space="preserve">
     <value>Coûts de remplacement* :</value>
   </data>
-  <data name="LabelReplaceWith" xml:space="preserve">
-    <value>Remplacer par :</value>
-  </data>
   <data name="LabelSafetyDatasheet" xml:space="preserve">
     <value>Fiche de sécurité :</value>
     <comment>v1.2.11</comment>
-  </data>
-  <data name="LabelSearchFor" xml:space="preserve">
-    <value>Rechercher :</value>
   </data>
   <data name="LabelSelectCurrentCalculationMandatory" xml:space="preserve">
     <value>Sélectionnez le calcul* :</value>
@@ -3205,14 +3181,6 @@
   <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
     <value>Spécifier un nouveau symbole monétaire</value>
     <comment>1.1.3-beta</comment>
-  </data>
-  <data name="LabelSpoolWeight" xml:space="preserve">
-    <value>Poids de la bobine :</value>
-    <comment>v1.2.11</comment>
-  </data>
-  <data name="LabelSpoolWeightUnit" xml:space="preserve">
-    <value>Poids unitaire de la bobine :</value>
-    <comment>v1.2.11</comment>
   </data>
   <data name="LabelStl" xml:space="preserve">
     <value>STL :</value>
@@ -3521,10 +3489,6 @@
   <data name="MaterialCosts" xml:space="preserve">
     <value>Coûts de matériel</value>
     <comment>1.1.8-beta</comment>
-  </data>
-  <data name="MaterialIsSealed" xml:space="preserve">
-    <value>Le matériel est scellé</value>
-    <comment>0.1.0-beta</comment>
   </data>
   <data name="Materials" xml:space="preserve">
     <value>Matériaux</value>
@@ -3836,10 +3800,6 @@
     <value>Id de l'offre</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="OfferIdLabel" xml:space="preserve">
-    <value>Id. de l'offre</value>
-    <comment>0.0.3-beta</comment>
-  </data>
   <data name="Official" xml:space="preserve">
     <value>Officiel</value>
     <comment>0.0.8-beta</comment>
@@ -3898,10 +3858,6 @@
     <value>Ouvrir dans le navigateur</value>
     <comment>1.1.4-beta</comment>
   </data>
-  <data name="OpenInSlicer" xml:space="preserve">
-    <value>Ouvert dans le slicer</value>
-    <comment>0.1.1-beta</comment>
-  </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Licence ouverte</value>
   </data>
@@ -3934,10 +3890,6 @@
   <data name="OpenWebsite" xml:space="preserve">
     <value>Ouvrir le site web</value>
   </data>
-  <data name="Operational" xml:space="preserve">
-    <value>Opérationnel</value>
-    <comment>0.1.1-beta</comment>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>ou</value>
   </data>
@@ -3956,10 +3908,6 @@
   <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
     <value>Remplacer le format complet du numéro par la localisation choisie ?</value>
     <comment>1.1.3-beta</comment>
-  </data>
-  <data name="OverwriteCurrencySymbol" xml:space="preserve">
-    <value>Remplacer le symbole de la devise</value>
-    <comment>0.0.6-beta</comment>
   </data>
   <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
     <value>Écraser le symbole monétaire par défaut de la langue définie ?</value>
@@ -4264,16 +4212,6 @@
     <value>Rangée</value>
     <comment>0.0.9-beta</comment>
   </data>
-  <data name="RunChecker" xml:space="preserve">
-    <value>Exécuter une vérification</value>
-  </data>
-  <data name="RunSearchAndReplace" xml:space="preserve">
-    <value>Exécuter "Rechercher et remplacer"</value>
-  </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Lancer le slicer</value>
-    <comment>0.0.7-beta</comment>
-  </data>
   <data name="SafetyDatasheet" xml:space="preserve">
     <value>Fiche technique de sécurité</value>
     <comment>v1.2.11</comment>
@@ -4423,10 +4361,6 @@
   <data name="SetFlow" xml:space="preserve">
     <value>Régler le débit</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
-    <value>Définir automatiquement les calculs chargés comme sélectionnés ?</value>
-    <comment>1.1.8-beta</comment>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Définir le mot de passe principal</value>
@@ -4695,10 +4629,6 @@
   <data name="Speed" xml:space="preserve">
     <value>Vitesse</value>
     <comment>0.0.3-beta</comment>
-  </data>
-  <data name="SpoolWeight" xml:space="preserve">
-    <value>Poids de la bobine</value>
-    <comment>v1.2.11</comment>
   </data>
   <data name="StartupApplication" xml:space="preserve">
     <value>Application de démarrage</value>
@@ -5295,5 +5225,59 @@
   <data name="ZipCode" xml:space="preserve">
     <value>Code postal</value>
     <comment>v1.2.10</comment>
+  </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value>Effacer les événements</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Le symbole monétaire "{0}" ne peut pas être lié à une information culturelle disponible.</value>
+    <comment>1.1.3-beta</comment>
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value>Progression :</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Poids de la bobine :</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Poids unitaire de la bobine :</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value>Le matériel est scellé</value>
+    <comment>0.1.0-beta</comment>
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value>Id. de l'offre</value>
+    <comment>0.0.3-beta</comment>
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value>Ouvert dans le slicer</value>
+    <comment>0.1.1-beta</comment>
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value>Opérationnel</value>
+    <comment>0.1.1-beta</comment>
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Remplacer le symbole de la devise</value>
+    <comment>0.0.6-beta</comment>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Définir automatiquement les calculs chargés comme sélectionnés ?</value>
+    <comment>1.1.8-beta</comment>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Poids de la bobine</value>
+    <comment>v1.2.11</comment>
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Créer des copies</value>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Lancer le slicer</value>
   </data>
 </root>

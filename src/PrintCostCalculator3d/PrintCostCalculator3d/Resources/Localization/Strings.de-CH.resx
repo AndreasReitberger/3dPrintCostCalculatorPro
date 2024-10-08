@@ -649,6 +649,9 @@
     <value>Bulgarien</value>
     <comment>0.0.0_Country</comment>
   </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Massendateneingabe</value>
+  </data>
   <data name="BurkinaFaso" xml:space="preserve">
     <value>Burkina Faso</value>
     <comment>0.0.0_Country</comment>
@@ -1232,6 +1235,12 @@
   <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
     <value>Neue Eigenschaft hinzufügen</value>
     <comment>1.1.4-beta</comment>
+  </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Bitte füge die Druckzeit für die Datei `{0}` in Industriestunden hinzu.</value>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Druckzeit hinzufügen</value>
   </data>
   <data name="DialogBackupFailedFormatContent" xml:space="preserve">
     <value>Die Sicherungprozess von '{0}' ist fehlgeschlagen!</value>
@@ -1990,7 +1999,7 @@
     <comment>v1.3.0</comment>
   </data>
   <data name="DialogViewLicenseHeadline" xml:space="preserve">
-    <value />
+    <value>Lizenz ansehen (nur lesen)</value>
     <comment>v1.3.0</comment>
   </data>
   <data name="Disconnected" xml:space="preserve">
@@ -2622,7 +2631,7 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Fill" xml:space="preserve">
-    <value>Vollfüllen</value>
+    <value>Auffüllen</value>
     <comment>1.1.7-beta</comment>
   </data>
   <data name="FilterApplicationFile" xml:space="preserve">
@@ -2680,6 +2689,9 @@
   <data name="FolderDoesNotExist" xml:space="preserve">
     <value>Ordner existiert nicht</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="FormatNotSupportedAnyMore" xml:space="preserve">
+    <value>Das Dateiformat '{0}' ist veraltet!</value>
   </data>
   <data name="France" xml:space="preserve">
     <value>Frankreich</value>
@@ -5054,6 +5066,9 @@
     <value>Programmausführungsverzeichnis nicht gefunden, während versucht wird, den Pfad zum Lizenzverzeichnis zu erstellen!</value>
     <comment>0.0.3-beta</comment>
   </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
   <data name="ProOnly" xml:space="preserve">
     <value>Gesperrt - Pro-Funktion</value>
   </data>
@@ -5200,10 +5215,6 @@
   <data name="Row" xml:space="preserve">
     <value>Zeile</value>
     <comment>0.0.9-beta</comment>
-  </data>
-  <data name="RunSlicer" xml:space="preserve">
-    <value>Slicer starten</value>
-    <comment>0.0.7-beta</comment>
   </data>
   <data name="Russia" xml:space="preserve">
     <value>Russland</value>
@@ -6023,6 +6034,9 @@
     <value>Gcode von Liste hinzufügen</value>
     <comment>1.1.8-beta</comment>
   </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Wähle Gcode oder Stl-Dateien aus der Liste</value>
+  </data>
   <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
     <value>Auswahl zur Kalkulation hinzufügen</value>
     <comment>1.1.8-beta</comment>
@@ -6561,10 +6575,16 @@
     <value>Spulengewicht</value>
     <comment>v1.2.11</comment>
   </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Kopien erstellen</value>
+  </data>
   <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
     <value>Keine Arbeitsblätter gefunden!</value>
   </data>
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>In der ausgewählten Vorlagendatei wurden keine Excel-Arbeitsblätter gefunden. Bitte überprüfe, ob die Datei nicht von Excel geöffnet oder durch einen anderen Prozess gesperrt wurde. Versuche es dann erneut.</value>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Slicer starten</value>
   </data>
 </root>
