@@ -868,7 +868,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             WeakReferenceMessenger.Default.Register<DashboardHostViewModel, GcodesChangedMessage>(this, static (r, m) => r.GcodesChangedAction(m));
             WeakReferenceMessenger.Default.Register<DashboardHostViewModel, CalculationsChangedMessage>(this, static (r, m) => r.CalculationsChangedAction(m));
-            WeakReferenceMessenger.Default.Register<DashboardHostViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
+            //WeakReferenceMessenger.Default.Register<DashboardHostViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
         }
 
         void SubscribeEvents()
@@ -886,13 +886,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Messages
-        void SettingsChangedAction(SettingsChangedEventArgs msg)
-        {
-            if (msg is not null)
-            {
 
-            }
-        }
         void GcodesChangedAction(GcodesChangedMessage msg)
         {
             if (msg is not null)
@@ -1224,15 +1218,15 @@ namespace PrintCostCalculator3d.ViewModels
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadCalculationsAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Dashboard_Tabs,
                         ApplicationSettingsKey.Calculation_SelectedInfoTab,
 
@@ -1282,7 +1276,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Company_Logo,
                         ApplicationSettingsKey.Company_LogoWidth,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -1290,13 +1284,13 @@ namespace PrintCostCalculator3d.ViewModels
                             IsLoading = true;
 
                             // General
-                            Tabs = DatabaseHandler.GetSettingsObject<ObservableCollection<DashboardTabContentType>>(settings, ApplicationSettingsKey.Dashboard_Tabs, new());
+                            Tabs = DatabaseHandler.GetSettingsObject<ObservableCollection<DashboardTabContentType>>(settings, ApplicationSettingsKey.Dashboard_Tabs, []);
                             SelectedInfoTab = DatabaseHandler.GetSettingsObject<int>(settings, ApplicationSettingsKey.Calculation_SelectedInfoTab);
 
                             SetLoadedCalculationAsSelected = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_SetLoadedCalculationAsSelected);
                             ReloadCalculationsOnStartup = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ReloadCalculationsOnStartup);
 
-                            PrinterConfigs = DatabaseHandler.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, new());
+                            PrinterConfigs = DatabaseHandler.GetSettingsObject<ObservableCollection<SlicerPrinterConfiguration>>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfigs, []);
                             PrinterConfig = DatabaseHandler.GetSettingsObject<SlicerPrinterConfiguration>(settings, ApplicationSettingsKey.GcodeParser_PrinterConfig);
                             PreferValuesInCommentsFromKnownSlicers = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
 
@@ -1340,7 +1334,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CompanyWebsite = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
                             CompanyEmail = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
                             CompanyLogoPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
-                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, Array.Empty<byte>());
                             CompanyLogoWidth = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
@@ -1390,7 +1384,7 @@ namespace PrintCostCalculator3d.ViewModels
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
                         CreateCalculationViewInfos();
 
                         TotalPrice = Calculations?.Sum(calc => calc.TotalCosts);
@@ -1617,7 +1611,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    ObservableCollection<Gcode> _files = new();
+                    ObservableCollection<Gcode> _files = [];
                     System.Windows.Forms.OpenFileDialog openFileDialog = new()
                     {
                         Filter = StaticStrings.FilterGCodeFile,
@@ -1835,7 +1829,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
-                List<Gcode> failedGcodes = new();
+                List<Gcode> failedGcodes = [];
                 ObservableCollection<_File> gcodes = new(
                     SelectedGcodeFiles
                     .Cast<Gcode>()
@@ -2047,8 +2041,11 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 ObservableCollection<Stl> _files = new(SelectedStlFiles.Cast<Stl>().ToList());
 
-                CustomDialog _dialog = new() { Title = Strings.PrepareSlicing };
-                _dialog.Style = Application.Current.FindResource("FullWidthDialogStyle") as Style;
+                CustomDialog _dialog = new()
+                {
+                    Title = Strings.PrepareSlicing,
+                    Style = Application.Current.FindResource("FullWidthDialogStyle") as Style
+                };
 
                 SliceStlDialogViewModel newSlicerDialogViewModel = new(async instance =>
                 {
@@ -2552,7 +2549,7 @@ namespace PrintCostCalculator3d.ViewModels
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
                     SelectedCalculationsView = AllCalcsSelected
-                        ? new ArrayList()
+                        ? []
                         : new ArrayList(CalculationViews.OfType<CalculationViewInfo>()
                                     .ToList());
                     AllCalcsSelected = !AllCalcsSelected;
@@ -2767,10 +2764,10 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations = new()
-                            {
+                            ObservableCollection<Calculation3d> calculations =
+                            [
                                 currentCalculation
-                            };
+                            ];
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
@@ -2906,7 +2903,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await LoadDatabaseSettingsAction();
 
                 string currencyCulture = await DatabaseHandler.Instance.GetSettingsObjectAsync(ApplicationSettingsKey.General_OverwriteCultureCode, "en-US");
-                CultureInfo currentCulture = new CultureInfo(currencyCulture);
+                CultureInfo currentCulture = new(currencyCulture);
                 string filePath = string.Empty;
                 string fileName = currentCalculation?.Name;
                 if (currentCalculation.Customer is not null)
@@ -3180,7 +3177,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 int filesCount = filesList.SelectMany(list => list).Distinct().Count();
                 int filesDone = 0;
-                Dictionary<int, int> overallProgress = new();
+                Dictionary<int, int> overallProgress = [];
                 for (int i = 0; i < filesCount; i++)
                 {
                     overallProgress.Add(i, 0);
@@ -3188,7 +3185,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 foreach (List<string> files in filesList)
                 {
-                    List<Task> tasks = new();
+                    List<Task> tasks = [];
                     for (int i = 0; i < files.Count; i++)
                     {
                         string file = files[i];
