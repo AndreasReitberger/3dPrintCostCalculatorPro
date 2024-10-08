@@ -27,7 +27,7 @@ namespace PrintCostCalculator3d.Utilities
                 string json = reader.ReadToEnd();
                 _secrets = JObject.Parse(json);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -50,14 +50,14 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     var path = name.Split(':');
 
-                    JToken node = _secrets[path[0]];
+                    JToken? node = _secrets?[path[0]];
                     for (int index = 1; index < path.Length; index++)
                     {
-                        node = node[path[index]];
+                        node = node?[path[index]];
                     }
-                    return node.ToString();
+                    return node?.ToString() ?? string.Empty;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     return string.Empty;
                 }

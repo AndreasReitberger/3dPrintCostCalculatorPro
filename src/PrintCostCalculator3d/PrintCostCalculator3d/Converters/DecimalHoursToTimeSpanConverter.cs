@@ -30,10 +30,10 @@ namespace PrintCostCalculator3d.Converters
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            TimeSpan ts = (TimeSpan)value;
+            TimeSpan? ts = (TimeSpan)value;
             if (ts == null)
                 return 0;
-            return ts.TotalHours;
+            return ts?.TotalHours ?? 0;
             //throw new NotImplementedException();
         }
     }

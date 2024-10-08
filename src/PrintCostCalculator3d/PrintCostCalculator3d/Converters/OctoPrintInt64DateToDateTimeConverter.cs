@@ -33,10 +33,10 @@ namespace PrintCostCalculator3d.Converters
         {
             try
             {
-                DateTime dt = (DateTime)value;
+                DateTime? dt = (DateTime)value;
                 if (dt == null)
                     return 0;
-                return dt.Ticks;
+                return dt?.Ticks ?? 0;
                 //throw new NotImplementedException();
             }
             catch (Exception)

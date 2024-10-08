@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Globalization;
 using System.Windows.Data;
 
 namespace PrintCostCalculator3d.Converters
@@ -28,11 +23,10 @@ namespace PrintCostCalculator3d.Converters
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            TimeSpan ts = (TimeSpan)value;
+            TimeSpan? ts = (TimeSpan)value;
             if (ts == null)
                 return 0;
-            return ts.TotalSeconds;
-            //throw new NotImplementedException();
+            return ts?.TotalSeconds ?? 0;
         }
     }
 }

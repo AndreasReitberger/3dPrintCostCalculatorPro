@@ -26,10 +26,10 @@ namespace PrintCostCalculator3d.Converters
         {
             try
             {
-                TimeSpan ts = (TimeSpan)value;
+                TimeSpan? ts = (TimeSpan)value;
                 if (ts == null)
                     return 0;
-                return ts.TotalSeconds;
+                return ts?.TotalSeconds ?? 0;
                 //throw new NotImplementedException();
             }
             catch (Exception)

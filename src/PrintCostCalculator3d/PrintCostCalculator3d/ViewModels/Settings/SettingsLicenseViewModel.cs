@@ -44,7 +44,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [ObservableProperty]
         SecureString? licenseKey;// = new();
-        partial void OnLicenseKeyChanged(SecureString value) => ValidateLicenseKey();
+        partial void OnLicenseKeyChanged(SecureString? value) => ValidateLicenseKey();
 
         [ObservableProperty]
         bool isLicenseKeyEmpty;

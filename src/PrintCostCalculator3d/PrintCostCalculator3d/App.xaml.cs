@@ -31,8 +31,8 @@ namespace PrintCostCalculator3d
         #region Variables
         const string GUID = "6A3F34B2-161F-4F70-A8BC-A19C40F79CFD";
 
-        Mutex _mutex;
-        DispatcherTimer _dispatcherTimer;
+        Mutex? _mutex;
+        DispatcherTimer? _dispatcherTimer;
 
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         readonly SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
