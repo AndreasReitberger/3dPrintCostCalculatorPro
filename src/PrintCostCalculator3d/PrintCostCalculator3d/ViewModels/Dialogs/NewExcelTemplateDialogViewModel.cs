@@ -7,6 +7,7 @@ using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -277,17 +278,34 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             if (!string.IsNullOrEmpty(TemplatePath))
             {
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
+                if (ExcelSheets?.Count == 0)
+                {
+                    _dialogCoordinator?.ShowMessageAsync(this, 
+                        Strings.DialogExcelWorksheetsNotFoundHeadline,
+                        Strings.DialogExcelWorksheetsNotFoundContent, MessageDialogStyle.Affirmative
+                        );
+                    TemplatePath = string.Empty;
+                }
             }
         }
 
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
         void BrowseFileAction()
         {
-            string templatePath = FileManager.BrowseFile(StaticStrings.FilterExcelFile, TemplatePath);
+            FileInfo? info = !string.IsNullOrEmpty(TemplatePath) ? new(TemplatePath) : null;
+            string templatePath = FileManager.BrowseFile(StaticStrings.FilterExcelFile, info?.DirectoryName, info?.Name);
             if (!string.IsNullOrEmpty(templatePath))
             {
                 TemplatePath = templatePath;
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
+                if (ExcelSheets?.Count == 0)
+                {
+                    _dialogCoordinator?.ShowMessageAsync(this,
+                        Strings.DialogExcelWorksheetsNotFoundHeadline,
+                        Strings.DialogExcelWorksheetsNotFoundContent, MessageDialogStyle.Affirmative
+                        );
+                    TemplatePath = string.Empty;
+                }
             }
         }
 

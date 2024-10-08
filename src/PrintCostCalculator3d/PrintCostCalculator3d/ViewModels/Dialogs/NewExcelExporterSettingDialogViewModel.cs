@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Worksheet = temp.WorkSheetName;
                 Property = temp.Attribute;
 
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -104,7 +104,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == this.Target).ToList();
+            Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == Target).ToList();
             if (!IsEdit && Attributes.Count > 0)
                 Property = Attributes[0];
         }

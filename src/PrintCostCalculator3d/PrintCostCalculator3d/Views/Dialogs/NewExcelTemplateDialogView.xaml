@@ -185,7 +185,7 @@
                     </ComboBox>
                 </DockPanel>
 
-                <!-- Default Printers -->
+                <!-- Settings -->
                 <GroupBox
                     Margin="5,10"
                     MinWidth="250">
@@ -332,7 +332,7 @@
                             <CustomControls:MultiSelectListBox.ItemContainerStyle>
                                 <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                    <Setter Property="IsSelected" Value="{Binding Selected}"/>
+                                    <!--<Setter Property="IsSelected" Value="{Binding Selected}"/>-->
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="{x:Type ListBoxItem}">

@@ -82,7 +82,6 @@ namespace PrintCostCalculator3d.Models.Files
                     InitialDirectory = root,
                     FileName = filename,
                 };
-
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
                     return openFileDialog.FileName;

@@ -71,7 +71,8 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray8}" />
                         </Style>
                     </Border.Style>
-                    <Grid>
+                    <Grid
+                        >
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" MinWidth="250"/>
                             <ColumnDefinition Width="4"/>
@@ -207,6 +208,8 @@
                                 Margin="5,10"
                                 DockPanel.Dock="Top"
                                 Height="38"
+                                TextWrapping="WrapWithOverflow"
+                                Width="Auto"
                                 >
                                 <TextBox.Text>
                                     <Binding Path="SelectedTemplateView.TemplatePath" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">

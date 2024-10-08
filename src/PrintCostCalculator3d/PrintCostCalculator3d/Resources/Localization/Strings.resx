@@ -6776,4 +6776,87 @@
     <value>Zip code</value>
     <comment>v1.2.10</comment>
   </data>
+  <data name="ClearEventList" xml:space="preserve">
+    <value />
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelProgress" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MaterialIsSealed" xml:space="preserve">
+    <value />
+  </data>
+  <data name="OfferIdLabel" xml:space="preserve">
+    <value />
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value />
+  </data>
+  <data name="OverwriteCurrencySymbol" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FileFilterDatabase1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SettingsDatabase1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SettingsGroupDatabase1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ToolTip_GcodeFiles1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="RunChecker" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AppNameSubversionServer" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelReplaceWith" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelSearchFor" xml:space="preserve">
+    <value />
+  </data>
+  <data name="RunSearchAndReplace" xml:space="preserve">
+    <value />
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
+    <value>No worksheets found!</value>
+    <comment>1.5.1</comment>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
+    <value>No Excel worksheets have been found in the selected template file. Please check if the file is not opened by Excel or locked by another process. Then, please try again.</value>
+    <comment>1.5.1</comment>
+  </data>
 </root>
