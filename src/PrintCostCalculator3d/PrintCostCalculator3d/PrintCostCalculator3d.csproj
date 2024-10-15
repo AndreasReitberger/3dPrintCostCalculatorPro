@@ -145,8 +145,8 @@
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
     <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
     <PackageReference Include="LexOfficeSharpApi" Version="1.0.7-preview" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.0" />
-	<PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.1" />
+	<PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
     <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
@@ -163,9 +163,9 @@
     <!--<PackageReference Include="nUpdate" Version="4.0.0" />-->
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
     <!--<PackageReference Include="RestSharp" Version="110.2.0" />-->
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.1.52" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.1.52" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.1.52" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.1.53" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.1.53" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.1.53" />
     <PackageReference Include="System.Management" Version="8.0.0" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.5" />
   </ItemGroup>
