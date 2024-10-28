@@ -9,9 +9,10 @@ $BuildPath = "$PSScriptRoot\Build"
 
 # Target framework and runtime identifier
 # win10-x64 is required - don't use win-x64 because of: https://github.com/PowerShell/PowerShell/issues/7909
-$TargetFramework = "net7.0-windows10.0.19041.0"
+$TargetFramework = "net8.0-windows10.0.19041.0"
+#$TargetFramework = "net7.0-windows10.0.19041.0"
 #$TargetFramework = "net6.0-windows10.0.17763.0"
-$RuntimeIdentifier = "win10-x64"
+$RuntimeIdentifier = "win-x64"
 
 # Remove old build and generated files
 if (Test-Path -Path $BuildPath) {
@@ -25,7 +26,7 @@ if (Test-Path -Path $BuildPath) {
 $Date = Get-Date
 $Patch = 0
 $VersionString = "$($Date.Year).$($Date.Month).$($Date.Day).$Patch"
-$VersionString = "1.5.0.$Patch"
+$VersionString = "1.5.1.$Patch"
 
 # Update assembly version
 $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
@@ -83,7 +84,7 @@ Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostC
 # Test if build is available
 if(-not(Test-Path -Path "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\PrintCostCalculator3d.exe" -PathType Leaf))
 {
-    Write-Error "Could not find release build. Is .NET SDK 7.0 or later installed?" -ErrorAction Stop
+    Write-Error "Could not find release build. Is .NET SDK 8.0 or later installed?" -ErrorAction Stop
 }
 
 # Create folder
