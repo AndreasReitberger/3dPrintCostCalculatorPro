@@ -322,7 +322,7 @@
     </Target>
     <!---->
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
+	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
     </Target>
 	
 </Project>
