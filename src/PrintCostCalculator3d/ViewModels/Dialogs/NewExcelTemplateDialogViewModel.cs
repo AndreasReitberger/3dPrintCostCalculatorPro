@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
                 if (ExcelSheets?.Count == 0)
                 {
-                    _dialogCoordinator?.ShowMessageAsync(this, 
+                    _dialogCoordinator?.ShowMessageAsync(this,
                         Strings.DialogExcelWorksheetsNotFoundHeadline,
                         Strings.DialogExcelWorksheetsNotFoundContent, MessageDialogStyle.Affirmative
                         );

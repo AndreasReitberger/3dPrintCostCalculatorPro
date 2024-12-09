@@ -68,7 +68,7 @@ namespace PrintCostCalculator3d
             {
 #if DEBUG
                 _ = new BindingErrorListener(msg =>
-                {                 
+                {
                     Debugger.Break();
                 });
 #endif
