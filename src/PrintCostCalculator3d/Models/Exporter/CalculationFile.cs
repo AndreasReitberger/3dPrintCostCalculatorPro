@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                throw exc;
+                throw;
             }
         }
 
@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                throw exc;
+                throw;
             }
         }
         public static bool Load(string path, out Calculation3d calc)
@@ -74,7 +74,7 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                throw exc;
+                throw;
             }
         }
         public static bool Load(string path, out Calculation3d[] calcs)
@@ -97,7 +97,7 @@ namespace PrintCostCalculator3d.Models.Exporter
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                throw exc;
+                throw;
             }
         }
 

@@ -304,7 +304,7 @@ namespace PrintCostCalculator3d.ViewModels
                     // Refresh list
                     await Task.Run(LoadSlicerConfigsAction);
                     await Task.Delay(50);
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == printerConfig?.Id));
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == PrinterConfig?.Id));
                 }
             }
             catch (Exception exc)
