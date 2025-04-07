@@ -953,7 +953,7 @@
                         </ScrollViewer>
                     </Grid>
                 </TabItem>
-
+                <!-- Printers -->
                 <TabItem>
                     <TabItem.Header>
                         <!-- Header="{x:Static localization:Strings.Printers}" -->
@@ -1379,6 +1379,173 @@
                                                                     </mah:NumericUpDown.Value>
                                                                 </mah:NumericUpDown>
                                                             </DockPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </GroupBox>
+                                                
+                                                <!-- Filament Dryer -->
+                                                <GroupBox 
+                                                    Style="{StaticResource WithoutHeaderGroupBox}"
+                                                    Margin="5"
+                                                    >
+                                                    <StackPanel>
+                                                        <DockPanel>
+                                                            <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.InfoFilamentDryer}" 
+                                                                    Style="{StaticResource HelpImageRectangle}" Margin="10,5">
+                                                                <Rectangle.Resources>
+                                                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                                </Rectangle.Resources>
+                                                            </Rectangle>
+
+                                                            <ToggleButton 
+                                                                x:Name="tglFilamentDryerWear"
+                                                                DockPanel.Dock="Right"
+                                                                Style="{StaticResource EditToggleButton}"/>
+
+                                                            <CheckBox 
+                                                                x:Name="ckbFilamentApplyFilamentDryerWearCosts" 
+                                                                Content="{x:Static localization:Strings.TakeFilamentWearCostsIntoAccount}" 
+                                                                IsChecked="{Binding ApplyFilamentDryingCosts}" Margin="12,5,5,5" MinHeight="32"/>
+                                                        </DockPanel>
+                                                        <StackPanel
+                                                            Visibility="{Binding ElementName=tglFilamentDryerWear, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                            >
+                                                            <!-- Replacement costs -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Layers}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelReplacemenCostsManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="C2"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="FilamentDryerReplacementCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <!-- Wear factor -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Fuse}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelWearFactorPerPrintJob}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <TextBlock Text="{Binding FilamentDryerWearCostsPerPrintJob, StringFormat={}{0:C2}}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Maximum="100" 
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="{}{0:N2}%"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="FilamentDryerWearFactorPerPrintJob" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+                                                            <TextBlock
+                                                                
+                                                                Margin="5"
+                                                                Text="{Binding FilamentDryerWearCostsPerPrintJob, StringFormat={}{0:C2}}"
+                                                                Style="{StaticResource MessageTextBlock}"
+                                                                TextWrapping="Wrap"
+                                                                />
+
+                                                            <Separator
+                                                                Height="1"
+                                                                Style="{StaticResource DefaultSeparator}"
+                                                                />
+
+                                                            <!-- Energy Costs -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=GeneratorPortable}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelEnergyCostsMandatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <TextBlock Text="{Binding FilamentDryerEnergyCosts, StringFormat={}{0:C2}/kWh}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0"
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="C2"
+                                                                    ToolTip="{x:Static localization:Strings.ToolTip_EnergyPrice}"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="FilamentDryerEnergyCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=PowerOn}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelPowerConsumption}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <TextBlock Text="kW" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0"
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="N2"
+                                                                    ToolTip="{x:Static localization:Strings.Tooltip_PowerConsumption}"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="FilamentDryerEnergyConsumption" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Clock}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelDuration}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <TextBlock Text="{x:Static localization:Strings.Hours}" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0"
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="N2"
+                                                                    ToolTip="{x:Static localization:Strings.DurationDrying}"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="FilamentDryerDuration" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <TextBlock
+                                                                Margin="5"
+                                                                Text="{Binding FilamentDryerEneryCostsPerPrintJob, StringFormat={}{0:C2}}"
+                                                                Style="{StaticResource MessageTextBlock}"
+                                                                TextWrapping="Wrap"
+                                                                />
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </GroupBox>

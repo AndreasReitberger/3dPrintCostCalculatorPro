@@ -6532,6 +6532,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Hours ähnelt.
+        /// </summary>
+        public static string Hours {
+            get {
+                return ResourceManager.GetString("Hours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Hungary ähnelt.
         /// </summary>
         public static string Hungary {
@@ -6645,6 +6654,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string InfoFactorToCalculateWeightOutOfLiterOrMililiter {
             get {
                 return ResourceManager.GetString("InfoFactorToCalculateWeightOutOfLiterOrMililiter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the costs for a Filament Dryer station into account. ähnelt.
+        /// </summary>
+        public static string InfoFilamentDryer {
+            get {
+                return ResourceManager.GetString("InfoFilamentDryer", resourceCulture);
             }
         }
         
@@ -8301,6 +8319,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string LabelPortMandatory {
             get {
                 return ResourceManager.GetString("LabelPortMandatory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Power consumption: ähnelt.
+        /// </summary>
+        public static string LabelPowerConsumption {
+            get {
+                return ResourceManager.GetString("LabelPowerConsumption", resourceCulture);
             }
         }
         
@@ -13606,6 +13633,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Take the costs for drying filament into account? ähnelt.
+        /// </summary>
+        public static string TakeFilamentWearCostsIntoAccount {
+            get {
+                return ResourceManager.GetString("TakeFilamentWearCostsIntoAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Take the costs for filter (resin, isporpanol) into accont? ähnelt.
         /// </summary>
         public static string TakeFilterCostIntoAccount {
@@ -13903,15 +13939,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
-        /// </summary>
-        public static string ToolTip_GcodeFiles1 {
-            get {
-                return ResourceManager.GetString("ToolTip_GcodeFiles1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Whether to set the handling fee for each file or only once per calculation job. ähnelt.
         /// </summary>
         public static string ToolTip_HandlingFeeSettings {
@@ -13971,6 +13998,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string ToolTip_OpenGCodeEditor {
             get {
                 return ResourceManager.GetString("ToolTip_OpenGCodeEditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Add the power consumption in kW here. ähnelt.
+        /// </summary>
+        public static string Tooltip_PowerConsumption {
+            get {
+                return ResourceManager.GetString("Tooltip_PowerConsumption", resourceCulture);
             }
         }
         

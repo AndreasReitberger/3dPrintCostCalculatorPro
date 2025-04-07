@@ -6819,9 +6819,6 @@
     <value>Spool weight</value>
     <comment>v1.2.11</comment>
   </data>
-  <data name="ToolTip_GcodeFiles1" xml:space="preserve">
-    <value />
-  </data>
   <data name="CreateCopies" xml:space="preserve">
     <value>Create copies</value>
     <comment>1.5.1</comment>
@@ -6837,5 +6834,25 @@
   <data name="RunSlicer" xml:space="preserve">
     <value>Run slicer</value>
     <comment>0.0.7-beta</comment>
+  </data>
+  <data name="InfoFilamentDryer" xml:space="preserve">
+    <value>This takes the costs for a Filament Dryer station into account.</value>
+    <comment>1.5.1</comment>
+  </data>
+  <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
+    <value>Take the costs for drying filament into account?</value>
+    <comment>1.5.1</comment>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Hours</value>
+    <comment>1.5.1</comment>
+  </data>
+  <data name="LabelPowerConsumption" xml:space="preserve">
+    <value>Power consumption:</value>
+    <comment>1.5.1</comment>
+  </data>
+  <data name="Tooltip_PowerConsumption" xml:space="preserve">
+    <value>Add the power consumption in kW here.</value>
+    <comment>1.5.1</comment>
   </data>
 </root>
