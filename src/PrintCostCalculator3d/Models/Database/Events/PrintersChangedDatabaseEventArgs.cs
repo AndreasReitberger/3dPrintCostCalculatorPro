@@ -7,7 +7,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class PrintersChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<Printer3d> Printers { get; set; } = new();
+        public List<Printer3d> Printers { get; set; } = [];
         #endregion
 
         #region Overrides

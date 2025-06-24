@@ -117,19 +117,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Slicer_Slicers,
                         ApplicationSettingsKey.Slicer_ActiveSlicer,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
                         {
                             IsLoading = true;
 
-                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, []);
                             //Slicers.CollectionChanged += Slicers_CollectionChanged;
 
                             Slicer = DatabaseHandler.GetSettingsObject<Slicer3d>(settings, ApplicationSettingsKey.EventLogger_AmountSavedLogs);

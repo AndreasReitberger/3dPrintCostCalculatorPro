@@ -7,7 +7,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class CustomersChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<Customer3d> Customers { get; set; } = new();
+        public List<Customer3d> Customers { get; set; } = [];
         #endregion
 
         #region Overrides

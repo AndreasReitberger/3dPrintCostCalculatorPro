@@ -23,24 +23,24 @@ namespace PrintCostCalculator3d.Models.Singleton
         #endregion
 
         #region Collections
-        public static List<Calculation3d> Calculations { get; set; } = new();
-        public static List<Printer3d> Printers { get; set; } = new();
-        public static List<Material3d> Materials { get; set; } = new();
-        public static List<Material3dType> MaterialTypes { get; set; } = new();
-        public static List<Customer3d> Customers { get; set; } = new();
-        public static List<Workstep> Worksteps { get; set; } = new();
-        public static List<WorkstepCategory> WorkstepCategories { get; set; } = new();
-        public static List<HourlyMachineRate> HourlyMachineRates { get; set; } = new();
-        public static List<File3d> Files { get; set; } = new();
-        public static List<Manufacturer> Manufacturers { get; set; } = new();
-        public static List<Calculation3dProfile> CalculationProfiles { get; set; } = new();
-        public static List<Item3d> Items { get; set; } = new();
+        public static List<Calculation3d> Calculations { get; set; } = [];
+        public static List<Printer3d> Printers { get; set; } = [];
+        public static List<Material3d> Materials { get; set; } = [];
+        public static List<Material3dType> MaterialTypes { get; set; } = [];
+        public static List<Customer3d> Customers { get; set; } = [];
+        public static List<Workstep> Worksteps { get; set; } = [];
+        public static List<WorkstepCategory> WorkstepCategories { get; set; } = [];
+        public static List<HourlyMachineRate> HourlyMachineRates { get; set; } = [];
+        public static List<File3d> Files { get; set; } = [];
+        public static List<Manufacturer> Manufacturers { get; set; } = [];
+        public static List<Calculation3dProfile> CalculationProfiles { get; set; } = [];
+        public static List<Item3d> Items { get; set; } = [];
 
         // Presets
-        public static ObservableCollection<Printer3d> DefaultPrinters { get; set; } = new();
-        public static ObservableCollection<Material3d> DefaultMaterials { get; set; } = new();
-        public static ObservableCollection<Material3dType> DefaultMaterialTypes { get; set; } = new();
-        public static ObservableCollection<Manufacturer> DefaultManufacturers { get; set; } = new();
+        public static ObservableCollection<Printer3d> DefaultPrinters { get; set; } = [];
+        public static ObservableCollection<Material3d> DefaultMaterials { get; set; } = [];
+        public static ObservableCollection<Material3dType> DefaultMaterialTypes { get; set; } = [];
+        public static ObservableCollection<Manufacturer> DefaultManufacturers { get; set; } = [];
         #endregion
     }
 }

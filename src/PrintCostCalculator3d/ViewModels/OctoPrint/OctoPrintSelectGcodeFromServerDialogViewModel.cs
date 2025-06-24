@@ -210,11 +210,11 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.OctoPrint_Servers,
 
-                    });
+                    ]);
 
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -222,7 +222,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, []);
                             SelectedServer = Servers?.FirstOrDefault();
 
                             Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());

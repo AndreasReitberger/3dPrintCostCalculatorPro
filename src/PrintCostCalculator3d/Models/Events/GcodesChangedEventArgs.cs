@@ -7,9 +7,9 @@ namespace PrintCostCalculator3d.Models.Events
 {
     public class GcodesChangedEventArgs : EventArgs
     {
-        public List<Gcode> NewItems { get; set; } = new List<Gcode>();
-        public List<Gcode> OldItems { get; set; } = new List<Gcode>();
+        public List<Gcode> NewItems { get; set; } = [];
+        public List<Gcode> OldItems { get; set; } = [];
         public NotifyCollectionChangedAction Action { get; set; } = NotifyCollectionChangedAction.Add;
-        public ObservableCollection<Gcode> Gcodes { get; set; } = new ObservableCollection<Gcode>();
+        public ObservableCollection<Gcode> Gcodes { get; set; } = [];
     }
 }

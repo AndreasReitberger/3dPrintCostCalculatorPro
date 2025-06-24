@@ -6587,4 +6587,22 @@
   <data name="RunSlicer" xml:space="preserve">
     <value>Slicer starten</value>
   </data>
+  <data name="InfoFilamentDryer" xml:space="preserve">
+    <value>Berücksichtigt die Kosten für eine Filament-Trocknungsstation.</value>
+  </data>
+  <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
+    <value>Kosten für das Filament-Trocknen mit berücksichtigen?</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Stunden</value>
+  </data>
+  <data name="LabelPowerConsumption" xml:space="preserve">
+    <value>Leistungsverbrauch:</value>
+  </data>
+  <data name="Tooltip_PowerConsumption" xml:space="preserve">
+    <value>Gib die Leistnungsaufnahme in kW hier an.</value>
+  </data>
+  <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value>Funktion noch nicht verfügbar!</value>
+  </data>
 </root>

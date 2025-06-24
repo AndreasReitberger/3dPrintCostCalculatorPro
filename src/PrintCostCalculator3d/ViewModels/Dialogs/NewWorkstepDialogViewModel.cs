@@ -93,10 +93,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadWorkstepCategoriesAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewWorkstepDialogViewModel));
             }
@@ -123,7 +123,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<WorkstepCategory> categories = await DatabaseHandler.Instance.GetWorkstepCategoriesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Categories = new ObservableCollection<WorkstepCategory>(categories) ?? new();
+                        Categories = new ObservableCollection<WorkstepCategory>(categories) ?? [];
                     });
                 });
             }

@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Printer3dSlicerConfig> configs = await DatabaseHandler.Instance.GetSlicerConfigsWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync((Action)(() =>
             {
-                Configs = new(configs ?? new());
+                Configs = new(configs ?? []);
             }));
         }
         #endregion

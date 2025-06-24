@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.Utilities
 
         public static List<File3d> CsvToFiles(string fileName)
         {
-            List<File3d> files = new();
+            List<File3d> files = [];
             CsvConfiguration config = new(CultureInfo.InvariantCulture)
             {
                 NewLine = Environment.NewLine,

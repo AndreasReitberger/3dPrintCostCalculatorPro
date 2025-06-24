@@ -12,8 +12,8 @@ namespace PrintCostCalculator3d.Models.Documentation
     {
         public const string DocumentationBaseUrl = @"https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
 
-        public static List<DocumentationInfo> List => new List<DocumentationInfo>
-        {
+        public static List<DocumentationInfo> List =>
+        [
             new DocumentationInfo(DocumentationIdentifier.MachineHourRateCalculator, @"module/maschinenstundensatz-berechnen"),
             new DocumentationInfo(DocumentationIdentifier.RepetierServerProDashboard, @"module/repetier-server-pro-dashboard/"),
             new DocumentationInfo(DocumentationIdentifier.OctoPrintDashboard, @"module/octoprint-dashboard/"),
@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d.Models.Documentation
 
             new DocumentationInfo(DocumentationIdentifier.FirebaseSync, @"einstellungen/migration-der-daten-fuer-version-3-0/"),
 
-        };
+        ];
 
         // Get localized documentation url (if available), else return the english page
         public static string CreateUrl(DocumentationIdentifier documentationIdentifier)

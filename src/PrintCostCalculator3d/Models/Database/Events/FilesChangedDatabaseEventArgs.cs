@@ -6,7 +6,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class FilesChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<File3d> Files { get; set; } = new();
+        public List<File3d> Files { get; set; } = [];
         #endregion
 
         #region Overrides

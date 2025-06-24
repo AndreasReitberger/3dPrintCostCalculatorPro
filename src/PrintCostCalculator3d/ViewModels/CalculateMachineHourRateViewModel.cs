@@ -145,18 +145,18 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadPrintersAction(),
                     LoadHourlyMachineRatesAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -202,7 +202,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         IsLoadingPrinters = false;
                     });
                 });
@@ -230,7 +230,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? new();
+                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? [];
                         CreateViewInfos();
                     });
                 });

@@ -114,15 +114,15 @@ namespace PrintCostCalculator3d.ViewModels
 
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_DefaultMaterialsLib,
                         ApplicationSettingsKey.Calculation_DefaultPrintersLib,
                         ApplicationSettingsKey.Calculation_DefaultWorkstepsLib,
 
                         ApplicationSettingsKey.General_OpenCalculationResultView,
                         ApplicationSettingsKey.Calculation_UseVolumeForCalculation,
-                    });
+                    ]);
 
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -130,9 +130,9 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            SelectedMaterials = DatabaseHandler.GetSettingsObject<List<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
-                            SelectedPrinters = DatabaseHandler.GetSettingsObject<List<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
-                            SelectedWorksteps = DatabaseHandler.GetSettingsObject<List<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+                            SelectedMaterials = DatabaseHandler.GetSettingsObject<List<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, []);
+                            SelectedPrinters = DatabaseHandler.GetSettingsObject<List<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, []);
+                            SelectedWorksteps = DatabaseHandler.GetSettingsObject<List<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, []);
 
                             OpenCalculationResultView = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.General_OpenCalculationResultView, true);
                             UseVolumeForCalculation = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_UseVolumeForCalculation, true);
@@ -174,7 +174,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         IsLoadingPrinters = false;
                     });
                 });
@@ -205,7 +205,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
                         IsLoadingMaterials = false;
                     });
                 });
@@ -236,7 +236,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
                         IsLoadingWorksteps = false;
                     });
                 });

@@ -166,8 +166,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Exporter_AddCompanyInfo,
                         ApplicationSettingsKey.Exporter_AddLogo,
                         ApplicationSettingsKey.Exporter_AddVatId,
@@ -182,7 +182,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Exporter_AddChart,
                         ApplicationSettingsKey.Exporter_AddAttributionLine,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

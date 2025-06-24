@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Properties
         // Collection with ID, Name, Username, Password
-        ObservableCollection<LicenseInfo> _licenses = new();
+        ObservableCollection<LicenseInfo> _licenses = [];
         public ObservableCollection<LicenseInfo> Licenses
         {
             get => _licenses;
@@ -258,7 +258,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, encrpytedJsonString);
                 var t = encryptor.Decrypt(encrpytedJsonString, SecureStringHelper.ConvertToString(_masterPassword));
 #else
-                string JsonString = JsonConvertHelper.ToSettingsString(ToSerializeableList(Licenses?.ToList() ?? new List<LicenseInfo>()));
+                string JsonString = JsonConvertHelper.ToSettingsString(ToSerializeableList(Licenses?.ToList() ?? []));
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Licenses, JsonString);
 #endif
                 DispatchManager.UpdateUIThreadSave(() =>

@@ -446,8 +446,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Exporter_AddCompanyInfo,
                         ApplicationSettingsKey.Exporter_AddLogo,
                         ApplicationSettingsKey.Exporter_AddVatId,
@@ -477,7 +477,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         ApplicationSettingsKey.Company_Logo,
                         ApplicationSettingsKey.Company_LogoWidth,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -683,10 +683,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             {
                                 try
                                 {
-                                    ObservableCollection<Calculation3d> calculations = new()
-                                    {
+                                    ObservableCollection<Calculation3d> calculations =
+                                    [
                                         SelectedCalculation
-                                    };
+                                    ];
                                     bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                                 }
                                 catch (Exception exc)

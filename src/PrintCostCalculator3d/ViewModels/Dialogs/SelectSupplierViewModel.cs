@@ -80,7 +80,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Supplier> suppliers = await DatabaseHandler.Instance.GetSuppliersWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Suppliers = new(suppliers ?? new());
+                Suppliers = new(suppliers ?? []);
             });
         }
         #endregion

@@ -88,7 +88,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Materials = new(materials ?? new());
+                Materials = new(materials ?? []);
                 Material = Materials?.FirstOrDefault();
             });
         }

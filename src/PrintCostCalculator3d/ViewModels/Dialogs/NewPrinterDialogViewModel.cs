@@ -230,27 +230,27 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadManufacturersAction(),
                     LoadSuppliersAction(),
                     LoadHourlyMachineRatesAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Material_DefaultAttributes,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
                         {
                             IsLoading = true;
 
-                            DefaultAttributes = DatabaseHandler.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, new());
+                            DefaultAttributes = DatabaseHandler.GetSettingsObject<ObservableCollection<string>>(settings, ApplicationSettingsKey.Material_DefaultAttributes, []);
                             DefaultAttributes.CollectionChanged += DefaultAttributes_CollectionChanged;
 
                             if (AttributeName == null)
@@ -290,7 +290,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
+                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? [];
                     });
                 });
             }
@@ -317,7 +317,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<Supplier> suppliers = await DatabaseHandler.Instance.GetSuppliersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Suppliers = new ObservableCollection<Supplier>(suppliers) ?? new();
+                        Suppliers = new ObservableCollection<Supplier>(suppliers) ?? [];
                     });
                 });
             }
@@ -344,7 +344,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? new();
+                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? [];
                         //CreateViewInfos();
                     });
                 });

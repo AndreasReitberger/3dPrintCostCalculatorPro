@@ -97,7 +97,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<Action> _delegates = new();
+        List<Action> _delegates = [];
         public List<Action> Delegates
         {
             get => _delegates;

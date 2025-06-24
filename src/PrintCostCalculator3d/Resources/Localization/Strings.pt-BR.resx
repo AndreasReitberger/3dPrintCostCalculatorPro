@@ -4736,4 +4736,22 @@
   <data name="RunSlicer" xml:space="preserve">
     <value>Executar fatiador</value>
   </data>
+  <data name="InfoFilamentDryer" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LabelPowerConsumption" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Tooltip_PowerConsumption" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value />
+  </data>
 </root>

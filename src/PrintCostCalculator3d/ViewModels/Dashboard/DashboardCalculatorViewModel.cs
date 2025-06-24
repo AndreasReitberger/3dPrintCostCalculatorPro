@@ -22,7 +22,6 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.Versioning;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -478,6 +477,77 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, value);
             }
         }
+
+        [ObservableProperty]
+        bool applyFilamentDryingCosts = false;
+        partial void OnApplyFilamentDryingCostsChanged(bool value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_ApplyFilamentDryingCosts, value);
+            }
+        }
+
+        [ObservableProperty]
+        double filamentDryerReplacementCosts = 0;
+        partial void OnFilamentDryerReplacementCostsChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerReplacementCosts, value);
+            }
+            FilamentDryerWearCostsPerPrintJob = FilamentDryerReplacementCosts > 0 ? FilamentDryerReplacementCosts * (FilamentDryerWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double filamentDryerWearFactorPerPrintJob = 0;
+        partial void OnFilamentDryerWearFactorPerPrintJobChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerWearFactorPerPrintJob, value);
+            }
+            FilamentDryerWearCostsPerPrintJob = FilamentDryerReplacementCosts > 0 ? FilamentDryerReplacementCosts * (FilamentDryerWearFactorPerPrintJob / 100) : 0;
+        }
+
+        [ObservableProperty]
+        double filamentDryerWearCostsPerPrintJob = 0;
+
+        [ObservableProperty]
+        double filamentDryerEnergyCosts = 0;
+        partial void OnFilamentDryerEnergyCostsChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyCosts, value);
+            }
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+        }
+
+        [ObservableProperty]
+        double filamentDryerDuration = 0;
+        partial void OnFilamentDryerDurationChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerDuration, value);
+            }
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+        }
+
+        [ObservableProperty]
+        double filamentDryerEnergyConsumption = 0;
+        partial void OnFilamentDryerEnergyConsumptionChanged(double value)
+        {
+            if (!IsLoading)
+            {
+                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyConsumption, value);
+            }
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+        }
+
+        [ObservableProperty]
+        double filamentDryerEnergyCostsPerPrintJob = 0;
         #endregion
 
         #region Resin
@@ -1080,7 +1150,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             Calculations.CollectionChanged += Calculations_CollectionChanged;
 
             Gcode = SharedCalculatorInstance.Gcode;
-            Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.GcodeFiles);
+            Gcodes = [.. SharedCalculatorInstance.GcodeFiles];
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
             //StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
@@ -1125,7 +1195,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 cts = new CancellationTokenSource();
                 foreach (List<string> files in msg.GcodeFiles)
                 {
-                    List<Task> tasks = new();
+                    List<Task> tasks = [];
                     foreach (string file in files)
                     {
                         Gcode gc = new(file);
@@ -1497,8 +1567,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadCustomersAction(),
                     LoadCalculationProfilesAction(),
                     LoadPrintersAction(),
@@ -1506,12 +1576,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LoadWorkstepsAction(),
                     LoadCustomAdditionsAction(),
                     LoadCalculationsAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.General_NewCalculationWhenCalculate,
                         ApplicationSettingsKey.General_OpenCalculationResultView,
 
@@ -1586,12 +1656,19 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint,
                         ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed,
 
+                        ApplicationSettingsKey.Calculation_Filament_ApplyFilamentDryingCosts,
+                        ApplicationSettingsKey.Calculation_Filament_FilamentDryerReplacementCosts,
+                        ApplicationSettingsKey.Calculation_Filament_FilamentDryerWearFactorPerPrintJob,
+                        ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyCosts,
+                        ApplicationSettingsKey.Calculation_Filament_FilamentDryerDuration,
+                        ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyConsumption,
+
                         ApplicationSettingsKey.Calculation_ApplyCustomAdditions,
                         //ApplicationSettingsKey.Calculation_CustomAdditions,
 
                         ApplicationSettingsKey.OctoPrint_ShowFunctions,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -1612,9 +1689,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             // Defaults
                             if (IsInitialVisit)
                             {
-                                DefaultMaterials = DatabaseHandler.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, new());
-                                DefaultPrinters = DatabaseHandler.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, new());
-                                DefaultWorksteps = DatabaseHandler.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, new());
+                                DefaultMaterials = DatabaseHandler.GetSettingsObject<ObservableCollection<Material3d>>(settings, ApplicationSettingsKey.Calculation_DefaultMaterialsLib, []);
+                                DefaultPrinters = DatabaseHandler.GetSettingsObject<ObservableCollection<Printer3d>>(settings, ApplicationSettingsKey.Calculation_DefaultPrintersLib, []);
+                                DefaultWorksteps = DatabaseHandler.GetSettingsObject<ObservableCollection<Workstep>>(settings, ApplicationSettingsKey.Calculation_DefaultWorkstepsLib, []);
                             }
                             // Calculation
                             ApplyCustomer = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomer);
@@ -1680,6 +1757,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             MultiMaterialChangeCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, 1);
                             MultiMaterialChangesPerPrint = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, 0);
                             MultiMaterialAllSelectetMaterialsAreUsed = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, true);
+                            
+                            ApplyFilamentDryingCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyFilamentDryingCosts, false);
+                            FilamentDryerReplacementCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerReplacementCosts, 0);
+                            FilamentDryerWearFactorPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerWearFactorPerPrintJob, 1);
+                            FilamentDryerEnergyCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyCosts, 0);
+                            FilamentDryerDuration = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerDuration, 1);
+                            FilamentDryerEnergyConsumption = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyConsumption, 0);
 
                             ApplyCustomAdditions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomAdditions, false);
                             //CustomAdditions = DatabaseHandler.GetSettingsObject<ObservableCollection<CustomAddition>>(settings, ApplicationSettingsKey.Calculation_CustomAdditions, new());
@@ -1734,7 +1818,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         CreatePrinterViewInfos();
                         IsLoadingPrinters = false;
                     });
@@ -1775,7 +1859,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
                         CreateMaterialViewInfos();
                         IsLoadingMaterials = false;
                     });
@@ -1813,7 +1897,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? new();
+                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
                     });
                 });
 #if PERFORMANCECHECK
@@ -1849,7 +1933,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? new();
+                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? [];
                         CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
                     });
                 });
@@ -1889,7 +1973,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
                         CreateWorkstepViewInfos();
                         IsLoadingWorksteps = false;
                     });
@@ -1930,7 +2014,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
                         CreateCalculationViewInfos();
                         IsLoadingCalculations = false;
                     });
@@ -2163,7 +2247,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     };
                     if (SelectedCustomer is not null)
                     {
-                        newProfile.Customers = new() { SelectedCustomer };
+                        newProfile.Customers = [SelectedCustomer];
                     }
                 }
                 await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(newProfile);
@@ -2397,13 +2481,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
                     Name = string.Empty;
-                    SelectedPrintersView = DefaultPrinters.Count == 0 ? new ArrayList() : new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
+                    SelectedPrintersView = DefaultPrinters.Count == 0 ? [] : new ArrayList(PrinterViews.OfType<PrinterViewInfo>()
                                     .Where(printerview => DefaultPrinters.Contains(printerview.Printer))
                                     .ToList());
-                    SelectedMaterialsView = DefaultMaterials.Count == 0 ? new ArrayList() : new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
+                    SelectedMaterialsView = DefaultMaterials.Count == 0 ? [] : new ArrayList(MaterialViews.OfType<MaterialViewInfo>()
                                     .Where(materialview => DefaultMaterials.Contains(materialview.Material))
                                     .ToList());
-                    SelectedWorkstepsView = DefaultWorksteps.Count == 0 ? new ArrayList() : new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
+                    SelectedWorkstepsView = DefaultWorksteps.Count == 0 ? [] : new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
                                     .Where(workstepview => DefaultWorksteps.Contains(workstepview.Workstep))
                                     .ToList());
                     Files = [];
@@ -2455,10 +2539,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
 
                 ObservableCollection<Printer3d> printers = SelectedPrintersView is not null ?
-                                new ObservableCollection<Printer3d>(SelectedPrintersView.OfType<PrinterViewInfo>().ToList().Select(p => p.Printer).ToList()) :
+                                [.. SelectedPrintersView.OfType<PrinterViewInfo>().ToList().Select(p => p.Printer).ToList()] :
                                 [];
                 ObservableCollection<Material3d> materials = SelectedMaterialsView is not null ?
-                                new ObservableCollection<Material3d>(SelectedMaterialsView.OfType<MaterialViewInfo>().ToList().Select(p => p.Material).ToList()) :
+                                [.. SelectedMaterialsView.OfType<MaterialViewInfo>().ToList().Select(p => p.Material).ToList()] :
                                 [];
 
                 calculation.Name = Name;
@@ -2470,17 +2554,17 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.Printers = printers?.ToList() ?? [];
                 calculation.Materials = materials?.ToList() ?? [];
                 calculation.WorkSteps = SelectedWorkstepsView is not null ?
-                                new List<Workstep>(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()) :
+                                [.. SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()] :
                                 [];
 
                 calculation.WorkStepDurations = calculation.WorkSteps?.Count > 0 ?
-                    new List<WorkstepDuration>(calculation?.WorkSteps
+                    [.. calculation?.WorkSteps
                         ?.Where(ws => ws?.CalculationType == CalculationType.PerHour)
-                        ?.Select(ws => new WorkstepDuration() { Duration = ws.Duration, WorkstepId = ws.Id })) :
+                        ?.Select(ws => new WorkstepDuration() { Duration = ws.Duration, WorkstepId = ws.Id })] :
                         [];
 
                 calculation.CustomAdditions = SelectedCustomAdditions is not null && ApplyCustomAdditions ?
-                                new List<CustomAddition>(SelectedCustomAdditions.OfType<CustomAddition>().ToList()) :
+                                [.. SelectedCustomAdditions.OfType<CustomAddition>().ToList()] :
                                 [];
                 calculation.Rates =
                 [
@@ -2502,8 +2586,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 if (calculation.ApplyProcedureSpecificAdditions)
                 {
                     calculation.Procedure = Procedure;
-                    List<CalculationProcedureParameter> parameters = new();
-                    List<CalculationProcedureParameterAddition> additionalInfo = new();
+                    List<CalculationProcedureParameter> parameters = [];
+                    List<CalculationProcedureParameterAddition> additionalInfo = [];
                     //case Material3dFamily.Filament:
                     if (ApplyNozzleWearCosts)
                     {
@@ -2567,6 +2651,68 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                     Level = CalculationLevel.Printer,
                                     PerFile = true,
                                     PerPiece = true,
+                                });
+                        }
+                    }
+                    if (ApplyFilamentDryingCosts)
+                    {
+                        if (FilamentDryerWearFactorPerPrintJob > 0 && FilamentDryerReplacementCosts > 0)
+                        {
+                            // Needed if the calculation is reloaded later
+                            // Wear factor
+                            additionalInfo =
+                            [
+                                new("replacementcosts", FilamentDryerReplacementCosts),
+                                new("wearfactor", FilamentDryerWearFactorPerPrintJob),
+                            ];
+
+                            parameters =
+                            [
+                                new()
+                                {
+                                    Type = ProcedureParameter.PlainCosts,
+                                    Value = FilamentDryerWearCostsPerPrintJob,
+                                    Additions = additionalInfo,
+                                }
+                            ];
+
+                            calculation.ProcedureAttributes.Add(
+                                new CalculationProcedureAttribute()
+                                {
+                                    Attribute = ProcedureAttribute.Custom,
+                                    Family = Material3dFamily.Filament,
+                                    Parameters = parameters,
+                                    Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
+                                });
+
+                            additionalInfo =
+                            [
+                                new("powerconsumption", FilamentDryerEnergyConsumption),
+                                new("energyprice", FilamentDryerEnergyCosts),
+                                new("duration", FilamentDryerDuration),
+                            ];
+
+                            parameters =
+                            [
+                                new()
+                                {
+                                    Type = ProcedureParameter.PlainCosts,
+                                    Value = FilamentDryerEnergyCostsPerPrintJob ,
+                                    Additions = additionalInfo,
+                                }
+                            ];
+
+                            calculation.ProcedureAttributes.Add(
+                                new CalculationProcedureAttribute()
+                                {
+                                    Attribute = ProcedureAttribute.Custom,
+                                    Family = Material3dFamily.Filament,
+                                    Parameters = parameters,
+                                    Level = CalculationLevel.Printer,
+                                    PerFile = false,
+                                    PerPiece = false,
                                 });
                         }
                     }
@@ -3092,7 +3238,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                ObservableCollection<Stl> _files = new(SelectedStlFiles.Cast<Stl>().ToList());
+                ObservableCollection<Stl> _files = [.. SelectedStlFiles.Cast<Stl>().ToList()];
                 CustomDialog _dialog = new() { Title = Strings.PrepareSlicing };
                 _dialog.Style = Application.Current.FindResource("FullWidthDialogStyle") as Style;
 
@@ -3179,7 +3325,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                ObservableCollection<Stl> _files = new(SelectedStlFiles.Cast<Stl>().ToList());
+                ObservableCollection<Stl> _files = [.. SelectedStlFiles.Cast<Stl>().ToList()];
 
                 ChildWindow _childWindow = new()
                 {
@@ -3621,7 +3767,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 ObservableCollection<Calculation3d> calculations = SelectedCalculationsView is not null ?
-                    new ObservableCollection<Calculation3d>(SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()) :
+                    [.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()] :
                     [];
                 if (calculations.Count == 0) return;
 
@@ -3782,8 +3928,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         FileInfo info = new(filePath);
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations = new();
-                            calculations.Add(currentCalculation);
+                            ObservableCollection<Calculation3d> calculations = [currentCalculation];
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
@@ -4779,7 +4924,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Printer3d> selection = new(SelectedPrintersView.OfType<PrinterViewInfo>().ToList().Select(p => p.Printer).ToList());
+                ObservableCollection<Printer3d> selection = [.. SelectedPrintersView.OfType<PrinterViewInfo>().ToList().Select(p => p.Printer).ToList()];
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Printer3d });
                 PrinterViews = new CollectionViewSource
@@ -4806,7 +4951,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Calculation3d> selection = new(SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation).ToList());
+                ObservableCollection<Calculation3d> selection = [.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation).ToList()];
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
                 CalculationViews = new CollectionViewSource
@@ -4832,7 +4977,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Material3d> selection = new(SelectedMaterialsView.OfType<MaterialViewInfo>().ToList().Select(mat => mat.Material).ToList());
+                ObservableCollection<Material3d> selection = [.. SelectedMaterialsView.OfType<MaterialViewInfo>().ToList().Select(mat => mat.Material).ToList()];
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconModern { Kind = PackIconModernKind.Box });
                 MaterialViews = new CollectionViewSource
@@ -4858,7 +5003,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Workstep> selection = new(SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(ws => ws.Workstep).ToList());
+                ObservableCollection<Workstep> selection = [.. SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(ws => ws.Workstep).ToList()];
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconModern { Kind = PackIconModernKind.Clock });
                 WorkstepViews = new CollectionViewSource
@@ -5044,7 +5189,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (updateWorksteps)
                         CreateWorkstepViewInfos();
 #endif
-                    Files = new(Calculation?.Files ?? []);
+                    Files = [.. Calculation?.Files ?? []];
 
                     SelectedInfoTab = 0;
                     OnPropertyChanged(nameof(Calculation));

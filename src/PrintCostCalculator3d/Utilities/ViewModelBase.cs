@@ -432,7 +432,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         IsLoadingPrinters = false;
                     });
                 });
@@ -459,7 +459,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
                         //CreateMaterialViewInfos();
                         IsLoadingMaterials = false;
                     });
@@ -484,7 +484,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? new();
+                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
                         //CreateViewInfos();
                     });
                 });
@@ -508,7 +508,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? new();
+                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? [];
                         //CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
                     });
                 });
@@ -535,7 +535,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? new();
+                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
                         //CreateWorkstepViewInfos();
                         IsLoadingWorksteps = false;
                     });
@@ -563,7 +563,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
                         //CreateCalculationViewInfos();
                         IsLoadingCalculations = false;
                     });
@@ -588,7 +588,7 @@ namespace PrintCostCalculator3d.Utilities
                     List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? new();
+                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? [];
                         /*
                         if (CalculationProfile == null)
                         {
@@ -788,18 +788,18 @@ namespace PrintCostCalculator3d.Utilities
             {
                 // Check StocksWatchApp for an example here
                 IsLoading = true;
-                Calculations = new(AppData.Calculations ?? new());
-                Manufacturers = new(AppData.Manufacturers ?? new());
-                Printers = new(AppData.Printers ?? new());
-                Materials = new(AppData.Materials ?? new());
-                MaterialTypes = new(AppData.MaterialTypes ?? new());
-                Customers = new(AppData.Customers ?? new());
-                HourlyMachineRates = new(AppData.HourlyMachineRates ?? new());
-                Worksteps = new(AppData.Worksteps ?? new());
-                WorkstepCategories = new(AppData.WorkstepCategories ?? new());
-                CalculationProfiles = new(AppData.CalculationProfiles ?? new());
-                Files = new(AppData.Files ?? new());
-                Items = new(AppData.Items ?? new());
+                Calculations = new(AppData.Calculations ?? []);
+                Manufacturers = new(AppData.Manufacturers ?? []);
+                Printers = new(AppData.Printers ?? []);
+                Materials = new(AppData.Materials ?? []);
+                MaterialTypes = new(AppData.MaterialTypes ?? []);
+                Customers = new(AppData.Customers ?? []);
+                HourlyMachineRates = new(AppData.HourlyMachineRates ?? []);
+                Worksteps = new(AppData.Worksteps ?? []);
+                WorkstepCategories = new(AppData.WorkstepCategories ?? []);
+                CalculationProfiles = new(AppData.CalculationProfiles ?? []);
+                Files = new(AppData.Files ?? []);
+                Items = new(AppData.Items ?? []);
 
                 // Defaults
                 DefaultManufacturers = AppData.DefaultManufacturers;

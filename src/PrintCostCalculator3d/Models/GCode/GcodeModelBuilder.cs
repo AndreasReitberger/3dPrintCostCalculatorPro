@@ -51,7 +51,7 @@ namespace PrintCostCalculator3d.Models.GCode
         {
             gcode.IsWorking = true;
             var lineBuilders = new List<LineBuilder>();
-            SortedDictionary<double, LineBuilder> gcodeLayers = new();
+            SortedDictionary<double, LineBuilder> gcodeLayers = [];
 
             try
             {
@@ -109,7 +109,7 @@ namespace PrintCostCalculator3d.Models.GCode
             gcode.IsWorking = true;
             var list = new List<LinesVisual3D>();
             //var line = new LinesVisual3D();
-            SortedDictionary<double, LinesVisual3D> gcodeLayers = new SortedDictionary<double, LinesVisual3D>();
+            SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
             //ConcurrentBag<LinesVisual3D> layers = new ConcurrentBag<LinesVisual3D>();
             try
             {
@@ -172,7 +172,7 @@ namespace PrintCostCalculator3d.Models.GCode
             gcode.IsWorking = true;
             var list = new List<LinesVisual3D>();
 
-            SortedDictionary<double, LinesVisual3D> gcodeLayers = new SortedDictionary<double, LinesVisual3D>();
+            SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
 
             try
             {
@@ -287,8 +287,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
                 Application.Current.Dispatcher.Invoke(() =>
                 {
-                    list = new List<LinesVisual3D>();
-                    list.Add(normalmoves);
+                    list = [normalmoves];
                 });
             }
             catch (Exception exc)
@@ -305,7 +304,7 @@ namespace PrintCostCalculator3d.Models.GCode
         List<Point3D> GetLayerPointsCollection(List<GcodeCommandLine> Commands, double z)
         {
             // https://github.com/hudbrog/gCodeViewer/blob/master/js/renderer.js
-            List<Point3D> Points = new List<Point3D>();
+            List<Point3D> Points = [];
             try
             {
                 int i = 0;

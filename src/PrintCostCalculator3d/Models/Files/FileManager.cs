@@ -108,7 +108,7 @@ namespace PrintCostCalculator3d.Models.Files
 
                 if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                 {
-                    return openFileDialog.FileNames?.ToList() ?? new();
+                    return openFileDialog.FileNames?.ToList() ?? [];
                 }
             }
             catch (Exception exc)

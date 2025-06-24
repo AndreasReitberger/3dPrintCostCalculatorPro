@@ -6,7 +6,7 @@ namespace PrintCostCalculator3d.Models.Messaging
     public class GcodesEditActionMessage
     {
         #region Properties
-        public List<Gcode> GcodeFiles { get; set; } = new List<Gcode>();
+        public List<Gcode> GcodeFiles { get; set; } = [];
 
         #endregion
     }
