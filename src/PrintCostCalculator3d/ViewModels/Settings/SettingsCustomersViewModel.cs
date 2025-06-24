@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.API.LexOffice;
+using AndreasReitberger.API.LexOffice.Enum;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using MahApps.Metro.Controls.Dialogs;
@@ -161,7 +162,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 try
                                 {
-                                    LexOfficeClient handler = new(SecureStringHelper.ConvertToSecureString(LexOfficeToken));
+                                    LexOfficeClient handler = new(LexOfficeToken);
                                     List<LexContact> customers = await handler.GetContactsAsync(LexContactType.Customer);
                                     List<Customer3d>? parsedCustomers =
                                         customers?.Select(customer => new Customer3d()

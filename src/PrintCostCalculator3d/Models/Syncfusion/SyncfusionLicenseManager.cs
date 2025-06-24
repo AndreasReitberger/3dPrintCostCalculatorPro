@@ -1,6 +1,4 @@
-﻿using PrintCostCalculator3d.Utilities;
-
-namespace PrintCostCalculator3d.Models.Syncfusion
+﻿namespace PrintCostCalculator3d.Models.Syncfusion
 {
     public class SyncfusionLicenseManager
     {
