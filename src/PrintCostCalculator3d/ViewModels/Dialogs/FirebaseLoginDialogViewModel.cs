@@ -49,7 +49,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands 
 
 
-        ObservableCollection<Slicer3dCommand> _commands = new();
+        ObservableCollection<Slicer3dCommand> _commands = [];
         public ObservableCollection<Slicer3dCommand> Commands
         {
             get => _commands;
@@ -220,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        ObservableCollection<string> _filesForImport = new();
+        ObservableCollection<string> _filesForImport = [];
         public ObservableCollection<string> FilesForImport
         {
             get => _filesForImport;
@@ -234,7 +234,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        ObservableCollection<Stl> _stlFiles = new();
+        ObservableCollection<Stl> _stlFiles = [];
         public ObservableCollection<Stl> StlFiles
         {
             get => _stlFiles;
@@ -250,7 +250,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Settings
-        ObservableCollection<Slicer3d> _slicers = new();
+        ObservableCollection<Slicer3d> _slicers = [];
         public ObservableCollection<Slicer3d> Slicers
         {
             get => _slicers;
@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             CancelCommand = new RelayCommand(p => cancelHandler(this));
             try
             {
-                StlFiles = stlFiles ?? new();
+                StlFiles = stlFiles ?? [];
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
                 FilesForImport.CollectionChanged += FilesForImport_CollectionChanged;
                 Task.Run(async () =>
@@ -330,21 +330,21 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Slicer_Slicers,
                         ApplicationSettingsKey.Slicer_Commands,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
                         {
                             IsLoading = true;
 
-                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, new());
+                            Slicers = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3d>>(settings, ApplicationSettingsKey.Slicer_Slicers, []);
                             SlicerName = Slicers?.FirstOrDefault();
-                            Commands = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, new());
+                            Commands = DatabaseHandler.GetSettingsObject<ObservableCollection<Slicer3dCommand>>(settings, ApplicationSettingsKey.Slicer_Commands, []);
                             Commands.CollectionChanged += Commands_CollectionChanged;
 
                             IsLoading = false;

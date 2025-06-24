@@ -185,7 +185,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
+                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? [];
                         CreateManufacturerViewInfos();
                     });
                 });
@@ -213,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Supplier> suppliers = await DatabaseHandler.Instance.GetSuppliersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Suppliers = new ObservableCollection<Supplier>(suppliers) ?? new();
+                        Suppliers = new ObservableCollection<Supplier>(suppliers) ?? [];
                         CreateSupplierViewInfos();
                     });
                 });

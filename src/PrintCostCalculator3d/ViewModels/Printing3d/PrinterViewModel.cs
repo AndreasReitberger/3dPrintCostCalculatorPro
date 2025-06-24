@@ -109,17 +109,17 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadPrintersAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -166,7 +166,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         CreateViewInfos();
                         IsLoadingPrinters = false;
                     });

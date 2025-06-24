@@ -37,7 +37,7 @@ namespace PrintCostCalculator3d.Models.Firebase
 
         public static async Task<Dictionary<string, Tuple<object, Type>>> GetAppSettingsAsync(this UserCredential user, FirebaseClient client, string child = "settings")
         {
-            Dictionary<string, Tuple<object, Type>> result = new();
+            Dictionary<string, Tuple<object, Type>> result = [];
             try
             {
                 ChildQuery t = client

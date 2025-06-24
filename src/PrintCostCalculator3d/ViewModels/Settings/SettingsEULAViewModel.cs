@@ -82,11 +82,11 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.EULA_Agreed,
                         ApplicationSettingsKey.EULA_DateOfAgreement,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

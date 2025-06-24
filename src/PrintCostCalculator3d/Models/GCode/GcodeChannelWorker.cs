@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
         public static async Task ProcessGcodesAsync(List<List<string>> filesList, IProgress<int> overallProg)
         {
-            List<Gcode> gcodes = new();
+            List<Gcode> gcodes = [];
 
             int bufferSize = 100;
             var channel = Channel.CreateBounded<Gcode>(bufferSize);
@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
                 foreach (List<string> files in filesList)
                 {
-                    List<Task> tasks = new();
+                    List<Task> tasks = [];
                     foreach (string file in files)
                     {
                         Gcode gc = new(file);
@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
         static async Task ListenToGcodeChannel(ChannelReader<Gcode> reader)
         {
-            List<Gcode> gcodes = new();
+            List<Gcode> gcodes = [];
             while (await reader.WaitToReadAsync())
             {
                 while (reader.TryRead(out Gcode parsedGcoce))

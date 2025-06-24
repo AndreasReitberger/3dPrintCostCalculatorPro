@@ -801,8 +801,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.RepetierServerPro_Servers,
 
                         ApplicationSettingsKey.RepetierServerPro_ShowNote,
@@ -816,14 +816,14 @@ namespace PrintCostCalculator3d.ViewModels
 
                         ApplicationSettingsKey.RepetierServerPro_UpdateInterval,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, new());
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, []);
 
                             ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
                             IsFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);

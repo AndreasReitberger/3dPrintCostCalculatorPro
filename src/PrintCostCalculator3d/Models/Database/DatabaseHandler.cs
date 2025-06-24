@@ -186,7 +186,7 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Collections
-        List<Calculation3d> _calculations = new();
+        List<Calculation3d> _calculations = [];
         public List<Calculation3d> Calculations
         {
             get => _calculations;
@@ -199,7 +199,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<Printer3d> _printers = new();
+        List<Printer3d> _printers = [];
         public List<Printer3d> Printers
         {
             get => _printers;
@@ -216,7 +216,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<Material3d> _materials = new();
+        List<Material3d> _materials = [];
         public List<Material3d> Materials
         {
             get => _materials;
@@ -232,7 +232,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<Customer3d> _customers = new();
+        List<Customer3d> _customers = [];
         public List<Customer3d> Customers
         {
             get => _customers;
@@ -248,7 +248,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<Workstep> _worksteps = new();
+        List<Workstep> _worksteps = [];
         public List<Workstep> Worksteps
         {
             get => _worksteps;
@@ -264,7 +264,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<File3d> _files = new();
+        List<File3d> _files = [];
         public List<File3d> Files
         {
             get => _files;
@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        List<HourlyMachineRate> _hourlyMachineRates = new();
+        List<HourlyMachineRate> _hourlyMachineRates = [];
         public List<HourlyMachineRate> HourlyMachineRates
         {
             get => _hourlyMachineRates;
@@ -427,12 +427,12 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task InsertDefaultContentAsync()
         {
             // Fills the table with default datas
-            List<Task> tasks = new()
-            {
+            List<Task> tasks =
+            [
                 SetManufacturersWithChildrenAsync(GlobalStaticConfiguration.DefaultManufacturers),
                 SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes.ToList()),
                 SetSettingsAsync(GetSettingsKeyValuePair(ApplicationSettingsKey.ExporterExcel_Templates, GlobalStaticConfiguration.DefaultTemplates)),
-            };
+            ];
             await Task.WhenAll(tasks);
         }
         public void CreateTable(Type table)

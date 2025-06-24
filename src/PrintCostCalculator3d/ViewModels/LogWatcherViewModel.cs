@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Events = new ObservableCollection<Event>();
+                Events = [];
                 OnPropertyChanged(nameof(Events));
                 LogHelper.LogInfoThreadSave(logger, Strings.EventFormCleared);
             }

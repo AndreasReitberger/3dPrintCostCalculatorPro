@@ -332,7 +332,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 StlFiles = SharedCalculatorInstance.StlFiles;
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
-                Files = new(files ?? new());
+                Files = new(files ?? []);
             });
         }
         #endregion

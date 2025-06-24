@@ -130,7 +130,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<Dictionary<ApplicationSettingsKey, object>> GetSettingsDictionaryAsync(List<ApplicationSettingsKey> keys)
         {
             List<string> keyNames = keys.Select(key => key.ToString()).ToList();
-            Dictionary<ApplicationSettingsKey, object> result = new();
+            Dictionary<ApplicationSettingsKey, object> result = [];
             List<DatabaseSettingsKeyValuePair> settings = await GetSettingsAsync(keyNames);//.ConfigureAwait(false);
             for (int i = 0; i < settings.Count; i++)
             {
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.Models.Database
         public Dictionary<ApplicationSettingsKey, object> GetSettingsDictionary(List<ApplicationSettingsKey> keys)
         {
             List<string> keyNames = keys.Select(key => key.ToString()).ToList();
-            Dictionary<ApplicationSettingsKey, object> result = new();
+            Dictionary<ApplicationSettingsKey, object> result = [];
             List<DatabaseSettingsKeyValuePair> settings = GetSettings(keyNames);
             for (int i = 0; i < settings.Count; i++)
             {

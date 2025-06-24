@@ -159,7 +159,7 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        ObservableCollection<Event> _events = new();
+        ObservableCollection<Event> _events = [];
         public ObservableCollection<Event> Events
         {
             get => _events;

@@ -267,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     case MessagingAction.Remove:
                         Gcode = null;
                         GcodeLayerGeometry = new LineGeometryModel3D();
-                        Gcode3dLayerGeometry = new ObservableElement3DCollection();
+                        Gcode3dLayerGeometry = [];
                         break;
                     case MessagingAction.Invalidate:
                         break;
@@ -404,14 +404,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Helix_ShowCameraInfo,
                         ApplicationSettingsKey.Helix_RotateAroundMouseDownPoint,
 
                         ApplicationSettingsKey.GcodeViewer_ExpandProfileView,
                         ApplicationSettingsKey.GcodeViewer_ProfileWidth,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -624,7 +624,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     // 3D
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        ObservableElement3DCollection collection = new();
+                        ObservableElement3DCollection collection = [];
                         foreach (LineBuilder builder in gcode.Model3d)
                         {
                             LineGeometryModel3D layer = new()
@@ -645,7 +645,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         ProgressLayerModel = 0;
                         GcodeLayerGeometry = new LineGeometryModel3D();
-                        Gcode3dLayerGeometry = new ObservableElement3DCollection();
+                        Gcode3dLayerGeometry = [];
                         GcodeLayer = 0;
                         GcodeMaxLayer = 0;
                     });

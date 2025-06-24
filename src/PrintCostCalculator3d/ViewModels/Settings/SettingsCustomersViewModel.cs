@@ -92,8 +92,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.LexOffice_EnableSync,
                         ApplicationSettingsKey.LexOffice_EnableSyncOnStartup,
                         ApplicationSettingsKey.LexOffice_AccessToken,
@@ -101,7 +101,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.LexOffice_EnableSync,
                         ApplicationSettingsKey.LexOffice_EnableSyncOnStartup,
                         ApplicationSettingsKey.LexOffice_AccessToken,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

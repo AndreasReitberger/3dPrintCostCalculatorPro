@@ -116,13 +116,13 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers,
                         //ApplicationSettingsKey.GcodeParser_PrinterConfigs,
                         ApplicationSettingsKey.GcodeParser_PrinterConfig,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -167,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels
                     List<Printer3dSlicerConfig> configs = await DatabaseHandler.Instance.GetSlicerConfigsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        PrinterConfigs = new ObservableCollection<Printer3dSlicerConfig>(configs) ?? new();
+                        PrinterConfigs = new ObservableCollection<Printer3dSlicerConfig>(configs) ?? [];
                         PrinterConfig ??= PrinterConfigs.FirstOrDefault();
                     });
                 });

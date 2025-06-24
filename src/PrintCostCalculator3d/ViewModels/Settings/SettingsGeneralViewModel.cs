@@ -225,8 +225,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.General_ApplicationList,
                         ApplicationSettingsKey.General_DefaultApplicationViewName,
                         ApplicationSettingsKey.General_BackgroundJobInterval,
@@ -239,7 +239,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.General_OverwriteCultureCode,
                         ApplicationSettingsKey.General_OverwriteNumberFormats,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try

@@ -500,7 +500,7 @@ namespace PrintCostCalculator3d.ViewModels
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
             OctoPrintLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.OctoPrint_LastUsedServerId, Guid.Empty);
-            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, new());
+            OctoPrintServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<OctoPrintClient>>(ApplicationSettingsKey.OctoPrint_Servers, []);
             if (OctoPrintServers.Count > 0)
             {
                 OctoPrintClient octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
@@ -508,7 +508,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
-            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, new());
+            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, []);
             if (RepetierServerServers?.Count > 0)
             {
                 RepetierClient? repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
@@ -896,12 +896,12 @@ namespace PrintCostCalculator3d.ViewModels
                     string user = string.Empty, password = string.Empty;
 
                     // Get saved account data
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Firebase_Username,
                         ApplicationSettingsKey.Firebase_Password,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -961,7 +961,7 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
             // Need to add items here... if in SettingsInfo/Constructor --> same item will appear multiple times...
             bool listUpdated = false;
-            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, new());
+            AvailableApplications = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<ApplicationViewInfo>>(ApplicationSettingsKey.General_ApplicationList, []);
             if (AvailableApplications == null || AvailableApplications.Count == 0)
             {
                 AvailableApplications = new ObservableCollection<ApplicationViewInfo>(ApplicationViewManager.GetList());

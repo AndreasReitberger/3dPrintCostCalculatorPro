@@ -120,10 +120,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadHourlyMachineRatesAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectHourlyMachineRateDialogViewModel));
             }
@@ -150,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? new();
+                        HourlyMachineRates = new ObservableCollection<HourlyMachineRate>(hourlyMachineRates) ?? [];
                         CreateViewInfos();
                     });
                 });

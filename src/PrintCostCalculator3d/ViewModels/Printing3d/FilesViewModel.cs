@@ -112,17 +112,17 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadFilessAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -169,7 +169,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Files = new ObservableCollection<File3d>(files) ?? new();
+                        Files = new ObservableCollection<File3d>(files) ?? [];
                         CreateViewInfos();
                         IsLoading = false;
                     });

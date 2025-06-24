@@ -99,19 +99,19 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadCalculationsAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
 
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
                         ApplicationSettingsKey.ExporterExcel_WriteToTemplate,
-                    });
+                    ]);
 
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -160,7 +160,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? new();
+                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
                         CreateViewInfos();
                         IsLoadingCalculations = false;
                     });
@@ -305,8 +305,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 ObservableCollection<Calculation3d> calculations = SelectedCalculation is not null ?
-                    new ObservableCollection<Calculation3d>() { SelectedCalculation } :
-                    new ObservableCollection<Calculation3d>();
+                    [SelectedCalculation] :
+                    [];
                 if (calculations.Count == 0) return;
 
                 //If write to template is set
@@ -465,10 +465,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     {
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations = new()
-                            {
+                            ObservableCollection<Calculation3d> calculations =
+                            [
                                 currentCalculation
-                            };
+                            ];
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {

@@ -6,7 +6,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class HourlyMachineRatesChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<HourlyMachineRate> HourlyMachineRates { get; set; } = new();
+        public List<HourlyMachineRate> HourlyMachineRates { get; set; } = [];
         #endregion
 
         #region Overrides

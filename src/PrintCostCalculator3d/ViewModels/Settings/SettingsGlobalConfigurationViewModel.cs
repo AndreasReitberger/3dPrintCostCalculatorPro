@@ -119,21 +119,21 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadManufacturersAction(),
                     LoadMaterialTypesAction(),
                     LoadMaterialsAction(),
                     LoadPrintersAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Firebase_SyncOnStartup,
                         ApplicationSettingsKey.Firebase_ClearPresetsBeforeSyncing,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -181,7 +181,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabasePresetsHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
+                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? [];
                         CreateManufacturerViewInfos();
                     });
                     IsLoadingManufacturers = false;
@@ -214,7 +214,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabasePresetsHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        MaterialTypes = new ObservableCollection<Material3dType>(materialTypes) ?? new();
+                        MaterialTypes = new ObservableCollection<Material3dType>(materialTypes) ?? [];
                         CreateMaterialTypesViewInfos();
                     });
                     IsLoadingMaterialTypes = false;
@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabasePresetsHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
                         CreateMaterialsViewInfos();
                         IsLoadingMaterials = false;
                     });
@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabasePresetsHandler.Instance.GetPrintersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? new();
+                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
                         CreatePrintersViewInfos();
                         IsLoadingPrinters = false;
                     });

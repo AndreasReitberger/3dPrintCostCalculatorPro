@@ -93,7 +93,7 @@ namespace PrintCostCalculator3d.Utilities
                 temp.SafetyDatasheet = instance.SafetyDatasheet;
                 temp.TechnicalDatasheet = instance.TechnicalDatasheet;
 
-                temp.ProcedureAttributes = new List<Material3dProcedureAttribute>();
+                temp.ProcedureAttributes = [];
                 if (temp.MaterialFamily == Material3dFamily.Powder)
                 {
                     temp.ProcedureAttributes.Add(
@@ -162,7 +162,7 @@ namespace PrintCostCalculator3d.Utilities
                 temp.Uri = instance.LinkToReorder;
                 temp.Attributes = instance.Attributes.ToList();
                 // Not implemented yet
-                temp.Maintenances = new ObservableCollection<Maintenance3d>();
+                temp.Maintenances = [];
                 temp.SlicerConfig = instance.SlicerConfig ?? new Printer3dSlicerConfig()
                 {
                     AMax_e = instance.AMax_e,

@@ -918,7 +918,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         }
         public static List<string> GetWorksheetsFromFile(string path)
         {
-            List<string> sheets = new();
+            List<string> sheets = [];
             try
             {
                 using ExcelEngine excelEngine = new();

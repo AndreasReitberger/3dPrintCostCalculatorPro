@@ -110,13 +110,13 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.ExporterExcel_TemplatePath,
                         ApplicationSettingsKey.ExporterExcel_WriteToTemplate,
                         ApplicationSettingsKey.ExporterExcel_Templates,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -125,7 +125,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                             LocationExcelTemplatedPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.ExporterExcel_TemplatePath);
                             WriteToTemplate = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_WriteToTemplate, false);
-                            Templates = DatabaseHandler.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, new());
+                            Templates = DatabaseHandler.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, []);
                             Templates.CollectionChanged += Templates_CollectionChanged;
 
                             IsLoading = false;

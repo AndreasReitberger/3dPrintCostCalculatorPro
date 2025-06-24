@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Printers = new(printers ?? new());
+                Printers = new(printers ?? []);
             });
         }
         #endregion

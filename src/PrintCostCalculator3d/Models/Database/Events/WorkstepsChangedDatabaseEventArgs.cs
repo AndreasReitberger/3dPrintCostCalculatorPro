@@ -7,7 +7,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class WorkstepsChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<Workstep> Worksteps { get; set; } = new();
+        public List<Workstep> Worksteps { get; set; } = [];
         #endregion
 
         #region Overrides

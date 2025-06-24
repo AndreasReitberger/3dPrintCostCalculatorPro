@@ -75,7 +75,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
-                Manufacturers = new(manufacturers ?? new());
+                Manufacturers = new(manufacturers ?? []);
             });
         }
         #endregion

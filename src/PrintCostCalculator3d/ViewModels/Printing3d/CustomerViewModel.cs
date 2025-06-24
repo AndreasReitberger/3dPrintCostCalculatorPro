@@ -91,17 +91,17 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks = new()
-                {
+                List<Task> tasks =
+                [
                     LoadCustomersAction(),
-                };
+                ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Calculation_ListViewItemTemplate,
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -145,7 +145,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? new();
+                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
                         CreateViewInfos();
                     });
                 });
@@ -521,7 +521,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 view.Filter = o =>
                 {
                     Customer3d? current = o as Customer3d;
-                    List<bool> matches = new();
+                    List<bool> matches = [];
                     if (!string.IsNullOrEmpty(SearchText))
                     {
                         string[] patterns = SearchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);

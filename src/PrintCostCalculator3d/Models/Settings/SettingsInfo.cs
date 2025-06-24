@@ -49,7 +49,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Applications
 
-        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = new();
+        ObservableCollection<ApplicationViewInfo> _general_ApplicationList = [];
         public ObservableCollection<ApplicationViewInfo> General_ApplicationList
         {
             get => _general_ApplicationList;

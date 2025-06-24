@@ -1660,7 +1660,7 @@
 
                                                             <TextBlock
                                                                 Margin="5"
-                                                                Text="{Binding FilamentDryerEneryCostsPerPrintJob, StringFormat={}{0:C2}}"
+                                                                Text="{Binding FilamentDryerEnergyCostsPerPrintJob , StringFormat={}{0:C2}}"
                                                                 Style="{StaticResource MessageTextBlock}"
                                                                 TextWrapping="Wrap"
                                                                 />

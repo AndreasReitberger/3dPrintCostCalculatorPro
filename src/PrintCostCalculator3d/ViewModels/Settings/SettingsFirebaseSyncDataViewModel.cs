@@ -125,8 +125,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating,
                         ApplicationSettingsKey.Window_MinimizeToTrayInsteadOfTaskbar,
                         ApplicationSettingsKey.Window_ConfirmClose,
@@ -137,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Firebase_Username,
                         ApplicationSettingsKey.Firebase_Password,
 
-                    });
+                    ]);
                     FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {

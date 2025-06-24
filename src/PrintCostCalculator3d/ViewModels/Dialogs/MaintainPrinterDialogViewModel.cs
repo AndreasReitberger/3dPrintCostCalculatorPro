@@ -110,7 +110,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Duration = maintenance.Duration;
             DateTime = maintenance.Date;
             AdditionalCosts = maintenance.AdditionalCosts;
-            Spareparts = new(maintenance.Spareparts ?? new());
+            Spareparts = new(maintenance.Spareparts ?? []);
         }
         #endregion
 

@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public const string CredentialsExtension = "xml";
 
         // Collection with ID, Name, Username, Password
-        public static ObservableCollection<CredentialInfo> Credentials = new();
+        public static ObservableCollection<CredentialInfo> Credentials = [];
 
         // List with ID and Name
         public static IEnumerable<CredentialInfo> CredentialInfoList => Credentials.Select(x => new CredentialInfo(x.ID, x.Name));
@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.Models.Settings
         static byte[] SerializeToByteArray()
         {
             // Convert CredentialInfo to CredentialInfoSerializable
-            List<CredentialInfoSerializable> list = new();
+            List<CredentialInfoSerializable> list = [];
 
             foreach (CredentialInfo info in Credentials)
             {

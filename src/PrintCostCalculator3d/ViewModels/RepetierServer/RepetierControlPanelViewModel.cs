@@ -869,8 +869,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await Task.Run(async () =>
                 {
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(new()
-                    {
+                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
+                    [
                         ApplicationSettingsKey.RepetierServerPro_ShowNote,
                         ApplicationSettingsKey.RepetierServerPro_FirstStart,
 
@@ -881,7 +881,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.RepetierServerPro_ShowCurrentPrintInfos,
                         ApplicationSettingsKey.RepetierServerPro_ShowWebCam,
 
-                    });
+                    ]);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -1695,7 +1695,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                ObservableCollection<_File> gcodes = new();
+                ObservableCollection<_File> gcodes = [];
                 if (parameter is List<string> files && files.Count() > 0)
                 {
                     gcodes = new ObservableCollection<_File>(files.Select(f => new _File()

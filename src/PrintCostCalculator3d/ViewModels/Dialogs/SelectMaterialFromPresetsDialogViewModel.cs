@@ -109,7 +109,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<Manufacturer> manufacturers = await DatabasePresetsHandler.Instance.GetManufacturersWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? new();
+                        Manufacturers = new ObservableCollection<Manufacturer>(manufacturers) ?? [];
                         if (SelectedManufacturer == null)
                         {
                             SelectedManufacturer = Manufacturers?.FirstOrDefault();
@@ -145,7 +145,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     List<Material3d> materials = await DatabasePresetsHandler.Instance.GetMaterialsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? new();
+                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
                         CreateViewInfos();
                         IsLoadingMaterials = false;
                     });

@@ -358,7 +358,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
         public async Task<ObservableCollection<Material3dType>> GetDefaultMaterialTypesAsync(string child = "MaterialTypes")
         {
-            ObservableCollection<Material3dType> result = new();
+            ObservableCollection<Material3dType> result = [];
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -378,7 +378,7 @@ namespace PrintCostCalculator3d.Models.Firebase
                 // Log error
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                return new ObservableCollection<Material3dType>();
+                return [];
             }
             return result;
         }
@@ -400,7 +400,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
         public async Task<ObservableCollection<Manufacturer>> GetDefaultManufacturersAsync(string child = "Manufacturers")
         {
-            ObservableCollection<Manufacturer> result = new();
+            ObservableCollection<Manufacturer> result = [];
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -425,7 +425,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
         public async Task<ObservableCollection<Material3d>> GetDefaultMaterialsAsync(string child = "Materials")
         {
-            ObservableCollection<Material3d> result = new();
+            ObservableCollection<Material3d> result = [];
             try
             {
                 // Don't sync user data if logged out or for anonymous logins
@@ -450,7 +450,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
         public async Task<ObservableCollection<Printer3d>> GetDefaultPrintersAsync(string child = "Printers")
         {
-            ObservableCollection<Printer3d> result = new();
+            ObservableCollection<Printer3d> result = [];
             try
             {
                 // Don't sync user data if logged out or for anonymous logins

@@ -6,7 +6,7 @@ namespace PrintCostCalculator3d.Models.Messaging
     public class GcodesParseMessage
     {
         #region Properties
-        public List<List<string>> GcodeFiles { get; set; } = new List<List<string>>();
+        public List<List<string>> GcodeFiles { get; set; } = [];
         public SlicerPrinterConfiguration SlicerConfig { get; set; }
         #endregion
     }

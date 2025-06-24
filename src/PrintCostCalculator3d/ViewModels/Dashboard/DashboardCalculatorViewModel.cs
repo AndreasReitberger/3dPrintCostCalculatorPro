@@ -521,7 +521,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyCosts, value);
             }
-            FilamentDryerEneryCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
@@ -532,7 +532,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerDuration, value);
             }
-            FilamentDryerEneryCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
@@ -543,11 +543,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyConsumption, value);
             }
-            FilamentDryerEneryCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
-        double filamentDryerEneryCostsPerPrintJob = 0;
+        double filamentDryerEnergyCostsPerPrintJob = 0;
         #endregion
 
         #region Resin
@@ -2699,7 +2699,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 new()
                                 {
                                     Type = ProcedureParameter.PlainCosts,
-                                    Value = FilamentDryerEneryCostsPerPrintJob,
+                                    Value = FilamentDryerEnergyCostsPerPrintJob ,
                                     Additions = additionalInfo,
                                 }
                             ];

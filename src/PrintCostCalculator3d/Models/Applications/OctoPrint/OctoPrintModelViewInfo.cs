@@ -16,10 +16,11 @@ namespace PrintCostCalculator3d.Models.Applications
         #region Static
         public static List<OctoPrintFileLocationOld> GetList()
         {
-            var list = new List<OctoPrintFileLocationOld>();
-
-            list.Add(new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.Harddisk }) { Location = "local" });
-            list.Add(new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.MicroSd }) { Location = "sdcard" });
+            var list = new List<OctoPrintFileLocationOld>
+            {
+                new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.Harddisk }) { Location = "local" },
+                new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.MicroSd }) { Location = "sdcard" }
+            };
 
             return list;
         }

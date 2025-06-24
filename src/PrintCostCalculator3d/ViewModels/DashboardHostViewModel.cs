@@ -3300,7 +3300,7 @@ namespace PrintCostCalculator3d.ViewModels
                         else
                         {
                             List<List<string>> filesList = CollectionHelper.Split(
-                                new List<string>() { filePath }
+                                [filePath]
                                 , 4).ToList();
                             Progress<int> overallProg = new(OnProgressUpdateAction);
                             await ParseGcodeFiles(filesList, overallProg);

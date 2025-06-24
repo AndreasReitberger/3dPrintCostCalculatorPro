@@ -7,7 +7,7 @@ namespace AndreasReitberger.Models.Database.Events
     public class MaterialsChangedDatabaseEventArgs : DatabaseEventArgs
     {
         #region Properties
-        public List<Material3d> Materials { get; set; } = new();
+        public List<Material3d> Materials { get; set; } = [];
         #endregion
 
         #region Overrides
