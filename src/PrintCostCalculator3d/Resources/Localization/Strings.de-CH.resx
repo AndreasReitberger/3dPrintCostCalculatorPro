@@ -6602,4 +6602,7 @@
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
     <value>Gib die Leistnungsaufnahme in kW hier an.</value>
   </data>
+  <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value>Funktion noch nicht verfügbar!</value>
+  </data>
 </root>

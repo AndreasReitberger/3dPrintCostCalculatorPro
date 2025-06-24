@@ -1251,6 +1251,7 @@
   </data>
   <data name="DialogBackupFailedHeadline" xml:space="preserve">
     <value>Backup failed!</value>
+    <comment>v1.2.10</comment>
   </data>
   <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
     <value>The backup process faild or was cancelled! Please make sure that the backup succeeds. Otherwise the migration is not recommended!</value>
@@ -6773,7 +6774,8 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="ClearEventList" xml:space="preserve">
-    <value />
+    <value>Clear event list</value>
+    <comment>AppBaseTemplate</comment>
   </data>
   <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
     <value>The currency symbol '{0}' cannot be linked to an available culture.</value>
@@ -6854,5 +6856,9 @@
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
     <value>Add the power consumption in kW here.</value>
     <comment>1.5.1</comment>
+  </data>
+  <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value>Feature not available yet!</value>
+    <comment>1.6.0</comment>
   </data>
 </root>

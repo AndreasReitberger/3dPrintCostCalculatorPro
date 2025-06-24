@@ -5787,4 +5787,7 @@ di stampa?</value>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
     <value />
   </data>
+  <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value />
+  </data>
 </root>

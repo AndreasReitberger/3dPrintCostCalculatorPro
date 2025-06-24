@@ -1717,7 +1717,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die  ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clear event list ähnelt.
         /// </summary>
         public static string ClearEventList {
             get {
@@ -5619,6 +5619,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string FDM {
             get {
                 return ResourceManager.GetString("FDM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Feature not available yet! ähnelt.
+        /// </summary>
+        public static string FeatureNotAvailableYet {
+            get {
+                return ResourceManager.GetString("FeatureNotAvailableYet", resourceCulture);
             }
         }
         

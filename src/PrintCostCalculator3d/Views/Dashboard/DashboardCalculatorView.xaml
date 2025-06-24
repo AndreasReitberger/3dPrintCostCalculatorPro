@@ -1383,10 +1383,119 @@
                                                     </StackPanel>
                                                 </GroupBox>
                                                 
+                                                <!-- Multi Material -->
+                                                <GroupBox 
+                                                    Style="{StaticResource WithoutHeaderGroupBox}"
+                                                    Margin="5"
+                                                    >
+                                                    <StackPanel>
+                                                        <DockPanel>
+                                                            <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.InfoMultiMaterialCosts}" 
+                                                                    Style="{StaticResource HelpImageRectangle}" Margin="10,5">
+                                                                <Rectangle.Resources>
+                                                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                                </Rectangle.Resources>
+                                                            </Rectangle>
+
+                                                            <ToggleButton 
+                                                                x:Name="tglMultiMaterial"
+                                                                DockPanel.Dock="Right"
+                                                                Style="{StaticResource EditToggleButton}"/>
+
+                                                            <CheckBox 
+                                                                x:Name="ckbFilamentApplyMultiMaterialCosts" 
+                                                                Content="{x:Static localization:Strings.TakeMultiMaterialCostsIntoAccount}" 
+                                                                IsChecked="{Binding ApplyMultiMaterialCosts}" Margin="12,5,5,5" MinHeight="32"/>
+                                                        </DockPanel>
+                                                        <StackPanel
+                                                            Visibility="{Binding ElementName=tglMultiMaterial, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                            >
+                                                            <!-- Costs per material switch -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ToggleSwitchOutline}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelCostsPerMaterialChangesManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="C2"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="MultiMaterialChangeCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <!-- Material changes -->
+                                                            <DockPanel>
+                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Counter}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                                <Label Content="{x:Static localization:Strings.LabelMaterialChangesPerPrint}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
+                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
+                                                                <mah:NumericUpDown 
+                                                                    Minimum="0" Maximum="100" 
+                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
+                                                                    StringFormat="{}{0:N0}"
+                                                                    >
+                                                                    <mah:NumericUpDown.Value>
+                                                                        <Binding Path="MultiMaterialChangesPerPrint" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                                            <Binding.ValidationRules>
+                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
+                                                                            </Binding.ValidationRules>
+                                                                        </Binding>
+                                                                    </mah:NumericUpDown.Value>
+                                                                </mah:NumericUpDown>
+                                                            </DockPanel>
+
+                                                            <TextBlock
+                                                                Margin="5"
+                                                                Text="{x:Static localization:Strings.NoteCostsMultiMaterial}"
+                                                                Style="{StaticResource MessageTextBlock}"
+                                                                TextWrapping="Wrap"
+                                                                />
+
+                                                            <Separator
+                                                                Height="1"
+                                                                Style="{StaticResource DefaultSeparator}"
+                                                                />
+
+                                                            <DockPanel>
+                                                                <Rectangle
+                                                                    DockPanel.Dock="Right"
+                                                                    ToolTip="{x:Static localization:Strings.Note_AllSelectedMaterialsAreUsed}" 
+                                                                    Style="{StaticResource HelpImageRectangle}"
+                                                                    Margin="10,5"
+                                                                    >
+                                                                    <Rectangle.Resources>
+                                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                                                    </Rectangle.Resources>
+                                                                </Rectangle>
+                                                                <CheckBox 
+                                                                    Content="{x:Static localization:Strings.AllSelectedMaterialsAreUsedInMultiMaterialPrint}" 
+                                                                    IsChecked="{Binding MultiMaterialAllSelectetMaterialsAreUsed}"
+                                                                    Margin="12,5,5,5"
+                                                                    MinHeight="32"
+                                                                    />
+                                                            </DockPanel>
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </GroupBox>
+                                                
                                                 <!-- Filament Dryer -->
                                                 <GroupBox 
                                                     Style="{StaticResource WithoutHeaderGroupBox}"
                                                     Margin="5"
+                                                    IsEnabled="False"
                                                     >
                                                     <StackPanel>
                                                         <DockPanel>
@@ -1402,10 +1511,19 @@
                                                                 DockPanel.Dock="Right"
                                                                 Style="{StaticResource EditToggleButton}"/>
 
-                                                            <CheckBox 
-                                                                x:Name="ckbFilamentApplyFilamentDryerWearCosts" 
-                                                                Content="{x:Static localization:Strings.TakeFilamentWearCostsIntoAccount}" 
-                                                                IsChecked="{Binding ApplyFilamentDryingCosts}" Margin="12,5,5,5" MinHeight="32"/>
+                                                            <StackPanel>
+                                                                <CheckBox 
+                                                                    x:Name="ckbFilamentApplyFilamentDryerWearCosts" 
+                                                                    Content="{x:Static localization:Strings.TakeFilamentWearCostsIntoAccount}" 
+                                                                    IsChecked="{Binding ApplyFilamentDryingCosts}" Margin="12,5,5,5" MinHeight="32"/>
+                                                                <TextBlock
+                                                                    Text="{x:Static localization:Strings.FeatureNotAvailableYet}"
+                                                                    VerticalAlignment="Center"
+                                                                    Margin="36,2"
+                                                                    Style="{StaticResource AccentTextBlock}"
+                                                                    Foreground="{DynamicResource MahApps.Brushes.Validation5}"
+                                                                    />
+                                                            </StackPanel>
                                                         </DockPanel>
                                                         <StackPanel
                                                             Visibility="{Binding ElementName=tglFilamentDryerWear, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
@@ -1546,114 +1664,6 @@
                                                                 Style="{StaticResource MessageTextBlock}"
                                                                 TextWrapping="Wrap"
                                                                 />
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                </GroupBox>
-                                                
-                                                <!-- Multi Material -->
-                                                <GroupBox 
-                                                    Style="{StaticResource WithoutHeaderGroupBox}"
-                                                    Margin="5"
-                                                    >
-                                                    <StackPanel>
-                                                        <DockPanel>
-                                                            <Rectangle DockPanel.Dock="Right" Width="24" Height="24" ToolTip="{x:Static localization:Strings.InfoMultiMaterialCosts}" 
-                                                                    Style="{StaticResource HelpImageRectangle}" Margin="10,5">
-                                                                <Rectangle.Resources>
-                                                                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
-                                                                </Rectangle.Resources>
-                                                            </Rectangle>
-
-                                                            <ToggleButton 
-                                                                x:Name="tglMultiMaterial"
-                                                                DockPanel.Dock="Right"
-                                                                Style="{StaticResource EditToggleButton}"/>
-
-                                                            <CheckBox 
-                                                                x:Name="ckbFilamentApplyMultiMaterialCosts" 
-                                                                Content="{x:Static localization:Strings.TakeMultiMaterialCostsIntoAccount}" 
-                                                                IsChecked="{Binding ApplyMultiMaterialCosts}" Margin="12,5,5,5" MinHeight="32"/>
-                                                        </DockPanel>
-                                                        <StackPanel
-                                                            Visibility="{Binding ElementName=tglMultiMaterial, Path=IsChecked, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                                                            >
-                                                            <!-- Costs per material switch -->
-                                                            <DockPanel>
-                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                                                                    <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ToggleSwitchOutline}" />
-                                                                    </Rectangle.OpacityMask>
-                                                                </Rectangle>
-                                                                <Label Content="{x:Static localization:Strings.LabelCostsPerMaterialChangesManadatory}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
-                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <mah:NumericUpDown 
-                                                                    Minimum="0" Margin="5" Width="Auto" HorizontalAlignment="Stretch"
-                                                                    StringFormat="C2"
-                                                                    >
-                                                                    <mah:NumericUpDown.Value>
-                                                                        <Binding Path="MultiMaterialChangeCosts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                                                            <Binding.ValidationRules>
-                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
-                                                                            </Binding.ValidationRules>
-                                                                        </Binding>
-                                                                    </mah:NumericUpDown.Value>
-                                                                </mah:NumericUpDown>
-                                                            </DockPanel>
-
-                                                            <!-- Material changes -->
-                                                            <DockPanel>
-                                                                <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                                                                    <Rectangle.OpacityMask>
-                                                                        <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Counter}" />
-                                                                    </Rectangle.OpacityMask>
-                                                                </Rectangle>
-                                                                <Label Content="{x:Static localization:Strings.LabelMaterialChangesPerPrint}" Margin="2" MinWidth="160" VerticalContentAlignment="Center"/>
-                                                                <Label Content="" DockPanel.Dock="Right" Margin="5" MinWidth="92" VerticalContentAlignment="Center"/>
-                                                                <mah:NumericUpDown 
-                                                                    Minimum="0" Maximum="100" 
-                                                                    Margin="5" Width="Auto" HorizontalAlignment="Stretch"
-                                                                    StringFormat="{}{0:N0}"
-                                                                    >
-                                                                    <mah:NumericUpDown.Value>
-                                                                        <Binding Path="MultiMaterialChangesPerPrint" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                                                            <Binding.ValidationRules>
-                                                                                <validators:GreaterThanZeroValidator ValidatesOnTargetUpdated="True" />
-                                                                            </Binding.ValidationRules>
-                                                                        </Binding>
-                                                                    </mah:NumericUpDown.Value>
-                                                                </mah:NumericUpDown>
-                                                            </DockPanel>
-
-                                                            <TextBlock
-                                                                Margin="5"
-                                                                Text="{x:Static localization:Strings.NoteCostsMultiMaterial}"
-                                                                Style="{StaticResource MessageTextBlock}"
-                                                                TextWrapping="Wrap"
-                                                                />
-
-                                                            <Separator
-                                                                Height="1"
-                                                                Style="{StaticResource DefaultSeparator}"
-                                                                />
-
-                                                            <DockPanel>
-                                                                <Rectangle
-                                                                    DockPanel.Dock="Right"
-                                                                    ToolTip="{x:Static localization:Strings.Note_AllSelectedMaterialsAreUsed}" 
-                                                                    Style="{StaticResource HelpImageRectangle}"
-                                                                    Margin="10,5"
-                                                                    >
-                                                                    <Rectangle.Resources>
-                                                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
-                                                                    </Rectangle.Resources>
-                                                                </Rectangle>
-                                                                <CheckBox 
-                                                                    Content="{x:Static localization:Strings.AllSelectedMaterialsAreUsedInMultiMaterialPrint}" 
-                                                                    IsChecked="{Binding MultiMaterialAllSelectetMaterialsAreUsed}"
-                                                                    Margin="12,5,5,5"
-                                                                    MinHeight="32"
-                                                                    />
-                                                            </DockPanel>
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </GroupBox>
