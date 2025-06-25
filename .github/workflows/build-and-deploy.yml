@@ -13,6 +13,7 @@ env:
   BUILD_CONFIGURATION: Release
   DOTNET_VERSION: 8.0.x
   CSPROJ_TO_BUILD: ./src/PrintCostCalculator3d/PrintCostCalculator3d.csproj
+  SLN_TO_BUILD: ./src/PrintCostCalculator3d.sln
   
 jobs:
   build:
@@ -26,8 +27,8 @@ jobs:
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
     - name: Restore dependencies
-      run: dotnet restore ${{ env.CSPROJ_TO_BUILD }}
+      run: dotnet restore ${{ env.SLN_TO_BUILD }}
     - name: Build
-      run: dotnet build ${{ env.CSPROJ_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} --no-restore
+      run: dotnet build ${{ env.SLN_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} --no-restore
 #    - name: Test
 #      run: dotnet test --no-build --verbosity normal
