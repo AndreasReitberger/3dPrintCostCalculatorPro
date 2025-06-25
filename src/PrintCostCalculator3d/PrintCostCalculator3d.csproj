@@ -132,41 +132,41 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="DeviceId" Version="6.8.0" />
-	<PackageReference Include="DeviceId.Windows" Version="6.8.0" />
-	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.8.0" />
+	<PackageReference Include="DeviceId" Version="6.9.0" />
+	<PackageReference Include="DeviceId.Windows" Version="6.9.0" />
+	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.9.0" />
 	<!-- AppCenter 
 	<PackageReference Include="Microsoft.AppCenter" Version="5.0.3" />
 	<PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.3" />
 	<PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.3" />
 	-->
     <PackageReference Include="3dPrintCalculatorLibrary.SQLite" Version="1.2.3.1" />
-    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
     <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
-    <PackageReference Include="LexOfficeSharpApi" Version="1.0.7-preview" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="9.0.0" />
-	<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
-    <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="LexOfficeSharpApi" Version="1.0.9" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="9.0.6" />
+	<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.6" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
-    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.6.1" />
-    <PackageReference Include="FirebaseDatabase.net" Version="4.2.0" />
-    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.25.0" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.25.0" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.25.0" />
-    <PackageReference Include="log4net" Version="3.0.3" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25104.5739" />
+    <PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
+    <PackageReference Include="HelixToolkit.Core.Wpf" Version="2.27.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.27.0" />
+    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.0" />
+    <PackageReference Include="log4net" Version="3.1.0" />
     <PackageReference Include="MahApps.Metro" Version="2.4.10" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="27.2.5" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="27.2.5" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="27.2.5" />
-    <PackageReference Include="System.Management" Version="9.0.0" />
-	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.4.6" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="29.2.11" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="29.2.11" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="29.2.11" />
+    <PackageReference Include="System.Management" Version="9.0.6" />
+	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.5" />
   </ItemGroup>
 
   <ItemGroup>
