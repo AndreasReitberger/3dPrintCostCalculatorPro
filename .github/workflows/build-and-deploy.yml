@@ -1,7 +1,7 @@
 # This workflow will build a .NET project
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
 
-name: Build .NET MAUI Project
+name: Build .NET WPF Project
 
 on:
   push:
@@ -13,6 +13,7 @@ env:
   BUILD_CONFIGURATION: Release
   DOTNET_VERSION: 8.0.x
   FRAMEWORK_VERSION: net8.0-windows10.0.19041.0
+  RUNTIME: win-x64
   CSPROJ_TO_BUILD: ./src/PrintCostCalculator3d/PrintCostCalculator3d.csproj
   SLN_TO_BUILD: ./src/PrintCostCalculator3d.sln
   
@@ -27,9 +28,10 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
-    - name: Restore dependencies
-      run: dotnet restore ${{ env.CSPROJ_TO_BUILD }}
-    - name: Build
-      run: dotnet build ${{ env.CSPROJ_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} -f ${{ env.FRAMEWORK_VERSION }} --no-restore
+#    - name: Restore dependencies
+#      run: dotnet restore ${{ env.CSPROJ_TO_BUILD }}
+    - name: MSBuild
+      run: msbuild ${{ env.SLN_TO_BUILD }} /restore /t:Clean,Build  /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:TargetFramework=${{ env.FRAMEWORK_VERSION }} /p:RuntimeIdentifier=${{ env.RUNTIME }}
+#      run: dotnet build ${{ env.CSPROJ_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} -f ${{ env.FRAMEWORK_VERSION }} --no-restore
 #    - name: Test
 #      run: dotnet test --no-build --verbosity normal
