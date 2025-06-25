@@ -1,0 +1,40 @@
+# This workflow will build a .NET project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
+
+name: Build .NET WPF Project
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    
+env:
+  BUILD_CONFIGURATION: Release
+  DOTNET_VERSION: 8.0.x
+  FRAMEWORK_VERSION: net8.0-windows10.0.19041.0
+  RUNTIME: win-x64
+  CSPROJ_TO_BUILD: ./src/PrintCostCalculator3d/PrintCostCalculator3d.csproj
+  SLN_TO_BUILD: ./src/PrintCostCalculator3d.sln
+  
+jobs:
+  build:
+
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+# Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
+    - name: Setup MSBuild.exe
+      uses: microsoft/setup-msbuild@v2
+#    - name: Restore dependencies
+#      run: dotnet restore ${{ env.CSPROJ_TO_BUILD }}
+    - name: MSBuild
+      run: msbuild ${{ env.SLN_TO_BUILD }} /restore /t:Clean,Build  /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:TargetFramework=${{ env.FRAMEWORK_VERSION }} /p:RuntimeIdentifier=${{ env.RUNTIME }}
+#      run: dotnet build ${{ env.CSPROJ_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} -f ${{ env.FRAMEWORK_VERSION }} --no-restore
+#    - name: Test
+#      run: dotnet test --no-build --verbosity normal
