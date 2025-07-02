@@ -1825,6 +1825,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Common ähnelt.
+        /// </summary>
+        public static string Common {
+            get {
+                return ResourceManager.GetString("Common", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Common costs ähnelt.
         /// </summary>
         public static string CommonCosts {

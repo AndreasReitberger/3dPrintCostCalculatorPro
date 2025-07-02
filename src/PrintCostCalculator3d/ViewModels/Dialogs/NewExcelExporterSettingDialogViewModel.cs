@@ -104,7 +104,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == Target).ToList();
+            Attributes = [.. ExporterAttribute.Attributes.Where(attr => attr.Target == Target || attr.Target == ExporterTarget.Common)];
             if (!IsEdit && Attributes.Count > 0)
                 Property = Attributes[0];
         }
