@@ -701,6 +701,29 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             }
                             break;
                         case "ExcelTemplate":
+
+                            CustomDialog _dialog = new()
+                            {
+                                Title = Strings.ExcelExporter,
+                            };
+                            SelectExcelExportTemplateDialogViewModel dialogViewModel = new(async instance =>
+                            {
+                                filePath = FileManager.SaveFile(StaticStrings.FilterPdfFile, file: fileName);
+                                ExcelHandler.WriteCalculationToExporterTemplate(SelectedCalculation, filePath, instance.SelectedTemplate, CultureInfo.CurrentCulture);
+                                await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+
+                            }, instance =>
+                            {
+                                _dialogCoordinator?.HideMetroDialogAsync(this, _dialog);
+                            }
+                            , _dialogCoordinator
+                            );
+
+                            _dialog.Content = new SelectExcelExportTemplateDialog()
+                            {
+                                DataContext = dialogViewModel
+                            };
+                            await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                             break;
                         case "Default":
                         default:
