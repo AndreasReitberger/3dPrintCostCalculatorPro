@@ -6861,4 +6861,8 @@
     <value>Feature not available yet!</value>
     <comment>1.6.0</comment>
   </data>
+  <data name="Common" xml:space="preserve">
+    <value>Common</value>
+    <comment>1.6.0</comment>
+  </data>
 </root>

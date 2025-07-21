@@ -6605,4 +6605,7 @@
   <data name="FeatureNotAvailableYet" xml:space="preserve">
     <value>Funktion noch nicht verfügbar!</value>
   </data>
+  <data name="Common" xml:space="preserve">
+    <value>Gemeinsam</value>
+  </data>
 </root>

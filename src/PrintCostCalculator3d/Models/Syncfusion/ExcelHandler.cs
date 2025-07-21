@@ -3,10 +3,8 @@ using AndreasReitberger.Print3d.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.Utilities;
 using Syncfusion.ExcelToPdfConverter;
 using Syncfusion.Pdf;
-using Syncfusion.Pdf.Grid;
 using Syncfusion.XlsIO;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,7 +14,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 
 namespace PrintCostCalculator3d.Models.Syncfusion
 {

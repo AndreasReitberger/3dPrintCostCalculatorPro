@@ -85,6 +85,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         Single,
         [LocalizedDescription("List", typeof(Strings))]
         List,
+        [LocalizedDescription("Common", typeof(Strings))]
+        Common,
     }
 
     public class ExporterAttribute
@@ -102,20 +104,22 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Static
         public static List<ExporterAttribute> Attributes =
         [
+            
+            // Common
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CompanyName},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerAddressCity},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerAddressNumber},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerAddressStreet},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerCountry},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerFirstName},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerId},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.CustomerLastName},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.OfferId},
+            new ExporterAttribute() { Target = ExporterTarget.Common, Property = ExporterProperty.UstId},
+
             // List
             new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CalculationList },
-            /* Add with later feature
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CompanyName},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerAddressCity},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerAddressNumber},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerAddressStreet},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerCountry},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerFirstName},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerId},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.CustomerLastName},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.OfferId},
-            new ExporterAttribute() { Target = ExporterTarget.List, Property = ExporterProperty.UstId},
-            */
+            
             // Single
             new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationFailrate },
             new ExporterAttribute() { Target = ExporterTarget.Single, Property = ExporterProperty.CalculationMargin },
