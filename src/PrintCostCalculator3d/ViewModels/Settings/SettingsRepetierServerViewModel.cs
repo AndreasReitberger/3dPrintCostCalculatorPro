@@ -138,6 +138,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsRepetierServerViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
 
         void Servers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

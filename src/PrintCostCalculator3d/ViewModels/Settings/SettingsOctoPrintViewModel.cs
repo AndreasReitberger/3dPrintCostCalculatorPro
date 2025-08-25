@@ -149,6 +149,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsOctoPrintViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
 
         void Servers_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

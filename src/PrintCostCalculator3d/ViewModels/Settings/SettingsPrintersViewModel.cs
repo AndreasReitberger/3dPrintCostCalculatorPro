@@ -110,7 +110,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsPrintersViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-            //Task.Run(async () => await OnViewVisibleAsync());
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
         #endregion
 

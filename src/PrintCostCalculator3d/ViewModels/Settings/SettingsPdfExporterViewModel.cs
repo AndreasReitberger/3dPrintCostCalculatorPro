@@ -152,6 +152,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsPdfExporterViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
         #endregion
 

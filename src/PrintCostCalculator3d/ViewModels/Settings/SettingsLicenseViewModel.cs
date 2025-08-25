@@ -58,11 +58,11 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsLicenseViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
+
             IsLoading = true;
             InitLicenseInfo();
             IsLoading = false;
-
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
 
         void InitLicenseInfo()

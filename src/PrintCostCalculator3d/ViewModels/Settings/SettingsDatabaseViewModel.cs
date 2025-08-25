@@ -90,6 +90,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsDatabaseViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
 
             IsLoading = true;
             LoadSettings();

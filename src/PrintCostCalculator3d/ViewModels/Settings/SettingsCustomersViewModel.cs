@@ -79,6 +79,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsCustomersViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
         #endregion
 

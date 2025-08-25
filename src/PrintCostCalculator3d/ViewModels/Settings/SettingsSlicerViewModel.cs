@@ -128,7 +128,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsSlicerViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
-            //Task.Run(async () => await OnViewVisibleAsync());
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
 
         void SlicerCommands_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

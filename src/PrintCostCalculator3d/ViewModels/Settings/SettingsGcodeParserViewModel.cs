@@ -101,6 +101,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsGcodeParserViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
             //Task.Run(async () => await OnViewVisibleAsync());
         }
         #endregion

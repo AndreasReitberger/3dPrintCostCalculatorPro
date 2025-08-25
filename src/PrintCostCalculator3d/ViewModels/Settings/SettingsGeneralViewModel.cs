@@ -179,12 +179,13 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsGeneralViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
             Cultures = new ObservableCollection<CultureInfo>(CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture).ToList());
         }
         void General_ApplicationList_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            ApplicationsVisible.Refresh();
-            ApplicationsHidden.Refresh();
+            ApplicationsVisible?.Refresh();
+            ApplicationsHidden?.Refresh();
         }
         void InitApplicationList()
         {
