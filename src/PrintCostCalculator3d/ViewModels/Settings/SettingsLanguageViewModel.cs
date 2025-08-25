@@ -58,6 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsLanguageViewModel(IDialogCoordinator dialogCoordinator)
         {
             _dialogCoordinator = dialogCoordinator;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
             IsLoading = true;
             InitLanaguageList();
             IsLoading = false;

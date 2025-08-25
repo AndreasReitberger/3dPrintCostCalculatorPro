@@ -48,6 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsEULAViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
 
             IsLoading = true;
             LoadSettings();

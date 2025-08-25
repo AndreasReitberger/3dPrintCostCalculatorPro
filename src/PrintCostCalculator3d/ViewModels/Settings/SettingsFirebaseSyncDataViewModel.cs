@@ -110,6 +110,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsFirebaseSyncDataViewModel(IDialogCoordinator dialogCoordinator)
         {
             _dialogCoordinator = dialogCoordinator;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
         #endregion
 

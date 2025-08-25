@@ -78,6 +78,7 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsExcelExporterViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+            IsLicenseValid = LicenseManager.LicensesIsValid;
         }
 
         void Templates_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
