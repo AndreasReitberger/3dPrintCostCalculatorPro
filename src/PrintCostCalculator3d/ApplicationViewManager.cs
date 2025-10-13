@@ -77,7 +77,7 @@ namespace PrintCostCalculator3d
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.RemoteDesktop });
                     break;
                 case ApplicationName.OctoPrintDashboard:
-                    canvas.Children.Add(new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.OctopusDeploy });
+                    canvas.Children.Add(new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.Octoprint });
                     break;
                 case ApplicationName.EventLog:
                     canvas.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.DebugStepInto });
