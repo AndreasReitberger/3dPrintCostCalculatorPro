@@ -525,7 +525,7 @@
                                 />
                         </Grid>
                         <Border Grid.Row="2" BorderBrush="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0,1,0,0" Background="Transparent">
-                            <Button Height="48" HorizontalContentAlignment="Stretch" Command="{Binding OpenSettingsCommand}">
+                            <Button Height="48" HorizontalContentAlignment="Stretch" Command="{Binding OpenSettingsActionCommand}">
                                 <Button.Style>
                                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource SettingsButton}">
                                         <Setter Property="ToolTip" Value="{x:Static localization:Strings.Settings}" />
