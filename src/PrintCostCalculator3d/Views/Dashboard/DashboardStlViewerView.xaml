@@ -53,7 +53,13 @@
                     FXAALevel="Low"
                     BelongsToParentWindow="False"
                     ShowCameraInfo="{Binding ShowCameraInfo}"
-                    EnableSwapChainRendering="False" ZoomRectangleCursor="" ZoomCursor="" RotateCursor="" PanCursor="" ChangeFieldOfViewCursor=""
+                    EnableSwapChainRendering = "False"
+                    EnableD2DRendering = "True"
+                    ZoomRectangleCursor=""
+                    ZoomCursor=""
+                    RotateCursor=""
+                    PanCursor=""
+                    ChangeFieldOfViewCursor=""
                     >
                     <hdx:Viewport3DX.InputBindings>
                         <KeyBinding Key="B" Command="hdx:ViewportCommands.BackView" />
