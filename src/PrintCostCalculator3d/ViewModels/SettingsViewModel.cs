@@ -1,4 +1,5 @@
-﻿using PrintCostCalculator3d.Models.Files;
+﻿using CommunityToolkit.Mvvm.Input;
+using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views;
@@ -17,10 +18,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        ICollectionView? settingsViews;
+        public partial ICollectionView? SettingsViews { get; set; }
 
         [ObservableProperty]
-        string search = string.Empty;
+        public partial string Search { get; set; } = string.Empty;
         partial void OnSearchChanged(string value)
         {
             SettingsViews?.Refresh();
@@ -29,13 +30,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool searchNothingFound;
+        public partial bool SearchNothingFound { get; set; }
 
         [ObservableProperty]
-        UserControl? settingsContent;
+        public partial UserControl? SettingsContent { get; set; }
 
         [ObservableProperty]
-        SettingsViewInfo? selectedSettingsView;
+        public partial SettingsViewInfo? SelectedSettingsView { get; set; }
         partial void OnSelectedSettingsViewChanged(SettingsViewInfo? value)
         {
             if (value is not null)
@@ -129,15 +130,17 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearchAction());
+        //public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearch());
 
-        void ClearSearchAction()
+        [RelayCommand]
+        void ClearSearch()
         {
             Search = string.Empty;
         }
-        public ICommand OpenSettingsLocationCommand => new RelayCommand(p => OpenSettingsLocationAction());
+        //public ICommand OpenSettingsLocationCommand => new RelayCommand(p => OpenSettingsLocation());
 
-        void OpenSettingsLocationAction()
+        [RelayCommand]
+        void OpenSettingsLocation()
         {
             try
             {

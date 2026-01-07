@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.ObjectModel;
@@ -22,7 +23,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Events
         [ObservableProperty]
-        Event? selectedEvent;
+        public partial Event? SelectedEvent { get; set; }
 
         public ObservableCollection<Event> Events
         {
@@ -49,8 +50,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region ICommand & Actions
 
-        public ICommand ClearFormCommand => new RelayCommand(p => ClearFormAction());
-        void ClearFormAction()
+        //public ICommand ClearFormCommand => new RelayCommand(p => ClearForm());
+        [RelayCommand]
+        void ClearForm()
         {
             try
             {
@@ -65,8 +67,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand CopyToClipboardCommand => new RelayCommand(p => CopyToClipboardAction());
-        void CopyToClipboardAction()
+        //public ICommand CopyToClipboardCommand => new RelayCommand(p => CopyToClipboard());
+        [RelayCommand]
+        void CopyToClipboard()
         {
             try
             {

@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -48,7 +49,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region FileActions
 
         [ObservableProperty]
-        List<string> fileActions =
+        public partial List<string> FileActions { get; set; } =
         [
             Strings.SelectFromList,
             Strings.ManualPrintJobInformation,
@@ -58,16 +59,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region ModulState
         [ObservableProperty]
-        DashboardTabContentType tabContentType = DashboardTabContentType.Calculator;
+        public partial DashboardTabContentType TabContentType { get; set; } = DashboardTabContentType.Calculator;
 
         [ObservableProperty]
-        bool showSelectedFiles = false;
+        public partial bool ShowSelectedFiles { get; set; } = false;
 
         [ObservableProperty]
-        bool isShowingCalculationResult = false;
+        public partial bool IsShowingCalculationResult { get; set; } = false;
 
         [ObservableProperty]
-        bool newCalculationWhenCalculate = false;
+        public partial bool NewCalculationWhenCalculate { get; set; } = false;
         partial void OnNewCalculationWhenCalculateChanged(bool value)
         {
             if (!IsLoading)
@@ -77,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showOctoPrintFunctions = true;
+        public partial bool ShowOctoPrintFunctions { get; set; } = true;
         partial void OnShowOctoPrintFunctionsChanged(bool value)
         {
             if (!IsLoading)
@@ -90,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Expander
 
         [ObservableProperty]
-        bool expandGcodeMultiParserView;
+        public partial bool ExpandGcodeMultiParserView { get; set; }
         partial void OnExpandGcodeMultiParserViewChanged(bool value)
         {
             if (!IsLoading)
@@ -107,7 +108,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         double _tempGcodeMultiParseWidth;
 
         [ObservableProperty]
-        GridLength gcodeMultiParserWidth;
+        public partial GridLength GcodeMultiParserWidth { get; set; }
         partial void OnGcodeMultiParserWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeMultiParser_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
@@ -123,7 +124,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Defaults
         [ObservableProperty]
-        new ObservableCollection<Printer3d> defaultPrinters = [];
+        public partial ObservableCollection<Printer3d> DefaultPrinters { get; set; } = [];
         partial void OnDefaultPrintersChanged(ObservableCollection<Printer3d> value)
         {
             if (PrinterViews
@@ -137,7 +138,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        new ObservableCollection<Material3d> defaultMaterials = [];
+        public partial ObservableCollection<Material3d> DefaultMaterials { get; set; } = [];
         partial void OnDefaultMaterialsChanged(ObservableCollection<Material3d> value)
         {
             if (MaterialViews
@@ -151,7 +152,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        ObservableCollection<Workstep> defaultWorksteps = [];
+        public partial ObservableCollection<Workstep> DefaultWorksteps { get; set; } = [];
         partial void OnDefaultWorkstepsChanged(ObservableCollection<Workstep> value)
         {
             if (WorkstepViews
@@ -169,86 +170,87 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Calculation
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanBeSaved))]
-        Calculation3d? calculation;
+        public partial Calculation3d? Calculation { get; set; }
         partial void OnCalculationChanged(Calculation3d? value) => SharedCalculatorInstance.Calculation = value;
 
         public bool CanBeSaved => Calculation is not null;
 
         [ObservableProperty]
-        int selectedMainTab = 0;
+        public partial int SelectedMainTab { get; set; } = 0;
 
         [ObservableProperty]
-        bool isWorking = false;
+        public partial bool IsWorking { get; set; } = false;
 
         [ObservableProperty]
-        bool isSendingGcode = false;
+        public partial bool IsSendingGcode { get; set; } = false;
 
         [ObservableProperty]
-        bool allCalcsSelected = false;
+        public partial bool AllCalcsSelected { get; set; } = false;
 
         #endregion
 
         #region Profiles
 
         [ObservableProperty]
-        Calculation3dProfile? calculationProfile;
+        public partial Calculation3dProfile? CalculationProfile { get; set; }
 
         #endregion
 
         #region Customers
 
         [ObservableProperty]
-        Customer3d? selectedCustomer;
+        public partial Customer3d? SelectedCustomer { get; set; }
 
         #endregion
 
         #region CalculationViews
 
         [ObservableProperty]
-        ICollectionView? calculationViews;
+        public partial ICollectionView? CalculationViews { get; set; }
 
         [ObservableProperty]
-        CalculationViewInfo? selectedCalculationView;
+        public partial CalculationViewInfo? SelectedCalculationView { get; set; }
 
         [ObservableProperty]
-        IList selectedCalculationsView = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedCalculationsCommand))]
+        public partial IList SelectedCalculationsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region PrinterViews
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         [ObservableProperty]
-        PrinterViewInfo? selectedPrinterView;
+        public partial PrinterViewInfo? SelectedPrinterView { get; set; }
 
         [ObservableProperty]
-        IList selectedPrintersView = new ArrayList();
+        public partial IList SelectedPrintersView { get; set; } = new ArrayList();
         #endregion
 
         #region MaterialViews
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
 
         [ObservableProperty]
-        MaterialViewInfo? selectedMaterialView;
+        public partial MaterialViewInfo? SelectedMaterialView { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterialsView = new ArrayList();
+        public partial IList SelectedMaterialsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region WorkstepViews
 
         [ObservableProperty]
-        ICollectionView? workstepViews;
+        public partial ICollectionView? WorkstepViews { get; set; }
 
         [ObservableProperty]
-        WorkstepViewInfo? selectedWorkstepView;
+        public partial WorkstepViewInfo? SelectedWorkstepView { get; set; }
 
         [ObservableProperty]
-        IList selectedWorkstepsView = new ArrayList();
+        public partial IList SelectedWorkstepsView { get; set; } = new ArrayList();
 
         #endregion
 
@@ -257,7 +259,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(TotalPrice))]
         [NotifyPropertyChangedFor(nameof(TotalPrintTime))]
-        new ObservableCollection<Calculation3d> calculations = [];
+        public partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
         partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.SharedCalculations = value;
 
         public double TotalPrice => Calculations?.Sum(calc => calc.TotalCosts) ?? 0;
@@ -265,13 +267,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public double TotalPrintTime => Calculations?.Sum(calc => calc.TotalPrintTime) ?? 0;
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Material3d? material;
+        public partial Material3d? Material { get; set; }
 
         [ObservableProperty]
-        double margin = 30;
+        public partial double Margin { get; set; } = 30;
         partial void OnMarginChanged(double value)
         {
             if (!IsLoading)
@@ -281,7 +283,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool applyEnhancedMarginSettings = false;
+        public partial bool ApplyEnhancedMarginSettings { get; set; } = false;
         partial void OnApplyEnhancedMarginSettingsChanged(bool value)
         {
             if (!IsLoading)
@@ -291,7 +293,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool excludeWorkstepsFromMarginCalculation = false;
+        public partial bool ExcludeWorkstepsFromMarginCalculation { get; set; } = false;
         partial void OnExcludeWorkstepsFromMarginCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -301,7 +303,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool excludeHandlingFeeFromMarginCalculation = true;
+        public partial bool ExcludeHandlingFeeFromMarginCalculation { get; set; } = true;
         partial void OnExcludeHandlingFeeFromMarginCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -311,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool excludePrinterCostsFromMarginCalculation = false;
+        public partial bool ExcludePrinterCostsFromMarginCalculation { get; set; } = false;
         partial void OnExcludePrinterCostsFromMarginCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -321,7 +323,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool excludeMaterialCostsFromMarginCalculation = false;
+        public partial bool ExcludeMaterialCostsFromMarginCalculation { get; set; } = false;
         partial void OnExcludeMaterialCostsFromMarginCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -331,7 +333,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool applyHandlingFeePerFile = false;
+        public partial bool ApplyHandlingFeePerFile { get; set; } = false;
         partial void OnApplyHandlingFeePerFileChanged(bool value)
         {
             if (!IsLoading)
@@ -341,7 +343,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double failRate = 5;
+        public partial double FailRate { get; set; } = 5;
         partial void OnFailRateChanged(double value)
         {
             if (!IsLoading)
@@ -351,16 +353,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        int pieces = 1;
+        public partial int Pieces { get; set; } = 1;
 
         [ObservableProperty]
-        double duration = 0;
+        public partial double Duration { get; set; } = 0;
 
         [ObservableProperty]
-        double consumedMaterial = 0;
+        public partial double ConsumedMaterial { get; set; } = 0;
 
         [ObservableProperty]
-        double volume = 0;
+        public partial double Volume { get; set; } = 0;
 
         #endregion
 
@@ -369,7 +371,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Filament
 
         [ObservableProperty]
-        bool applyNozzleWearCosts = false;
+        public partial bool ApplyNozzleWearCosts { get; set; } = false;
         partial void OnApplyNozzleWearCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -379,7 +381,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double nozzleReplacementCosts = 0;
+        public partial double NozzleReplacementCosts { get; set; } = 0;
         partial void OnNozzleReplacementCostsChanged(double value)
         {
             if (!IsLoading)
@@ -390,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double nozzleWearFactorPerPrintJob = 0;
+        public partial double NozzleWearFactorPerPrintJob { get; set; } = 0;
         partial void OnNozzleWearFactorPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -401,10 +403,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double nozzleWearCostsPerPrintJob = 0;
+        public partial double NozzleWearCostsPerPrintJob { get; set; } = 0;
 
         [ObservableProperty]
-        bool applyPrintSheetWearCosts = false;
+        public partial bool ApplyPrintSheetWearCosts { get; set; } = false;
         partial void OnApplyPrintSheetWearCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -414,7 +416,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double printSheetReplacementCosts = 0;
+        public partial double PrintSheetReplacementCosts { get; set; } = 0;
         partial void OnPrintSheetReplacementCostsChanged(double value)
         {
             if (!IsLoading)
@@ -425,7 +427,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double printSheetWearFactorPerPrintJob = 0;
+        public partial double PrintSheetWearFactorPerPrintJob { get; set; } = 0;
         partial void OnPrintSheetWearFactorPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -436,10 +438,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double printSheetWearCostsPerPrintJob = 0;
+        public partial double PrintSheetWearCostsPerPrintJob { get; set; } = 0;
 
         [ObservableProperty]
-        bool applyMultiMaterialCosts = false;
+        public partial bool ApplyMultiMaterialCosts { get; set; } = false;
         partial void OnApplyMultiMaterialCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -449,7 +451,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double multiMaterialChangeCosts = 0;
+        public partial double MultiMaterialChangeCosts { get; set; } = 0;
         partial void OnMultiMaterialChangeCostsChanged(double value)
         {
             if (!IsLoading)
@@ -459,7 +461,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double multiMaterialChangesPerPrint = 0;
+        public partial double MultiMaterialChangesPerPrint { get; set; } = 0;
         partial void OnMultiMaterialChangesPerPrintChanged(double value)
         {
             if (!IsLoading)
@@ -469,7 +471,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool multiMaterialAllSelectetMaterialsAreUsed = false;
+        public partial bool MultiMaterialAllSelectetMaterialsAreUsed { get; set; } = false;
         partial void OnMultiMaterialAllSelectetMaterialsAreUsedChanged(bool value)
         {
             if (!IsLoading)
@@ -479,7 +481,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyFilamentDryingCosts = false;
+        public partial bool ApplyFilamentDryingCosts { get; set; } = false;
         partial void OnApplyFilamentDryingCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -489,7 +491,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerReplacementCosts = 0;
+        public partial double FilamentDryerReplacementCosts { get; set; } = 0;
         partial void OnFilamentDryerReplacementCostsChanged(double value)
         {
             if (!IsLoading)
@@ -500,7 +502,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerWearFactorPerPrintJob = 0;
+        public partial double FilamentDryerWearFactorPerPrintJob { get; set; } = 0;
         partial void OnFilamentDryerWearFactorPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -511,10 +513,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerWearCostsPerPrintJob = 0;
+        public partial double FilamentDryerWearCostsPerPrintJob { get; set; } = 0;
 
         [ObservableProperty]
-        double filamentDryerEnergyCosts = 0;
+        public partial double FilamentDryerEnergyCosts { get; set; } = 0;
         partial void OnFilamentDryerEnergyCostsChanged(double value)
         {
             if (!IsLoading)
@@ -525,7 +527,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerDuration = 0;
+        public partial double FilamentDryerDuration { get; set; } = 0;
         partial void OnFilamentDryerDurationChanged(double value)
         {
             if (!IsLoading)
@@ -536,7 +538,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerEnergyConsumption = 0;
+        public partial double FilamentDryerEnergyConsumption { get; set; } = 0;
         partial void OnFilamentDryerEnergyConsumptionChanged(double value)
         {
             if (!IsLoading)
@@ -547,13 +549,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filamentDryerEnergyCostsPerPrintJob = 0;
+        public partial double FilamentDryerEnergyCostsPerPrintJob { get; set; } = 0;
         #endregion
 
         #region Resin
 
         [ObservableProperty]
-        bool applyResinGlovesCosts = false;
+        public partial bool ApplyResinGlovesCosts { get; set; } = false;
         partial void OnApplyResinGlovesCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -563,7 +565,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double glovesPerPrintJob = 2;
+        public partial double GlovesPerPrintJob { get; set; } = 2;
         partial void OnGlovesPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -573,7 +575,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double glovesInPackage = 100d;
+        public partial double GlovesInPackage { get; set; } = 100d;
         partial void OnGlovesInPackageChanged(double value)
         {
             if (!IsLoading)
@@ -584,7 +586,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double glovesPackagePrice = 0;
+        public partial double GlovesPackagePrice { get; set; } = 0;
         partial void OnGlovesPackagePriceChanged(double value)
         {
             if (!IsLoading)
@@ -595,10 +597,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double costPerGlove = 0;
+        public partial double CostPerGlove { get; set; } = 0;
 
         [ObservableProperty]
-        bool applyResinFilterCosts = false;
+        public partial bool ApplyResinFilterCosts { get; set; } = false;
         partial void OnApplyResinFilterCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -608,7 +610,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filtersPerPrintJob = 0.25f;
+        public partial double FiltersPerPrintJob { get; set; } = 0.25f;
         partial void OnFiltersPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -618,7 +620,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filtersInPackage = 150d;
+        public partial double FiltersInPackage { get; set; } = 150d;
         partial void OnFiltersInPackageChanged(double value)
         {
             if (!IsLoading)
@@ -629,7 +631,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double filtersPackagePrice = 0;
+        public partial double FiltersPackagePrice { get; set; } = 0;
         partial void OnFiltersPackagePriceChanged(double value)
         {
             if (!IsLoading)
@@ -640,10 +642,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double costPerFilter = 0;
+        public partial double CostPerFilter { get; set; } = 0;
 
         [ObservableProperty]
-        bool applyResinWashingCosts = false;
+        public partial bool ApplyResinWashingCosts { get; set; } = false;
         partial void OnApplyResinWashingCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -653,7 +655,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double isopropanolContainerContent = 5;
+        public partial double IsopropanolContainerContent { get; set; } = 5;
         partial void OnIsopropanolContainerContentChanged(double value)
         {
             if (!IsLoading)
@@ -664,7 +666,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double isopropanolContainerPrice = 35;
+        public partial double IsopropanolContainerPrice { get; set; } = 35;
         partial void OnIsopropanolContainerPriceChanged(double value)
         {
             if (!IsLoading)
@@ -675,10 +677,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double costPerLiterIsopropanol = 0;
+        public partial double CostPerLiterIsopropanol { get; set; } = 0;
 
         [ObservableProperty]
-        double isopropanolPerPrintJob = 0.25f;
+        public partial double IsopropanolPerPrintJob { get; set; } = 0.25f;
         partial void OnIsopropanolPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -688,7 +690,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyResinCuringCosts = false;
+        public partial bool ApplyResinCuringCosts { get; set; } = false;
         partial void OnApplyResinCuringCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -698,7 +700,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double curingCostsPerHour = 1;
+        public partial double CuringCostsPerHour { get; set; } = 1;
         partial void OnCuringCostsPerHourChanged(double value)
         {
             if (!IsLoading)
@@ -708,7 +710,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double curingDurationInMintues = 5;
+        public partial double CuringDurationInMintues { get; set; } = 5;
         partial void OnCuringDurationInMintuesChanged(double value)
         {
             if (!IsLoading)
@@ -718,10 +720,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double costsForCuring = 0;
+        public partial double CostsForCuring { get; set; } = 0;
 
         [ObservableProperty]
-        bool applyResinTankWearCosts = false;
+        public partial bool ApplyResinTankWearCosts { get; set; } = false;
         partial void OnApplyResinTankWearCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -731,7 +733,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double resinTankReplacementCosts = 0;
+        public partial double ResinTankReplacementCosts { get; set; } = 0;
         partial void OnResinTankReplacementCostsChanged(double value)
         {
             if (!IsLoading)
@@ -742,7 +744,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double resinTankWearFactorPerPrintJob = 0;
+        public partial double ResinTankWearFactorPerPrintJob { get; set; } = 0;
         partial void OnResinTankWearFactorPerPrintJobChanged(double value)
         {
             if (!IsLoading)
@@ -753,14 +755,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double resinTankWearCostsPerPrintJob = 0;
+        public partial double ResinTankWearCostsPerPrintJob { get; set; } = 0;
 
         #endregion
 
         #region Powder
 
         [ObservableProperty]
-        bool applySLSRefreshing = false;
+        public partial bool ApplySLSRefreshing { get; set; } = false;
         partial void OnApplySLSRefreshingChanged(bool value)
         {
             if (!IsLoading)
@@ -770,13 +772,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double powderInBuildArea = 0;
+        public partial double PowderInBuildArea { get; set; } = 0;
 
         [ObservableProperty]
-        double powderRefreshRate = 30;
+        public partial double PowderRefreshRate { get; set; } = 30;
 
         [ObservableProperty]
-        double refreshedPowder = 0;
+        public partial double RefreshedPowder { get; set; } = 0;
 
         #endregion
 
@@ -784,39 +786,42 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Gcode
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodes = [];
+        public partial ObservableCollection<Gcode> Gcodes { get; set; } = [];
 
         [ObservableProperty]
-        File3d? singleFile;
+        public partial File3d? SingleFile { get; set; }
 
         [ObservableProperty]
-        IList selectedFiles = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedFilesCommand))]
+        public partial IList SelectedFiles { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedGCodeFilesCommand))]
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
         partial void OnSelectedGcodeFilesChanged(IList value)
         {
             TotalFileCount = (value?.Count + SelectedStlFiles?.Count) ?? 0;
         }
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodesQueue = [];
+        public partial ObservableCollection<Gcode> GcodesQueue { get; set; } = [];
 
         #endregion
 
         #region Stl
 
         [ObservableProperty]
-        Stl? stlFile;
+        public partial Stl? StlFile { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<Stl> stlFiles = [];
+        public partial ObservableCollection<Stl> StlFiles { get; set; } = [];
 
         [ObservableProperty]
-        IList selectedStlFiles = new ArrayList();
+        public partial IList SelectedStlFiles { get; set; } = new ArrayList();
+
         partial void OnSelectedStlFilesChanged(IList value)
         {
             TotalFileCount = (SelectedGcodeFiles?.Count + SelectedStlFiles?.Count) ?? 0;
@@ -827,7 +832,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region TotalFiles
 
         [ObservableProperty]
-        int totalFileCount = 0;
+        public partial int TotalFileCount { get; set; } = 0;
 
         #endregion
 
@@ -836,7 +841,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Settings 
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -846,7 +851,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showCalculationResultPopup = true;
+        public partial bool ShowCalculationResultPopup { get; set; } = true;
         partial void OnShowCalculationResultPopupChanged(bool value)
         {
             if (!IsLoading)
@@ -856,7 +861,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyEnergyCosts = false;
+        public partial bool ApplyEnergyCosts { get; set; } = false;
         partial void OnApplyEnergyCostsChanged(bool value)
         {
             if (!IsLoading)
@@ -866,7 +871,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyProcedureSpecificAdditions = false;
+        public partial bool ApplyProcedureSpecificAdditions { get; set; } = false;
         partial void OnApplyProcedureSpecificAdditionsChanged(bool value)
         {
             if (!IsLoading)
@@ -876,10 +881,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        Printer3dType type = Printer3dType.FDM;
+        public partial Printer3dType Type { get; set; } = Printer3dType.FDM;
 
         [ObservableProperty]
-        Material3dFamily procedure = Material3dFamily.Filament;
+        public partial Material3dFamily Procedure { get; set; } = Material3dFamily.Filament;
         partial void OnProcedureChanged(Material3dFamily value)
         {
             if (!IsLoading)
@@ -889,13 +894,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        IList proceduresList = new ArrayList();
+        public partial IList ProceduresList { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        int procedureTabIndex = 0;
+        public partial int ProcedureTabIndex { get; set; } = 0;
 
         [ObservableProperty]
-        int selectedInfoTab = 0;
+        public partial int SelectedInfoTab { get; set; } = 0;
         partial void OnSelectedInfoTabChanged(int value)
         {
             if (!IsLoading)
@@ -905,7 +910,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyCustomAdditions = false;
+        public partial bool ApplyCustomAdditions { get; set; } = false;
         partial void OnApplyCustomAdditionsChanged(bool value)
         {
             if (!IsLoading)
@@ -915,7 +920,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        new ObservableCollection<CustomAddition> customAdditions = [];
+        public partial ObservableCollection<CustomAddition> CustomAdditions { get; set; } = [];
         partial void OnCustomAdditionsChanged(ObservableCollection<CustomAddition> value)
         {
             if (!IsLoading)
@@ -925,13 +930,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        CustomAddition? customAddition;
+        public partial CustomAddition? CustomAddition { get; set; }
 
         [ObservableProperty]
-        IList selectedCustomAdditions = new ArrayList();
+        public partial IList SelectedCustomAdditions { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        public double powerLevel = 75;
+        public partial double PowerLevel { get; set; } = 75;
         partial void OnPowerLevelChanged(double value)
         {
             if (!IsLoading)
@@ -941,7 +946,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public double energyCosts = 0;
+        public partial double EnergyCosts { get; set; } = 0;
         partial void OnEnergyCostsChanged(double value)
         {
             if (!IsLoading)
@@ -951,7 +956,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        double handlingFee = 5;
+        public partial double HandlingFee { get; set; } = 5;
         partial void OnHandlingFeeChanged(double value)
         {
             if (!IsLoading)
@@ -961,7 +966,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public bool applyTaxRate = false;
+        public partial bool ApplyTaxRate { get; set; } = false;
         partial void OnApplyTaxRateChanged(bool value)
         {
             if (!IsLoading)
@@ -971,7 +976,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public double taxRate = 19;
+        public partial double TaxRate { get; set; } = 19;
         partial void OnTaxRateChanged(double value)
         {
             if (!IsLoading)
@@ -981,7 +986,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeInfos = false;
+        public partial bool ShowGcodeInfos { get; set; } = false;
         partial void OnShowGcodeInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -991,7 +996,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeGrid = false;
+        public partial bool ShowGcodeGrid { get; set; } = false;
         partial void OnShowGcodeGridChanged(bool value)
         {
             if (!IsLoading)
@@ -1001,7 +1006,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool applyCustomer = false;
+        public partial bool ApplyCustomer { get; set; } = false;
         partial void OnApplyCustomerChanged(bool value)
         {
             if (!IsLoading)
@@ -1014,7 +1019,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Search
         [ObservableProperty]
-        string searchPrinter = string.Empty;
+        public partial string SearchPrinter { get; set; } = string.Empty;
         partial void OnSearchPrinterChanged(string value)
         {
             PrinterViews?.Refresh();
@@ -1035,7 +1040,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        string searchOffer = string.Empty;
+        public partial string SearchOffer { get; set; } = string.Empty;
         partial void OnSearchOfferChanged(string value)
         {
             CalculationViews?.Refresh();
@@ -1056,7 +1061,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        string searchMaterial = string.Empty;
+        public partial string SearchMaterial { get; set; } = string.Empty;
         partial void OnSearchMaterialChanged(string value)
         {
             MaterialViews?.Refresh();
@@ -1077,7 +1082,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        string searchWorksteps = string.Empty;
+        public partial string SearchWorksteps { get; set; } = string.Empty;
         partial void OnSearchWorkstepsChanged(string value)
         {
             WorkstepViews?.Refresh();
@@ -1098,7 +1103,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        string searchStlFiles = string.Empty;
+        public partial string SearchStlFiles { get; set; } = string.Empty;
         partial void OnSearchStlFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
@@ -1111,7 +1116,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        string searchGCodeFiles = string.Empty;
+        public partial string SearchGCodeFiles { get; set; } = string.Empty;
         partial void OnSearchGCodeFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
@@ -1307,21 +1312,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             Calculation = calc;
                             break;
                         case CalculationMessagingAction.LoadIntoCalculator:
-                            LoadCalculationIntoCalculatorFromTemplateAction(calc);
+                            LoadCalculationIntoCalculatorFromTemplate(calc);
                             break;
                         case CalculationMessagingAction.Show:
                             await ShowCalculationResult(calc);
                             break;
                         case CalculationMessagingAction.Save:
-                            await SaveCalculationFromTemplateAction(calc);
+                            await SaveCalculationFromTemplate(calc);
                             break;
                         case CalculationMessagingAction.Invalidate:
                             break;
                         case CalculationMessagingAction.Export:
-                            await ExportCalculationAction(calc);
+                            await ExportCalculation(calc);
                             break;
                         case CalculationMessagingAction.ExportExcel:
-                            await ExportCalculationToExcelAction();
+                            await ExportCalculationToExcel();
                             break;
                         default:
                             break;
@@ -1556,8 +1561,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -1569,13 +1575,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadCustomersAction(),
-                    LoadCalculationProfilesAction(),
-                    LoadPrintersAction(),
-                    LoadMaterialsAction(),
-                    LoadWorkstepsAction(),
-                    LoadCustomAdditionsAction(),
-                    LoadCalculationsAction(),
+                    LoadCustomersView(),
+                    LoadCalculationProfilesView(),
+                    LoadPrintersView(),
+                    LoadMaterialsView(),
+                    LoadWorkstepsView(),
+                    LoadCustomAdditionsView(),
+                    LoadCalculationsView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -1799,8 +1805,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
-        async Task LoadPrintersAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
+        [RelayCommand]
+        async Task LoadPrintersView()
         {
             try
             {
@@ -1840,8 +1847,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
-        async Task LoadMaterialsAction()
+        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
+        [RelayCommand]
+        async Task LoadMaterialsView()
         {
             try
             {
@@ -1881,8 +1889,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
-        async Task LoadCustomersAction()
+        //new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersView());
+        [RelayCommand]
+        async Task LoadCustomersView()
         {
             try
             {
@@ -1917,8 +1926,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public new ICommand LoadCustomAdditionsCommand => new RelayCommand(async (p) => await LoadCustomAdditionsAction());
-        async Task LoadCustomAdditionsAction()
+        //public new ICommand LoadCustomAdditionsCommand => new RelayCommand(async (p) => await LoadCustomAdditionsAction());
+        [RelayCommand]
+        async Task LoadCustomAdditionsView()
         {
             try
             {
@@ -1954,8 +1964,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
-        async Task LoadWorkstepsAction()
+        //new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
+        [RelayCommand]
+        async Task LoadWorkstepsView()
         {
             try
             {
@@ -1995,8 +2006,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public new ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
-        async Task LoadCalculationsAction()
+        //public new ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
+        [RelayCommand]
+        async Task LoadCalculationsView()
         {
             try
             {
@@ -2036,8 +2048,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public new ICommand LoadCalculationProfilesCommand => new RelayCommand(async (p) => await LoadCalculationProfilesAction());
-        async Task LoadCalculationProfilesAction()
+        //public new ICommand LoadCalculationProfilesCommand => new RelayCommand(async (p) => await LoadCalculationProfilesAction());
+        [RelayCommand]
+        async Task LoadCalculationProfilesView()
         {
             try
             {
@@ -2073,8 +2086,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand SaveAsCalculationProfileCommand => new RelayCommand(async (p) => await SaveAsCalculationProfileAction(p));
-        async Task SaveAsCalculationProfileAction(object parameter)
+        //public ICommand SaveAsCalculationProfileCommand => new RelayCommand(async (p) => await SaveAsCalculationProfileAction(p));
+        [RelayCommand]
+        async Task SaveAsCalculationProfile(object parameter)
         {
             try
             {
@@ -2179,11 +2193,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         LogHelper.LogErrorThreadSave(logger, string.Format(
                             Strings.EventExceptionOccurredFormated,
-                            nameof(SaveAsCalculationProfileAction),
+                            nameof(SaveAsCalculationProfile),
                             string.Format(Strings.EventEnteredValueWasInvalidFormated), name));
                         EventManager.Instance.LogError(new Exception(string.Format(
                             Strings.EventExceptionOccurredFormated,
-                            nameof(SaveAsCalculationProfileAction),
+                            nameof(SaveAsCalculationProfile),
                             string.Format(Strings.EventEnteredValueWasInvalidFormated), name)));
                         return;
                     }
@@ -2251,7 +2265,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }
                 await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(newProfile);
-                await LoadCalculationProfilesAction();
+                await LoadCalculationProfilesView();
                 await DispatchManager.UpdateUIThreadSaveAsync(() => CalculationProfile = CalculationProfiles?.FirstOrDefault(profile => profile?.Id == newProfile?.Id) ?? new());
             }
             catch (Exception exc)
@@ -2266,8 +2280,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand DeleteCalculationProfileCommand => new RelayCommand(async (p) => await DeleteCalculationProfileAction(p));
-        async Task DeleteCalculationProfileAction(object parameter)
+        //public ICommand DeleteCalculationProfileCommand => new RelayCommand(async (p) => await DeleteCalculationProfileAction(p));
+        [RelayCommand]
+        async Task DeleteCalculationProfile(object parameter)
         {
             try
             {
@@ -2293,7 +2308,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         return;
                     }
                 }
-                await LoadCalculationProfilesAction();
+                await LoadCalculationProfilesView();
             }
             catch (Exception exc)
             {
@@ -2307,10 +2322,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadFromCalculationProfileCommand => new RelayCommand(async (p) => await LoadFromCalculationProfileAction(p), p => LoadFromCalculationProfileCommand_CanExecute());
+        //public ICommand LoadFromCalculationProfileCommand => new RelayCommand(async (p) => await LoadFromCalculationProfileAction(p), p => LoadFromCalculationProfileCommand_CanExecute());
         bool LoadFromCalculationProfileCommand_CanExecute() => CalculationProfiles?.Count > 0;
-
-        async Task LoadFromCalculationProfileAction(object parameter)
+        //[RelayCommand(CanExecute = nameof(LoadFromCalculationProfileCommand_CanExecute))]
+        [RelayCommand]
+        async Task LoadFromCalculationProfile(object parameter)
         {
             try
             {
@@ -2398,9 +2414,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand EditCalculationProfileCommand => new RelayCommand(async (p) => await EditCalculationProfileAction(p), p => EditCalculationProfileCommand_CanExecute());
+        //public ICommand EditCalculationProfileCommand => new RelayCommand(async (p) => await EditCalculationProfileAction(p), p => EditCalculationProfileCommand_CanExecute());
         bool EditCalculationProfileCommand_CanExecute() => CalculationProfiles?.Count > 0;
-        async Task EditCalculationProfileAction(object parameter)
+        //[RelayCommand(CanExecute = nameof(EditCalculationProfileCommand_CanExecute))]
+        [RelayCommand]
+        async Task EditCalculationProfile(object parameter)
         {
             try
             {
@@ -2418,7 +2436,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         profile.Name = name;
                         await DatabaseHandler.Instance.SetCalculationProfileWithChildrenAsync(profile);
-                        await LoadCalculationProfilesAction();
+                        await LoadCalculationProfilesView();
                     }
                 }
             }
@@ -2438,8 +2456,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region HostView
 
-        public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
-        void OpenDocumentationAction(object parameter)
+        //public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
+        [RelayCommand]
+        void OpenDocumentation(object parameter)
         {
             string? modul = parameter as string;
             if (string.IsNullOrEmpty(modul))
@@ -2458,23 +2477,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        async Task GoProAction()
-        {
-            try
-            {
-                string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
+        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
+        [RelayCommand]
+        Task GoPro() => ConfirmExternalUriHelper
+            .OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
 
-        public ICommand ClearFormCommand => new RelayCommand((p) => ClearFormAction());
-        void ClearFormAction()
+        //public ICommand ClearFormCommand => new RelayCommand((p) => ClearFormAction());
+        [RelayCommand]
+        void ClearForm()
         {
             try
             {
@@ -2508,8 +2518,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Calculation
-        public ICommand SendGCodeFilesCommand => new RelayCommand((p) => SendGCodeFilesAction(p));
-        void SendGCodeFilesAction(object parameter)
+        //public ICommand SendGCodeFilesCommand => new RelayCommand((p) => SendGCodeFilesAction(p));
+        [RelayCommand]
+        void SendGCodeFiles(object parameter)
         {
             try
             {
@@ -2524,8 +2535,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand CalculateCommand => new RelayCommand(async (p) => await CalculateAction());
-        async Task CalculateAction()
+        //public ICommand CalculateCommand => new RelayCommand(async (p) => await CalculateAction());
+        [RelayCommand]
+        async Task Calculate()
         {
             try
             {
@@ -2974,15 +2986,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand NewCalculationCommand => new RelayCommand((p) => NewCalculationAction());
-        void NewCalculationAction()
+        //public ICommand NewCalculationCommand => new RelayCommand((p) => NewCalculationAction());
+        [RelayCommand]
+        void NewCalculation()
         {
             try
             {
                 DispatchManager.UpdateUIThreadSave(() =>
                 {
                     Calculation = null;
-                    ClearFormAction();
+                    ClearForm();
                 });
             }
             catch (Exception exc)
@@ -2992,8 +3005,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SelectedCalculationChangedCommand => new RelayCommand(async (p) => await SelectedCalculationChangedAction(p));
-        async Task SelectedCalculationChangedAction(object? p)
+        //public ICommand SelectedCalculationChangedCommand => new RelayCommand(async (p) => await SelectedCalculationChangedAction(p));
+        [RelayCommand]
+        async Task SelectedCalculationChanged(object? p)
         {
             try
             {
@@ -3013,7 +3027,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p as Calculation3d));
+        //public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p as Calculation3d));
+        [RelayCommand]
         async Task ShowCalculationResult(Calculation3d? calc)
 
         {
@@ -3062,8 +3077,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region File Commands
-        public ICommand SaveCalculationCommand => new RelayCommand(async (p) => await SaveCalculationAction());
-        async Task SaveCalculationAction()
+        //public ICommand SaveCalculationCommand => new RelayCommand(async (p) => await SaveCalculationAction());
+        [RelayCommand]
+        async Task SaveCalculation()
         {
             try
             {
@@ -3121,8 +3137,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand LoadCalculationCommand => new RelayCommand(async (p) => await LoadCalculationAction());
-        async Task LoadCalculationAction()
+        //public ICommand LoadCalculationCommand => new RelayCommand(async (p) => await LoadCalculationAction());
+        [RelayCommand]
+        async Task LoadCalculation()
         {
             try
             {
@@ -3169,8 +3186,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
-        void SelectedGcodeChangedAction(object p)
+        //public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
+        [RelayCommand]
+        void SelectedGcodeChanged(object p)
         {
             try
             {
@@ -3185,8 +3203,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand AddCustomAdditionCommand => new RelayCommand(async (p) => await AddCustomAdditionAction());
-        async Task AddCustomAdditionAction()
+        //public ICommand AddCustomAdditionCommand => new RelayCommand(async (p) => await AddCustomAdditionAction());
+        [RelayCommand]
+        async Task AddCustomAddition()
         {
             try
             {
@@ -3233,8 +3252,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SliceSelectedStlFilesCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesAction());
-        async Task SliceSelectedStlFilesAction()
+        //public ICommand SliceSelectedStlFilesCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesAction());
+        [RelayCommand]
+        async Task SliceSelectedStlFiles()
         {
             try
             {
@@ -3320,8 +3340,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SliceSelectedStlFilesChildWindowCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesChildWindowAction());
-        async Task SliceSelectedStlFilesChildWindowAction()
+        //public ICommand SliceSelectedStlFilesChildWindowCommand => new RelayCommand(async (p) => await SliceSelectedStlFilesChildWindowAction());
+        [RelayCommand]
+        async Task SliceSelectedStlFilesChildWindow()
         {
             try
             {
@@ -3411,8 +3432,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand OpenStlFileLocationCommand => new RelayCommand(async (p) => await OpenStlFileLocationAction());
-        async Task OpenStlFileLocationAction()
+        //public ICommand OpenStlFileLocationCommand => new RelayCommand(async (p) => await OpenStlFileLocationAction());
+        [RelayCommand]
+        async Task OpenStlFileLocation()
         {
             try
             {
@@ -3451,8 +3473,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedStlFilesCommand => new RelayCommand(async (p) => await DeleteSelectedStlFilesAction());
-        async Task DeleteSelectedStlFilesAction()
+        //public ICommand DeleteSelectedStlFilesCommand => new RelayCommand(async (p) => await DeleteSelectedStlFilesAction());
+        [RelayCommand]
+        async Task DeleteSelectedStlFiles()
         {
             try
             {
@@ -3491,8 +3514,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand OpenGCodeFileLocationCommand => new RelayCommand(async (p) => await OpenGCodeFileLocationAction());
-        async Task OpenGCodeFileLocationAction()
+        //public ICommand OpenGCodeFileLocationCommand => new RelayCommand(async (p) => await OpenGCodeFileLocationAction());
+        [RelayCommand]
+        async Task OpenGCodeFileLocation()
         {
             try
             {
@@ -3530,8 +3554,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand OpenGCodeViewerCommand => new RelayCommand(async (p) => await OpenGCodeViewerAction());
-        async Task OpenGCodeViewerAction()
+        //public ICommand OpenGCodeViewerCommand => new RelayCommand(async (p) => await OpenGCodeViewerAction());
+        [RelayCommand]
+        async Task OpenGCodeViewer()
         {
             try
             {
@@ -3570,8 +3595,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand OpenGCodeViewerNewWindowCommand => new RelayCommand((p) => OpenGCodeViewerNewWindowAction());
-        void OpenGCodeViewerNewWindowAction()
+        //public ICommand OpenGCodeViewerNewWindowCommand => new RelayCommand((p) => OpenGCodeViewerNewWindowAction());
+        [RelayCommand]
+        void OpenGCodeViewerNewWindow()
         {
             try
             {
@@ -3584,9 +3610,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction(), p => DeleteSelectedGCodeFilesCommand_CanExecute());
+        //public ICommand DeleteSelectedGCodeFilesCommand => new RelayCommand(async (p) => await DeleteSelectedGCodeFilesAction(), p => DeleteSelectedGCodeFilesCommand_CanExecute());
         bool DeleteSelectedGCodeFilesCommand_CanExecute() => SelectedGcodeFiles?.Count > 0;
-        async Task DeleteSelectedGCodeFilesAction()
+
+        [RelayCommand(CanExecute = nameof(DeleteSelectedGCodeFilesCommand_CanExecute))]
+        async Task DeleteSelectedGCodeFiles()
         {
             try
             {
@@ -3626,9 +3654,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
         bool DeleteSelectedFilesCommand_CanExecute() => SelectedFiles?.Count > 0;
-        async Task DeleteSelectedFilesAction()
+        [RelayCommand(CanExecute = nameof(DeleteSelectedFilesCommand_CanExecute))]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -3667,8 +3696,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedFileCommand => new RelayCommand(async (p) => await DeleteSelectedFileAction(p));
-        async Task DeleteSelectedFileAction(object parameter)
+        //public ICommand DeleteSelectedFileCommand => new RelayCommand(async (p) => await DeleteSelectedFileAction(p));
+        [RelayCommand]
+        async Task DeleteSelectedFile(object parameter)
         {
             try
             {
@@ -3701,8 +3731,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFileAction(p));
-        async Task EditSelectedFileAction(object parameter)
+        //public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFileAction(p));
+        [RelayCommand]
+        async Task EditSelectedFile(object parameter)
         {
             try
             {
@@ -3761,8 +3792,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ExportCalculationsCommand => new RelayCommand(async (p) => await ExportCalculationsAction());
-        async Task ExportCalculationsAction()
+        //public ICommand ExportCalculationsCommand => new RelayCommand(async (p) => await ExportCalculationsAction());
+        [RelayCommand]
+        async Task ExportCalculations()
         {
             try
             {
@@ -3866,8 +3898,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ExportCalculationCommand => new RelayCommand(async (p) => await ExportCalculationAction(p));
-        async Task ExportCalculationAction(object calc)
+        //public ICommand ExportCalculationCommand => new RelayCommand(async (p) => await ExportCalculationAction(p));
+        [RelayCommand]
+        async Task ExportCalculation(object calc)
         {
             try
             {
@@ -3966,8 +3999,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SaveCalculationFromTemplateCommand => new RelayCommand(async (p) => await SaveCalculationFromTemplateAction(p));
-        async Task SaveCalculationFromTemplateAction(object calc)
+        //public ICommand SaveCalculationFromTemplateCommand => new RelayCommand(async (p) => await SaveCalculationFromTemplateAction(p));
+        [RelayCommand]
+        async Task SaveCalculationFromTemplate(object calc)
         {
             try
             {
@@ -4021,8 +4055,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand((p) => LoadCalculationIntoCalculatorFromTemplateAction(p));
-        void LoadCalculationIntoCalculatorFromTemplateAction(object calc)
+        //public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand((p) => LoadCalculationIntoCalculatorFromTemplateAction(p));
+        [RelayCommand]
+        void LoadCalculationIntoCalculatorFromTemplate(object calc)
         {
             try
             {
@@ -4039,8 +4074,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ExportCalculationToExcelCommand => new RelayCommand(async (p) => await ExportCalculationToExcelAction());
-        async Task ExportCalculationToExcelAction()
+        //public ICommand ExportCalculationToExcelCommand => new RelayCommand(async (p) => await ExportCalculationToExcelAction());
+        [RelayCommand]
+        async Task ExportCalculationToExcel()
         {
             try
             {
@@ -4077,8 +4113,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Gcode
-        public ICommand SendGCodeFileCommand => new RelayCommand(async (p) => await SendGCodeFileAction(p));
-        async Task SendGCodeFileAction(object parameter)
+        //public ICommand SendGCodeFileCommand => new RelayCommand(async (p) => await SendGCodeFileAction(p));
+        [RelayCommand]
+        async Task SendGCodeFile(object parameter)
         {
             try
             {
@@ -4121,8 +4158,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedGcodeFileCommand => new RelayCommand((p) => DeleteSelectedGcodeFileAction(p));
-        void DeleteSelectedGcodeFileAction(object p)
+        //public ICommand DeleteSelectedGcodeFileCommand => new RelayCommand((p) => DeleteSelectedGcodeFileAction(p));
+        [RelayCommand]
+        void DeleteSelectedGcodeFile(object p)
         {
             try
             {
@@ -4145,8 +4183,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand AddPrintInformationManuallyCommand => new RelayCommand(async (p) => await AddPrintInformationManuallyAction());
-        async Task AddPrintInformationManuallyAction()
+        //public ICommand AddPrintInformationManuallyCommand => new RelayCommand(async (p) => await AddPrintInformationManuallyAction());
+        [RelayCommand]
+        async Task AddPrintInformationManually()
         {
             try
             {
@@ -4210,8 +4249,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand FileInfoDropDownCommand => new RelayCommand(async (p) => await FileInfoDropDownAction(p));
-        async Task FileInfoDropDownAction(object parameter)
+        //public ICommand FileInfoDropDownCommand => new RelayCommand(async (p) => await FileInfoDropDownAction(p));
+        [RelayCommand]
+        async Task FileInfoDropDown(object parameter)
         {
             try
             {
@@ -4219,15 +4259,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     if (target == Strings.BulkFileInput)
                     {
-                        await AddBulkPrintInformationAction();
+                        await AddBulkPrintInformation();
                     }
                     else if (target == Strings.ManualPrintJobInformation)
                     {
-                        await AddPrintInformationManuallyAction();
+                        await AddPrintInformationManually();
                     }
                     else if (target == Strings.SelectFromList)
                     {
-                        await SelectGcodeFromListAction();
+                        await SelectGcodeFromList();
                     }
                 }
             }
@@ -4242,8 +4282,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand AddBulkPrintInformationCommand => new RelayCommand(async (p) => await AddBulkPrintInformationAction());
-        async Task AddBulkPrintInformationAction()
+        //public ICommand AddBulkPrintInformationCommand => new RelayCommand(async (p) => await AddBulkPrintInformationAction());
+        [RelayCommand]
+        async Task AddBulkPrintInformation()
         {
             try
             {
@@ -4284,8 +4325,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SelectGcodeFromListCommand => new RelayCommand(async (p) => await SelectGcodeFromListAction());
-        async Task SelectGcodeFromListAction()
+        //public ICommand SelectGcodeFromListCommand => new RelayCommand(async (p) => await SelectGcodeFromListAction());
+        [RelayCommand]
+        async Task SelectGcodeFromList()
         {
             try
             {
@@ -4438,8 +4480,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Template Commands
 
         #region Printer
-        public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
-        async Task EditPrinterAction(object parameter)
+        //public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
+        [RelayCommand]
+        async Task EditPrinter(object parameter)
         {
             try
             {
@@ -4457,7 +4500,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(async () => await LoadPrintersView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -4479,8 +4522,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
-        async Task DeletePrinterAction(object parameter)
+        //public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
+        [RelayCommand]
+        async Task DeletePrinter(object parameter)
         {
             try
             {
@@ -4496,7 +4540,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
 
                         // Refresh
-                        await Task.Run(async () => await LoadPrintersAction());
+                        await Task.Run(LoadPrintersView);
                     }
                 }
             }
@@ -4507,8 +4551,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
-        async Task DuplicatePrinterAction(object parameter)
+        //public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
+        [RelayCommand]
+        async Task DuplicatePrinter(object parameter)
         {
             try
             {
@@ -4524,7 +4569,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newPrinter.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersView);
                 }
             }
             catch (Exception exc)
@@ -4534,8 +4579,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
-        async Task MaintainPrinterAction(object parameter)
+        //public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
+        [RelayCommand]
+        async Task MaintainPrinter(object parameter)
         {
             try
             {
@@ -4581,8 +4627,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Material
-        public ICommand DuplicateMaterialCommand => new RelayCommand(async (p) => await DuplicateMaterialAction(p));
-        async Task DuplicateMaterialAction(object parameter)
+        //public ICommand DuplicateMaterialCommand => new RelayCommand(async (p) => await DuplicateMaterialAction(p));
+        [RelayCommand]
+        async Task DuplicateMaterial(object parameter)
         {
             try
             {
@@ -4598,7 +4645,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(LoadMaterialsView);
                 }
             }
             catch (Exception exc)
@@ -4608,8 +4655,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand EditMaterialCommand => new RelayCommand(async (p) => await EditMaterialAction(p));
-        async Task EditMaterialAction(object parameter)
+        //public ICommand EditMaterialCommand => new RelayCommand(async (p) => await EditMaterialAction(p));
+        [RelayCommand]
+        async Task EditMaterial(object parameter)
         {
             try
             {
@@ -4627,7 +4675,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -4653,8 +4701,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteMaterialCommand => new RelayCommand(async (p) => await DeleteMaterialAction(p));
-        async Task DeleteMaterialAction(object parameter)
+        //public ICommand DeleteMaterialCommand => new RelayCommand(async (p) => await DeleteMaterialAction(p));
+        [RelayCommand]
+        async Task DeleteMaterial(object parameter)
         {
             try
             {
@@ -4670,7 +4719,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
-                        await Task.Run(async () => await LoadMaterialsAction());
+                        await Task.Run(LoadMaterialsView);
                     }
                 }
             }
@@ -4681,8 +4730,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ReorderMaterialCommand => new RelayCommand(async (p) => await ReorderMaterialAction(p));
-        async Task ReorderMaterialAction(object parameter)
+        //public ICommand ReorderMaterialCommand => new RelayCommand(async (p) => await ReorderMaterialAction(p));
+        [RelayCommand]
+        async Task ReorderMaterial(object parameter)
         {
             try
             {
@@ -4698,8 +4748,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Calculation
-        public ICommand DeleteCalculationFromTemplateCommand => new RelayCommand(async (p) => await DeleteCalculationFromTemplateAction(p));
-        async Task DeleteCalculationFromTemplateAction(object p)
+        //public ICommand DeleteCalculationFromTemplateCommand => new RelayCommand(async (p) => await DeleteCalculationFromTemplateAction(p));
+        [RelayCommand]
+        async Task DeleteCalculationFromTemplate(object p)
         {
             try
             {
@@ -4715,14 +4766,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         // Clear also the form if it is the selected calculation
                         if (calc.Equals(Calculation))
                         {
-                            ClearFormAction();
+                            ClearForm();
                         }
 
                         await DatabaseHandler.Instance.DeleteCalculationAsync(calc);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, calc.Name));
 
                         // Refresh list
-                        await Task.Run(async () => await LoadCalculationsAction());
+                        await Task.Run(LoadCalculationsView);
                     }
                 }
             }
@@ -4733,8 +4784,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SelectAllCalculationsCommand => new RelayCommand((p) => SelectAllCalculationsAction());
-        void SelectAllCalculationsAction()
+        //public ICommand SelectAllCalculationsCommand => new RelayCommand((p) => SelectAllCalculationsAction());
+        [RelayCommand]
+        void SelectAllCalculations()
         {
             try
             {
@@ -4757,12 +4809,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedCalculationsCommand => new RelayCommand(async (p) => await DeleteSelectedCalculationsAction(), p => DeleteSelectedCalculationsCommand_CanExecute());
-        bool DeleteSelectedCalculationsCommand_CanExecute()
-        {
-            return SelectedCalculationsView is not null;
-        }
-        async Task DeleteSelectedCalculationsAction()
+        //public ICommand DeleteSelectedCalculationsCommand => new RelayCommand(async (p) => await DeleteSelectedCalculationsAction(), p => DeleteSelectedCalculationsCommand_CanExecute());
+        bool DeleteSelectedCalculationsCommand_CanExecute() => SelectedCalculationsView is not null;
+        [RelayCommand(CanExecute = nameof(DeleteSelectedCalculationsCommand_CanExecute))]
+        async Task DeleteSelectedCalculations()
         {
             try
             {
@@ -4784,7 +4834,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     OnPropertyChanged(nameof(Calculations));
                     // Refresh customers
-                    await Task.Run(async () => await LoadCalculationsAction());
+                    await Task.Run(LoadCalculationsView);
                 }
             }
             catch (Exception exc)
@@ -4797,8 +4847,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Workstep
-        public ICommand EditWorkstepCommand => new RelayCommand(async (p) => await EditWorkstepAction(p));
-        async Task EditWorkstepAction(object workstep)
+        //public ICommand EditWorkstepCommand => new RelayCommand(async (p) => await EditWorkstepAction(p));
+        [RelayCommand]
+        async Task EditWorkstep(object workstep)
         {
             try
             {
@@ -4816,7 +4867,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsAction());
+                    await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -4838,8 +4889,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteWorkstepCommand => new RelayCommand(async (p) => await DeleteWorkstepAction(p));
-        async Task DeleteWorkstepAction(object p)
+        //public ICommand DeleteWorkstepCommand => new RelayCommand(async (p) => await DeleteWorkstepAction(p));
+        [RelayCommand]
+        async Task DeleteWorkstep(object p)
         {
             if (p is Workstep workstep)
             {
@@ -4853,13 +4905,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await DatabaseHandler.Instance.DeleteWorkstepAsync(workstep);
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsAction());
+                    await Task.Run(LoadWorkstepsView);
                 }
             }
         }
 
-        public ICommand DuplicateWorkstepCommand => new RelayCommand(async (p) => await DuplicateWorkstepAction(p));
-        async Task DuplicateWorkstepAction(object p)
+        //public ICommand DuplicateWorkstepCommand => new RelayCommand(async (p) => await DuplicateWorkstepAction(p));
+        [RelayCommand]
+        async Task DuplicateWorkstep(object p)
         {
             try
             {
@@ -4874,7 +4927,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsAction());
+                    await Task.Run(LoadWorkstepsView);
                 }
             }
             catch (Exception exc)
@@ -5236,7 +5289,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 #endif
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

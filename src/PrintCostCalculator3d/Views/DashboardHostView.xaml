@@ -46,19 +46,19 @@
         <behaviors:Interaction.Triggers>
             <behaviors:EventTrigger EventName="DragOver" >
                 <behaviors:InvokeCommandAction
-                    Command="{Binding OnDragOverCommand}"
+                    Command="{Binding DragOverCommand}"
                     PassEventArgsToCommand="True"
                     />
             </behaviors:EventTrigger>
             <behaviors:EventTrigger EventName="DragLeave" >
                 <behaviors:InvokeCommandAction
-                    Command="{Binding OnDragLeaveCommand}"
+                    Command="{Binding DragLeaveCommand}"
                     PassEventArgsToCommand="True"
                     />
             </behaviors:EventTrigger>
             <behaviors:EventTrigger EventName="DragEnter" >
                 <behaviors:InvokeCommandAction
-                    Command="{Binding OnDragEnterCommand}"
+                    Command="{Binding DragEnterCommand}"
                     PassEventArgsToCommand="True"
                     />
             </behaviors:EventTrigger>
@@ -1438,27 +1438,27 @@
                 <behaviors:Interaction.Triggers>
                     <behaviors:EventTrigger EventName="Drop" >
                         <behaviors:InvokeCommandAction
-                            Command="{Binding OnDropStlFileCommand}"
+                            Command="{Binding DropStlFileCommand}"
                             PassEventArgsToCommand="True"
                             />
                     </behaviors:EventTrigger>
                     <!---->
                     <behaviors:EventTrigger EventName="DragOver" >
                         <behaviors:InvokeCommandAction
-                            Command="{Binding OnDragOverCommand}"
+                            Command="{Binding DragOverCommand}"
                             PassEventArgsToCommand="True"
                             />
                     </behaviors:EventTrigger>
 
                     <behaviors:EventTrigger EventName="DragLeave" >
                         <behaviors:InvokeCommandAction
-                            Command="{Binding OnDragLeaveCommand}"
+                            Command="{Binding DragLeaveCommand}"
                             PassEventArgsToCommand="True"
                             />
                     </behaviors:EventTrigger>
                     <behaviors:EventTrigger EventName="DragEnter" >
                         <behaviors:InvokeCommandAction
-                            Command="{Binding OnDragEnterCommand}"
+                            Command="{Binding DragEnterCommand}"
                             PassEventArgsToCommand="True"
                             />
                     </behaviors:EventTrigger>

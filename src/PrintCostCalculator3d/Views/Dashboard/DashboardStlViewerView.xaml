@@ -54,7 +54,6 @@
                     BelongsToParentWindow="False"
                     ShowCameraInfo="{Binding ShowCameraInfo}"
                     EnableSwapChainRendering = "False"
-                    EnableD2DRendering = "True"
                     ZoomRectangleCursor=""
                     ZoomCursor=""
                     RotateCursor=""

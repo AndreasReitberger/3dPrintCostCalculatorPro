@@ -2,6 +2,7 @@
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
@@ -75,28 +76,28 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool closeApplication;
+        public partial bool CloseApplicationFlag { get; set; }
 
         [ObservableProperty]
-        string cultureCode = string.Empty;
+        public partial string CultureCode { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool overwriteCurrency = false;
+        public partial bool OverwriteCurrency { get; set; } = false;
 
         [ObservableProperty]
-        ApplicationName? currentApplicationViewName;
+        public partial ApplicationName? CurrentApplicationViewName { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<ApplicationViewInfo> availableApplications = [];
+        public partial ObservableCollection<ApplicationViewInfo> AvailableApplications { get; set; } = [];
 
         [ObservableProperty]
-        ICollectionView applications;
+        public partial ICollectionView Applications { get; set; }
 
         [ObservableProperty]
-        bool isCheckingLicenseInfo = true;
+        public partial bool IsCheckingLicenseInfo { get; set; } = true;
 
         [ObservableProperty]
-        bool expandApplicationView;
+        public partial bool ExpandApplicationView { get; set; }
         partial void OnExpandApplicationViewChanged(bool value)
         {
             if (!IsLoading)
@@ -110,7 +111,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isApplicationListOpen;
+        public partial bool IsApplicationListOpen { get; set; }
         partial void OnIsApplicationListOpenChanged(bool value)
         {
             if (!value)
@@ -120,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isTextBoxSearchFocused;
+        public partial bool IsTextBoxSearchFocused { get; set; }
         partial void OnIsTextBoxSearchFocusedChanged(bool value)
         {
             if (!value)
@@ -130,7 +131,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isMouseOverApplicationList;
+        public partial bool IsMouseOverApplicationList { get; set; }
         partial void OnIsMouseOverApplicationListChanged(bool value)
         {
             if (!value)
@@ -140,7 +141,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ApplicationViewInfo? selectedApplication;
+        public partial ApplicationViewInfo? SelectedApplication { get; set; }
         partial void OnSelectedApplicationChanged(ApplicationViewInfo? value)
         {
             if (value is not null)
@@ -150,7 +151,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string search = string.Empty;
+        public partial string Search { get; set; } = string.Empty;
         partial void OnSearchChanged(string value)
         {
             if (SelectedApplication is not null)
@@ -176,19 +177,19 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool searchNothingFound;
+        public partial bool SearchNothingFound { get; set; }
 
         [ObservableProperty]
-        bool isUpdateAvailable;
+        public partial bool IsUpdateAvailable { get; set; }
 
         [ObservableProperty]
-        bool useNewUpdateManager;
+        public partial bool UseNewUpdateManager { get; set; }
 
         [ObservableProperty]
-        string updateText = string.Empty;
+        public partial string UpdateText { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool showSettingsView;
+        public partial bool ShowSettingsView { get; set; }
 
         #endregion
 
@@ -197,20 +198,20 @@ namespace PrintCostCalculator3d.ViewModels
         #region OctoPrint
 
         [ObservableProperty]
-        Guid octoPrintLastServerId = Guid.Empty;
+        public partial Guid OctoPrintLastServerId { get; set; } = Guid.Empty;
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> octoPrintServers = [];
+        public partial ObservableCollection<OctoPrintClient> OctoPrintServers { get; set; } = [];
 
         #endregion
 
         #region RepetierServer
 
         [ObservableProperty]
-        Guid repetierServerLastServerId = Guid.Empty;
+        public partial Guid RepetierServerLastServerId { get; set; } = Guid.Empty;
 
         [ObservableProperty]
-        ObservableCollection<RepetierClient> repetierServerServers = [];
+        public partial ObservableCollection<RepetierClient> RepetierServerServers { get; set; } = [];
 
         #endregion
 
@@ -219,10 +220,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Updater
 
         [ObservableProperty]
-        bool includeAlphaVersions = false;
+        public partial bool IncludeAlphaVersions { get; set; } = false;
 
         [ObservableProperty]
-        bool includeBetaVersions = true;
+        public partial bool IncludeBetaVersions { get; set; } = true;
 
         #endregion
 
@@ -538,7 +539,7 @@ namespace PrintCostCalculator3d.ViewModels
                     StartInfo =
                 {
                     FileName = ConfigurationManager.Current.ApplicationFullName,
-                    Arguments = $"--restart-pid:{Process.GetCurrentProcess().Id}"
+                    Arguments = $"--restart-pid:{Environment.ProcessId}"
                 }
                 }.Start();
 
@@ -547,7 +548,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 }
 
-                CloseApplication = true;
+                CloseApplicationFlag = true;
                 MainWindow.Close();
             }
             catch (Exception exc)
@@ -559,60 +560,67 @@ namespace PrintCostCalculator3d.ViewModels
 
         public async Task OnWindowCloseAsync(CancelEventArgs e)
         {
+            try
+            {
 #if PERFORMANCECHECK
             string name = nameof(OnWindowCloseAsync);
             Stopwatch watch = new();
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
-            if (SettingsManager.ForceRestart)
-            {
-                RestartApplication(false);
-                CloseApplication = true;
-            }
-
-            // Hide the application to tray
-            if (!CloseApplication &&
-                (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false) &&
-                MainWindow.WindowState != WindowState.Minimized)
-                )
-            {
-                e.Cancel = true;
-                MainWindow.WindowState = WindowState.Minimized;
-                return;
-            }
-
-            // Confirm close
-            if (!CloseApplication && DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_ConfirmClose, false))
-            {
-                e.Cancel = true;
-
-                // If the window is minimized, bring it to front
-                if (MainWindow.WindowState == WindowState.Minimized)
+                if (SettingsManager.ForceRestart)
                 {
-                    BringWindowToFront();
+                    RestartApplication(false);
+                    CloseApplicationFlag = true;
                 }
 
-                MetroDialogSettings settings = AppearanceManager.MetroDialog;
-                settings.AffirmativeButtonText = Strings.Close;
-                settings.NegativeButtonText = Strings.Cancel;
-                settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
-
-                // Fix airspace issues
-                ConfigurationManager.Current.FixAirspace = true;
-
-                MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogConfirmCloseHeadline,
-                    Strings.DialogConfirmCloseContent,
-                    MessageDialogStyle.AffirmativeAndNegative, settings);
-
-                ConfigurationManager.Current.FixAirspace = false;
-
-                if (result != MessageDialogResult.Affirmative)
+                // Hide the application to tray
+                if (!CloseApplicationFlag &&
+                    (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_MinimizeInsteadOfTerminating, false) &&
+                    MainWindow.WindowState != WindowState.Minimized)
+                    )
+                {
+                    e.Cancel = true;
+                    MainWindow.WindowState = WindowState.Minimized;
                     return;
+                }
 
-                CloseApplication = true;
-                MainWindow.Close();
-                return;
+                // Confirm close
+                if (!CloseApplicationFlag && DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Window_ConfirmClose, false))
+                {
+                    e.Cancel = true;
+
+                    // If the window is minimized, bring it to front
+                    if (MainWindow.WindowState == WindowState.Minimized)
+                    {
+                        BringWindowToFront();
+                    }
+
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
+                    settings.AffirmativeButtonText = Strings.Close;
+                    settings.NegativeButtonText = Strings.Cancel;
+                    settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
+
+                    // Fix airspace issues
+                    ConfigurationManager.Current.FixAirspace = true;
+
+                    MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+                        Strings.DialogConfirmCloseHeadline,
+                        Strings.DialogConfirmCloseContent,
+                        MessageDialogStyle.AffirmativeAndNegative, settings);
+
+                    ConfigurationManager.Current.FixAirspace = false;
+
+                    if (result != MessageDialogResult.Affirmative)
+                        return;
+
+                    CloseApplicationFlag = true;
+                    MainWindow.Close();
+                    return;
+                }
+            }
+            catch(Exception)
+            {
+               
             }
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
@@ -683,12 +691,12 @@ namespace PrintCostCalculator3d.ViewModels
                                 }
                                 else
                                 {
-                                    await EnterLicenseAction();
+                                    await EnterLicense();
                                 }
                             }
                             else
                             {
-                                await EnterLicenseAction();
+                                await EnterLicense();
                             }
                         }
                         catch (Exception exc)
@@ -714,7 +722,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = false);
                     if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.License_IsFirstStart, true))
                     {
-                        await EnterLicenseAction();
+                        await EnterLicense();
                     }
                 }
                 await DispatchManager.UpdateUIThreadSaveAsync(() => ChangeApplicationView(SelectedApplication.Name, false));
@@ -1182,7 +1190,7 @@ namespace PrintCostCalculator3d.ViewModels
             ShowSettingsView = true;
 
             // Bring window to front
-            ShowWindowAction();
+            ShowWindow();
         }
         void OpenSettings(SettingsViewName name)
         {
@@ -1209,10 +1217,10 @@ namespace PrintCostCalculator3d.ViewModels
             ShowSettingsView = true;
 
             // Bring window to front
-            ShowWindowAction();
+            ShowWindow();
         }
 
-        async Task CloseSettings()
+        async Task CloseSettingsAsync()
         {
             ShowSettingsView = false;
             // Ask the user to restart (if he has changed the language)
@@ -1222,7 +1230,7 @@ namespace PrintCostCalculator3d.ViewModels
                 || MainWindow.AllowsTransparency != DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Appearance_EnableTransparency, false)
                 )
             {
-                ShowWindowAction();
+                ShowWindow();
 
                 MetroDialogSettings settings = AppearanceManager.MetroDialog;
                 settings.AffirmativeButtonText = Strings.RestartNow;
@@ -1271,8 +1279,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 #endif
 
-        public ICommand ViewNewUpdateCommand => new RelayCommand(ViewNewUpdateAction);
-        void ViewNewUpdateAction(object url)
+        //public ICommand ViewNewUpdateCommand => new RelayCommand(ViewNewUpdateAction);
+        [RelayCommand]
+        void ViewNewUpdate(object url)
         {
             try
             {
@@ -1295,8 +1304,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
-        void OpenWebsiteAction(object url)
+        //public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
+        [RelayCommand]
+        void OpenWebsite(object url)
         {
             try
             {
@@ -1311,22 +1321,24 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand CloseApplicationCommand => new RelayCommand(p => CloseApplicationAction());
-        void CloseApplicationAction()
+        //public ICommand CloseApplicationCommand => new RelayCommand(p => CloseApplication());
+        [RelayCommand]
+        void CloseApplication()
         {
-            CloseApplication = true;
+            CloseApplicationFlag = true;
             MainWindow.Close();
         }
 
-        public ICommand ApplicationListMouseEnterCommand => new RelayCommand(p => ApplicationListMouseEnterAction());
-        void ApplicationListMouseEnterAction()
+        //public ICommand ApplicationListMouseEnterCommand => new RelayCommand(p => ApplicationListMouseEnter());
+        [RelayCommand]
+        void ApplicationListMouseEnter()
         {
             IsMouseOverApplicationList = true;
         }
 
-        public ICommand ApplicationListMouseLeaveCommand => new RelayCommand(p => ApplicationListMouseLeaveAction());
-
-        void ApplicationListMouseLeaveAction()
+        //public ICommand ApplicationListMouseLeaveCommand => new RelayCommand(p => ApplicationListMouseLeave());
+        [RelayCommand]
+        void ApplicationListMouseLeave()
         {
             // Don't minmize the list, if the user has accidently moved the mouse while searching
             if (!IsTextBoxSearchFocused)
@@ -1335,8 +1347,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsMouseOverApplicationList = false;
         }
-        public ICommand OpenDocsCommand => new RelayCommand(p => OpenDocsAction());
-        void OpenDocsAction()
+        
+        //public ICommand OpenDocsCommand => new RelayCommand(p => OpenDocsAction());
+        [RelayCommand]
+        void OpenDocs()
         {
             try
             {
@@ -1351,14 +1365,16 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenDocumentationCommand => new RelayCommand(p => OpenDocumentationAction());
-        void OpenDocumentationAction()
+        //public ICommand OpenDocumentationCommand => new RelayCommand(p => OpenDocumentation());
+        [RelayCommand]
+        void OpenDocumentation()
         {
             DocumentationManager.OpenDocumentation(ShowSettingsView ? DocumentationIdentifier.Default : DocumentationManager.GetIdentifierByAppliactionName(SelectedApplication.Name));
         }
 
-        public ICommand EnterLicenseCommand => new RelayCommand(async (p) => await EnterLicenseAction());
-        async Task EnterLicenseAction()
+        //public ICommand EnterLicenseCommand => new RelayCommand(async (p) => await EnterLicense());
+        [RelayCommand]
+        async Task EnterLicense()
         {
             CustomDialog customDialog = new()
             {
@@ -1456,33 +1472,32 @@ namespace PrintCostCalculator3d.ViewModels
             await customDialog.WaitUntilUnloadedAsync();
         }
 
-        public ICommand OpenApplicationListCommand => new RelayCommand(p => OpenApplicationListAction());
-        void OpenApplicationListAction()
+        //public ICommand OpenApplicationListCommand => new RelayCommand(p => OpenApplicationList());
+        [RelayCommand]
+        void OpenApplicationList()
         {
             IsApplicationListOpen = true;
             MainWindow.TextBoxSearch.Focus();
         }
 
-        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
-        void OpenSettingsAction()
-        {
-            OpenSettings();
-        }
-
-        public ICommand CloseSettingsCommand => new RelayCommand(async (p) => await CloseSettingsAction());
-        async Task CloseSettingsAction()
-        {
-            await CloseSettings();
-        }
-
-        public ICommand TextBoxSearchGotKeyboardFocusCommand => new RelayCommand(p => TextBoxSearchGotKeyboardFocusAction());
-        void TextBoxSearchGotKeyboardFocusAction()
+        //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
+        [RelayCommand]
+        void OpenSettingsAction() => OpenSettings();
+        
+        //public ICommand CloseSettingsCommand => new RelayCommand(async (p) => await CloseSettingsAction());
+        [RelayCommand]
+        Task CloseSettings() => CloseSettingsAsync();
+        
+        //public ICommand TextBoxSearchGotKeyboardFocusCommand => new RelayCommand(p => TextBoxSearchGotKeyboardFocusAction());
+        [RelayCommand]
+        void TextBoxSearchGotKeyboardFocus()
         {
             IsTextBoxSearchFocused = true;
         }
 
-        public ICommand TextBoxSearchLostKeyboardFocusCommand => new RelayCommand(p => TextBoxSearchLostKeyboardFocusAction());
-        void TextBoxSearchLostKeyboardFocusAction()
+        //public ICommand TextBoxSearchLostKeyboardFocusCommand => new RelayCommand(p => TextBoxSearchLostKeyboardFocus());
+        [RelayCommand]
+        void TextBoxSearchLostKeyboardFocus()
         {
             if (!IsMouseOverApplicationList)
             {
@@ -1491,13 +1506,15 @@ namespace PrintCostCalculator3d.ViewModels
             IsTextBoxSearchFocused = false;
         }
 
-        public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearchAction());
-        void ClearSearchAction()
+        //public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearchAction());
+        [RelayCommand]
+        void ClearSearch()
         {
             Search = string.Empty;
         }
-        public ICommand ShowWindowCommand => new RelayCommand(p => ShowWindowAction());
-        void ShowWindowAction()
+        //public ICommand ShowWindowCommand => new RelayCommand(p => ShowWindow());
+        [RelayCommand]
+        void ShowWindow()
         {
             if (!MainWindow.IsActive)
             {
