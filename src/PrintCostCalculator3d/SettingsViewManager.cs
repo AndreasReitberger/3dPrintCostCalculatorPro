@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d
 
             // Applications
             new SettingsViewInfo(SettingsViewName.Repetier, new PackIconMaterial { Kind = PackIconMaterialKind.RemoteDesktop }, Group.Applications),
-            new SettingsViewInfo(SettingsViewName.OctoPrint, new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.Octoprint }, Group.Applications),
+            new SettingsViewInfo(SettingsViewName.OctoPrint, new PackIconSimpleIcons { Kind = PackIconSimpleIconsKind.OctoPrint }, Group.Applications),
             new SettingsViewInfo(SettingsViewName.Slicer, new PackIconModern { Kind = PackIconModernKind.Slice }, Group.Applications),
             new SettingsViewInfo(SettingsViewName.Gcode, new PackIconModern { Kind = PackIconModernKind.PageCode }, Group.Applications),
 
