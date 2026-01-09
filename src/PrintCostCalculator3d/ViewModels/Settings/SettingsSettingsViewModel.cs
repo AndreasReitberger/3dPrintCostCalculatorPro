@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
@@ -47,7 +48,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool SettingsExists { get; set; }
 
         [ObservableProperty]
-        public partial bool ResetSettings { get; set; }
+        public partial bool ResetSettingsFlag { get; set; }
 
         [ObservableProperty]
         public partial bool ProfilesExists { get; set; }
@@ -76,9 +77,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
-
-        void BrowseFolderAction()
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolder());
+        [RelayCommand]
+        void BrowseFolder()
         {
             try
             {
@@ -101,46 +102,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction());
+        //public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocation());
+        [RelayCommand]
+        static void OpenLocation() => FileManager.OpenFileOrParentFolder(SettingsManager.GetSettingsLocation());
 
-        static void OpenLocationAction()
-        {
-            try
-            {
-                FileManager.OpenFileOrParentFolder(SettingsManager.GetSettingsLocation());
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        public ICommand ChangeSettingsCommand => new RelayCommand(async (p) => await ChangeSettingsAction());
-
-        // Check if a file(name) is a settings file
-        static bool FilesContainsSettingsFiles(IEnumerable<string> files)
-        {
-            try
-            {
-                foreach (string file in files)
-                {
-                    string fileName = Path.GetFileName(file);
-                    if (SettingsManager.GetSettingsFileName() == fileName)
-                    {
-                        return true;
-                    }
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            return false;
-        }
-
-        async Task ChangeSettingsAction()
+        //public ICommand ChangeSettingsCommand => new RelayCommand(async (p) => await ChangeSettings());
+        [RelayCommand]
+        async Task ChangeSettings()
         {
             try
             {
@@ -215,8 +183,9 @@ namespace PrintCostCalculator3d.ViewModels
             MovingFiles = false;
         }
 
-        public ICommand RestoreDefaultSettingsLocationCommand => new RelayCommand(p => RestoreDefaultSettingsLocationAction());
-        void RestoreDefaultSettingsLocationAction()
+        //public ICommand RestoreDefaultSettingsLocationCommand => new RelayCommand(p => RestoreDefaultSettingsLocation());
+        [RelayCommand]
+        void RestoreDefaultSettingsLocation()
         {
             try
             {
@@ -229,8 +198,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ResetSettingsCommand => new RelayCommand(async (p) => await ResetSettingsAction());
-        public async Task ResetSettingsAction()
+        //public ICommand ResetSettingsCommand => new RelayCommand(async (p) => await ResetSettings());
+        [RelayCommand]
+        public async Task ResetSettings()
         {
             try
             {
@@ -240,7 +210,7 @@ namespace PrintCostCalculator3d.ViewModels
                 settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
 
                 string message = Strings.SelectedSettingsAreReset;
-                if (ResetEverything || ResetSettings)
+                if (ResetEverything || ResetSettingsFlag)
                 {
                     message += Environment.NewLine + Environment.NewLine + $"* {Strings.TheSettingsLocationIsNotAffected}";
                     message += Environment.NewLine + $"* {Strings.ApplicationIsRestartedAfterwards}";
@@ -250,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
 
                 bool forceRestart = false;
-                if (SettingsExists && (ResetEverything || ResetSettings))
+                if (SettingsExists && (ResetEverything || ResetSettingsFlag))
                 {
                     SettingsManager.Reset();
                     forceRestart = true;
@@ -285,6 +255,26 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
+        static bool FilesContainsSettingsFiles(IEnumerable<string> files)
+        {
+            try
+            {
+                foreach (string file in files)
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (SettingsManager.GetSettingsFileName() == fileName)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            return false;
+        }
         async Task MakePortable(bool isPortable)
         {
             try

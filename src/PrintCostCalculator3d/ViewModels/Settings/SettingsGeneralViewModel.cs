@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Settings;
@@ -230,8 +231,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -308,8 +310,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand VisibleToHideApplicationCommand => new RelayCommand(p => VisibleToHideApplicationAction());
-        void VisibleToHideApplicationAction()
+        //public ICommand VisibleToHideApplicationCommand => new RelayCommand(p => VisibleToHideApplication());
+        [RelayCommand]
+        void VisibleToHideApplication()
         {
             int index = 0;
             bool newDefaultApplication = DefaultApplicationSelectedItem.Name == VisibleApplicationSelectedItem.Name;
@@ -337,8 +340,9 @@ namespace PrintCostCalculator3d.ViewModels
             ValidateHideVisibleApplications();
         }
 
-        public ICommand HideToVisibleApplicationCommand => new RelayCommand(p => HideToVisibleApplicationAction());
-        void HideToVisibleApplicationAction()
+        //public ICommand HideToVisibleApplicationCommand => new RelayCommand(p => HideToVisibleApplication());
+        [RelayCommand]
+        void HideToVisibleApplication()
         {
             int index = 0;
             for (int i = 0; i < AvailableApplications?.Count; i++)
@@ -376,7 +380,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

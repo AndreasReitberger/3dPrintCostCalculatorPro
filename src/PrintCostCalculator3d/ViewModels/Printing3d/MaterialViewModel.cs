@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -34,9 +35,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public partial ICollectionView? MaterialViews { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedMaterialCommand))]
         public partial MaterialViewInfo? SelectedMaterialView { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedMaterialsCommand))]
         public partial IList SelectedMaterialsView { get; set; } = new ArrayList();
 
         #endregion
@@ -107,15 +110,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadMaterialsAction(),
+                    LoadMaterialsView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -155,8 +159,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
-        async Task LoadMaterialsAction()
+        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
+        [RelayCommand]
+        async Task LoadMaterialsView()
         {
             try
             {
@@ -191,8 +196,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Dialogs
-        public ICommand AddNewMaterialCommand => new RelayCommand(async (p) => await AddNewMaterialAction());
-        async Task AddNewMaterialAction()
+        //public ICommand AddNewMaterialCommand => new RelayCommand(async (p) => await AddNewMaterial());
+        [RelayCommand]
+        async Task AddNewMaterial()
         {
             try
             {
@@ -206,7 +212,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -230,8 +236,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand AddNewMaterialChildWindowCommand => new RelayCommand(async (p) => await AddNewMaterialChildWindowAction());
-        async Task AddNewMaterialChildWindowAction()
+        //public ICommand AddNewMaterialChildWindowCommand => new RelayCommand(async (p) => await AddNewMaterialChildWindow());
+        [RelayCommand]
+        async Task AddNewMaterialChildWindow()
         {
             try
             {
@@ -254,7 +261,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -274,8 +281,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteMaterialCommand => new RelayCommand(async (p) => await DeleteMaterialAction(p));
-        async Task DeleteMaterialAction(object parameter)
+        //public ICommand DeleteMaterialCommand => new RelayCommand(async (p) => await DeleteMaterialAction(p));
+        [RelayCommand]
+        async Task DeleteMaterial(object parameter)
         {
             try
             {
@@ -292,7 +300,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
-                        await Task.Run(LoadMaterialsAction);
+                        await Task.Run(LoadMaterialsView);
                     }
                 }
             }
@@ -303,8 +311,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DuplicateMaterialCommand => new RelayCommand(async (p) => await DuplicateMaterialAction(p));
-        async Task DuplicateMaterialAction(object parameter)
+        //public ICommand DuplicateMaterialCommand => new RelayCommand(async (p) => await DuplicateMaterialAction(p));
+        [RelayCommand]
+        async Task DuplicateMaterial(object parameter)
         {
             try
             {
@@ -320,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
-                    await Task.Run(LoadMaterialsAction);
+                    await Task.Run(LoadMaterialsView);
                 }
             }
             catch (Exception exc)
@@ -330,8 +339,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditMaterialCommand => new RelayCommand(async (p) => await EditMaterialAction(p));
-        async Task EditMaterialAction(object parameter)
+        //public ICommand EditMaterialCommand => new RelayCommand(async (p) => await EditMaterialAction(p));
+        [RelayCommand]
+        async Task EditMaterial(object parameter)
         {
             try
             {
@@ -349,7 +359,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -372,12 +382,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ReorderMaterialCommand => new RelayCommand(async (p) => await ReorderMaterialAction(p));
-        async Task ReorderMaterialAction(object parameter)
+        //public ICommand ReorderMaterialCommand => new RelayCommand(async (p) => await ReorderMaterialAction(p));
+        [RelayCommand]
+        async Task ReorderMaterial(object parameter)
         {
             try
             {
-                string uri = parameter as string;
+                string? uri = parameter as string;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
@@ -387,9 +398,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteSelectedMaterialsCommand => new RelayCommand(async (p) => await DeleteSelectedMaterialsAction(), p => DeleteSelectedMaterialsCommand_CanExecute());
+        //public ICommand DeleteSelectedMaterialsCommand => new RelayCommand(async (p) => await DeleteSelectedMaterials(), p => DeleteSelectedMaterialsCommand_CanExecute());
         bool DeleteSelectedMaterialsCommand_CanExecute() => SelectedMaterialsView is not null;
-        async Task DeleteSelectedMaterialsAction()
+        [RelayCommand(CanExecute = nameof(DeleteSelectedMaterialsCommand_CanExecute))]
+        async Task DeleteSelectedMaterials()
         {
             try
             {
@@ -412,7 +424,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteMaterialAsync(obj.Material);
                     }
                     // Refresh list
-                    await Task.Run(LoadMaterialsAction);
+                    await Task.Run(LoadMaterialsView);
                 }
             }
             catch (Exception exc)
@@ -422,9 +434,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditSelectedMaterialCommand => new RelayCommand(async (p) => await EditSelectedMaterialAction(), p => EditSelectedMaterialCommand_CanExecute());
+        //public ICommand EditSelectedMaterialCommand => new RelayCommand(async (p) => await EditSelectedMaterial(), p => EditSelectedMaterialCommand_CanExecute());
         bool EditSelectedMaterialCommand_CanExecute() => SelectedMaterialView is not null && SelectedMaterialsView?.Count == 1;
-        async Task EditSelectedMaterialAction()
+        [RelayCommand(CanExecute = nameof(EditSelectedMaterialCommand_CanExecute))]
+        async Task EditSelectedMaterial()
         {
             try
             {
@@ -439,7 +452,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -501,7 +514,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

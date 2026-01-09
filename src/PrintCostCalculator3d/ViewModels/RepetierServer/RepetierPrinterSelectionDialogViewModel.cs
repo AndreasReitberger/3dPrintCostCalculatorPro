@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -62,8 +63,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = dialogCoordinator;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -98,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (IsOnline)
                 {
-                    await LoadPrinterListAction();
+                    await LoadPrinterList();
                 }
             }
             catch (Exception exc)
@@ -113,8 +114,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -158,16 +160,18 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction(p));
-        void SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        void SelectedPrinterChanged(object p)
         {
             if (p is RepetierPrinterInfo printer)
             {
                 Printer = printer.Slug;
             }
         }
-        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction());
-        async Task LoadPrinterListAction()
+        //public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterList());
+        [RelayCommand]
+        async Task LoadPrinterList()
         {
             try
             {
@@ -216,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

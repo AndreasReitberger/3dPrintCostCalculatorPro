@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Files;
@@ -111,8 +112,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction(p));
-        void BrowseFolderAction(object parameter)
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction(p));
+        [RelayCommand]
+        void BrowseFolder(object parameter)
         {
             try
             {
@@ -129,8 +131,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction(p));
-        static void OpenLocationAction(object parameter)
+        //public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction(p));
+        [RelayCommand]
+        static void OpenLocation(object parameter)
         {
             try
             {
@@ -148,33 +151,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ChangeDatabaseCommand => new RelayCommand(async (p) => await ChangeDatabaseAction(p));
-
-        // Check if a file(name) is a settings file
-        static bool FilesContainsDatabaseFiles(IEnumerable<string> files)
-        {
-            try
-            {
-                foreach (string file in files)
-                {
-                    string fileName = Path.GetFileName(file);
-                    if (DatabaseHandler.GetDatabaseFileName(DatabaseKind.Data) == fileName ||
-                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Presets) == fileName ||
-                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Settings) == fileName)
-                    {
-                        return true;
-                    }
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            return false;
-        }
-
-        async Task ChangeDatabaseAction(object parameter)
+        //public ICommand ChangeDatabaseCommand => new RelayCommand(async (p) => await ChangeDatabaseAction(p));
+        [RelayCommand]
+        async Task ChangeDatabase(object parameter)
         {
             try
             {
@@ -288,9 +267,9 @@ namespace PrintCostCalculator3d.ViewModels
             MovingFiles = false;
         }
 
-        public ICommand RestoreDefaultDatabaseLocationCommand => new RelayCommand(p => RestoreDefaultDatabaseLocationAction(p));
-
-        void RestoreDefaultDatabaseLocationAction(object parameter)
+        //public ICommand RestoreDefaultDatabaseLocationCommand => new RelayCommand(p => RestoreDefaultDatabaseLocationAction(p));
+        [RelayCommand]
+        void RestoreDefaultDatabaseLocation(object parameter)
         {
             try
             {
@@ -320,8 +299,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ResetDatabaseCommand => new RelayCommand(async (p) => await ResetDatabaseAction(p));
-        public async Task ResetDatabaseAction(object parameter)
+        //public ICommand ResetDatabaseCommand => new RelayCommand(async (p) => await ResetDatabaseAction(p));
+        [RelayCommand]
+        public async Task ResetDatabase(object parameter)
         {
             try
             {
@@ -391,8 +371,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
-        public async Task BackupRestoreDatabaseAction(object parameter)
+        //public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
+        public async Task BackupRestoreDatabase(object parameter)
         {
             try
             {
@@ -430,6 +410,29 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
+
+        static bool FilesContainsDatabaseFiles(IEnumerable<string> files)
+        {
+            try
+            {
+                foreach (string file in files)
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (DatabaseHandler.GetDatabaseFileName(DatabaseKind.Data) == fileName ||
+                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Presets) == fileName ||
+                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Settings) == fileName)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            return false;
+        }
         async Task MakePortable(DatabaseKind kind, bool isPortable)
         {
             try

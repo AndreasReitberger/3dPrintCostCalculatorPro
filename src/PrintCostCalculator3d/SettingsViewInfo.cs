@@ -37,7 +37,7 @@ namespace PrintCostCalculator3d
         {
             Name = name;
             TranslatedName = SettingsViewManager.TranslateName(name);
-            Canvas canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

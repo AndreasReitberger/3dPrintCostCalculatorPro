@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
@@ -70,8 +71,8 @@ namespace PrintCostCalculator3d.ViewModels
             ObservableCollection<_File>? files = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -82,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Gcodes = files ?? [];
                 Server = RepetierClient.Instance;
-                Task.Run(RefreshPrinterListAction);
+                Task.Run(RefreshPrinterList);
             }
             catch (Exception exc)
             {
@@ -105,8 +106,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroupAction());
-        async Task CreateNewGroupAction()
+        //public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroup());
+        [RelayCommand]
+        async Task CreateNewGroup()
         {
             try
             {
@@ -139,8 +141,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
-        void ReadGcodeFileAction()
+        //public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFile());
+        [RelayCommand]
+        void ReadGcodeFile()
         {
             try
             {
@@ -181,8 +184,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
-        void OnDropFileAction(object p)
+        //public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
+        [RelayCommand]
+        void OnDropFile(object p)
         {
             try
             {
@@ -224,12 +228,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
-        async Task SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        async Task SelectedPrinterChanged(object p)
         {
             try
             {
-                DragEventArgs args = p as DragEventArgs;
+                DragEventArgs? args = p as DragEventArgs;
                 if (p is not null)
                 {
                     if (SelectedPrinter is not null)
@@ -248,8 +253,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction());
-        async Task DeleteSelectedFilesAction()
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFiles());
+        [RelayCommand]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -287,8 +293,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
-        async Task UploadFilesAction()
+        //public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFiles());
+        [RelayCommand]
+        async Task UploadFiles()
         {
             try
             {
@@ -335,8 +342,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false);
         }
 
-        public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
-        async Task RefreshPrinterListAction()
+        //public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterList());
+        [RelayCommand]
+        async Task RefreshPrinterList()
         {
             try
             {

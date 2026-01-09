@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
@@ -73,6 +74,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial ExporterSettings? SelectedSetting { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(AddExcelCoordinateCommand))]
         public partial ExporterTemplate? SelectedTemplateView { get; set; }
 
         #endregion
@@ -106,8 +108,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -164,8 +167,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand DeleteSelectedTemplateCommand => new RelayCommand(async (p) => await DeleteSelectedTemplateAction());
-        async Task DeleteSelectedTemplateAction()
+        //public ICommand DeleteSelectedTemplateCommand => new RelayCommand(async (p) => await DeleteSelectedTemplate());
+        [RelayCommand]
+        async Task DeleteSelectedTemplate()
         {
             try
             {
@@ -188,9 +192,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddExcelCoordinateCommand => new RelayCommand(async (p) => await AddExcelCoordinateAction(), p => AddExcelCoordinateCommand_CanExecute());
+        //public ICommand AddExcelCoordinateCommand => new RelayCommand(async (p) => await AddExcelCoordinateAction(), p => AddExcelCoordinateCommand_CanExecute());
         bool AddExcelCoordinateCommand_CanExecute() => SelectedTemplateView is not null;
-        async Task AddExcelCoordinateAction()
+        [RelayCommand(CanExecute = nameof(AddExcelCoordinateCommand_CanExecute))]
+        async Task AddExcelCoordinate()
         {
             try
             {
@@ -232,8 +237,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddExcelTemplateCommand => new RelayCommand(async (p) => await AddExcelTemplateAction());
-        async Task AddExcelTemplateAction()
+        //public ICommand AddExcelTemplateCommand => new RelayCommand(async (p) => await AddExcelTemplate());
+        [RelayCommand]
+        async Task AddExcelTemplate()
         {
             try
             {
@@ -273,8 +279,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditExporterSettingCommand => new RelayCommand(async (p) => await EditExporterSettingAction());
-        async Task EditExporterSettingAction()
+        //public ICommand EditExporterSettingCommand => new RelayCommand(async (p) => await EditExporterSetting());
+        [RelayCommand]
+        async Task EditExporterSetting()
         {
             try
             {
@@ -319,8 +326,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteExporterSettingsCommand => new RelayCommand(async (p) => await DeleteExporterSettingsAction());
-        async Task DeleteExporterSettingsAction()
+        //public ICommand DeleteExporterSettingsCommand => new RelayCommand(async (p) => await DeleteExporterSettings());
+        [RelayCommand]
+        async Task DeleteExporterSettings()
         {
             try
             {
@@ -358,8 +366,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
-        void BrowseFolderAction()
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolder());
+        [RelayCommand]
+        void BrowseFolder()
         {
             LocationExcelTemplatedPath = FileManager.BrowseFolder(LocationExcelTemplatedPath);
             if (!string.IsNullOrEmpty(LocationExcelTemplatedPath))
@@ -368,14 +377,15 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
-        void BrowseFileAction()
+        //public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFile());
+        [RelayCommand]
+        void BrowseFile()
         {
             string locationExcelTemplatedPath = FileManager.BrowseFile(StaticStrings.FilterExcelFile, LocationExcelTemplatedPath);
             if (!string.IsNullOrEmpty(locationExcelTemplatedPath))
             {
                 LocationExcelTemplatedPath = locationExcelTemplatedPath;
-                ExcelSheets = ExcelHandler.GetWorksheetsFromFile(SelectedTemplateView.TemplatePath);
+                ExcelSheets = ExcelHandler.GetWorksheetsFromFile(SelectedTemplateView?.TemplatePath);
             }
         }
         #endregion
@@ -393,7 +403,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

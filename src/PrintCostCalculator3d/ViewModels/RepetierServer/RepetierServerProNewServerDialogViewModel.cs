@@ -43,16 +43,12 @@ namespace PrintCostCalculator3d.ViewModels
             Action<RepetierServerProNewServerDialogViewModel> saveCommand,
             Action<RepetierServerProNewServerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            RepetierClient server = null
+            RepetierClient? server = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -68,11 +64,6 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-        }
-
-        void LoadSettings()
-        {
-
         }
         #endregion
 

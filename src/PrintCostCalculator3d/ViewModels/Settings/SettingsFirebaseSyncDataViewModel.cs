@@ -408,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (!string.IsNullOrEmpty(path))
                 {
                     File.Copy(DatabaseHandler.GetDatabaseFilePath(kind: DatabaseKind.Data), path, true);
-                    FileInfo info = new FileInfo(path);
+                    FileInfo info = new(path);
                     LogToConsole($"Database successfully saved to `{info.DirectoryName}");
                     await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogBackupSucceededHeadline,

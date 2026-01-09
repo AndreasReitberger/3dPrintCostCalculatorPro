@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
@@ -95,8 +96,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -140,8 +142,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand SetMasterPasswordCommand => new RelayCommand(async (p) => await SetMasterPasswordAction());
-        async Task SetMasterPasswordAction()
+        //public ICommand SetMasterPasswordCommand => new RelayCommand(async (p) => await SetMasterPassword());
+        [RelayCommand]
+        async Task SetMasterPassword()
         {
             CustomDialog customDialog = new()
             {
@@ -168,8 +171,9 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand DecryptAndLoadCommand => new RelayCommand(async (p) => await DecryptAndLoadAction());
-        async Task DecryptAndLoadAction()
+        //public ICommand DecryptAndLoadCommand => new RelayCommand(async (p) => await DecryptAndLoad());
+        [RelayCommand]
+        async Task DecryptAndLoad()
         {
             CustomDialog customDialog = new()
             {
@@ -200,8 +204,9 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand ChangeMasterPasswordCommand => new RelayCommand(async (p) => await ChangeMasterPasswordAction());
-        async Task ChangeMasterPasswordAction()
+        //public ICommand ChangeMasterPasswordCommand => new RelayCommand(async (p) => await ChangeMasterPassword());
+        [RelayCommand]
+        async Task ChangeMasterPassword()
         {
             CustomDialog customDialogSetMasterPassword = new()
             {
@@ -222,8 +227,9 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialogSetMasterPassword);
         }
 
-        public ICommand AddCommand => new RelayCommand(async (p) => await AddAction());
-        async Task AddAction()
+        //public ICommand AddCommand => new RelayCommand(async (p) => await Add());
+        [RelayCommand]
+        async Task Add()
         {
             CustomDialog customDialog = new()
             {
@@ -300,19 +306,16 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        public ICommand EditCommand => new RelayCommand(p => EditAction(), Edit_CanExecute);
-
-        bool Edit_CanExecute(object paramter)
-        {
-            return true;
-        }
-        void EditAction()
+        //public ICommand EditCommand => new RelayCommand(p => Edit(), Edit_CanExecute);
+        [RelayCommand]
+        void Edit()
         {
             //Edit();
         }
 
-        public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction());
-        async Task DeleteAction()
+        //public ICommand DeleteCommand => new RelayCommand(async (p) => await Delete());
+        [RelayCommand]
+        async Task Delete()
         {
             MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DeleteLicense,
@@ -356,8 +359,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand CheckLicenseCommand => new RelayCommand(async (p) => await CheckLicenseAction());
-        async Task CheckLicenseAction()
+        //public ICommand CheckLicenseCommand => new RelayCommand(async (p) => await CheckLicenseAction());
+        [RelayCommand]
+        async Task CheckLicense()
         {
             try
             {
@@ -405,52 +409,31 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand GetSupportCommand => new RelayCommand(async (p) => await GetSupportAction());
-        async Task GetSupportAction()
-        {
-            try
-            {
-                await ConfirmExternalUriHelper
-                    .OpenExternalUriAsync(GlobalStaticConfiguration.SupportUri, this, _dialogCoordinator);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
+        //public ICommand GetSupportCommand => new RelayCommand(async (p) => await GetSupport());
+        [RelayCommand]
+        Task GetSupport() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.SupportUri, this, _dialogCoordinator);
 
-        public ICommand ViewDashboardCommand => new RelayCommand(async (p) => await ViewDashboardAction());
-        async Task ViewDashboardAction()
-        {
-            try
-            {
-                await ConfirmExternalUriHelper
-                    .OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        public ICommand ViewLicenseCommand => new RelayCommand(async (p) => await ViewLicenseAction());
-        async Task ViewLicenseAction()
+        //public ICommand ViewDashboardCommand => new RelayCommand(async (p) => await ViewDashboard());
+        [RelayCommand]
+        Task ViewDashboard() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
+ 
+        //public ICommand ViewLicenseCommand => new RelayCommand(async (p) => await ViewLicense());
+        [RelayCommand]
+        async Task ViewLicense()
         {
             try
             {
                 LoginDialogData input = await _dialogCoordinator.ShowLoginAsync(this,
-                                            Strings.DialogViewLicenseHeadline,
-                                            Strings.DialogViewLicenseContent,
-                                            new LoginDialogSettings()
-                                            {
-                                                ShouldHideUsername = true,
-                                                AffirmativeButtonText = Strings.OK,
-                                                PasswordWatermark = $"{Strings.License}...",
-                                                EnablePasswordPreview = true,
-                                                InitialPassword = SecureStringHelper.ConvertToString(LicenseKey),
-                                            });
+                    Strings.DialogViewLicenseHeadline,
+                    Strings.DialogViewLicenseContent,
+                    new LoginDialogSettings()
+                    {
+                        ShouldHideUsername = true,
+                        AffirmativeButtonText = Strings.OK,
+                        PasswordWatermark = $"{Strings.License}...",
+                        EnablePasswordPreview = true,
+                        InitialPassword = SecureStringHelper.ConvertToString(LicenseKey),
+                    });
             }
             catch (Exception exc)
             {
@@ -459,9 +442,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LockUnlockCommand => new RelayCommand(p => LockUnlockAction());
-
-        void LockUnlockAction()
+        //public ICommand LockUnlockCommand => new RelayCommand(p => LockUnlock());
+        [RelayCommand]
+        void LockUnlock()
         {
             //LockUnlock();
         }
@@ -525,7 +508,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     /*

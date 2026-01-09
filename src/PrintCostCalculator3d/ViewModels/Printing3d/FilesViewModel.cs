@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -34,9 +35,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public partial ICollectionView? FilesView { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedFileCommand))]
         public partial FileViewInfo? SelectedFileView { get; set; }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedFilesCommand))]
         public partial IList SelectedFilesView { get; set; } = new ArrayList();
 
         #endregion
@@ -108,15 +111,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadFilessAction(),
+                    LoadFilesView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -157,8 +161,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadFilesCommand => new RelayCommand(async (p) => await LoadFilessAction());
-        async Task LoadFilessAction()
+        //public ICommand LoadFilesCommand => new RelayCommand(async (p) => await LoadFilesView());
+        [RelayCommand]
+        async Task LoadFilesView()
         {
             try
             {
@@ -192,25 +197,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        async Task GoProAction()
-        {
-            try
-            {
-                string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
+        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoPro());
+        [RelayCommand]
+        Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
+
         #endregion
 
         #region Dialogs
-        public ICommand AddNewFileCommand => new RelayCommand(async (p) => await AddNewFilepAction());
-        async Task AddNewFilepAction()
+        //public ICommand AddNewFileCommand => new RelayCommand(async (p) => await AddNewFilep());
+        [RelayCommand]
+        async Task AddNewFile()
         {
             try
             {
@@ -224,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, file?.Name));
 
                     // Refresh list
-                    await Task.Run(LoadFilessAction);
+                    await Task.Run(LoadFilesView);
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -250,8 +246,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand AddNewFileChildWindowCommand => new RelayCommand(async (p) => await AddNewFileChildWindowAction());
-        async Task AddNewFileChildWindowAction()
+        //public ICommand AddNewFileChildWindowCommand => new RelayCommand(async (p) => await AddNewFileChildWindow());
+        [RelayCommand]
+        async Task AddNewFileChildWindow()
         {
             try
             {
@@ -274,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, file?.Name));
 
                     // Refresh list
-                    await Task.Run(LoadFilessAction);
+                    await Task.Run(LoadFilesView);
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -299,8 +296,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteFileCommand => new RelayCommand(async (p) => await DeleteFileAction(p));
-        async Task DeleteFileAction(object parameter)
+        //public ICommand DeleteFileCommand => new RelayCommand(async (p) => await DeleteFileAction(p));
+        [RelayCommand]
+        async Task DeleteFile(object parameter)
         {
             try
             {
@@ -316,7 +314,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteFileAsync(file);
 
                         // Refresh list
-                        await Task.Run(LoadFilessAction);
+                        await Task.Run(LoadFilesView);
                     }
                 }
             }
@@ -327,9 +325,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction(), p => DeleteSelectedFilesCommand_CanExecute());
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFiles(), p => DeleteSelectedFilesCommand_CanExecute());
         bool DeleteSelectedFilesCommand_CanExecute() => SelectedFilesView is not null;
-        async Task DeleteSelectedFilesAction()
+        [RelayCommand(CanExecute = nameof(DeleteSelectedFilesCommand_CanExecute))]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -351,7 +350,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteFileAsync(obj.File);
                     }
                     // Refresh list
-                    await Task.Run(LoadFilessAction);
+                    await Task.Run(LoadFilesView);
                 }
             }
             catch (Exception exc)
@@ -361,14 +360,15 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFileAction(), p => EditSelectedFileCommand_CanExecute());
+        //public ICommand EditSelectedFileCommand => new RelayCommand(async (p) => await EditSelectedFile(), p => EditSelectedFileCommand_CanExecute());
         bool EditSelectedFileCommand_CanExecute() => SelectedFileView is not null && SelectedFilesView?.Count == 1;
-        async Task EditSelectedFileAction()
+        [RelayCommand(CanExecute = nameof(EditSelectedFileCommand_CanExecute))]
+        async Task EditSelectedFile()
         {
             try
             {
                 File3d selectedFile = SelectedFileView.File;
-                await EditFileAction(selectedFile);
+                await EditFile(selectedFile);
             }
             catch (Exception exc)
             {
@@ -377,8 +377,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditFileCommand => new RelayCommand(async (p) => await EditFileAction(p));
-        async Task EditFileAction(object parameter)
+        //public ICommand EditFileCommand => new RelayCommand(async (p) => await EditFileAction(p));
+        [RelayCommand]
+        async Task EditFile(object parameter)
         {
             try
             {
@@ -396,7 +397,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedFile?.Name, file?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadFilessAction());
+                    await Task.Run(async () => await LoadFilesView());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -448,7 +449,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
@@ -77,8 +78,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -129,20 +131,18 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand ShowEULAOnlineCommand => new RelayCommand(p => ShowEULAOnlineAction());
-
-        void ShowEULAOnlineAction()
+        //public ICommand ShowEULAOnlineCommand => new RelayCommand(p => ShowEULAOnline());
+        [RelayCommand]
+        void ShowEULAOnline()
         {
             string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), GlobalStaticConfiguration.EulaLocalPath);
             FileManager.OpenFileOrParentFolder(path);
         }
-        public ICommand ShowEULACommand => new RelayCommand(p => ShowEULAAction());
 
-        void ShowEULAAction()
-        {
-            ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.EulaOnlinePath);
-        }
-
+        //public ICommand ShowEULACommand => new RelayCommand(p => ShowEULA());
+        [RelayCommand]
+        void ShowEULA() => ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.EulaOnlinePath);
+        
         #endregion
 
         #region LifeCycle
@@ -150,7 +150,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

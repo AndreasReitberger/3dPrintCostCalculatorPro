@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.Controls
 
         public INewTabHost<Window> GetNewHost(IInterTabClient interTabClient, object partition, TabablzControl source)
         {
-            DragablzTabHostWindow dragablzTabHostWindow = new DragablzTabHostWindow(_applicationName);
+            DragablzTabHostWindow dragablzTabHostWindow = new(_applicationName);
             return new NewTabHost<DragablzTabHostWindow>(dragablzTabHostWindow, dragablzTabHostWindow.TabsContainer);
         }
 

@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
@@ -62,14 +63,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = dialogCoordinator;
             IsLicenseValid = LicenseManager.LicensesIsValid;
-            IsLoading = true;
             InitLanaguageList();
-            IsLoading = false;
-
-            //Task.Run(async () => await OnViewVisibleAsync());
         }
         void InitLanaguageList()
         {
+            IsLoading = true;
             Languages = CollectionViewSource.GetDefaultView(LocalizationManager.List);
             Languages.SortDescriptions.Add(new SortDescription(nameof(LocalizationInfo.IsOfficial), ListSortDirection.Descending));
             Languages.SortDescriptions.Add(new SortDescription(nameof(LocalizationInfo.PercentTranslated), ListSortDirection.Descending));
@@ -89,14 +87,16 @@ namespace PrintCostCalculator3d.ViewModels
             };
 
             SelectedLanguage = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == LocalizationManager.GetInstance().Current.Code);
+            IsLoading = false;
         }
         #endregion
 
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -141,19 +141,16 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearchAction());
-
-        void ClearSearchAction()
+        //public ICommand ClearSearchCommand => new RelayCommand(p => ClearSearch());
+        [RelayCommand]
+        void ClearSearch()
         {
             Search = string.Empty;
         }
 
-        public ICommand OpenWebsiteCommand => new RelayCommand(async (p) => await OpenWebsiteAction(p));
-
-        async Task OpenWebsiteAction(object url)
-        {
-            await ConfirmExternalUriHelper.OpenExternalUriAsync((string)url, this, _dialogCoordinator, false);
-        }
+        //public ICommand OpenWebsiteCommand => new RelayCommand(async (p) => await OpenWebsiteAction(p));
+        [RelayCommand]
+        Task OpenWebsite(object url) => ConfirmExternalUriHelper.OpenExternalUriAsync((string)url, this, _dialogCoordinator, false);
         #endregion
 
         #region Lifecycle
@@ -161,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

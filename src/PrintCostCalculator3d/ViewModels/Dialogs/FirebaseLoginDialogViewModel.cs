@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
@@ -275,8 +276,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             try
             {
                 StlFiles = stlFiles ?? [];
@@ -318,8 +319,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -368,18 +370,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand OpenDocumentationCommand => new RelayCommand(p => OpenDocumentationAction());
-        void OpenDocumentationAction() => DocumentationManager.OpenDocumentation(DocumentationIdentifier.SlicerDialog);
+        //public ICommand OpenDocumentationCommand => new RelayCommand(p => OpenDocumentation());
+        [RelayCommand]
+        void OpenDocumentation() => DocumentationManager.OpenDocumentation(DocumentationIdentifier.SlicerDialog);
 
-        public ICommand SliceCommand => new RelayCommand(async (p) => await SliceAction());
-        async Task SliceAction()
+        //public ICommand SliceCommand => new RelayCommand(async (p) => await Slice());
+        [RelayCommand]
+        async Task Slice()
         {
             try
             {
                 if (File.Exists(SlicerName.InstallationPath))
                 {
                     string filePathPlacehoder = "[filepath]";
-                    StringBuilder multileFiles = new StringBuilder();
+                    StringBuilder multileFiles = new();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Console = string.Empty;
@@ -524,8 +528,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand AddNewSlicerCommandCommand => new RelayCommand(async (p) => await AddNewSlicerCommandAction());
-        async Task AddNewSlicerCommandAction()
+        //public ICommand AddNewSlicerCommandCommand => new RelayCommand(async (p) => await AddNewSlicerCommandAction());
+        [RelayCommand]
+        async Task AddNewSlicerCommand()
         {
             try
             {
@@ -564,8 +569,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand ClearConsoleCommand => new RelayCommand(p => ClearConsoleAction());
-        void ClearConsoleAction()
+        //public ICommand ClearConsoleCommand => new RelayCommand(p => ClearConsoleAction());
+        [RelayCommand]
+        void ClearConsole()
         {
             try
             {
@@ -579,8 +585,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SelectedCommandChangedCommand => new RelayCommand(p => SelectedCommandChangedAction(p));
-        void SelectedCommandChangedAction(object obj)
+        //public ICommand SelectedCommandChangedCommand => new RelayCommand(p => SelectedCommandChangedAction(p));
+        [RelayCommand]
+        void SelectedCommandChanged(object obj)
         {
             try
             {
@@ -597,8 +604,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand SelectedSlicerChangedCommand => new RelayCommand(p => SelectedSlicerChangedAction(p));
-        void SelectedSlicerChangedAction(object obj)
+        //public ICommand SelectedSlicerChangedCommand => new RelayCommand(p => SelectedSlicerChangedAction(p));
+        [RelayCommand]
+        void SelectedSlicerChanged(object obj)
         {
             try
             {
@@ -611,8 +619,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveSlicerCommandStringCommand => new RelayCommand(async (p) => await SaveSlicerCommandStringAction(p));
-        async Task SaveSlicerCommandStringAction(object obj)
+        //public ICommand SaveSlicerCommandStringCommand => new RelayCommand(async (p) => await SaveSlicerCommandStringAction(p));
+        [RelayCommand]
+        async Task SaveSlicerCommandString(object obj)
         {
             try
             {
@@ -791,7 +800,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

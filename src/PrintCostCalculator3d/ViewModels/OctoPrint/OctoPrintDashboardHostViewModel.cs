@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Enum;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Controls;
@@ -455,24 +456,15 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        async Task GoProAction()
-        {
-            try
-            {
-                string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
+        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
+        [RelayCommand]
+        Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator);
+   
         #endregion
 
-        public ICommand RefreshCommand => new RelayCommand(async (p) => await RefreshAction());
-        async Task RefreshAction()
+        //public ICommand RefreshCommand => new RelayCommand(async (p) => await Refresh());
+        [RelayCommand]
+        async Task Refresh()
         {
             try
             {
@@ -578,16 +570,16 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region GoToSettings
-        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
+        //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettings());
 
-        static void OpenSettingsAction()
-        {
-            EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
-        }
+        [RelayCommand]
+        static void OpenSettings() => EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
+        
         #endregion
 
-        public ICommand ConnectCommand => new RelayCommand(async (p) => await ConnectAction());
-        async Task ConnectAction()
+        //public ICommand ConnectCommand => new RelayCommand(async (p) => await ConnectAction());
+        [RelayCommand]
+        async Task Connect()
         {
             try
             {
@@ -621,8 +613,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ConnectPrinterCommand => new RelayCommand(async (p) => await ConnectPrinterAction());
-        async Task ConnectPrinterAction()
+        //public ICommand ConnectPrinterCommand => new RelayCommand(async (p) => await ConnectPrinterAction());
+        [RelayCommand]
+        async Task ConnectPrinter()
         {
             try
             {
@@ -676,8 +669,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
-        async Task AddTabAction()
+        //public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
+        [RelayCommand]
+        async Task AddTab()
         {
             try
             {
@@ -751,7 +745,7 @@ namespace PrintCostCalculator3d.ViewModels
                     InitServer();
                     OnPropertyChanged(nameof(IsLicenseValid));
                 });
-                await RefreshAction();
+                await Refresh();
             });
         }
         public void OnClose()

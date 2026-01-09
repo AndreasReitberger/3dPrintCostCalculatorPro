@@ -38,8 +38,8 @@ namespace PrintCostCalculator3d.Utilities
                 Delimiter = ";",
 
             };
-            using (StreamReader reader = new StreamReader(fileName))
-            using (CsvReader csv = new CsvReader(reader, config))
+            using (StreamReader reader = new(fileName))
+            using (CsvReader csv = new(reader, config))
             {
                 csv.Context.RegisterClassMap<File3dCsvMapper>();
                 IEnumerable<File3d> records = csv.GetRecords<File3d>();

@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d
         public SlicerViewInfo(string name, UIElement uiElement, SlicerViewManager.Group group)
         {
             Name = TranslatedName = name;
-            Canvas canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

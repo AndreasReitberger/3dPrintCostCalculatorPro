@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
         #region Instance
         static GcodeModelBuilder _instance = null;
-        static readonly object Lock = new object();
+        static readonly object Lock = new();
         public static GcodeModelBuilder Instance
         {
             get
@@ -50,7 +50,7 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LineBuilder>> BuildGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            List<LineBuilder> lineBuilders = new List<LineBuilder>();
+            List<LineBuilder> lineBuilders = new();
             SortedDictionary<double, LineBuilder> gcodeLayers = [];
 
             try
@@ -60,7 +60,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 {
                     try
                     {
-                        List<LinesVisual3D> temp = new List<LinesVisual3D>();
+                        List<LinesVisual3D> temp = new();
                         int i = 0;
                         foreach (List<GcodeCommandLine> commands in Commands)
                         {
@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LinesVisual3D>> Create2dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            List<LinesVisual3D> list = new List<LinesVisual3D>();
+            List<LinesVisual3D> list = new();
             //var line = new LinesVisual3D();
             SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
             //ConcurrentBag<LinesVisual3D> layers = new ConcurrentBag<LinesVisual3D>();
@@ -118,7 +118,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 {
                     try
                     {
-                        List<LinesVisual3D> temp = new List<LinesVisual3D>();
+                        List<LinesVisual3D> temp = new();
                         int i = 0;
                         //foreach (List<GCodeCommand> commands in Commands)
                         foreach (List<GcodeCommandLine> commands in Commands)
@@ -170,20 +170,20 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LinesVisual3D>> Create3dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            List<LinesVisual3D> list = new List<LinesVisual3D>();
+            List<LinesVisual3D> list = new();
 
             SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
 
             try
             {
                 List<List<GcodeCommandLine>> Commands = gcode.Commands;
-                LinesVisual3D normalmoves = new LinesVisual3D();
-                LinesVisual3D rapidmoves = new LinesVisual3D();
-                LinesVisual3D wirebox = new LinesVisual3D();
+                LinesVisual3D normalmoves = new();
+                LinesVisual3D rapidmoves = new();
+                LinesVisual3D wirebox = new();
 
                 await Task.Run(() =>
                 {
-                    List<LinesVisual3D> temp = new List<LinesVisual3D>();
+                    List<LinesVisual3D> temp = new();
                     int i = 0;
 
                     foreach (List<GcodeCommandLine> commands in Commands)
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.Models.GCode
         LineBuilder BuildLineFromCommands(List<GcodeCommandLine> Commands, double z)
         {
             // https://github.com/hudbrog/gCodeViewer/blob/master/js/renderer.js
-            LineBuilder lineBuilder = new LineBuilder();
+            LineBuilder lineBuilder = new();
             try
             {
                 int i = 0;
@@ -492,7 +492,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     }
                     else if (cmd[i].IsExtruding)
                     {
-                        lineBuilder.Add(true, new SharpDX.Vector3[] { new SharpDX.Vector3((float)prevX, (float)prevY, (float)prevZ), new SharpDX.Vector3((float)x, (float)y, (float)prevZ) });
+                        lineBuilder.Add(true, new SharpDX.Vector3[] { new((float)prevX, (float)prevY, (float)prevZ), new((float)x, (float)y, (float)prevZ) });
                         //Points.Add(new Point3D(prevX, prevY, prevZ));
                         //Points.Add(new Point3D(x, y, prevZ));
 

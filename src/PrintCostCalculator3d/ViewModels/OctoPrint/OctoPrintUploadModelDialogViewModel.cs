@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
@@ -62,8 +63,8 @@ namespace PrintCostCalculator3d.ViewModels
             string target = "",
             ObservableCollection<_File>? files = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -101,8 +102,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
 
-        public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
-        void ReadGcodeFileAction()
+        //public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFile());
+        [RelayCommand]
+        void ReadGcodeFile()
         {
             try
             {
@@ -135,12 +137,13 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
-        void OnDropFileAction(object p)
+        //public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
+        [RelayCommand]
+        void OnDropFile(object p)
         {
             try
             {
-                DragEventArgs args = p as DragEventArgs;
+                DragEventArgs? args = p as DragEventArgs;
                 if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
@@ -176,8 +179,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction());
-        async Task DeleteSelectedFilesAction()
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFiles());
+        [RelayCommand]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -217,8 +221,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
-        async Task UploadFilesAction()
+        //public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
+        [RelayCommand]
+        async Task UploadFiles()
         {
             try
             {
@@ -261,6 +266,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false);
         }
+
         public ICommand SaveCommand { get; }
 
         public ICommand CancelCommand { get; }

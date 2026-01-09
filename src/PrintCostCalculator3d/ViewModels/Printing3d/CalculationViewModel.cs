@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Exporter;
@@ -96,15 +97,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region ICommand & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadCalculationsAction(),
+                    LoadCalculationsViews(),
                 ];
                 await Task.WhenAll(tasks);
 
@@ -149,8 +151,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
-        async Task LoadCalculationsAction()
+        //new public ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsViews());
+        [RelayCommand]
+        async Task LoadCalculationsViews()
         {
             try
             {
@@ -183,7 +186,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #endregion
 
-        public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p));
+        //public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p));
+        [RelayCommand]
         async Task ShowCalculationResult(object parameter)
         {
             try
@@ -205,8 +209,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ExportAllCalculationsCommand => new RelayCommand(async (p) => await ExportAllCalculationsAction(p));
-        async Task ExportAllCalculationsAction(object parameter)
+        //public ICommand ExportAllCalculationsCommand => new RelayCommand(async (p) => await ExportAllCalculationsAction(p));
+        [RelayCommand]
+        async Task ExportAllCalculations(object parameter)
         {
             try
             {
@@ -274,8 +279,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteCalculationCommand => new RelayCommand(async (p) => await DeleteCalculationAction(p));
-        async Task DeleteCalculationAction(object parameter)
+        //public ICommand DeleteCalculationCommand => new RelayCommand(async (p) => await DeleteCalculationAction(p));
+        [RelayCommand]
+        async Task DeleteCalculation(object parameter)
         {
             try
             {
@@ -291,7 +297,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteCalculationAsync(calculation);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, calculation.Name));
                         // Refresh customers
-                        await Task.Run(LoadCalculationsAction);
+                        await Task.Run(LoadCalculationsViews);
                     }
                 }
             }
@@ -302,8 +308,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ExportCalculationsCommand => new RelayCommand(async (p) => await ExportCalculationsAction());
-        async Task ExportCalculationsAction()
+        //public ICommand ExportCalculationsCommand => new RelayCommand(async (p) => await ExportCalculations());
+        [RelayCommand]
+        async Task ExportCalculations()
         {
             try
             {
@@ -408,8 +415,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ExportCalculationCommand => new RelayCommand(async (p) => await ExportCalculationAction(p));
-        async Task ExportCalculationAction(object calc)
+        //public ICommand ExportCalculationCommand => new RelayCommand(async (p) => await ExportCalculationAction(p));
+        [RelayCommand]
+        async Task ExportCalculation(object calc)
         {
             try
             {
@@ -514,8 +522,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand SaveCalculationFromTemplateCommand => new RelayCommand((p) => SaveCalculationFromTemplateAction(p));
-        void SaveCalculationFromTemplateAction(object calc)
+        //public ICommand SaveCalculationFromTemplateCommand => new RelayCommand((p) => SaveCalculationFromTemplateAction(p));
+        [RelayCommand]
+        void SaveCalculationFromTemplate(object calc)
         {
             try
             {
@@ -535,8 +544,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand(async (p) => await LoadCalculationIntoCalculatorFromTemplateAction(p));
-        async Task LoadCalculationIntoCalculatorFromTemplateAction(object parameter)
+        //public ICommand LoadCalculationIntoCalculatorFromTemplateCommand => new RelayCommand(async (p) => await LoadCalculationIntoCalculatorFromTemplateAction(p));
+        [RelayCommand]
+        async Task LoadCalculationIntoCalculatorFromTemplate(object parameter)
         {
             try
             {
@@ -556,8 +566,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ExportCalculationToExcelCommand => new RelayCommand(async (p) => await ExportCalculationToExcelAction());
-        async Task ExportCalculationToExcelAction()
+        //public ICommand ExportCalculationToExcelCommand => new RelayCommand(async (p) => await ExportCalculationToExcel());
+        [RelayCommand]
+        async Task ExportCalculationToExcel()
         {
             try
             {
@@ -660,7 +671,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

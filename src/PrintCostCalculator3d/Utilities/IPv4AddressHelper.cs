@@ -24,7 +24,7 @@ namespace PrintCostCalculator3d.Utilities
             string ipv4AddressBinary = s.Replace(".", "");
 
             // List to store octets temporary
-            List<string> ipv4AddressOctets = new List<string>();
+            List<string> ipv4AddressOctets = new();
 
             // Split the binary IPv4-Address into 4 octets and convert them into decimal numbers
             for (int i = 0; i < ipv4AddressBinary.Length; i += 8)

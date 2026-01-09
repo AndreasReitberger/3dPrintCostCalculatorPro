@@ -1,15 +1,15 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Templates
 {
-    public class PrinterTemplateViewModel : ViewModelBase
+    public partial class PrinterTemplateViewModel : ViewModelBase
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
@@ -37,8 +37,9 @@ namespace PrintCostCalculator3d.ViewModels.Templates
 
         #region ICommand & Actions
 
-        public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
-        async Task DeletePrinterAction(object p)
+        //public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
+        [RelayCommand]
+        async Task DeletePrinter(object p)
         {
             try
             {
@@ -62,8 +63,9 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             }
         }
 
-        public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
-        async Task EditPrinterAction(object printer)
+        //public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
+        [RelayCommand]
+        async Task EditPrinter(object printer)
         {
             try
             {
@@ -103,8 +105,10 @@ namespace PrintCostCalculator3d.ViewModels.Templates
                     );
             }
         }
-        public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
-        async Task MaintainPrinterAction(object printer)
+        
+        //public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
+        [RelayCommand]
+        async Task MaintainPrinter(object printer)
         {
             try
             {
@@ -147,8 +151,9 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             }
         }
 
-        public ICommand ReorderPrinterCommand => new RelayCommand(async (p) => await ReorderPrinterAction(p));
-        async Task ReorderPrinterAction(object parameter)
+        //public ICommand ReorderPrinterCommand => new RelayCommand(async (p) => await ReorderPrinterAction(p));
+        [RelayCommand]
+        async Task ReorderPrinter(object parameter)
         {
             try
             {
@@ -162,8 +167,9 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             }
         }
 
-        public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
-        async Task DuplicatePrinterAction(object p)
+        //public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
+        [RelayCommand]
+        async Task DuplicatePrinter(object p)
         {
             try
             {

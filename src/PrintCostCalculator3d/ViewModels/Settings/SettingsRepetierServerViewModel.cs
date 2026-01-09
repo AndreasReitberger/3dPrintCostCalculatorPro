@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -28,7 +29,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region Servers
         [ObservableProperty]
         public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
-
         partial void OnServersChanged(ObservableCollection<RepetierClient> value)
         {
             if (!IsLoading)
@@ -38,6 +38,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedServersCommand))]
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedServerCommand))]
         public partial RepetierClient? SelectedServer { get; set; }
 
         [ObservableProperty]
@@ -166,8 +168,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -228,10 +231,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
-        void BrowseFileAction()
+        //public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFile());
+        [RelayCommand]
+        void BrowseFile()
         {
-            System.Windows.Forms.OpenFileDialog openFileDialog = new System.Windows.Forms.OpenFileDialog
+            System.Windows.Forms.OpenFileDialog openFileDialog = new()
             {
                 Filter = StaticStrings.FilterGCodeFile
             };
@@ -240,8 +244,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
 
-        public ICommand SendTestFileCommand => new RelayCommand(async (p) => await SendTestFileAction());
-        async Task SendTestFileAction()
+        //public ICommand SendTestFileCommand => new RelayCommand(async (p) => await SendTestFile());
+        [RelayCommand]
+        async Task SendTestFile()
         {
             if (string.IsNullOrEmpty(Testfile))
             {
@@ -269,8 +274,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction(p));
-        void SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        void SelectedPrinterChanged(object p)
         {
             if (p is RepetierPrinter printer)
             {
@@ -278,8 +284,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction(p));
-        async Task LoadPrinterListAction(object p)
+        //public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction(p));
+        [RelayCommand]
+        async Task LoadPrinterList(object p)
         {
             try
             {
@@ -314,8 +321,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region MultiServers
-        public ICommand AddServerToListCommand => new RelayCommand((p) => AddServerToListAction());
-        void AddServerToListAction()
+        //public ICommand AddServerToListCommand => new RelayCommand((p) => AddServerToList());
+        [RelayCommand]
+        void AddServerToList()
         {
             try
             {
@@ -329,8 +337,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewServerCommand => new RelayCommand(async (p) => await AddNewServerAction());
-        async Task AddNewServerAction()
+        //public ICommand AddNewServerCommand => new RelayCommand(async (p) => await AddNewServer());
+        [RelayCommand]
+        async Task AddNewServer()
         {
             try
             {
@@ -366,8 +375,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewServerChildWindowCommand => new RelayCommand(async (p) => await AddNewServerChildWindowAction());
-        async Task AddNewServerChildWindowAction()
+        //public ICommand AddNewServerChildWindowCommand => new RelayCommand(async (p) => await AddNewServerChildWindow());
+        [RelayCommand]
+        async Task AddNewServerChildWindow()
         {
             try
             {
@@ -413,12 +423,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServersAction(), p => DeleteSelectedServerCommand_CanExecute());
-        bool DeleteSelectedServerCommand_CanExecute()
-        {
-            return SelectedServer is not null;
-        }
-        async Task DeleteSelectedServersAction()
+        //public ICommand DeleteSelectedServersCommand => new RelayCommand(async (p) => await DeleteSelectedServers(), p => DeleteSelectedServerCommand_CanExecute());
+        bool DeleteSelectedServerCommand_CanExecute() => SelectedServer is not null;
+        [RelayCommand(CanExecute = nameof(DeleteSelectedServerCommand_CanExecute))]
+        async Task DeleteSelectedServers()
         {
             try
             {
@@ -450,16 +458,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServerAction(), p => EditSelectedServerCommand_CanExecute());
-        bool EditSelectedServerCommand_CanExecute()
-        {
-            return SelectedServer is not null;
-        }
-        async Task EditSelectedServerAction()
+        //public ICommand EditSelectedServerCommand => new RelayCommand(async (p) => await EditSelectedServer(), p => EditSelectedServerCommand_CanExecute());
+        bool EditSelectedServerCommand_CanExecute() => SelectedServer is not null;
+        [RelayCommand(CanExecute = nameof(EditSelectedServerCommand_CanExecute))]
+        async Task EditSelectedServer()
         {
             try
             {
-                RepetierClient server = SelectedServer;
+                RepetierClient? server = SelectedServer;
                 CustomDialog _dialog = new() { Title = Strings.EditServer };
                 RepetierServerProNewServerDialogViewModel newViewModel = new(async instance =>
                 {
@@ -492,8 +498,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region TemplateCommands
 
-        public ICommand DeleteServerCommand => new RelayCommand(async (p) => await DeleteServerAction(p));
-        async Task DeleteServerAction(object parameter)
+        //public ICommand DeleteServerCommand => new RelayCommand(async (p) => await DeleteServerAction(p));
+        [RelayCommand]
+        async Task DeleteServer(object parameter)
         {
             try
             {
@@ -517,8 +524,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditServerCommand => new RelayCommand(async (p) => await EditServerAction(p));
-        async Task EditServerAction(object parameter)
+        //public ICommand EditServerCommand => new RelayCommand(async (p) => await EditServerAction(p));
+        [RelayCommand]
+        async Task EditServer(object parameter)
         {
             try
             {
@@ -554,8 +562,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand RefreshServerCommand => new RelayCommand(async (p) => await RefreshServerAction(p));
-        async Task RefreshServerAction(object parameter)
+        //public ICommand RefreshServerCommand => new RelayCommand(async (p) => await RefreshServerAction(p));
+        [RelayCommand]
+        async Task RefreshServer(object parameter)
         {
             try
             {
@@ -575,8 +584,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenServerCommand => new RelayCommand(async (p) => await OpenServerAction(p));
-        async Task OpenServerAction(object parameter)
+        //public ICommand OpenServerCommand => new RelayCommand(async (p) => await OpenServerAction(p));
+        [RelayCommand]
+        async Task OpenServer(object parameter)
         {
             try
             {
@@ -649,7 +659,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

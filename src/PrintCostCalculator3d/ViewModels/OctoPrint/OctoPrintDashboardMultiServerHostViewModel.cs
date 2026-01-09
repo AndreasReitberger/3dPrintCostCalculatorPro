@@ -19,7 +19,7 @@ namespace PrintCostCalculator3d.ViewModels
     {
         #region Variables
         readonly IDialogCoordinator _dialogCoordinator;
-        readonly DispatcherTimer _dispatcherTimer = new DispatcherTimer();
+        readonly DispatcherTimer _dispatcherTimer = new();
         #endregion
 
         #region Properties

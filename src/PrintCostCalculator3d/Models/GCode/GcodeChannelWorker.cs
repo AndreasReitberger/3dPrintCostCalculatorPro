@@ -31,7 +31,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
             Task listener = Task.Run(() => ListenToGcodeChannel(channel.Reader));
 
-            CancellationTokenSource cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new();
             try
             {
                 int filecCount = filesList.SelectMany(list => list).Distinct().Count();
@@ -48,7 +48,7 @@ namespace PrintCostCalculator3d.Models.GCode
                         {
                             try
                             {
-                                Progress<int> prog = new Progress<int>(percent =>
+                                Progress<int> prog = new(percent =>
                                 {
                                     gc.Progress = percent;
                                 });

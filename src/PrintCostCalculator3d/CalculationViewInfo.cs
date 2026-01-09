@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d
         public CalculationViewInfo(string name, UIElement uiElement, CalculationViewManager.Group group)
         {
             Name = TranslatedName = name;
-            Canvas canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

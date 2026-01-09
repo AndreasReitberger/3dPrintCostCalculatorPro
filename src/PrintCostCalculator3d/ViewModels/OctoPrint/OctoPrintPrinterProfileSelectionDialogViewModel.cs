@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.ObjectModel;
@@ -29,9 +30,6 @@ namespace PrintCostCalculator3d.ViewModels
         public partial OctoPrintPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
-
-        [ObservableProperty]
         public partial string Printer { get; set; } = string.Empty;
 
         [ObservableProperty]
@@ -48,8 +46,8 @@ namespace PrintCostCalculator3d.ViewModels
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -80,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (IsOnline) // && LoadPrinterListCommand.CanExecute(null))
                 {
-                    await LoadPrinterListAction();
+                    await LoadPrinterList();
                 }
             }
             catch (Exception exc)
@@ -92,8 +90,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand(p => SelectedPrinterChangedAction(p));
-        void SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand(p => SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        void SelectedPrinterChanged(object p)
         {
             if (p is OctoPrintPrinter printer)
             {
@@ -101,8 +100,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction());
-        async Task LoadPrinterListAction()
+        //public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterList());
+        [RelayCommand]
+        async Task LoadPrinterList()
         {
             try
             {

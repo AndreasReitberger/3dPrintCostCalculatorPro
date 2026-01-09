@@ -16,7 +16,7 @@ namespace PrintCostCalculator3d.Models.Applications
         #region Static
         public static List<OctoPrintFileLocationOld> GetList()
         {
-            List<OctoPrintFileLocationOld> list = new List<OctoPrintFileLocationOld>
+            List<OctoPrintFileLocationOld> list = new()
             {
                 new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.Harddisk }) { Location = "local" },
                 new OctoPrintFileLocationOld(new PackIconMaterial() { Kind = PackIconMaterialKind.MicroSd }) { Location = "sdcard" }
@@ -87,7 +87,7 @@ namespace PrintCostCalculator3d.Models.Applications
         public OctoPrintModelViewInfo(String name, UIElement uiElement, OctoPrintModelViewManager.Group group)
         {
             Name = TranslatedName = name;
-            Canvas canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;
@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.Models.Applications
         public OctoPrintModelViewInfo(String name, UIElement uiElement, string group, string type)
         {
             Name = TranslatedName = name;
-            Canvas canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             GroupName = group;
