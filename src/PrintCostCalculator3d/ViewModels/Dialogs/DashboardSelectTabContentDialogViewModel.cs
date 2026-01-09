@@ -15,10 +15,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        ObservableCollection<string> tabContents = [];
+        public partial ObservableCollection<string> TabContents { get; set; } = [];
 
         [ObservableProperty]
-        DashboardTabContentType tabContent;
+        public partial DashboardTabContentType TabContent { get; set; }
 
         #endregion
 
@@ -27,8 +27,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region ContentTypes
 
         [ObservableProperty]
-        ObservableCollection<DashboardTabContentType> contentTypes = new(
-            Enum.GetValues(typeof(DashboardTabContentType)).Cast<DashboardTabContentType>().ToList()
+        public partial ObservableCollection<DashboardTabContentType> ContentTypes { get; set; } = new(
+            [.. Enum.GetValues<DashboardTabContentType>().Cast<DashboardTabContentType>()]
             );
 
         #endregion
@@ -44,8 +44,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             _dialogCoordinator = dialogCoordinator;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;

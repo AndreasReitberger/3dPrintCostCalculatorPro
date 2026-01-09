@@ -31,12 +31,13 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         #region ModulState
 
         [ObservableProperty]
-        bool isFirstStart = true;
+        public partial bool IsFirstStart { get; set; } = true;
+
         partial void OnIsFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -46,10 +47,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int pingCounter = 0;
+        public partial int PingCounter { get; set; } = 0;
 
         [ObservableProperty]
-        bool showNote = true;
+        public partial bool ShowNote { get; set; } = true;
+
         partial void OnShowNoteChanged(bool value)
         {
             if (!IsLoading)
@@ -59,7 +61,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableLogging = true;
+        public partial bool EnableLogging { get; set; } = true;
+
         partial void OnEnableLoggingChanged(bool value)
         {
             if (!IsLoading)
@@ -69,7 +72,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showCurrentConnectionInfos = true;
+        public partial bool ShowCurrentConnectionInfos { get; set; } = true;
+
         partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -79,19 +83,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isConnecting = false;
+        public partial bool IsConnecting { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         #endregion
 
         #region WebSocket
         [ObservableProperty]
-        EventSession? sessionId;
+        public partial EventSession? SessionId { get; set; }
 
         [ObservableProperty]
-        int webSocketInterval;
+        public partial int WebSocketInterval { get; set; }
+
         partial void OnWebSocketIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -105,19 +110,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isListeningToWebsocket = false;
+        public partial bool IsListeningToWebsocket { get; set; } = false;
 
         [ObservableProperty]
-        bool closeWebSocketWhenLeaving = false;
+        public partial bool CloseWebSocketWhenLeaving { get; set; } = false;
 
         #endregion
 
         #region Server
         [ObservableProperty]
-        string server = string.Empty;
+        public partial string Server { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Guid lastUsedServerId;
+        public partial Guid LastUsedServerId { get; set; }
+
         partial void OnLastUsedServerIdChanged(Guid value)
         {
             if (!IsLoading)
@@ -127,13 +133,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<RepetierClient> servers = [];
+        public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        RepetierClient? instance = RepetierClient.Instance;
+        public partial RepetierClient? Instance { get; set; } = RepetierClient.Instance;
 
         [ObservableProperty]
-        int updateInterval = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
+        public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
 
         #endregion
 
@@ -142,7 +148,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region PrintServerSettings
 
         [ObservableProperty]
-        RepetierPrinterConfig serverSettings;
+        public partial RepetierPrinterConfig ServerSettings { get; set; }
+
         partial void OnServerSettingsChanged(RepetierPrinterConfig value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
@@ -153,7 +160,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Messages
 
         [ObservableProperty]
-        ObservableCollection<RepetierMessage> repetierMessages = [];
+        public partial ObservableCollection<RepetierMessage> RepetierMessages { get; set; } = [];
+
         partial void OnRepetierMessagesChanged(ObservableCollection<RepetierMessage> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
@@ -163,7 +171,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region WebCalls
         [ObservableProperty]
-        ObservableCollection<RepetierWebCallAction> webCalls = [];
+        public partial ObservableCollection<RepetierWebCallAction> WebCalls { get; set; } = [];
+
         partial void OnWebCallsChanged(ObservableCollection<RepetierWebCallAction> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
@@ -174,31 +183,34 @@ namespace PrintCostCalculator3d.ViewModels
         #region Files
 
         [ObservableProperty]
-        new ObservableCollection<RepetierModel> files = [];
+        public partial ObservableCollection<RepetierModel> Files { get; set; } = [];
+
         partial void OnFilesChanged(ObservableCollection<RepetierModel> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
         }
 
         [ObservableProperty]
-        ObservableCollection<string> modelGroups = [];
+        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
 
         #endregion
 
         #region JobInfo, PrinterState
 
         [ObservableProperty]
-        bool fetchPrinterDataViaTimer = false;
+        public partial bool FetchPrinterDataViaTimer { get; set; } = false;
 
         [ObservableProperty]
-        RepetierCurrentPrintInfo currentJobInfo;
+        public partial RepetierCurrentPrintInfo CurrentJobInfo { get; set; }
+
         partial void OnCurrentJobInfoChanged(RepetierCurrentPrintInfo value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnCurrentJobInfoChanged.ToString());
         }
 
         [ObservableProperty]
-        RepetierPrinterState currentPrinterState;
+        public partial RepetierPrinterState CurrentPrinterState { get; set; }
+
         partial void OnCurrentPrinterStateChanged(RepetierPrinterState value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
@@ -207,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region External Commands
         [ObservableProperty]
-        ObservableCollection<ExternalCommand> externalCommands = [];
+        public partial ObservableCollection<ExternalCommand> ExternalCommands { get; set; } = [];
 
         #endregion
 
@@ -215,7 +227,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Printers
         [ObservableProperty]
-        string defaultPrinter = string.Empty;
+        public partial string DefaultPrinter { get; set; } = string.Empty;
+
         partial void OnDefaultPrinterChanged(string value)
         {
             if (!IsLoading)
@@ -225,7 +238,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -236,14 +249,15 @@ namespace PrintCostCalculator3d.ViewModels
         int _tabId;
 
         [ObservableProperty]
-        int selectedTabIndex = 0;
+        public partial int SelectedTabIndex { get; set; } = 0;
 
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -258,7 +272,8 @@ namespace PrintCostCalculator3d.ViewModels
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.Repetier_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -744,7 +759,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
-                var state = await Instance.GetStateObjectAsync();
+                RepetierPrinterStateRespone? state = await Instance.GetStateObjectAsync();
                 if (state is not null)
                     CurrentPrinterState = state.Printer;
             }
@@ -882,8 +897,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                 if (IsOnline)
                 {
-                    var printers = await Instance.GetPrintersAsync();
-                    var externalCommands = await Instance.GetExternalCommandsAsync();
+                    ObservableCollection<RepetierPrinter> printers = await Instance.GetPrintersAsync();
+                    ObservableCollection<ExternalCommand> externalCommands = await Instance.GetExternalCommandsAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
                         Printers = printers;
@@ -1106,7 +1121,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (cancellationTimer == null)
                     return;
-                Interlocked.Exchange(ref this.cancellationTimer, new CancellationTokenSource()).Cancel();
+                Interlocked.Exchange(ref cancellationTimer, new CancellationTokenSource()).Cancel();
             }
             catch (Exception exc)
             {

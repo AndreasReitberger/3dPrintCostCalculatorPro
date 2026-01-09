@@ -18,16 +18,17 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        Action? closeAction;
+        public partial Action? CloseAction { get; set; }
 
         [ObservableProperty]
-        string locationSelectedPath = string.Empty;
+        public partial string LocationSelectedPath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool movingFiles;
+        public partial bool MovingFiles { get; set; }
 
         [ObservableProperty]
-        bool isPortable;
+        public partial bool IsPortable { get; set; }
+
         partial void OnIsPortableChanged(bool value)
         {
             if (!IsLoading)
@@ -37,22 +38,22 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool makingPortable;
+        public partial bool MakingPortable { get; set; }
 
         [ObservableProperty]
-        bool resetEverything;
+        public partial bool ResetEverything { get; set; }
 
         [ObservableProperty]
-        bool settingsExists;
+        public partial bool SettingsExists { get; set; }
 
         [ObservableProperty]
-        bool resetSettings;
+        public partial bool ResetSettings { get; set; }
 
         [ObservableProperty]
-        bool profilesExists;
+        public partial bool ProfilesExists { get; set; }
 
         [ObservableProperty]
-        bool resetProfiles;
+        public partial bool ResetProfiles { get; set; }
 
         #endregion
 
@@ -152,14 +153,14 @@ namespace PrintCostCalculator3d.ViewModels
                 // Check if there are any settings files in the folder...
                 if (FilesContainsSettingsFiles(filesTargedLocation))
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.Overwrite;
                     settings.NegativeButtonText = Strings.Cancel;
                     settings.FirstAuxiliaryButtonText = Strings.MoveAndRestart;
                     settings.DefaultButtonFocus = MessageDialogResult.FirstAuxiliary;
 
-                    var result = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOverwriteExistingSettingsHeadline,
                         string.Format(Strings.DialogOverwriteExistingSettingsFormatedContent, filesTargedLocation),
                         MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, AppearanceManager.MetroDialog);
@@ -190,7 +191,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.OK;
                     LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);

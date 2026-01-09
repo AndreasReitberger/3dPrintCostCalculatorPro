@@ -20,7 +20,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool eULA_Agreed = false;
+        public partial bool EULA_Agreed { get; set; } = false;
+
         partial void OnEULA_AgreedChanged(bool value)
         {
             if (!IsLoading)
@@ -30,7 +31,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        DateTime eULA_DateOfAgreement = DateTime.MinValue;
+        public partial DateTime EULA_DateOfAgreement { get; set; } = DateTime.MinValue;
+
         partial void OnEULA_DateOfAgreementChanged(DateTime value)
         {
             if (!IsLoading)
@@ -40,7 +42,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string eULAContent = string.Empty;
+        public partial string EULAContent { get; set; } = string.Empty;
 
         #endregion
 

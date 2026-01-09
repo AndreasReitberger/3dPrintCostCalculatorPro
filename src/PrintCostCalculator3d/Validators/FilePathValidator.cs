@@ -16,8 +16,8 @@ namespace PrintCostCalculator3d.Validators
 
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            var path = value as string;
-            var ext = Path.GetExtension(path);
+            string? path = value as string;
+            string? ext = Path.GetExtension(path);
 
             if (CheckIfFileExists && File.Exists(path))
             {

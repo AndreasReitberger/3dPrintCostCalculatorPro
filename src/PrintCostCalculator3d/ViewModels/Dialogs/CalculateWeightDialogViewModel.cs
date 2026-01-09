@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger.Print3d.Utilities;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -12,46 +11,37 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        Material3d material;
+        public partial Material3d Material { get; set; }
         partial void OnMaterialChanged(Material3d value) => CalculateWeight();
 
         [ObservableProperty]
-        Unit unit = Unit.Gram;
+        public partial Unit Unit { get; set; } = Unit.Gram;
         partial void OnUnitChanged(Unit value) => CalculateWeight();
 
         [ObservableProperty]
-        double weight = 0;
+        public partial double Weight { get; set; } = 0;
 
         [ObservableProperty]
-        double volume = 0;
+        public partial double Volume { get; set; } = 0;
         partial void OnVolumeChanged(double value) => CalculateWeight();
         #endregion
 
         #region Constructor, LoadSettings
         public CalculateWeightDialogViewModel(Action<CalculateWeightDialogViewModel> saveCommand, Action<CalculateWeightDialogViewModel> cancelHandler)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
-
-            Task.Run(async () => await OnDialogVisibleAsync());
-        }
-
-        void LoadSettings()
-        {
-
+            Task.Run(OnDialogVisibleAsync);
         }
         #endregion
 

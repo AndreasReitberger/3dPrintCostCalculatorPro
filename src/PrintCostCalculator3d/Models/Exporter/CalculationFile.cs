@@ -106,8 +106,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = DES.Create();
-                var e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
+                DES key = DES.Create();
+                ICryptoTransform e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Create);
                 using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
                 XmlSerializer xmlser = new(typeof(Calculation3d));
@@ -125,8 +125,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = DES.Create();
-                var e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
+                DES key = DES.Create();
+                ICryptoTransform e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Create);
                 using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
 
@@ -146,8 +146,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = DES.Create();
-                var d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
+                DES key = DES.Create();
+                ICryptoTransform d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Open);
                 using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
 
@@ -165,8 +165,8 @@ namespace PrintCostCalculator3d.Models.Exporter
         {
             try
             {
-                var key = DES.Create();
-                var d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
+                DES key = DES.Create();
+                ICryptoTransform d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
                 using FileStream fs = File.Open(filename, FileMode.Open);
                 using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
 

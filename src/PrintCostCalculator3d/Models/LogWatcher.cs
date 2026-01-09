@@ -226,7 +226,7 @@ namespace PrintCostCalculator3d.Models
             }
 #endif
             int maxLogs = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
-            if (DispatcherObject.Thread != Thread.CurrentThread)
+            if (DispatcherObject.Thread != Thread.CurrentThread && DispatcherObject.Thread.IsAlive)
             {
                 DispatcherObject.Invoke(new Action(() => Events.Add(tempEvent)));
                 if (WriteToFile)

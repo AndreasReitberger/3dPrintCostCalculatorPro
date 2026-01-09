@@ -18,10 +18,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit = false;
+        public partial bool IsEdit { get; set; } = false;
 
         [ObservableProperty]
-        bool preferValuesInCommentsFromKnownSlicers;
+        public partial bool PreferValuesInCommentsFromKnownSlicers { get; set; }
+
         partial void OnPreferValuesInCommentsFromKnownSlicersChanged(bool value)
         {
             if (!IsLoading)
@@ -31,7 +32,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int backgroundJobInterval;
+        public partial int BackgroundJobInterval { get; set; }
+
         partial void OnBackgroundJobIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -41,7 +43,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Printer3dSlicerConfig? printerConfig;
+        public partial Printer3dSlicerConfig? PrinterConfig { get; set; }
+
         partial void OnPrinterConfigChanged(Printer3dSlicerConfig? value)
         {
             if (!IsLoading)
@@ -52,7 +55,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<Printer3dSlicerConfig> printerConfigs = [];
+        public partial ObservableCollection<Printer3dSlicerConfig> PrinterConfigs { get; set; } = [];
+
         partial void OnPrinterConfigsChanged(ObservableCollection<Printer3dSlicerConfig> value)
         {
             if (!IsLoading)
@@ -62,28 +66,28 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string name = "";
+        public partial string Name { get; set; } = "";
 
         [ObservableProperty]
-        double aMax_xy = 1000;
+        public partial double AMax_xy { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_z = 1000;
+        public partial double AMax_z { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_e = 5000;
+        public partial double AMax_e { get; set; } = 5000;
 
         [ObservableProperty]
-        double aMax_eExtrude = 1250;
+        public partial double AMax_eExtrude { get; set; } = 1250;
 
         [ObservableProperty]
-        double aMax_eRetract = 1250;
+        public partial double AMax_eRetract { get; set; } = 1250;
 
         [ObservableProperty]
-        double printDurationCorrection = 1;
+        public partial double PrintDurationCorrection { get; set; } = 1;
 
         [ObservableProperty]
-        ObservableCollection<Slicer3d> knownSlicers =
+        public partial ObservableCollection<Slicer3d> KnownSlicers { get; set; } =
         [
             new Slicer3d() { SlicerName = Slicer.Slic3r, RepoUri = "https://github.com/slic3r/Slic3r" },
             new Slicer3d() { SlicerName = Slicer.PrusaSlicer, RepoUri = "https://github.com/prusa3d/PrusaSlicer" },
@@ -95,7 +99,7 @@ namespace PrintCostCalculator3d.ViewModels
             new Slicer3d() { SlicerName = Slicer.OrcaSlicer, RepoUri = "https://github.com/SoftFever/OrcaSlicer" },
             new Slicer3d() { SlicerName = Slicer.BambuStudio, RepoUri = "https://github.com/bambulab/BambuStudio" },
         ];
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsGcodeParserViewModel(IDialogCoordinator instance)

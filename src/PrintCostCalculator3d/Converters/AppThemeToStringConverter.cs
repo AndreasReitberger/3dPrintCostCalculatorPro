@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Converters
             if (!(value is Theme theme))
                 return "No valid theme passed!";
 
-            var name = theme.Name;
+            string name = theme.Name;
 
             if (string.IsNullOrEmpty(name))
                 name = theme.Name;

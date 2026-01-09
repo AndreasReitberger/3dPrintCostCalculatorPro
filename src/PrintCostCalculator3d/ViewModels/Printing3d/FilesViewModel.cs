@@ -31,20 +31,21 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region WorkstepViews
 
         [ObservableProperty]
-        ICollectionView? filesView;
+        public partial ICollectionView? FilesView { get; set; }
 
         [ObservableProperty]
-        FileViewInfo? selectedFileView;
+        public partial FileViewInfo? SelectedFileView { get; set; }
 
         [ObservableProperty]
-        IList selectedFilesView = new ArrayList();
+        public partial IList SelectedFilesView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -58,7 +59,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Search
         [ObservableProperty]
-        string searchFiles = string.Empty;
+        public partial string SearchFiles { get; set; } = string.Empty;
+
         partial void OnSearchFilesChanged(string value)
         {
             if (value is not null)
@@ -90,7 +92,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 

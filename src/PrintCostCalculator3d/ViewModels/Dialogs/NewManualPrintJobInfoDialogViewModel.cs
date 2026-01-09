@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -18,31 +19,32 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        double volume = 0;
+        public partial double Volume { get; set; } = 0;
 
         [ObservableProperty]
-        double weight = 0;
+        public partial double Weight { get; set; } = 0;
 
         [ObservableProperty]
-        Unit unit = Unit.Gram;
+        public partial Unit Unit { get; set; } = Unit.Gram;
 
         [ObservableProperty]
-        int quantity = 1;
+        public partial int Quantity { get; set; } = 1;
 
         [ObservableProperty]
-        double duration = 0;
+        public partial double Duration { get; set; } = 0;
 
         [ObservableProperty]
-        bool useVolumeForCalculation = true;
+        public partial bool UseVolumeForCalculation { get; set; } = true;
+
         partial void OnUseVolumeForCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -60,8 +62,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             File3d? file = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -81,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
 
             Task.Run(OnDialogVisibleAsync);
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -100,8 +102,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -146,8 +149,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Calculation
 
-        public ICommand CalculateVolumeCommand => new RelayCommand(async (p) => await CalculateVolumeAction());
-        async Task CalculateVolumeAction()
+        //public ICommand CalculateVolumeCommand => new RelayCommand(async (p) => await CalculateVolumeAction());
+        [RelayCommand]
+        async Task CalculateVolume()
         {
             try
             {
@@ -179,8 +183,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand CalculateWeightCommand => new RelayCommand(async (p) => await CalculateWeightAction());
-        async Task CalculateWeightAction()
+        //public ICommand CalculateWeightCommand => new RelayCommand(async (p) => await CalculateWeight());
+        [RelayCommand]
+        async Task CalculateWeight()
         {
             try
             {
@@ -243,7 +248,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -6,28 +6,28 @@ namespace PrintCostCalculator3d
     public partial class FileViewInfo : ObservableObject
     {
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
 
         [ObservableProperty]
-        string group = string.Empty;
+        public partial string Group { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isVisible;
+        public partial bool IsVisible { get; set; }
 
         [ObservableProperty]
-        bool selected;
+        public partial bool Selected { get; set; }
 
         [ObservableProperty]
-        File3d? file;
+        public partial File3d? File { get; set; }
 
         public FileViewInfo()
         {
@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d
         public FileViewInfo(string name, UIElement uiElement, string group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new Canvas();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

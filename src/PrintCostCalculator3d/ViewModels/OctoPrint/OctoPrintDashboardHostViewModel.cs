@@ -27,18 +27,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        bool isStartup = true;
+        public partial bool IsStartup { get; set; } = true;
 
         [ObservableProperty]
-        int pingCounter = 0;
+        public partial int PingCounter { get; set; } = 0;
 
         #region ModulState
 
         [ObservableProperty]
-        bool isFirstStart = true;
+        public partial bool IsFirstStart { get; set; } = true;
+
         partial void OnIsFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -48,10 +49,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isInitialView = true;
+        public partial bool IsInitialView { get; set; } = true;
 
         [ObservableProperty]
-        bool showNote = true;
+        public partial bool ShowNote { get; set; } = true;
+
         partial void OnShowNoteChanged(bool value)
         {
             if (!IsLoading)
@@ -61,36 +63,37 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isConnecting = false;
+        public partial bool IsConnecting { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         #endregion
 
         #region Server
 
         [ObservableProperty]
-        string server = string.Empty;
+        public partial string Server { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> servers = [];
+        public partial ObservableCollection<OctoPrintClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintClient? instance;
+        public partial OctoPrintClient? Instance { get; set; }
 
         #endregion
 
         #region AdvancedInfo
 
         [ObservableProperty]
-        bool showConnectionInfos = true;
+        public partial bool ShowConnectionInfos { get; set; } = true;
 
         [ObservableProperty]
-        bool showCurrentConnectionInfos = true;
+        public partial bool ShowCurrentConnectionInfos { get; set; } = true;
 
         [ObservableProperty]
-        bool saveConnectionSettings = true;
+        public partial bool SaveConnectionSettings { get; set; } = true;
+
         partial void OnSaveConnectionSettingsChanged(bool value)
         {
             if (!IsLoading)
@@ -100,7 +103,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool _autoconnectOnStartup = true;
+        public partial bool AutoconnectOnStartup { get; set; } = true;
+
         partial void OnAutoconnectOnStartupChanged(bool value)
         {
             if (!IsLoading)
@@ -109,39 +113,39 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         [ObservableProperty]
-        bool isConnectingPrinter = false;
+        public partial bool IsConnectingPrinter { get; set; } = false;
 
         [ObservableProperty]
-        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
+        public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
 
         [ObservableProperty]
-        OctoPrintVersionInfo? versionInfo;
+        public partial OctoPrintVersionInfo? VersionInfo { get; set; }
 
         [ObservableProperty]
-        OctoPrintConnectionStates connectionState = OctoPrintConnectionStates.Offline;
+        public partial OctoPrintConnectionStates ConnectionState { get; set; } = OctoPrintConnectionStates.Offline;
 
         #region Connection
 
         [ObservableProperty]
-        OctoPrintConnectionSettings? connectionSettings;
+        public partial OctoPrintConnectionSettings? ConnectionSettings { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<string> ports = [];
+        public partial ObservableCollection<string> Ports { get; set; } = [];
 
         [ObservableProperty]
-        string? selectedSerialPort;
+        public partial string? SelectedSerialPort { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintConnectionSettingsPrinterProfile> printerProfiles = [];
+        public partial ObservableCollection<OctoPrintConnectionSettingsPrinterProfile> PrinterProfiles { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintConnectionSettingsPrinterProfile? selectedPrinterProfile;
+        public partial OctoPrintConnectionSettingsPrinterProfile? SelectedPrinterProfile { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<long> _baudrates = [];
+        public partial ObservableCollection<long> Baudrates { get; set; } = [];
 
         [ObservableProperty]
-        long _selectedBaudrate = 9600;
+        public partial long SelectedBaudrate { get; set; } = 9600;
         #endregion
 
         #endregion
@@ -149,7 +153,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Printers
 
         [ObservableProperty]
-        new ObservableCollection<OctoPrintPrinter> printers = [];
+        public partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -160,14 +164,15 @@ namespace PrintCostCalculator3d.ViewModels
         int _tabId;
 
         [ObservableProperty]
-        int selectedTabIndex;
+        public partial int SelectedTabIndex { get; set; }
 
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -182,7 +187,8 @@ namespace PrintCostCalculator3d.ViewModels
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -262,7 +268,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                         if (ConnectionState == OctoPrintConnectionStates.Closed || ConnectionState == OctoPrintConnectionStates.Offline)
                         {
-                            var res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogConnectionFailedHeadline,
+                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogConnectionFailedHeadline,
                                 string.Format(Strings.DialogConnectionFailedFormatContent, SelectedPrinterProfile.Name));
                         }
                         else if (ConnectionState == OctoPrintConnectionStates.Operational)
@@ -478,9 +484,9 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                     if (Instance.IsOnline)
                     {
-                        var printers = await Instance.GetAllPrinterProfilesAsync();
-                        var versionInfo = await Instance.GetVersionInfoAsync();
-                        var connectionSettings = await Instance.GetConnectionSettingsAsync();
+                        ObservableCollection<OctoPrintPrinter> printers = await Instance.GetAllPrinterProfilesAsync();
+                        OctoPrintVersionInfo versionInfo = await Instance.GetVersionInfoAsync();
+                        OctoPrintConnectionSettings connectionSettings = await Instance.GetConnectionSettingsAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                         {
                             Printers = printers;

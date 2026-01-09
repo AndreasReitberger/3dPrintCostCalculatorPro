@@ -19,14 +19,16 @@ namespace PrintCostCalculator3d.Models.Firebase
         #region Properties
 
         [ObservableProperty]
-        FirebaseAuthConfig? config;
+        public partial FirebaseAuthConfig? Config { get; set; }
+
         partial void OnConfigChanged(FirebaseAuthConfig? value)
         {
             authClient = new(value);
         }
 
         [ObservableProperty]
-        UserCredential? currentUser;
+        public partial UserCredential? CurrentUser { get; set; }
+
         partial void OnCurrentUserChanged(UserCredential? value)
         {
             OnCurrentUserChangedEvent(new()
@@ -45,7 +47,8 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
 
         [ObservableProperty]
-        string token = string.Empty;
+        public partial string Token { get; set; } = string.Empty;
+
         partial void OnTokenChanged(string value)
         {
             //Unsubscribe<object>();
@@ -54,7 +57,8 @@ namespace PrintCostCalculator3d.Models.Firebase
         }
 
         [ObservableProperty]
-        ConcurrentDictionary<string, Tuple<object, Type>> cloudSettings = new();
+        public partial ConcurrentDictionary<string, Tuple<object, Type>> CloudSettings { get; set; } = new();
+
         partial void OnCloudSettingsChanged(ConcurrentDictionary<string, Tuple<object, Type>> value)
         {
 

@@ -16,7 +16,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool enableLogging = true;
+        public partial bool EnableLogging { get; set; } = true;
+
         partial void OnEnableLoggingChanged(bool value)
         {
             if (!IsLoading)
@@ -26,7 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int storedEvents = 100;
+        public partial int StoredEvents { get; set; } = 100;
+
         partial void OnStoredEventsChanged(int value)
         {
             if (!IsLoading)

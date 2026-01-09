@@ -17,55 +17,55 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         #region Customer
 
         [ObservableProperty]
-        string customerId = string.Empty;
+        public partial string CustomerId { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string salutation = string.Empty;
+        public partial string Salutation { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isCompany = false;
+        public partial bool IsCompany { get; set; } = false;
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string lastName = string.Empty;
+        public partial string LastName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string vAT = string.Empty;
+        public partial string VAT { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ContactPerson? contactPerson;
+        public partial ContactPerson? ContactPerson { get; set; }
 
         [ObservableProperty]
-        List<Address> addresses = [];
+        public partial List<Address> Addresses { get; set; } = [];
 
         [ObservableProperty]
-        List<Email> emailAddresses = [];
+        public partial List<Email> EmailAddresses { get; set; } = [];
 
         [ObservableProperty]
-        List<PhoneNumber> phoneNumbers = [];
+        public partial List<PhoneNumber> PhoneNumbers { get; set; } = [];
 
         #endregion
 
         #region Input
 
         [ObservableProperty]
-        string phoneNumber = string.Empty;
+        public partial string PhoneNumber { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string email = string.Empty;
+        public partial string Email { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Address? address;
+        public partial Address? Address { get; set; }
 
         #endregion
 
@@ -79,8 +79,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Customer3d? customer = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -95,7 +95,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadItem(customer);
                 }
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

@@ -15,7 +15,7 @@ namespace PrintCostCalculator3d.ViewModels.Helix
                     if (node is MeshNode m)
                     {
                         m.PostEffects = value ? $"highlight[color:#FFFF00]" : "";
-                        foreach (var n in node.TraverseUp())
+                        foreach (SceneNode? n in node.TraverseUp())
                         {
                             if (n.Tag is AttachedNodeViewModel vm)
                             {

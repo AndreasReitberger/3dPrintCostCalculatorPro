@@ -15,13 +15,13 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        OctoPrintClient? selectedServer;
+        public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> servers = [];
+        public partial ObservableCollection<OctoPrintClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        string errorMessage = string.Empty;
+        public partial string ErrorMessage { get; set; } = string.Empty;
 
         #endregion
 

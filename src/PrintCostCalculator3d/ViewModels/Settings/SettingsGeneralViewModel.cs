@@ -22,13 +22,14 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        ObservableCollection<ApplicationViewInfo> availableApplications = [];
+        public partial ObservableCollection<ApplicationViewInfo> AvailableApplications { get; set; } = [];
 
         [ObservableProperty]
-        ICollectionView? applications;
+        public partial ICollectionView? Applications { get; set; }
 
         [ObservableProperty]
-        ApplicationName? defaultApplicationSelectedName;
+        public partial ApplicationName? DefaultApplicationSelectedName { get; set; }
+
         partial void OnDefaultApplicationSelectedNameChanged(ApplicationName? value)
         {
             if (!IsLoading)
@@ -38,7 +39,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ApplicationViewInfo? defaultApplicationSelectedItem;
+        public partial ApplicationViewInfo? DefaultApplicationSelectedItem { get; set; }
+
         partial void OnDefaultApplicationSelectedItemChanged(ApplicationViewInfo? value)
         {
             if (value is not null && !IsLoading)
@@ -48,27 +50,30 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ICollectionView? applicationsVisible;
+        public partial ICollectionView? ApplicationsVisible { get; set; }
 
         [ObservableProperty]
-        ApplicationViewInfo? visibleApplicationSelectedItem;
+        public partial ApplicationViewInfo? VisibleApplicationSelectedItem { get; set; }
+
         partial void OnVisibleApplicationSelectedItemChanged(ApplicationViewInfo? value) => ValidateHideVisibleApplications();
 
         [ObservableProperty]
-        bool isVisibleToHideApplicationEnabled;
+        public partial bool IsVisibleToHideApplicationEnabled { get; set; }
 
         [ObservableProperty]
-        ICollectionView? applicationsHidden;
+        public partial ICollectionView? ApplicationsHidden { get; set; }
 
         [ObservableProperty]
-        ApplicationViewInfo? hiddenApplicationSelectedItem;
+        public partial ApplicationViewInfo? HiddenApplicationSelectedItem { get; set; }
+
         partial void OnHiddenApplicationSelectedItemChanged(ApplicationViewInfo? value) => ValidateHideVisibleApplications();
 
         [ObservableProperty]
-        bool isHideToVisibleApplicationEnabled;
+        public partial bool IsHideToVisibleApplicationEnabled { get; set; }
 
         [ObservableProperty]
-        int backgroundJobInterval;
+        public partial int BackgroundJobInterval { get; set; }
+
         partial void OnBackgroundJobIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -78,7 +83,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int historyListEntries;
+        public partial int HistoryListEntries { get; set; }
+
         partial void OnHistoryListEntriesChanged(int value)
         {
             if (!IsLoading)
@@ -88,7 +94,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool overwriteCurrencySymbol;
+        public partial bool OverwriteCurrencySymbol { get; set; }
+
         partial void OnOverwriteCurrencySymbolChanged(bool oldValue, bool newValue)
         {
             if (!IsLoading)
@@ -99,7 +106,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool overwriteNumberFormats;
+        public partial bool OverwriteNumberFormats { get; set; }
+
         partial void OnOverwriteNumberFormatsChanged(bool oldValue, bool newValue)
         {
             if (!IsLoading)
@@ -110,7 +118,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string currencySymbol;
+        public partial string CurrencySymbol { get; set; }
+
         partial void OnCurrencySymbolChanged(string value)
         {
             if (!IsLoading)
@@ -120,7 +129,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string overwriteCultureCode;
+        public partial string OverwriteCultureCode { get; set; }
+
         partial void OnOverwriteCultureCodeChanged(string? oldValue, string newValue)
         {
             if (!IsLoading)
@@ -131,19 +141,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
         [ObservableProperty]
-        double exampleValue = 5;
+        public partial double ExampleValue { get; set; } = 5;
 
         [ObservableProperty]
-        DateTime exampleDateTime = DateTime.Now;
+        public partial DateTime ExampleDateTime { get; set; } = DateTime.Now;
 
         [ObservableProperty]
-        CultureInfo currentCulture = LocalizationManager.GetInstance().Culture;
+        public partial CultureInfo CurrentCulture { get; set; } = LocalizationManager.GetInstance().Culture;
 
         [ObservableProperty]
-        CultureInfo selectedCulture = LocalizationManager.GetInstance().Culture;
+        public partial CultureInfo SelectedCulture { get; set; } = LocalizationManager.GetInstance().Culture;
+
         partial void OnSelectedCultureChanged(CultureInfo value)
         {
             if (value is not null)
@@ -155,14 +166,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Culture
         [ObservableProperty]
-        ObservableCollection<CultureInfo> cultures = [];
+        public partial ObservableCollection<CultureInfo> Cultures { get; set; } = [];
 
         #endregion
 
         #region Thirdparty
 
         [ObservableProperty]
-        PrintServer defaultPrinterServer = PrintServer.RepetierServerPro;
+        public partial PrintServer DefaultPrinterServer { get; set; } = PrintServer.RepetierServerPro;
+
         partial void OnDefaultPrinterServerChanged(PrintServer value)
         {
             if (!IsLoading)

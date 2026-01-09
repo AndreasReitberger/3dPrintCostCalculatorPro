@@ -24,14 +24,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Module
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool syncOnStartup = true;
+        public partial bool SyncOnStartup { get; set; } = true;
+
         partial void OnSyncOnStartupChanged(bool value)
         {
             if (!IsLoading)
@@ -41,7 +42,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool clearPresetsBeforeSyncing = false;
+        public partial bool ClearPresetsBeforeSyncing { get; set; } = false;
+
         partial void OnClearPresetsBeforeSyncingChanged(bool value)
         {
             if (!IsLoading)
@@ -55,53 +57,53 @@ namespace PrintCostCalculator3d.ViewModels
         #region Manufacturer
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        IList selectedManufacturers = new ArrayList();
+        public partial IList SelectedManufacturers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? manufacturerViews;
+        public partial ICollectionView? ManufacturerViews { get; set; }
 
         #endregion
 
         #region MaterialTypes
 
         [ObservableProperty]
-        Material3dType? selectedMaterialType;
+        public partial Material3dType? SelectedMaterialType { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterialTypes = new ArrayList();
+        public partial IList SelectedMaterialTypes { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? materialTypesViews;
+        public partial ICollectionView? MaterialTypesViews { get; set; }
         #endregion
 
         #region Materials
 
         [ObservableProperty]
-        Material3d? selectedMaterial;
+        public partial Material3d? SelectedMaterial { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterials = new ArrayList();
+        public partial IList SelectedMaterials { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
         #endregion
 
         #region Printers
 
         [ObservableProperty]
-        Printer3d? selectedPrinter;
+        public partial Printer3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        IList selectedPrinters = new ArrayList();
+        public partial IList SelectedPrinters { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
         #endregion
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsGlobalConfigurationViewModel(IDialogCoordinator instance)
@@ -317,7 +319,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     if (ClearPresetsBeforeSyncing)
                     {
-                        var mappings = DatabasePresetsHandler.Instance.GetTableMappings();
+                        List<SQLite.TableMapping> mappings = DatabasePresetsHandler.Instance.GetTableMappings();
                         await DatabasePresetsHandler.Instance.TryClearAllTableAsync();
                     }
                     await LoadDatabaseSettingsAction();

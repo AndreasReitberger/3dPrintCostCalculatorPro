@@ -32,19 +32,20 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region WorkstepViews
 
         [ObservableProperty]
-        ICollectionView? workstepViews;
+        public partial ICollectionView? WorkstepViews { get; set; }
 
         [ObservableProperty]
-        WorkstepViewInfo? selectedWorkstepView;
+        public partial WorkstepViewInfo? SelectedWorkstepView { get; set; }
 
         [ObservableProperty]
-        IList selectedWorkstepsView = new ArrayList();
+        public partial IList SelectedWorkstepsView { get; set; } = new ArrayList();
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -59,7 +60,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchWorksteps = string.Empty;
+        public partial string SearchWorksteps { get; set; } = string.Empty;
+
         partial void OnSearchWorkstepsChanged(string value)
         {
             WorkstepViews?.Refresh();
@@ -321,7 +323,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(workstep);
 
                         // Refresh list
-                        await Task.Run(async () => await LoadWorkstepsAction());
+                        await Task.Run(LoadWorkstepsAction);
                     }
                 }
             }
@@ -355,7 +357,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(obj.Workstep);
                     }
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsAction());
+                    await Task.Run(LoadWorkstepsAction);
                 }
             }
             catch (Exception exc)
@@ -458,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
-                    await Task.Run(async () => await LoadWorkstepsAction());
+                    await Task.Run(LoadWorkstepsAction);
                 }
             }
             catch (Exception exc)

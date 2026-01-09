@@ -922,7 +922,7 @@ namespace PrintCostCalculator3d.Models.Database
         #region ModelWeights
         public async Task<List<ModelWeight>> GetModalWeightAsync()
         {
-            var weights = await DatabaseAsync
+            List<ModelWeight> weights = await DatabaseAsync
                 .GetAllWithChildrenAsync<ModelWeight>(recursive: true)
                 ;
             return weights;

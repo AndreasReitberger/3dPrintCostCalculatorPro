@@ -38,13 +38,14 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region ModulState
         [ObservableProperty]
-        bool isDownloading = false;
+        public partial bool IsDownloading { get; set; } = false;
 
         [ObservableProperty]
-        bool enableEnhancedControl = false;
+        public partial bool EnableEnhancedControl { get; set; } = false;
 
         [ObservableProperty]
-        bool isFirstStart = true;
+        public partial bool IsFirstStart { get; set; } = true;
+
         partial void OnIsFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -54,7 +55,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showNote = true;
+        public partial bool ShowNote { get; set; } = true;
+
         partial void OnShowNoteChanged(bool value)
         {
             if (!IsLoading)
@@ -67,7 +69,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Expander
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -82,7 +85,8 @@ namespace PrintCostCalculator3d.ViewModels
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.OctoPrint_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -98,23 +102,24 @@ namespace PrintCostCalculator3d.ViewModels
         #region Printer
 
         [ObservableProperty]
-        OctoPrintPrinter? printerProfile;
+        public partial OctoPrintPrinter? PrinterProfile { get; set; }
 
         [ObservableProperty]
-        string printer = string.Empty;
+        public partial string Printer { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool hasHeatedBed;
+        public partial bool HasHeatedBed { get; set; }
 
         [ObservableProperty]
-        bool hasHeatedChamber;
+        public partial bool HasHeatedChamber { get; set; }
 
         #endregion
 
         #region Ui
 
         [ObservableProperty]
-        bool showCurrentPrintInfos = true;
+        public partial bool ShowCurrentPrintInfos { get; set; } = true;
+
         partial void OnShowCurrentPrintInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -124,7 +129,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showCurrentConnectionInfos = true;
+        public partial bool ShowCurrentConnectionInfos { get; set; } = true;
+
         partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -134,7 +140,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showWebCam = true;
+        public partial bool ShowWebCam { get; set; } = true;
+
         partial void OnShowWebCamChanged(bool value)
         {
             if (!IsLoading)
@@ -144,135 +151,136 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isLoadingFiles = false;
+        public partial bool IsLoadingFiles { get; set; } = false;
 
         #endregion
 
         #region Server
         [ObservableProperty]
-        OctoPrintClient? instance;
+        public partial OctoPrintClient? Instance { get; set; }
 
         [ObservableProperty]
-        bool isOnline = true;
+        public partial bool IsOnline { get; set; } = true;
 
         [ObservableProperty]
-        OctoPrintFileLocation? location;
+        public partial OctoPrintFileLocation? Location { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintFileLocation> locations = [];
+        public partial ObservableCollection<OctoPrintFileLocation> Locations { get; set; } = [];
 
         [ObservableProperty]
-        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
+        public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
 
         #endregion
 
         #region Control
         [ObservableProperty]
-        double distanceMovement = 10;
+        public partial double DistanceMovement { get; set; } = 10;
 
         [ObservableProperty]
-        bool hasDoubleExtruder = false;
+        public partial bool HasDoubleExtruder { get; set; } = false;
 
         [ObservableProperty]
-        int setExtruderTemp = 0;
+        public partial int SetExtruderTemp { get; set; } = 0;
 
         [ObservableProperty]
-        int setExtruderTemp2 = 0;
+        public partial int SetExtruderTemp2 { get; set; } = 0;
 
         [ObservableProperty]
-        OctoPrintPrinterStateTemperatureInfo? extruder1 = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Extruder1 { get; set; } = new() { Actual = 0 };
 
         [ObservableProperty]
-        OctoPrintPrinterStateTemperatureInfo? extruder2 = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Extruder2 { get; set; } = new() { Actual = 0 };
 
         [ObservableProperty]
-        OctoPrintPrinterStateTemperatureInfo? heatbed = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Heatbed { get; set; } = new() { Actual = 0 };
 
         [ObservableProperty]
-        OctoPrintPrinterStateTemperatureInfo? heatedChamber = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? HeatedChamber { get; set; } = new() { Actual = 0 };
 
         [ObservableProperty]
-        int setHeatbedTemp = 0;
+        public partial int SetHeatbedTemp { get; set; } = 0;
 
         [ObservableProperty]
-        int setHeatedChamberTemp = 0;
+        public partial int SetHeatedChamberTemp { get; set; } = 0;
 
         [ObservableProperty]
-        int setFanSpeed = 0;
+        public partial int SetFanSpeed { get; set; } = 0;
 
         [ObservableProperty]
-        long speedMultiplier = 100;
+        public partial long SpeedMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        int setSpeedMultiplier = 0;
+        public partial int SetSpeedMultiplier { get; set; } = 0;
 
         [ObservableProperty]
-        long flowMultiplier = 100;
+        public partial long FlowMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        int setFlowMultiplier = 0;
+        public partial int SetFlowMultiplier { get; set; } = 0;
 
         #endregion
 
         #region PrinterProfile
 
         [ObservableProperty]
-        OctoPrintPrinterProfiles? selectedPrinterProfile;
+        public partial OctoPrintPrinterProfiles? SelectedPrinterProfile { get; set; }
 
         #endregion
 
         #region Folders
         [ObservableProperty]
-        bool currentPathIsEmpty = false;
+        public partial bool CurrentPathIsEmpty { get; set; } = false;
 
         [ObservableProperty]
-        string currentPath = string.Empty;
+        public partial string CurrentPath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Stack<string> subFolders = new();
+        public partial Stack<string> SubFolders { get; set; } = new();
 
         #endregion
 
         #region Models 
         [ObservableProperty]
-        ObservableCollection<OctoPrintModel> models = [];
+        public partial ObservableCollection<OctoPrintModel> Models { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? modelView;
+        public partial OctoPrintModelViewInfo? ModelView { get; set; }
 
         [ObservableProperty]
-        ICollectionView? modelViews;
+        public partial ICollectionView? ModelViews { get; set; }
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? selectedModelView;
+        public partial OctoPrintModelViewInfo? SelectedModelView { get; set; }
 
         [ObservableProperty]
-        IList selectedModelsView = new ArrayList();
+        public partial IList SelectedModelsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region CurrentStateObjects
         [ObservableProperty]
-        bool isPrinting = false;
+        public partial bool IsPrinting { get; set; } = false;
 
         [ObservableProperty]
-        bool isPaused = false;
+        public partial bool IsPaused { get; set; } = false;
 
         [ObservableProperty]
-        OctoPrintJobInfo? currentJobInfo = new() { };
+        public partial OctoPrintJobInfo? CurrentJobInfo { get; set; } = new() { };
 
         [ObservableProperty]
-        OctoPrintPrinterState? currentPrinterState;
+        public partial OctoPrintPrinterState? CurrentPrinterState { get; set; }
 
         [ObservableProperty]
-        OctoPrintToolState? currentToolState;
+        public partial OctoPrintToolState? CurrentToolState { get; set; }
 
         #endregion
 
         #region Search
 
         [ObservableProperty]
-        string searchModel = string.Empty;
+        public partial string SearchModel { get; set; } = string.Empty;
+
         partial void OnSearchModelChanged(string value)
         {
             ModelViews?.Refresh();
@@ -822,7 +830,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     try
                                     {
                                         File.WriteAllBytes(dialog.FileName, fileArray);
-                                        var result = await _dialogCoordinator.ShowMessageAsync(this,
+                                        MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                                            Strings.DialogDownloadSucceededHeadline,
                                            string.Format(Strings.DialogDownloadSucceededFormatContent, targetUri),
                                            MessageDialogStyle.AffirmativeAndNegative,

@@ -3,10 +3,10 @@
     public partial class ApplicationViewInfo : ObservableObject
     {
         [ObservableProperty]
-        ApplicationName? name;
+        public partial ApplicationName? Name { get; set; }
 
         [ObservableProperty]
-        bool isVisible;
+        public partial bool IsVisible { get; set; }
 
         public ApplicationViewInfo() { }
 

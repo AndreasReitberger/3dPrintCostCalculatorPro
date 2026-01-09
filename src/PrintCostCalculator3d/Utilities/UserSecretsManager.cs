@@ -48,7 +48,7 @@ namespace PrintCostCalculator3d.Utilities
             {
                 try
                 {
-                    var path = name.Split(':');
+                    string[] path = name.Split(':');
 
                     JToken? node = _secrets?[path[0]];
                     for (int index = 1; index < path.Length; index++)

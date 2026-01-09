@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Overrides
         public override string ToString()
         {
-            return string.Format("{0}{1}", this.Name, this.IsDefault ? string.Format(" [{0}]", Strings.Default) : string.Empty);
+            return string.Format("{0}{1}", Name, IsDefault ? string.Format(" [{0}]", Strings.Default) : string.Empty);
         }
         #endregion
     }
@@ -73,7 +73,7 @@ namespace PrintCostCalculator3d.Models.Exporter
         #region Overrides
         public override string ToString()
         {
-            return string.Format("{0}:{1}", this.Column, this.Row);
+            return string.Format("{0}:{1}", Column, Row);
         }
         #endregion
     }

@@ -21,7 +21,8 @@ namespace PrintCostCalculator3d.ViewModels
         public ICollectionView Languages { get; private set; }
 
         [ObservableProperty]
-        string cultureCode = string.Empty;
+        public partial string CultureCode { get; set; } = string.Empty;
+
         partial void OnCultureCodeChanged(string value)
         {
             if (!IsLoading)
@@ -31,7 +32,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        LocalizationInfo? selectedLanguage;
+        public partial LocalizationInfo? SelectedLanguage { get; set; }
+
         partial void OnSelectedLanguageChanged(LocalizationInfo? oldValue, LocalizationInfo? newValue)
         {
             if (!IsLoading && newValue is not null) // Don't change if the value is null (can happen when a user searchs for a language....)
@@ -43,14 +45,15 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string search;
+        public partial string Search { get; set; }
+
         partial void OnSearchChanged(string value)
         {
             Languages?.Refresh();
         }
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
         #endregion
 

@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Validators
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            var path = value as string;
+            string? path = value as string;
 
             if (Directory.Exists(path))
                 return ValidationResult.ValidResult;

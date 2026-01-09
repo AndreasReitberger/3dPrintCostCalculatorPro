@@ -8,7 +8,7 @@ namespace PrintCostCalculator3d.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var str = value as string;
+            string? str = value as string;
 
             return string.IsNullOrEmpty(str) ? "-/-" : str;
         }

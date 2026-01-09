@@ -31,13 +31,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region MaterialViews
 
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
 
         [ObservableProperty]
-        MaterialViewInfo? selectedMaterialView;
+        public partial MaterialViewInfo? SelectedMaterialView { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterialsView = new ArrayList();
+        public partial IList SelectedMaterialsView { get; set; } = new ArrayList();
 
         #endregion
 
@@ -46,7 +46,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -59,7 +60,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchMaterial = string.Empty;
+        public partial string SearchMaterial { get; set; } = string.Empty;
+
         partial void OnSearchMaterialChanged(string value)
         {
             MaterialViews?.Refresh();
@@ -89,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -290,7 +292,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
-                        await Task.Run(async () => await LoadMaterialsAction());
+                        await Task.Run(LoadMaterialsAction);
                     }
                 }
             }
@@ -318,7 +320,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(LoadMaterialsAction);
                 }
             }
             catch (Exception exc)
@@ -410,7 +412,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteMaterialAsync(obj.Material);
                     }
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsAction());
+                    await Task.Run(LoadMaterialsAction);
                 }
             }
             catch (Exception exc)

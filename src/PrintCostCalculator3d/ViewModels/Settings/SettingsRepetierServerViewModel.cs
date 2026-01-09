@@ -27,7 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Servers
         [ObservableProperty]
-        ObservableCollection<RepetierClient> servers = [];
+        public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
+
         partial void OnServersChanged(ObservableCollection<RepetierClient> value)
         {
             if (!IsLoading)
@@ -37,19 +38,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        RepetierClient? selectedServer;
+        public partial RepetierClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        IList selectedServersList = new ArrayList();
+        public partial IList SelectedServersList { get; set; } = new ArrayList();
 
         #endregion
 
         #region Instance
         [ObservableProperty]
-        RepetierClient? repetierServerPro;
+        public partial RepetierClient? RepetierServerPro { get; set; }
 
         [ObservableProperty]
-        bool showRepetierServerFunctions = true;
+        public partial bool ShowRepetierServerFunctions { get; set; } = true;
+
         partial void OnShowRepetierServerFunctionsChanged(bool value)
         {
             if (!IsLoading)
@@ -59,10 +61,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string testfile = string.Empty;
+        public partial string Testfile { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string address = string.Empty;
+        public partial string Address { get; set; } = string.Empty;
+
         partial void OnAddressChanged(string value)
         {
             if (!IsLoading)
@@ -72,7 +75,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
+        public partial int Port { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
+
         partial void OnPortChanged(int value)
         {
             if (!IsLoading)
@@ -82,7 +86,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string aPI = string.Empty;
+        public partial string API { get; set; } = string.Empty;
+
         partial void OnAPIChanged(string value)
         {
             if (!IsLoading)
@@ -92,7 +97,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string printerSlug = string.Empty;
+        public partial string PrinterSlug { get; set; } = string.Empty;
+
         partial void OnPrinterSlugChanged(string value)
         {
             if (!IsLoading)
@@ -102,7 +108,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableLogging = true;
+        public partial bool EnableLogging { get; set; } = true;
+
         partial void OnEnableLoggingChanged(bool value)
         {
             if (!IsLoading)
@@ -112,7 +119,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableSecureConnection = false;
+        public partial bool EnableSecureConnection { get; set; } = false;
+
         partial void OnEnableSecureConnectionChanged(bool value)
         {
             if (!IsLoading)
@@ -125,10 +133,10 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Dynamic
         [ObservableProperty]
-        RepetierPrinter? selectedPrinter;
+        public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -223,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels
         public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
         void BrowseFileAction()
         {
-            var openFileDialog = new System.Windows.Forms.OpenFileDialog
+            System.Windows.Forms.OpenFileDialog openFileDialog = new System.Windows.Forms.OpenFileDialog
             {
                 Filter = StaticStrings.FilterGCodeFile
             };

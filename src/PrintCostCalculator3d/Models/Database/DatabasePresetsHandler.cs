@@ -290,7 +290,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public static string GetDatabaseLocationNotPortable()
         {
-            var settingsLocation = GetCustomSettingsLocation();
+            string settingsLocation = GetCustomSettingsLocation();
 
             if (!string.IsNullOrEmpty(settingsLocation) && Directory.Exists(settingsLocation))
                 return settingsLocation;

@@ -29,20 +29,21 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         [ObservableProperty]
-        PrinterViewInfo? selectedPrinterView;
+        public partial PrinterViewInfo? SelectedPrinterView { get; set; }
 
         [ObservableProperty]
-        IList selectedPrintersView = new ArrayList();
+        public partial IList SelectedPrintersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -55,7 +56,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchPrinter = string.Empty;
+        public partial string SearchPrinter { get; set; } = string.Empty;
+
         partial void OnSearchPrinterChanged(string value)
         {
             PrinterViews?.Refresh();
@@ -87,7 +89,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
             DatabaseHandler.Instance.Delegates.Add(async () => await LoadDatabaseSettingsAction());
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -290,7 +292,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         // Refresh
-                        await Task.Run(async () => await LoadPrintersAction());
+                        await Task.Run(LoadPrintersAction);
                     }
                 }
             }
@@ -321,7 +323,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         }
-                        await Task.Run(async () => await LoadPrintersAction());
+                        await Task.Run(LoadPrintersAction);
                     }
                 }
             }
@@ -358,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     }
                     //OnPropertyChanged(nameof(Printers));
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersAction);
                 }
             }
             catch (Exception exc)
@@ -534,7 +536,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersAction);
                 }
             }
             catch (Exception exc)

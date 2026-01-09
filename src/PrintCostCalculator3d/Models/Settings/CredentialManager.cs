@@ -59,7 +59,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 // Decrypt file
                 if (File.Exists(GetCredentialsFilePath()))
                 {
-                    var cipherWithSaltAndIv = File.ReadAllBytes(GetCredentialsFilePath());
+                    byte[] cipherWithSaltAndIv = File.ReadAllBytes(GetCredentialsFilePath());
 
                     xml = Decrypt(cipherWithSaltAndIv, SecureStringHelper.ConvertToString(pasword));
                 }

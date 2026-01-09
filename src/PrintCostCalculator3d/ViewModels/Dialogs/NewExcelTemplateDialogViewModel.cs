@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Syncfusion;
@@ -23,47 +24,47 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string templatePath = string.Empty;
+        public partial string TemplatePath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string row = string.Empty;
+        public partial string Row { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string worksheet = string.Empty;
+        public partial string Worksheet { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ExporterTarget target;
+        public partial ExporterTarget Target { get; set; }
 
         [ObservableProperty]
-        ExporterSettings? selectedSetting;
+        public partial ExporterSettings? SelectedSetting { get; set; }
 
         [ObservableProperty]
-        IList selectedSettings = new ArrayList();
+        public partial IList SelectedSettings { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ObservableCollection<ExporterSettings> settings = [];
+        public partial ObservableCollection<ExporterSettings> Settings { get; set; } = [];
 
         [ObservableProperty]
-        List<string> excelSheets = [];
+        public partial List<string> ExcelSheets { get; set; } = [];
 
         [ObservableProperty]
-        ExporterTemplate? template;
+        public partial ExporterTemplate? Template { get; set; }
 
         #endregion
 
         #region EnumsCollection
 
         [ObservableProperty]
-        ObservableCollection<ExporterTarget> exporterTargets = new(
+        public partial ObservableCollection<ExporterTarget> ExporterTargets { get; set; } = new(
             Enum.GetValues(typeof(ExporterTarget)).Cast<ExporterTarget>().ToList()
             );
         #endregion
@@ -76,13 +77,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsEdit = template is not null;
             try
             {
-                var temp = template ?? new ExporterTemplate();
+                ExporterTemplate? temp = template ?? new ExporterTemplate();
                 if (temp is not null & IsEdit)
                     Id = temp.Id; //materialInfo.Id;
                 Name = temp.Name;
@@ -90,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -100,10 +101,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler,
-            IDialogCoordinator dialogCoordinator, ExporterTemplate template = null)
+            IDialogCoordinator dialogCoordinator, ExporterTemplate? template = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -112,7 +113,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsEdit = template is not null;
             try
             {
-                var temp = template ?? new ExporterTemplate();
+                ExporterTemplate? temp = template ?? new ExporterTemplate();
                 if (temp is not null && IsEdit)
                     Id = temp.Id; //materialInfo.Id;
                 Name = temp.Name;
@@ -120,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Settings = temp.Settings;
                 Target = temp.ExporterTarget;
 
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -139,8 +140,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand NewExporterSettingCommand => new RelayCommand(async (p) => await NewExporterSettingAction());
-        async Task NewExporterSettingAction()
+        //public ICommand NewExporterSettingCommand => new RelayCommand(async (p) => await NewExporterSetting());
+        [RelayCommand]
+        async Task NewExporterSetting()
         {
             try
             {
@@ -181,8 +183,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand EditExporterSettingCommand => new RelayCommand(async (p) => await EditExporterSettingAction());
-        async Task EditExporterSettingAction()
+        //public ICommand EditExporterSettingCommand => new RelayCommand(async (p) => await EditExporterSetting());
+        [RelayCommand]
+        async Task EditExporterSetting()
         {
             try
             {
@@ -228,8 +231,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand DeleteExporterSettingsCommand => new RelayCommand(async (p) => await DeleteExporterSettingsAction());
-        async Task DeleteExporterSettingsAction()
+        //public ICommand DeleteExporterSettingsCommand => new RelayCommand(async (p) => await DeleteExporterSettings());
+        [RelayCommand]
+        async Task DeleteExporterSettings()
         {
             try
             {
@@ -271,8 +275,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
-        void BrowseFolderAction()
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolder());
+        [RelayCommand]
+        void BrowseFolder()
         {
             TemplatePath = FileManager.BrowseFolder(TemplatePath);
             if (!string.IsNullOrEmpty(TemplatePath))
@@ -289,8 +294,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
-        void BrowseFileAction()
+        //public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFile());
+        [RelayCommand]
+        void BrowseFile()
         {
             FileInfo? info = !string.IsNullOrEmpty(TemplatePath) ? new(TemplatePath) : null;
             string templatePath = FileManager.BrowseFile(StaticStrings.FilterExcelFile, info?.DirectoryName, info?.Name);

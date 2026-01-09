@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
+﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.SharpDX.Core;
 using HelixToolkit.SharpDX.Core.Animations;
 using HelixToolkit.SharpDX.Core.Assimp;
@@ -19,7 +20,6 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
@@ -38,13 +38,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region ModulState
 
         [ObservableProperty]
-        DashboardTabContentType tabContentType;
+        public partial DashboardTabContentType TabContentType { get; set; }
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -59,7 +59,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -82,13 +82,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public TextureModel EnvironmentMap { get; }
 
         [ObservableProperty]
-        bool renderEnvironmentMap = false;
+        public partial bool RenderEnvironmentMap { get; set; } = false;
 
         [ObservableProperty]
-        EffectsManager effectManager = GlobalStaticConfiguration.DefaulftEffectManager;
+        public partial EffectsManager EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
 
         [ObservableProperty]
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera stl3dCamera = new()
+        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera Stl3dCamera { get; set; } = new()
         {
             LookDirection = new Vector3D(0, -10, -10),
             Position = new Point3D(0, 125, 125),
@@ -103,10 +103,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Stl
 
         [ObservableProperty]
-        bool isLoadingStl = false;
+        public partial bool IsLoadingStl { get; set; } = false;
 
         [ObservableProperty]
-        Stl? stlFile;
+        public partial Stl? StlFile { get; set; }
         partial void OnStlFileChanged(Stl? value)
         {
             if (value != SharedCalculatorInstance.StlFile)
@@ -125,14 +125,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        ObservableCollection<Stl> stlFiles = [];
+        public partial ObservableCollection<Stl> StlFiles { get; set; } = [];
         partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
             SharedCalculatorInstance.StlFiles = value;
         }
 
         [ObservableProperty]
-        IList selectedStlFiles = new ArrayList();
+        public partial IList SelectedStlFiles { get; set; } = new ArrayList();
 
         #endregion
 
@@ -141,7 +141,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Settings 
 
         [ObservableProperty]
-        bool showCameraInfo = false;
+        public partial bool ShowCameraInfo { get; set; } = false;
+
         partial void OnShowCameraInfoChanged(bool value)
         {
             if (!IsLoading)
@@ -151,7 +152,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool viewerRotateAroundMouseDownPoint = true;
+        public partial bool ViewerRotateAroundMouseDownPoint { get; set; } = true;
+
         partial void OnViewerRotateAroundMouseDownPointChanged(bool value)
         {
             if (!IsLoading)
@@ -161,7 +163,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeInfos = false;
+        public partial bool ShowGcodeInfos { get; set; } = false;
+
         partial void OnShowGcodeInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -171,7 +174,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeGrid = false;
+        public partial bool ShowGcodeGrid { get; set; } = false;
+
         partial void OnShowGcodeGridChanged(bool value)
         {
             if (!IsLoading)
@@ -321,7 +325,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             foreach (Stl file in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = StlFiles.FirstOrDefault(c => c.Id == file.Id);
+                                Stl? item = StlFiles.FirstOrDefault(c => c.Id == file.Id);
                                 if (item is not null) continue;
                                 StlFiles.Add(file);
                             }
@@ -332,7 +336,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             foreach (Stl file in e.OldItems)
                             {
-                                var item = StlFiles.FirstOrDefault(f => f.Id == file.Id);
+                                Stl? item = StlFiles.FirstOrDefault(f => f.Id == file.Id);
                                 if (item == null) continue;
                                 StlFiles.Remove(item);
                             }
@@ -358,8 +362,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -416,8 +421,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Helix3dView
-        public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
-        void ZoomToFitAction(object p)
+        //public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
+        [RelayCommand]
+        void ZoomToFit(object p)
         {
             try
             {
@@ -601,7 +607,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -9,14 +9,14 @@ namespace PrintCostCalculator3d.Controls
     {
         public INewTabHost<UIElement> GetNewHost(object partition, TabablzControl source)
         {
-            var tabablzControl = new TabablzControl { DataContext = source.DataContext };
+            TabablzControl tabablzControl = new TabablzControl { DataContext = source.DataContext };
 
             Clone(source, tabablzControl);
 
             if (source.InterTabController == null)
                 throw new InvalidOperationException("Source tab does not have an InterTabCOntroller set.  Ensure this is set on initial, and subsequently generated tab controls.");
 
-            var newInterTabController = new InterTabController
+            InterTabController newInterTabController = new InterTabController
             {
                 Partition = source.InterTabController.Partition
             };
@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d.Controls
 
         static void Clone(DependencyObject from, DependencyObject to)
         {
-            var localValueEnumerator = from.GetLocalValueEnumerator();
+            LocalValueEnumerator localValueEnumerator = from.GetLocalValueEnumerator();
             while (localValueEnumerator.MoveNext())
             {
                 if (localValueEnumerator.Current.Property.ReadOnly ||

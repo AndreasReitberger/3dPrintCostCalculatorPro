@@ -428,7 +428,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabaseHandler.Instance.DeleteHourlyMachineRateAsync(obj.MachineHourRate);
                     }
                     // Refresh list
-                    await Task.Run(async () => await LoadHourlyMachineRates());
+                    await Task.Run(LoadHourlyMachineRates);
                 }
             }
             catch (Exception exc)
@@ -567,7 +567,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newHourlyMachineRate.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadHourlyMachineRates());
+                    await Task.Run(LoadHourlyMachineRates);
                 }
             }
             catch (Exception exc)

@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections.Generic;
@@ -17,33 +18,33 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        CalculationType calculationType = CalculationType.PerPiece;
+        public partial CalculationType CalculationType { get; set; } = CalculationType.PerPiece;
 
         [ObservableProperty]
-        WorkstepType type = WorkstepType.Post;
+        public partial WorkstepType Type { get; set; } = WorkstepType.Post;
 
         [ObservableProperty]
-        WorkstepCategory? category;
+        public partial WorkstepCategory? Category { get; set; }
 
         [ObservableProperty]
-        double amount = 0;
+        public partial double Amount { get; set; } = 0;
 
         [ObservableProperty]
-        TimeSpan duration = TimeSpan.Zero;
+        public partial TimeSpan Duration { get; set; } = TimeSpan.Zero;
         #endregion
 
         #region Settings
         [ObservableProperty]
-        ObservableCollection<WorkstepCategory> categories = [];
+        public partial ObservableCollection<WorkstepCategory> Categories { get; set; } = [];
         #endregion
 
         #region Constructor, LoadSettings
@@ -54,8 +55,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Workstep? workstep = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -65,8 +66,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 LoadItem(workstep ?? new Workstep());
-                Task.Run(async () => await OnDialogVisibleAsync());
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                Task.Run(OnDialogVisibleAsync);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -87,15 +88,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadWorkstepCategoriesAction(),
+                    LoadWorkstepCategories(),
                 ];
                 await Task.WhenAll(tasks);
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(NewWorkstepDialogViewModel));
@@ -112,8 +114,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadWorkstepCategoriessCommand => new RelayCommand(async (p) => await LoadWorkstepCategoriesAction());
-        async Task LoadWorkstepCategoriesAction()
+        //public ICommand LoadWorkstepCategoriessCommand => new RelayCommand(async (p) => await LoadWorkstepCategories());
+        [RelayCommand]
+        async Task LoadWorkstepCategories()
         {
             try
             {
@@ -141,8 +144,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand NewCategoryCommand => new RelayCommand(async (p) => await NewCategoryAction());
-        async Task NewCategoryAction()
+        //public ICommand NewCategoryCommand => new RelayCommand(async (p) => await NewCategory());
+        [RelayCommand]
+        async Task NewCategory()
         {
             try
             {
@@ -156,7 +160,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, category?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepCategoriesAction());
+                    await Task.Run(async () => await LoadWorkstepCategories());
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -200,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

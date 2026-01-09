@@ -228,7 +228,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     .DeserializeObject<List<LicenseInfoSerializable>>(jsonLicense ?? string.Empty)));
 #endif
 
-                foreach (var license in licenses)
+                foreach (LicenseInfo license in licenses)
                 {
                     AddLicense(license);
                 }
@@ -432,7 +432,7 @@ namespace PrintCostCalculator3d.Models.Settings
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
 
-            using var aes = Aes.Create();
+            using Aes aes = Aes.Create();
             aes.BlockSize = keySize128;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
@@ -463,7 +463,7 @@ namespace PrintCostCalculator3d.Models.Settings
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize128 / 8); // 128 Bits / 8 Bits = 16 Bytes
 
-            using var aes = Aes.Create();
+            using Aes aes = Aes.Create();
             aes.BlockSize = keySize128;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
@@ -546,7 +546,7 @@ namespace PrintCostCalculator3d.Models.Settings
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
             //using RijndaelManaged aes = new();
-            using var aes = Aes.Create();
+            using Aes aes = Aes.Create();
             aes.BlockSize = 256;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
@@ -577,7 +577,7 @@ namespace PrintCostCalculator3d.Models.Settings
             byte[] key = rfc2898DeriveBytes.GetBytes(keySize / 8); // 256 Bits / 8 Bits = 32 Bytes
 
             //using RijndaelManaged aes = new();
-            using var aes = Aes.Create();
+            using Aes aes = Aes.Create();
             aes.BlockSize = 256;
             aes.Mode = CipherMode.CBC;
             aes.Padding = PaddingMode.PKCS7;
@@ -996,7 +996,7 @@ namespace PrintCostCalculator3d.Models.Settings
             };
             if (parameters?.Count > 0)
             {
-                foreach (var pair in parameters)
+                foreach (KeyValuePair<string, string> pair in parameters)
                 {
                     request.AddQueryParameter(pair.Key, pair.Value);
                 }
@@ -1033,7 +1033,7 @@ namespace PrintCostCalculator3d.Models.Settings
             request.AddHeader("Authorization", $"Bearer {GlobalStaticConfiguration.AccessToken}");
             if (parameters?.Count > 0)
             {
-                foreach (var pair in parameters)
+                foreach (KeyValuePair<string, string> pair in parameters)
                 {
                     request.AddQueryParameter(pair.Key, pair.Value);
                 }

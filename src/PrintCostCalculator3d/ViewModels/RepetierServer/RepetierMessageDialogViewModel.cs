@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        RepetierMessage? message;
+        public partial RepetierMessage? Message { get; set; }
 
         #endregion
 
@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Message = message;
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

@@ -18,13 +18,14 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Module
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         #endregion
 
         #region CompanyInfos
         [ObservableProperty]
-        bool addCompanyInfoToExport = true;
+        public partial bool AddCompanyInfoToExport { get; set; } = true;
+
         partial void OnAddCompanyInfoToExportChanged(bool value)
         {
             if (!IsLoading)
@@ -34,7 +35,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableLexOfficeSync = false;
+        public partial bool EnableLexOfficeSync { get; set; } = false;
+
         partial void OnEnableLexOfficeSyncChanged(bool value)
         {
             if (!IsLoading)
@@ -44,10 +46,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool darkBackground = false;
+        public partial bool DarkBackground { get; set; } = false;
 
         [ObservableProperty]
-        string companyName = string.Empty;
+        public partial string CompanyName { get; set; } = string.Empty;
+
         partial void OnCompanyNameChanged(string value)
         {
             if (!IsLoading)
@@ -57,7 +60,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyAddress = string.Empty;
+        public partial string CompanyAddress { get; set; } = string.Empty;
+
         partial void OnCompanyAddressChanged(string value)
         {
             if (!IsLoading)
@@ -67,7 +71,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyCity = string.Empty;
+        public partial string CompanyCity { get; set; } = string.Empty;
+
         partial void OnCompanyCityChanged(string value)
         {
             if (!IsLoading)
@@ -77,7 +82,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyZipCode = string.Empty;
+        public partial string CompanyZipCode { get; set; } = string.Empty;
+
         partial void OnCompanyZipCodeChanged(string value)
         {
             if (!IsLoading)
@@ -87,7 +93,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyCountry = string.Empty;
+        public partial string CompanyCountry { get; set; } = string.Empty;
+
         partial void OnCompanyCountryChanged(string value)
         {
             if (!IsLoading)
@@ -97,7 +104,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyVatId = string.Empty;
+        public partial string CompanyVatId { get; set; } = string.Empty;
+
         partial void OnCompanyVatIdChanged(string value)
         {
             if (!IsLoading)
@@ -107,7 +115,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyPhoneNumber = string.Empty;
+        public partial string CompanyPhoneNumber { get; set; } = string.Empty;
+
         partial void OnCompanyPhoneNumberChanged(string value)
         {
             if (!IsLoading)
@@ -117,7 +126,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyFaxNumber = string.Empty;
+        public partial string CompanyFaxNumber { get; set; } = string.Empty;
+
         partial void OnCompanyFaxNumberChanged(string value)
         {
             if (!IsLoading)
@@ -127,7 +137,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyWebsite = string.Empty;
+        public partial string CompanyWebsite { get; set; } = string.Empty;
+
         partial void OnCompanyWebsiteChanged(string value)
         {
             if (!IsLoading)
@@ -137,7 +148,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyEmail = string.Empty;
+        public partial string CompanyEmail { get; set; } = string.Empty;
+
         partial void OnCompanyEmailChanged(string value)
         {
             if (!IsLoading)
@@ -147,7 +159,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string companyLogoPath = string.Empty;
+        public partial string CompanyLogoPath { get; set; } = string.Empty;
+
         partial void OnCompanyLogoPathChanged(string value)
         {
             if (!IsLoading)
@@ -157,7 +170,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        byte[] companyLogo = [];
+        public partial byte[] CompanyLogo { get; set; } = [];
+
         partial void OnCompanyLogoChanged(byte[] value)
         {
             if (!IsLoading)
@@ -167,7 +181,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int maxLogoWidth = 250;
+        public partial int MaxLogoWidth { get; set; } = 250;
+
         partial void OnMaxLogoWidthChanged(int value)
         {
             if (!IsLoading)

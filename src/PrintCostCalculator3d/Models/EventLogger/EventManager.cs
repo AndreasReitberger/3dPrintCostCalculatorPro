@@ -42,16 +42,17 @@ namespace PrintCostCalculator3d.Models.EventLogger
         #region Properties
 
         [ObservableProperty]
-        bool allowCrashAnalyticsData = true;
+        public partial bool AllowCrashAnalyticsData { get; set; } = true;
 
         [ObservableProperty]
-        bool allowAnalyticsData = true;
+        public partial bool AllowAnalyticsData { get; set; } = true;
 
         [ObservableProperty]
-        bool hasCriticalError = false;
+        public partial bool HasCriticalError { get; set; } = false;
 
         [ObservableProperty]
-        ObservableCollection<AppEvent> events = [];
+        public partial ObservableCollection<AppEvent> Events { get; set; } = [];
+
         partial void OnEventsChanged(ObservableCollection<AppEvent> value)
         {
             if (value?.Count > 0)

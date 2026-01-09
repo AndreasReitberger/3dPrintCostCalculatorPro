@@ -1,9 +1,11 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
 using System.Collections.Generic;
 using System.Windows.Input;
+//using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -18,10 +20,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Files
 
         [ObservableProperty]
-        File3d? file;
+        public partial File3d? File { get; set; }
 
         [ObservableProperty]
-        IList selectedFiles = new ArrayList();
+        public partial IList SelectedFiles { get; set; } = new ArrayList();
 
         #endregion
 
@@ -33,8 +35,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<BulkFileInfoInputDialogViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -47,8 +49,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _ = dialogCoordinator;
 
@@ -72,9 +74,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public ICommand CancelCommand { get; }
 
-        public ICommand OpenCsvFileCommand => new RelayCommand(p => OpenCsvFileAction());
-
-        void OpenCsvFileAction()
+        //public ICommand OpenCsvFileCommand => new RelayCommand(p => OpenCsvFile());
+        [RelayCommand]
+        void OpenCsvFile()
         {
             try
             {

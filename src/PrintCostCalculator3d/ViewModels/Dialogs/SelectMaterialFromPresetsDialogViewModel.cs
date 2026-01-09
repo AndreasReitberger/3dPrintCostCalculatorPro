@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
@@ -22,20 +23,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        Material3d? selectedMaterial;
+        public partial Material3d? SelectedMaterial { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterials = new ArrayList();
+        public partial IList SelectedMaterials { get; set; } = new ArrayList();
 
         #endregion
 
         #region Collections
 
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
 
         #endregion
 
@@ -46,8 +47,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -71,16 +72,17 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                 // Keep this order!
-                await LoadMaterialsAction();
-                await LoadManufacturersAction();
+                await LoadMaterialsView();
+                await LoadManufacturers();
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectMaterialFromPresetsDialogViewModel));
             }
             catch (Exception exc)
@@ -95,8 +97,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
-        async Task LoadManufacturersAction()
+        //public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturers());
+        [RelayCommand]
+        async Task LoadManufacturers()
         {
             try
             {
@@ -131,8 +134,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
-        async Task LoadMaterialsAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadMaterials());
+        [RelayCommand]
+        async Task LoadMaterialsView()
         {
             try
             {
@@ -165,8 +169,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Selection
-        public ICommand OnSelectedManufacturerChangedCommand => new RelayCommand((p) => OnSelectedManufacturerChangedAction(p));
-        void OnSelectedManufacturerChangedAction(object parameter)
+        //public ICommand OnSelectedManufacturerChangedCommand => new RelayCommand((p) => OnSelectedManufacturerChangedAction(p));
+        [RelayCommand]
+        void OnSelectedManufacturerChanged(object parameter)
         {
             try
             {
@@ -226,7 +231,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region LifeCycle
         async Task OnDialogVisibleAsync()
         {
-            await LoadDatabaseSettingsAction();
+            await LoadDatabaseSettings();
         }
         #endregion
     }

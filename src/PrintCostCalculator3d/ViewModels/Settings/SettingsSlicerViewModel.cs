@@ -35,7 +35,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Slicers
 
         [ObservableProperty]
-        ObservableCollection<Slicer3d> slicers = [];
+        public partial ObservableCollection<Slicer3d> Slicers { get; set; } = [];
+
         partial void OnSlicersChanged(ObservableCollection<Slicer3d> value)
         {
             if (!IsLoading)
@@ -45,19 +46,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ICollectionView? slicerViews;
+        public partial ICollectionView? SlicerViews { get; set; }
 
         [ObservableProperty]
-        SlicerViewInfo? selectedSlicerView;
+        public partial SlicerViewInfo? SelectedSlicerView { get; set; }
 
         [ObservableProperty]
-        IList selectedSlicersView = new ArrayList();
+        public partial IList SelectedSlicersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Commands
         [ObservableProperty]
-        ObservableCollection<Slicer3dCommand> slicerCommands = [];
+        public partial ObservableCollection<Slicer3dCommand> SlicerCommands { get; set; } = [];
+
         partial void OnSlicerCommandsChanged(ObservableCollection<Slicer3dCommand> value)
         {
             if (!IsLoading)
@@ -67,13 +69,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ICollectionView? slicerCommandViews;
+        public partial ICollectionView? SlicerCommandViews { get; set; }
 
         [ObservableProperty]
-        Slicer3dCommand? selectedSlicerCommandView;
+        public partial Slicer3dCommand? SelectedSlicerCommandView { get; set; }
 
         [ObservableProperty]
-        IList selectedSlicerCommandsView = new ArrayList();
+        public partial IList SelectedSlicerCommandsView { get; set; } = new ArrayList();
 
         #endregion
 
@@ -82,7 +84,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Search
 
         [ObservableProperty]
-        string searchSlicer = string.Empty;
+        public partial string SearchSlicer { get; set; } = string.Empty;
+
         partial void OnSearchSlicerChanged(string value)
         {
             SlicerViews?.Refresh();
@@ -97,7 +100,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string searchSlicerCommand = string.Empty;
+        public partial string SearchSlicerCommand { get; set; } = string.Empty;
+
         partial void OnSearchSlicerCommandChanged(string value)
         {
             SlicerCommandViews?.Refresh();

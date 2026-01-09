@@ -30,40 +30,41 @@ namespace PrintCostCalculator3d.ViewModels
         #region Manufacturer
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        IList selectedManufacturers = new ArrayList();
+        public partial IList SelectedManufacturers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? manufacturerViews;
+        public partial ICollectionView? ManufacturerViews { get; set; }
 
         #endregion
 
         #region Suppliers
 
         [ObservableProperty]
-        ObservableCollection<Supplier> suppliers = [];
+        public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
 
         [ObservableProperty]
-        Supplier? selectedSupplier;
+        public partial Supplier? SelectedSupplier { get; set; }
 
         [ObservableProperty]
-        IList selectedSuppliers = new ArrayList();
+        public partial IList SelectedSuppliers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? supplierViews;
+        public partial ICollectionView? SupplierViews { get; set; }
         #endregion
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
         #endregion
 
         #region Search
 
         [ObservableProperty]
-        string searchManufacturer = string.Empty;
+        public partial string SearchManufacturer { get; set; } = string.Empty;
+
         partial void OnSearchManufacturerChanged(string value)
         {
             ManufacturerViews?.Refresh();
@@ -84,7 +85,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string searchSupplier = string.Empty;
+        public partial string SearchSupplier { get; set; } = string.Empty;
+
         partial void OnSearchSupplierChanged(string value)
         {
             SupplierViews?.Refresh();
@@ -347,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels
                         //_ = Manufacturers.Remove(obj);
                     }
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(LoadManufacturersAction);
                     //OnPropertyChanged(nameof(Manufacturers));
                 }
             }
@@ -423,7 +425,7 @@ namespace PrintCostCalculator3d.ViewModels
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, manufacturer.Name));
 
                         // Refresh
-                        await Task.Run(async () => await LoadManufacturersAction());
+                        await Task.Run(LoadManufacturersAction);
                     }
                 }
             }
@@ -451,7 +453,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newManufacturer.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(LoadManufacturersAction);
                 }
             }
             catch (Exception exc)
@@ -611,7 +613,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabaseHandler.Instance.DeleteSupplierAsync(obj);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(LoadSuppliersAction);
                 }
             }
             catch (Exception exc)
@@ -676,7 +678,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await DatabaseHandler.Instance.DeleteSupplierAsync(supplier);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, supplier.Name));
-                        await Task.Run(async () => await LoadSuppliersAction());
+                        await Task.Run(LoadSuppliersAction);
                     }
                 }
             }
@@ -702,7 +704,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(newSupplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newSupplier.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(LoadSuppliersAction);
                 }
             }
             catch (Exception exc)

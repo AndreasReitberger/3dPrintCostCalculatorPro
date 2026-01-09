@@ -53,19 +53,20 @@ namespace PrintCostCalculator3d.Utilities
         public SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 
         [ObservableProperty]
-        bool isLicenseValid = false;
+        public partial bool IsLicenseValid { get; set; } = false;
 
         [ObservableProperty]
-        bool isBeta = true;
+        public partial bool IsBeta { get; set; } = true;
 
         [ObservableProperty]
-        bool isInitialVisit = true;
+        public partial bool IsInitialVisit { get; set; } = true;
 
         [ObservableProperty]
-        bool isBusy = false;
+        public partial bool IsBusy { get; set; } = false;
 
         [ObservableProperty]
-        int isBusyCounter = 0;
+        public partial int IsBusyCounter { get; set; } = 0;
+
         partial void OnIsBusyCounterChanged(int value)
         {
             // Avoid negative values
@@ -74,46 +75,47 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        bool isLoading = false;
+        public partial bool IsLoading { get; set; } = false;
 
         [ObservableProperty]
-        bool isSyncing = false;
+        public partial bool IsSyncing { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingCalculations = false;
+        public partial bool IsLoadingCalculations { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingPrinters = false;
+        public partial bool IsLoadingPrinters { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingMaterials = false;
+        public partial bool IsLoadingMaterials { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingMaterialTypes = false;
+        public partial bool IsLoadingMaterialTypes { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingManufacturers = false;
+        public partial bool IsLoadingManufacturers { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingWorksteps = false;
+        public partial bool IsLoadingWorksteps { get; set; } = false;
 
         [ObservableProperty]
-        bool isRefreshing = false;
+        public partial bool IsRefreshing { get; set; } = false;
 
         [ObservableProperty]
-        bool isLocked = false;
+        public partial bool IsLocked { get; set; } = false;
 
         #endregion
 
         #region Accounts
 
         [ObservableProperty]
-        bool isLoggedIn = false;
+        public partial bool IsLoggedIn { get; set; } = false;
         #endregion
 
         #region Firebase
         [ObservableProperty]
-        FirebaseRemoteConfig? remoteConfig;
+        public partial FirebaseRemoteConfig? RemoteConfig { get; set; }
+
         partial void OnRemoteConfigChanged(FirebaseRemoteConfig? value)
         {
             if (value is not null && !string.IsNullOrEmpty(value.LicenseServerUri))
@@ -123,13 +125,14 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        bool isLoadingFirebase = false;
+        public partial bool IsLoadingFirebase { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingData = false;
+        public partial bool IsLoadingData { get; set; } = false;
 
         [ObservableProperty]
-        UserCredential? currentUser;
+        public partial UserCredential? CurrentUser { get; set; }
+
         partial void OnCurrentUserChanged(UserCredential? value)
         {
             IsLoggedIn = value?.OperationType == OperationType.SignIn && value?.User is not null;
@@ -139,7 +142,8 @@ namespace PrintCostCalculator3d.Utilities
         #region Collections
 
         [ObservableProperty]
-        protected ObservableCollection<Calculation3d> calculations = [];
+        public partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
+
         partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
         {
 #if FirebaseAuth
@@ -150,7 +154,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Customer3d> customers = [];
+        public partial ObservableCollection<Customer3d> Customers { get; set; } = [];
+
         partial void OnCustomersChanged(ObservableCollection<Customer3d> value)
         {
 #if FirebaseAuth
@@ -160,7 +165,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Manufacturer> manufacturers = [];
+        public partial ObservableCollection<Manufacturer> Manufacturers { get; set; } = [];
+
         partial void OnManufacturersChanged(ObservableCollection<Manufacturer> value)
         {
 #if FirebaseAuth
@@ -170,7 +176,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Printer3d> printers = [];
+        public partial ObservableCollection<Printer3d> Printers { get; set; } = [];
+
         partial void OnPrintersChanged(ObservableCollection<Printer3d> value)
         {
 #if FirebaseAuth
@@ -180,7 +187,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Material3d> materials = [];
+        public partial ObservableCollection<Material3d> Materials { get; set; } = [];
+
         partial void OnMaterialsChanged(ObservableCollection<Material3d> value)
         {
 #if FirebaseAuth
@@ -190,7 +198,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Material3dType> materialTypes = [];
+        public partial ObservableCollection<Material3dType> MaterialTypes { get; set; } = [];
+
         partial void OnMaterialTypesChanged(ObservableCollection<Material3dType> value)
         {
 #if FirebaseAuth
@@ -200,7 +209,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Workstep> worksteps = [];
+        public partial ObservableCollection<Workstep> Worksteps { get; set; } = [];
+
         partial void OnWorkstepsChanged(ObservableCollection<Workstep> value)
         {
 #if FirebaseAuth
@@ -210,7 +220,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<WorkstepCategory> workstepCategories = [];
+        public partial ObservableCollection<WorkstepCategory> WorkstepCategories { get; set; } = [];
+
         partial void OnWorkstepCategoriesChanged(ObservableCollection<WorkstepCategory> value)
         {
 #if FirebaseAuth
@@ -220,7 +231,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<HourlyMachineRate> hourlyMachineRates = [];
+        public partial ObservableCollection<HourlyMachineRate> HourlyMachineRates { get; set; } = [];
+
         partial void OnHourlyMachineRatesChanged(ObservableCollection<HourlyMachineRate> value)
         {
 #if FirebaseAuth
@@ -230,7 +242,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<File3d> files = [];
+        public partial ObservableCollection<File3d> Files { get; set; } = [];
+
         partial void OnFilesChanged(ObservableCollection<File3d> value)
         {
 #if FirebaseAuth
@@ -240,7 +253,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Calculation3dProfile> calculationProfiles = [];
+        public partial ObservableCollection<Calculation3dProfile> CalculationProfiles { get; set; } = [];
+
         partial void OnCalculationProfilesChanged(ObservableCollection<Calculation3dProfile> value)
         {
 #if FirebaseAuth
@@ -250,7 +264,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<Item3d> items = [];
+        public partial ObservableCollection<Item3d> Items { get; set; } = [];
+
         partial void OnItemsChanged(ObservableCollection<Item3d> value)
         {
 #if FirebaseAuth
@@ -260,13 +275,13 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        protected ObservableCollection<File3d> calculationFiles = [];
+        public partial ObservableCollection<File3d> CalculationFiles { get; set; } = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Maintenance3d> maintenances = [];
+        public partial ObservableCollection<Maintenance3d> Maintenances { get; set; } = [];
 
         [ObservableProperty]
-        protected ObservableCollection<CustomAddition> customAdditions = [];
+        public partial ObservableCollection<CustomAddition> CustomAdditions { get; set; } = [];
         #endregion
 
         #region EnumCollections
@@ -274,7 +289,7 @@ namespace PrintCostCalculator3d.Utilities
         #region CalculationTypes
 
         [ObservableProperty]
-        protected ObservableCollection<CustomAdditionCalculationType> customAdditionCalculationTypes = new(
+        public partial ObservableCollection<CustomAdditionCalculationType> CustomAdditionCalculationTypes { get; set; } = new(
             Enum.GetValues(typeof(CustomAdditionCalculationType)).Cast<CustomAdditionCalculationType>().ToList()
             );
 
@@ -283,7 +298,7 @@ namespace PrintCostCalculator3d.Utilities
         #region PrinterTypes
 
         [ObservableProperty]
-        protected ObservableCollection<Printer3dType> printerTypes = new(
+        public partial ObservableCollection<Printer3dType> PrinterTypes { get; set; } = new(
             Enum.GetValues(typeof(Printer3dType)).Cast<Printer3dType>().ToList()
             );
 
@@ -291,19 +306,19 @@ namespace PrintCostCalculator3d.Utilities
 
         #region MaterialFamilies
         [ObservableProperty]
-        ObservableCollection<Material3dFamily> materialFamilies = new(
+        public partial ObservableCollection<Material3dFamily> MaterialFamilies { get; set; } = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
         #endregion
 
         #region WorkstepTypes
         [ObservableProperty]
-        ObservableCollection<WorkstepType> workstepTypes = new(
+        public partial ObservableCollection<WorkstepType> WorkstepTypes { get; set; } = new(
             Enum.GetValues(typeof(WorkstepType)).Cast<WorkstepType>().ToList()
             );
 
         [ObservableProperty]
-        protected ObservableCollection<CalculationType> calculationTypes = new(
+        public partial ObservableCollection<CalculationType> CalculationTypes { get; set; } = new(
             Enum.GetValues(typeof(CalculationType)).Cast<CalculationType>().ToList()
             );
         #endregion
@@ -311,7 +326,7 @@ namespace PrintCostCalculator3d.Utilities
         #region Procedures
 
         [ObservableProperty]
-        protected ObservableCollection<Material3dFamily> procedures = new(
+        public partial ObservableCollection<Material3dFamily> Procedures { get; set; } = new(
             Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
             );
 
@@ -320,7 +335,7 @@ namespace PrintCostCalculator3d.Utilities
         #region Units
 
         [ObservableProperty]
-        protected ObservableCollection<Unit> units = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
+        public partial ObservableCollection<Unit> Units { get; set; } = new(Enum.GetValues(typeof(Unit)).Cast<Unit>().ToList());
 
         #endregion
 
@@ -329,16 +344,16 @@ namespace PrintCostCalculator3d.Utilities
         #region Defaults
 
         [ObservableProperty]
-        protected ObservableCollection<Material3d> defaultMaterials = [];
+        public partial ObservableCollection<Material3d> DefaultMaterials { get; set; } = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Material3dType> defaultMaterialTypes = [];
+        public partial ObservableCollection<Material3dType> DefaultMaterialTypes { get; set; } = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Printer3d> defaultPrinters = [];
+        public partial ObservableCollection<Printer3d> DefaultPrinters { get; set; } = [];
 
         [ObservableProperty]
-        protected ObservableCollection<Manufacturer> defaultManufacturers = [];
+        public partial ObservableCollection<Manufacturer> DefaultManufacturers { get; set; } = [];
         #endregion
 
         #region Ctor

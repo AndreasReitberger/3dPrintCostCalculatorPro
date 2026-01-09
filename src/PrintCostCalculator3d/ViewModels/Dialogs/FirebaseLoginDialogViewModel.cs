@@ -39,7 +39,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Slicer_ActiveSlicer, value);
                 }
                 _slicerName = value;
-
                 CreateSlicerCommandViewInfos();
                 OnPropertyChanged();
                 UpdateExecutionString();
@@ -283,11 +282,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 StlFiles = stlFiles ?? [];
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
                 FilesForImport.CollectionChanged += FilesForImport_CollectionChanged;
-                Task.Run(async () =>
-                {
-                    await OnDialogVisibleAsync();
-                });
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                Task.Run(OnDialogVisibleAsync);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

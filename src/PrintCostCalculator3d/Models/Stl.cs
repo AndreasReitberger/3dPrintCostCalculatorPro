@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Models
         {
             get
             {
-                return (string.IsNullOrEmpty(this.StlFilePath) ? string.Empty : Path.GetFileName(StlFilePath));
+                return (string.IsNullOrEmpty(StlFilePath) ? string.Empty : Path.GetFileName(StlFilePath));
             }
         }
 
@@ -149,14 +149,14 @@ namespace PrintCostCalculator3d.Models
             {
                 case ".3ds":
                     {
-                        var r = new StudioReader();
+                        StudioReader r = new StudioReader();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".lwo":
                     {
-                        var r = new LwoReader();
+                        LwoReader r = new LwoReader();
                         model = r.Read(path);
 
                         break;
@@ -164,28 +164,28 @@ namespace PrintCostCalculator3d.Models
 
                 case ".obj":
                     {
-                        var r = new ObjReader();
+                        ObjReader r = new ObjReader();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".objz":
                     {
-                        var r = new ObjReader();
+                        ObjReader r = new ObjReader();
                         model = r.ReadZ(path);
                         break;
                     }
 
                 case ".stl":
                     {
-                        var r = new StLReader();
+                        StLReader r = new StLReader();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".off":
                     {
-                        var r = new OffReader();
+                        OffReader r = new OffReader();
                         model = r.Read(path);
                         break;
                     }

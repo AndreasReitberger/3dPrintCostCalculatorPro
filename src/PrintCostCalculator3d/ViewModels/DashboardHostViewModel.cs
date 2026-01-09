@@ -947,7 +947,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                         break;
                     case MessagingAction.Remove:
-                        var gcode = Gcodes.FirstOrDefault(gc => gc.Id == msg.Gcode.Id);
+                        Gcode? gcode = Gcodes.FirstOrDefault(gc => gc.Id == msg.Gcode.Id);
                         if (gcode is not null)
                         {
                             Gcodes.Remove(gcode);
@@ -1059,7 +1059,7 @@ namespace PrintCostCalculator3d.ViewModels
                     switch (e.Action)
                     {
                         case NotifyCollectionChangedAction.Add:
-                            foreach (var item in e?.NewItems)
+                            foreach (object? item in e?.NewItems)
                             {
                                 Stl newItem = (Stl)item;
                                 if (newItem == null)
@@ -1069,7 +1069,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                             break;
                         case NotifyCollectionChangedAction.Remove:
-                            foreach (var item in e?.OldItems)
+                            foreach (object? item in e?.OldItems)
                             {
                                 Stl newItem = (Stl)item;
                                 if (newItem == null)
@@ -1117,7 +1117,7 @@ namespace PrintCostCalculator3d.ViewModels
                             foreach (Calculation3d calc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item is not null) continue;
                                 Calculations.Add(calc);
                             }
@@ -1128,7 +1128,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             foreach (Calculation3d calc in e.OldItems)
                             {
-                                var item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item == null) continue;
                                 Calculations.Remove(item);
                             }
@@ -1170,7 +1170,7 @@ namespace PrintCostCalculator3d.ViewModels
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item is not null) continue;
                                 Gcodes.Add(gc);
                             }
@@ -1181,7 +1181,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
                                 Gcodes.Remove(item);
                             }
@@ -1219,7 +1219,7 @@ namespace PrintCostCalculator3d.ViewModels
                             foreach (Stl file in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = StlFiles.FirstOrDefault(c => c.Id == file.Id);
+                                Stl? item = StlFiles.FirstOrDefault(c => c.Id == file.Id);
                                 if (item is not null) continue;
                                 StlFiles.Add(file);
                             }
@@ -1230,7 +1230,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             foreach (Stl file in e.OldItems)
                             {
-                                var item = StlFiles.FirstOrDefault(f => f.Id == file.Id);
+                                Stl? item = StlFiles.FirstOrDefault(f => f.Id == file.Id);
                                 if (item == null) continue;
                                 StlFiles.Remove(item);
                             }
@@ -1669,7 +1669,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                     {
                         // Split lists in small sizes
-                        Progress<int> overallProg = new(percent => OnProgressUpdateAction(percent));
+                        Progress<int> overallProg = new(OnProgressUpdateAction);
                         List<List<string>> filesList = CollectionHelper.Split(openFileDialog.FileNames.ToList(), 4).ToList();
                         await ParseGcodeFiles(filesList, overallProg);
                     }
@@ -3305,7 +3305,7 @@ namespace PrintCostCalculator3d.ViewModels
                         }));
                     }
                     await Task.WhenAll(tasks);
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => GcodesQueue.Clear());
+                    await DispatchManager.UpdateUIThreadSaveAsync(GcodesQueue.Clear);
                 }
             }
             catch (Exception exc)
@@ -3490,17 +3490,17 @@ namespace PrintCostCalculator3d.ViewModels
                 switch (tab.View)
                 {
                     case DashboardCalculatorView c1:
-                        Task.Run(async () => await c1.OnViewVisibleAsync());
+                        Task.Run(c1.OnViewVisibleAsync);
                         break;
                     case DashboardGcodeEditorView c2:
-                        Task.Run(async () => await c2.OnViewVisibleAsync());
+                        Task.Run(c2.OnViewVisibleAsync);
                         break;
                     case DashboardGcodeViewerView c3:
                         c3.OnViewVisible();
                         break;
                     case DashboardStlViewerView c4:
                         //c4.OnViewVisibleAsync();
-                        Task.Run(async () => await c4.OnViewVisibleAsync());
+                        Task.Run(c4.OnViewVisibleAsync);
                         break;
                     default:
                         break;

@@ -8,7 +8,7 @@ namespace PrintCostCalculator3d.Validators
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
-            if (!int.TryParse(value as string, out var result))
+            if (!int.TryParse(value as string, out int result))
                 return new ValidationResult(false, Strings.OnlyNumbersAreAllowed);
 
             if (result < 10 || result > 100)

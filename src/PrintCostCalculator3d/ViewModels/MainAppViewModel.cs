@@ -678,7 +678,7 @@ namespace PrintCostCalculator3d.ViewModels
                                     {
                                         license.IsLicenseActive = true;
                                         license.LastLicenseCheck = DateTime.Now;
-                                        await DispatchManager.UpdateUIThreadSaveAsync(() => LicenseManager.SaveToDatabase());
+                                        await DispatchManager.UpdateUIThreadSaveAsync(LicenseManager.SaveToDatabase);
                                     }
                                     else if (license.LastLicenseCheck < DateTime.Now.AddDays(-2))
                                     {

@@ -24,40 +24,40 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isUploading = false;
+        public partial bool IsUploading { get; set; } = false;
 
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         [ObservableProperty]
-        string uploadMessage = string.Empty;
+        public partial string UploadMessage { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string printerName = string.Empty;
+        public partial string PrinterName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        _File? gcode;
+        public partial _File? Gcode { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<_File> gcodes = [];
+        public partial ObservableCollection<_File> Gcodes { get; set; } = [];
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        string modelGroup = "#";
+        public partial string ModelGroup { get; set; } = "#";
 
         [ObservableProperty]
-        ObservableCollection<string> modelGroups = [];
+        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
 
         [ObservableProperty]
-        string selectedPrinterProfile = string.Empty;
+        public partial string SelectedPrinterProfile { get; set; } = string.Empty;
 
         [ObservableProperty]
-        RepetierPrinter? selectedPrinter;
+        public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -293,7 +293,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true);
-                IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
+                IProgress<int> prog = new Progress<int>(OnProgressUpdateAction);
                 int i = 0;
 
                 foreach (_File f in Gcodes)
@@ -341,7 +341,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                var printers = await Server.GetPrintersAsync();
+                ObservableCollection<RepetierPrinter> printers = await Server.GetPrintersAsync();
                 await DispatchManager.UpdateUIThreadSaveAsync(() => Printers = printers);
                 if (Printers?.Count > 0)
                 {

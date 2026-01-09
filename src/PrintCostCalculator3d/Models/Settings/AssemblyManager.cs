@@ -9,10 +9,10 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public static void Load()
         {
-            var assembly = Assembly.GetExecutingAssembly();
+            Assembly assembly = Assembly.GetExecutingAssembly();
 
-            var title = assembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false)[0] as AssemblyTitleAttribute;
-            var name = assembly.GetName();
+            AssemblyTitleAttribute? title = assembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false)[0] as AssemblyTitleAttribute;
+            AssemblyName name = assembly.GetName();
 
             Current = new AssemblyInfo
             {

@@ -6,28 +6,28 @@ namespace PrintCostCalculator3d
     public partial class MachineHourRateViewInfo : ObservableObject
     {
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
 
         [ObservableProperty]
-        MachineHourRateViewManager.Group group;
+        public partial MachineHourRateViewManager.Group Group { get; set; }
 
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isVisible;
+        public partial bool IsVisible { get; set; }
 
         [ObservableProperty]
-        bool selected;
+        public partial bool Selected { get; set; }
 
         [ObservableProperty]
-        HourlyMachineRate? machineHourRate;
+        public partial HourlyMachineRate? MachineHourRate { get; set; }
 
         public MachineHourRateViewInfo()
         {
@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d
         public MachineHourRateViewInfo(string name, UIElement uiElement, MachineHourRateViewManager.Group group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new Canvas();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

@@ -19,10 +19,11 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        Printer3d? selectedPrinter;
+        public partial Printer3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        IList selectedPrinters = new ArrayList();
+        public partial IList SelectedPrinters { get; set; } = new ArrayList();
+
         partial void OnSelectedPrintersChanged(IList value)
         {
             if (!IsLoading)
@@ -34,10 +35,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Material3d? selectedMaterial;
+        public partial Material3d? SelectedMaterial { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterials = new ArrayList();
+        public partial IList SelectedMaterials { get; set; } = new ArrayList();
+
         partial void OnSelectedMaterialsChanged(IList value)
         {
             if (!IsLoading)
@@ -49,10 +51,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Workstep? selectedWorkstep;
+        public partial Workstep? SelectedWorkstep { get; set; }
 
         [ObservableProperty]
-        IList selectedWorksteps = new ArrayList();
+        public partial IList SelectedWorksteps { get; set; } = new ArrayList();
+
         partial void OnSelectedWorkstepsChanged(IList value)
         {
             if (!IsLoading)
@@ -64,7 +67,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool openCalculationResultView;
+        public partial bool OpenCalculationResultView { get; set; }
+
         partial void OnOpenCalculationResultViewChanged(bool value)
         {
             if (!IsLoading)
@@ -74,7 +78,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool useVolumeForCalculation = true;
+        public partial bool UseVolumeForCalculation { get; set; } = true;
+
         partial void OnUseVolumeForCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -84,9 +89,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsCalculationsViewModel(IDialogCoordinator instance)

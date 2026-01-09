@@ -21,7 +21,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool licenseFirstStart = true;
+        public partial bool LicenseFirstStart { get; set; } = true;
+
         partial void OnLicenseFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -31,28 +32,29 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool licensesFileExists;
+        public partial bool LicensesFileExists { get; set; }
 
         [ObservableProperty]
-        bool licensesLoaded;
+        public partial bool LicensesLoaded { get; set; }
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasNoLicense))]
-        LicenseInfo? license;
+        public partial LicenseInfo? License { get; set; }
 
         public bool HasNoLicense => License is null ? true : !License.IsLicenseActive;
 
         [ObservableProperty]
-        SecureString? licenseKey;// = new();
+        public partial SecureString? LicenseKey { get; set; }
+
         partial void OnLicenseKeyChanged(SecureString? value) => ValidateLicenseKey();
 
         [ObservableProperty]
-        bool isLicenseKeyEmpty;
+        public partial bool IsLicenseKeyEmpty { get; set; }
 
         [ObservableProperty]
-        TimeSpan timeRemaining;
+        public partial TimeSpan TimeRemaining { get; set; }
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsLicenseViewModel(IDialogCoordinator instance)

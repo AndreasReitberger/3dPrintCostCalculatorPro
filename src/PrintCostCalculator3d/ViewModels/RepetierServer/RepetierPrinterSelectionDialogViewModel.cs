@@ -20,34 +20,34 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        RepetierClient? repetierServerPro;
+        public partial RepetierClient? RepetierServerPro { get; set; }
 
         [ObservableProperty]
-        bool isReady = false;
+        public partial bool IsReady { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         [ObservableProperty]
-        string ip = string.Empty;
+        public partial string Ip { get; set; } = string.Empty;
 
         [ObservableProperty]
-        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
+        public partial int Port { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
 
         [ObservableProperty]
-        string api = string.Empty;
+        public partial string Api { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool secureConnection = false;
+        public partial bool SecureConnection { get; set; } = false;
 
         [ObservableProperty]
-        RepetierPrinter? selectedPrinter;
+        public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
-        string printer = string.Empty;
+        public partial string Printer { get; set; } = string.Empty;
 
         #endregion
 
@@ -179,7 +179,7 @@ namespace PrintCostCalculator3d.ViewModels
                 await RepetierServerPro.CheckOnlineAsync();
                 if (RepetierServerPro.IsOnline)
                 {
-                    var printers = await RepetierServerPro.GetPrintersAsync();
+                    ObservableCollection<RepetierPrinter> printers = await RepetierServerPro.GetPrintersAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Printers = printers;

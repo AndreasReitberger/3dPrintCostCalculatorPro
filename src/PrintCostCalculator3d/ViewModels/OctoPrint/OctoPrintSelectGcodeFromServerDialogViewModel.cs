@@ -29,65 +29,65 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Severs
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> servers = [];
+        public partial ObservableCollection<OctoPrintClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintClient? selectedServer;
+        public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<OctoPrintPrinter> printers = [];
+        public partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintPrinter? selectedPrinter;
+        public partial OctoPrintPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        bool isConnecting = false;
+        public partial bool IsConnecting { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingFiles = false;
+        public partial bool IsLoadingFiles { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         #endregion
 
         #region Models 
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintModel> models = [];
+        public partial ObservableCollection<OctoPrintModel> Models { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? modelView;
+        public partial OctoPrintModelViewInfo? ModelView { get; set; }
 
         [ObservableProperty]
-        ICollectionView? modelViews;
+        public partial ICollectionView? ModelViews { get; set; }
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? selectedModelView;
+        public partial OctoPrintModelViewInfo? SelectedModelView { get; set; }
 
         [ObservableProperty]
-        IList selectedModelsView = new ArrayList();
+        public partial IList SelectedModelsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Path
         [ObservableProperty]
-        OctoPrintFileLocation? location;
+        public partial OctoPrintFileLocation? Location { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintFileLocation> locations = [];
+        public partial ObservableCollection<OctoPrintFileLocation> Locations { get; set; } = [];
 
         [ObservableProperty]
-        string target = string.Empty;
+        public partial string Target { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool currentPathIsEmpty = false;
+        public partial bool CurrentPathIsEmpty { get; set; } = false;
 
         [ObservableProperty]
-        string currentPath = string.Empty;
+        public partial string CurrentPath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Stack<string> _subFolders = new();
+        public partial Stack<string> SubFolders { get; set; } = new();
 
         #endregion
 
@@ -327,7 +327,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
-                        var models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        ObservableCollection<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             Models = models;

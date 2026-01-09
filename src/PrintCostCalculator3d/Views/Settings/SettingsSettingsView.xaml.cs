@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.Views
             if (_viewModel.CloseAction is not null)
                 return;
 
-            var window = Window.GetWindow(this);
+            Window? window = Window.GetWindow(this);
 
             if (window is not null)
                 _viewModel.CloseAction = window.Close;
@@ -38,7 +38,7 @@ namespace PrintCostCalculator3d.Views
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            var files = (string[])e.Data.GetData(DataFormats.FileDrop);
+            string[]? files = (string[])e.Data.GetData(DataFormats.FileDrop);
 
             if (files is not null)
                 _viewModel.SetLocationPathFromDragDrop(files[0]);

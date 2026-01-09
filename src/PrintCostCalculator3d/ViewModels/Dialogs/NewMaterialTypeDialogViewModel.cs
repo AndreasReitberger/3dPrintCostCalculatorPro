@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.ObjectModel;
@@ -16,31 +17,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string material = string.Empty;
+        public partial string Material { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string polymer = string.Empty;
+        public partial string Polymer { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Material3dFamily materialFamily = Material3dFamily.Filament;
-        #endregion
-
-        #region EnumCollections
-
-        #region MaterialFamilies
-        [ObservableProperty]
-        ObservableCollection<Material3dFamily> materialFamilies = new(
-            Enum.GetValues(typeof(Material3dFamily)).Cast<Material3dFamily>().ToList()
-            );
-
-        #endregion
-
+        public partial Material3dFamily MaterialFamily { get; set; } = Material3dFamily.Filament;
         #endregion
 
         #region Constructor, LoadSettings
@@ -52,8 +41,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Material3dType? materialType = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), () => SaveCommand_CanExecute());
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsEdit = materialType is not null;
@@ -61,7 +50,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LoadItem(materialType ?? new Material3dType());
                 Task.Run(OnDialogVisibleAsync);
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -97,8 +86,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -132,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

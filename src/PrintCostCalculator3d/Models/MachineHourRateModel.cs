@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Models
         #region Events
         public object Clone()
         {
-            return this.MemberwiseClone();
+            return MemberwiseClone();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

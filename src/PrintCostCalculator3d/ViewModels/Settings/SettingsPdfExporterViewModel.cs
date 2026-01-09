@@ -17,7 +17,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool addCompanyInfo = false;
+        public partial bool AddCompanyInfo { get; set; } = false;
+
         partial void OnAddCompanyInfoChanged(bool value)
         {
             if (!IsLoading)
@@ -27,7 +28,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addLogo = false;
+        public partial bool AddLogo { get; set; } = false;
+
         partial void OnAddLogoChanged(bool value)
         {
             if (!IsLoading)
@@ -37,7 +39,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addVatId = false;
+        public partial bool AddVatId { get; set; } = false;
+
         partial void OnAddVatIdChanged(bool value)
         {
             if (!IsLoading)
@@ -47,7 +50,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addPhoneNumber = false;
+        public partial bool AddPhoneNumber { get; set; } = false;
+
         partial void OnAddPhoneNumberChanged(bool value)
         {
             if (!IsLoading)
@@ -57,7 +61,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addFaxNumber = false;
+        public partial bool AddFaxNumber { get; set; } = false;
+
         partial void OnAddFaxNumberChanged(bool value)
         {
             if (!IsLoading)
@@ -67,7 +72,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addEmail = false;
+        public partial bool AddEmail { get; set; } = false;
+
         partial void OnAddEmailChanged(bool value)
         {
             if (!IsLoading)
@@ -77,7 +83,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addWebsite = false;
+        public partial bool AddWebsite { get; set; } = false;
+
         partial void OnAddWebsiteChanged(bool value)
         {
             if (!IsLoading)
@@ -87,7 +94,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addCustomer = false;
+        public partial bool AddCustomer { get; set; } = false;
+
         partial void OnAddCustomerChanged(bool value)
         {
             if (!IsLoading)
@@ -97,7 +105,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addDate = false;
+        public partial bool AddDate { get; set; } = false;
+
         partial void OnAddDateChanged(bool value)
         {
             if (!IsLoading)
@@ -107,7 +116,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addDetailedCostBreakdown = false;
+        public partial bool AddDetailedCostBreakdown { get; set; } = false;
+
         partial void OnAddDetailedCostBreakdownChanged(bool value)
         {
             if (!IsLoading)
@@ -117,7 +127,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addFileList = false;
+        public partial bool AddFileList { get; set; } = false;
+
         partial void OnAddFileListChanged(bool value)
         {
             if (!IsLoading)
@@ -127,7 +138,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addAttributionLineToExportedFile = true;
+        public partial bool AddAttributionLineToExportedFile { get; set; } = true;
+
         partial void OnAddAttributionLineToExportedFileChanged(bool value)
         {
             if (!IsLoading)
@@ -137,7 +149,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool addChart = false;
+        public partial bool AddChart { get; set; } = false;
+
         partial void OnAddChartChanged(bool value)
         {
             if (!IsLoading)

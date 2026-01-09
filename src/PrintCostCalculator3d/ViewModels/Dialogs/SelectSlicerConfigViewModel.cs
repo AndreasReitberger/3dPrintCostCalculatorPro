@@ -16,13 +16,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        ObservableCollection<Printer3dSlicerConfig> configs = [];
+        public partial ObservableCollection<Printer3dSlicerConfig> Configs { get; set; } = [];
 
         [ObservableProperty]
-        Printer3dSlicerConfig? selectedConfig;
+        public partial Printer3dSlicerConfig? SelectedConfig { get; set; }
 
         [ObservableProperty]
-        IList selectedConfigs = new ArrayList();
+        public partial IList SelectedConfigs { get; set; } = new ArrayList();
 
         #endregion
 
@@ -32,8 +32,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectSlicerConfigViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -46,8 +46,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 

@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
     {
         public MyCompletionData(string text)
         {
-            this.Text = text;
+            Text = text;
         }
 
         public System.Windows.Media.ImageSource Image
@@ -43,19 +43,19 @@ namespace PrintCostCalculator3d.Models.SyntaxHighlighting
         // Use this property if you want to show a fancy UIElement in the drop down list.
         public object Content
         {
-            get { return this.Text; }
+            get { return Text; }
         }
 
         public object Description
         {
-            get { return "Description for " + this.Text; }
+            get { return "Description for " + Text; }
         }
 
         public double Priority { get { return 0; } }
 
         public void Complete(TextArea textArea, ISegment completionSegment, EventArgs insertionRequestEventArgs)
         {
-            textArea.Document.Replace(completionSegment, this.Text);
+            textArea.Document.Replace(completionSegment, Text);
         }
     }
 }

@@ -25,7 +25,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        string locationExcelTemplatedPath = string.Empty;
+        public partial string LocationExcelTemplatedPath { get; set; } = string.Empty;
+
         partial void OnLocationExcelTemplatedPathChanged(string value)
         {
             if (!IsLoading)
@@ -35,7 +36,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<ExporterTemplate> templates = [];
+        public partial ObservableCollection<ExporterTemplate> Templates { get; set; } = [];
+
         partial void OnTemplatesChanged(ObservableCollection<ExporterTemplate> value)
         {
             if (!IsLoading)
@@ -45,13 +47,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        List<string> excelSheets = [];
+        public partial List<string> ExcelSheets { get; set; } = [];
 
         [ObservableProperty]
-        bool writeToTemplate = true;
+        public partial bool WriteToTemplate { get; set; } = true;
+
         partial void OnWriteToTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -61,18 +64,18 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showTemplateParameters = true;
+        public partial bool ShowTemplateParameters { get; set; } = true;
 
         [ObservableProperty]
-        ICollectionView? templateViews;
+        public partial ICollectionView? TemplateViews { get; set; }
 
         [ObservableProperty]
-        ExporterSettings? selectedSetting;
+        public partial ExporterSettings? SelectedSetting { get; set; }
 
         [ObservableProperty]
-        ExporterTemplate? selectedTemplateView;
+        public partial ExporterTemplate? SelectedTemplateView { get; set; }
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsExcelExporterViewModel(IDialogCoordinator instance)

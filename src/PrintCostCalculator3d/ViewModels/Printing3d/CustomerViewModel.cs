@@ -30,20 +30,21 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         [ObservableProperty]
-        ICollectionView? customerViews;
+        public partial ICollectionView? CustomerViews { get; set; }
 
         [ObservableProperty]
-        Customer3d? selectedCustomer;
+        public partial Customer3d? SelectedCustomer { get; set; }
 
         [ObservableProperty]
-        IList selectedCustomers = new ArrayList();
+        public partial IList SelectedCustomers { get; set; } = new ArrayList();
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -56,7 +57,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchText = string.Empty;
+        public partial string SearchText { get; set; } = string.Empty;
+
         partial void OnSearchTextChanged(string value) => UpdateSearchFilter();
 
         #endregion
@@ -245,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         bool completed = ExcelHandler.ExportCustomers(Customers, path, CultureInfo.CurrentCulture, asPdf);
                         if (completed)
                         {
-                            var res = await _dialogCoordinator.ShowMessageAsync(this,
+                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogExportToFileSucceededHeadline,
                                 string.Format(Strings.DialogExportToFileSucceededForamtedContent, path),
                                 MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary,
@@ -339,7 +341,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteCustomerAsync(customer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, customer.Name));
                         // Refresh customers
-                        await Task.Run(async () => await LoadCustomersAction());
+                        await Task.Run(LoadCustomersAction);
                     }
                 }
             }
@@ -372,7 +374,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
                         }
                         // Refresh customers
-                        await Task.Run(async () => await LoadCustomersAction());
+                        await Task.Run(LoadCustomersAction);
                     }
                 }
             }
@@ -406,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
                     // Refresh customers
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(LoadCustomersAction);
                     OnPropertyChanged(nameof(Customers));
                 }
             }

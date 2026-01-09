@@ -16,13 +16,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        ObservableCollection<Supplier> suppliers = [];
+        public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
 
         [ObservableProperty]
-        Supplier? selectedSupplier;
+        public partial Supplier? SelectedSupplier { get; set; }
 
         [ObservableProperty]
-        IList selectedSuppliers = new ArrayList();
+        public partial IList SelectedSuppliers { get; set; } = new ArrayList();
 
         #endregion
 
@@ -32,8 +32,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectSupplierViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -46,8 +46,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 

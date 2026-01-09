@@ -128,7 +128,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyFax = settings.CompanyFax;
                     if (!string.IsNullOrEmpty(companyFax))
                     {
-                        var companyFaxSize = fontBody.MeasureString(companyFax);
+                        SizeF companyFaxSize = fontBody.MeasureString(companyFax);
 
                         graphics.DrawString(companyFax, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyFaxSize.Width - leftMargin, currentY));
                         currentY += companyFaxSize.Height;
@@ -140,7 +140,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyMail = settings.CompanyMail;
                     if (!string.IsNullOrEmpty(companyMail))
                     {
-                        var companyMailSize = fontBody.MeasureString(companyMail);
+                        SizeF companyMailSize = fontBody.MeasureString(companyMail);
 
                         graphics.DrawString(companyMail, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyMailSize.Width - leftMargin, currentY));
                         currentY += companyMailSize.Height;
@@ -152,7 +152,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyWebsite = settings.CompanyWebsite;
                     if (!string.IsNullOrEmpty(companyWebsite))
                     {
-                        var companyWebsiteSize = fontBody.MeasureString(companyWebsite);
+                        SizeF companyWebsiteSize = fontBody.MeasureString(companyWebsite);
 
                         graphics.DrawString(companyWebsite, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyWebsiteSize.Width - leftMargin, currentY));
                         currentY += companyWebsiteSize.Height;
@@ -171,7 +171,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     {
 
                         string companyInfoString = string.Format("{0}, {1}, {2} {3}", settings.CompanyName, settings.CompanyAddress, settings.CompanyZip, settings.CompanyCity);
-                        var companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
+                        SizeF companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
 
                         graphics.DrawString(companyInfoString, fontBodyUnderlined, PdfBrushes.Black, 0, currentY += offsetY);
                         currentY += companyInfoStringSize.Height;
@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     if (calculation.Customer.Addresses.Count > 0)
                     {
                         customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                        var address = calculation.Customer.Addresses[0];
+                        AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
                         graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                         currentY += customerNameSize.Height;
 
@@ -386,7 +386,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     int i = 0;
                     foreach (IGrouping<CalculationAttributeType, Calculation3dChartItem> item in additionalCosts)
                     {
-                        var curItem = item.FirstOrDefault();
+                        Calculation3dChartItem? curItem = item.FirstOrDefault();
                         string name = curItem?.Name;//?.Replace($"({file.Name})", string.Empty);
                         double value = item.Sum(item => item.Value);
                         File3d file = calculation.Files?.FirstOrDefault(f => f?.Id == curItem?.FileId);
@@ -1127,7 +1127,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyFax = settings.CompanyFax;
                     if (!string.IsNullOrEmpty(companyFax))
                     {
-                        var companyFaxSize = fontBody.MeasureString(companyFax);
+                        SizeF companyFaxSize = fontBody.MeasureString(companyFax);
 
                         graphics.DrawString(companyFax, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyFaxSize.Width - leftMargin, currentY));
                         currentY += companyFaxSize.Height;
@@ -1139,7 +1139,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyMail = settings.CompanyMail;
                     if (!string.IsNullOrEmpty(companyMail))
                     {
-                        var companyMailSize = fontBody.MeasureString(companyMail);
+                        SizeF companyMailSize = fontBody.MeasureString(companyMail);
 
                         graphics.DrawString(companyMail, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyMailSize.Width - leftMargin, currentY));
                         currentY += companyMailSize.Height;
@@ -1151,7 +1151,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     string companyWebsite = settings.CompanyWebsite;
                     if (!string.IsNullOrEmpty(companyWebsite))
                     {
-                        var companyWebsiteSize = fontBody.MeasureString(companyWebsite);
+                        SizeF companyWebsiteSize = fontBody.MeasureString(companyWebsite);
 
                         graphics.DrawString(companyWebsite, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyWebsiteSize.Width - leftMargin, currentY));
                         currentY += companyWebsiteSize.Height;
@@ -1161,14 +1161,14 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Customer
-            var calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
+            Calculation3d? calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
             if (settings.AddCustomer && calculation is not null)
             {
                 if (settings.AddCompanyInfo)
                 {
 
                     string companyInfoString = string.Format("{0}, {1}, {2} {3}", settings.CompanyName, settings.CompanyAddress, settings.CompanyZip, settings.CompanyCity);
-                    var companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
+                    SizeF companyInfoStringSize = fontBodyUnderlined.MeasureString(companyInfoString);
 
                     graphics.DrawString(companyInfoString, fontBodyUnderlined, PdfBrushes.Black, 0, currentY += offsetY);
                     currentY += companyInfoStringSize.Height;
@@ -1179,7 +1179,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 if (calculation.Customer.Addresses.Count > 0)
                 {
                     customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                    var address = calculation.Customer.Addresses[0];
+                    AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
                     graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                     currentY += customerNameSize.Height;
 
@@ -1427,7 +1427,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             string companyFax = settings.CompanyFax;
                             if (!string.IsNullOrEmpty(companyFax))
                             {
-                                var companyFaxSize = fontBody.MeasureString(companyFax);
+                                SizeF companyFaxSize = fontBody.MeasureString(companyFax);
 
                                 graphics.DrawString(companyFax, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyFaxSize.Width - leftMargin, currentY));
                                 currentY += companyFaxSize.Height;
@@ -1439,7 +1439,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             string companyMail = settings.CompanyMail;
                             if (!string.IsNullOrEmpty(companyMail))
                             {
-                                var companyMailSize = fontBody.MeasureString(companyMail);
+                                SizeF companyMailSize = fontBody.MeasureString(companyMail);
 
                                 graphics.DrawString(companyMail, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyMailSize.Width - leftMargin, currentY));
                                 currentY += companyMailSize.Height;
@@ -1451,7 +1451,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             string companyWebsite = settings.CompanyWebsite;
                             if (!string.IsNullOrEmpty(companyWebsite))
                             {
-                                var companyWebsiteSize = fontBody.MeasureString(companyWebsite);
+                                SizeF companyWebsiteSize = fontBody.MeasureString(companyWebsite);
 
                                 graphics.DrawString(companyWebsite, fontBody, PdfBrushes.Black, new PointF(totalWidth - companyWebsiteSize.Width - leftMargin, currentY));
                                 currentY += companyWebsiteSize.Height;

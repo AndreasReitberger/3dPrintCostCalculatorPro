@@ -16,7 +16,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool checkForUpdatesAtStartup;
+        public partial bool CheckForUpdatesAtStartup { get; set; }
+
         partial void OnCheckForUpdatesAtStartupChanged(bool value)
         {
             if (!IsLoading)
@@ -26,7 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool useNewUpdater = true;
+        public partial bool UseNewUpdater { get; set; } = true;
+
         partial void OnUseNewUpdaterChanged(bool value)
         {
             if (!IsLoading)
@@ -36,7 +38,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool includeAlphaVersions = false;
+        public partial bool IncludeAlphaVersions { get; set; } = false;
+
         partial void OnIncludeAlphaVersionsChanged(bool value)
         {
             if (!IsLoading)
@@ -46,7 +49,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool includeBetaVersions = true;
+        public partial bool IncludeBetaVersions { get; set; } = true;
+
         partial void OnIncludeBetaVersionsChanged(bool value)
         {
             if (!IsLoading)

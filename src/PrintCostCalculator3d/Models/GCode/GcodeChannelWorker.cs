@@ -24,14 +24,14 @@ namespace PrintCostCalculator3d.Models.GCode
             List<Gcode> gcodes = [];
 
             int bufferSize = 100;
-            var channel = Channel.CreateBounded<Gcode>(bufferSize);
+            Channel<Gcode> channel = Channel.CreateBounded<Gcode>(bufferSize);
 
-            var reader = channel.Reader;
-            var writer = channel.Writer;
+            ChannelReader<Gcode> reader = channel.Reader;
+            ChannelWriter<Gcode> writer = channel.Writer;
 
-            var listener = Task.Run(() => ListenToGcodeChannel(channel.Reader));
+            Task listener = Task.Run(() => ListenToGcodeChannel(channel.Reader));
 
-            var cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new CancellationTokenSource();
             try
             {
                 int filecCount = filesList.SelectMany(list => list).Distinct().Count();
@@ -48,7 +48,7 @@ namespace PrintCostCalculator3d.Models.GCode
                         {
                             try
                             {
-                                var prog = new Progress<int>(percent =>
+                                Progress<int> prog = new Progress<int>(percent =>
                                 {
                                     gc.Progress = percent;
                                 });

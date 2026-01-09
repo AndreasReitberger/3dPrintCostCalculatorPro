@@ -17,31 +17,34 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #region Properties
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string email = string.Empty;
+        public partial string Email { get; set; } = string.Empty;
+
         partial void OnEmailChanged(string value) => ValidateEmail();
 
         [ObservableProperty]
-        SecureString password = new();
+        public partial SecureString Password { get; set; } = new();
+
         partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        SecureString passwordRepeat = new();
+        public partial SecureString PasswordRepeat { get; set; } = new();
+
         partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        bool isPasswordEmpty = true;
+        public partial bool IsPasswordEmpty { get; set; } = true;
 
         [ObservableProperty]
-        bool isRepeatPasswordsEqual = false;
+        public partial bool IsRepeatPasswordsEqual { get; set; } = false;
 
         [ObservableProperty]
-        bool isPasswordMinimumLengthReached = false;
+        public partial bool IsPasswordMinimumLengthReached { get; set; } = false;
 
         [ObservableProperty]
-        bool isEmailValid = false;
+        public partial bool IsEmailValid { get; set; } = false;
 
         #endregion
 
@@ -51,8 +54,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             Action<FirebaseRegisterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), () => SaveCommand_CanExecute());
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 

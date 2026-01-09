@@ -29,7 +29,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Input;
 using System.Windows.Media;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
@@ -1464,7 +1463,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             foreach (Calculation3d calc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item is not null) continue;
                                 Calculations.Add(calc);
                             }
@@ -1475,7 +1474,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             foreach (Calculation3d calc in e.OldItems)
                             {
-                                var item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item == null) continue;
                                 Calculations.Remove(item);
                             }
@@ -1514,7 +1513,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item is not null) continue;
                                 Files.Add(new File3d()
                                 {
@@ -1535,7 +1534,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
                                 Gcodes.Remove(item);
                             }

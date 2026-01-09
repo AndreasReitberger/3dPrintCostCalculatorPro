@@ -6,19 +6,19 @@ namespace PrintCostCalculator3d
     public partial class SettingsViewInfo : ObservableObject
     {
         [ObservableProperty]
-        SettingsViewName name;
+        public partial SettingsViewName Name { get; set; }
 
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
 
         [ObservableProperty]
-        SettingsViewManager.Group group;
+        public partial SettingsViewManager.Group Group { get; set; }
 
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
 
         public SettingsViewInfo()
         {
@@ -37,7 +37,7 @@ namespace PrintCostCalculator3d
         {
             Name = name;
             TranslatedName = SettingsViewManager.TranslateName(name);
-            var canvas = new Canvas();
+            Canvas canvas = new Canvas();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

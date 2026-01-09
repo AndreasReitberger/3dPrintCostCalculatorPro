@@ -20,14 +20,16 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool darkThemes = false;
+        public partial bool DarkThemes { get; set; } = false;
+
         partial void OnDarkThemesChanged(bool value) => UpdateTheme();
 
         [ObservableProperty]
-        ObservableCollection<Theme> themes = [];
+        public partial ObservableCollection<Theme> Themes { get; set; } = [];
 
         [ObservableProperty]
-        Theme? appThemeSelectedItem;
+        public partial Theme? AppThemeSelectedItem { get; set; }
+
         partial void OnAppThemeSelectedItemChanged(Theme? value)
         {
             if (!IsLoading && value is not null)
@@ -38,7 +40,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableTransparency;
+        public partial bool EnableTransparency { get; set; }
+
         partial void OnEnableTransparencyChanged(bool value)
         {
             if (!IsLoading)
@@ -48,7 +51,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int opacity;
+        public partial int Opacity { get; set; }
+
         partial void OnOpacityChanged(int value)
         {
             if (!IsLoading)

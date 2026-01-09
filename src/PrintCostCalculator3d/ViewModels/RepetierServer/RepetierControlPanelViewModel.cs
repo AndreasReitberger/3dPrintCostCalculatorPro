@@ -35,7 +35,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region ModulState
         [ObservableProperty]
-        bool isFirstStart = true;
+        public partial bool IsFirstStart { get; set; } = true;
+
         partial void OnIsFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -44,10 +45,11 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         [ObservableProperty]
-        bool printerIsOnline = true;
+        public partial bool PrinterIsOnline { get; set; } = true;
 
         [ObservableProperty]
-        bool showNote = true;
+        public partial bool ShowNote { get; set; } = true;
+
         partial void OnShowNoteChanged(bool value)
         {
             if (!IsLoading)
@@ -56,20 +58,21 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         [ObservableProperty]
-        double progress = 0;
+        public partial double Progress { get; set; } = 0;
 
         [ObservableProperty]
-        double remainingPrintTime = 0;
+        public partial double RemainingPrintTime { get; set; } = 0;
 
         [ObservableProperty]
-        EventSession? sessionId;
+        public partial EventSession? SessionId { get; set; }
 
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -84,7 +87,8 @@ namespace PrintCostCalculator3d.ViewModels
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.RepetierServerPro_Panel_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -99,139 +103,143 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Server
         [ObservableProperty]
-        RepetierClient? server;
+        public partial RepetierClient? Server { get; set; }
 
         [ObservableProperty]
-        bool isOnline = true;
+        public partial bool IsOnline { get; set; } = true;
 
         #endregion
 
         #region PrintServerSettings
         [ObservableProperty]
-        RepetierPrinterState? printersState;
+        public partial RepetierPrinterState? PrintersState { get; set; }
 
         [ObservableProperty]
-        RepetierPrinterConfig? serverSettings;
+        public partial RepetierPrinterConfig? ServerSettings { get; set; }
 
         [ObservableProperty]
-        bool hasWebCams = false;
+        public partial bool HasWebCams { get; set; } = false;
 
         [ObservableProperty]
-        ObservableCollection<RepetierPrinterConfigWebcam> webCams = [];
+        public partial ObservableCollection<RepetierPrinterConfigWebcam> WebCams { get; set; } = [];
 
         [ObservableProperty]
-        RepetierPrinterConfigWebcam? selectedWebCam;
+        public partial RepetierPrinterConfigWebcam? SelectedWebCam { get; set; }
 
         [ObservableProperty]
-        byte[] thumb = [];
+        public partial byte[] Thumb { get; set; } = [];
 
         #region PrinterSetup
 
         [ObservableProperty]
-        int currentExtruder = 0;
+        public partial int CurrentExtruder { get; set; } = 0;
+
         partial void OnCurrentExtruderChanged(int value) => SetSelectedExtruder(value);
 
         [ObservableProperty]
-        RepetierPrinterHeaterComponent? selectedExtruder;
+        public partial RepetierPrinterHeaterComponent? SelectedExtruder { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<RepetierPrinterHeaterComponent> extruders = [];
+        public partial ObservableCollection<RepetierPrinterHeaterComponent> Extruders { get; set; } = [];
 
         [ObservableProperty]
-        int currentHeatedBed = 0;
+        public partial int CurrentHeatedBed { get; set; } = 0;
+
         partial void OnCurrentHeatedBedChanged(int value) => SetSelectedHeatedBed(value);
 
         [ObservableProperty]
-        RepetierPrinterHeaterComponent? selectedHeatedBed;
+        public partial RepetierPrinterHeaterComponent? SelectedHeatedBed { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<RepetierPrinterHeaterComponent> heatedBeds = [];
+        public partial ObservableCollection<RepetierPrinterHeaterComponent> HeatedBeds { get; set; } = [];
 
         [ObservableProperty]
-        int currentHeatedChamber = 0;
+        public partial int CurrentHeatedChamber { get; set; } = 0;
+
         partial void OnCurrentHeatedChamberChanged(int value) => SetSelectedHeatedChamber(value);
 
         [ObservableProperty]
-        RepetierPrinterHeaterComponent? selectedHeatedChamber;
+        public partial RepetierPrinterHeaterComponent? SelectedHeatedChamber { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<RepetierPrinterHeaterComponent> heatedChambers = [];
+        public partial ObservableCollection<RepetierPrinterHeaterComponent> HeatedChambers { get; set; } = [];
 
         [ObservableProperty]
-        int currentFan = 0;
+        public partial int CurrentFan { get; set; } = 0;
+
         partial void OnCurrentFanChanged(int value) => SetSelectedFan(value);
 
         [ObservableProperty]
-        RepetierPrinterFan? selectedFan;
+        public partial RepetierPrinterFan? SelectedFan { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<RepetierPrinterFan> fans = [];
+        public partial ObservableCollection<RepetierPrinterFan> Fans { get; set; } = [];
 
         #endregion
 
         #region Directions
 
         [ObservableProperty]
-        bool hasXHome = false;
+        public partial bool HasXHome { get; set; } = false;
 
         [ObservableProperty]
-        bool hasYHome = false;
+        public partial bool HasYHome { get; set; } = false;
 
         [ObservableProperty]
-        bool hasZHome = false;
+        public partial bool HasZHome { get; set; } = false;
 
         [ObservableProperty]
-        long x = 0;
+        public partial long X { get; set; } = 0;
 
         [ObservableProperty]
-        long y = 0;
+        public partial long Y { get; set; } = 0;
 
         [ObservableProperty]
-        long z = 0;
+        public partial long Z { get; set; } = 0;
 
         #endregion
 
         #region States
         [ObservableProperty]
-        bool powerOn = false;
+        public partial bool PowerOn { get; set; } = false;
 
         [ObservableProperty]
-        bool rec = false;
+        public partial bool Rec { get; set; } = false;
 
         [ObservableProperty]
-        bool volumetric = false;
+        public partial bool Volumetric { get; set; } = false;
 
         [ObservableProperty]
-        bool sdCardMounted = false;
+        public partial bool SdCardMounted { get; set; } = false;
 
         #endregion
 
         #region CurrentStateObjects
 
         [ObservableProperty]
-        bool isPrinting = false;
+        public partial bool IsPrinting { get; set; } = false;
 
         [ObservableProperty]
-        bool isPaused = false;
+        public partial bool IsPaused { get; set; } = false;
 
         [ObservableProperty]
-        RepetierCurrentPrintInfo currentJobInfo = new() { Active = false, Jobid = 0 };
+        public partial RepetierCurrentPrintInfo CurrentJobInfo { get; set; } = new() { Active = false, Jobid = 0 };
 
         [ObservableProperty]
-        RepetierPrinterState? currentPrinterState;
+        public partial RepetierPrinterState? CurrentPrinterState { get; set; }
 
         [ObservableProperty]
-        int fanSpeed = 0;
+        public partial int FanSpeed { get; set; } = 0;
 
         #endregion
 
         #region Printer Control
 
         [ObservableProperty]
-        int selectedStepSize = 1;
+        public partial int SelectedStepSize { get; set; } = 1;
 
         [ObservableProperty]
-        ObservableCollection<string> steps =
+        public partial ObservableCollection<string> Steps { get; set; } =
         [
             "0.1",
             "1",
@@ -240,40 +248,41 @@ namespace PrintCostCalculator3d.ViewModels
         ];
 
         [ObservableProperty]
-        double distanceMovement = 10;
+        public partial double DistanceMovement { get; set; } = 10;
 
         [ObservableProperty]
-        bool hasDoubleExtruder = false;
+        public partial bool HasDoubleExtruder { get; set; } = false;
 
         [ObservableProperty]
-        bool hasHeatedChamber = false;
+        public partial bool HasHeatedChamber { get; set; } = false;
 
         [ObservableProperty]
-        bool hasHeatedBed = false;
+        public partial bool HasHeatedBed { get; set; } = false;
 
         [ObservableProperty]
-        long setExtruderTemp = 0;
+        public partial long SetExtruderTemp { get; set; } = 0;
 
         [ObservableProperty]
-        long setExtruderTemp2 = 0;
+        public partial long SetExtruderTemp2 { get; set; } = 0;
 
         [ObservableProperty]
-        long heatbedTemp = 0;
+        public partial long HeatbedTemp { get; set; } = 0;
 
         [ObservableProperty]
-        long setHeatbedTemp = 0;
+        public partial long SetHeatbedTemp { get; set; } = 0;
 
         [ObservableProperty]
-        long heatedChamberTemp = 0;
+        public partial long HeatedChamberTemp { get; set; } = 0;
 
         [ObservableProperty]
-        long setHeatedChamberTemp = 0;
+        public partial long SetHeatedChamberTemp { get; set; } = 0;
 
         [ObservableProperty]
-        bool isFanRunning = false;
+        public partial bool IsFanRunning { get; set; } = false;
 
         [ObservableProperty]
-        int setFanSpeed = 0;
+        public partial int SetFanSpeed { get; set; } = 0;
+
         partial void OnSetFanSpeedChanged(int value)
         {
             if (SetFanCommand.CanExecute(null))
@@ -281,48 +290,48 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        long speedMultiplier = 100;
+        public partial long SpeedMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        int setSpeedMultiplier = 100;
+        public partial int SetSpeedMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        long flowMultiplier = 100;
+        public partial long FlowMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        int setFlowMultiplier = 100;
+        public partial int SetFlowMultiplier { get; set; } = 100;
 
         #endregion
 
         #region Files
 
         [ObservableProperty]
-        bool isLoadingFiles = false;
+        public partial bool IsLoadingFiles { get; set; } = false;
 
         [ObservableProperty]
-        new ObservableCollection<RepetierModel> files = [];
+        public partial ObservableCollection<RepetierModel> Files { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<string> modelGroups = [];
+        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
 
         #endregion
 
         #region Folders
         [ObservableProperty]
-        bool currentPathIsEmpty = false;
+        public partial bool CurrentPathIsEmpty { get; set; } = false;
 
         [ObservableProperty]
-        string currentPath = string.Empty;
+        public partial string CurrentPath { get; set; } = string.Empty;
 
         #endregion
 
         #region Messages
         [ObservableProperty]
-        RepetierMessage? selectedMessage;
+        public partial RepetierMessage? SelectedMessage { get; set; }
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasMessages))]
-        ObservableCollection<RepetierMessage> repetierMessages = [];
+        public partial ObservableCollection<RepetierMessage> RepetierMessages { get; set; } = [];
 
         public bool HasMessages => RepetierMessages?.Count > 0;
 
@@ -331,24 +340,24 @@ namespace PrintCostCalculator3d.ViewModels
         #region External Commands
 
         [ObservableProperty]
-        ObservableCollection<ExternalCommand> externalCommands = [];
+        public partial ObservableCollection<ExternalCommand> ExternalCommands { get; set; } = [];
         #endregion
 
         #region Misc
         [ObservableProperty]
-        long numberOfExtruders = 0;
+        public partial long NumberOfExtruders { get; set; } = 0;
 
         [ObservableProperty]
-        long activeExtruder = 0;
+        public partial long ActiveExtruder { get; set; } = 0;
 
         [ObservableProperty]
-        long layer = 0;
+        public partial long Layer { get; set; } = 0;
 
         [ObservableProperty]
-        long lights = 0;
+        public partial long Lights { get; set; } = 0;
 
         [ObservableProperty]
-        long debugLevel = 0;
+        public partial long DebugLevel { get; set; } = 0;
 
         #endregion
 
@@ -356,10 +365,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Ui
         [ObservableProperty]
-        string printer = string.Empty;
+        public partial string Printer { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool showCurrentPrintInfos = true;
+        public partial bool ShowCurrentPrintInfos { get; set; } = true;
+
         partial void OnShowCurrentPrintInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -369,7 +379,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showCurrentConnectionInfos = true;
+        public partial bool ShowCurrentConnectionInfos { get; set; } = true;
+
         partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -379,7 +390,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showWebCam = true;
+        public partial bool ShowWebCam { get; set; } = true;
+
         partial void OnShowWebCamChanged(bool value)
         {
             if (!IsLoading)
@@ -391,45 +403,46 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Printers
         [ObservableProperty]
-        bool isPrinterOnline = true;
+        public partial bool IsPrinterOnline { get; set; } = true;
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
-        RepetierPrinterViewInfo? printerView;
+        public partial RepetierPrinterViewInfo? PrinterView { get; set; }
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         [ObservableProperty]
-        RepetierPrinterViewInfo? selectedPrinterView;
+        public partial RepetierPrinterViewInfo? SelectedPrinterView { get; set; }
 
         [ObservableProperty]
-        IList selectedPrintersView = new ArrayList();
+        public partial IList SelectedPrintersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region ModelViews 
 
         [ObservableProperty]
-        RepetierModelViewInfo? modelView;
+        public partial RepetierModelViewInfo? ModelView { get; set; }
 
         [ObservableProperty]
-        ICollectionView? modelViews;
+        public partial ICollectionView? ModelViews { get; set; }
 
         [ObservableProperty]
-        RepetierModelViewInfo? selectedModelView;
+        public partial RepetierModelViewInfo? SelectedModelView { get; set; }
 
         [ObservableProperty]
-        IList selectedModelsView = new ArrayList();
+        public partial IList SelectedModelsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Search
 
         [ObservableProperty]
-        string searchModel = string.Empty;
+        public partial string SearchModel { get; set; } = string.Empty;
+
         partial void OnSearchModelChanged(string value)
         {
             ModelViews?.Refresh();
@@ -444,7 +457,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string searchPrinter = string.Empty;
+        public partial string SearchPrinter { get; set; } = string.Empty;
+
         partial void OnSearchPrinterChanged(string value)
         {
             PrinterViews?.Refresh();
@@ -484,7 +498,7 @@ namespace PrintCostCalculator3d.ViewModels
             CreatePrinterViewInfos();
 
             RegisterMessages();
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void RegisterMessages()

@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Resources.Localization;
@@ -19,33 +20,33 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        Slicer slicerName = Slicer.Unkown;
+        public partial Slicer SlicerName { get; set; } = Slicer.Unkown;
 
         [ObservableProperty]
-        SlicerExecutionType slicerGroup = SlicerExecutionType.GUI;
+        public partial SlicerExecutionType SlicerGroup { get; set; } = SlicerExecutionType.GUI;
 
         [ObservableProperty]
-        string slicerPath = string.Empty;
+        public partial string SlicerPath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string downloadUri = string.Empty;
+        public partial string DownloadUri { get; set; } = string.Empty;
 
         #endregion
 
         #region EnumCollections
         [ObservableProperty]
-        ObservableCollection<SlicerExecutionType> slicerGroups = new(
+        public partial ObservableCollection<SlicerExecutionType> SlicerGroups { get; set; } = new(
             Enum.GetValues(typeof(SlicerExecutionType)).Cast<SlicerExecutionType>().ToList()
             );
 
         [ObservableProperty]
-        ObservableCollection<Slicer> slicerNames = new(
+        public partial ObservableCollection<Slicer> SlicerNames { get; set; } = new(
             Enum.GetValues(typeof(Slicer)).Cast<Slicer>().ToList()
             );
         #endregion
@@ -77,8 +78,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Slicer3d? slicer = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -96,9 +97,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 SlicerPath = slicerInfo.InstallationPath;
                 DownloadUri = slicerInfo.DownloadUri;
 
-                Task.Run(async () => await OnViewVisibleAsync());
-
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                Task.Run(OnViewVisibleAsync);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -114,18 +114,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             string path
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsEdit = false;
             try
             {
                 SlicerPath = path;
-
-                Task.Run(async () => await OnViewVisibleAsync());
-
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                Task.Run(OnViewVisibleAsync);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -153,8 +151,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -200,8 +199,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand BrowseSlicerAppCommand => new RelayCommand(async (p) => await BrowseSlicerAppAction());
-        async Task BrowseSlicerAppAction()
+        //public ICommand BrowseSlicerAppCommand => new RelayCommand(async (p) => await BrowseSlicerApp());
+        [RelayCommand]
+        async Task BrowseSlicerApp()
         {
             try
             {
@@ -247,7 +247,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

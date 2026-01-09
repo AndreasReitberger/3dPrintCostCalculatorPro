@@ -16,7 +16,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool minimizeInsteadOfTerminating;
+        public partial bool MinimizeInsteadOfTerminating { get; set; }
+
         partial void OnMinimizeInsteadOfTerminatingChanged(bool value)
         {
             if (!IsLoading)
@@ -26,7 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool minimizeToTrayInsteadOfTaskbar;
+        public partial bool MinimizeToTrayInsteadOfTaskbar { get; set; }
+
         partial void OnMinimizeToTrayInsteadOfTaskbarChanged(bool value)
         {
             if (!IsLoading)
@@ -36,7 +38,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool confirmClose;
+        public partial bool ConfirmClose { get; set; }
+
         partial void OnConfirmCloseChanged(bool value)
         {
             if (!IsLoading)
@@ -46,7 +49,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+        public partial bool MultipleInstances { get; set; } = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+
         partial void OnMultipleInstancesChanged(bool value)
         {
             if (!IsLoading)
@@ -56,7 +60,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool alwaysShowIconInTray;
+        public partial bool AlwaysShowIconInTray { get; set; }
+
         partial void OnAlwaysShowIconInTrayChanged(bool value)
         {
             if (!IsLoading)

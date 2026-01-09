@@ -11,22 +11,22 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string debitorNumber = string.Empty;
+        public partial string DebitorNumber { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string shopUri = string.Empty;
+        public partial string ShopUri { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isActive = true;
+        public partial bool IsActive { get; set; } = true;
 
         #endregion
 
@@ -35,8 +35,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             Action<SelectDefaultsFromFirebaseDialogViewModel> saveCommand, Action<SelectDefaultsFromFirebaseDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
         }

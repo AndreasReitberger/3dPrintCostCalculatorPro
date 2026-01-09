@@ -15,19 +15,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        Guid id = Guid.Empty;
+        public partial Guid Id { get; set; } = Guid.Empty;
 
         [ObservableProperty]
-        string uniqueIdentifier = string.Empty;
+        public partial string UniqueIdentifier { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string name = "License";
+        public partial string Name { get; set; } = "License";
 
         [ObservableProperty]
-        string text = string.Empty;
+        public partial string Text { get; set; } = string.Empty;
 
         [ObservableProperty]
-        SecureString license = new();
+        public partial SecureString License { get; set; } = new();
+
         partial void OnLicenseChanged(SecureString value)
         {
             if (!IsLoading)
@@ -38,16 +39,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool credentialInfoChanged;
+        public partial bool CredentialInfoChanged { get; set; }
 
         [ObservableProperty]
-        bool passwordIsEmpty;
+        public partial bool PasswordIsEmpty { get; set; }
 
         [ObservableProperty]
-        bool licenseFormatIsValid;
+        public partial bool LicenseFormatIsValid { get; set; }
 
         [ObservableProperty]
-        bool isEdited;
+        public partial bool IsEdited { get; set; }
 
         #endregion
 
@@ -61,8 +62,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsEdited = isEdited;
 

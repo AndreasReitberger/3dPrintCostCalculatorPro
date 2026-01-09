@@ -22,16 +22,17 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Module
         [ObservableProperty]
-        bool hasToken = false;
+        public partial bool HasToken { get; set; } = false;
 
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         #endregion
 
         #region LexOffice
         [ObservableProperty]
-        bool enableLexOfficeSync = false;
+        public partial bool EnableLexOfficeSync { get; set; } = false;
+
         partial void OnEnableLexOfficeSyncChanged(bool value)
         {
             if (!IsLoading)
@@ -41,7 +42,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string lexOfficeToken = string.Empty;
+        public partial string LexOfficeToken { get; set; } = string.Empty;
+
         partial void OnLexOfficeTokenChanged(string value)
         {
             if (!IsLoading)
@@ -52,7 +54,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableSevDeskSync = false;
+        public partial bool EnableSevDeskSync { get; set; } = false;
+
         partial void OnEnableSevDeskSyncChanged(bool value)
         {
             if (!IsLoading)
@@ -62,7 +65,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string sevDeskToken = string.Empty;
+        public partial string SevDeskToken { get; set; } = string.Empty;
+
         partial void OnSevDeskTokenChanged(string value)
         {
             if (!IsLoading)
@@ -154,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (parameter is string target)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                    Progress<int> progress = new(percent => OnProgressUpdateAction(percent));
+                    Progress<int> progress = new(OnProgressUpdateAction);
                     IProgress<int> report = progress;
                     switch (target)
                     {

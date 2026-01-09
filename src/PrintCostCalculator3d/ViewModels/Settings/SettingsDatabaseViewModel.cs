@@ -20,7 +20,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        string databasePathData = "";
+        public partial string DatabasePathData { get; set; } = "";
+
         partial void OnDatabasePathDataChanged(string value)
         {
             if (!IsLoading)
@@ -30,7 +31,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool storeDataInDatabase;
+        public partial bool StoreDataInDatabase { get; set; }
+
         partial void OnStoreDataInDatabaseChanged(bool value)
         {
             if (!IsLoading)
@@ -40,13 +42,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Action closeAction;
+        public partial Action CloseAction { get; set; }
 
         [ObservableProperty]
-        bool movingFiles;
+        public partial bool MovingFiles { get; set; }
 
         [ObservableProperty]
-        bool isPortable;
+        public partial bool IsPortable { get; set; }
+
         partial void OnIsPortableChanged(bool value)
         {
             if (!IsLoading)
@@ -60,29 +63,29 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool makingPortable;
+        public partial bool MakingPortable { get; set; }
 
         [ObservableProperty]
-        bool resetEverything;
+        public partial bool ResetEverything { get; set; }
 
         [ObservableProperty]
-        bool settingsExists;
+        public partial bool SettingsExists { get; set; }
 
         [ObservableProperty]
-        [property: Obsolete("Settings are also stored in the Data database.")]
-        bool resetSettings;
+        [Obsolete("Settings are also stored in the Data database.")]
+        public partial bool ResetSettings { get; set; }
 
         [ObservableProperty]
-        bool presetsExists;
+        public partial bool PresetsExists { get; set; }
 
         [ObservableProperty]
-        bool resetPresets;
+        public partial bool ResetPresets { get; set; }
 
         [ObservableProperty]
-        bool dataExists;
+        public partial bool DataExists { get; set; }
 
         [ObservableProperty]
-        bool resetData;
+        public partial bool ResetData { get; set; }
 
         #endregion
 
@@ -181,24 +184,24 @@ namespace PrintCostCalculator3d.ViewModels
                     kind = d == "data" ? DatabaseKind.Data : DatabaseKind.Presets;
                 }
                 MovingFiles = true;
-                var overwrite = false;
-                var forceRestart = false;
+                bool overwrite = false;
+                bool forceRestart = false;
 
                 //var target = kind == DatabaseKind.Data ? DatabasePathData : DatabasePathSettings;
-                var target = DatabasePathData;
-                var filesTargedLocation = Directory.GetFiles(target);
+                string target = DatabasePathData;
+                string[] filesTargedLocation = Directory.GetFiles(target);
 
                 // Check if there are any settings files in the folder...
                 if (FilesContainsDatabaseFiles(filesTargedLocation))
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.Overwrite;
                     settings.NegativeButtonText = Strings.Cancel;
                     settings.FirstAuxiliaryButtonText = Strings.MoveAndRestart;
                     settings.DefaultButtonFocus = MessageDialogResult.FirstAuxiliary;
 
-                    var result = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOverwriteExistingSettingsHeadline,
                         string.Format(Strings.DialogOverwriteExistingSettingsFormatedContent, filesTargedLocation),
                         MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, AppearanceManager.MetroDialog);
@@ -246,7 +249,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.OK;
                     LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
@@ -328,14 +331,14 @@ namespace PrintCostCalculator3d.ViewModels
                     kind = target == "data" ? DatabaseKind.Data : DatabaseKind.Presets;
                 }
 
-                var settings = AppearanceManager.MetroDialog;
+                MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                 settings.AffirmativeButtonText = Strings.Continue;
                 settings.NegativeButtonText = Strings.Cancel;
 
                 settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
 
-                var message = Strings.SelectedSettingsAreReset;
+                string message = Strings.SelectedSettingsAreReset;
 
                 if (ResetEverything || ResetSettings)
                 {
@@ -346,7 +349,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (await _dialogCoordinator.ShowMessageAsync(this, Strings.AreYouSure, message, MessageDialogStyle.AffirmativeAndNegative, settings) != MessageDialogResult.Affirmative)
                     return;
 
-                var forceRestart = false;
+                bool forceRestart = false;
 
                 if (SettingsExists && (ResetEverything || ResetSettings))
                 {
@@ -404,7 +407,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(backupPath))
                     {
                         FileInfo info = new(backupPath);
-                        using var tempHandler = new DatabaseHandler.DatabaseHandlerBuilder()
+                        using DatabaseHandler tempHandler = new DatabaseHandler.DatabaseHandlerBuilder()
                             .WithDatabasePath(backupPath)
                             .Build();
                         tempHandler.Close();

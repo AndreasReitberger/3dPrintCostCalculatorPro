@@ -13,22 +13,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        int order = 0;
+        public partial int Order { get; set; } = 0;
 
         [ObservableProperty]
-        double percentage = 0;
+        public partial double Percentage { get; set; } = 0;
 
         [ObservableProperty]
-        CustomAdditionCalculationType calculationType = CustomAdditionCalculationType.AfterApplingMargin;
+        public partial CustomAdditionCalculationType CalculationType { get; set; } = CustomAdditionCalculationType.AfterApplingMargin;
 
         #endregion
 
@@ -37,8 +37,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand,
             Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition? addition = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -54,7 +54,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 Order = customAddition.Order;
                 CalculationType = customAddition.CalculationType;
 
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {

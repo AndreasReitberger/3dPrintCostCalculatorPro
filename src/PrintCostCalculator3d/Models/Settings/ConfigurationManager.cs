@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public static void Detect()
         {
-            var applicationLocation = Assembly.GetExecutingAssembly().Location;
+            string applicationLocation = Assembly.GetExecutingAssembly().Location;
 
             Current = new ConfigurationInfo
             {

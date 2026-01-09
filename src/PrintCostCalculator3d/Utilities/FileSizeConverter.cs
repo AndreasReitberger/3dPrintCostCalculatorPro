@@ -8,7 +8,7 @@
         public static string GetBytesReadable(long i)
         {
             // Get absolute value
-            var absolute_i = (i < 0 ? -i : i);
+            long absolute_i = (i < 0 ? -i : i);
 
             // Determine the suffix and readable value
             string suffix;

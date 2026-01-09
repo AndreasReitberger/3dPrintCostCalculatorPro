@@ -1,6 +1,7 @@
 ﻿
 #define USE_HELIX
 using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using HelixToolkit.SharpDX.Core;
 using HelixToolkit.SharpDX.Core.Animations;
@@ -19,7 +20,6 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
@@ -43,13 +43,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region ModulState
 
         [ObservableProperty]
-        DashboardTabContentType tabContentType;
+        public partial DashboardTabContentType TabContentType { get; set; }
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -64,7 +65,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
@@ -81,29 +83,31 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Gcode
 
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
+
         partial void OnGcodeChanged(Gcode? value)
         {
             if (value != SharedCalculatorInstance.Gcode)
                 SharedCalculatorInstance.Gcode = value;
-            Task.Run(async () => await CreateGcodeModelAction(value));
+            Task.Run(async () => await CreateGcodeModel(value));
         }
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodes = [];
+        public partial ObservableCollection<Gcode> Gcodes { get; set; } = [];
+
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
             SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        int progressLayerModel = 0;
+        public partial int ProgressLayerModel { get; set; } = 0;
 
         [ObservableProperty]
-        bool isWorking = false;
+        public partial bool IsWorking { get; set; } = false;
 
         #endregion
 
@@ -114,15 +118,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public TextureModel EnvironmentMap { get; }
 
         [ObservableProperty]
-        bool renderEnviromentMap = false;
+        public partial bool RenderEnviromentMap { get; set; } = false;
 
         #region GcodeViewer
 
         [ObservableProperty]
-        EffectsManager effectManager = GlobalStaticConfiguration.DefaulftEffectManager; //new DefaultEffectsManager();
+        public partial EffectsManager EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
 
         [ObservableProperty]
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera gcodeCamera = new()
+        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera GcodeCamera { get; set; } = new()
         {
             LookDirection = new Vector3D(0, 0, -200),
             Position = new Point3D(100, 100, 200),
@@ -132,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         };
 
         [ObservableProperty]
-        HelixToolkit.Wpf.SharpDX.PerspectiveCamera gcode3dCamera = new()
+        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera Gcode3dCamera { get; set; } = new()
         {
             LookDirection = new Vector3D(0, 500, -100),
             Position = new Point3D(100, -300, 100),
@@ -142,28 +146,28 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         };
 
         [ObservableProperty]
-        LineGeometryModel3D gcodeLayerGeometry;
+        public partial LineGeometryModel3D GcodeLayerGeometry { get; set; }
 
         [ObservableProperty]
-        ObservableElement3DCollection gcode3dLayerGeometry;
+        public partial ObservableElement3DCollection Gcode3dLayerGeometry { get; set; }
 
         [ObservableProperty]
-        MeshGeometryModel3D model;
+        public partial MeshGeometryModel3D Model { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<MeshGeometryModel3D> models = [];
+        public partial ObservableCollection<MeshGeometryModel3D> Models { get; set; } = [];
 
         [ObservableProperty]
-        Color gcodeColor = Colors.Orange;
+        public partial Color GcodeColor { get; set; } = Colors.Orange;
 
         [ObservableProperty]
-        int gcodeThickness = 4;
+        public partial int GcodeThickness { get; set; } = 4;
 
         [ObservableProperty]
-        int gcodeLayer = 0;
+        public partial int GcodeLayer { get; set; } = 0;
 
         [ObservableProperty]
-        int gcodeMaxLayer = 0;
+        public partial int GcodeMaxLayer { get; set; } = 0;
 
         #endregion
 
@@ -174,7 +178,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Settings 
 
         [ObservableProperty]
-        bool showCameraInfo = false;
+        public partial bool ShowCameraInfo { get; set; } = false;
+
         partial void OnShowCameraInfoChanged(bool value)
         {
             if (!IsLoading)
@@ -184,7 +189,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool viewerRotateAroundMouseDownPoint = true;
+        public partial bool ViewerRotateAroundMouseDownPoint { get; set; } = true;
+
         partial void OnViewerRotateAroundMouseDownPointChanged(bool value)
         {
             if (!IsLoading)
@@ -194,7 +200,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeInfos = false;
+        public partial bool ShowGcodeInfos { get; set; } = false;
+
         partial void OnShowGcodeInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -204,7 +211,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        bool showGcodeGrid = false;
+        public partial bool ShowGcodeGrid { get; set; } = false;
+
         partial void OnShowGcodeGridChanged(bool value)
         {
             if (!IsLoading)
@@ -233,7 +241,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             Gcodes = new ObservableCollection<Gcode>(SharedCalculatorInstance.GcodeFiles);
             Gcodes.CollectionChanged += Gcodes_CollectionChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         void RegisterMessages()
@@ -261,7 +269,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     case MessagingAction.SetSelected:
                     case MessagingAction.Add:
                         Gcode = msg.Gcode;
-                        await CreateGcodeModelAction(Gcode);
+                        await CreateGcodeModel(Gcode);
                         break;
                     case MessagingAction.ClearHelixView:
                     case MessagingAction.Remove:
@@ -396,8 +404,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -453,32 +462,30 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region General
-        public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
-
-        void OpenDocumentationAction(object parameter)
+        //public ICommand OpenDocumentationCommand => new RelayCommand((p) => OpenDocumentationAction(p));
+        [RelayCommand]
+        void OpenDocumentation(object parameter)
         {
-            string modul = parameter as string;
-            if (string.IsNullOrEmpty(modul))
+            if (parameter is string module)
             {
-                return;
-            }
+                switch (module)
+                {
+                    case "GcodeParser":
+                        DocumentationManager.OpenDocumentation(DocumentationIdentifier.GcodeParser);
+                        break;
 
-            switch (modul)
-            {
-                case "GcodeParser":
-                    DocumentationManager.OpenDocumentation(DocumentationIdentifier.GcodeParser);
-                    break;
-
-                default:
-                    DocumentationManager.OpenDocumentation(DocumentationIdentifier.Default);
-                    break;
+                    default:
+                        DocumentationManager.OpenDocumentation(DocumentationIdentifier.Default);
+                        break;
+                }
             }
         }
         #endregion
 
         #region Helix3dView
-        public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
-        void ZoomToFitAction(object p)
+        //public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
+        [RelayCommand]
+        void ZoomToFit(object p)
         {
             try
             {
@@ -494,8 +501,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand ChangeCameraGridCommand => new RelayCommand((p) => ChangeCameraGridAction(p));
-        void ChangeCameraGridAction(object p)
+        //public ICommand ChangeCameraGridCommand => new RelayCommand((p) => ChangeCameraGridAction(p));
+        [RelayCommand]
+        void ChangeCameraGrid(object p)
         {
             try
             {
@@ -536,10 +544,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         #endregion
 
-
         #region Gcode
-        public ICommand Create2dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create2dGcodeLayerModelAction());
-        async Task Create2dGcodeLayerModelAction()
+        //public ICommand Create2dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create2dGcodeLayerModelAction());
+
+        [RelayCommand]
+        async Task Create2dGcodeLayerModel()
         {
             try
             {
@@ -547,10 +556,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     return;
                 }
-
-                Progress<int> prog = new(percent => OnProgressLayerModelUpdateAction(percent));
+                Progress<int> prog = new(OnProgressLayerModelUpdateAction);
                 List<HelixToolkit.Wpf.LinesVisual3D> modelLayer = await GcodeModelBuilder.Instance.Create2dGcodeLayerModelListAsync(Gcode, prog);
-
                 //Application.Current.Dispatcher.Invoke(() =>
                 viewGcode2d.Dispatcher.Invoke(() =>
                 {
@@ -568,15 +575,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand Create3dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create3dGcodeLayerModelAction());
-        async Task Create3dGcodeLayerModelAction()
+        //public ICommand Create3dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create3dGcodeLayerModelAction());
+        [RelayCommand]
+        async Task Create3dGcodeLayerModel()
         {
             try
             {
                 if (Gcode == null) return;
                 if (!Gcode.LayerModelGenerated)
                 {
-                    Progress<int> prog = new(percent => OnProgressLayerModelUpdateAction(percent));
+                    Progress<int> prog = new(OnProgressLayerModelUpdateAction);
                     List<LineBuilder> model3d = await GcodeModelBuilder.Instance.BuildGcodeLayerModelListAsync(Gcode, prog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -592,8 +600,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand CreateGcodeModelCommand => new RelayCommand(async (p) => await CreateGcodeModelAction(p));
-        async Task CreateGcodeModelAction(object parameter)
+        //public ICommand CreateGcodeModelCommand => new RelayCommand(async (p) => await CreateGcodeModelAction(p));
+        [RelayCommand]
+        async Task CreateGcodeModel(object parameter)
         {
             try
             {
@@ -603,7 +612,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     // Created layer model if needed
                     if (gcode.Model3d.Count == 0 && !gcode.LayerModelGenerated)
                     {
-                        await Create3dGcodeLayerModelAction();
+                        await Create3dGcodeLayerModel();
                     }
                     GcodeMaxLayer = Gcode.Model3d.Count - 1;
                     GcodeLayer = 0;
@@ -667,8 +676,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
         }
 
-        public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
-        void SelectedGcodeChangedAction(object p)
+        //public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
+        [RelayCommand]
+        void SelectedGcodeChanged(object p)
         {
             try
             {
@@ -681,8 +691,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand SelectedLayerChangedCommand => new RelayCommand((p) => SelectedLayerChangedAction());
-        void SelectedLayerChangedAction()
+        //public ICommand SelectedLayerChangedCommand => new RelayCommand((p) => SelectedLayerChangedAction());
+        [RelayCommand]
+        void SelectedLayerChanged()
         {
             try
             {
@@ -708,8 +719,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        public ICommand DeleteSelectedGcodeFileCommand => new RelayCommand((p) => DeleteSelectedGcodeFileAction(p));
-        void DeleteSelectedGcodeFileAction(object p)
+        //public ICommand DeleteSelectedGcodeFileCommand => new RelayCommand((p) => DeleteSelectedGcodeFileAction(p));
+        [RelayCommand]
+        void DeleteSelectedGcodeFile(object p)
         {
             try
             {
@@ -768,7 +780,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

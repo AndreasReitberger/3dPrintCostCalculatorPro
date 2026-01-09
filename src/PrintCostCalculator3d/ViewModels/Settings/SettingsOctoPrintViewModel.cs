@@ -28,7 +28,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Servers
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> servers = [];
+        public partial ObservableCollection<OctoPrintClient> Servers { get; set; } = [];
+
         partial void OnServersChanged(ObservableCollection<OctoPrintClient> value)
         {
             if (!IsLoading)
@@ -38,20 +39,21 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        OctoPrintClient? selectedServer;
+        public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        IList selectedServersList = new ArrayList();
+        public partial IList SelectedServersList { get; set; } = new ArrayList();
 
         #endregion
 
         #region Instance
 
         [ObservableProperty]
-        OctoPrintClient? octoPrint;
+        public partial OctoPrintClient? OctoPrint { get; set; }
 
         [ObservableProperty]
-        int updateInterval = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
+        public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.OctoPrint_DefaultUpdateInterval;
+
         partial void OnUpdateIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -61,13 +63,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int updateMinInterval = GlobalStaticConfiguration.OctoPrint_MinUpdateInterval;
+        public partial int UpdateMinInterval { get; set; } = GlobalStaticConfiguration.OctoPrint_MinUpdateInterval;
 
         [ObservableProperty]
-        int updateMaxInterval = GlobalStaticConfiguration.OctoPrint_MaxUpdateInterval;
+        public partial int UpdateMaxInterval { get; set; } = GlobalStaticConfiguration.OctoPrint_MaxUpdateInterval;
 
         [ObservableProperty]
-        bool showOctoPrintFunctions = true;
+        public partial bool ShowOctoPrintFunctions { get; set; } = true;
+
         partial void OnShowOctoPrintFunctionsChanged(bool value)
         {
             if (!IsLoading)
@@ -77,10 +80,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string testfile = string.Empty;
+        public partial string Testfile { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string address = string.Empty;
+        public partial string Address { get; set; } = string.Empty;
+
         partial void OnAddressChanged(string value)
         {
             if (!IsLoading)
@@ -90,10 +94,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int port = GlobalStaticConfiguration.OctoPrint_DefaultPort;
+        public partial int Port { get; set; } = GlobalStaticConfiguration.OctoPrint_DefaultPort;
 
         [ObservableProperty]
-        string aPI = string.Empty;
+        public partial string API { get; set; } = string.Empty;
+
         partial void OnAPIChanged(string value)
         {
             if (!IsLoading)
@@ -103,7 +108,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string printerSlug = string.Empty;
+        public partial string PrinterSlug { get; set; } = string.Empty;
+
         partial void OnPrinterSlugChanged(string value)
         {
             if (!IsLoading)
@@ -113,7 +119,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableLogging = true;
+        public partial bool EnableLogging { get; set; } = true;
+
         partial void OnEnableLoggingChanged(bool value)
         {
             if (!IsLoading)
@@ -123,7 +130,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableSecureConnection = false;
+        public partial bool EnableSecureConnection { get; set; } = false;
+
         partial void OnEnableSecureConnectionChanged(bool value)
         {
             if (!IsLoading)
@@ -136,10 +144,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Dynamic
 
         [ObservableProperty]
-        OctoPrintPrinter? selectedPrinterProfile;
+        public partial OctoPrintPrinter? SelectedPrinterProfile { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintPrinter> printerProfiles = [];
+        public partial ObservableCollection<OctoPrintPrinter> PrinterProfiles { get; set; } = [];
 
         #endregion
 

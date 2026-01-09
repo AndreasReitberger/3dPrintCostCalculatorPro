@@ -26,16 +26,17 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool allowSync = false;
+        public partial bool AllowSync { get; set; } = false;
 
         [ObservableProperty]
-        bool loggedIn = false;
+        public partial bool LoggedIn { get; set; } = false;
 
         [ObservableProperty]
-        string console = string.Empty;
+        public partial string Console { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool minimizeInsteadOfTerminating;
+        public partial bool MinimizeInsteadOfTerminating { get; set; }
+
         partial void OnMinimizeInsteadOfTerminatingChanged(bool value)
         {
             if (!IsLoading)
@@ -45,7 +46,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool minimizeToTrayInsteadOfTaskbar;
+        public partial bool MinimizeToTrayInsteadOfTaskbar { get; set; }
+
         partial void OnMinimizeToTrayInsteadOfTaskbarChanged(bool value)
         {
             if (!IsLoading)
@@ -55,7 +57,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool confirmClose;
+        public partial bool ConfirmClose { get; set; }
+
         partial void OnConfirmCloseChanged(bool value)
         {
             if (!IsLoading)
@@ -65,7 +68,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool multipleInstances = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+        public partial bool MultipleInstances { get; set; } = GlobalStaticConfiguration.Window_AllowMultipleInstances;
+
         partial void OnMultipleInstancesChanged(bool value)
         {
             if (!IsLoading)
@@ -75,7 +79,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool alwaysShowIconInTray;
+        public partial bool AlwaysShowIconInTray { get; set; }
+
         partial void OnAlwaysShowIconInTrayChanged(bool value)
         {
             if (!IsLoading)
@@ -85,7 +90,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string username = string.Empty;
+        public partial string Username { get; set; } = string.Empty;
+
         partial void OnUsernameChanged(string value)
         {
             if (!IsLoading)
@@ -95,7 +101,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string password = string.Empty;
+        public partial string Password { get; set; } = string.Empty;
+
         partial void OnPasswordChanged(string value)
         {
             if (!IsLoading)
@@ -320,45 +327,45 @@ namespace PrintCostCalculator3d.ViewModels
                     switch (target)
                     {
                         case "cloud":
-                            var manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
+                            List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateManufacturersAsync(manufacturers);
                             LogToConsole($"Synced manufacturers. Count `{manufacturers.Count}`.");
 
-                            var hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
+                            List<HourlyMachineRate> hourlyMachineRates = await DatabaseHandler.Instance.GetHourlyMachineRatesWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateHourlyMachineRatesAsync(hourlyMachineRates);
                             LogToConsole($"Synced hourly machine rates. Count `{hourlyMachineRates.Count}`.");
 
-                            var materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                            List<AndreasReitberger.Print3d.SQLite.MaterialAdditions.Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateMaterialTypesAsync(materialTypes);
                             LogToConsole($"Synced material types. Count `{materialTypes.Count}`.");
 
-                            var materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
+                            List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateMaterialsAsync(materials);
                             LogToConsole($"Synced materials. Count `{materials.Count}`.");
 
-                            var printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
+                            List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdatePrintersAsync(printers);
                             LogToConsole($"Synced printers. Count `{printers.Count}`.");
 
-                            var files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
+                            List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateFilesAsync(files);
                             LogToConsole($"Synced files. Count `{files.Count}`.");
 
-                            var customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
+                            List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateCustomersAsync(customers);
                             LogToConsole($"Synced customers. Count `{customers.Count}`.");
 
-                            var calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                            List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateCalculationsAsync(calculations);
                             LogToConsole($"Synced calculations. Count `{calculations.Count}`.");
 
-                            var calculationProfiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
+                            List<Calculation3dProfile> calculationProfiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateCalculationProfilesAsync(calculationProfiles);
                             LogToConsole($"Synced calculation profiles. Count `{calculationProfiles.Count}`.");
 
                             break;
                         case "local":
-                            var settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
+                            Dictionary<string, Tuple<object, Type>> settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
                             FirebaseUserData userData = await FirebaseHandler.Instance.GetUserDataAsync<FirebaseUserData>();
                             if (userData is not null)
                             {
@@ -397,11 +404,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                var path = FileManager.SaveFile("Database file|*.db", DatabaseHandler.GetDatabaseFileName(kind: DatabaseKind.Data));
+                string path = FileManager.SaveFile("Database file|*.db", DatabaseHandler.GetDatabaseFileName(kind: DatabaseKind.Data));
                 if (!string.IsNullOrEmpty(path))
                 {
                     File.Copy(DatabaseHandler.GetDatabaseFilePath(kind: DatabaseKind.Data), path, true);
-                    var info = new FileInfo(path);
+                    FileInfo info = new FileInfo(path);
                     LogToConsole($"Database successfully saved to `{info.DirectoryName}");
                     await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogBackupSucceededHeadline,

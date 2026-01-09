@@ -14,27 +14,27 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         #region Address
 
         [ObservableProperty]
-        string supplement = string.Empty;
+        public partial string Supplement { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string street = string.Empty;
+        public partial string Street { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string zip = string.Empty;
+        public partial string Zip { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string city = string.Empty;
+        public partial string City { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string countryCode = string.Empty;
+        public partial string CountryCode { get; set; } = string.Empty;
 
         #endregion
 
@@ -48,8 +48,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Address? address = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
