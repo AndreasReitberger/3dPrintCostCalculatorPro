@@ -165,8 +165,8 @@ namespace PrintCostCalculator3d.Models.Settings
             cryptoStream.FlushFinalBlock();
 
             byte[] cipher = salt;
-            cipher = cipher.Concat(iv).ToArray();
-            cipher = cipher.Concat(memoryStream.ToArray()).ToArray();
+            cipher = [.. cipher, .. iv];
+            cipher = [.. cipher, .. memoryStream.ToArray()];
 
             memoryStream.Close();
             cryptoStream.Close();
@@ -176,9 +176,9 @@ namespace PrintCostCalculator3d.Models.Settings
 
         static byte[] Decrypt(byte[] cipherWithSaltAndIv, string password)
         {
-            byte[] salt = cipherWithSaltAndIv.Take(KeySize / 8).ToArray(); // 256 bits / 8 bits = 32 bytes
-            byte[] iv = cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8).ToArray(); // Skip 32 bytes, take 32 Bytes iv
-            byte[] cipher = cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2)).ToArray(); // Skip 64 bytes, take cipher bytes (length - 64)
+            byte[] salt = [.. cipherWithSaltAndIv.Take(KeySize / 8)]; // 256 bits / 8 bits = 32 bytes
+            byte[] iv = [.. cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8)]; // Skip 32 bytes, take 32 Bytes iv
+            byte[] cipher = [.. cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2))]; // Skip 64 bytes, take cipher bytes (length - 64)
 
             using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, Iterations);
             byte[] key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes

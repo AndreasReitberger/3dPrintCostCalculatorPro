@@ -308,10 +308,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     Console += string.Format("{0}: {1}\n", Strings.FileName, filename);
                                     Console += string.Format("{0} {1}\n", Strings.LabelCurrentPath, path);
                                 });
-                                List<string> files = Directory
+                                List<string> files = [.. Directory
                                     .EnumerateFiles(path) //<--- .NET 4.5
-                                    .Where(f => f.ToLower().EndsWith(".gcode") || f.ToLower().EndsWith(".gco") || f.ToLower().EndsWith(".g"))
-                                    .ToList();
+                                    .Where(f => f.ToLower().EndsWith(".gcode") || f.ToLower().EndsWith(".gco") || f.ToLower().EndsWith(".g"))];
                                 foreach (string f in files)
                                 {
                                     string nFilename = Path.GetFileName(f);

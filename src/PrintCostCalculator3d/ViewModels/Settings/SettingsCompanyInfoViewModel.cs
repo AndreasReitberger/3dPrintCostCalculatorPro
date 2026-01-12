@@ -251,7 +251,7 @@ namespace PrintCostCalculator3d.ViewModels
                             CompanyWebsite = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
                             CompanyEmail = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
                             CompanyLogoPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
-                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, []);
                             MaxLogoWidth = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;

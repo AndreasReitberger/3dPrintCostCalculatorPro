@@ -199,14 +199,14 @@ namespace PrintCostCalculator3d.Models
                 return;
             }
 
-            string[] log = logWatcher.LogContent.Split(new string[] { "||" }, StringSplitOptions.RemoveEmptyEntries);
-            if (log.Count() == 0)
+            string[] log = logWatcher.LogContent.Split(["||"], StringSplitOptions.RemoveEmptyEntries);
+            if (log.Length == 0)
             {
                 return;
             }
 
             Event tempEvent = new();
-            tempEvent.FullMessage = (log.Count() >= 3) ? log[2] : "";
+            tempEvent.FullMessage = (log.Length >= 3) ? log[2] : "";
             tempEvent.Error = log[1].ToLower().Contains("error");
             tempEvent.Category = log[1].ToLower() switch
             {

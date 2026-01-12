@@ -625,7 +625,7 @@
                     x:Name="btnConfigure" 
                     Margin="20"
                     VerticalAlignment="Top"
-                    Command="{Binding OpenSettingsCommand}" 
+                    Command="{Binding OpenOctoPrintSettingsCommand}" 
                     Grid.Row="2" 
                     Grid.ColumnSpan="2" 
                     HorizontalAlignment="Center"

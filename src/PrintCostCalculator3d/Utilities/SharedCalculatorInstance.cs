@@ -189,8 +189,8 @@ namespace PrintCostCalculator3d.Utilities
                 CalculationsChanged(new CalculationsChangedEventArgs()
                 {
                     Calculations = SharedCalculations,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Calculation3d>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Calculation3d>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Calculation3d>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Calculation3d>()] : [],
                     Action = e.Action,
                 });
                 if (AutoBackupOnChange)
@@ -216,8 +216,8 @@ namespace PrintCostCalculator3d.Utilities
                 GcodesChanged(new GcodesChangedEventArgs()
                 {
                     //Gcodes = this.Gcodes,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Gcode>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Gcode>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Gcode>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Gcode>()] : [],
                     Action = e.Action,
                 });
                 // Set first item in collection to selected
@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     if (e.NewItems is not null)
                     {
-                        List<Gcode> items = e.NewItems.Cast<Gcode>().ToList();
+                        List<Gcode> items = [.. e.NewItems.Cast<Gcode>()];
                         if (items is not null && items.Count > 0)
                         {
                             Gcode = items[0];
@@ -247,8 +247,8 @@ namespace PrintCostCalculator3d.Utilities
                 StlsChanged(new StlsChangedEventArgs()
                 {
                     Stls = StlFiles,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Stl>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Stl>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Stl>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Stl>()] : [],
                     Action = e.Action,
                 });
             }

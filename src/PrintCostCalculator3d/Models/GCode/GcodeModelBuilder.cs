@@ -92,7 +92,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     gcode.LayerModelGenerated = true;
-                    lineBuilders = gcodeLayers.Select(pair => pair.Value).ToList();
+                    lineBuilders = [.. gcodeLayers.Select(pair => pair.Value)];
                 });
             }
             catch (Exception exc)
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     gcode.LayerModelGenerated = true;
-                    list = gcodeLayers.Select(pair => pair.Value).ToList();
+                    list = [.. gcodeLayers.Select(pair => pair.Value)];
                 });
                 //list = layers.ToList();
             }
@@ -492,7 +492,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     }
                     else if (cmd[i].IsExtruding)
                     {
-                        lineBuilder.Add(true, new SharpDX.Vector3[] { new((float)prevX, (float)prevY, (float)prevZ), new((float)x, (float)y, (float)prevZ) });
+                        lineBuilder.Add(true, [new((float)prevX, (float)prevY, (float)prevZ), new((float)x, (float)y, (float)prevZ)]);
                         //Points.Add(new Point3D(prevX, prevY, prevZ));
                         //Points.Add(new Point3D(x, y, prevZ));
 

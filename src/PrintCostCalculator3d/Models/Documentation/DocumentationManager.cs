@@ -1,14 +1,10 @@
-﻿using PrintCostCalculator3d.Utilities;
-using PrintCostCalculator3d.Models;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Input;
 
 
 namespace PrintCostCalculator3d.Models.Documentation
 {
-    public static class DocumentationManager
+    public partial class DocumentationManager : ObservableObject
     {
         public const string DocumentationBaseUrl = @"https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
 
@@ -53,9 +49,9 @@ namespace PrintCostCalculator3d.Models.Documentation
         }
 
         #region ICommands & Actions
-        public static ICommand OpenDocumentationCommand => new RelayCommand(OpenDocumentationAction);
-
-        static void OpenDocumentationAction(object documentationIdentifier)
+        //public static ICommand OpenDocumentationCommand => new RelayCommand(OpenDocumentationAction);
+        //[RelayCommand]
+        void OpenDocumentation(object documentationIdentifier)
         {
             if (documentationIdentifier is not null)
                 OpenDocumentation((DocumentationIdentifier)documentationIdentifier);
@@ -63,28 +59,19 @@ namespace PrintCostCalculator3d.Models.Documentation
 
         public static DocumentationIdentifier GetIdentifierByAppliactionName(ApplicationName? name)
         {
-            switch (name)
+            return name switch
             {
-
-                case ApplicationName.None:
-                    return DocumentationIdentifier.Default;
-                case ApplicationName.MachineHourRateCalc:
-                    return DocumentationIdentifier.MachineHourRateCalculator;
-                case ApplicationName.RepetierServerProDashboard:
-                    return DocumentationIdentifier.RepetierServerProDashboard;
-                case ApplicationName.OctoPrintDashboard:
-                    return DocumentationIdentifier.OctoPrintDashboard;
+                ApplicationName.None => DocumentationIdentifier.Default,
+                ApplicationName.MachineHourRateCalc => DocumentationIdentifier.MachineHourRateCalculator,
+                ApplicationName.RepetierServerProDashboard => DocumentationIdentifier.RepetierServerProDashboard,
+                ApplicationName.OctoPrintDashboard => DocumentationIdentifier.OctoPrintDashboard,
                 //case ApplicationName._3dPrintingCalcualtion:
                 //    return DocumentationIdentifier._3dPrintCostCalculation;
-                case ApplicationName.Printers:
-                    return DocumentationIdentifier._3dPrinters;
-                case ApplicationName.Materials:
-                    return DocumentationIdentifier._3dMaterials;
-                case ApplicationName.Worksteps:
-                    return DocumentationIdentifier.AdditionalWorkSteps;
-                default:
-                    return DocumentationIdentifier.Default;
-            }
+                ApplicationName.Printers => DocumentationIdentifier._3dPrinters,
+                ApplicationName.Materials => DocumentationIdentifier._3dMaterials,
+                ApplicationName.Worksteps => DocumentationIdentifier.AdditionalWorkSteps,
+                _ => DocumentationIdentifier.Default,
+            };
         }
         #endregion
     }

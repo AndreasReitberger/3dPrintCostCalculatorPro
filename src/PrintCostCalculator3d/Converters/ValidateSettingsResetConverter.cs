@@ -1,8 +1,6 @@
-﻿using System;
-using System.Globalization;
+﻿using System.Globalization;
 using System.Linq;
 using System.Windows.Data;
-using PrintCostCalculator3d.Utilities;
 
 namespace PrintCostCalculator3d.Converters
 {

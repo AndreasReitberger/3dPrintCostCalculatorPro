@@ -14,7 +14,7 @@ namespace PrintCostCalculator3d.Converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (VisibilityState == null || VisibilityState.Length == 0)
-                VisibilityState = new OctoPrintConnectionStates[] { OctoPrintConnectionStates.Operational, OctoPrintConnectionStates.Printing };
+                VisibilityState = [OctoPrintConnectionStates.Operational, OctoPrintConnectionStates.Printing];
 
             return value is OctoPrintConnectionStates state && VisibilityState.Any(st => st == state) ? Visibility.Collapsed : Visibility.Visible;
         }

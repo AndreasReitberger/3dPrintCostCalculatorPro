@@ -872,7 +872,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 AppData.DefaultMaterialTypes :
                                 await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
                             if (presetMaterialTypes?.Count == 0)
-                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes.ToList());
+                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync([.. GlobalStaticConfiguration.DefaultMaterialTypes]);
                             else
                                 await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(presetMaterialTypes?.ToList());
 
@@ -1165,7 +1165,7 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Settings
-        void OpenSettings()
+        new void OpenSettings()
         {
             // Save current language code
             if (string.IsNullOrEmpty(CultureCode))

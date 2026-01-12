@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -27,7 +28,6 @@ namespace PrintCostCalculator3d.ViewModels
     public partial class RepetierControlPanelViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
         readonly DispatcherTimer _dispatcherTimer = new();
         #endregion
 
@@ -309,7 +309,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsLoadingFiles { get; set; } = false;
 
         [ObservableProperty]
-        public partial ObservableCollection<RepetierModel> Files { get; set; } = [];
+        public new partial ObservableCollection<RepetierModel> Files { get; set; } = [];
 
         [ObservableProperty]
         public partial ObservableCollection<string> ModelGroups { get; set; } = [];
@@ -406,7 +406,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsPrinterOnline { get; set; } = true;
 
         [ObservableProperty]
-        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
         public partial RepetierPrinterViewInfo? PrinterView { get; set; }
@@ -476,9 +476,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor
-        public RepetierControlPanelViewModel(IDialogCoordinator dialog, string printer, RepetierClient server)
+        public RepetierControlPanelViewModel(IDialogCoordinator dialog, string printer, RepetierClient server) : base(dialog)
         {
-            _dialogCoordinator = dialog;
+            DialogCoordinator = dialog;
             Printer = printer;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -569,7 +569,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
                 Server = RepetierClient.Instance;
-                await RefreshDashboardAction();
+                await RefreshDashboard();
                 Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
             }
             catch (Exception exc)
@@ -875,8 +875,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -934,7 +935,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -944,8 +945,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region HostView
-        public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshDashboardAction()));
-        async Task RefreshDashboardAction()
+        //public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshDashboard()));
+        [RelayCommand]
+        async Task RefreshDashboard()
         {
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
@@ -954,16 +956,15 @@ namespace PrintCostCalculator3d.ViewModels
             });
             try
             {
-                Task[] tasks = new Task[]
-                {
-                    FetchSettingsAction(),
-                    FetchCurrentPrintInfoAction(),
-                    FetchPrinterStateAction(),
-                    RefreshMessagesAction(),
-                    RefreshModelListAction(),
-                };
+                Task[] tasks =
+                [
+                    FetchSettings(),
+                    FetchCurrentPrintInfo(),
+                    FetchPrinterState(),
+                    RefreshMessages(),
+                    RefreshModelList(),
+                ];
                 await Task.WhenAll(tasks);
-
             }
             catch (Exception exc)
             {
@@ -977,8 +978,9 @@ namespace PrintCostCalculator3d.ViewModels
             });
         }
 
-        public ICommand RefreshSettingsCommand => new RelayCommand(async (p) => await FetchSettingsAction());
-        async Task FetchSettingsAction()
+        //public ICommand RefreshSettingsCommand => new RelayCommand(async (p) => await FetchSettings());
+        [RelayCommand]
+        async Task FetchSettings()
         {
             try
             {
@@ -1011,8 +1013,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand FetchCurrentPrintInfoCommand => new RelayCommand(async (p) => await FetchCurrentPrintInfoAction());
-        async Task FetchCurrentPrintInfoAction()
+        //public ICommand FetchCurrentPrintInfoCommand => new RelayCommand(async (p) => await FetchCurrentPrintInfo());
+        [RelayCommand]
+        async Task FetchCurrentPrintInfo()
         {
             try
             {
@@ -1044,8 +1047,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand FetchPrinterStateCommand => new RelayCommand(async (p) => await FetchPrinterStateAction());
-        async Task FetchPrinterStateAction()
+        //public ICommand FetchPrinterStateCommand => new RelayCommand(async (p) => await FetchPrinterState());
+        [RelayCommand]
+        async Task FetchPrinterState()
         {
             try
             {
@@ -1079,8 +1083,10 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand RefreshMessagesCommand => new RelayCommand(async (p) => await FetchPrinterStateAction());
-        async Task RefreshMessagesAction()
+        
+        //public ICommand RefreshMessagesCommand => new RelayCommand(async (p) => await FetchPrinterState());
+        [RelayCommand]
+        async Task RefreshMessages()
         {
             try
             {
@@ -1113,8 +1119,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsRefreshing = false);
         }
-        public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelListAction()));
-        async Task RefreshModelListAction()
+
+        //public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelList()));
+        async Task RefreshModelList()
         {
             try
             {
@@ -1139,7 +1146,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerProOfflineHeadline,
                             Strings.DialogRepetierServerProOfflineContent
                             );
@@ -1147,7 +1154,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1167,25 +1174,25 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Drag and Drop
-        public ICommand OnDropFilesCommand => new RelayCommand(async (p) => await OnDropFilesAction(p));
-        async Task OnDropFilesAction(object p)
+        //public ICommand OnDropFilesCommand => new RelayCommand(async (p) => await OnDropFilesAction(p));
+        async Task OnDropFiles(object p)
         {
             try
             {
-                DragEventArgs args = p as DragEventArgs;
+                DragEventArgs? args = p as DragEventArgs;
                 if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        List<string> collection = files.Where(file => GlobalStaticConfiguration.Gcode_ValidFileTypes.Contains(Path.GetExtension(file).ToLower())).ToList();
-                        if (files.Count() > 0)
+                        List<string> collection = [.. files.Where(file => GlobalStaticConfiguration.Gcode_ValidFileTypes.Contains(Path.GetExtension(file).ToLower()))];
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {
                                 try
                                 {
-                                    await OpenAndSendGcodeFileAction(collection);
+                                    await OpenAndSendGcodeFile(collection);
                                 }
                                 catch (Exception exc)
                                 {
@@ -1206,8 +1213,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Printer Control Commands
-        public ICommand EmergencyStopPrintCommand => new RelayCommand(async (p) => await EmergencyStopPrintAction());
-        async Task EmergencyStopPrintAction()
+        //public ICommand EmergencyStopPrintCommand => new RelayCommand(async (p) => await EmergencyStopPrint());
+        async Task EmergencyStopPrint()
         {
             if (Server.IsReady)
             {
@@ -1215,7 +1222,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1223,8 +1230,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand SetSpeedCommand => new RelayCommand(async (p) => await SetSpeedAction());
-        async Task SetSpeedAction()
+        //public ICommand SetSpeedCommand => new RelayCommand(async (p) => await SetSpeed());
+        [RelayCommand]
+        async Task SetSpeed()
         {
             if (Server.IsReady)
             {
@@ -1241,15 +1249,16 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
             }
         }
 
-        public ICommand SetFlowCommand => new RelayCommand(async (p) => await SetFlowAction());
-        async Task SetFlowAction()
+        //public ICommand SetFlowCommand => new RelayCommand(async (p) => await SetFlow());
+        [RelayCommand]
+        async Task SetFlow()
         {
             if (Server.IsReady)
             {
@@ -1266,7 +1275,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1274,12 +1283,13 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand SetExtruderTempCommand => new RelayCommand(async (p) => await SetExtruderTempAction(p));
-        async Task SetExtruderTempAction(object parameter)
+        //public ICommand SetExtruderTempCommand => new RelayCommand(async (p) => await SetExtruderTempAction(p));
+        [RelayCommand]
+        async Task SetExtruderTemperature(object parameter)
         {
             if (Server.IsReady)
             {
-                string extruder = parameter as string;
+                string? extruder = parameter as string;
                 _ = int.TryParse(extruder, out int extruderNumber);
                 if (extruderNumber >= 0)
                 {
@@ -1303,7 +1313,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1311,8 +1321,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand SetHeatbedTempCommand => new RelayCommand(async (p) => await SetHeatbedTempAction());
-        async Task SetHeatbedTempAction()
+        //public ICommand SetHeatbedTempCommand => new RelayCommand(async (p) => await SetHeatbedTemperature());
+        [RelayCommand]
+        async Task SetHeatbedTemperature()
         {
             if (Server.IsReady)
             {
@@ -1333,7 +1344,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1341,8 +1352,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand SetHeatedChamberTempCommand => new RelayCommand(async (p) => await SetHeatedChamberTempAction());
-        async Task SetHeatedChamberTempAction()
+        //public ICommand SetHeatedChamberTempCommand => new RelayCommand(async (p) => await SetHeatedChamberTemperature());
+        [RelayCommand]
+        async Task SetHeatedChamberTemperature()
         {
             if (Server.IsReady)
             {
@@ -1363,7 +1375,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             else
             {
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRepetierServerProNotConfiguredHeadline,
                     Strings.DialogRepetierServerProNotConfiguredContent
                     );
@@ -1371,8 +1383,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand SetFanCommand => new RelayCommand(async (p) => await SetFanAction());
-        async Task SetFanAction()
+        //public ICommand SetFanCommand => new RelayCommand(async (p) => await SetFan());
+        [RelayCommand]
+        async Task SetFan()
         {
             if (Server.IsReady)
             {
@@ -1397,7 +1410,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierServerProNotConfiguredHeadline,
                         Strings.DialogRepetierServerProNotConfiguredContent
                         );
@@ -1408,14 +1421,15 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Template Commands
-        public ICommand DeleteModelFromTemplateCommand => new RelayCommand(async (p) => await DeleteModelFromTemplateAction(p));
-        async Task DeleteModelFromTemplateAction(object obj)
+        //public ICommand DeleteModelFromTemplateCommand => new RelayCommand(async (p) => await DeleteModelFromTemplateAction(p));
+        [RelayCommand]
+        async Task DeleteModelFromTemplate(object obj)
         {
             if (obj is not RepetierModel model)
             {
                 return;
             }
-            MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+            MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierDeleteModelsHeadline,
                         Strings.DialogRepetierDeleteModelsContent,
                         MessageDialogStyle.AffirmativeAndNegative
@@ -1423,18 +1437,19 @@ namespace PrintCostCalculator3d.ViewModels
             if (result == MessageDialogResult.Affirmative)
             {
                 _ = await Server.DeleteModelFromServerAsync(model);
-                await RefreshModelListAction();
+                await RefreshModelList();
             }
         }
 
-        public ICommand PrintModelFromTemplateCommand => new RelayCommand(async (p) => await PrintModelFromTemplateAction(p));
-        async Task PrintModelFromTemplateAction(object obj)
+        //public ICommand PrintModelFromTemplateCommand => new RelayCommand(async (p) => await PrintModelFromTemplateAction(p));
+        [RelayCommand]
+        async Task PrintModelFromTemplate(object obj)
         {
             if (obj is not RepetierModel model)
             {
                 return;
             }
-            MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+            MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierPrintModelHeadline,
                         string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
                         MessageDialogStyle.AffirmativeAndNegative
@@ -1445,16 +1460,16 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand PrintModelCommand => new RelayCommand(async (p) => await PrintModelAction());
-        async Task PrintModelAction()
+        //public ICommand PrintModelCommand => new RelayCommand(async (p) => await PrintModel());
+        [RelayCommand]
+        async Task PrintModel()
         {
-            RepetierModel model = SelectedModelView.Model;
+            RepetierModel? model = SelectedModelView?.Model;
             if (model == null)
             {
                 return;
             }
-
-            MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+            MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierPrintModelHeadline,
                         string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
                         MessageDialogStyle.AffirmativeAndNegative
@@ -1465,8 +1480,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenMessageFromTemplateCommand => new RelayCommand(async (p) => await OpenMessageFromTemplateAction(p));
-        async Task OpenMessageFromTemplateAction(object obj)
+        //public ICommand OpenMessageFromTemplateCommand => new RelayCommand(async (p) => await OpenMessageFromTemplateAction(p));
+        [RelayCommand]
+        async Task OpenMessageFromTemplate(object obj)
         {
             try
             {
@@ -1478,15 +1494,15 @@ namespace PrintCostCalculator3d.ViewModels
                 CustomDialog _dialog = new() { Title = Strings.Message };
                 RepetierMessageDialogViewModel newRepetierServerMessageDialogViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     bool deleted = await Server.RemoveMessageAsync(message);
                     if (deleted)
                     {
-                        await RefreshMessagesAction();
+                        await RefreshMessages();
                     }
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
                 message
                 );
@@ -1494,7 +1510,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newRepetierServerMessageDialogViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -1503,15 +1519,16 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteMessageFromTemplateCommand => new RelayCommand(async (p) => await DeleteMessageFromTemplateAction(p));
-        async Task DeleteMessageFromTemplateAction(object obj)
+        //public ICommand DeleteMessageFromTemplateCommand => new RelayCommand(async (p) => await DeleteMessageFromTemplateAction(p));
+        [RelayCommand]
+        async Task DeleteMessageFromTemplate(object obj)
         {
             if (obj is not RepetierMessage message)
             {
                 return;
             }
 
-            MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+            MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierDeleteMessageHeadline,
                         Strings.DialogRepetierDeleteMessageContent,
                         MessageDialogStyle.AffirmativeAndNegative
@@ -1522,19 +1539,20 @@ namespace PrintCostCalculator3d.ViewModels
                 //Refresh models list
                 if (deleted)
                 {
-                    await RefreshMessagesAction();
+                    await RefreshMessages();
                 }
             }
         }
 
         #endregion
 
-        public ICommand OpenWebCamCommand => new RelayCommand(async (p) => await OpenWebCamAction());
-        async Task OpenWebCamAction()
+        //public ICommand OpenWebCamCommand => new RelayCommand(async (p) => await OpenWebCam());
+        [RelayCommand]
+        async Task OpenWebCam()
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogDownloadWebCamVersionHeadline,
                     Strings.DialogDownloadWebCamVersionContent,
                     MessageDialogStyle.AffirmativeAndNegative,
@@ -1556,8 +1574,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ConnectCommand => new RelayCommand(async (p) => await ConnectAction());
-        async Task ConnectAction()
+        //public ICommand ConnectCommand => new RelayCommand(async (p) => await Connect());
+        [RelayCommand]
+        async Task Connect()
         {
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
@@ -1574,11 +1593,11 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         _dispatcherTimer.Start();
                         //OnViewVisible();
-                        await RefreshDashboardAction();
+                        await RefreshDashboard();
                     }
                     else
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerProOfflineHeadline,
                             Strings.DialogRepetierServerProOfflineContent
                             );
@@ -1586,7 +1605,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierServerProNotConfiguredHeadline,
                         Strings.DialogRepetierServerProNotConfiguredContent
                         );
@@ -1600,8 +1619,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand OpenRepetierServerProCommand => new RelayCommand(async (p) => await OpenRepetierServerProAction());
-        async Task OpenRepetierServerProAction()
+        //public ICommand OpenRepetierServerProCommand => new RelayCommand(async (p) => await OpenRepetierServerPro());
+        [RelayCommand]
+        async Task OpenRepetierServerPro()
         {
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
@@ -1614,7 +1634,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     catch (Exception)
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerProOfflineHeadline,
                             Strings.DialogRepetierServerProOfflineContent
                             );
@@ -1622,7 +1642,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierServerProNotConfiguredHeadline,
                         Strings.DialogRepetierServerProNotConfiguredContent
                         );
@@ -1636,12 +1656,13 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand DeleteSelectedModelsCommand => new RelayCommand(async (p) => await DeleteSelectedModelsAction());
-        async Task DeleteSelectedModelsAction()
+        //public ICommand DeleteSelectedModelsCommand => new RelayCommand(async (p) => await DeleteSelectedModels());
+        [RelayCommand]
+        async Task DeleteSelectedModels()
         {
             try
             {
-                MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierDeleteModelsHeadline,
                             Strings.DialogRepetierDeleteModelsContent,
                             MessageDialogStyle.AffirmativeAndNegative
@@ -1654,7 +1675,7 @@ namespace PrintCostCalculator3d.ViewModels
                         RepetierModel model = ModelViewInfos.Model;
                         _ = await Server.DeleteModelFromServerAsync(model);
                     }
-                    await RefreshModelListAction();
+                    await RefreshModelList();
                 }
             }
             catch (Exception exc)
@@ -1663,8 +1684,10 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
-        async Task RefreshPrinterListAction()
+
+        //public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterList());
+        [RelayCommand]
+        async Task RefreshPrinterList()
         {
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
             try
@@ -1682,7 +1705,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerProOfflineHeadline,
                             Strings.DialogRepetierServerProOfflineContent
                             );
@@ -1690,7 +1713,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierServerProNotConfiguredHeadline,
                         Strings.DialogRepetierServerProNotConfiguredContent
                         );
@@ -1704,33 +1727,34 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand OpenAndSendGcodeFileCommand => new RelayCommand(async (p) => await OpenAndSendGcodeFileAction(p));
-        async Task OpenAndSendGcodeFileAction(object parameter)
+        //public ICommand OpenAndSendGcodeFileCommand => new RelayCommand(async (p) => await OpenAndSendGcodeFileAction(p));
+        [RelayCommand]
+        async Task OpenAndSendGcodeFile(object parameter)
         {
             try
             {
                 ObservableCollection<_File> gcodes = [];
-                if (parameter is List<string> files && files.Count() > 0)
+                if (parameter is List<string> files && files.Count > 0)
                 {
-                    gcodes = new ObservableCollection<_File>(files.Select(f => new _File()
+                    gcodes = new ObservableCollection<_File>([.. files.Select(f => new _File()
                     {
                         FileName = Path.GetFileName(f),
                         FilePath = f,
-                    }).ToList());
+                    })]);
                 }
 
                 CustomDialog _dialog = new() { Title = Strings.UploadFiles };
                 RepetierUploadModelDialogViewModel newRepetierServerUploadModelDialogViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    await RefreshModelListAction();
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await RefreshModelList();
 
                 }, async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    await RefreshModelListAction();
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await RefreshModelList();
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 Printer,
                 gcodes.Count > 0 ? gcodes : null
                 );
@@ -1738,7 +1762,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newRepetierServerUploadModelDialogViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -1747,8 +1771,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
-        async Task SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        async Task SelectedPrinterChanged(object p)
         {
             try
             {
@@ -1767,12 +1792,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         #region External Commands
-        public ICommand RestartRepetierServerProCommand => new RelayCommand(async (p) => await RestartRepetierServerProAction());
-        async Task RestartRepetierServerProAction()
+        //public ICommand RestartRepetierServerProCommand => new RelayCommand(async (p) => await RestartRepetierServerPro());
+        [RelayCommand]
+        async Task RestartRepetierServerPro()
         {
             try
             {
-                MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerRestartHeadline,
                             Strings.DialogRepetierServerRestartContent,
                             MessageDialogStyle.AffirmativeAndNegative
@@ -1792,12 +1818,14 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand ShutdownRepetierServerProCommand => new RelayCommand(async (p) => await ShutdownRepetierServerProAction());
-        async Task ShutdownRepetierServerProAction()
+
+        //public ICommand ShutdownRepetierServerProCommand => new RelayCommand(async (p) => await ShutdownRepetierServerPro());
+        [RelayCommand]
+        async Task ShutdownRepetierServerPro()
         {
             try
             {
-                MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerShutdownHeadline,
                             Strings.DialogRepetierServerShutdownContent,
                             MessageDialogStyle.AffirmativeAndNegative
@@ -1832,11 +1860,11 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                Task[] tasks = new Task[]
-                {
+                Task[] tasks =
+                [
                     OnRefreshPrinterState(),
                     OnRefreshCurrentJobInfo(),
-                };
+                ];
                 await Task.WhenAll(tasks);
             }
             catch (Exception exc)
@@ -1980,7 +2008,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (ShowNote)
                 {
-                    MessageDialogResult note = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult note = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRemoteControlPrintersHeadline,
                         string.Format(Strings.DialogRemoteControlPrintersFormatContent, Strings.RepetierServerPro),
                         MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
@@ -2005,15 +2033,15 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 //await InitServer();
-                await ConnectAction();
+                await Connect();
                 await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));
                     if (ShowNote)
                     {
-                        MessageDialogResult note = await _dialogCoordinator.ShowMessageAsync(this,
+                        MessageDialogResult note = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRemoteControlPrintersHeadline,
                         string.Format(Strings.DialogRemoteControlPrintersFormatContent, Strings.RepetierServerPro),
                         MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()

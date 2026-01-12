@@ -36,7 +36,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
         public partial OctoPrintPrinter? SelectedPrinter { get; set; }
@@ -165,7 +165,7 @@ namespace PrintCostCalculator3d.ViewModels
             view.Filter = o =>
             {
                 OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;
-                List<string>? elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
+                List<string>? elements = modelInfo?.Model.Path.Split(["/"], StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
 
                 if (elements?.Count == 0)
                 {
@@ -255,7 +255,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region GoToSettings
         //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettings());
         [RelayCommand]
-        void OpenSettings()
+        void OpenOctoPrintSettings()
         {
             EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
             // Close dialog

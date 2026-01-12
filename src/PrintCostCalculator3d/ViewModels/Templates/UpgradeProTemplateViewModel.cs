@@ -1,21 +1,15 @@
-﻿using CommunityToolkit.Mvvm.Input;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Templates
 {
     public partial class UpgradeProTemplateViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Constructor, LoadSettings
-        public UpgradeProTemplateViewModel(IDialogCoordinator dialog)
+        public UpgradeProTemplateViewModel(IDialogCoordinator dialog) : base(dialog)
         {
-            _dialogCoordinator = dialog;
+            DialogCoordinator = dialog;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -30,16 +24,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        #endregion
-
-        #region ICommand & Actions
-
-        #region Pro Version
-        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoPro());
-        [RelayCommand]
-        Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator);
-        #endregion
-
         #endregion
 
         #region Methods

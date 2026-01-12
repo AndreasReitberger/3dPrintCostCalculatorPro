@@ -138,7 +138,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 

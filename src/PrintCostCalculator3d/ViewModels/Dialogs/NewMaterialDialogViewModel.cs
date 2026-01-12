@@ -543,7 +543,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         return p?.Family == materialKind;
                     };
 
-                    List<Material3dType> filteredItems = view.Cast<Material3dType>().ToList();
+                    List<Material3dType> filteredItems = [.. view.Cast<Material3dType>()];
                     if (filteredItems.Count > 0)
                     {
                         Material3dType? typeFound = filteredItems.FirstOrDefault(type => type?.Id == TypeOfMaterial?.Id);

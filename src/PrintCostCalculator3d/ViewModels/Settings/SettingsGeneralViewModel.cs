@@ -131,8 +131,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [ObservableProperty]
         public partial string OverwriteCultureCode { get; set; }
-
-        partial void OnOverwriteCultureCodeChanged(string? oldValue, string newValue)
+        partial void OnOverwriteCultureCodeChanged(string oldValue, string newValue)
         {
             if (!IsLoading)
             {
@@ -193,7 +192,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = instance;
             IsLicenseValid = LicenseManager.LicensesIsValid;
-            Cultures = new ObservableCollection<CultureInfo>(CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture).ToList());
+            Cultures = new ObservableCollection<CultureInfo>([.. CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture)]);
         }
         void General_ApplicationList_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {

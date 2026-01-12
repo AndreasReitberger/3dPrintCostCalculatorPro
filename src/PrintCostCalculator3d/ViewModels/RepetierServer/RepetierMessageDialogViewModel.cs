@@ -7,10 +7,6 @@ namespace PrintCostCalculator3d.ViewModels
 {
     public partial class RepetierMessageDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
 
         [ObservableProperty]
@@ -20,12 +16,12 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Constructor
         public RepetierMessageDialogViewModel(Action<RepetierMessageDialogViewModel> saveCommand,
-            Action<RepetierMessageDialogViewModel> cancelHandler, RepetierMessage message, IDialogCoordinator dialogCoordinator = null)
+            Action<RepetierMessageDialogViewModel> cancelHandler, RepetierMessage message, IDialogCoordinator? dialogCoordinator = null) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator ?? DialogCoordinator.Instance;
+            DialogCoordinator = dialogCoordinator ??  MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;

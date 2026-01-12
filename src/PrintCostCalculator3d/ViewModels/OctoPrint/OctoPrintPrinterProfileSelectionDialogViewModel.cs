@@ -30,6 +30,9 @@ namespace PrintCostCalculator3d.ViewModels
         public partial OctoPrintPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
+        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
+
+        [ObservableProperty]
         public partial string Printer { get; set; } = string.Empty;
 
         [ObservableProperty]
@@ -44,7 +47,7 @@ namespace PrintCostCalculator3d.ViewModels
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler,
             OctoPrintClient instance,
             IDialogCoordinator dialogCoordinator
-            )
+            ) : base(dialogCoordinator)
         {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));

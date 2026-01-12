@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -141,8 +142,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ICommand CancelCommand { get; }
 
         #region Dialogs
-        public ICommand AddNewAddressCommand => new RelayCommand(async (p) => await AddNewAddressAction());
-        async Task AddNewAddressAction()
+        //public ICommand AddNewAddressCommand => new RelayCommand(async (p) => await AddNewAddress());
+        [RelayCommand]
+        async Task AddNewAddress()
         {
             try
             {

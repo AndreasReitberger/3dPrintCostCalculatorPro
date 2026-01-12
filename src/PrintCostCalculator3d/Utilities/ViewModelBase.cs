@@ -3,6 +3,7 @@ using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
 using log4net;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Models.Settings;
@@ -20,6 +21,12 @@ namespace PrintCostCalculator3d.Utilities
     [SupportedOSPlatform("windows")]
     public partial class ViewModelBase : ObservableObject//, INotifyPropertyChanged
     {
+        #region Dialog
+        [ObservableProperty]
+        public partial IDialogCoordinator? DialogCoordinator { get; set; }
+
+        #endregion
+
         #region OnPropertyChanged
         /**/
 #if !NET6_0_OR_GREATER
@@ -42,7 +49,7 @@ namespace PrintCostCalculator3d.Utilities
             this.OnPropertyChanged(propertyName);
             return true;
         }
-#endif 
+#endif
         #endregion
 
         #region Logger
@@ -143,7 +150,6 @@ namespace PrintCostCalculator3d.Utilities
 
         [ObservableProperty]
         public partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
-
         partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
         {
 #if FirebaseAuth
@@ -359,6 +365,11 @@ namespace PrintCostCalculator3d.Utilities
         #region Ctor
         public ViewModelBase()
         {
+            InitializeFirebase();
+        }
+        public ViewModelBase(IDialogCoordinator dialogCoordinator)
+        {
+            DialogCoordinator = dialogCoordinator;
             InitializeFirebase();
         }
 
@@ -683,6 +694,18 @@ namespace PrintCostCalculator3d.Utilities
             }
         }
         #endregion
+
+        #endregion
+
+        #region Pro Version
+        [RelayCommand]
+        protected Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, DialogCoordinator);
+
+        #endregion
+
+        #region GoToSettings
+        [RelayCommand]
+        protected static void OpenSettings() => EventSystem.RedirectToSettings(SettingsViewName.Settings);
 
         #endregion
 

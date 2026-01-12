@@ -37,7 +37,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
     public partial class DashboardCalculatorViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
         CancellationTokenSource? cts;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
 
@@ -123,7 +122,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Defaults
         [ObservableProperty]
-        public partial ObservableCollection<Printer3d> DefaultPrinters { get; set; } = [];
+        public new partial ObservableCollection<Printer3d> DefaultPrinters { get; set; } = [];
         partial void OnDefaultPrintersChanged(ObservableCollection<Printer3d> value)
         {
             if (PrinterViews
@@ -137,7 +136,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public partial ObservableCollection<Material3d> DefaultMaterials { get; set; } = [];
+        public new partial ObservableCollection<Material3d> DefaultMaterials { get; set; } = [];
         partial void OnDefaultMaterialsChanged(ObservableCollection<Material3d> value)
         {
             if (MaterialViews
@@ -258,7 +257,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(TotalPrice))]
         [NotifyPropertyChangedFor(nameof(TotalPrintTime))]
-        public partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
+        public new partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
         partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.SharedCalculations = value;
 
         public double TotalPrice => Calculations?.Sum(calc => calc.TotalCosts) ?? 0;
@@ -919,7 +918,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         [ObservableProperty]
-        public partial ObservableCollection<CustomAddition> CustomAdditions { get; set; } = [];
+        public new partial ObservableCollection<CustomAddition> CustomAdditions { get; set; } = [];
         partial void OnCustomAdditionsChanged(ObservableCollection<CustomAddition> value)
         {
             if (!IsLoading)
@@ -1130,11 +1129,11 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region Constructor
-        public DashboardCalculatorViewModel(IDialogCoordinator dialog, DashboardTabContentType TabName)
+        public DashboardCalculatorViewModel(IDialogCoordinator dialog, DashboardTabContentType TabName) : base(dialog)
         {
             TabContentType = TabName;
 
-            _dialogCoordinator = dialog;
+            DialogCoordinator = dialog;
             RegisterMessages();
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -1796,7 +1795,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -1838,7 +1837,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -1880,7 +1879,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -1917,7 +1916,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -1955,7 +1954,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -1997,7 +1996,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2039,7 +2038,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2077,7 +2076,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2095,7 +2094,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 Calculation3dProfile? newProfile = null;
                 if (parameter is Calculation3dProfile profile)
                 {
-                    MessageDialogResult overwrite = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult overwrite = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOverwriteExistingProfileHeadline,
                         string.Format(Strings.DialogOverwriteExistingProfileFormatContent, profile.Name),
                         MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary,
@@ -2180,7 +2179,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 // New profile
                 if (newProfile == null)
                 {
-                    string name = await _dialogCoordinator.ShowInputAsync(this,
+                    string name = await DialogCoordinator.ShowInputAsync(this,
                         Strings.DialogInputValueHeadline,
                         string.Format(Strings.DialogInputValueFormatContent, Strings.Name),
                         new MetroDialogSettings()
@@ -2271,7 +2270,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2288,7 +2287,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (parameter is Calculation3dProfile profile)
                 {
-                    MessageDialogResult delete = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult delete = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteHeadline,
                         string.Format(Strings.DialogDeleteContent, profile.Name),
                         MessageDialogStyle.AffirmativeAndNegative,
@@ -2313,7 +2312,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2332,7 +2331,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (parameter is Calculation3dProfile profile)
                 {
-                    MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogLoadCalculationPresetsFromProfileHeadline,
                         string.Format(Strings.DialogLoadCalculationPresetsFromProfileFormatContent, profile.Name),
                         MessageDialogStyle.AffirmativeAndNegative,
@@ -2405,7 +2404,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2424,7 +2423,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 if (parameter is Calculation3dProfile profile)
                 {
-                    string name = await _dialogCoordinator.ShowInputAsync(this,
+                    string name = await DialogCoordinator.ShowInputAsync(this,
                         Strings.DialogInputValueHeadline,
                         string.Format(Strings.DialogInputValueFormatContent, Strings.Name),
                         new MetroDialogSettings()
@@ -2443,7 +2442,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -2475,11 +2474,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     break;
             }
         }
-
-        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        [RelayCommand]
-        Task GoPro() => ConfirmExternalUriHelper
-            .OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
 
         //public ICommand ClearFormCommand => new RelayCommand((p) => ClearFormAction());
         [RelayCommand]
@@ -3047,16 +3041,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CalculationResultsDialogViewModel calcResultViewModel = new(async instance =>
                 {
 
-                    await _dialogCoordinator?.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator?.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsShowingCalculationResult = false);
 
                 }, instance =>
                 {
-                    _dialogCoordinator?.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator?.HideMetroDialogAsync(this, _dialog);
                     DispatchManager.UpdateUIThreadSave(() => IsShowingCalculationResult = false);
                 }
                 , calc
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
 
                 _dialog.Content = new CalculationResultDialogView()
@@ -3064,7 +3058,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     DataContext = calcResultViewModel
                 };
                 calcResultViewModel.chart = (_dialog.Content as CalculationResultDialogView)?.costbreakdownChart;
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -3096,7 +3090,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, saveFileDialog.FileName));
                             if (result)
                             {
-                                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, saveFileDialog.FileName),
                                     MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
                                     {
@@ -3112,7 +3106,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         catch (Exception exc)
                         {
-                            _ = await _dialogCoordinator.ShowMessageAsync(this,
+                            _ = await DialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogSaveCalculationFailedHeadline,
                                 Strings.DialogSaveCalculationFailedContent
                                 );
@@ -3123,7 +3117,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRunCalculationFirstHeadline,
                         Strings.DialogRunCalculationFirstContent
                         );
@@ -3171,7 +3165,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         LogHelper.LogErrorThreadSave(logger, exc.Message);
                         EventManager.Instance.LogError(exc);
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogLoadCalculationFailedHeadline,
                             Strings.DialogLoadCalculationFailedContent
                         );
@@ -3214,7 +3208,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 };
                 NewCustomAdditionDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     CustomAddition customAddition = InstanceConverter.GetCustomAdditionFromInstance(instance);
                     await DatabaseHandler.Instance.SetCustomAdditionWithChildrenAsync(customAddition);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -3230,21 +3224,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, CustomAdditions[CustomAdditions.Count - 1].Name));
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    _dialogCoordinator
+                    DialogCoordinator
                 );
                 _dialog.Content = new NewCustomAdditionDialogView()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -3263,13 +3257,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                 SliceStlDialogViewModel newSlicerDialogViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     if (instance.SlicerName.ExecutionType == SlicerExecutionType.CLI)
                     {
                         ObservableCollection<string> files = instance.FilesForImport;
                         if (files.Count > 0)
                         {
-                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                            MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                                  Strings.DialogFilesToImportHeadline,
                                  string.Format(Strings.DialogFilesToImportFormatedContent, files.Count)
                                  );
@@ -3284,7 +3278,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     else
                     {
-                        MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                        MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogImportedSlicedGcodeFilesHeadline,
                             Strings.DialogImportedSlicedGcodeFilesContent,
                             MessageDialogStyle.AffirmativeAndNegative);
@@ -3316,9 +3310,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 _files
                 );
 
@@ -3326,13 +3320,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = newSlicerDialogViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -3365,7 +3359,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ObservableCollection<string> files = instance.FilesForImport;
                         if (files?.Count > 0)
                         {
-                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                            MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                                  Strings.DialogFilesToImportHeadline,
                                  string.Format(Strings.DialogFilesToImportFormatedContent, files.Count),
                                  MessageDialogStyle.AffirmativeAndNegative
@@ -3381,7 +3375,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     else
                     {
-                        MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                        MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogImportedSlicedGcodeFilesHeadline,
                             Strings.DialogImportedSlicedGcodeFilesContent,
                             MessageDialogStyle.AffirmativeAndNegative);
@@ -3413,7 +3407,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     _ = _childWindow.Close();
                 },
-                    _dialogCoordinator,
+                    DialogCoordinator,
                     _files
                 );
 
@@ -3449,7 +3443,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
@@ -3478,7 +3472,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRemoveSelectedFilesFromListHeadline,
                     Strings.DialogRemoveSelectedFilesFromListContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -3531,7 +3525,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 }
                 else
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOpenMultipleFileLocationsHeadline,
                         Strings.DialogOpenMultipleFileLocationsContent
                         );
@@ -3577,7 +3571,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     _ = _childWindow.Close();
                 },
-                    _dialogCoordinator,
+                    DialogCoordinator,
                     Gcode
                 );
 
@@ -3617,7 +3611,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRemoveSelectedFilesFromListHeadline,
                     Strings.DialogRemoveSelectedFilesFromListContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -3660,7 +3654,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogRemoveSelectedFilesFromListHeadline,
                     Strings.DialogRemoveSelectedFilesFromListContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -3703,7 +3697,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (parameter is File3d file)
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     string.Format(Strings.DialogDeleteSelectionFormatedHeadline, Strings.File),
                     string.Format(Strings.DialogDeleteSelectionFormatedContent, file.FileName),
                     MessageDialogStyle.AffirmativeAndNegative
@@ -3741,7 +3735,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     CustomDialog _dialog = new() { Title = Strings.ManualPrintJobInformation };
                     NewManualPrintJobInfoDialogViewModel newViewModel = new(async instance =>
                     {
-                        await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         // Either use the volume or the weight
                         double volume = -1;
                         ModelWeight? weight = null;
@@ -3772,16 +3766,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             await DatabaseHandler.Instance.SetCalculationWithChildrenAsync(Calculation);
                     }, instance =>
                     {
-                        _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     }
-                    , _dialogCoordinator
+                    , DialogCoordinator
                     , file
                     );
                     _dialog.Content = new NewManualPrintJobInfoDialog()
                     {
                         DataContext = newViewModel
                     };
-                    await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                 }
             }
             catch (Exception exc)
@@ -3809,7 +3803,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                     {
-                        await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         bool result = false;
                         foreach (ExporterTemplate template in instance.Templates)
                         {
@@ -3819,7 +3813,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         if (result)
                         {
-                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                            MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, instance.ExportPath),
                                     MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
                                     {
@@ -3834,18 +3828,18 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                     }, instance =>
                     {
-                        _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     }
                     , Calculations
                     , ExporterTarget.List
-                    , _dialogCoordinator
+                    , DialogCoordinator
                     );
 
                     _dialog.Content = new ExportCalculationsDialogView()
                     {
                         DataContext = exportCalculationsViewModel
                     };
-                    await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                 }
                 //
                 else
@@ -3859,7 +3853,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
-                                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, info.Name),
                                     MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                     {
@@ -3880,7 +3874,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         catch (Exception exc)
                         {
-                            _ = await _dialogCoordinator.ShowMessageAsync(this,
+                            _ = await DialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogSaveCalculationFailedHeadline,
                                 Strings.DialogSaveCalculationFailedContent
                                 );
@@ -3912,7 +3906,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     CustomDialog _dialog = new() { Title = Strings.Export };
                     ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                     {
-                        await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         bool result = false;
                         foreach (ExporterTemplate template in instance.SelectedTemplates)
                         {
@@ -3924,7 +3918,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                         if (result)
                         {
-                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                            MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, instance.ExportPath),
                                     MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
                                     {
@@ -3938,18 +3932,18 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         }
                     }, instance =>
                     {
-                        _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                        _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     }
                     , Calculations
                     , ExporterTarget.Single
-                    , _dialogCoordinator
+                    , DialogCoordinator
                     );
 
                     _dialog.Content = new ExportCalculationsDialogView()
                     {
                         DataContext = exportCalculationsViewModel
                     };
-                    await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
                 }
                 //
                 else
@@ -3964,7 +3958,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
-                                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                     string.Format(Strings.DialogExportToFileSucceededForamtedContent, info.Name),
                                     MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                     {
@@ -4017,7 +4011,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventCalculationSavedFormated, Calculation.Name, filePath));
                         if (result)
                         {
-                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
+                            MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExportToFileSucceededHeadline,
                                 string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
                                 MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
                                 {
@@ -4038,7 +4032,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                     catch (Exception exc)
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogSaveCalculationFailedHeadline,
                             Strings.DialogSaveCalculationFailedContent
                             );
@@ -4082,25 +4076,25 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.Export };
                 ExportCalculationDialogViewModel exportCalculationsViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     foreach (ExporterTemplate template in instance.SelectedTemplates)
                     {
                         _ = ExcelHandler.WriteCalculationToExporterTemplate(SelectedCalculationView.Calculation, instance.ExportPath, template, CultureInfo.CurrentCulture, instance.ExportAsPdf);
                     }
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , Calculations
                 , ExporterTarget.Single
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
 
                 _dialog.Content = new ExportCalculationsDialogView()
                 {
                     DataContext = exportCalculationsViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -4120,7 +4114,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (Gcode == null)
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogNoFileSelectedHeadline,
                                     Strings.DialogNoFileSelectedContent,
                                     MessageDialogStyle.Affirmative);
@@ -4129,7 +4123,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                 if (Gcode.IsOctoPrintGcodeAnalysis)
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogGcodeCannotBeSentHeadline,
                                     string.Format(Strings.DialogGcodeCannotBeSentFormatContent, Gcode.FileName)
                                     , MessageDialogStyle.Affirmative);
@@ -4191,7 +4185,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.ManualPrintJobInformation };
                 NewManualPrintJobInfoDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Either use the volume or the weight
                     double volume = -1;
                     ModelWeight? weight = null;
@@ -4225,9 +4219,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
 
                 _dialog.Content = new NewManualPrintJobInfoDialog()
@@ -4235,13 +4229,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     DataContext = newViewModel
                 };
 
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -4274,7 +4268,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -4290,7 +4284,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.BulkFileInput };
                 BulkFileInfoInputDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         if (instance?.Files is not null)
@@ -4303,21 +4297,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     });
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
                 _dialog.Content = new BulkFileInfoInputDialogView()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -4333,7 +4327,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.SelectFiles };
                 SelectGcodesDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     foreach (Gcode file in instance.SelectedGcodeFiles)
                     {
                         try
@@ -4382,7 +4376,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             {
                                 do
                                 {
-                                    printTime = await _dialogCoordinator.ShowInputAsync(this,
+                                    printTime = await DialogCoordinator.ShowInputAsync(this,
                                         Strings.DialogAddPrintTimeToFileHeadline,
                                         string.Format(Strings.DialogAddPrintTimeToFileFormatContent, file.FileName),
                                         new MetroDialogSettings()
@@ -4453,21 +4447,21 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     }
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    _dialogCoordinator
+                    DialogCoordinator
                 );
                 _dialog.Content = new SelectGcodesDialogView()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -4492,7 +4486,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.EditPrinter };
                 NewPrinterDialogViewModel newPrinterViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     Printer3d printer = InstanceConverter.GetPrinterFromInstance(instance);
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
@@ -4502,9 +4496,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await Task.Run(async () => await LoadPrintersView());
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedPrinter
                 );
 
@@ -4512,7 +4506,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = newPrinterViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -4529,7 +4523,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (parameter is Printer3d printer)
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeletePrinterHeadline, Strings.DialogDeletePrinterContent,
                         MessageDialogStyle.AffirmativeAndNegative
                         );
@@ -4591,7 +4585,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.MaintainPrinter };
                 MaintainPrinterDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Maintenance3d maintenanceRecord = InstanceConverter.GetPrinterMaintenanceFromInstance(instance);
                     if (maintenanceRecord is not null)
                     {
@@ -4601,9 +4595,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, maintenanceRecord?.Description));
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedPrinter
                 );
 
@@ -4611,13 +4605,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -4667,7 +4661,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.EditMaterial };
                 NewMaterialDialogViewModel newMaterialViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
@@ -4677,9 +4671,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                    _dialogCoordinator,
+                    DialogCoordinator,
                     selectedMaterial
                 );
 
@@ -4687,13 +4681,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = newMaterialViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -4708,7 +4702,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (parameter is Material3d material)
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteMaterialHeadline, Strings.DialogDeleteMaterialContent,
                         MessageDialogStyle.AffirmativeAndNegative
                         );
@@ -4736,7 +4730,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             try
             {
                 string? uri = parameter as string;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
+                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, DialogCoordinator);
             }
             catch (Exception exc)
             {
@@ -4755,7 +4749,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 if (p is Calculation3d calc)
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteCalculationHeadline,
                         Strings.DialogDeleteCalculationContent,
                         MessageDialogStyle.AffirmativeAndNegative
@@ -4815,7 +4809,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                        Strings.DialogDeleteSelectedCalculationsHeadline, Strings.DialogDeleteSelectedCalculationsContent,
                        MessageDialogStyle.AffirmativeAndNegative
                        );
@@ -4859,7 +4853,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 CustomDialog _dialog = new() { Title = Strings.EditWorkstep };
                 NewWorkstepDialogViewModel newWorkstepViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
@@ -4869,9 +4863,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedWorkstep
                 );
 
@@ -4879,7 +4873,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     DataContext = newWorkstepViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -4894,7 +4888,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (p is Workstep workstep)
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogDeleteWorkstepHeadline, Strings.DialogDeleteWorkstepContent,
                     MessageDialogStyle.AffirmativeAndNegative
                     );
@@ -5263,7 +5257,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 LogHelper.LogErrorThreadSave(logger, exc.Message);
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogLoadCalculationFailedHeadline,
                     Strings.DialogLoadCalculationFailedContent
                 );

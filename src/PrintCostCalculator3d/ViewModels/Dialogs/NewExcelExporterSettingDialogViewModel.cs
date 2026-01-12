@@ -60,9 +60,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ExporterTarget target,
             ExporterSettings? settings = null,
             IDialogCoordinator? dialogCoordinator = null
-            )
+            ) : base(dialogCoordinator)
         {
-            _dialogCoordinator = dialogCoordinator ?? DialogCoordinator.Instance;
+            _dialogCoordinator = dialogCoordinator ?? MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == Target).ToList();
+            Attributes = [.. ExporterAttribute.Attributes.Where(attr => attr.Target == Target)];
             if (!IsEdit && Attributes.Count > 0)
                 Property = Attributes[0];
         }

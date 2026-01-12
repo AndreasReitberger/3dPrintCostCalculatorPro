@@ -243,7 +243,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     HighlightingLoader.Load(reader, HighlightingManager.Instance);
             }
             // and register it in the HighlightingManager
-            HighlightingManager.Instance.RegisterHighlighting("Gcode Highlighting", new string[] { ".gcode", ".gc" }, customHighlighting);
+            HighlightingManager.Instance.RegisterHighlighting("Gcode Highlighting", [".gcode", ".gc"], customHighlighting);
 
         }
 

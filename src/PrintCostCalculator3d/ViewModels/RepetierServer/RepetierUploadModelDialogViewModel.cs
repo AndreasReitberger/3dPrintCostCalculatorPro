@@ -58,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -196,7 +196,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        if (files.Count() > 0)
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {

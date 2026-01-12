@@ -379,10 +379,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
                     costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
 
-                    List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = costs
+                    List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = [.. costs
                             //.Where(f => f?.FileId == file?.Id)
-                            .GroupBy(cost => cost.AttributeType)
-                            .ToList();
+                            .GroupBy(cost => cost.AttributeType)];
                     int i = 0;
                     foreach (IGrouping<CalculationAttributeType, Calculation3dChartItem> item in additionalCosts)
                     {
@@ -399,7 +398,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                         {
                             // Combine worsteps of same name
-                            List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
+                            List<IGrouping<string, Calculation3dChartItem>> combinedItems = [.. item.GroupBy(ws => ws.Name)];
                             // For worksteps, don't sum the costs, print it individually.
                             foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                             {
@@ -493,7 +492,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
 
                     // Unlinked costs
-                    List<Calculation3dChartItem> commonCosts = costs.Where(c => c.FileId == Guid.Empty).ToList();
+                    List<Calculation3dChartItem> commonCosts = [.. costs.Where(c => c.FileId == Guid.Empty)];
                     int totalFilesCount = calculation.Files.Select(file => file.Quantity)?.Sum() ?? 1;
                     int i = 0;
                     int alternate = i;
@@ -506,7 +505,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         pdfGridRow.Height = 20;
                         pdfGridRow.Cells[0].Value = $"{file.Name} ({file.Quantity}x)";
 
-                        List<Calculation3dChartItem> printCosts = costs.Where(c => c.FileId == file.Id).ToList();
+                        List<Calculation3dChartItem> printCosts = [.. costs.Where(c => c.FileId == file.Id)];
                         double fileCosts =
                             (printCosts?.Sum(printCost => printCost.Value) ?? 0) +
                             (((commonCosts?.Sum(commonCosts => commonCosts.Value) / totalFilesCount) ?? 0) * file.Quantity);
@@ -579,10 +578,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                         }
                         pdfGridHeader.Style = headerStyle;
 
-                        List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = costs
+                        List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = [.. costs
                             .Where(f => f?.FileId == file?.Id)
-                            .GroupBy(cost => cost.AttributeType)
-                            .ToList();
+                            .GroupBy(cost => cost.AttributeType)];
                         int i = 0;
                         if (settings?.ShowMarginOnCustomerExports == false)
                         {
@@ -616,7 +614,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             if (curItem?.AttributeType == CalculationAttributeType.Workstep || curItem?.AttributeType == CalculationAttributeType.ProcedureSpecificAddition)
                             {
                                 // Combine worsteps of same name
-                                List<IGrouping<string, Calculation3dChartItem>> combinedItems = item.GroupBy(ws => ws.Name).ToList();
+                                List<IGrouping<string, Calculation3dChartItem>> combinedItems = [.. item.GroupBy(ws => ws.Name)];
                                 // For worksteps, don't sum the costs, print it individually.
                                 foreach (IGrouping<string, Calculation3dChartItem> items in combinedItems)
                                 {
@@ -687,12 +685,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     }
 
                     // Unlinked, common costs
-                    List<IGrouping<string, Calculation3dChartItem>> commonCosts = costs
+                    List<IGrouping<string, Calculation3dChartItem>> commonCosts = [.. costs
                         .Where(f => f?.FileId == Guid.Empty &&
                         f.AttributeType != CalculationAttributeType.Margin &&
                         f.AttributeType != CalculationAttributeType.Workstep)
-                        .GroupBy(ws => ws.Name)
-                        .ToList();
+                        .GroupBy(ws => ws.Name)];
                     if (commonCosts?.Count > 0)
                     {
                         string common = Strings.CommonCosts;
@@ -730,7 +727,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             double value = cost.Sum(item => item.Value);
 
                             // Combine worsteps of same name
-                            List<IGrouping<string, Calculation3dChartItem>> combinedCosts = cost.GroupBy(ws => ws.Name).ToList();
+                            List<IGrouping<string, Calculation3dChartItem>> combinedCosts = [.. cost.GroupBy(ws => ws.Name)];
                             // For worksteps, don't sum the costs, print it individually.
                             foreach (IGrouping<string, Calculation3dChartItem> workstepsGroup in combinedCosts)
                             {
@@ -781,11 +778,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     }
 
                     // Worksteps
-                    List<IGrouping<string, Calculation3dChartItem>> workstepCosts = costs
+                    List<IGrouping<string, Calculation3dChartItem>> workstepCosts = [.. costs
                         .Where(f => f?.FileId == Guid.Empty && f?.AttributeType == CalculationAttributeType.Workstep)
                         //.GroupBy(cost => cost.AttributeType)
-                        .GroupBy(ws => ws.Name)
-                        .ToList();
+                        .GroupBy(ws => ws.Name)];
                     if (workstepCosts?.Count > 0)
                     {
                         string worksteps = Strings.Worksteps;
@@ -825,7 +821,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             if (curItem?.AttributeType == CalculationAttributeType.Workstep)
                             {
                                 // Combine worsteps of same name
-                                List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = workstep.GroupBy(ws => ws.Name).ToList();
+                                List<IGrouping<string, Calculation3dChartItem>> combinedWorksteps = [.. workstep.GroupBy(ws => ws.Name)];
                                 // For worksteps, don't sum the costs, print it individually.
                                 foreach (IGrouping<string, Calculation3dChartItem> workstepsGroup in combinedWorksteps)
                                 {

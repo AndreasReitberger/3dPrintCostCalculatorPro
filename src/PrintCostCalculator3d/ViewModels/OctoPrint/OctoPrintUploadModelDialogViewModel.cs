@@ -149,7 +149,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        if (files.Count() > 0)
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {

@@ -372,6 +372,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         //public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
+        [RelayCommand]
         public async Task BackupRestoreDatabase(object parameter)
         {
             try

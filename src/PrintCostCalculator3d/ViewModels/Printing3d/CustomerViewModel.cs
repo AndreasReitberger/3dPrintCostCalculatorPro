@@ -539,7 +539,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<bool> matches = [];
                     if (!string.IsNullOrEmpty(SearchText))
                     {
-                        string[] patterns = SearchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
+                        string[] patterns = SearchText.ToLower().Split([";"], StringSplitOptions.RemoveEmptyEntries);
                         if (patterns.Length == 1 || patterns.Length == 0)
                         {
                             string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;

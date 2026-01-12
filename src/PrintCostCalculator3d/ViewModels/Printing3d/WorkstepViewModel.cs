@@ -23,10 +23,6 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 {
     public partial class WorkstepViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
 
         #region WorkstepViews
@@ -86,9 +82,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion 
 
         #region Constructor, LoadSettings
-        public WorkstepViewModel(IDialogCoordinator dialog)
+        public WorkstepViewModel(IDialogCoordinator dialog) : base(dialog)
         {
-            _dialogCoordinator = dialog;
+            DialogCoordinator = dialog;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -160,7 +156,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -193,20 +189,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
-
-        #endregion
-
-        #region Pro Version
-        //public ICommand GoProCommand => new RelayCommand(async (p) => await GoPro());
-        [RelayCommand]
-        Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, _dialogCoordinator, title: Strings.DialogGoProHeadline, content: Strings.DialogGoProContent);
 
         #endregion
 
@@ -220,7 +209,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 CustomDialog _dialog = new() { Title = Strings.AddWorkstep };
                 NewWorkstepDialogViewModel newWorkstepViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
@@ -230,22 +219,22 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
 
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -282,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     _ = _childWindow.Close();
                 },
-                    _dialogCoordinator
+                    DialogCoordinator
                 );
 
                 _childWindow.Content = new NewWorkstepDialog()
@@ -295,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -310,7 +299,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             {
                 if (parameter is Workstep workstep)
                 {
-                    MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteWorkstepHeadline, Strings.DialogDeleteWorkstepContent,
                         MessageDialogStyle.AffirmativeAndNegative
                         );
@@ -338,7 +327,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                        Strings.DialogDeleteSelectedWorkstepsHeadline, Strings.DialogDeleteSelectedWorkstepsContent,
                        MessageDialogStyle.AffirmativeAndNegative
                        );
@@ -372,11 +361,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                Workstep selectedWorkstep = SelectedWorkstepView.Workstep;
+                Workstep? selectedWorkstep = SelectedWorkstepView?.Workstep;
                 CustomDialog _dialog = new() { Title = Strings.EditWorkstep };
                 NewWorkstepDialogViewModel newWorkstepViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
@@ -386,16 +375,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedWorkstep
                 );
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -417,7 +406,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 CustomDialog _dialog = new() { Title = Strings.EditWorkstep };
                 NewWorkstepDialogViewModel newWorkstepViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
@@ -427,16 +416,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedWorkstep
                 );
                 _dialog.Content = new NewWorkstepDialog()
                 {
                     DataContext = newWorkstepViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
