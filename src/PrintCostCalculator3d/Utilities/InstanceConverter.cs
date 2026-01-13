@@ -89,7 +89,7 @@ namespace PrintCostCalculator3d.Utilities
                 temp.FactorLToKg = instance.FactorLiterToKg;
                 temp.TypeOfMaterial = instance.TypeOfMaterial;
                 temp.MaterialFamily = instance.MaterialFamily;
-                temp.Attributes = instance.Attributes.ToList();
+                temp.Attributes = [.. instance.Attributes];
                 temp.SafetyDatasheet = instance.SafetyDatasheet;
                 temp.TechnicalDatasheet = instance.TechnicalDatasheet;
 
@@ -160,7 +160,7 @@ namespace PrintCostCalculator3d.Utilities
                 temp.Height = instance.Height;
                 temp.PowerConsumption = instance.PowerConsumption;
                 temp.Uri = instance.LinkToReorder;
-                temp.Attributes = instance.Attributes.ToList();
+                temp.Attributes = [.. instance.Attributes];
                 // Not implemented yet
                 temp.Maintenances = [];
                 temp.SlicerConfig = instance.SlicerConfig ?? new Printer3dSlicerConfig()

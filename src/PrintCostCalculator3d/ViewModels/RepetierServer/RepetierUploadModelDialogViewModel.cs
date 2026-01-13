@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
@@ -24,40 +25,40 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isUploading = false;
+        public partial bool IsUploading { get; set; } = false;
 
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         [ObservableProperty]
-        string uploadMessage = string.Empty;
+        public partial string UploadMessage { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string printerName = string.Empty;
+        public partial string PrinterName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        _File? gcode;
+        public partial _File? Gcode { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<_File> gcodes = [];
+        public partial ObservableCollection<_File> Gcodes { get; set; } = [];
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        string modelGroup = "#";
+        public partial string ModelGroup { get; set; } = "#";
 
         [ObservableProperty]
-        ObservableCollection<string> modelGroups = [];
+        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
 
         [ObservableProperty]
-        string selectedPrinterProfile = string.Empty;
+        public partial string SelectedPrinterProfile { get; set; } = string.Empty;
 
         [ObservableProperty]
-        RepetierPrinter? selectedPrinter;
+        public partial RepetierPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -70,8 +71,8 @@ namespace PrintCostCalculator3d.ViewModels
             ObservableCollection<_File>? files = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -82,7 +83,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Gcodes = files ?? [];
                 Server = RepetierClient.Instance;
-                Task.Run(RefreshPrinterListAction);
+                Task.Run(RefreshPrinterList);
             }
             catch (Exception exc)
             {
@@ -105,8 +106,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroupAction());
-        async Task CreateNewGroupAction()
+        //public ICommand CreateNewGroupCommand => new RelayCommand(async (p) => await CreateNewGroup());
+        [RelayCommand]
+        async Task CreateNewGroup()
         {
             try
             {
@@ -139,8 +141,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
-        void ReadGcodeFileAction()
+        //public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFile());
+        [RelayCommand]
+        void ReadGcodeFile()
         {
             try
             {
@@ -181,8 +184,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
-        void OnDropFileAction(object p)
+        //public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
+        [RelayCommand]
+        void OnDropFile(object p)
         {
             try
             {
@@ -192,7 +196,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        if (files.Count() > 0)
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {
@@ -224,12 +228,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
-        async Task SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand(async (p) => await SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        async Task SelectedPrinterChanged(object p)
         {
             try
             {
-                DragEventArgs args = p as DragEventArgs;
+                DragEventArgs? args = p as DragEventArgs;
                 if (p is not null)
                 {
                     if (SelectedPrinter is not null)
@@ -248,8 +253,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction());
-        async Task DeleteSelectedFilesAction()
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFiles());
+        [RelayCommand]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -287,13 +293,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
-        async Task UploadFilesAction()
+        //public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFiles());
+        [RelayCommand]
+        async Task UploadFiles()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true);
-                IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
+                IProgress<int> prog = new Progress<int>(OnProgressUpdateAction);
                 int i = 0;
 
                 foreach (_File f in Gcodes)
@@ -335,13 +342,14 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false);
         }
 
-        public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterListAction());
-        async Task RefreshPrinterListAction()
+        //public ICommand RefreshPrinterListCommand => new RelayCommand(async (p) => await RefreshPrinterList());
+        [RelayCommand]
+        async Task RefreshPrinterList()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                var printers = await Server.GetPrintersAsync();
+                ObservableCollection<RepetierPrinter> printers = await Server.GetPrintersAsync();
                 await DispatchManager.UpdateUIThreadSaveAsync(() => Printers = printers);
                 if (Printers?.Count > 0)
                 {
@@ -374,9 +382,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

@@ -15,13 +15,13 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        RepetierClient? selectedServer;
+        public partial RepetierClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<RepetierClient> servers = [];
+        public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        string errorMessage = string.Empty;
+        public partial string ErrorMessage { get; set; } = string.Empty;
 
         #endregion
 
@@ -34,8 +34,8 @@ namespace PrintCostCalculator3d.ViewModels
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -57,9 +57,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

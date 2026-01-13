@@ -20,7 +20,7 @@ namespace PrintCostCalculator3d.Views.Dialogs
         {
             try
             {
-                ((CalculationResultsDialogViewModel)DataContext).chart = this.costbreakdownChart;
+                ((CalculationResultsDialogViewModel)DataContext).chart = costbreakdownChart;
             }
             catch
             {

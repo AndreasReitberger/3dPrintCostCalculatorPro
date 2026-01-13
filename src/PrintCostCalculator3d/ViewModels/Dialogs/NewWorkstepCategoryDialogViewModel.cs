@@ -7,7 +7,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
     {
         #region Properties
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         #endregion
 
@@ -17,13 +17,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewWorkstepCategoryDialogViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
-
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -36,9 +34,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region ICommands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

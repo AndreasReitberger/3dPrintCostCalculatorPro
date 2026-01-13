@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Models.GCode
 
         #region Instance
         static GcodeModelBuilder _instance = null;
-        static readonly object Lock = new object();
+        static readonly object Lock = new();
         public static GcodeModelBuilder Instance
         {
             get
@@ -50,17 +50,17 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LineBuilder>> BuildGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            var lineBuilders = new List<LineBuilder>();
+            List<LineBuilder> lineBuilders = new();
             SortedDictionary<double, LineBuilder> gcodeLayers = [];
 
             try
             {
-                var Commands = gcode.Commands;
+                List<List<GcodeCommandLine>> Commands = gcode.Commands;
                 await Task.Run(() =>
                 {
                     try
                     {
-                        var temp = new List<LinesVisual3D>();
+                        List<LinesVisual3D> temp = new();
                         int i = 0;
                         foreach (List<GcodeCommandLine> commands in Commands)
                         {
@@ -92,7 +92,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     gcode.LayerModelGenerated = true;
-                    lineBuilders = gcodeLayers.Select(pair => pair.Value).ToList();
+                    lineBuilders = [.. gcodeLayers.Select(pair => pair.Value)];
                 });
             }
             catch (Exception exc)
@@ -107,24 +107,24 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LinesVisual3D>> Create2dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            var list = new List<LinesVisual3D>();
+            List<LinesVisual3D> list = new();
             //var line = new LinesVisual3D();
             SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
             //ConcurrentBag<LinesVisual3D> layers = new ConcurrentBag<LinesVisual3D>();
             try
             {
-                var Commands = gcode.Commands;
+                List<List<GcodeCommandLine>> Commands = gcode.Commands;
                 await Task.Run(() =>
                 {
                     try
                     {
-                        var temp = new List<LinesVisual3D>();
+                        List<LinesVisual3D> temp = new();
                         int i = 0;
                         //foreach (List<GCodeCommand> commands in Commands)
                         foreach (List<GcodeCommandLine> commands in Commands)
                         {
                             double z = gcode.ZHeights.Keys.ElementAt(i);
-                            var pointsPerLayer = GetLayerPointsCollection(commands, z);
+                            List<Point3D> pointsPerLayer = GetLayerPointsCollection(commands, z);
                             if (pointsPerLayer.Count > 0)
                             {
                                 Application.Current.Dispatcher.Invoke((() =>
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     gcode.LayerModelGenerated = true;
-                    list = gcodeLayers.Select(pair => pair.Value).ToList();
+                    list = [.. gcodeLayers.Select(pair => pair.Value)];
                 });
                 //list = layers.ToList();
             }
@@ -170,20 +170,20 @@ namespace PrintCostCalculator3d.Models.GCode
         public async Task<List<LinesVisual3D>> Create3dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
             gcode.IsWorking = true;
-            var list = new List<LinesVisual3D>();
+            List<LinesVisual3D> list = new();
 
             SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
 
             try
             {
-                var Commands = gcode.Commands;
-                LinesVisual3D normalmoves = new LinesVisual3D();
-                LinesVisual3D rapidmoves = new LinesVisual3D();
-                LinesVisual3D wirebox = new LinesVisual3D();
+                List<List<GcodeCommandLine>> Commands = gcode.Commands;
+                LinesVisual3D normalmoves = new();
+                LinesVisual3D rapidmoves = new();
+                LinesVisual3D wirebox = new();
 
                 await Task.Run(() =>
                 {
-                    var temp = new List<LinesVisual3D>();
+                    List<LinesVisual3D> temp = new();
                     int i = 0;
 
                     foreach (List<GcodeCommandLine> commands in Commands)
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 double prevY = 0;
                 double prevZ = z;
 
-                var cmd = Commands;
+                List<GcodeCommandLine> cmd = Commands;
                 double x = double.NegativeInfinity;
                 double y = double.NegativeInfinity;
 
@@ -322,7 +322,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     // ctx.lineWidth = 1;
                     try
                     {
-                        var test = cmd[i];
+                        GcodeCommandLine test = cmd[i];
                     }
                     catch (Exception)
                     {
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.Models.GCode
         LineBuilder BuildLineFromCommands(List<GcodeCommandLine> Commands, double z)
         {
             // https://github.com/hudbrog/gCodeViewer/blob/master/js/renderer.js
-            var lineBuilder = new LineBuilder();
+            LineBuilder lineBuilder = new();
             try
             {
                 int i = 0;
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.Models.GCode
                 double prevY = 0;
                 double prevZ = z;
 
-                var cmd = Commands;
+                List<GcodeCommandLine> cmd = Commands;
                 double x = double.NegativeInfinity;
                 double y = double.NegativeInfinity;
 
@@ -433,7 +433,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     // ctx.lineWidth = 1;
                     try
                     {
-                        var test = cmd[i];
+                        GcodeCommandLine test = cmd[i];
                     }
                     catch (Exception)
                     {
@@ -492,7 +492,7 @@ namespace PrintCostCalculator3d.Models.GCode
                     }
                     else if (cmd[i].IsExtruding)
                     {
-                        lineBuilder.Add(true, new SharpDX.Vector3[] { new SharpDX.Vector3((float)prevX, (float)prevY, (float)prevZ), new SharpDX.Vector3((float)x, (float)y, (float)prevZ) });
+                        lineBuilder.Add(true, [new((float)prevX, (float)prevY, (float)prevZ), new((float)x, (float)y, (float)prevZ)]);
                         //Points.Add(new Point3D(prevX, prevY, prevZ));
                         //Points.Add(new Point3D(x, y, prevZ));
 

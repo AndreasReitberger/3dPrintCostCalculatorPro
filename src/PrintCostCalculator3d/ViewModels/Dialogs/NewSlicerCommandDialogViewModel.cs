@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -11,16 +12,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewSlicerCommandDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Slicer3d? slicer;
+        public partial Slicer3d? Slicer { get; set; }
+
         partial void OnSlicerChanged(Slicer3d? value)
         {
             if (!IsLoading)
@@ -30,22 +29,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool autoAddFilePath = true;
+        public partial bool AutoAddFilePath { get; set; } = true;
 
         [ObservableProperty]
-        string slicerCommand = string.Empty;
+        public partial string SlicerCommand { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string outputFileFormat = "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
+        public partial string OutputFileFormat { get; set; } = "([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$";
 
         #endregion
 
         #region Slicers
         [ObservableProperty]
-        ObservableCollection<Slicer3d> slicers = [];
+        public partial ObservableCollection<Slicer3d> Slicers { get; set; } = [];
 
         #endregion
 
@@ -55,12 +54,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewSlicerCommandDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Slicer3dCommand? cmd = null
-            )
-        {
-            _dialogCoordinator = dialogCoordinator;
+            ) : base(dialogCoordinator)
+		{
+            DialogCoordinator = dialogCoordinator;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -86,7 +85,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                     EventManager.Instance.LogError(exc);
                 }
-
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
@@ -109,8 +107,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region iCommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -149,7 +148,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -159,9 +158,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Lifecycle
@@ -169,7 +168,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

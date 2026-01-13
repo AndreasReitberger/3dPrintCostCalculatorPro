@@ -1,9 +1,9 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -16,7 +16,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool checkForUpdatesAtStartup;
+        public partial bool CheckForUpdatesAtStartup { get; set; }
+
         partial void OnCheckForUpdatesAtStartupChanged(bool value)
         {
             if (!IsLoading)
@@ -26,7 +27,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool useNewUpdater = true;
+        public partial bool UseNewUpdater { get; set; } = true;
+
         partial void OnUseNewUpdaterChanged(bool value)
         {
             if (!IsLoading)
@@ -36,7 +38,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool includeAlphaVersions = false;
+        public partial bool IncludeAlphaVersions { get; set; } = false;
+
         partial void OnIncludeAlphaVersionsChanged(bool value)
         {
             if (!IsLoading)
@@ -46,7 +49,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool includeBetaVersions = true;
+        public partial bool IncludeBetaVersions { get; set; } = true;
+
         partial void OnIncludeBetaVersionsChanged(bool value)
         {
             if (!IsLoading)
@@ -68,8 +72,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -126,7 +131,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

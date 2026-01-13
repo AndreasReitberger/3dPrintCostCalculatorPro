@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Files;
@@ -15,27 +16,24 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
     public partial class ExportCalculationDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
         [ObservableProperty]
-        ExporterTarget target;
+        public partial ExporterTarget Target { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<ExporterTemplate> templates = [];
+        public partial ObservableCollection<ExporterTemplate> Templates { get; set; } = [];
 
         [ObservableProperty]
-        ExporterTemplate selectedTemplate;
+        public partial ExporterTemplate? SelectedTemplate { get; set; }
 
         [ObservableProperty]
-        IList selectedTemplates = new ArrayList();
+        public partial IList SelectedTemplates { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        string exportPath;
-        partial void OnExportPathChanged(string value)
+        public partial string ExportPath { get; set; } = string.Empty;
+		partial void OnExportPathChanged(string value)
         {
             if (!IsLoading)
             {
@@ -44,7 +42,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool exportAsPdf = false;
+        public partial bool ExportAsPdf { get; set; } = false;
         partial void OnExportAsPdfChanged(bool value)
         {
             if (!IsLoading)
@@ -62,20 +60,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ObservableCollection<Calculation3d> calculations,
             ExporterTarget target,
             IDialogCoordinator dialogCoordinator
-            )
-        {
-            _dialogCoordinator = dialogCoordinator;
+            ) : base(dialogCoordinator)
+		{
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             Target = target;
             Calculations = calculations;
 
-            Task.Run(async () => await OnViewVisibleAsync());
+            Task.Run(OnViewVisibleAsync);
         }
 
         #endregion
@@ -91,8 +89,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -117,9 +116,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             ExportAsPdf = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.ExporterExcel_LastExportAsPdf, false);
 
                             ObservableCollection<ExporterTemplate> templates = DatabaseHandler.GetSettingsObject<ObservableCollection<ExporterTemplate>>(settings, ApplicationSettingsKey.ExporterExcel_Templates, []);
-                            Templates = new ObservableCollection<ExporterTemplate>(templates
-                                .Where(template => template.ExporterTarget == Target)
-                                .ToList()
+                            Templates = new ObservableCollection<ExporterTemplate>([.. templates.Where(template => template.ExporterTarget == Target)]
                                 );
 
                             IsLoading = false;
@@ -137,7 +134,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -147,15 +144,17 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
 
-        public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
-        void BrowseFileAction() => ExportPath = FileManager.SaveFile(StaticStrings.FilterExcelFile, ExportPath);
+        //public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
+        [RelayCommand]
+        void BrowseFile() => ExportPath = FileManager.SaveFile(StaticStrings.FilterExcelFile, ExportPath);
 
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
-        void BrowseFolderAction() => ExportPath = FileManager.BrowseFolder(ExportPath);
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction());
+        [RelayCommand]
+        void BrowseFolder() => ExportPath = FileManager.BrowseFolder(ExportPath);
         #endregion
 
         #region Lifecycle
@@ -163,7 +162,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

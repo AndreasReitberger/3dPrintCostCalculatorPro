@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.ObjectModel;
@@ -17,25 +18,25 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        OctoPrintClient? octoPrintServer;
+        public partial OctoPrintClient? OctoPrintServer { get; set; }
 
         [ObservableProperty]
-        bool isReady = false;
+        public partial bool IsReady { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         [ObservableProperty]
-        OctoPrintPrinter? selectedPrinter;
+        public partial OctoPrintPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<OctoPrintPrinter> printers = [];
+        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
-        string _printer = string.Empty;
+        public partial string Printer { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string errorMessage = string.Empty;
+        public partial string ErrorMessage { get; set; } = string.Empty;
 
         #endregion
 
@@ -46,10 +47,10 @@ namespace PrintCostCalculator3d.ViewModels
             Action<OctoPrintPrinterProfileSelectionDialogViewModel> cancelHandler,
             OctoPrintClient instance,
             IDialogCoordinator dialogCoordinator
-            )
+            ) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -80,7 +81,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 if (IsOnline) // && LoadPrinterListCommand.CanExecute(null))
                 {
-                    await LoadPrinterListAction();
+                    await LoadPrinterList();
                 }
             }
             catch (Exception exc)
@@ -92,8 +93,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand(p => SelectedPrinterChangedAction(p));
-        void SelectedPrinterChangedAction(object p)
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand(p => SelectedPrinterChangedAction(p));
+        [RelayCommand]
+        void SelectedPrinterChanged(object p)
         {
             if (p is OctoPrintPrinter printer)
             {
@@ -101,8 +103,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterListAction());
-        async Task LoadPrinterListAction()
+        //public ICommand LoadPrinterListCommand => new RelayCommand(async (p) => await LoadPrinterList());
+        [RelayCommand]
+        async Task LoadPrinterList()
         {
             try
             {
@@ -154,9 +157,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

@@ -14,10 +14,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Properties
         [ObservableProperty]
-        Guid id;
+        public partial Guid Id { get; set; }
 
         [ObservableProperty]
-        string name;
+        public partial string Name { get; set; }
         partial void OnNameChanged(string value)
         {
             if (!IsLoading)
@@ -25,7 +25,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string username;
+        public partial string Username { get; set; }
         partial void OnUsernameChanged(string value)
         {
             if (!IsLoading)
@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        SecureString password = new();
+        public partial SecureString Password { get; set; } = new();
         partial void OnPasswordChanged(SecureString value)
         {
             if (!IsLoading)
@@ -45,13 +45,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
 
         [ObservableProperty]
-        bool credentialInfoChanged;
+        public partial bool CredentialInfoChanged { get; set; }
 
         [ObservableProperty]
-        bool passwordIsEmpty;
+        public partial bool PasswordIsEmpty { get; set; }
 
         [ObservableProperty]
-        bool isEdited;
+        public partial bool IsEdited { get; set; }
 
         #endregion
 
@@ -65,8 +65,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             IsLoading = true;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsEdited = isEdited;
 
@@ -97,9 +97,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

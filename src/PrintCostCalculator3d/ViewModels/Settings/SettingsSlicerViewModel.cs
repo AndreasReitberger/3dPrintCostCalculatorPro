@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using IWshRuntimeLibrary;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -18,7 +19,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Input;
 using System.Windows.Media;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
@@ -35,7 +35,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Slicers
 
         [ObservableProperty]
-        ObservableCollection<Slicer3d> slicers = [];
+        public partial ObservableCollection<Slicer3d> Slicers { get; set; } = [];
+
         partial void OnSlicersChanged(ObservableCollection<Slicer3d> value)
         {
             if (!IsLoading)
@@ -45,19 +46,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ICollectionView? slicerViews;
+        public partial ICollectionView? SlicerViews { get; set; }
 
         [ObservableProperty]
-        SlicerViewInfo? selectedSlicerView;
+        public partial SlicerViewInfo? SelectedSlicerView { get; set; }
 
         [ObservableProperty]
-        IList selectedSlicersView = new ArrayList();
+        public partial IList SelectedSlicersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Commands
         [ObservableProperty]
-        ObservableCollection<Slicer3dCommand> slicerCommands = [];
+        public partial ObservableCollection<Slicer3dCommand> SlicerCommands { get; set; } = [];
+
         partial void OnSlicerCommandsChanged(ObservableCollection<Slicer3dCommand> value)
         {
             if (!IsLoading)
@@ -67,13 +69,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ICollectionView? slicerCommandViews;
+        public partial ICollectionView? SlicerCommandViews { get; set; }
 
         [ObservableProperty]
-        Slicer3dCommand? selectedSlicerCommandView;
+        public partial Slicer3dCommand? SelectedSlicerCommandView { get; set; }
 
         [ObservableProperty]
-        IList selectedSlicerCommandsView = new ArrayList();
+        public partial IList SelectedSlicerCommandsView { get; set; } = new ArrayList();
 
         #endregion
 
@@ -82,7 +84,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Search
 
         [ObservableProperty]
-        string searchSlicer = string.Empty;
+        public partial string SearchSlicer { get; set; } = string.Empty;
+
         partial void OnSearchSlicerChanged(string value)
         {
             SlicerViews?.Refresh();
@@ -97,7 +100,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string searchSlicerCommand = string.Empty;
+        public partial string SearchSlicerCommand { get; set; } = string.Empty;
+
         partial void OnSearchSlicerCommandChanged(string value)
         {
             SlicerCommandViews?.Refresh();
@@ -149,8 +153,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommand & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -203,8 +208,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Slicer
-        public ICommand OnDropLnkFileCommand => new RelayCommand(async (p) => await OnDropLnkFileAction(p));
-        async Task OnDropLnkFileAction(object p)
+        [RelayCommand]
+        async Task OnDropLnkFile(object p)
         {
             try
             {
@@ -215,7 +220,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
 
-                        if (files.Count() > 0)
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {
@@ -284,9 +289,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewSlicerCommand => new RelayCommand(async (p) => await AddNewSlicerAction());
-
-        async Task AddNewSlicerAction()
+        [RelayCommand]
+        async Task AddNewSlicer()
         {
             try
             {
@@ -323,8 +327,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewSlicerChildWindowCommand => new RelayCommand(async (p) => await AddNewSlicerChildWindowAction());
-        async Task AddNewSlicerChildWindowAction()
+        [RelayCommand]
+        async Task AddNewSlicerChildWindow()
         {
             try
             {
@@ -370,8 +374,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSlicerCommand => new RelayCommand(async (p) => await DeleteSlicerAction(p));
-        async Task DeleteSlicerAction(object p)
+        [RelayCommand]
+        async Task DeleteSlicer(object p)
         {
             try
             {
@@ -396,8 +400,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSlicersCommand => new RelayCommand(async (p) => await DeleteSlicersAction(p));
-        async Task DeleteSlicersAction(object items)
+        [RelayCommand]
+        async Task DeleteSlicers(object items)
         {
             try
             {
@@ -427,8 +431,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedSlicersCommand => new RelayCommand(async (p) => await DeleteSelectedSlicersAction());
-        async Task DeleteSelectedSlicersAction()
+        [RelayCommand]
+        async Task DeleteSelectedSlicers()
         {
             try
             {
@@ -456,12 +460,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedSlicerCommand => new RelayCommand(async (p) => await EditSelectedSlicerAction());
-        async Task EditSelectedSlicerAction()
+        [RelayCommand]
+        async Task EditSelectedSlicer()
         {
             try
             {
-                Slicer3d selectedSlicer = SelectedSlicerView.Slicer;
+                Slicer3d? selectedSlicer = SelectedSlicerView.Slicer;
                 CustomDialog _dialog = new() { Title = Strings.EditPrinter };
                 NewSlicerDialogViewModel newSlicerViewModel = new(async instance =>
                 {
@@ -498,8 +502,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         // Edit Action from Template
-        public ICommand EditSlicerCommand => new RelayCommand(async (p) => await EditSlicerAction(p));
-        async Task EditSlicerAction(object slicer)
+        [RelayCommand]
+        async Task EditSlicer(object slicer)
         {
             try
             {
@@ -542,8 +546,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand RunSlicerFromTemplateCommand => new RelayCommand((p) => RunSlicerFromTemplateAction(p));
-        void RunSlicerFromTemplateAction(object slicer)
+        [RelayCommand]
+        static void RunSlicerFromTemplate(object slicer)
         {
             try
             {
@@ -559,8 +563,9 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand DeleteSlicerFromTemplateCommand => new RelayCommand(async (p) => await DeleteSlicerFromTemplateAction(p));
-        async Task DeleteSlicerFromTemplateAction(object obj)
+
+        [RelayCommand]
+        async Task DeleteSlicerFromTemplate(object obj)
         {
             try
             {
@@ -588,8 +593,8 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region SlicerCommands
-        public ICommand AddNewSlicerCommandCommand => new RelayCommand(async (p) => await AddNewSlicerCommandAction());
-        async Task AddNewSlicerCommandAction()
+        [RelayCommand]
+        async Task AddNewSlicerCmd()
         {
             try
             {
@@ -628,8 +633,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewSlicerCommandChildWindowCommand => new RelayCommand(async (p) => await AddNewSlicerCommandChildWindowAction());
-        async Task AddNewSlicerCommandChildWindowAction()
+        [RelayCommand]
+        async Task AddNewSlicerCmdChildWindow()
         {
             try
             {
@@ -681,8 +686,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSlicerCommandCommand => new RelayCommand(async (p) => await DeleteSlicerCommandAction(p));
-        async Task DeleteSlicerCommandAction(object p)
+        [RelayCommand]
+        async Task DeleteSlicerCmd(object p)
         {
             try
             {
@@ -707,8 +712,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSlicerCommandsCommand => new RelayCommand(async (p) => await DeleteSlicerCommandsAction(p));
-        async Task DeleteSlicerCommandsAction(object items)
+        [RelayCommand]
+        async Task DeleteSlicerCmds(object items)
         {
             try
             {
@@ -738,8 +743,8 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedSlicerCommandsCommand => new RelayCommand(async (p) => await DeleteSelectedSlicerCommandsAction());
-        async Task DeleteSelectedSlicerCommandsAction()
+        [RelayCommand]
+        async Task DeleteSelectedSlicerCmds()
         {
             try
             {
@@ -769,12 +774,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedSlicerCommandCommand => new RelayCommand(async (p) => await EditSelectedSlicerCommandAction());
-        async Task EditSelectedSlicerCommandAction()
+        //public ICommand EditSelectedSlicerCommandCommand => new RelayCommand(async (p) => await EditSelectedSlicerCommand());
+        [RelayCommand]
+        async Task EditSelectedSlicerCmd()
         {
             try
             {
-                Slicer3dCommand selectedSlicerCommand = SelectedSlicerCommandView;
+                Slicer3dCommand? selectedSlicerCommand = SelectedSlicerCommandView;
                 CustomDialog _dialog = new() { Title = Strings.EditSlicerCommand };
                 NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
                 {
@@ -813,8 +819,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         // Edit Action from Template
-        public ICommand EditSlicerCommandCommand => new RelayCommand(async (p) => await EditSlicerCommandAction(p));
-        async Task EditSlicerCommandAction(object slicerCommand)
+        [RelayCommand]
+        async Task EditSlicerCmd(object slicerCommand)
         {
             try
             {
@@ -859,8 +865,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSlicerCommandFromTemplateCommand => new RelayCommand(async (p) => await DeleteSlicerCommandFromTemplateAction(p));
-        async Task DeleteSlicerCommandFromTemplateAction(object obj)
+        //public ICommand DeleteSlicerCommandFromTemplateCommand => new RelayCommand(async (p) => await DeleteSlicerCommandFromTemplateAction(p));
+        [RelayCommand]
+        async Task DeleteSlicerCommandFromTemplate(object obj)
         {
             try
             {
@@ -933,7 +940,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

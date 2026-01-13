@@ -1,4 +1,5 @@
-﻿using ControlzEx.Theming;
+﻿using CommunityToolkit.Mvvm.Input;
+using ControlzEx.Theming;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
@@ -7,7 +8,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -20,14 +20,16 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        bool darkThemes = false;
+        public partial bool DarkThemes { get; set; } = false;
+
         partial void OnDarkThemesChanged(bool value) => UpdateTheme();
 
         [ObservableProperty]
-        ObservableCollection<Theme> themes = [];
+        public partial ObservableCollection<Theme> Themes { get; set; } = [];
 
         [ObservableProperty]
-        Theme? appThemeSelectedItem;
+        public partial Theme? AppThemeSelectedItem { get; set; }
+
         partial void OnAppThemeSelectedItemChanged(Theme? value)
         {
             if (!IsLoading && value is not null)
@@ -38,7 +40,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableTransparency;
+        public partial bool EnableTransparency { get; set; }
+
         partial void OnEnableTransparencyChanged(bool value)
         {
             if (!IsLoading)
@@ -48,7 +51,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int opacity;
+        public partial int Opacity { get; set; }
+
         partial void OnOpacityChanged(int value)
         {
             if (!IsLoading)
@@ -64,30 +68,29 @@ namespace PrintCostCalculator3d.ViewModels
         {
             _dialogCoordinator = instance;
             IsLicenseValid = LicenseManager.LicensesIsValid;
-
-            IsLoading = true;
             LoadThemes();
-            IsLoading = false;
-
-            // Load themes
-            Themes = new ObservableCollection<Theme>(ThemeManager.Current.Themes.Where(theme => theme.BaseColorScheme == (DarkThemes ? "Dark" : "Light")));
         }
 
         void LoadThemes()
         {
+            IsLoading = true;
+            // Load themes
+            Themes = new ObservableCollection<Theme>(ThemeManager.Current.Themes.Where(theme => theme.BaseColorScheme == (DarkThemes ? "Dark" : "Light")));
             AppThemeSelectedItem = ThemeManager.Current.DetectTheme();
             if (AppThemeSelectedItem is not null)
             {
                 DarkThemes = AppThemeSelectedItem.BaseColorScheme == "Dark";
             }
+            IsLoading = false;
         }
         #endregion
 
         #region Commands
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -151,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

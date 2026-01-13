@@ -38,22 +38,23 @@ namespace PrintCostCalculator3d.Utilities
         #region Preferences
 
         [ObservableProperty]
-        bool setFirstGcodeAsSelected = true;
+        public partial bool SetFirstGcodeAsSelected { get; set; } = true;
 
         #endregion
 
         #region Backup
         [ObservableProperty]
-        bool autoBackupOnChange = true;
+        public partial bool AutoBackupOnChange { get; set; } = true;
 
         [ObservableProperty]
-        string backupPath = string.Empty;
+        public partial string BackupPath { get; set; } = string.Empty;
 
         #endregion
 
         #region Calculations
         [ObservableProperty]
-        Calculation3d? calculation;
+        public partial Calculation3d? Calculation { get; set; }
+
         partial void OnCalculationChanged(Calculation3d? oldValue, Calculation3d? newValue)
         {
             SelectedCalculationChanged(new CalculationChangedEventArgs()
@@ -64,7 +65,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        ObservableCollection<Calculation3d> sharedCalculations = [];
+        public partial ObservableCollection<Calculation3d> SharedCalculations { get; set; } = [];
+
         partial void OnSharedCalculationsChanged(ObservableCollection<Calculation3d> value)
         {
             if (value is not null)
@@ -78,7 +80,8 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Gcodes
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
+
         partial void OnGcodeChanged(Gcode? oldValue, Gcode? newValue)
         {
             SelectedGcodeChanged(new GcodeChangedEventArgs()
@@ -89,7 +92,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodeFiles = [];
+        public partial ObservableCollection<Gcode> GcodeFiles { get; set; } = [];
+
         partial void OnGcodeFilesChanged(ObservableCollection<Gcode> value)
         {
             if (value is not null)
@@ -102,7 +106,8 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Stl
         [ObservableProperty]
-        Stl? stlFile;
+        public partial Stl? StlFile { get; set; }
+
         partial void OnStlFileChanged(Stl? oldValue, Stl? newValue)
         {
             SelectedStlChanged(new StlChangedEventArgs()
@@ -113,7 +118,8 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        ObservableCollection<Stl> stlFiles = [];
+        public partial ObservableCollection<Stl> StlFiles { get; set; } = [];
+
         partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
             if (value is not null)
@@ -183,8 +189,8 @@ namespace PrintCostCalculator3d.Utilities
                 CalculationsChanged(new CalculationsChangedEventArgs()
                 {
                     Calculations = SharedCalculations,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Calculation3d>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Calculation3d>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Calculation3d>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Calculation3d>()] : [],
                     Action = e.Action,
                 });
                 if (AutoBackupOnChange)
@@ -210,8 +216,8 @@ namespace PrintCostCalculator3d.Utilities
                 GcodesChanged(new GcodesChangedEventArgs()
                 {
                     //Gcodes = this.Gcodes,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Gcode>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Gcode>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Gcode>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Gcode>()] : [],
                     Action = e.Action,
                 });
                 // Set first item in collection to selected
@@ -219,7 +225,7 @@ namespace PrintCostCalculator3d.Utilities
                 {
                     if (e.NewItems is not null)
                     {
-                        List<Gcode> items = e.NewItems.Cast<Gcode>().ToList();
+                        List<Gcode> items = [.. e.NewItems.Cast<Gcode>()];
                         if (items is not null && items.Count > 0)
                         {
                             Gcode = items[0];
@@ -241,8 +247,8 @@ namespace PrintCostCalculator3d.Utilities
                 StlsChanged(new StlsChangedEventArgs()
                 {
                     Stls = StlFiles,
-                    NewItems = e.NewItems is not null ? e.NewItems.Cast<Stl>().ToList() : [],
-                    OldItems = e.OldItems is not null ? e.OldItems.Cast<Stl>().ToList() : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Stl>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Stl>()] : [],
                     Action = e.Action,
                 });
             }
@@ -385,7 +391,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                var item = StlFiles.FirstOrDefault(f => f.Id == stl.Id);
+                Stl? item = StlFiles.FirstOrDefault(f => f.Id == stl.Id);
                 if (item is not null)
                 {
                     StlFiles.Remove(item);
@@ -406,7 +412,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                var item = StlFiles.FirstOrDefault(f => f.Id == stl.Id);
+                Stl? item = StlFiles.FirstOrDefault(f => f.Id == stl.Id);
                 if (item == null)
                     StlFiles.Add(stl);
             }

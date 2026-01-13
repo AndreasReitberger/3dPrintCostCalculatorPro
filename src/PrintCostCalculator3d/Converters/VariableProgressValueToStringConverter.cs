@@ -20,11 +20,11 @@ namespace PrintCostCalculator3d.Converters
             {
                 long layer = System.Convert.ToInt64(value[0]);
                 long layers = System.Convert.ToInt64(value[1]);
-                return string.Format(Strings.VariableProgressOf, layer, layers, this.VariableName);
+                return string.Format(Strings.VariableProgressOf, layer, layers, VariableName);
             }
             catch (Exception)
             {
-                return string.Format(Strings.VariableProgressOf, 0, 0, this.VariableName);
+                return string.Format(Strings.VariableProgressOf, 0, 0, VariableName);
             }
         }
 

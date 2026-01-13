@@ -145,7 +145,7 @@ namespace PrintCostCalculator3d.Controls
 
         void MetroWindow_Loaded(object? sender, System.Windows.RoutedEventArgs e)
         {
-            foreach (var item in TabsContainer.Items)
+            foreach (object? item in TabsContainer.Items)
             {
 
             }

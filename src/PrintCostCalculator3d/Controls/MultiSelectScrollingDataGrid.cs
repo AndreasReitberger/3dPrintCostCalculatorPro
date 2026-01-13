@@ -30,7 +30,7 @@ namespace PrintCostCalculator3d.Controls
             if (e.NewItems == null)
                 return;
 
-            var newItemCount = e.NewItems.Count;
+            int newItemCount = e.NewItems.Count;
 
             if (newItemCount > 0)
                 ScrollIntoView(e.NewItems[newItemCount - 1]);

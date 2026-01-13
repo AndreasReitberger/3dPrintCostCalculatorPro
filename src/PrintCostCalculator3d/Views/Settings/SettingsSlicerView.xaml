@@ -25,24 +25,22 @@
                     <behaviors:Interaction.Triggers>
                         <behaviors:EventTrigger EventName="Drop" >
                             <behaviors:InvokeCommandAction 
-                                Command="{Binding OnDropLnkFileCommand}" 
+                                Command="{Binding DropLnkFileCommand}" 
                                 PassEventArgsToCommand="True" />
                         </behaviors:EventTrigger>
                     </behaviors:Interaction.Triggers>
-                    <!-- Mahapps 1.6
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="Drop">
-                            <cmd:EventToCommand Command="{Binding OnDropLnkFileCommand}" PassEventArgsToCommand="True"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                    -->
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top">
                             <!-- Delete Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                                Command="{Binding DeleteSelectedSlicersCommand}" 
-                                                HorizontalAlignment="Right" DockPanel.Dock="Right"
-                                                >
+                            <Button 
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                Command="{Binding DeleteSelectedSlicersCommand}" 
+                                HorizontalAlignment="Right" 
+                                DockPanel.Dock="Right"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -72,9 +70,14 @@
                                 </Button.Style>
                             </Button>
                             <!-- Edit Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                                Command="{Binding EditSelectedSlicerCommand}" 
-                                                DockPanel.Dock="Right">
+                            <Button 
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                Command="{Binding EditSelectedSlicerCommand}" 
+                                DockPanel.Dock="Right"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -103,9 +106,15 @@
                                 </Button.Style>
                             </Button>
                             <!-- Add Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                            Style="{StaticResource ImageButton}" Command="{Binding AddNewSlicerCommand}"
-                                            >
+                            <Button
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewSlicerCommand}"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -121,9 +130,15 @@
                                 </Button.Content>
                             </Button>
                             <!-- Add Button (new window) -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                            Style="{StaticResource ImageButton}" Command="{Binding AddNewSlicerChildWindowCommand}"
-                                            >
+                            <Button 
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45" 
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewSlicerChildWindowCommand}"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -143,11 +158,14 @@
                         </DockPanel>
                         <ScrollViewer DockPanel.Dock="Top">
                             <StackPanel>
-                                <CustomControls:MultiSelectListBox x:Name="lbSlicers" Margin="4" Grid.Row="1" 
-                                                 ItemsSource="{Binding SlicerViews}" 
-                                                 SelectedItem="{Binding SelectedSlicerView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                                 SelectedItemsList="{Binding SelectedSlicersView,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                                 SelectionMode="Multiple">
+                                <CustomControls:MultiSelectListBox
+                                    x:Name="lbSlicers"
+                                    Margin="4"
+                                    Grid.Row="1" 
+                                    ItemsSource="{Binding SlicerViews}" 
+                                    SelectedItem="{Binding SelectedSlicerView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectedItemsList="{Binding SelectedSlicersView,Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    SelectionMode="Multiple">
                                     <CustomControls:MultiSelectListBox.GroupStyle>
                                         <GroupStyle>
                                             <GroupStyle.ContainerStyle>
@@ -214,10 +232,15 @@
                     <DockPanel>
                         <DockPanel DockPanel.Dock="Top">
                             <!-- Delete Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                    Command="{Binding DeleteSelectedSlicerCommandsCommand}" 
-                                    HorizontalAlignment="Right" DockPanel.Dock="Right"
-                                    >
+                            <Button
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                Command="{Binding DeleteSelectedSlicerCmdsCommand}" 
+                                HorizontalAlignment="Right"
+                                DockPanel.Dock="Right"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -247,9 +270,14 @@
                                 </Button.Style>
                             </Button>
                             <!-- Edit Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45"
-                                    Command="{Binding EditSelectedSlicerCommandCommand}" 
-                                    DockPanel.Dock="Right">
+                            <Button
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                Command="{Binding EditSelectedSlicerCmdCommand}" 
+                                DockPanel.Dock="Right"
+                                >
                                 <Button.Content>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
@@ -278,8 +306,13 @@
                                 </Button.Style>
                             </Button>
                             <!-- Add Button -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                Style="{StaticResource ImageButton}" Command="{Binding AddNewSlicerCommandCommand}"
+                            <Button
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38" Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewSlicerCmdCommand}"
                                 >
                                 <Button.Content>
                                     <Grid>
@@ -296,8 +329,14 @@
                                 </Button.Content>
                             </Button>
                             <!-- Add Button (new window) -->
-                            <Button Margin="5" VerticalAlignment="Top" Height="38" Width="45" DockPanel.Dock="Right"
-                                Style="{StaticResource ImageButton}" Command="{Binding AddNewSlicerCommandChildWindowCommand}"
+                            <Button
+                                Margin="5"
+                                VerticalAlignment="Top"
+                                Height="38"
+                                Width="45"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ImageButton}"
+                                Command="{Binding AddNewSlicerCmdChildWindowCommand}"
                                 >
                                 <Button.Content>
                                     <Grid>

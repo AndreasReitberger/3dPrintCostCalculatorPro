@@ -9,31 +9,31 @@ namespace PrintCostCalculator3d.Models.Firebase
     {
         #region Properties
         [ObservableProperty]
-        List<Calculation3d> calculations = [];
+        public partial List<Calculation3d> Calculations { get; set; } = [];
 
         [ObservableProperty]
-        List<Calculation3dProfile> calculationProfiles = [];
+        public partial List<Calculation3dProfile> CalculationProfiles { get; set; } = [];
 
         [ObservableProperty]
-        List<File3d> files = [];
+        public partial List<File3d> Files { get; set; } = [];
 
         [ObservableProperty]
-        List<HourlyMachineRate> hourlymachinerates = [];
+        public partial List<HourlyMachineRate> Hourlymachinerates { get; set; } = [];
 
         [ObservableProperty]
-        List<Manufacturer> manufacturers = [];
+        public partial List<Manufacturer> Manufacturers { get; set; } = [];
 
         [ObservableProperty]
-        List<Material3d> materials = [];
+        public partial List<Material3d> Materials { get; set; } = [];
 
         [ObservableProperty]
-        List<Material3dType> materialtypes = [];
+        public partial List<Material3dType> Materialtypes { get; set; } = [];
 
         [ObservableProperty]
-        List<Printer3d> printers = [];
+        public partial List<Printer3d> Printers { get; set; } = [];
 
         [ObservableProperty]
-        List<Customer3d> customers = [];
+        public partial List<Customer3d> Customers { get; set; } = [];
         #endregion
 
         #region Overrides

@@ -15,26 +15,26 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        int tabId = 0;
+        public partial int TabId { get; set; } = 0;
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
 
         [ObservableProperty]
-        List<GcodeCommandLine> selectedLine = [];
+        public partial List<GcodeCommandLine> SelectedLine { get; set; } = [];
 
         #region SyntaxHighlighter
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Title))]
         [NotifyPropertyChangedFor(nameof(FileName))]
-        string filePath = string.Empty;
+        public partial string FilePath { get; set; } = string.Empty;
         partial void OnFilePathChanged(string value) => ReadFile(value);
 
         public string FileName => string.IsNullOrEmpty(FilePath)
@@ -42,14 +42,14 @@ namespace PrintCostCalculator3d.ViewModels
                     : string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
 
         [ObservableProperty]
-        TextDocument document = new();
+        public partial TextDocument Document { get; set; } = new();
         partial void OnDocumentChanged(TextDocument value)
         {
             IsDirty = true;
         }
 
         [ObservableProperty]
-        IHighlightingDefinition? highlightDef = null;
+        public partial IHighlightingDefinition? HighlightDef { get; set; } = null;
         partial void OnHighlightDefChanged(IHighlightingDefinition? value)
         {
             IsDirty = true;
@@ -67,22 +67,22 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Title))]
         [NotifyPropertyChangedFor(nameof(FileName))]
-        bool isDirty = false;
+        public partial bool IsDirty { get; set; } = false;
 
         [ObservableProperty]
-        bool isReadOnly = false;
+        public partial bool IsReadOnly { get; set; } = false;
 
         [ObservableProperty]
-        string isReadOnlyReason = string.Empty;
+        public partial string IsReadOnlyReason { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool wordWrap = false;
+        public partial bool WordWrap { get; set; } = false;
 
         [ObservableProperty]
-        bool showLineNumbers = false;
+        public partial bool ShowLineNumbers { get; set; } = false;
 
         [ObservableProperty]
-        ICSharpCode.AvalonEdit.TextEditorOptions textOptions = new()
+        public partial ICSharpCode.AvalonEdit.TextEditorOptions TextOptions { get; set; } = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
@@ -150,10 +150,6 @@ namespace PrintCostCalculator3d.ViewModels
         {
 
         }
-        #endregion
-
-        #region iCommands & Actions
-
         #endregion
     }
 }

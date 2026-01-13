@@ -1,5 +1,4 @@
 ﻿using System.Security;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -8,11 +7,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        SecureString password = new();
+        public partial SecureString Password { get; set; } = new();
         partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        bool isPasswordEmpty;
+        public partial bool IsPasswordEmpty { get; set; }
 
         #endregion
 
@@ -22,15 +21,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<LicensesMasterPasswordDialogViewModel> cancelHandler
             )
         {
-            OkCommand = new RelayCommand(p => okCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            OkCommand = new RelayCommand(() => okCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
         }
         #endregion
 
         #region Commands
-        public ICommand OkCommand { get; }
+        public RelayCommand OkCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

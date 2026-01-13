@@ -1,25 +1,20 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Templates
 {
-    public class UpgradeProTemplateViewModel : ViewModelBase
+    public partial class UpgradeProTemplateViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Constructor, LoadSettings
-        public UpgradeProTemplateViewModel(IDialogCoordinator dialog)
+        public UpgradeProTemplateViewModel(IDialogCoordinator dialog) : base(dialog)
         {
-            _dialogCoordinator = dialog;
+            DialogCoordinator = dialog;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -29,27 +24,6 @@ namespace PrintCostCalculator3d.ViewModels.Templates
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
         }
-        #endregion
-
-        #region ICommand & Actions
-
-        #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        async Task GoProAction()
-        {
-            try
-            {
-                string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-        #endregion
-
         #endregion
 
         #region Methods

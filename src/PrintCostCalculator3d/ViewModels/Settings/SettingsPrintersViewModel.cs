@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Resources.Localization;
@@ -30,40 +31,44 @@ namespace PrintCostCalculator3d.ViewModels
         #region Manufacturer
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedManufacturerCommand))]
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        IList selectedManufacturers = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedManufacturersCommand))]
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedManufacturerCommand))]
+        public partial IList SelectedManufacturers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? manufacturerViews;
+        public partial ICollectionView? ManufacturerViews { get; set; }
 
         #endregion
 
         #region Suppliers
 
         [ObservableProperty]
-        ObservableCollection<Supplier> suppliers = [];
+        public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
 
         [ObservableProperty]
-        Supplier? selectedSupplier;
+        public partial Supplier? SelectedSupplier { get; set; }
 
         [ObservableProperty]
-        IList selectedSuppliers = new ArrayList();
+        public partial IList SelectedSuppliers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? supplierViews;
+        public partial ICollectionView? SupplierViews { get; set; }
         #endregion
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
         #endregion
 
         #region Search
 
         [ObservableProperty]
-        string searchManufacturer = string.Empty;
+        public partial string SearchManufacturer { get; set; } = string.Empty;
+
         partial void OnSearchManufacturerChanged(string value)
         {
             ManufacturerViews?.Refresh();
@@ -84,7 +89,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string searchSupplier = string.Empty;
+        public partial string SearchSupplier { get; set; } = string.Empty;
+
         partial void OnSearchSupplierChanged(string value)
         {
             SupplierViews?.Refresh();
@@ -148,16 +154,17 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadManufacturersAction(),
-                    LoadSuppliersAction(),
+                    LoadManufacturersView(),
+                    LoadSuppliersView(),
                 ];
                 await Task.WhenAll(tasks);
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsPrintersViewModel));
@@ -174,8 +181,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
-        async Task LoadManufacturersAction()
+        //public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersView());
+        [RelayCommand]
+        async Task LoadManufacturersView()
         {
             try
             {
@@ -202,8 +210,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadSuppliersCommand => new RelayCommand(async (p) => await LoadSuppliersAction());
-        async Task LoadSuppliersAction()
+        //public ICommand LoadSuppliersCommand => new RelayCommand(async (p) => await LoadSuppliersView());
+        [RelayCommand]
+        async Task LoadSuppliersView()
         {
             try
             {
@@ -232,8 +241,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Manufacturer
-        public ICommand AddNewManufacturerCommand => new RelayCommand(async (p) => await AddNewManufacturerAction());
-        async Task AddNewManufacturerAction()
+        //public ICommand AddNewManufacturerCommand => new RelayCommand(async (p) => await AddNewManufacturer());
+        [RelayCommand]
+        async Task AddNewManufacturer()
         {
             try
             {
@@ -244,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(async () => await LoadManufacturersView());
 
                 }, instance =>
                 {
@@ -269,8 +279,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewManufacturerChildWindowCommand => new RelayCommand(async (p) => await AddNewManufacturerChildWindowAction());
-        async Task AddNewManufacturerChildWindowAction()
+        //public ICommand AddNewManufacturerChildWindowCommand => new RelayCommand(async (p) => await AddNewManufacturerChildWindow());
+        [RelayCommand]
+        async Task AddNewManufacturerChildWindow()
         {
             try
             {
@@ -292,7 +303,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(async () => await LoadManufacturersView());
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -317,12 +328,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedManufacturersCommand => new RelayCommand(async (p) => await DeleteSelectedManufacturersAction(), p => DeleteSelectedManufacturersCommand_CanExecute());
-        bool DeleteSelectedManufacturersCommand_CanExecute()
-        {
-            return SelectedManufacturers?.Count > 0;
-        }
-        async Task DeleteSelectedManufacturersAction()
+        //public ICommand DeleteSelectedManufacturersCommand => new RelayCommand(async (p) => await DeleteSelectedManufacturers(), p => DeleteSelectedManufacturersCommand_CanExecute());
+        bool DeleteSelectedManufacturersCommand_CanExecute() => SelectedManufacturers?.Count > 0;
+        [RelayCommand(CanExecute = nameof(DeleteSelectedManufacturersCommand_CanExecute))]
+        async Task DeleteSelectedManufacturers()
         {
             try
             {
@@ -347,7 +356,7 @@ namespace PrintCostCalculator3d.ViewModels
                         //_ = Manufacturers.Remove(obj);
                     }
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(LoadManufacturersView);
                     //OnPropertyChanged(nameof(Manufacturers));
                 }
             }
@@ -358,16 +367,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedManufacturerCommand => new RelayCommand(async (p) => await EditSelectedManufacturerAction(), p => EditSelectedManufacturerCommand_CanExecute());
-        bool EditSelectedManufacturerCommand_CanExecute()
-        {
-            return SelectedManufacturer is not null && SelectedManufacturers?.Count == 1;
-        }
-        async Task EditSelectedManufacturerAction()
+        //public ICommand EditSelectedManufacturerCommand => new RelayCommand(async (p) => await EditSelectedManufacturer(), p => EditSelectedManufacturerCommand_CanExecute());
+        bool EditSelectedManufacturerCommand_CanExecute() => SelectedManufacturer is not null && SelectedManufacturers?.Count == 1;
+        [RelayCommand(CanExecute = nameof(EditSelectedManufacturerCommand_CanExecute))]
+        async Task EditSelectedManufacturer()
         {
             try
             {
-                Manufacturer selection = SelectedManufacturer;
+                Manufacturer? selection = SelectedManufacturer;
                 CustomDialog _dialog = new() { Title = Strings.EditManufacturer };
                 NewManufacturerViewModel newViewModel = new(async instance =>
                 {
@@ -377,7 +384,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selection?.Name, manufacturer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(async () => await LoadManufacturersView());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -404,8 +411,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         // Template commands
-        public ICommand DeleteManufacturerCommand => new RelayCommand(async (p) => await DeleteManufacturerAction(p));
-        async Task DeleteManufacturerAction(object p)
+        //public ICommand DeleteManufacturerCommand => new RelayCommand(async (p) => await DeleteManufacturerAction(p));
+        [RelayCommand]
+        async Task DeleteManufacturer(object p)
         {
             try
             {
@@ -423,7 +431,7 @@ namespace PrintCostCalculator3d.ViewModels
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, manufacturer.Name));
 
                         // Refresh
-                        await Task.Run(async () => await LoadManufacturersAction());
+                        await Task.Run(LoadManufacturersView);
                     }
                 }
             }
@@ -434,8 +442,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateManufacturerCommand => new RelayCommand(async (p) => await DuplicateManufacturerAction(p));
-        async Task DuplicateManufacturerAction(object p)
+        //public ICommand DuplicateManufacturerCommand => new RelayCommand(async (p) => await DuplicateManufacturerAction(p));
+        [RelayCommand]
+        async Task DuplicateManufacturer(object p)
         {
             try
             {
@@ -451,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newManufacturer.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(LoadManufacturersView);
                 }
             }
             catch (Exception exc)
@@ -461,8 +470,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditManufacturerCommand => new RelayCommand(async (p) => await EditManufacturerAction(p));
-        async Task EditManufacturerAction(object material)
+        //public ICommand EditManufacturerCommand => new RelayCommand(async (p) => await EditManufacturerAction(p));
+        [RelayCommand]
+        async Task EditManufacturer(object material)
         {
             try
             {
@@ -479,7 +489,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedManufacturer?.Name, manufacturer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(async () => await LoadManufacturersView());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -508,8 +518,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Supplier
-        public ICommand AddNewSupplierCommand => new RelayCommand(async (p) => await AddNewSupplierAction());
-        async Task AddNewSupplierAction()
+        //public ICommand AddNewSupplierCommand => new RelayCommand(async (p) => await AddNewSupplier());
+        [RelayCommand]
+        async Task AddNewSupplier()
         {
             try
             {
@@ -520,7 +531,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(async () => await LoadSuppliersView());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -544,8 +555,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddNewSupplierChildWindowCommand => new RelayCommand(async (p) => await AddNewSupplierChildWindowAction());
-        async Task AddNewSupplierChildWindowAction()
+        //public ICommand AddNewSupplierChildWindowCommand => new RelayCommand(async (p) => await AddNewSupplierChildWindow());
+        [RelayCommand]
+        async Task AddNewSupplierChildWindow()
         {
             try
             {
@@ -565,7 +577,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(async () => await LoadSuppliersView());
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -589,8 +601,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedSuppliersCommand => new RelayCommand(async (p) => await DeleteSelectedSuppliersAction());
-        async Task DeleteSelectedSuppliersAction()
+        //public ICommand DeleteSelectedSuppliersCommand => new RelayCommand(async (p) => await DeleteSelectedSuppliers());
+        [RelayCommand]
+        async Task DeleteSelectedSuppliers()
         {
             try
             {
@@ -611,7 +624,7 @@ namespace PrintCostCalculator3d.ViewModels
                         await DatabaseHandler.Instance.DeleteSupplierAsync(obj);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(LoadSuppliersView);
                 }
             }
             catch (Exception exc)
@@ -621,12 +634,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSelectedSupplierCommand => new RelayCommand(async (p) => await EditSelectedSupplierAction());
-        async Task EditSelectedSupplierAction()
+        //public ICommand EditSelectedSupplierCommand => new RelayCommand(async (p) => await EditSelectedSupplier());
+        [RelayCommand]
+        async Task EditSelectedSupplier()
         {
             try
             {
-                Supplier selection = SelectedSupplier;
+                Supplier? selection = SelectedSupplier;
                 CustomDialog _dialog = new() { Title = Strings.EditSupplier };
                 NewSupplierViewModel newViewModel = new(async instance =>
                 {
@@ -634,7 +648,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selection?.Name, supplier?.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(async () => await LoadSuppliersView());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -660,8 +674,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         // Template commands
-        public ICommand DeleteSupplierCommand => new RelayCommand(async (p) => await DeleteSupplierAction(p));
-        async Task DeleteSupplierAction(object p)
+        //public ICommand DeleteSupplierCommand => new RelayCommand(async (p) => await DeleteSupplierAction(p));
+        [RelayCommand]
+        async Task DeleteSupplier(object p)
         {
             try
             {
@@ -676,7 +691,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await DatabaseHandler.Instance.DeleteSupplierAsync(supplier);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, supplier.Name));
-                        await Task.Run(async () => await LoadSuppliersAction());
+                        await Task.Run(LoadSuppliersView);
                     }
                 }
             }
@@ -687,8 +702,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DuplicateSupplierCommand => new RelayCommand(async (p) => await DuplicateSupplierAction(p));
-        async Task DuplicateSupplierAction(object p)
+        //public ICommand DuplicateSupplierCommand => new RelayCommand(async (p) => await DuplicateSupplierAction(p));
+        [RelayCommand]
+        async Task DuplicateSupplier(object p)
         {
             try
             {
@@ -702,7 +718,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(newSupplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newSupplier.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(LoadSuppliersView);
                 }
             }
             catch (Exception exc)
@@ -712,8 +728,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EditSupplierCommand => new RelayCommand(async (p) => await EditSupplierAction(p));
-        async Task EditSupplierAction(object supplier)
+        //public ICommand EditSupplierCommand => new RelayCommand(async (p) => await EditSupplierAction(p));
+        [RelayCommand]
+        async Task EditSupplier(object supplier)
         {
             try
             {
@@ -728,7 +745,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(async () => await LoadSuppliersView());
                 }, instance =>
                 {
                     _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -762,7 +779,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

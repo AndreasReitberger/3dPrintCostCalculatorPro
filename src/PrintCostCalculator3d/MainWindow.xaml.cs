@@ -92,7 +92,11 @@ namespace PrintCostCalculator3d
         #endregion
 
         #region Events
-
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            Application.Current.Shutdown();
+        }
         async void MetroWindowMain_Closing(object? sender, CancelEventArgs e)
         {
             // Can happen if multiple instances are disallowed

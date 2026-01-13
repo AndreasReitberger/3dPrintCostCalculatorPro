@@ -17,7 +17,7 @@ namespace PrintCostCalculator3d.Converters
             if (!(value is Color color))
                 return "No valid accent passed!";
 
-            var name = color.ToString();
+            string name = color.ToString();
             return name;
         }
 

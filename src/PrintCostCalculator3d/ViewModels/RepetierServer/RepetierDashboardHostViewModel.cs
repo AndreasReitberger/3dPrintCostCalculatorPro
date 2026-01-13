@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
@@ -24,19 +25,19 @@ namespace PrintCostCalculator3d.ViewModels
     public partial class RepetierDashboardHostViewModel : ViewModelBase
     {
         #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
         readonly DispatcherTimer _dispatcherTimer = new();
         CancellationTokenSource cancellationTimer;
         #endregion
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         #region ModulState
 
         [ObservableProperty]
-        bool isFirstStart = true;
+        public partial bool IsFirstStart { get; set; } = true;
+
         partial void OnIsFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -46,10 +47,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int pingCounter = 0;
+        public partial int PingCounter { get; set; } = 0;
 
         [ObservableProperty]
-        bool showNote = true;
+        public partial bool ShowNote { get; set; } = true;
+
         partial void OnShowNoteChanged(bool value)
         {
             if (!IsLoading)
@@ -59,7 +61,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableLogging = true;
+        public partial bool EnableLogging { get; set; } = true;
+
         partial void OnEnableLoggingChanged(bool value)
         {
             if (!IsLoading)
@@ -69,7 +72,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool showCurrentConnectionInfos = true;
+        public partial bool ShowCurrentConnectionInfos { get; set; } = true;
+
         partial void OnShowCurrentConnectionInfosChanged(bool value)
         {
             if (!IsLoading)
@@ -79,19 +83,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isConnecting = false;
+        public partial bool IsConnecting { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         #endregion
 
         #region WebSocket
         [ObservableProperty]
-        EventSession? sessionId;
+        public partial EventSession? SessionId { get; set; }
 
         [ObservableProperty]
-        int webSocketInterval;
+        public partial int WebSocketInterval { get; set; }
+
         partial void OnWebSocketIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -105,19 +110,20 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool isListeningToWebsocket = false;
+        public partial bool IsListeningToWebsocket { get; set; } = false;
 
         [ObservableProperty]
-        bool closeWebSocketWhenLeaving = false;
+        public partial bool CloseWebSocketWhenLeaving { get; set; } = false;
 
         #endregion
 
         #region Server
         [ObservableProperty]
-        string server = string.Empty;
+        public partial string Server { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Guid lastUsedServerId;
+        public partial Guid LastUsedServerId { get; set; }
+
         partial void OnLastUsedServerIdChanged(Guid value)
         {
             if (!IsLoading)
@@ -127,13 +133,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<RepetierClient> servers = [];
+        public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        RepetierClient? instance = RepetierClient.Instance;
+        public partial RepetierClient? Instance { get; set; } = RepetierClient.Instance;
 
         [ObservableProperty]
-        int updateInterval = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
+        public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
 
         #endregion
 
@@ -142,7 +148,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region PrintServerSettings
 
         [ObservableProperty]
-        RepetierPrinterConfig serverSettings;
+        public partial RepetierPrinterConfig ServerSettings { get; set; }
+
         partial void OnServerSettingsChanged(RepetierPrinterConfig value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnPrintServerSettingsChanged.ToString());
@@ -153,7 +160,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Messages
 
         [ObservableProperty]
-        ObservableCollection<RepetierMessage> repetierMessages = [];
+        public partial ObservableCollection<RepetierMessage> RepetierMessages { get; set; } = [];
+
         partial void OnRepetierMessagesChanged(ObservableCollection<RepetierMessage> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnMessagesChanged.ToString());
@@ -163,7 +171,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region WebCalls
         [ObservableProperty]
-        ObservableCollection<RepetierWebCallAction> webCalls = [];
+        public partial ObservableCollection<RepetierWebCallAction> WebCalls { get; set; } = [];
+
         partial void OnWebCallsChanged(ObservableCollection<RepetierWebCallAction> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnWebCallsChanged.ToString());
@@ -174,31 +183,33 @@ namespace PrintCostCalculator3d.ViewModels
         #region Files
 
         [ObservableProperty]
-        new ObservableCollection<RepetierModel> files = [];
+        public new partial ObservableCollection<RepetierModel> Files { get; set; } = [];
         partial void OnFilesChanged(ObservableCollection<RepetierModel> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
         }
 
         [ObservableProperty]
-        ObservableCollection<string> modelGroups = [];
+        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
 
         #endregion
 
         #region JobInfo, PrinterState
 
         [ObservableProperty]
-        bool fetchPrinterDataViaTimer = false;
+        public partial bool FetchPrinterDataViaTimer { get; set; } = false;
 
         [ObservableProperty]
-        RepetierCurrentPrintInfo currentJobInfo;
+        public partial RepetierCurrentPrintInfo CurrentJobInfo { get; set; }
+
         partial void OnCurrentJobInfoChanged(RepetierCurrentPrintInfo value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnCurrentJobInfoChanged.ToString());
         }
 
         [ObservableProperty]
-        RepetierPrinterState currentPrinterState;
+        public partial RepetierPrinterState CurrentPrinterState { get; set; }
+
         partial void OnCurrentPrinterStateChanged(RepetierPrinterState value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnPrinterStateChanged.ToString());
@@ -207,7 +218,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region External Commands
         [ObservableProperty]
-        ObservableCollection<ExternalCommand> externalCommands = [];
+        public partial ObservableCollection<ExternalCommand> ExternalCommands { get; set; } = [];
 
         #endregion
 
@@ -215,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Printers
         [ObservableProperty]
-        string defaultPrinter = string.Empty;
+        public partial string DefaultPrinter { get; set; } = string.Empty;
         partial void OnDefaultPrinterChanged(string value)
         {
             if (!IsLoading)
@@ -225,7 +236,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        new ObservableCollection<RepetierPrinter> printers = [];
+        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
 
         #endregion
 
@@ -236,14 +247,15 @@ namespace PrintCostCalculator3d.ViewModels
         int _tabId;
 
         [ObservableProperty]
-        int selectedTabIndex = 0;
+        public partial int SelectedTabIndex { get; set; } = 0;
 
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
+
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -258,7 +270,8 @@ namespace PrintCostCalculator3d.ViewModels
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
+
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.Repetier_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix) // Do not save the size when collapsed
@@ -274,11 +287,11 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Constructor, LoadSettings
-        public RepetierDashboardHostViewModel(IDialogCoordinator dialogCoordinator, string server)
+        public RepetierDashboardHostViewModel(IDialogCoordinator dialogCoordinator, string server) : base(dialogCoordinator)
         {
             try
             {
-                _dialogCoordinator = dialogCoordinator;
+                DialogCoordinator = dialogCoordinator;
                 Server = server;
 
                 IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -610,7 +623,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                await RefreshAction();
+                await RefreshDashboard();
             }
             catch (Exception exc)
             {
@@ -744,7 +757,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (instance == null) return;
                 string PrinterName = instance.Item2;
-                var state = await Instance.GetStateObjectAsync();
+                RepetierPrinterStateRespone? state = await Instance.GetStateObjectAsync();
                 if (state is not null)
                     CurrentPrinterState = state.Printer;
             }
@@ -793,8 +806,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -855,7 +869,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -864,13 +878,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshAction()), (p) => RefreshCommand_CanExecute());
-        bool RefreshCommand_CanExecute()
-        {
-            // Do nothing if no Pro license was found
-            return IsLicenseValid;
-        }
-        async Task RefreshAction()
+        //public ICommand RefreshDashboardCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshDashboard()), (p) => RefreshCommand_CanExecute());
+        [RelayCommand]
+        async Task RefreshDashboard()
         {
             //IsRefreshing = true;
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = true);
@@ -882,8 +892,8 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                 if (IsOnline)
                 {
-                    var printers = await Instance.GetPrintersAsync();
-                    var externalCommands = await Instance.GetExternalCommandsAsync();
+                    ObservableCollection<RepetierPrinter> printers = await Instance.GetPrintersAsync();
+                    ObservableCollection<ExternalCommand> externalCommands = await Instance.GetExternalCommandsAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
                         Printers = printers;
@@ -913,34 +923,17 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        #region Pro Version
-        public ICommand GoProCommand => new RelayCommand(async (p) => await GoProAction());
-        async Task GoProAction()
-        {
-            try
-            {
-                string uri = GlobalStaticConfiguration.GoProUri;
-                await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-        #endregion
-
         #region GoToSettings
-        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
+        //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenRepetierSettings());
 
-        static void OpenSettingsAction()
-        {
-            EventSystem.RedirectToSettings(SettingsViewName.Repetier);
-        }
+        [RelayCommand]
+        static void OpenRepetierSettings() => EventSystem.RedirectToSettings(SettingsViewName.Repetier);
+        
         #endregion
 
-        public ICommand ConnectCommand => new RelayCommand(async (p) => await Task.Run(async () => await ConnectAction()));
-        async Task ConnectAction()
+        //public ICommand ConnectCommand => new RelayCommand(async (p) => await Task.Run(async () => await Connect()));
+        [RelayCommand]
+        async Task Connect()
         {
             try
             {
@@ -954,7 +947,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        _ = await _dialogCoordinator.ShowMessageAsync(this,
+                        _ = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogRepetierServerProOfflineHeadline,
                             Strings.DialogRepetierServerProOfflineContent
                             );
@@ -962,7 +955,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 else
                 {
-                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                    _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierServerProNotConfiguredHeadline,
                         Strings.DialogRepetierServerProNotConfiguredContent
                         );
@@ -976,8 +969,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
-        async Task AddTabAction()
+        //public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTab());
+        [RelayCommand]
+        async Task AddTab()
         {
             try
             {
@@ -986,7 +980,7 @@ namespace PrintCostCalculator3d.ViewModels
                 CustomDialog _dialog = new() { Title = Strings.Printers };
                 RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
                         SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
@@ -1009,17 +1003,17 @@ namespace PrintCostCalculator3d.ViewModels
                     */
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , Instance
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
 
                 _dialog.Content = new ChooseRepetierPrinterDialogView()
                 {
                     DataContext = chooseRepetierPrinterViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -1059,9 +1053,10 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand SaveCommand { get; }
+        
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods
@@ -1106,7 +1101,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (cancellationTimer == null)
                     return;
-                Interlocked.Exchange(ref this.cancellationTimer, new CancellationTokenSource()).Cancel();
+                Interlocked.Exchange(ref cancellationTimer, new CancellationTokenSource()).Cancel();
             }
             catch (Exception exc)
             {
@@ -1127,7 +1122,7 @@ namespace PrintCostCalculator3d.ViewModels
                 CustomDialog _dialog = new() { Title = Strings.Printers };
                 RepetierPrinterSelectionDialogViewModel chooseRepetierPrinterViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     //SelectedTabIndex = await AddTabByNameAsync(instance.SelectedPrinter.Slug);
                     await Application.Current.Dispatcher.InvokeAsync(async () =>
                     {
@@ -1151,17 +1146,17 @@ namespace PrintCostCalculator3d.ViewModels
                     */
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , Instance
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
 
                 _dialog.Content = new ChooseRepetierPrinterDialogView()
                 {
                     DataContext = chooseRepetierPrinterViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -1203,13 +1198,13 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     InitServer();
                     OnPropertyChanged(nameof(IsLicenseValid));
                 });
-                await RefreshAction();
+                await RefreshDashboard();
             });
         }
         public void OnClose()

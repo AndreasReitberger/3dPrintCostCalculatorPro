@@ -13,28 +13,28 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string serverName = string.Empty;
+        public partial string ServerName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string address = string.Empty;
+        public partial string Address { get; set; } = string.Empty;
 
         [ObservableProperty]
-        int port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
+        public partial int Port { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultPort;
 
         [ObservableProperty]
-        string aPI = string.Empty;
+        public partial string API { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string printerSlug = string.Empty;
+        public partial string PrinterSlug { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool sSL = false;
+        public partial bool SSL { get; set; } = false;
 
         #endregion
 
@@ -43,16 +43,12 @@ namespace PrintCostCalculator3d.ViewModels
             Action<RepetierServerProNewServerDialogViewModel> saveCommand,
             Action<RepetierServerProNewServerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            RepetierClient server = null
+            RepetierClient? server = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
-
-            IsLoading = true;
-            LoadSettings();
-            IsLoading = false;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -68,11 +64,6 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-        }
-
-        void LoadSettings()
-        {
-
         }
         #endregion
 
@@ -101,9 +92,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

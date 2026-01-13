@@ -13,28 +13,28 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string serverName = string.Empty;
+        public partial string ServerName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string address = string.Empty;
+        public partial string Address { get; set; } = string.Empty;
 
         [ObservableProperty]
-        int port = GlobalStaticConfiguration.OctoPrint_DefaultPort;
+        public partial int Port { get; set; } = GlobalStaticConfiguration.OctoPrint_DefaultPort;
 
         [ObservableProperty]
-        string aPI = string.Empty;
+        public partial string API { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string _printerSlug = string.Empty;
+        public partial string PrinterSlug { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool sSL = false;
+        public partial bool SSL { get; set; } = false;
 
         #endregion
 
@@ -47,8 +47,8 @@ namespace PrintCostCalculator3d.ViewModels
             OctoPrintClient? server = null
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -94,9 +94,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region iCommands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

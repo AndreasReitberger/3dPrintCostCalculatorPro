@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
@@ -6,7 +7,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -19,10 +19,11 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        Printer3d? selectedPrinter;
+        public partial Printer3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        IList selectedPrinters = new ArrayList();
+        public partial IList SelectedPrinters { get; set; } = new ArrayList();
+
         partial void OnSelectedPrintersChanged(IList value)
         {
             if (!IsLoading)
@@ -34,10 +35,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Material3d? selectedMaterial;
+        public partial Material3d? SelectedMaterial { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterials = new ArrayList();
+        public partial IList SelectedMaterials { get; set; } = new ArrayList();
+
         partial void OnSelectedMaterialsChanged(IList value)
         {
             if (!IsLoading)
@@ -49,10 +51,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Workstep? selectedWorkstep;
+        public partial Workstep? SelectedWorkstep { get; set; }
 
         [ObservableProperty]
-        IList selectedWorksteps = new ArrayList();
+        public partial IList SelectedWorksteps { get; set; } = new ArrayList();
+
         partial void OnSelectedWorkstepsChanged(IList value)
         {
             if (!IsLoading)
@@ -64,7 +67,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool openCalculationResultView;
+        public partial bool OpenCalculationResultView { get; set; }
+
         partial void OnOpenCalculationResultViewChanged(bool value)
         {
             if (!IsLoading)
@@ -74,7 +78,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool useVolumeForCalculation = true;
+        public partial bool UseVolumeForCalculation { get; set; } = true;
+
         partial void OnUseVolumeForCalculationChanged(bool value)
         {
             if (!IsLoading)
@@ -84,9 +89,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool restartRequired;
+        public partial bool RestartRequired { get; set; }
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsCalculationsViewModel(IDialogCoordinator instance)
@@ -99,17 +104,18 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadPrintersAction(),
-                    LoadMaterialsAction(),
-                    LoadWorkstepsAction(),
+                    LoadPrintersView(),
+                    LoadMaterialsView(),
+                    LoadWorkstepsView(),
                 ];
                 await Task.WhenAll(tasks);
 
@@ -161,8 +167,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
-        async Task LoadPrintersAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
+        [RelayCommand]
+        async Task LoadPrintersView()
         {
             try
             {
@@ -192,8 +199,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
-        async Task LoadMaterialsAction()
+        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
+        [RelayCommand]
+        async Task LoadMaterialsView()
         {
             try
             {
@@ -223,8 +231,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
-        async Task LoadWorkstepsAction()
+        //new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsView());
+        [RelayCommand]
+        async Task LoadWorkstepsView()
         {
             try
             {
@@ -262,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

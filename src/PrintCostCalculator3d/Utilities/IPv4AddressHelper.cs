@@ -21,13 +21,13 @@ namespace PrintCostCalculator3d.Utilities
         public static string BinaryStringToHumanString(string s)
         {
             // Replace all dots
-            var ipv4AddressBinary = s.Replace(".", "");
+            string ipv4AddressBinary = s.Replace(".", "");
 
             // List to store octets temporary
-            var ipv4AddressOctets = new List<string>();
+            List<string> ipv4AddressOctets = new();
 
             // Split the binary IPv4-Address into 4 octets and convert them into decimal numbers
-            for (var i = 0; i < ipv4AddressBinary.Length; i += 8)
+            for (int i = 0; i < ipv4AddressBinary.Length; i += 8)
                 ipv4AddressOctets.Add(Convert.ToInt32(ipv4AddressBinary.Substring(i, 8), 2).ToString());
 
             // Seperate each octet with a dot
@@ -46,7 +46,7 @@ namespace PrintCostCalculator3d.Utilities
 
         public static int ConvertToInt32(IPAddress ipAddress)
         {
-            var bytes = ipAddress.GetAddressBytes();
+            byte[] bytes = ipAddress.GetAddressBytes();
 
             if (BitConverter.IsLittleEndian)
                 Array.Reverse(bytes);
@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.Utilities
 
         public static IPAddress ConvertFromInt32(int i)
         {
-            var bytes = BitConverter.GetBytes(i);
+            byte[] bytes = BitConverter.GetBytes(i);
 
             if (BitConverter.IsLittleEndian)
                 Array.Reverse(bytes);
@@ -66,7 +66,7 @@ namespace PrintCostCalculator3d.Utilities
 
         public static bool IsMulticast(IPAddress ipAddress)
         {
-            var ip = ConvertToInt32(ipAddress);
+            int ip = ConvertToInt32(ipAddress);
 
             return (ip >= IPv4MulticastStart && ip <= IPv4MulticastEnd);
         }

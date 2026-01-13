@@ -1,10 +1,10 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Firebase;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -20,55 +20,55 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string debitorNumber = string.Empty;
+        public partial string DebitorNumber { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string shopUri = string.Empty;
+        public partial string ShopUri { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isActive = true;
+        public partial bool IsActive { get; set; } = true;
 
         #endregion
 
         #region Printers
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         [ObservableProperty]
-        PrinterViewInfo? selectedPrinterView;
+        public partial PrinterViewInfo? SelectedPrinterView { get; set; }
 
         [ObservableProperty]
-        IList selectedPrintersView = new ArrayList();
+        public partial IList SelectedPrintersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Materials
 
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
 
         [ObservableProperty]
-        MaterialViewInfo? selectedMaterialView;
+        public partial MaterialViewInfo? SelectedMaterialView { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterialsView = new ArrayList();
+        public partial IList SelectedMaterialsView { get; set; } = new ArrayList();
         #endregion
 
         #region Constructor
         public SearchFirebaseDataDialogViewModel(Action<SearchFirebaseDataDialogViewModel> saveCommand, Action<SearchFirebaseDataDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -90,8 +90,9 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #endregion
 
         #region iCommands & Actions
-        public ICommand LoadFromManufacturerCommand => new RelayCommand(async (p) => await LoadFromManufacturerAction());
-        async Task LoadFromManufacturerAction()
+        //public ICommand LoadFromManufacturerCommand => new RelayCommand(async (p) => await LoadFromManufacturer());
+        [RelayCommand]
+        async Task LoadFromManufacturer()
         {
             try
             {
@@ -130,9 +131,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
                     );
             }
         }
-        public ICommand SaveCommand { get; }
-
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

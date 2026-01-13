@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
@@ -9,33 +10,29 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class SelectPrinterFromPresetsDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        Printer3d? selectedPrinter;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial Printer3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        IList selectedPrinters = new ArrayList();
+        public partial IList SelectedPrinters { get; set; } = new ArrayList();
 
         #endregion
 
         #region Collections
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         #endregion
 
@@ -44,12 +41,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectPrinterFromPresetsDialogViewModel> saveCommand,
             Action<SelectPrinterFromPresetsDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
-            )
+            ) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -70,23 +67,24 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                 // Keep this order!
-                await LoadPrintersAction();
-                await LoadManufacturersAction();
+                await LoadPrintersView();
+                await LoadManufacturersView();
                 LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SelectPrinterFromPresetsDialogViewModel));
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -94,8 +92,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
-        async Task LoadManufacturersAction()
+        //public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersView());
+        [RelayCommand]
+        async Task LoadManufacturersView()
         {
             try
             {
@@ -122,7 +121,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -130,8 +129,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
-        async Task LoadPrintersAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
+        [RelayCommand]
+        async Task LoadPrintersView()
         {
             try
             {
@@ -154,7 +154,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -164,8 +164,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Selection
-        public ICommand OnSelectedManufacturerChangedCommand => new RelayCommand((p) => OnSelectedManufacturerChangedAction(p));
-        void OnSelectedManufacturerChangedAction(object parameter)
+        //public ICommand OnSelectedManufacturerChangedCommand => new RelayCommand((p) => OnSelectedManufacturerChangedAction(p));
+        [RelayCommand]
+        void OnSelectedManufacturerChanged(object parameter)
         {
             try
             {
@@ -183,9 +184,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
         bool SaveCommand_CanExecute() => SelectedPrinter is not null;
-        public ICommand CancelCommand { get; }
+
+        public RelayCommand CancelCommand { get; }
 
         #endregion
 
@@ -224,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region LifeCycle
         async Task OnDialogVisibleAsync()
         {
-            await LoadDatabaseSettingsAction();
+            await LoadDatabaseSettings();
         }
         #endregion
     }

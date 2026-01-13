@@ -50,13 +50,13 @@ namespace PrintCostCalculator3d.Models
         int _matches
         { get; set; }
 
-        MaterialDesignExtension _iconNew = new MaterialDesignExtension(PackIconMaterialDesignKind.NewReleases)
+        MaterialDesignExtension _iconNew = new(PackIconMaterialDesignKind.NewReleases)
         {
             Height = 32,
             Width = 32,
         };
-        MaterialDesignExtension _iconCheckCompleted = new MaterialDesignExtension(PackIconMaterialDesignKind.Check);
-        MaterialDesignExtension _iconRunCompleted = new MaterialDesignExtension(PackIconMaterialDesignKind.DoneAll);
+        MaterialDesignExtension _iconCheckCompleted = new(PackIconMaterialDesignKind.Check);
+        MaterialDesignExtension _iconRunCompleted = new(PackIconMaterialDesignKind.DoneAll);
         #endregion
 
         #region Constructor

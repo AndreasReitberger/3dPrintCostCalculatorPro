@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using PrintCostCalculator3d.Enums;
@@ -29,65 +30,65 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Severs
         [ObservableProperty]
-        ObservableCollection<OctoPrintClient> servers = [];
+        public partial ObservableCollection<OctoPrintClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintClient? selectedServer;
+        public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        new ObservableCollection<OctoPrintPrinter> printers = [];
+        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintPrinter? selectedPrinter;
+        public partial OctoPrintPrinter? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        bool isConnecting = false;
+        public partial bool IsConnecting { get; set; } = false;
 
         [ObservableProperty]
-        bool isLoadingFiles = false;
+        public partial bool IsLoadingFiles { get; set; } = false;
 
         [ObservableProperty]
-        bool isOnline = false;
+        public partial bool IsOnline { get; set; } = false;
 
         #endregion
 
         #region Models 
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintModel> models = [];
+        public partial ObservableCollection<OctoPrintModel> Models { get; set; } = [];
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? modelView;
+        public partial OctoPrintModelViewInfo? ModelView { get; set; }
 
         [ObservableProperty]
-        ICollectionView? modelViews;
+        public partial ICollectionView? ModelViews { get; set; }
 
         [ObservableProperty]
-        OctoPrintModelViewInfo? selectedModelView;
+        public partial OctoPrintModelViewInfo? SelectedModelView { get; set; }
 
         [ObservableProperty]
-        IList selectedModelsView = new ArrayList();
+        public partial IList SelectedModelsView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Path
         [ObservableProperty]
-        OctoPrintFileLocation? location;
+        public partial OctoPrintFileLocation? Location { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintFileLocation> locations = [];
+        public partial ObservableCollection<OctoPrintFileLocation> Locations { get; set; } = [];
 
         [ObservableProperty]
-        string target = string.Empty;
+        public partial string Target { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool currentPathIsEmpty = false;
+        public partial bool CurrentPathIsEmpty { get; set; } = false;
 
         [ObservableProperty]
-        string currentPath = string.Empty;
+        public partial string CurrentPath { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Stack<string> _subFolders = new();
+        public partial Stack<string> SubFolders { get; set; } = new();
 
         #endregion
 
@@ -100,15 +101,13 @@ namespace PrintCostCalculator3d.ViewModels
             IDialogCoordinator dialogCoordinator
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
-
             try
             {
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
                 Task.Run(OnViewVisibleAsync);
             }
             catch (Exception exc)
@@ -135,7 +134,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void CreateModelViewInfos()
         {
-
             Canvas file = new();
             file.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.File });
 
@@ -167,7 +165,7 @@ namespace PrintCostCalculator3d.ViewModels
             view.Filter = o =>
             {
                 OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;
-                List<string>? elements = modelInfo?.Model.Path.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
+                List<string>? elements = modelInfo?.Model.Path.Split(["/"], StringSplitOptions.RemoveEmptyEntries).ToList(); //modelInfo.Model.Path.Split('/').ToList();
 
                 if (elements?.Count == 0)
                 {
@@ -202,8 +200,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -254,9 +253,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region GoToSettings
-        public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
-
-        void OpenSettingsAction()
+        //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettings());
+        [RelayCommand]
+        void OpenOctoPrintSettings()
         {
             EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
             // Close dialog
@@ -264,8 +263,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand RefreshCommand => new RelayCommand(async (p) => await RefreshAction());
-        async Task RefreshAction()
+        //public ICommand RefreshCommand => new RelayCommand(async (p) => await Refresh());
+        [RelayCommand]
+        async Task Refresh()
         {
             try
             {
@@ -285,7 +285,7 @@ namespace PrintCostCalculator3d.ViewModels
                                 if (Printers.Count > 0)
                                 {
                                     SelectedPrinter = Printers[0];
-                                    await RefreshModelListAction();
+                                    await RefreshModelList();
                                 }
                             });
                         }
@@ -314,8 +314,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsConnecting = false);
         }
 
-        public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await RefreshModelListAction());
-        async Task RefreshModelListAction()
+        //public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await RefreshModelList());
+        [RelayCommand]
+        async Task RefreshModelList()
         {
             try
             {
@@ -327,7 +328,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
-                        var models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        ObservableCollection<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
                             Models = models;
@@ -358,8 +359,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingFiles = false);
         }
 
-        public ICommand SelectedLocationChangedCommand => new RelayCommand(async (p) => await SelectedLocationChangedAction());
-        async Task SelectedLocationChangedAction()
+        //public ICommand SelectedLocationChangedCommand => new RelayCommand(async (p) => await SelectedLocationChanged());
+        [RelayCommand]
+        async Task SelectedLocationChanged()
         {
             try
             {
@@ -401,22 +403,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SelectedServerChangedCommand => new RelayCommand(async (p) => await SelectedServerChangedAction());
-        async Task SelectedServerChangedAction()
-        {
-            try
-            {
-                await RefreshAction();
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
+        //public ICommand SelectedServerChangedCommand => new RelayCommand(async (p) => await SelectedServerChangedAction());
+        [RelayCommand]
+        Task SelectedServerChanged() => Refresh();
 
-        public ICommand EnterOctoPrintFolderCommand => new RelayCommand((p) => EnterOctoPrintFolderAction(p));
-        void EnterOctoPrintFolderAction(object item)
+        //public ICommand EnterOctoPrintFolderCommand => new RelayCommand((p) => EnterOctoPrintFolderAction(p));
+        [RelayCommand]
+        void EnterOctoPrintFolder(object item)
         {
             try
             {
@@ -442,38 +435,31 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand EnterOctoPrintFolderFromTemplateCommand => new RelayCommand((p) => EnterOctoPrintFolderFromTemplateAction(p));
-        void EnterOctoPrintFolderFromTemplateAction(object obj)
-        {
-            EnterOctoPrintFolderAction(obj);
-        }
-
-        public ICommand DeleteModelFromTemplateCommand => new RelayCommand(async (p) => await DeleteModelFromTemplateAction(p));
-        async Task DeleteModelFromTemplateAction(object obj)
-        {
-            _ = await _dialogCoordinator.ShowMessageAsync(this,
+        //public ICommand EnterOctoPrintFolderFromTemplateCommand => new RelayCommand((p) => EnterOctoPrintFolderFromTemplateAction(p));
+        [RelayCommand]
+        void EnterOctoPrintFolderFromTemplate(object obj) => EnterOctoPrintFolder(obj);
+        
+        //public ICommand DeleteModelFromTemplateCommand => new RelayCommand(async (p) => await DeleteModelFromTemplateAction(p));
+        [RelayCommand]
+        Task<MessageDialogResult> DeleteModelFromTemplate(object obj) => _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DialogActionNotAllowedHereHeadline,
                 Strings.DialogActionNotAllowedHereContent);
-        }
 
-        public ICommand PrintModelFromTemplateCommand => new RelayCommand(async (p) => await PrintModelFromTemplateAction(p));
-        async Task PrintModelFromTemplateAction(object obj)
-        {
-            _ = await _dialogCoordinator.ShowMessageAsync(this,
+        //public ICommand PrintModelFromTemplateCommand => new RelayCommand(async (p) => await PrintModelFromTemplateAction(p));
+        [RelayCommand]
+        Task<MessageDialogResult> PrintModelFromTemplate(object obj) => _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DialogActionNotAllowedHereHeadline,
                 Strings.DialogActionNotAllowedHereContent);
-        }
 
-        public ICommand DownloadGcodeFileFromTemplateCommand => new RelayCommand(async (p) => await DownloadGcodeFileFromTemplateAction(p));
-        async Task DownloadGcodeFileFromTemplateAction(object obj)
-        {
-            _ = await _dialogCoordinator.ShowMessageAsync(this,
+        //public ICommand DownloadGcodeFileFromTemplateCommand => new RelayCommand(async (p) => await DownloadGcodeFileFromTemplateAction(p));
+        [RelayCommand]
+        Task<MessageDialogResult> DownloadGcodeFileFromTemplate(object obj) => _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DialogActionNotAllowedHereHeadline,
                 Strings.DialogActionNotAllowedHereContent);
-        }
-
-        public ICommand GoBackFolderCommand => new RelayCommand((p) => GoBackFolderAction());
-        void GoBackFolderAction()
+        
+        //public ICommand GoBackFolderCommand => new RelayCommand((p) => GoBackFolder());
+        [RelayCommand]
+        void GoBackFolder()
         {
             if (string.IsNullOrEmpty(CurrentPath))
             {
@@ -492,9 +478,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle
@@ -503,12 +489,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));
                 });
-                await RefreshAction();
+                await Refresh();
             });
         }
         public void OnViewHide()

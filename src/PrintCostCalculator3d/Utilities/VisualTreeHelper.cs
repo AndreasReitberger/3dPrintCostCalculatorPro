@@ -10,16 +10,16 @@ namespace PrintCostCalculator3d.Utilities
             if (depObj == null)
                 yield break;
 
-            for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(depObj); i++)
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(depObj); i++)
             {
-                var child = System.Windows.Media.VisualTreeHelper.GetChild(depObj, i);
+                DependencyObject child = System.Windows.Media.VisualTreeHelper.GetChild(depObj, i);
 
                 if (child is T variable)
                 {
                     yield return variable;
                 }
 
-                foreach (var childOfChild in FindVisualChildren<T>(child))
+                foreach (T childOfChild in FindVisualChildren<T>(child))
                 {
                     yield return childOfChild;
                 }

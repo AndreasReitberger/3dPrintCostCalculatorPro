@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Files;
@@ -9,7 +10,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
 {
@@ -20,37 +20,37 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Properties
-        public string Version => $"{Strings.Version} {AssemblyManager.Current.Version}";
+        public static string Version => $"{Strings.Version} {AssemblyManager.Current.Version}";
 
         [ObservableProperty]
-        bool useNewUpdateManager;
+        public partial bool UseNewUpdateManager { get; set; }
 
         [ObservableProperty]
-        bool isUpdateCheckRunning;
+        public partial bool IsUpdateCheckRunning { get; set; }
 
         [ObservableProperty]
-        bool updateAvailable;
+        public partial bool UpdateAvailable { get; set; }
 
         [ObservableProperty]
-        string updateText = string.Empty;
+        public partial string UpdateText { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool showUpdaterMessage;
+        public partial bool ShowUpdaterMessage { get; set; }
 
         [ObservableProperty]
-        string updaterMessage = string.Empty;
+        public partial string UpdaterMessage { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ICollectionView? librariesView;
+        public partial ICollectionView? LibrariesView { get; set; }
 
         [ObservableProperty]
-        LibraryInfo? selectedLibraryInfo;
+        public partial LibraryInfo? SelectedLibraryInfo { get; set; }
 
         [ObservableProperty]
-        ICollectionView? resourcesView;
+        public partial ICollectionView? ResourcesView { get; set; }
 
         [ObservableProperty]
-        ResourceInfo? selectedResourceInfo;
+        public partial ResourceInfo? SelectedResourceInfo { get; set; }
 
         #endregion
 
@@ -75,8 +75,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -120,32 +121,8 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        public ICommand CheckForUpdatesCommand => new RelayCommand(async (p) => await CheckForUpdatesAction());
-        Task CheckForUpdatesAction() => CheckForUpdates();
-
-
-        public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
-        static void OpenWebsiteAction(object url)
-        {
-            try
-            {
-                string uri = (string)url;
-                ConfirmExternalUriHelper.OpenExternalUri(uri);
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        public ICommand OpenLicenseFolderCommand => new RelayCommand(p => OpenLicenseFolderAction());
-        void OpenLicenseFolderAction() => OpenLicenseFolder();
-
-        #endregion
-
-        #region Methods
+        //public ICommand CheckForUpdatesCommand => new RelayCommand(async (p) => await CheckForUpdates());
+        [RelayCommand]
         async Task CheckForUpdates()
         {
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -169,6 +146,25 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        //public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);
+        [RelayCommand]
+        static void OpenWebsite(object url)
+        {
+            try
+            {
+                string uri = (string)url;
+                ConfirmExternalUriHelper.OpenExternalUri(uri);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOpenUri, uri));
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+        }
+
+        //public ICommand OpenLicenseFolderCommand => new RelayCommand(p => OpenLicenseFolderAction());
+        [RelayCommand]
         public void OpenLicenseFolder()
         {
             try
@@ -181,6 +177,10 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
+        #endregion
+
+        #region Methods
+
         #endregion
 
         #region Events
@@ -235,7 +235,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -17,31 +17,36 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #region Properties
 
         [ObservableProperty]
-        string name = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string email = string.Empty;
+        public partial string Email { get; set; } = string.Empty;
         partial void OnEmailChanged(string value) => ValidateEmail();
 
         [ObservableProperty]
-        SecureString password = new();
+        public partial SecureString Password { get; set; } = new();
         partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        SecureString passwordRepeat = new();
+        public partial SecureString PasswordRepeat { get; set; } = new();
         partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        bool isPasswordEmpty = true;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial bool IsPasswordEmpty { get; set; } = true;
 
         [ObservableProperty]
-        bool isRepeatPasswordsEqual = false;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial bool IsRepeatPasswordsEqual { get; set; } = false;
 
         [ObservableProperty]
-        bool isPasswordMinimumLengthReached = false;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial bool IsPasswordMinimumLengthReached { get; set; } = false;
 
         [ObservableProperty]
-        bool isEmailValid = false;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+        public partial bool IsEmailValid { get; set; } = false;
 
         #endregion
 
@@ -51,8 +56,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             Action<FirebaseRegisterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
 
@@ -71,9 +76,9 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region iCommands & Actions
         bool SaveCommand_CanExecute() => !IsPasswordEmpty && IsRepeatPasswordsEqual && IsPasswordMinimumLengthReached && !string.IsNullOrEmpty(Name) && IsEmailValid;
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

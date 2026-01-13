@@ -23,12 +23,12 @@ namespace PrintCostCalculator3d.WpfHelper
 
         void OnPasswordBoxValueChanged(object? sender, RoutedEventArgs e)
         {
-            var binding = BindingOperations.GetBindingExpression(this, PasswordProperty);
+            BindingExpression binding = BindingOperations.GetBindingExpression(this, PasswordProperty);
 
             if (binding == null)
                 return;
 
-            var property = binding.DataItem.GetType().GetProperty(binding.ParentBinding.Path.Path);
+            System.Reflection.PropertyInfo? property = binding.DataItem.GetType().GetProperty(binding.ParentBinding.Path.Path);
 
             if (property is not null)
                 property.SetValue(binding.DataItem, AssociatedObject.SecurePassword, null);

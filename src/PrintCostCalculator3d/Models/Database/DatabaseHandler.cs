@@ -430,7 +430,7 @@ namespace PrintCostCalculator3d.Models.Database
             List<Task> tasks =
             [
                 SetManufacturersWithChildrenAsync(GlobalStaticConfiguration.DefaultManufacturers),
-                SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes.ToList()),
+                SetMaterialTypesWithChildrenAsync([.. GlobalStaticConfiguration.DefaultMaterialTypes]),
                 SetSettingsAsync(GetSettingsKeyValuePair(ApplicationSettingsKey.ExporterExcel_Templates, GlobalStaticConfiguration.DefaultTemplates)),
             ];
             await Task.WhenAll(tasks);
@@ -516,7 +516,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 InitDatabase(databasePath);
             }
-            return DatabaseAsync.TableMappings.ToList();
+            return [.. DatabaseAsync.TableMappings];
         }
 
         public async Task RebuildAllTableAsync()

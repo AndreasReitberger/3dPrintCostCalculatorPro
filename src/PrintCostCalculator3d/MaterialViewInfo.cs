@@ -6,28 +6,28 @@ namespace PrintCostCalculator3d
     public partial class MaterialViewInfo : ObservableObject
     {
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
 
         [ObservableProperty]
-        Material3dTypes group;
+        public partial Material3dTypes Group { get; set; }
 
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string componentName = string.Empty;
+        public partial string ComponentName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool selected;
+        public partial bool Selected { get; set; }
 
         [ObservableProperty]
-        Material3d? material;
+        public partial Material3d? Material { get; set; }
 
         public MaterialViewInfo()
         {
@@ -45,7 +45,7 @@ namespace PrintCostCalculator3d
         public MaterialViewInfo(string name, UIElement uiElement, Material3dTypes group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

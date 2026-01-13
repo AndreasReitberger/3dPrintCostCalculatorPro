@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.Utilities;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
@@ -24,10 +25,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
     public partial class CalculationResultsDialogViewModel : ViewModelBase
     {
 
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Fields
         public SfChart? chart;
         #endregion
@@ -35,42 +32,42 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Calculation3d selectedCalculation;
+        public partial Calculation3d SelectedCalculation { get; set; }
 
         [ObservableProperty]
-        bool hasWorksteps = false;
+        public partial bool HasWorksteps { get; set; } = false;
 
         [ObservableProperty]
-        bool materialCostsCombined = false;
+        public partial bool MaterialCostsCombined { get; set; } = false;
 
         [ObservableProperty]
-        double price = 0;
+        public partial double Price { get; set; } = 0;
 
         [ObservableProperty]
-        double totalMachineCosts = 0;
+        public partial double TotalMachineCosts { get; set; } = 0;
 
         [ObservableProperty]
-        double totalMaterialCosts = 0;
+        public partial double TotalMaterialCosts { get; set; } = 0;
 
         [ObservableProperty]
-        double totalWorkstepCosts = 0;
+        public partial double TotalWorkstepCosts { get; set; } = 0;
 
         [ObservableProperty]
-        double totalCustomAdditionsCosts = 0;
+        public partial double TotalCustomAdditionsCosts { get; set; } = 0;
 
         [ObservableProperty]
-        double totalRatesCosts = 0;
+        public partial double TotalRatesCosts { get; set; } = 0;
 
         [ObservableProperty]
-        DateTime date = DateTime.Now;
+        public partial DateTime Date { get; set; } = DateTime.Now;
 
         #region CompanyInfos
 
         [ObservableProperty]
-        string companyName = string.Empty;
+        public partial string CompanyName { get; set; } = string.Empty;
         partial void OnCompanyNameChanged(string value)
         {
             if (!IsLoading)
@@ -80,7 +77,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyAddress = string.Empty;
+        public partial string CompanyAddress { get; set; } = string.Empty;
         partial void OnCompanyAddressChanged(string value)
         {
             if (!IsLoading)
@@ -90,7 +87,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyCity = string.Empty;
+        public partial string CompanyCity { get; set; } = string.Empty;
         partial void OnCompanyCityChanged(string value)
         {
             if (!IsLoading)
@@ -100,7 +97,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyZipCode = string.Empty;
+        public partial string CompanyZipCode { get; set; } = string.Empty;
         partial void OnCompanyZipCodeChanged(string value)
         {
             if (!IsLoading)
@@ -110,7 +107,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyCountry = string.Empty;
+        public partial string CompanyCountry { get; set; } = string.Empty;
         partial void OnCompanyCountryChanged(string value)
         {
             if (!IsLoading)
@@ -120,7 +117,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyVatId = string.Empty;
+        public partial string CompanyVatId { get; set; } = string.Empty;
         partial void OnCompanyVatIdChanged(string value)
         {
             if (!IsLoading)
@@ -130,7 +127,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyPhoneNumber = string.Empty;
+        public partial string CompanyPhoneNumber { get; set; } = string.Empty;
         partial void OnCompanyPhoneNumberChanged(string value)
         {
             if (!IsLoading)
@@ -140,7 +137,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyFaxNumber = string.Empty;
+        public partial string CompanyFaxNumber { get; set; } = string.Empty;
         partial void OnCompanyFaxNumberChanged(string value)
         {
             if (!IsLoading)
@@ -150,7 +147,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyWebsite = string.Empty;
+        public partial string CompanyWebsite { get; set; } = string.Empty;
         partial void OnCompanyWebsiteChanged(string value)
         {
             if (!IsLoading)
@@ -160,7 +157,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyEmail = string.Empty;
+        public partial string CompanyEmail { get; set; } = string.Empty;
         partial void OnCompanyEmailChanged(string value)
         {
             if (!IsLoading)
@@ -170,7 +167,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        string companyLogoPath = string.Empty;
+        public partial string CompanyLogoPath { get; set; } = string.Empty;
         partial void OnCompanyLogoPathChanged(string value)
         {
             if (!IsLoading)
@@ -180,7 +177,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        byte[] companyLogo = [];
+        public partial byte[] CompanyLogo { get; set; } = [];
         partial void OnCompanyLogoChanged(byte[] value)
         {
             if (!IsLoading)
@@ -190,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        int companyLogoWidth = 250;
+        public partial int CompanyLogoWidth { get; set; } = 250;
         partial void OnCompanyLogoWidthChanged(int value)
         {
             if (!IsLoading)
@@ -203,7 +200,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (value)
@@ -216,7 +213,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth = new(1, GridUnitType.Star);
+        public partial GridLength ProfileWidth { get; set; } = new(1, GridUnitType.Star);
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (_canProfileWidthChange)
@@ -228,10 +225,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Visual
 
         [ObservableProperty]
-        bool showLegend = false;
+        public partial bool ShowLegend { get; set; } = false;
 
         [ObservableProperty]
-        bool showFileNames = true;
+        public partial bool ShowFileNames { get; set; } = true;
 
         #endregion
 
@@ -239,7 +236,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Settings
         [ObservableProperty]
-        bool addCompanyInfo = false;
+        public partial bool AddCompanyInfo { get; set; } = false;
+
         partial void OnAddCompanyInfoChanged(bool value)
         {
             if (!IsLoading)
@@ -249,7 +247,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addLogo = false;
+        public partial bool AddLogo { get; set; } = false;
+
         partial void OnAddLogoChanged(bool value)
         {
             if (!IsLoading)
@@ -259,7 +258,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addVatId = false;
+        public partial bool AddVatId { get; set; } = false;
+
         partial void OnAddVatIdChanged(bool value)
         {
             if (!IsLoading)
@@ -269,7 +269,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addPhoneNumber = false;
+        public partial bool AddPhoneNumber { get; set; } = false;
+
         partial void OnAddPhoneNumberChanged(bool value)
         {
             if (!IsLoading)
@@ -279,7 +280,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addFaxNumber = false;
+        public partial bool AddFaxNumber { get; set; } = false;
+
         partial void OnAddFaxNumberChanged(bool value)
         {
             if (!IsLoading)
@@ -289,7 +291,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addEmail = false;
+        public partial bool AddEmail { get; set; } = false;
+
         partial void OnAddEmailChanged(bool value)
         {
             if (!IsLoading)
@@ -299,7 +302,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addWebsite = false;
+        public partial bool AddWebsite { get; set; } = false;
+
         partial void OnAddWebsiteChanged(bool value)
         {
             if (!IsLoading)
@@ -309,7 +313,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addCustomer = false;
+        public partial bool AddCustomer { get; set; } = false;
+
         partial void OnAddCustomerChanged(bool value)
         {
             if (!IsLoading)
@@ -319,7 +324,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addDate = false;
+        public partial bool AddDate { get; set; } = false;
+
         partial void OnAddDateChanged(bool value)
         {
             if (!IsLoading)
@@ -329,7 +335,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addDetailedCostBreakdown = false;
+        public partial bool AddDetailedCostBreakdown { get; set; } = false;
+
         partial void OnAddDetailedCostBreakdownChanged(bool value)
         {
             if (!IsLoading)
@@ -339,7 +346,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addFileList = false;
+        public partial bool AddFileList { get; set; } = false;
+
         partial void OnAddFileListChanged(bool value)
         {
             if (!IsLoading)
@@ -349,7 +357,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addAttributionLineToExportedFile = true;
+        public partial bool AddAttributionLineToExportedFile { get; set; } = true;
+
         partial void OnAddAttributionLineToExportedFileChanged(bool value)
         {
             if (!IsLoading)
@@ -359,7 +368,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool showMarginOnCustomerExports = false;
+        public partial bool ShowMarginOnCustomerExports { get; set; } = false;
+
         partial void OnShowMarginOnCustomerExportsChanged(bool value)
         {
             if (!IsLoading)
@@ -369,7 +379,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        bool addChart = false;
+        public partial bool AddChart { get; set; } = false;
+
         partial void OnAddChartChanged(bool value)
         {
             if (!IsLoading)
@@ -381,25 +392,25 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Chart
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> costs = [];
+        public partial ObservableCollection<Calculation3dChartItem> Costs { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> machineCosts = [];
+        public partial ObservableCollection<Calculation3dChartItem> MachineCosts { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> materialUsage = [];
+        public partial ObservableCollection<Calculation3dChartItem> MaterialUsage { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> materialCosts = [];
+        public partial ObservableCollection<Calculation3dChartItem> MaterialCosts { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> workstepCosts = [];
+        public partial ObservableCollection<Calculation3dChartItem> WorkstepCosts { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> customAdditionsCosts = [];
+        public partial ObservableCollection<Calculation3dChartItem> CustomAdditionsCosts { get; set; } = [];
 
         [ObservableProperty]
-        ObservableCollection<Calculation3dChartItem> ratesCosts = [];
+        public partial ObservableCollection<Calculation3dChartItem> RatesCosts { get; set; } = [];
 
         #endregion
 
@@ -409,20 +420,20 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<CalculationResultsDialogViewModel> cancelHandler,
             Calculation3d Calculation,
             IDialogCoordinator dialogCoordinator
-            )
+            ) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
             SelectedCalculation = Calculation;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
             LoadDetails();
-            Task.Run(async () => await OnDialogVisibleAsync());
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            Task.Run(OnDialogVisibleAsync);
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 
         #endregion
@@ -438,8 +449,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -510,7 +522,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             CompanyWebsite = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Website);
                             CompanyEmail = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_Email);
                             CompanyLogoPath = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Company_LogoPath);
-                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, new byte[0]);
+                            CompanyLogo = DatabaseHandler.GetSettingsObject<byte[]>(settings, ApplicationSettingsKey.Company_Logo, []);
                             CompanyLogoWidth = DatabaseHandler.GetSettingsObject(settings, ApplicationSettingsKey.Company_LogoWidth, 250);
 
                             IsLoading = false;
@@ -528,7 +540,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -539,31 +551,32 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Settings
-        public ICommand ShowQuickSettingsCommand => new RelayCommand(async (p) => await ShowQuickSettingsAction());
-        async Task ShowQuickSettingsAction()
+        //public ICommand ShowQuickSettingsCommand => new RelayCommand(async (p) => await ShowQuickSettings());
+        [RelayCommand]
+        async Task ShowQuickSettings()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.Settings };
                 QuickSettingsDialogViewModel viewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     if (instance?.SettingsChanged ?? false)
                     {
-                        await Task.Run(async () => await LoadDatabaseSettingsAction());
+                        await Task.Run(async () => await LoadDatabaseSettings());
                         WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     }
                     //LoadSettings();
                 }, async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     if (instance?.SettingsChanged ?? false)
                     {
-                        await Task.Run(async () => await LoadDatabaseSettingsAction());
+                        await Task.Run(async () => await LoadDatabaseSettings());
                         WeakReferenceMessenger.Default.Send(new SettingsChangedEventArgs());
                     }
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 2
                 );
 
@@ -571,7 +584,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     DataContext = viewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
 
             }
             catch (Exception exc)
@@ -583,8 +596,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
-        public ICommand SaveCalculationCommand => new RelayCommand(async (p) => await SaveCalculationAction(p));
-        async Task SaveCalculationAction(object paramter)
+        //public ICommand SaveCalculationCommand => new RelayCommand(async (p) => await SaveCalculationAction(p));
+        [RelayCommand]
+        async Task SaveCalculation(object paramter)
         {
             try
             {
@@ -691,7 +705,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 }
                                 catch (Exception exc)
                                 {
-                                    _ = await _dialogCoordinator.ShowMessageAsync(this,
+                                    _ = await DialogCoordinator.ShowMessageAsync(this,
                                         Strings.DialogSaveCalculationFailedHeadline,
                                         Strings.DialogSaveCalculationFailedContent
                                         );
@@ -708,7 +722,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             bool res = Calculator3dExporter.EncryptAndSerialize(filePath, SelectedCalculation);
                             if (res)
                             {
-                                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                                _ = await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogCalculationSaveSuccessHeadline,
                                     Strings.DialogCalculationSaveSuccessContent
                                     );
@@ -718,7 +732,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     }
                     if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
                     {
-                        MessageDialogResult openFile = await _dialogCoordinator.ShowMessageAsync(this,
+                        MessageDialogResult openFile = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogExportToFileSucceededHeadline,
                             string.Format(Strings.DialogExportToFileSucceededForamtedContent, filePath),
                             MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, new MetroDialogSettings()
@@ -745,8 +759,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChangedAction());
-        void SelectedPrinterChangedAction()
+        //public ICommand SelectedPrinterChangedCommand => new RelayCommand((p) => SelectedPrinterChanged());
+        [RelayCommand]
+        void SelectedPrinterChanged()
         {
             try
             {
@@ -763,8 +778,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SelectedMaterialChangedCommand => new RelayCommand((p) => SelectedMaterialChangedAction());
-        void SelectedMaterialChangedAction()
+        //public ICommand SelectedMaterialChangedCommand => new RelayCommand((p) => SelectedMaterialChanged());
+        [RelayCommand]
+        void SelectedMaterialChanged()
         {
             try
             {
@@ -782,9 +798,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods
@@ -798,19 +814,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             MaterialCosts = [.. PrintCalculator3d.GetMaterialCosts(SelectedCalculation)];
             TotalMaterialCosts = MaterialCosts.Sum(i => i.Value);
-            foreach (var cost in MaterialCosts)
+            foreach (Calculation3dChartItem cost in MaterialCosts)
             {
                 Costs.Add(cost);
             }
 
             MachineCosts = [.. PrintCalculator3d.GetMachineCosts(SelectedCalculation)];
             TotalMachineCosts = MachineCosts.Sum(i => i.Value);
-            foreach (var cost in MachineCosts)
+            foreach (Calculation3dChartItem cost in MachineCosts)
             {
                 Costs.Add(cost);
             }
 
-            Costs = [.. SharedCalculatorInstance.GetLocalizedChartItems(Costs.ToList())];
+            Costs = [.. SharedCalculatorInstance.GetLocalizedChartItems([.. Costs])];
             WorkstepCosts = [.. SharedCalculatorInstance.GetLocalizedChartItems(PrintCalculator3d.GetWorkstepCosts(SelectedCalculation))];
             TotalWorkstepCosts = WorkstepCosts.Sum(i => i.Value);
 
@@ -825,7 +841,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         void ResizeProfile(bool dueToChangedSize)
         {
             _canProfileWidthChange = false;
-
             if (dueToChangedSize)
             {
                 ExpandProfileView = Math.Abs(ProfileWidth.Value - GlobalStaticConfiguration.CalculationView_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix;
@@ -844,7 +859,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     ProfileWidth = new GridLength(GlobalStaticConfiguration.Repetier_WidthCollapsed);
                 }
             }
-
             _canProfileWidthChange = true;
         }
         #endregion
@@ -857,7 +871,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

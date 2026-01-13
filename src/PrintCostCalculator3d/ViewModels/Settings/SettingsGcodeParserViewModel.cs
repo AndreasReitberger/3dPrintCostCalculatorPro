@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -18,10 +19,11 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isEdit = false;
+        public partial bool IsEdit { get; set; } = false;
 
         [ObservableProperty]
-        bool preferValuesInCommentsFromKnownSlicers;
+        public partial bool PreferValuesInCommentsFromKnownSlicers { get; set; }
+
         partial void OnPreferValuesInCommentsFromKnownSlicersChanged(bool value)
         {
             if (!IsLoading)
@@ -31,7 +33,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        int backgroundJobInterval;
+        public partial int BackgroundJobInterval { get; set; }
         partial void OnBackgroundJobIntervalChanged(int value)
         {
             if (!IsLoading)
@@ -41,7 +43,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Printer3dSlicerConfig? printerConfig;
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial Printer3dSlicerConfig? PrinterConfig { get; set; }
         partial void OnPrinterConfigChanged(Printer3dSlicerConfig? value)
         {
             if (!IsLoading)
@@ -52,7 +55,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        ObservableCollection<Printer3dSlicerConfig> printerConfigs = [];
+        public partial ObservableCollection<Printer3dSlicerConfig> PrinterConfigs { get; set; } = [];
+
         partial void OnPrinterConfigsChanged(ObservableCollection<Printer3dSlicerConfig> value)
         {
             if (!IsLoading)
@@ -62,28 +66,39 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string name = "";
+        //[NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        public partial string Name { get; set; } = "";
 
         [ObservableProperty]
-        double aMax_xy = 1000;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial double AMax_xy { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_z = 1000;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial double AMax_z { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_e = 5000;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial double AMax_e { get; set; } = 5000;
 
         [ObservableProperty]
-        double aMax_eExtrude = 1250;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial double AMax_eExtrude { get; set; } = 1250;
 
         [ObservableProperty]
-        double aMax_eRetract = 1250;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ReplaceCommand))]
+        public partial double AMax_eRetract { get; set; } = 1250;
 
         [ObservableProperty]
-        double printDurationCorrection = 1;
+        public partial double PrintDurationCorrection { get; set; } = 1;
 
         [ObservableProperty]
-        ObservableCollection<Slicer3d> knownSlicers =
+        public partial ObservableCollection<Slicer3d> KnownSlicers { get; set; } =
         [
             new Slicer3d() { SlicerName = Slicer.Slic3r, RepoUri = "https://github.com/slic3r/Slic3r" },
             new Slicer3d() { SlicerName = Slicer.PrusaSlicer, RepoUri = "https://github.com/prusa3d/PrusaSlicer" },
@@ -95,7 +110,7 @@ namespace PrintCostCalculator3d.ViewModels
             new Slicer3d() { SlicerName = Slicer.OrcaSlicer, RepoUri = "https://github.com/SoftFever/OrcaSlicer" },
             new Slicer3d() { SlicerName = Slicer.BambuStudio, RepoUri = "https://github.com/bambulab/BambuStudio" },
         ];
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsGcodeParserViewModel(IDialogCoordinator instance)
@@ -109,8 +124,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -157,8 +173,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadSlicerConfigsCommand => new RelayCommand(async (p) => await LoadSlicerConfigsAction());
-        async Task LoadSlicerConfigsAction()
+        //public ICommand LoadSlicerConfigsCommand => new RelayCommand(async (p) => await LoadSlicerConfigs());
+        [RelayCommand]
+        async Task LoadSlicerConfigs()
         {
             try
             {
@@ -186,8 +203,9 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        public ICommand SelectedPrinterConfigChangedCommand => new RelayCommand((p) => SelectedPrinterConfigChangedAction(p));
-        void SelectedPrinterConfigChangedAction(object parameter)
+        //public ICommand SelectedPrinterConfigChangedCommand => new RelayCommand((p) => SelectedPrinterConfigChangedAction(p));
+        [RelayCommand]
+        void SelectedPrinterConfigChanged(object parameter)
         {
             try
             {
@@ -208,8 +226,10 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction(p));
-        async Task DeleteAction(object parameter)
+        
+        //public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction(p));
+        [RelayCommand]
+        async Task Delete(object parameter)
         {
             try
             {
@@ -223,7 +243,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await DatabaseHandler.Instance.DeleteSlicerConfigAsync(config);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, config.PrinterName));
-                        await Task.Run(LoadSlicerConfigsAction);
+                        await Task.Run(LoadSlicerConfigs);
                     }
                 }
             }
@@ -234,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddCommand => new RelayCommand(async (p) => await AddAction(), p => AddCommand_CanExecute());
+        //public ICommand AddCommand => new RelayCommand(async (p) => await AddAction(), p => AddCommand_CanExecute());
         bool AddCommand_CanExecute()
         {
             bool execute =
@@ -245,7 +265,8 @@ namespace PrintCostCalculator3d.ViewModels
                 AMax_eRetract > 0;
             return execute;
         }
-        async Task AddAction()
+        [RelayCommand(CanExecute = nameof(AddCommand_CanExecute))]
+        async Task Add()
         {
             try
             {
@@ -263,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printerConfig?.PrinterName));
 
                 // Refresh list
-                await Task.Run(LoadSlicerConfigsAction);
+                await Task.Run(LoadSlicerConfigs);
                 await Task.Delay(50);
                 await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == printerConfig?.Id));
             }
@@ -274,7 +295,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ReplaceCommand => new RelayCommand(async (p) => await ReplaceAction(p), p => ReplaceCommand_CanExecute());
+        //public ICommand ReplaceCommand => new RelayCommand(async (p) => await ReplaceAction(p), p => ReplaceCommand_CanExecute());
         bool ReplaceCommand_CanExecute()
         {
             bool execute =
@@ -286,7 +307,8 @@ namespace PrintCostCalculator3d.ViewModels
                 AMax_eRetract > 0;
             return execute;
         }
-        async Task ReplaceAction(object parameter)
+        [RelayCommand(CanExecute = nameof(ReplaceCommand_CanExecute))]
+        async Task Replace(object parameter)
         {
             try
             {
@@ -303,7 +325,7 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabaseHandler.Instance.SetSlicerConfigWithChildrenAsync(selectedConfig);
 
                     // Refresh list
-                    await Task.Run(LoadSlicerConfigsAction);
+                    await Task.Run(LoadSlicerConfigs);
                     await Task.Delay(50);
                     await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterConfig = PrinterConfigs?.FirstOrDefault(config => config?.Id == PrinterConfig?.Id));
                 }
@@ -321,8 +343,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
-                await LoadSlicerConfigsAction();
+                await LoadDatabaseSettings();
+                await LoadSlicerConfigs();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

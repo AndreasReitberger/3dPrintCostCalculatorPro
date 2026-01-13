@@ -7,25 +7,21 @@ namespace PrintCostCalculator3d.ViewModels
 {
     public partial class RepetierMessageDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
 
         [ObservableProperty]
-        RepetierMessage? message;
+        public partial RepetierMessage? Message { get; set; }
 
         #endregion
 
         #region Constructor
         public RepetierMessageDialogViewModel(Action<RepetierMessageDialogViewModel> saveCommand,
-            Action<RepetierMessageDialogViewModel> cancelHandler, RepetierMessage message, IDialogCoordinator dialogCoordinator = null)
+            Action<RepetierMessageDialogViewModel> cancelHandler, RepetierMessage message, IDialogCoordinator? dialogCoordinator = null) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator ?? DialogCoordinator.Instance;
+            DialogCoordinator = dialogCoordinator ??  MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -33,7 +29,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Message = message;
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -53,9 +49,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region iCommands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 

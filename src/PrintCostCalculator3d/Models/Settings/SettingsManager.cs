@@ -137,7 +137,7 @@ namespace PrintCostCalculator3d.Models.Settings
                     { "_3dPrintingWorkstep", nameof(ApplicationName.Worksteps)},
                 };
                 string text = File.ReadAllText(settingsFile);
-                foreach (var keypair in outdatedAppNames)
+                foreach (KeyValuePair<string, string> keypair in outdatedAppNames)
                 {
                     text = text.Replace(keypair.Key, keypair.Value);
                 }

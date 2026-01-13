@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Files;
@@ -30,20 +31,23 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         [ObservableProperty]
-        ICollectionView? customerViews;
+        public partial ICollectionView? CustomerViews { get; set; }
 
         [ObservableProperty]
-        Customer3d? selectedCustomer;
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedCustomerCommand))]
+        public partial Customer3d? SelectedCustomer { get; set; }
 
         [ObservableProperty]
-        IList selectedCustomers = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedCustomersCommand))]
+        public partial IList SelectedCustomers { get; set; } = new ArrayList();
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -56,7 +60,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchText = string.Empty;
+        public partial string SearchText { get; set; } = string.Empty;
+
         partial void OnSearchTextChanged(string value) => UpdateSearchFilter();
 
         #endregion
@@ -85,15 +90,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadCustomersAction(),
+                    LoadCustomersView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -133,8 +139,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersAction());
-        async Task LoadCustomersAction()
+        //new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersView());
+        [RelayCommand]
+        async Task LoadCustomersView()
         {
             try
             {
@@ -164,8 +171,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #endregion
 
-        public ICommand AddNewCustomerCommand => new RelayCommand(async (p) => await AddNewCustomerAction());
-        async Task AddNewCustomerAction()
+        //public ICommand AddNewCustomerCommand => new RelayCommand(async (p) => await AddNewCustomer());
+        [RelayCommand]
+        async Task AddNewCustomer()
         {
             try
             {
@@ -179,7 +187,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, customer?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(async () => await LoadCustomersView());
 
                 }, instance =>
                 {
@@ -205,8 +213,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ExportAllCustomersCommand => new RelayCommand(async (p) => await ExportAllCustomersAction(p));
-        async Task ExportAllCustomersAction(object parameter)
+        //public ICommand ExportAllCustomersCommand => new RelayCommand(async (p) => await ExportAllCustomersAction(p));
+        [RelayCommand]
+        async Task ExportAllCustomers(object parameter)
         {
             try
             {
@@ -245,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         bool completed = ExcelHandler.ExportCustomers(Customers, path, CultureInfo.CurrentCulture, asPdf);
                         if (completed)
                         {
-                            var res = await _dialogCoordinator.ShowMessageAsync(this,
+                            MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogExportToFileSucceededHeadline,
                                 string.Format(Strings.DialogExportToFileSucceededForamtedContent, path),
                                 MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary,
@@ -274,8 +283,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand AddNewCustomerChildWindowCommand => new RelayCommand(async (p) => await AddNewCustomerChildWindowAction());
-        async Task AddNewCustomerChildWindowAction()
+        //public ICommand AddNewCustomerChildWindowCommand => new RelayCommand(async (p) => await AddNewCustomerChildWindow());
+        [RelayCommand]
+        async Task AddNewCustomerChildWindow()
         {
             try
             {
@@ -297,7 +307,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Customers[Customers.Count - 1].Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(async () => await LoadCustomersView());
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -322,8 +332,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteCustomerCommand => new RelayCommand(async (p) => await DeleteCustomerAction(p));
-        async Task DeleteCustomerAction(object parameter)
+        //public ICommand DeleteCustomerCommand => new RelayCommand(async (p) => await DeleteCustomerAction(p));
+        [RelayCommand]
+        async Task DeleteCustomer(object parameter)
         {
             try
             {
@@ -339,7 +350,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteCustomerAsync(customer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, customer.Name));
                         // Refresh customers
-                        await Task.Run(async () => await LoadCustomersAction());
+                        await Task.Run(LoadCustomersView);
                     }
                 }
             }
@@ -350,8 +361,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteCustomersCommand => new RelayCommand(async (p) => await DeleteCustomersAction(p));
-        async Task DeleteCustomersAction(object parameters)
+        //public ICommand DeleteCustomersCommand => new RelayCommand(async (p) => await DeleteCustomersAction(p));
+        [RelayCommand]
+        async Task DeleteCustomers(object parameters)
         {
             try
             {
@@ -372,7 +384,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
                         }
                         // Refresh customers
-                        await Task.Run(async () => await LoadCustomersAction());
+                        await Task.Run(LoadCustomersView);
                     }
                 }
             }
@@ -383,9 +395,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteSelectedCustomersCommand => new RelayCommand(async (p) => await DeleteSelectedCustomersAction(), p => DeleteSelectedCustomersCommand_CanExecute());
+        //public ICommand DeleteSelectedCustomersCommand => new RelayCommand(async (p) => await DeleteSelectedCustomers(), p => DeleteSelectedCustomersCommand_CanExecute());
         bool DeleteSelectedCustomersCommand_CanExecute() => SelectedCustomers is not null;
-        async Task DeleteSelectedCustomersAction()
+        [RelayCommand(CanExecute = nameof(DeleteSelectedCustomersCommand_CanExecute))]
+        async Task DeleteSelectedCustomers()
         {
             try
             {
@@ -406,7 +419,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
                     // Refresh customers
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(LoadCustomersView);
                     OnPropertyChanged(nameof(Customers));
                 }
             }
@@ -417,13 +430,14 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditSelectedCustomerCommand => new RelayCommand(async (p) => await EditSelectedCustomerAction(), p => EditSelectedCustomerCommand_CanExecute());
+        //public ICommand EditSelectedCustomerCommand => new RelayCommand(async (p) => await EditSelectedCustomer(), p => EditSelectedCustomerCommand_CanExecute());
         bool EditSelectedCustomerCommand_CanExecute() => SelectedCustomer is not null;
-        async Task EditSelectedCustomerAction()
+        [RelayCommand(CanExecute = nameof(EditSelectedCustomerCommand_CanExecute))]
+        async Task EditSelectedCustomer()
         {
             try
             {
-                Customer3d selectedCustomer = SelectedCustomer;
+                Customer3d? selectedCustomer = SelectedCustomer;
                 CustomDialog _dialog = new() { Title = Strings.EditCustomer };
                 NewCustomerDialogViewModel dialogViewModel = new(async instance =>
                 {
@@ -433,7 +447,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(async () => await LoadCustomersView());
 
                 }, instance =>
                 {
@@ -461,8 +475,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         // Edit Action from Template
-        public ICommand EditCustomerCommand => new RelayCommand(async (p) => await EditCustomerAction(p));
-        async Task EditCustomerAction(object parameter)
+        //public ICommand EditCustomerCommand => new RelayCommand(async (p) => await EditCustomerAction(p));
+        [RelayCommand]
+        async Task EditCustomer(object parameter)
         {
             try
             {
@@ -479,7 +494,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadCustomersAction());
+                    await Task.Run(async () => await LoadCustomersView());
 
                 }, instance =>
                 {
@@ -524,7 +539,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     List<bool> matches = [];
                     if (!string.IsNullOrEmpty(SearchText))
                     {
-                        string[] patterns = SearchText.ToLower().Split(new string[] { ";" }, StringSplitOptions.RemoveEmptyEntries);
+                        string[] patterns = SearchText.ToLower().Split([";"], StringSplitOptions.RemoveEmptyEntries);
                         if (patterns.Length == 1 || patterns.Length == 0)
                         {
                             string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;
@@ -578,7 +593,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

@@ -24,7 +24,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Gcode
 
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
+
         partial void OnGcodeChanged(Gcode? value)
         {
             if (value != SharedCalculatorInstance.Gcode)
@@ -32,21 +33,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodes = [];
+        public partial ObservableCollection<Gcode> Gcodes { get; set; } = [];
+
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
             SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
         #endregion
 
         #region Stl
 
         [ObservableProperty]
-        Stl? stlFile;
+        public partial Stl? StlFile { get; set; }
+
         partial void OnStlFileChanged(Stl? value)
         {
             if (value != SharedCalculatorInstance.StlFile)
@@ -54,24 +57,25 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         [ObservableProperty]
-        ObservableCollection<Stl> stlFiles = [];
+        public partial ObservableCollection<Stl> StlFiles { get; set; } = [];
+
         partial void OnStlFilesChanged(ObservableCollection<Stl> value)
         {
             SharedCalculatorInstance.StlFiles = value;
         }
 
         [ObservableProperty]
-        IList selectedStlFiles = new ArrayList();
+        public partial IList SelectedStlFiles { get; set; } = new ArrayList();
 
         #endregion
 
         #region Files
 
         [ObservableProperty]
-        File3d? file;
+        public partial File3d? File { get; set; }
 
         [ObservableProperty]
-        IList selectedFiles = new ArrayList();
+        public partial IList SelectedFiles { get; set; } = new ArrayList();
 
         #endregion
 
@@ -83,8 +87,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectGcodesDialogViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -100,10 +104,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectGcodesDialogViewModel> saveCommand,
             Action<SelectGcodesDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
-            )
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            ) : base(dialogCoordinator)
+		{
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _ = dialogCoordinator;
 
@@ -237,7 +241,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             foreach (Stl gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = StlFiles.FirstOrDefault(c => c.Id == gc.Id);
+                                Stl? item = StlFiles.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item is not null) continue;
                                 StlFiles.Add(gc);
                             }
@@ -249,7 +253,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             foreach (Stl gc in e.OldItems)
                             {
-                                var item = StlFiles.FirstOrDefault(c => c.Id == gc.Id);
+                                Stl? item = StlFiles.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
                                 StlFiles.Remove(item);
                             }
@@ -280,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             foreach (Gcode gc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item is not null) continue;
                                 Gcodes.Add(gc);
                             }
@@ -292,7 +296,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             foreach (Gcode gc in e.OldItems)
                             {
-                                var item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
+                                Gcode? item = Gcodes.FirstOrDefault(c => c.Id == gc.Id);
                                 if (item == null) continue;
                                 Gcodes.Remove(item);
                             }
@@ -315,9 +319,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

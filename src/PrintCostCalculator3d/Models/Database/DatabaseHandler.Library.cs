@@ -356,7 +356,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 results.Push(await DatabaseAsync.DeleteAsync<Maintenance3d>(maintenances[i]?.Id));
             }
-            return results.ToArray();
+            return [.. results];
         }
 
         #endregion
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 results.Push(await DatabaseAsync.DeleteAsync<Customer3d>(customers[i]?.Id));
             }
-            return results.ToArray();
+            return [.. results];
         }
 
         #endregion
@@ -464,7 +464,7 @@ namespace PrintCostCalculator3d.Models.Database
                 int rowId = await DatabaseAsync.DeleteAsync<Address>(addresses[i]?.Id);
                 results.Push(rowId);
             }
-            return results.ToArray();
+            return [.. results];
         }
 
         public async Task<int> DeleteAllAddressesAsync()
@@ -549,7 +549,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task SetCalculationsWithChildrenAsync(List<Calculation3d> calculations, bool replaceExisting = true, bool updateList = true)
         {
-            List<WorkstepDuration> durations = calculations.SelectMany(calc => calc?.WorkStepDurations).ToList();
+            List<WorkstepDuration> durations = [.. calculations.SelectMany(calc => calc?.WorkStepDurations)];
             if (durations?.Count > 0)
             {
                 await SetWorkstepDurationsWithChildrenAsync(durations, true);
@@ -592,7 +592,7 @@ namespace PrintCostCalculator3d.Models.Database
             {
                 await RerfreshCalculationsAsync();
             }
-            return results.ToArray();
+            return [.. results];
         }
 
         public async Task<int> DeleteAllCalculationsAsync(bool updateList = true)
@@ -651,7 +651,7 @@ namespace PrintCostCalculator3d.Models.Database
                 int rowId = await DatabaseAsync.DeleteAsync<Calculation3dProfile>(profiles[i]?.Id);
                 results.Push(rowId);
             }
-            return results.ToArray();
+            return [.. results];
         }
 
         public async Task<int> DeleteAllCalculationProfilesAsync()
@@ -922,7 +922,7 @@ namespace PrintCostCalculator3d.Models.Database
         #region ModelWeights
         public async Task<List<ModelWeight>> GetModalWeightAsync()
         {
-            var weights = await DatabaseAsync
+            List<ModelWeight> weights = await DatabaseAsync
                 .GetAllWithChildrenAsync<ModelWeight>(recursive: true)
                 ;
             return weights;

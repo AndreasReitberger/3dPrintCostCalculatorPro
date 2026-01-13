@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -10,62 +11,62 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewCustomerDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         #region Customer
 
         [ObservableProperty]
-        string customerId = string.Empty;
+        public partial string CustomerId { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string salutation = string.Empty;
+        public partial string Salutation { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool isCompany = false;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial bool IsCompany { get; set; } = false;
 
         [ObservableProperty]
-        string name = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string lastName = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial string LastName { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string vAT = string.Empty;
+        public partial string VAT { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ContactPerson? contactPerson;
+        public partial ContactPerson? ContactPerson { get; set; }
 
         [ObservableProperty]
-        List<Address> addresses = [];
+        public partial List<Address> Addresses { get; set; } = [];
 
         [ObservableProperty]
-        List<Email> emailAddresses = [];
+        public partial List<Email> EmailAddresses { get; set; } = [];
 
         [ObservableProperty]
-        List<PhoneNumber> phoneNumbers = [];
+        public partial List<PhoneNumber> PhoneNumbers { get; set; } = [];
 
         #endregion
 
         #region Input
 
         [ObservableProperty]
-        string phoneNumber = string.Empty;
+        public partial string PhoneNumber { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string email = string.Empty;
+        public partial string Email { get; set; } = string.Empty;
 
         [ObservableProperty]
-        Address? address;
+        public partial Address? Address { get; set; }
 
         #endregion
 
@@ -77,11 +78,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewCustomerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Customer3d? customer = null
-            )
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this), p => SaveCommand_CanExecute());
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            ) : base(dialogCoordinator)
+		{
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -95,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadItem(customer);
                 }
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -131,25 +132,21 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; set; }
-        bool SaveCommand_CanExecute()
-        {
-            // Do nothing if no Pro license was found
-            //var t = !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
-            return !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
-        }
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; set; }
+        bool SaveCommand_CanExecute() =>  !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));        
+        public RelayCommand CancelCommand { get; }
 
         #region Dialogs
-        public ICommand AddNewAddressCommand => new RelayCommand(async (p) => await AddNewAddressAction());
-        async Task AddNewAddressAction()
+        //public ICommand AddNewAddressCommand => new RelayCommand(async (p) => await AddNewAddress());
+        [RelayCommand]
+        async Task AddNewAddress()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.NewAddress };
                 NewAddressDialogViewModel dialogViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Address address = InstanceConverter.GetAddressFromInstance(instance);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
@@ -158,22 +155,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     });
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
 
                 _dialog.Content = new NewAddressDialog()
                 {
                     DataContext = dialogViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );

@@ -57,7 +57,7 @@ namespace PrintCostCalculator3d.Models.Settings
             if (string.IsNullOrEmpty(cultureCode))
                 cultureCode = CultureInfo.CurrentCulture.Name;
 
-            var info = GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
+            LocalizationInfo info = GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
 
             if (info.Code != List.First().Code)
             {

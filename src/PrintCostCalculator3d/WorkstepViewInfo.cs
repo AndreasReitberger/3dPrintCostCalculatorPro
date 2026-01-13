@@ -6,21 +6,28 @@ namespace PrintCostCalculator3d
     public partial class WorkstepViewInfo : ObservableObject
     {
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
+
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
+
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
+
         [ObservableProperty]
-        WorkstepType group;
+        public partial WorkstepType Group { get; set; }
+
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
+
         [ObservableProperty]
-        bool isVisible;
+        public partial bool IsVisible { get; set; }
+
         [ObservableProperty]
-        bool selected;
+        public partial bool Selected { get; set; }
+
         [ObservableProperty]
-        Workstep? workstep;
+        public partial Workstep? Workstep { get; set; }
 
         public WorkstepViewInfo()
         {
@@ -38,7 +45,7 @@ namespace PrintCostCalculator3d
         public WorkstepViewInfo(string name, UIElement uiElement, WorkstepType group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;

@@ -2,6 +2,7 @@
 using AndreasReitberger.API.LexOffice.Enum;
 using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -22,16 +23,18 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Module
         [ObservableProperty]
-        bool hasToken = false;
+        public partial bool HasToken { get; set; } = false;
 
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         #endregion
 
         #region LexOffice
         [ObservableProperty]
-        bool enableLexOfficeSync = false;
+        [NotifyCanExecuteChangedFor(nameof(SyncCustomersCommand))]
+        [NotifyCanExecuteChangedFor(nameof(GetAccessTokenCommand))]
+        public partial bool EnableLexOfficeSync { get; set; } = false;
         partial void OnEnableLexOfficeSyncChanged(bool value)
         {
             if (!IsLoading)
@@ -41,7 +44,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string lexOfficeToken = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SyncCustomersCommand))]
+        public partial string LexOfficeToken { get; set; } = string.Empty;
         partial void OnLexOfficeTokenChanged(string value)
         {
             if (!IsLoading)
@@ -52,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool enableSevDeskSync = false;
+        public partial bool EnableSevDeskSync { get; set; } = false;
         partial void OnEnableSevDeskSyncChanged(bool value)
         {
             if (!IsLoading)
@@ -62,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        string sevDeskToken = string.Empty;
+        public partial string SevDeskToken { get; set; } = string.Empty;
         partial void OnSevDeskTokenChanged(string value)
         {
             if (!IsLoading)
@@ -86,8 +90,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -145,16 +150,18 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Sync
 
-        public ICommand SyncCustomersCommand => new RelayCommand(async (p) => await SyncCustomersAction(p), p => SyncCustomersCommand_CanExecute());
-        bool SyncCustomersCommand_CanExecute() => EnableLexOfficeSync && !string.IsNullOrEmpty(LexOfficeToken) && !IsSyncing && !IsBusy;
-        async Task SyncCustomersAction(object parameter)
+        //public ICommand SyncCustomersCommand => new RelayCommand(async (p) => await SyncCustomersAction(p), p => SyncCustomersCommand_CanExecute());
+        bool SyncCustomersCommand_CanExecute() => EnableLexOfficeSync && !string.IsNullOrEmpty(LexOfficeToken);// && !IsSyncing && !IsBusy;
+        [RelayCommand(CanExecute = nameof(SyncCustomersCommand_CanExecute))]
+        async Task SyncCustomers(object parameter)
         {
             try
             {
                 if (parameter is string target)
                 {
+                    if (IsSyncing) return;
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                    Progress<int> progress = new(percent => OnProgressUpdateAction(percent));
+                    Progress<int> progress = new(OnProgressUpdateAction);
                     IProgress<int> report = progress;
                     switch (target)
                     {
@@ -246,12 +253,14 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand GetAccessTokenCommand => new RelayCommand(async (p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
-        bool GetAccessTokenCommand_CanExecute() => EnableLexOfficeSync && !IsSyncing && !IsBusy;
-        async Task GetAccessTokenAction(object parameter)
+        //public ICommand GetAccessTokenCommand => new RelayCommand(async (p) => await GetAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
+        bool GetAccessTokenCommand_CanExecute() => EnableLexOfficeSync;// && !IsSyncing && !IsBusy;
+        [RelayCommand(CanExecute = nameof(GetAccessTokenCommand_CanExecute))]
+        async Task GetAccessToken(object parameter)
         {
             try
             {
+                if (IsSyncing) return;
                 if (parameter is string target)
                 {
                     // https://app.lexoffice.de/settings/#/public-api
@@ -273,8 +282,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand AddAccessTokenCommand => new RelayCommand(async (p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
-        async Task AddAccessTokenAction(object parameter)
+        //public ICommand AddAccessTokenCommand => new RelayCommand(async (p) => await AddAccessTokenAction(p), p => GetAccessTokenCommand_CanExecute());
+        [RelayCommand]
+        async Task AddAccessToken(object parameter)
         {
             try
             {
@@ -314,8 +324,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand CreateNewAccountCommand => new RelayCommand(async (p) => await CreateNewAccountAction(p));
-        async Task CreateNewAccountAction(object parameter)
+        //public ICommand CreateNewAccountCommand => new RelayCommand(async (p) => await CreateNewAccountAction(p));
+        [RelayCommand]
+        async Task CreateNewAccount(object parameter)
         {
             try
             {
@@ -360,7 +371,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

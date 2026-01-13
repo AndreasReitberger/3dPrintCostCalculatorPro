@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Files;
@@ -20,7 +21,8 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
 
         [ObservableProperty]
-        string databasePathData = "";
+        public partial string DatabasePathData { get; set; } = "";
+
         partial void OnDatabasePathDataChanged(string value)
         {
             if (!IsLoading)
@@ -30,7 +32,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool storeDataInDatabase;
+        public partial bool StoreDataInDatabase { get; set; }
+
         partial void OnStoreDataInDatabaseChanged(bool value)
         {
             if (!IsLoading)
@@ -40,13 +43,14 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        Action closeAction;
+        public partial Action CloseAction { get; set; }
 
         [ObservableProperty]
-        bool movingFiles;
+        public partial bool MovingFiles { get; set; }
 
         [ObservableProperty]
-        bool isPortable;
+        public partial bool IsPortable { get; set; }
+
         partial void OnIsPortableChanged(bool value)
         {
             if (!IsLoading)
@@ -60,29 +64,29 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool makingPortable;
+        public partial bool MakingPortable { get; set; }
 
         [ObservableProperty]
-        bool resetEverything;
+        public partial bool ResetEverything { get; set; }
 
         [ObservableProperty]
-        bool settingsExists;
+        public partial bool SettingsExists { get; set; }
 
         [ObservableProperty]
-        [property: Obsolete("Settings are also stored in the Data database.")]
-        bool resetSettings;
+        [Obsolete("Settings are also stored in the Data database.")]
+        public partial bool ResetSettings { get; set; }
 
         [ObservableProperty]
-        bool presetsExists;
+        public partial bool PresetsExists { get; set; }
 
         [ObservableProperty]
-        bool resetPresets;
+        public partial bool ResetPresets { get; set; }
 
         [ObservableProperty]
-        bool dataExists;
+        public partial bool DataExists { get; set; }
 
         [ObservableProperty]
-        bool resetData;
+        public partial bool ResetData { get; set; }
 
         #endregion
 
@@ -108,8 +112,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region ICommands & Actions
-        public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction(p));
-        void BrowseFolderAction(object parameter)
+        //public ICommand BrowseFolderCommand => new RelayCommand(p => BrowseFolderAction(p));
+        [RelayCommand]
+        void BrowseFolder(object parameter)
         {
             try
             {
@@ -126,8 +131,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction(p));
-        static void OpenLocationAction(object parameter)
+        //public ICommand OpenLocationCommand => new RelayCommand(p => OpenLocationAction(p));
+        [RelayCommand]
+        static void OpenLocation(object parameter)
         {
             try
             {
@@ -145,33 +151,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ChangeDatabaseCommand => new RelayCommand(async (p) => await ChangeDatabaseAction(p));
-
-        // Check if a file(name) is a settings file
-        static bool FilesContainsDatabaseFiles(IEnumerable<string> files)
-        {
-            try
-            {
-                foreach (string file in files)
-                {
-                    string fileName = Path.GetFileName(file);
-                    if (DatabaseHandler.GetDatabaseFileName(DatabaseKind.Data) == fileName ||
-                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Presets) == fileName ||
-                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Settings) == fileName)
-                    {
-                        return true;
-                    }
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            return false;
-        }
-
-        async Task ChangeDatabaseAction(object parameter)
+        //public ICommand ChangeDatabaseCommand => new RelayCommand(async (p) => await ChangeDatabaseAction(p));
+        [RelayCommand]
+        async Task ChangeDatabase(object parameter)
         {
             try
             {
@@ -181,24 +163,24 @@ namespace PrintCostCalculator3d.ViewModels
                     kind = d == "data" ? DatabaseKind.Data : DatabaseKind.Presets;
                 }
                 MovingFiles = true;
-                var overwrite = false;
-                var forceRestart = false;
+                bool overwrite = false;
+                bool forceRestart = false;
 
                 //var target = kind == DatabaseKind.Data ? DatabasePathData : DatabasePathSettings;
-                var target = DatabasePathData;
-                var filesTargedLocation = Directory.GetFiles(target);
+                string target = DatabasePathData;
+                string[] filesTargedLocation = Directory.GetFiles(target);
 
                 // Check if there are any settings files in the folder...
                 if (FilesContainsDatabaseFiles(filesTargedLocation))
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.Overwrite;
                     settings.NegativeButtonText = Strings.Cancel;
                     settings.FirstAuxiliaryButtonText = Strings.MoveAndRestart;
                     settings.DefaultButtonFocus = MessageDialogResult.FirstAuxiliary;
 
-                    var result = await _dialogCoordinator.ShowMessageAsync(this,
+                    MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogOverwriteExistingSettingsHeadline,
                         string.Format(Strings.DialogOverwriteExistingSettingsFormatedContent, filesTargedLocation),
                         MessageDialogStyle.AffirmativeAndNegativeAndSingleAuxiliary, AppearanceManager.MetroDialog);
@@ -246,7 +228,7 @@ namespace PrintCostCalculator3d.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    var settings = AppearanceManager.MetroDialog;
+                    MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                     settings.AffirmativeButtonText = Strings.OK;
                     LogHelper.LogErrorFormatThreadSave(logger, Strings.EventExceptionOccurredFormated, ex.TargetSite, ex.Message);
@@ -285,9 +267,9 @@ namespace PrintCostCalculator3d.ViewModels
             MovingFiles = false;
         }
 
-        public ICommand RestoreDefaultDatabaseLocationCommand => new RelayCommand(p => RestoreDefaultDatabaseLocationAction(p));
-
-        void RestoreDefaultDatabaseLocationAction(object parameter)
+        //public ICommand RestoreDefaultDatabaseLocationCommand => new RelayCommand(p => RestoreDefaultDatabaseLocationAction(p));
+        [RelayCommand]
+        void RestoreDefaultDatabaseLocation(object parameter)
         {
             try
             {
@@ -317,8 +299,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand ResetDatabaseCommand => new RelayCommand(async (p) => await ResetDatabaseAction(p));
-        public async Task ResetDatabaseAction(object parameter)
+        //public ICommand ResetDatabaseCommand => new RelayCommand(async (p) => await ResetDatabaseAction(p));
+        [RelayCommand]
+        public async Task ResetDatabase(object parameter)
         {
             try
             {
@@ -328,14 +311,14 @@ namespace PrintCostCalculator3d.ViewModels
                     kind = target == "data" ? DatabaseKind.Data : DatabaseKind.Presets;
                 }
 
-                var settings = AppearanceManager.MetroDialog;
+                MetroDialogSettings settings = AppearanceManager.MetroDialog;
 
                 settings.AffirmativeButtonText = Strings.Continue;
                 settings.NegativeButtonText = Strings.Cancel;
 
                 settings.DefaultButtonFocus = MessageDialogResult.Affirmative;
 
-                var message = Strings.SelectedSettingsAreReset;
+                string message = Strings.SelectedSettingsAreReset;
 
                 if (ResetEverything || ResetSettings)
                 {
@@ -346,7 +329,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (await _dialogCoordinator.ShowMessageAsync(this, Strings.AreYouSure, message, MessageDialogStyle.AffirmativeAndNegative, settings) != MessageDialogResult.Affirmative)
                     return;
 
-                var forceRestart = false;
+                bool forceRestart = false;
 
                 if (SettingsExists && (ResetEverything || ResetSettings))
                 {
@@ -388,8 +371,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
-        public async Task BackupRestoreDatabaseAction(object parameter)
+        //public ICommand BackupRestoreDatabaseCommand => new RelayCommand(async (p) => await BackupRestoreDatabaseAction(p));
+        [RelayCommand]
+        public async Task BackupRestoreDatabase(object parameter)
         {
             try
             {
@@ -404,7 +388,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(backupPath))
                     {
                         FileInfo info = new(backupPath);
-                        using var tempHandler = new DatabaseHandler.DatabaseHandlerBuilder()
+                        using DatabaseHandler tempHandler = new DatabaseHandler.DatabaseHandlerBuilder()
                             .WithDatabasePath(backupPath)
                             .Build();
                         tempHandler.Close();
@@ -427,6 +411,29 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
+
+        static bool FilesContainsDatabaseFiles(IEnumerable<string> files)
+        {
+            try
+            {
+                foreach (string file in files)
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (DatabaseHandler.GetDatabaseFileName(DatabaseKind.Data) == fileName ||
+                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Presets) == fileName ||
+                        DatabaseHandler.GetDatabaseFileName(DatabaseKind.Settings) == fileName)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            return false;
+        }
         async Task MakePortable(DatabaseKind kind, bool isPortable)
         {
             try

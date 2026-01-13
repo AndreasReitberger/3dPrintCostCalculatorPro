@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
@@ -24,14 +25,15 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Module
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool syncOnStartup = true;
+        public partial bool SyncOnStartup { get; set; } = true;
+
         partial void OnSyncOnStartupChanged(bool value)
         {
             if (!IsLoading)
@@ -41,7 +43,8 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        bool clearPresetsBeforeSyncing = false;
+        public partial bool ClearPresetsBeforeSyncing { get; set; } = false;
+
         partial void OnClearPresetsBeforeSyncingChanged(bool value)
         {
             if (!IsLoading)
@@ -55,53 +58,53 @@ namespace PrintCostCalculator3d.ViewModels
         #region Manufacturer
 
         [ObservableProperty]
-        Manufacturer? selectedManufacturer;
+        public partial Manufacturer? SelectedManufacturer { get; set; }
 
         [ObservableProperty]
-        IList selectedManufacturers = new ArrayList();
+        public partial IList SelectedManufacturers { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? manufacturerViews;
+        public partial ICollectionView? ManufacturerViews { get; set; }
 
         #endregion
 
         #region MaterialTypes
 
         [ObservableProperty]
-        Material3dType? selectedMaterialType;
+        public partial Material3dType? SelectedMaterialType { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterialTypes = new ArrayList();
+        public partial IList SelectedMaterialTypes { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? materialTypesViews;
+        public partial ICollectionView? MaterialTypesViews { get; set; }
         #endregion
 
         #region Materials
 
         [ObservableProperty]
-        Material3d? selectedMaterial;
+        public partial Material3d? SelectedMaterial { get; set; }
 
         [ObservableProperty]
-        IList selectedMaterials = new ArrayList();
+        public partial IList SelectedMaterials { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? materialViews;
+        public partial ICollectionView? MaterialViews { get; set; }
         #endregion
 
         #region Printers
 
         [ObservableProperty]
-        Printer3d? selectedPrinter;
+        public partial Printer3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        IList selectedPrinters = new ArrayList();
+        public partial IList SelectedPrinters { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
         #endregion
 
-        #endregion   
+        #endregion
 
         #region Constructor, LoadSettings
         public SettingsGlobalConfigurationViewModel(IDialogCoordinator instance)
@@ -114,18 +117,19 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadManufacturersAction(),
-                    LoadMaterialTypesAction(),
-                    LoadMaterialsAction(),
-                    LoadPrintersAction(),
+                    LoadManufacturers(),
+                    LoadMaterialTypes(),
+                    LoadMaterialsView(),
+                    LoadPrintersView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -167,8 +171,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
-        async Task LoadManufacturersAction()
+        //public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturers());
+        [RelayCommand]
+        async Task LoadManufacturers()
         {
             try
             {
@@ -200,8 +205,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadMaterialTypesCommand => new RelayCommand(async (p) => await LoadMaterialTypesAction());
-        async Task LoadMaterialTypesAction()
+        //public ICommand LoadMaterialTypesCommand => new RelayCommand(async (p) => await LoadMaterialTypes());
+        [RelayCommand]
+        async Task LoadMaterialTypes()
         {
             try
             {
@@ -233,8 +239,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsAction());
-        async Task LoadMaterialsAction()
+        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
+        [RelayCommand]
+        async Task LoadMaterialsView()
         {
             try
             {
@@ -266,8 +273,9 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
-        async Task LoadPrintersAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
+        [RelayCommand]
+        async Task LoadPrintersView()
         {
             try
             {
@@ -302,9 +310,10 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Firebase
-        public ICommand SyncWithFirebaseCommand => new RelayCommand(async (p) => await SyncWithFirebaseAction(), p => SyncWithFirebaseCommand_CanExecute());
-        bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;
-        async Task SyncWithFirebaseAction()
+        //public ICommand SyncWithFirebaseCommand => new RelayCommand(async (p) => await SyncWithFirebaseAction(), p => SyncWithFirebaseCommand_CanExecute());
+        //bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;
+        [RelayCommand]
+        async Task SyncWithFirebase()
         {
             try
             {
@@ -317,10 +326,10 @@ namespace PrintCostCalculator3d.ViewModels
                     await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     if (ClearPresetsBeforeSyncing)
                     {
-                        var mappings = DatabasePresetsHandler.Instance.GetTableMappings();
+                        List<SQLite.TableMapping> mappings = DatabasePresetsHandler.Instance.GetTableMappings();
                         await DatabasePresetsHandler.Instance.TryClearAllTableAsync();
                     }
-                    await LoadDatabaseSettingsAction();
+                    await LoadDatabaseSettings();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = false);
                 });
             }
@@ -412,7 +421,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

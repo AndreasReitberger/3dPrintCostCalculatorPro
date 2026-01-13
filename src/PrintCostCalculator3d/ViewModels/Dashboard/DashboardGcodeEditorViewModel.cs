@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
 using ICSharpCode.AvalonEdit.Document;
@@ -24,7 +25,6 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 using System.Xml;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
@@ -40,48 +40,47 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Properties
 
         [ObservableProperty]
-        DashboardTabContentType tabContentType = DashboardTabContentType.GcodeEditor;
+        public partial DashboardTabContentType TabContentType { get; set; } = DashboardTabContentType.GcodeEditor;
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodes = [];
+        public partial ObservableCollection<Gcode> Gcodes { get; set; } = [];
         partial void OnGcodesChanged(ObservableCollection<Gcode> value)
         {
             SharedCalculatorInstance.GcodeFiles = value;
         }
 
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
 
         #region SyntaxHighlighter
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(FileName))]
         [NotifyPropertyChangedFor(nameof(Title))]
-        string filePath = string.Empty;
+        public partial string FilePath { get; set; } = string.Empty;
         partial void OnFilePathChanged(string value)
         {
             ReadFile(value);
         }
-
         public string FileName => string.IsNullOrEmpty(FilePath) ?
             string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty) :
             string.Format(Path.GetFileName(FilePath), IsDirty ? "*" : string.Empty);
 
         [ObservableProperty]
-        TextDocument document = new();
+        public partial TextDocument Document { get; set; } = new();
         partial void OnDocumentChanged(TextDocument value)
         {
             IsDirty = true;
         }
 
         [ObservableProperty]
-        IHighlightingDefinition? highlightDef = null;
+        public partial IHighlightingDefinition? HighlightDef { get; set; } = null;
         partial void OnHighlightDefChanged(IHighlightingDefinition? value)
         {
             IsDirty = true;
@@ -96,19 +95,16 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Title))]
         [NotifyPropertyChangedFor(nameof(FileName))]
-        bool isDirty = false;
-        partial void OnIsDirtyChanged(bool value)
-        {
-        }
+        public partial bool IsDirty { get; set; } = false;
 
         [ObservableProperty]
-        bool isReadOnly = false;
+        public partial bool IsReadOnly { get; set; } = false;
 
         [ObservableProperty]
-        string isReadOnlyReason = string.Empty;
+        public partial string IsReadOnlyReason { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ICSharpCode.AvalonEdit.TextEditorOptions textOptions = new()
+        public partial ICSharpCode.AvalonEdit.TextEditorOptions TextOptions { get; set; } = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
@@ -123,14 +119,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         int _tabId;
 
         [ObservableProperty]
-        int selectedTabIndex;
+        public partial int SelectedTabIndex { get; set; }
 
         #endregion
 
         #region Expander
 
         [ObservableProperty]
-        bool expandProfileView;
+        public partial bool ExpandProfileView { get; set; }
         partial void OnExpandProfileViewChanged(bool value)
         {
             if (!IsLoading)
@@ -147,7 +143,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         double _tempProfileWidth;
 
         [ObservableProperty]
-        GridLength profileWidth;
+        public partial GridLength ProfileWidth { get; set; }
         partial void OnProfileWidthChanged(GridLength value)
         {
             if (!IsLoading && Math.Abs(value.Value - GlobalStaticConfiguration.GcodeInfo_WidthCollapsed) > GlobalStaticConfiguration.FloatPointFix)
@@ -168,10 +164,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Settings
 
         [ObservableProperty]
-        bool wordWrap = false;
+        public partial bool WordWrap { get; set; } = false;
 
         [ObservableProperty]
-        bool showLineNumbers = false;
+        public partial bool ShowLineNumbers { get; set; } = false;
 
         #endregion
 
@@ -180,8 +176,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                TabContentType = TabName;
                 _dialogCoordinator = dialogCoordinator;
+                TabContentType = TabName;
                 GetHighlightingDefinitions();
 
                 IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -384,8 +380,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
@@ -436,8 +433,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region TabControl
 
-        public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTabAction());
-        async Task AddTabAction()
+        //public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTab());
+        [RelayCommand]
+        async Task AddTab()
         {
             try
             {
@@ -497,59 +495,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
 
         public ItemActionCallback CloseItemCommand => CloseItemAction;
-
         static void CloseItemAction(ItemActionCallbackArgs<TabablzControl> args)
         {
             ((args.DragablzItem.Content as DragablzTabItem)?.View as CodeEditorViewTemplate)?.CloseTab();
         }
-        #endregion
-
-        #region DragnDrop
-        /*
-        [Obsolete("Seems not to used")]
-        public ICommand OnDropFileCommand => new RelayCommand(async (p) => await OnDropFileAction(p));
-        [Obsolete("Seems not to used")]
-        async Task OnDropFileAction(object p)
-        {
-            try
-            {
-                DragEventArgs args = p as DragEventArgs;
-                if (p is not null)
-                {
-                    if (args.Data.GetDataPresent(DataFormats.FileDrop))
-                    {
-                        string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        if (files.Count() > 0)
-                        {
-                            foreach (string file in files)
-                            {
-                                try
-                                {
-
-                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventFileLoadedForamated, file));
-                                }
-                                catch (Exception exc)
-                                {
-                                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                                    EventManager.Instance.LogError(exc);
-                                }
-
-                            }
-                            _ = await _dialogCoordinator.ShowMessageAsync(this,
-                                Strings.DialogFileLoadedHeadline,
-                                Strings.DialogFileLoadedContent
-                                );
-                        }
-                    }
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-        */
         #endregion
 
         #endregion
@@ -648,9 +597,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public void AddTab(string? host = null)
         {
             _tabId++;
-
             TabItems.Add(new DragablzTabItem(Strings.NewTab, new CodeEditorViewTemplate(_tabId, null), _tabId));
-
             SelectedTabIndex = TabItems.Count - 1;
         }
 
@@ -658,7 +605,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             await Task.Run(async () =>
             {
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

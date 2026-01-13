@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using System.Security;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -9,18 +8,18 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        SecureString password = new();
+        public partial SecureString Password { get; set; } = new();
         partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        SecureString passwordRepeat = new();
+        public partial SecureString PasswordRepeat { get; set; } = new();
         partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
-        bool isPasswordEmpty = true;
+        public partial bool IsPasswordEmpty { get; set; } = true;
 
         [ObservableProperty]
-        bool isRepeatPasswordsEqual;
+        public partial bool IsRepeatPasswordsEqual { get; set; }
 
         #endregion
 
@@ -30,14 +29,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<LicensesSetMasterPasswordDialogViewModel> cancelHandler
             )
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
         }
         #endregion
 
         #region Commands
-        public ICommand SaveCommand { get; }
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

@@ -76,7 +76,6 @@
                                                             <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
-                                                    
                                                 </Style>
                                             </TextBlock.Style>
                                         </TextBlock>
@@ -86,7 +85,6 @@
                             <CustomControls:MultiSelectListBox.ItemContainerStyle>
                                 <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource MahApps.Styles.ListBoxItem}">
                                     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                    <Setter Property="IsSelected" Value="{Binding Selected}"/>
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -96,9 +94,11 @@
                                                             <ContentPresenter />
                                                             -->
                                                         <DockPanel>
-                                                            <CheckBox Margin="5,2" IsEnabled="False"
-                                                                    IsChecked="{TemplateBinding IsSelected}">
-                                                            </CheckBox>
+                                                            <CheckBox
+                                                                Margin="5,2"
+                                                                IsEnabled="False"
+                                                                IsChecked="{TemplateBinding IsSelected}"
+                                                                />
                                                             <ContentPresenter />
                                                         </DockPanel>
                                                     </Grid>

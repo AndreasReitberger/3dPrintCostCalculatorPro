@@ -13,10 +13,10 @@ namespace PrintCostCalculator3d.Utilities
         Encoding encoding = Encoding.UTF8;
 
         byte[] IV =
-        {
+        [
             0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
             0x09, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16
-        };
+        ];
 
         static byte[] GenerateBitsOfRandomEntropy(int size)
         {
@@ -32,10 +32,10 @@ namespace PrintCostCalculator3d.Utilities
 
         byte[] DeriveKeyFromPassword(string password)
         {
-            var salt = GenerateBitsOfRandomEntropy(8); // Array.Empty<byte>();
-            var iterations = 1000;
-            var desiredKeyLength = 16; // 16 bytes equal 128 bits.
-            var hashMethod = HashAlgorithmName.SHA384;
+            byte[] salt = GenerateBitsOfRandomEntropy(8); // Array.Empty<byte>();
+            int iterations = 1000;
+            int desiredKeyLength = 16; // 16 bytes equal 128 bits.
+            HashAlgorithmName hashMethod = HashAlgorithmName.SHA384;
             return Rfc2898DeriveBytes.Pbkdf2(encoding.GetBytes(password),
                                              salt,
                                              iterations,
@@ -46,7 +46,7 @@ namespace PrintCostCalculator3d.Utilities
         public async Task<byte[]> EncryptAsync(string clearText, string passphrase)
         {
             using Aes aes = Aes.Create();
-            var t = DeriveKeyFromPassword(passphrase);
+            byte[] t = DeriveKeyFromPassword(passphrase);
             aes.Key = DeriveKeyFromPassword(passphrase);
             aes.IV = IV;
             aes.Padding = PaddingMode.PKCS7;

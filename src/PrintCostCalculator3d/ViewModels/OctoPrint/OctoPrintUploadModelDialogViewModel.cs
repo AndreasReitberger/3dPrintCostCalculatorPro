@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Files;
@@ -25,31 +26,31 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Properties
         [ObservableProperty]
-        bool isUploading = false;
+        public partial bool IsUploading { get; set; } = false;
 
         [ObservableProperty]
-        int progress = 0;
+        public partial int Progress { get; set; } = 0;
 
         [ObservableProperty]
-        string uploadMessage = string.Empty;
+        public partial string UploadMessage { get; set; } = string.Empty;
 
         [ObservableProperty]
-        OctoPrintFileLocation? location;
+        public partial OctoPrintFileLocation? Location { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<OctoPrintFileLocation> locations = [];
+        public partial ObservableCollection<OctoPrintFileLocation> Locations { get; set; } = [];
 
         [ObservableProperty]
-        _File? gcode;
+        public partial _File? Gcode { get; set; }
 
         [ObservableProperty]
-        ObservableCollection<_File> gcodes = [];
+        public partial ObservableCollection<_File> Gcodes { get; set; } = [];
 
         [ObservableProperty]
-        IList selectedGcodeFiles = new ArrayList();
+        public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        string target = "local";
+        public partial string Target { get; set; } = "local";
 
         #endregion
 
@@ -62,8 +63,8 @@ namespace PrintCostCalculator3d.ViewModels
             string target = "",
             ObservableCollection<_File>? files = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             _dialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -101,8 +102,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Commands & Actions
 
-        public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFileAction());
-        void ReadGcodeFileAction()
+        //public ICommand ReadGcodeFileCommand => new RelayCommand(p => ReadGcodeFile());
+        [RelayCommand]
+        void ReadGcodeFile()
         {
             try
             {
@@ -135,18 +137,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         }
 
-        public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
-        void OnDropFileAction(object p)
+        //public ICommand OnDropFileCommand => new RelayCommand(p => OnDropFileAction(p));
+        [RelayCommand]
+        void OnDropFile(object p)
         {
             try
             {
-                DragEventArgs args = p as DragEventArgs;
+                DragEventArgs? args = p as DragEventArgs;
                 if (p is not null)
                 {
                     if (args.Data.GetDataPresent(DataFormats.FileDrop))
                     {
                         string[] files = (string[])args.Data.GetData(DataFormats.FileDrop);
-                        if (files.Count() > 0)
+                        if (files.Length > 0)
                         {
                             foreach (string file in files)
                             {
@@ -176,8 +179,9 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFilesAction());
-        async Task DeleteSelectedFilesAction()
+        //public ICommand DeleteSelectedFilesCommand => new RelayCommand(async (p) => await DeleteSelectedFiles());
+        [RelayCommand]
+        async Task DeleteSelectedFiles()
         {
             try
             {
@@ -217,13 +221,14 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
-        async Task UploadFilesAction()
+        //public ICommand UploadFilesCommand => new RelayCommand(async (p) => await UploadFilesAction());
+        [RelayCommand]
+        async Task UploadFiles()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = true);
-                IProgress<int> prog = new Progress<int>(percent => OnProgressUpdateAction(percent));
+                IProgress<int> prog = new Progress<int>(OnProgressUpdateAction);
                 int i = 0;
 
                 foreach (_File f in Gcodes)
@@ -261,9 +266,10 @@ namespace PrintCostCalculator3d.ViewModels
             }
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsUploading = false);
         }
-        public ICommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

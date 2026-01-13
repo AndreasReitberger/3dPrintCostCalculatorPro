@@ -6,10 +6,10 @@ namespace PrintCostCalculator3d.Models.Firebase
     {
         #region Properties
         [ObservableProperty]
-        bool allowMauiMigration = false;
+        public partial bool AllowMauiMigration { get; set; } = false;
 
         [ObservableProperty]
-        string licenseServerUri = "https://ar3dp.de";
+        public partial string LicenseServerUri { get; set; } = "https://ar3dp.de";
 
         #endregion
 

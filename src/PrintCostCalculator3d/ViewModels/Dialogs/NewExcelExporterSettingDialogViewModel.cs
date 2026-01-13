@@ -3,51 +3,48 @@ using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewExcelExporterSettingDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        string column = string.Empty;
+        public partial string Column { get; set; } = string.Empty;
+
         partial void OnColumnChanged(string value)
         {
             Column = value.ToUpper();
         }
 
         [ObservableProperty]
-        int row = 0;
+        public partial int Row { get; set; } = 0;
 
         [ObservableProperty]
-        string worksheet = string.Empty;
+        public partial string Worksheet { get; set; } = string.Empty;
 
         [ObservableProperty]
-        ExporterAttribute? property;
+        public partial ExporterAttribute? Property { get; set; }
 
         [ObservableProperty]
-        List<ExporterAttribute> attributes = [];
+        public partial List<ExporterAttribute> Attributes { get; set; } = [];
 
         [ObservableProperty]
-        ExporterSettings? settings;
+        public partial ExporterSettings? Settings { get; set; }
 
         [ObservableProperty]
-        ExporterTarget target;
+        public partial ExporterTarget Target { get; set; }
 
         [ObservableProperty]
-        List<string> excelSheets = [];
+        public partial List<string> ExcelSheets { get; set; } = [];
 
         #endregion
 
@@ -59,15 +56,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ExporterTarget target,
             ExporterSettings? settings = null,
             IDialogCoordinator? dialogCoordinator = null
-            )
+            ) : base(dialogCoordinator)
         {
-            _dialogCoordinator = dialogCoordinator ?? DialogCoordinator.Instance;
+            DialogCoordinator = dialogCoordinator ?? MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             ExcelSheets = excelSheets;
             if (ExcelSheets.Count > 0)
@@ -104,7 +101,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         void LoadSettings()
         {
-            Attributes = ExporterAttribute.Attributes.Where(attr => attr.Target == Target).ToList();
+            Attributes = [.. ExporterAttribute.Attributes.Where(attr => attr.Target == Target)];
             if (!IsEdit && Attributes.Count > 0)
                 Property = Attributes[0];
         }
@@ -119,9 +116,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

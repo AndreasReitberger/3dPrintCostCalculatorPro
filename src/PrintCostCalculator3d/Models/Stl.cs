@@ -43,7 +43,7 @@ namespace PrintCostCalculator3d.Models
         {
             get
             {
-                return (string.IsNullOrEmpty(this.StlFilePath) ? string.Empty : Path.GetFileName(StlFilePath));
+                return (string.IsNullOrEmpty(StlFilePath) ? string.Empty : Path.GetFileName(StlFilePath));
             }
         }
 
@@ -128,7 +128,7 @@ namespace PrintCostCalculator3d.Models
         {
             string targetFolder = "Uploads\\" + requester;
             string appFolder = System.AppDomain.CurrentDomain.BaseDirectory;
-            DirectoryInfo tempDir = new DirectoryInfo(appFolder + targetFolder);
+            DirectoryInfo tempDir = new(appFolder + targetFolder);
             Directory.CreateDirectory(tempDir.FullName);
             targetFolder = tempDir.FullName + "\\" + DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss") + "_" + source.Substring(source.LastIndexOf("\\") + 1);
             File.Copy(source, targetFolder);
@@ -149,14 +149,14 @@ namespace PrintCostCalculator3d.Models
             {
                 case ".3ds":
                     {
-                        var r = new StudioReader();
+                        StudioReader r = new();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".lwo":
                     {
-                        var r = new LwoReader();
+                        LwoReader r = new();
                         model = r.Read(path);
 
                         break;
@@ -164,28 +164,28 @@ namespace PrintCostCalculator3d.Models
 
                 case ".obj":
                     {
-                        var r = new ObjReader();
+                        ObjReader r = new();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".objz":
                     {
-                        var r = new ObjReader();
+                        ObjReader r = new();
                         model = r.ReadZ(path);
                         break;
                     }
 
                 case ".stl":
                     {
-                        var r = new StLReader();
+                        StLReader r = new();
                         model = r.Read(path);
                         break;
                     }
 
                 case ".off":
                     {
-                        var r = new OffReader();
+                        OffReader r = new();
                         model = r.Read(path);
                         break;
                     }
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d.Models
     }
     public class XmlMemoryStream
     {
-        MemoryStream m_value = new MemoryStream();
+        MemoryStream m_value = new();
 
         public XmlMemoryStream() { }
         public XmlMemoryStream(MemoryStream source) { m_value = source; }

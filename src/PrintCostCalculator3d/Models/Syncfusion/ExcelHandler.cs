@@ -570,7 +570,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                     if (i < calcs.Count - 1)
                     {
-                        var loc = table.Location;
+                        IRange loc = table.Location;
                         //worksheet.InsertRow(Row +1, 1, ExcelInsertOptions.FormatAsBefore);
                     }
                 }
@@ -902,17 +902,17 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         public static string GetDuplicatedFileName(string path, string targetFileName)
         {
             string name = string.Empty;
-            var parts = targetFileName.Split('_');
+            string[] parts = targetFileName.Split('_');
             StringBuilder fileName = new();
-            for (int i = 0; i < parts.Count() - 1; i++)
+            for (int i = 0; i < parts.Length - 1; i++)
             {
                 fileName.Append(parts[i]);
             }
 
-            var duplicates = Directory.GetFiles(path).Where(file => file.StartsWith(fileName.ToString()));
+            IEnumerable<string> duplicates = Directory.GetFiles(path).Where(file => file.StartsWith(fileName.ToString()));
 
 
-            name = string.Format("{0}_{1}{2}", fileName.ToString(), duplicates.Count(), parts[parts.Count() - 1]);
+            name = string.Format("{0}_{1}{2}", fileName.ToString(), duplicates.Count(), parts[parts.Length - 1]);
 
             return name;
         }
@@ -928,7 +928,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                 //Create a workbook
                 IWorkbook workbook = application.Workbooks.Open(path, ExcelOpenType.Automatic);
-                sheets = workbook.Worksheets.Select(sheet => sheet.Name).ToList();
+                sheets = [.. workbook.Worksheets.Select(sheet => sheet.Name)];
             }
             catch (Exception exc)
             {

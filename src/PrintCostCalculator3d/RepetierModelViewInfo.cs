@@ -7,23 +7,31 @@ namespace PrintCostCalculator3d
     public partial class RepetierModelViewInfo : ObservableObject
     {
         [ObservableProperty]
-        string name = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
+
         [ObservableProperty]
-        string translatedName = string.Empty;
+        public partial string TranslatedName { get; set; } = string.Empty;
+
         [ObservableProperty]
-        Canvas? icon;
+        public partial Canvas? Icon { get; set; }
+
         [ObservableProperty]
-        RepetierModelViewManager.Group group;
+        public partial RepetierModelViewManager.Group Group { get; set; }
+
         [ObservableProperty]
-        string groupName = string.Empty;
+        public partial string GroupName { get; set; } = string.Empty;
+
         [ObservableProperty]
-        string translatedGroup = string.Empty;
+        public partial string TranslatedGroup { get; set; } = string.Empty;
+
         [ObservableProperty]
-        bool isVisible;
+        public partial bool IsVisible { get; set; }
+
         [ObservableProperty]
-        bool selected;
+        public partial bool Selected { get; set; }
+
         [ObservableProperty]
-        RepetierModel? model;
+        public partial RepetierModel? Model { get; set; }
 
         public RepetierModelViewInfo()
         {
@@ -47,7 +55,7 @@ namespace PrintCostCalculator3d
         public RepetierModelViewInfo(string name, UIElement uiElement, RepetierModelViewManager.Group group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             Group = group;
@@ -56,7 +64,7 @@ namespace PrintCostCalculator3d
         public RepetierModelViewInfo(string name, UIElement uiElement, string group)
         {
             Name = TranslatedName = name;
-            var canvas = new Canvas();
+            Canvas canvas = new();
             canvas.Children.Add(uiElement);
             Icon = canvas;
             GroupName = group;

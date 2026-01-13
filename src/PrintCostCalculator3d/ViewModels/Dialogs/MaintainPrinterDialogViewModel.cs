@@ -4,48 +4,44 @@ using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class MaintainPrinterDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        Printer3d printer;
+        public partial Printer3d Printer { get; set; }
 
         [ObservableProperty]
-        string category = string.Empty;
+        public partial string Category { get; set; } = string.Empty;
 
         [ObservableProperty]
-        string description = string.Empty;
+        public partial string Description { get; set; } = string.Empty;
 
         [ObservableProperty]
-        DateTimeOffset dateTime = DateTimeOffset.Now;
+        public partial DateTimeOffset DateTime { get; set; } = DateTimeOffset.Now;
 
         [ObservableProperty]
-        double duration = 0;
+        public partial double Duration { get; set; } = 0;
 
         [ObservableProperty]
-        double additionalCosts = 0;
+        public partial double AdditionalCosts { get; set; } = 0;
 
         #endregion
 
         #region Spareparts
 
         [ObservableProperty]
-        ObservableCollection<Sparepart> spareparts = [];
+        public partial ObservableCollection<Sparepart> Spareparts { get; set; } = [];
 
         #endregion
 
@@ -56,12 +52,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Printer3d printer,
             Maintenance3d? maintenance = null
-            )
-        {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            ) : base(dialogCoordinator)
+		{
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -76,8 +72,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     LoadItem(maintenance);
                 }
-                Task.Run(async () => await OnDialogVisibleAsync());
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                Task.Run(OnDialogVisibleAsync);
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -96,9 +92,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region ICommands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

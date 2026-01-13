@@ -64,7 +64,7 @@
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
                                 <behaviors:InvokeCommandAction
-                                Command="{Binding OnSelectedManufacturerChangedCommand}"
+                                Command="{Binding SelectedManufacturerChangedCommand}"
                                 PassEventArgsToCommand="True"
                                 />
                             </behaviors:EventTrigger>

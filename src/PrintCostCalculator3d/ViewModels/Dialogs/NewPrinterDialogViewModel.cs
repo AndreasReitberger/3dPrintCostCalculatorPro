@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
+using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
@@ -8,114 +9,110 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewPrinterDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        Printer3dType type = Printer3dType.FDM;
+        public partial Printer3dType Type { get; set; } = Printer3dType.FDM;
 
         [ObservableProperty]
-        Material3dFamily materialFamily = Material3dFamily.Filament;
+        public partial Material3dFamily MaterialFamily { get; set; } = Material3dFamily.Filament;
 
         [ObservableProperty]
-        Manufacturer? manufacturer;
+        public partial Manufacturer? Manufacturer { get; set; }
 
         [ObservableProperty]
-        Supplier? supplier;
+        public partial Supplier? Supplier { get; set; }
 
         [ObservableProperty]
-        HourlyMachineRate? machineHourRateCalculation;
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedMachineHourRateCommand))]
+        public partial HourlyMachineRate? MachineHourRateCalculation { get; set; }
 
         [ObservableProperty]
-        string model = string.Empty;
+        public partial string Model { get; set; } = string.Empty;
 
         [ObservableProperty]
-        double powerConsumption = 100;
+        public partial double PowerConsumption { get; set; } = 100;
 
         [ObservableProperty]
-        double price = 0;
+        public partial double Price { get; set; } = 0;
 
         [ObservableProperty]
-        string linkToReorder = string.Empty;
+        public partial string LinkToReorder { get; set; } = string.Empty;
 
         [ObservableProperty]
-        double width = 0;
+        public partial double Width { get; set; } = 0;
         partial void OnWidthChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
         }
 
         [ObservableProperty]
-        double height = 0;
+        public partial double Height { get; set; } = 0;
         partial void OnHeightChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
         }
 
         [ObservableProperty]
-        double depth = 0;
+        public partial double Depth { get; set; } = 0;
         partial void OnDepthChanged(double value)
         {
             Volume = Math.Round(Width * Depth * Height, 2);
         }
 
         [ObservableProperty]
-        double volume = 0;
+        public partial double Volume { get; set; } = 0;
 
         [ObservableProperty]
-        double machineHourRate = 0;
+        public partial double MachineHourRate { get; set; } = 0;
 
         [ObservableProperty]
-        string attributeName = "";
+        public partial string AttributeName { get; set; } = "";
 
         [ObservableProperty]
-        double attributeValue = 0;
+        public partial double AttributeValue { get; set; } = 0;
 
         [ObservableProperty]
-        ObservableCollection<Printer3dAttribute> attributes = [];
+        public partial ObservableCollection<Printer3dAttribute> Attributes { get; set; } = [];
 
         [ObservableProperty]
-        Printer3dAttribute? selectedAttribute;
+        public partial Printer3dAttribute? SelectedAttribute { get; set; }
 
         [ObservableProperty]
-        IList selectedAttributes = new ArrayList();
+        public partial IList SelectedAttributes { get; set; } = new ArrayList();
 
         #region SlicerConfig
 
         [ObservableProperty]
-        Printer3dSlicerConfig? slicerConfig;
+        public partial Printer3dSlicerConfig? SlicerConfig { get; set; }
 
         [ObservableProperty]
-        double aMax_xy = 1000;
+        public partial double AMax_xy { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_z = 1000;
+        public partial double AMax_z { get; set; } = 1000;
 
         [ObservableProperty]
-        double aMax_e = 5000;
+        public partial double AMax_e { get; set; } = 5000;
 
         [ObservableProperty]
-        double aMax_eExtrude = 1250;
+        public partial double AMax_eExtrude { get; set; } = 1250;
 
         [ObservableProperty]
-        double aMax_eRetract = 1250;
+        public partial double AMax_eRetract { get; set; } = 1250;
 
         [ObservableProperty]
-        double printDurationCorrection = 1;
+        public partial double PrintDurationCorrection { get; set; } = 1;
 
         #endregion
 
@@ -123,7 +120,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region DefaultAttributes
         [ObservableProperty]
-        ObservableCollection<string> defaultAttributes = [];
+        public partial ObservableCollection<string> DefaultAttributes { get; set; } = [];
+
         partial void OnDefaultAttributesChanged(ObservableCollection<string> value)
         {
             if (!IsLoading)
@@ -137,7 +135,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Settings
 
         [ObservableProperty]
-        ObservableCollection<Supplier> suppliers = [];
+        public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
         #endregion
 
         #region Constructor, LoadSettings
@@ -147,11 +145,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewPrinterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Printer3d? printer = null
-            )
+            ) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -161,7 +159,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 Task.Run(OnDialogVisibleAsync);
                 LoadItem(printer ?? new Printer3d());
-                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+                LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
             {
@@ -224,17 +222,18 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
 
         #region Database
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadManufacturersAction(),
-                    LoadSuppliersAction(),
-                    LoadHourlyMachineRatesAction(),
+                    LoadManufacturers(),
+                    LoadSuppliers(),
+                    LoadHourlyMachineRates(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -271,7 +270,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -279,8 +278,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturersAction());
-        async Task LoadManufacturersAction()
+        //public ICommand LoadManufacturersCommand => new RelayCommand(async (p) => await LoadManufacturers());
+        [RelayCommand]
+        async Task LoadManufacturers()
         {
             try
             {
@@ -298,7 +298,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -306,8 +306,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadSuppliersCommand => new RelayCommand(async (p) => await LoadSuppliersAction());
-        async Task LoadSuppliersAction()
+        //public ICommand LoadSuppliersCommand => new RelayCommand(async (p) => await LoadSuppliers());
+        [RelayCommand]
+        async Task LoadSuppliers()
         {
             try
             {
@@ -325,7 +326,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -333,8 +334,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        public ICommand LoadHourlyMachineRatesCommand => new RelayCommand(async (p) => await LoadHourlyMachineRatesAction());
-        async Task LoadHourlyMachineRatesAction()
+        //public ICommand LoadHourlyMachineRatesCommand => new RelayCommand(async (p) => await LoadHourlyMachineRates());
+        [RelayCommand]
+        async Task LoadHourlyMachineRates()
         {
             try
             {
@@ -353,7 +355,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -362,8 +364,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
-        public ICommand AssignMHRCommand => new RelayCommand(async (p) => await AssignHourlyMachineRateAction());
-        async Task AssignHourlyMachineRateAction()
+        //public ICommand AssignMHRCommand => new RelayCommand(async (p) => await AssignHourlyMachineRate());
+        [RelayCommand]
+        async Task AssignHourlyMachineRate()
         {
             try
             {
@@ -373,19 +376,19 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 };
                 SelectHourlyMachineRateDialogViewModel assignMHRViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() => MachineHourRateCalculation = instance.MachineView.MachineHourRate);
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
                 _dialog.Content = new SelectHourlyMachineRateDialogView()
                 {
                     DataContext = assignMHRViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -394,10 +397,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand EditSelectedMachineHourRateCommand =>
-            new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
+        //public ICommand EditSelectedMachineHourRateCommand => new RelayCommand(async (p) => await EditSelectedMachineHourRateAction(), p => EditSelectedMachineHourRateCommand_CanExecute());
         bool EditSelectedMachineHourRateCommand_CanExecute() => MachineHourRateCalculation is not null;
-        async Task EditSelectedMachineHourRateAction()
+        [RelayCommand(CanExecute = nameof(EditSelectedMachineHourRateCommand_CanExecute))]
+        async Task EditSelectedMachineHourRate()
         {
             try
             {
@@ -405,21 +408,21 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.EditMHR };
                 NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedHourlyMachineRate.Name, hourlyMachineRate?.Name));
 
                     // Refresh list
-                    await Task.Run(LoadHourlyMachineRatesAction);
+                    await Task.Run(LoadHourlyMachineRates);
                     await DispatchManager.UpdateUIThreadSaveAsync(
                         () => MachineHourRateCalculation = HourlyMachineRates?.FirstOrDefault(hmr => hmr?.Id == hourlyMachineRate?.Id));
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator,
+                DialogCoordinator,
                 selectedHourlyMachineRate
                 );
 
@@ -427,21 +430,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
             }
         }
 
-        public ICommand SelectSlicerConfigCommand => new RelayCommand(async (p) => await SelectSlicerConfigAction());
-        async Task SelectSlicerConfigAction()
+        //public ICommand SelectSlicerConfigCommand => new RelayCommand(async (p) => await SelectSlicerConfig());
+        [RelayCommand]
+        async Task SelectSlicerConfig()
         {
             try
             {
@@ -451,7 +455,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 };
                 SelectSlicerConfigViewModel dialogViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         SlicerConfig = instance.SelectedConfig;
@@ -467,15 +471,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     });
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
-                , _dialogCoordinator
+                , DialogCoordinator
                 );
                 _dialog.Content = new SelectSlicerConfigDialog()
                 {
                     DataContext = dialogViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -484,33 +488,34 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand NewManufacturerCommand => new RelayCommand(async (p) => await NewManufacturerAction());
-        async Task NewManufacturerAction()
+        //public ICommand NewManufacturerCommand => new RelayCommand(async (p) => await NewManufacturer());
+        [RelayCommand]
+        async Task NewManufacturer()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.NewManufacturer };
                 NewManufacturerViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, manufacturer?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadManufacturersAction());
+                    await Task.Run(async () => await LoadManufacturers());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -519,33 +524,34 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand NewSupplierCommand => new RelayCommand(async (p) => await NewSupplierAction());
-        async Task NewSupplierAction()
+        //public ICommand NewSupplierCommand => new RelayCommand(async (p) => await NewSupplier());
+        [RelayCommand]
+        async Task NewSupplier()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.NewSupplier };
                 NewSupplierViewModel newSupplierViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadSuppliersAction());
+                    await Task.Run(async () => await LoadSuppliers());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newSupplierViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -554,12 +560,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand NewAttributeCommand => new RelayCommand(async (p) => await NewSupplierNewAttributeAction());
-        async Task NewSupplierNewAttributeAction()
+        //public ICommand NewAttributeCommand => new RelayCommand(async (p) => await NewSupplierNewAttribute());
+        [RelayCommand]
+        async Task NewSupplierNewAttribute()
         {
             try
             {
-                string attribute = await _dialogCoordinator.ShowInputAsync(this,
+                string attribute = await DialogCoordinator.ShowInputAsync(this,
                     Strings.DialogAddNewAttributeHeadline,
                     Strings.DialogAddNewAttributeContent,
                     new MetroDialogSettings()
@@ -587,8 +594,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand AddAttributeToListCommand => new RelayCommand((p) => AddAttributeToListAction());
-        void AddAttributeToListAction()
+        //public ICommand AddAttributeToListCommand => new RelayCommand((p) => AddAttributeToList());
+        [RelayCommand]
+        void AddAttributeToList()
         {
             try
             {
@@ -617,35 +625,36 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SelectFromDefaultPrintersCommand => new RelayCommand(async (p) => await SelectFromDefaultPrintersAction());
-        async Task SelectFromDefaultPrintersAction()
+        //public ICommand SelectFromDefaultPrintersCommand => new RelayCommand(async (p) => await SelectFromDefaultPrinters());
+        [RelayCommand]
+        async Task SelectFromDefaultPrinters()
         {
             try
             {
                 CustomDialog _dialog = new() { Title = Strings.SelectFromPresets };
                 SelectPrinterFromPresetsDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Make sure that the manufacturer is available
                     Manufacturer? manufacturer = Manufacturers
                         .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
                     if (manufacturer == null)
                     {
                         await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
-                        await LoadManufacturersAction();
+                        await LoadManufacturers();
                     }
                     LoadItem(instance.SelectedPrinter);
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new SelectPrinterFromPresetsDialog()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -654,9 +663,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle
@@ -665,7 +674,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

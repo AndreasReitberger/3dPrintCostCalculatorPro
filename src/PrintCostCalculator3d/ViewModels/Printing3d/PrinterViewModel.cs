@@ -1,4 +1,5 @@
-﻿using MahApps.Metro.Controls.Dialogs;
+﻿using CommunityToolkit.Mvvm.Input;
+using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -29,20 +30,23 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Properties
 
         [ObservableProperty]
-        ICollectionView? printerViews;
+        public partial ICollectionView? PrinterViews { get; set; }
 
         [ObservableProperty]
-        PrinterViewInfo? selectedPrinterView;
+        [NotifyCanExecuteChangedFor(nameof(EditSelectedPrinterCommand))]
+        public partial PrinterViewInfo? SelectedPrinterView { get; set; }
 
         [ObservableProperty]
-        IList selectedPrintersView = new ArrayList();
+        [NotifyCanExecuteChangedFor(nameof(DeleteSelectedPrintersCommand))]
+        public partial IList SelectedPrintersView { get; set; } = new ArrayList();
 
         #endregion
 
         #region Settings
 
         [ObservableProperty]
-        bool listViewItemTemplate = true;
+        public partial bool ListViewItemTemplate { get; set; } = true;
+
         partial void OnListViewItemTemplateChanged(bool value)
         {
             if (!IsLoading)
@@ -55,7 +59,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #region Search
 
         [ObservableProperty]
-        string searchPrinter = string.Empty;
+        public partial string SearchPrinter { get; set; } = string.Empty;
+
         partial void OnSearchPrinterChanged(string value)
         {
             PrinterViews?.Refresh();
@@ -85,9 +90,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
 
-            DatabaseHandler.Instance.Delegates.Add(async () => await LoadDatabaseSettingsAction());
-
-            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, this.GetType().Name));
+            DatabaseHandler.Instance.Delegates.Add(async () => await LoadDatabaseSettings());
+            LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion
 
@@ -103,15 +107,16 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Database
 
-        public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettingsAction());
-        async Task LoadDatabaseSettingsAction()
+        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
+        [RelayCommand]
+        async Task LoadDatabaseSettings()
         {
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
                 List<Task> tasks =
                 [
-                    LoadPrintersAction(),
+                    LoadPrintersView(),
                 ];
                 await Task.WhenAll(tasks);
                 await Task.Run(async () =>
@@ -152,8 +157,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersAction());
-        async Task LoadPrintersAction()
+        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
+        [RelayCommand]
+        async Task LoadPrintersView()
         {
             try
             {
@@ -187,8 +193,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         #endregion
 
         #region Dialogs
-        public ICommand AddNewPrinterCommand => new RelayCommand(async (p) => await AddNewPrinterAction());
-        async Task AddNewPrinterAction()
+        //public ICommand AddNewPrinterCommand => new RelayCommand(async (p) => await AddNewPrinter());
+        [RelayCommand]
+        async Task AddNewPrinter()
         {
             try
             {
@@ -200,7 +207,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(async () => await LoadPrintersView());
 
                 }, instance =>
                 {
@@ -225,8 +232,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand AddNewPrinterChildWindowCommand => new RelayCommand(async (p) => await AddNewPrinterChildWindowAction());
-        async Task AddNewPrinterChildWindowAction()
+        //public ICommand AddNewPrinterChildWindowCommand => new RelayCommand(async (p) => await AddNewPrinterChildWindow());
+        [RelayCommand]
+        async Task AddNewPrinterChildWindow()
         {
             try
             {
@@ -249,7 +257,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(async () => await LoadPrintersView());
                 }, instance =>
                 {
                     _ = _childWindow.Close();
@@ -274,8 +282,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
         #endregion
 
-        public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
-        async Task DeletePrinterAction(object parameter)
+        //public ICommand DeletePrinterCommand => new RelayCommand(async (p) => await DeletePrinterAction(p));
+        [RelayCommand]
+        async Task DeletePrinter(object parameter)
         {
             try
             {
@@ -290,7 +299,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         // Refresh
-                        await Task.Run(async () => await LoadPrintersAction());
+                        await Task.Run(LoadPrintersView);
                     }
                 }
             }
@@ -301,8 +310,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeletePrintersCommand => new RelayCommand(async (p) => await DeletePrintersAction(p));
-        async Task DeletePrintersAction(object items)
+        //public ICommand DeletePrintersCommand => new RelayCommand(async (p) => await DeletePrintersAction(p));
+        [RelayCommand]
+        async Task DeletePrinters(object items)
         {
             try
             {
@@ -321,7 +331,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             await DatabaseHandler.Instance.DeletePrinterAsync(printer);
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer?.Name));
                         }
-                        await Task.Run(async () => await LoadPrintersAction());
+                        await Task.Run(LoadPrintersView);
                     }
                 }
             }
@@ -332,9 +342,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DeleteSelectedPrintersCommand => new RelayCommand(async (p) => await DeleteSelectedPrintersAction(), p => DeleteSelectedPrintersCommand_CanExecute());
+        //public ICommand DeleteSelectedPrintersCommand => new RelayCommand(async (p) => await DeleteSelectedPrintersAction(), p => DeleteSelectedPrintersCommand_CanExecute());
         bool DeleteSelectedPrintersCommand_CanExecute() => SelectedPrintersView is not null;
-        async Task DeleteSelectedPrintersAction()
+        [RelayCommand(CanExecute = nameof(DeleteSelectedPrintersCommand_CanExecute))]
+        async Task DeleteSelectedPrinters()
         {
             try
             {
@@ -358,7 +369,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     }
                     //OnPropertyChanged(nameof(Printers));
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersView);
                 }
             }
             catch (Exception exc)
@@ -368,9 +379,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand EditSelectedPrinterCommand => new RelayCommand(async (p) => await EditSelectedPrinterAction(), p => EditSelectedPrinterCommand_CanExecute());
+        //public ICommand EditSelectedPrinterCommand => new RelayCommand(async (p) => await EditSelectedPrinter(), p => EditSelectedPrinterCommand_CanExecute());
         bool EditSelectedPrinterCommand_CanExecute() => SelectedPrinterView is not null && SelectedPrintersView?.Count == 1;
-        async Task EditSelectedPrinterAction()
+        [RelayCommand(CanExecute = nameof(EditSelectedPrinterCommand_CanExecute))]
+        async Task EditSelectedPrinter()
         {
             try
             {
@@ -385,7 +397,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
-                    await Task.Run(LoadPrintersAction);
+                    await Task.Run(LoadPrintersView);
 
                 }, instance =>
                 {
@@ -413,8 +425,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         }
 
         // Edit Action from Template
-        public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
-        async Task EditPrinterAction(object parameter)
+        //public ICommand EditPrinterCommand => new RelayCommand(async (p) => await EditPrinterAction(p));
+        [RelayCommand]
+        async Task EditPrinter(object parameter)
         {
             try
             {
@@ -432,7 +445,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, SelectedPrinterView?.Printer?.Name, printer?.Name));
 
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(async () => await LoadPrintersView());
 
                 }, instance =>
                 {
@@ -458,8 +471,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     );
             }
         }
-        public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
-        async Task MaintainPrinterAction(object parameter)
+        
+        //public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
+        [RelayCommand]
+        async Task MaintainPrinter(object parameter)
         {
             try
             {
@@ -503,12 +518,13 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand ReorderPrinterCommand => new RelayCommand(async (p) => await ReorderPrinterAction(p));
-        async Task ReorderPrinterAction(object parameter)
+        //public ICommand ReorderPrinterCommand => new RelayCommand(async (p) => await ReorderPrinterAction(p));
+        [RelayCommand]
+        async Task ReorderPrinter(object parameter)
         {
             try
             {
-                string uri = parameter as string;
+                string? uri = parameter as string;
                 await ConfirmExternalUriHelper.OpenExternalUriAsync(uri, this, _dialogCoordinator);
             }
             catch (Exception exc)
@@ -518,8 +534,9 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             }
         }
 
-        public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
-        async Task DuplicatePrinterAction(object p)
+        //public ICommand DuplicatePrinterCommand => new RelayCommand(async (p) => await DuplicatePrinterAction(p));
+        [RelayCommand]
+        async Task DuplicatePrinter(object p)
         {
             try
             {
@@ -534,7 +551,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetPrinterWithChildrenAsync(printer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, printer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadPrintersAction());
+                    await Task.Run(LoadPrintersView);
                 }
             }
             catch (Exception exc)
@@ -574,7 +591,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await Task.Run(async () =>
             {
                 //await LoadPrintersAction();
-                await LoadDatabaseSettingsAction();
+                await LoadDatabaseSettings();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     OnPropertyChanged(nameof(IsLicenseValid));

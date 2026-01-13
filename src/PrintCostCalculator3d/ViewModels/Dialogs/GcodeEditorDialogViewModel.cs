@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using CommunityToolkit.Mvvm.Input;
 using Dragablz;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Highlighting;
@@ -13,7 +14,6 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Reflection;
 using System.Text;
-using System.Windows.Input;
 using System.Xml;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -28,23 +28,24 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Properties
 
         [ObservableProperty]
-        bool isEdit;
+        public partial bool IsEdit { get; set; }
 
         [ObservableProperty]
-        Guid id = Guid.NewGuid();
+        public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
-        ObservableCollection<Gcode> gcodes = [];
+        public partial ObservableCollection<Gcode> Gcodes { get; set; } = [];
 
         [ObservableProperty]
-        Gcode? gcode;
+        public partial Gcode? Gcode { get; set; }
 
         #region SyntaxHighlighter
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(FileName))]
         [NotifyPropertyChangedFor(nameof(Title))]
-        string filePath = string.Empty;
+        public partial string FilePath { get; set; } = string.Empty;
+
         partial void OnFilePathChanged(string value)
         {
             ReadFile(value);
@@ -56,14 +57,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
 
         [ObservableProperty]
-        TextDocument document = new();
+        public partial TextDocument Document { get; set; } = new();
+
         partial void OnDocumentChanged(TextDocument value)
         {
             IsDirty = true;
         }
 
         [ObservableProperty]
-        IHighlightingDefinition? highlightDef = null;
+        public partial IHighlightingDefinition? HighlightDef { get; set; } = null;
+
         partial void OnHighlightDefChanged(IHighlightingDefinition? value)
         {
             IsDirty = true;
@@ -81,22 +84,22 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Title))]
         [NotifyPropertyChangedFor(nameof(FileName))]
-        bool isDirty = false;
+        public partial bool IsDirty { get; set; } = false;
 
         [ObservableProperty]
-        bool isReadOnly = false;
+        public partial bool IsReadOnly { get; set; } = false;
 
         [ObservableProperty]
-        string isReadOnlyReason = string.Empty;
+        public partial string IsReadOnlyReason { get; set; } = string.Empty;
 
         [ObservableProperty]
-        bool wordWrap = false;
+        public partial bool WordWrap { get; set; } = false;
 
         [ObservableProperty]
-        bool showLineNumbers = false;
+        public partial bool ShowLineNumbers { get; set; } = false;
 
         [ObservableProperty]
-        ICSharpCode.AvalonEdit.TextEditorOptions textOptions = new()
+        public partial ICSharpCode.AvalonEdit.TextEditorOptions TextOptions { get; set; } = new()
         {
             ConvertTabsToSpaces = false,
             IndentationSize = 2
@@ -111,7 +114,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         int _tabId;
 
         [ObservableProperty]
-        int selectedTabIndex;
+        public partial int SelectedTabIndex { get; set; }
+
         partial void OnSelectedTabIndexChanged(int value)
         {
             Gcode = Gcodes[value];
@@ -165,8 +169,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public GcodeEditorDialogViewModel(Action<GcodeEditorDialogViewModel> saveCommand, Action<GcodeEditorDialogViewModel> cancelHandler, Gcode? gcode = null)
         {
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
             GetHighlightingDefinitions();
             if (gcode is not null)
             {
@@ -191,8 +195,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             _dialogCoordinator = dialogCoordinator;
 
-            SaveCommand = new RelayCommand(p => saveCommand(this));
-            CancelCommand = new RelayCommand(p => cancelHandler(this));
+            SaveCommand = new RelayCommand(() => saveCommand(this));
+            CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -238,7 +242,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     HighlightingLoader.Load(reader, HighlightingManager.Instance);
             }
             // and register it in the HighlightingManager
-            HighlightingManager.Instance.RegisterHighlighting("Gcode Highlighting", new string[] { ".gcode", ".gc" }, customHighlighting);
+            HighlightingManager.Instance.RegisterHighlighting("Gcode Highlighting", [".gcode", ".gc"], customHighlighting);
 
         }
 
@@ -300,9 +304,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion  
 
         #region Commands & Actions
-        public ICommand AddTabCommand => new RelayCommand(p => AddTabAction());
-
-        void AddTabAction()
+        //public ICommand AddTabCommand => new RelayCommand(p => AddTab());
+        [RelayCommand]
+        void AddTab()
         {
             _tabId++;
             TabItems.Add(new DragablzTabItem(Strings.NewTab, new CodeEditorViewTemplate(_tabId), _tabId));
@@ -310,14 +314,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         public ItemActionCallback CloseItemCommand => CloseItemAction;
-
         static void CloseItemAction(ItemActionCallbackArgs<TabablzControl> args)
         {
             ((args.DragablzItem.Content as DragablzTabItem)?.View as CodeEditorViewTemplate)?.CloseTab();
         }
-        public ICommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }
