@@ -928,7 +928,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [RelayCommand]
         static void OpenRepetierSettings() => EventSystem.RedirectToSettings(SettingsViewName.Repetier);
-        
+
         #endregion
 
         //public ICommand ConnectCommand => new RelayCommand(async (p) => await Task.Run(async () => await Connect()));
@@ -1053,7 +1053,7 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        
+
         public RelayCommand SaveCommand { get; }
 
         public RelayCommand CancelCommand { get; }

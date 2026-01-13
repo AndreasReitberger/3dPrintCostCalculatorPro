@@ -472,7 +472,7 @@ namespace PrintCostCalculator3d.Models.Settings
             using MemoryStream memoryStream = new(cipher);
             using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
             byte[] text = new byte[cipher.Length];
-            cryptoStream.Read(text, 0, text.Length);
+            cryptoStream.ReadExactly(text);
 
             memoryStream.Close();
             cryptoStream.Close();
@@ -586,7 +586,7 @@ namespace PrintCostCalculator3d.Models.Settings
             using MemoryStream memoryStream = new(cipher);
             using CryptoStream cryptoStream = new(memoryStream, decryptor, CryptoStreamMode.Read);
             byte[] text = new byte[cipher.Length];
-            cryptoStream.Read(text, 0, text.Length);
+            cryptoStream.ReadExactly(text);
 
             memoryStream.Close();
             cryptoStream.Close();

@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Manufacturer? manufacturer = null
             ) : base(dialogCoordinator)
-		{
+        {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 

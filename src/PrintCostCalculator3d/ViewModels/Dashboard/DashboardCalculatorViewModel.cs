@@ -521,7 +521,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyCosts, value);
             }
-            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
@@ -532,7 +532,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerDuration, value);
             }
-            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
@@ -543,7 +543,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             {
                 DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Calculation_Filament_FilamentDryerEnergyConsumption, value);
             }
-            FilamentDryerEnergyCostsPerPrintJob  = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
+            FilamentDryerEnergyCostsPerPrintJob = FilamentDryerEnergyCosts * FilamentDryerEnergyConsumption * FilamentDryerDuration;
         }
 
         [ObservableProperty]
@@ -1761,7 +1761,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             MultiMaterialChangeCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangeCosts, 1);
                             MultiMaterialChangesPerPrint = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialChangesPerPrint, 0);
                             MultiMaterialAllSelectetMaterialsAreUsed = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_MultiMaterialAllSelectetMaterialsAreUsed, true);
-                            
+
                             ApplyFilamentDryingCosts = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_Filament_ApplyFilamentDryingCosts, false);
                             FilamentDryerReplacementCosts = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerReplacementCosts, 0);
                             FilamentDryerWearFactorPerPrintJob = DatabaseHandler.GetSettingsObject<double>(settings, ApplicationSettingsKey.Calculation_Filament_FilamentDryerWearFactorPerPrintJob, 1);

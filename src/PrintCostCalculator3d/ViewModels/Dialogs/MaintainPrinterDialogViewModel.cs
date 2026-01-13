@@ -53,7 +53,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Printer3d printer,
             Maintenance3d? maintenance = null
             ) : base(dialogCoordinator)
-		{
+        {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 

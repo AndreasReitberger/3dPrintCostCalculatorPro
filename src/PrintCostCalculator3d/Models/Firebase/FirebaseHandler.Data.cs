@@ -140,7 +140,8 @@ namespace PrintCostCalculator3d.Models.Firebase
                         {
                             if (!enumerable.Contains(element))
                                 enumerable.Add(element);
-                        };
+                        }
+                        ;
                     }
                 }
                 if (child is not null)
@@ -178,7 +179,8 @@ namespace PrintCostCalculator3d.Models.Firebase
                         {
                             if (!enumerable.Contains(element))
                                 enumerable.Add(element);
-                        };
+                        }
+                        ;
                     }
                 }
                 await client

@@ -142,7 +142,7 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand ShowEULACommand => new RelayCommand(p => ShowEULA());
         [RelayCommand]
         void ShowEULA() => ConfirmExternalUriHelper.OpenExternalUri(GlobalStaticConfiguration.EulaOnlinePath);
-        
+
         #endregion
 
         #region LifeCycle

@@ -226,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        
+
         //public ICommand DeleteCommand => new RelayCommand(async (p) => await DeleteAction(p));
         [RelayCommand]
         async Task Delete(object parameter)

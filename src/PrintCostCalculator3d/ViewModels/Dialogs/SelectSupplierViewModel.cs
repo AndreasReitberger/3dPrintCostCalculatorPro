@@ -41,7 +41,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectSupplierViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
             ) : base(dialogCoordinator)
-		{
+        {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 

@@ -267,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<FirebaseLoginDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             ObservableCollection<Stl> stlFiles) : base(dialogCoordinator)
-		{
+        {
             DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;

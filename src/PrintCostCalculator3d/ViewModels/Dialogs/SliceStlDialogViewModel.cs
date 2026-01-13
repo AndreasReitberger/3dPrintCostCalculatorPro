@@ -123,7 +123,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SliceStlDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             ObservableCollection<Stl> stlFiles) : base(dialogCoordinator)
-		{
+        {
             DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
@@ -225,7 +225,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         //public ICommand OpenDocumentationCommand => new RelayCommand(p => OpenDocumentation());
         [RelayCommand]
         void OpenDocumentation() => DocumentationManager.OpenDocumentation(DocumentationIdentifier.SlicerDialog);
-        
+
         //public ICommand SliceCommand => new RelayCommand(async (p) => await Slice());
         [RelayCommand]
         async Task Slice()
@@ -451,7 +451,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 EventManager.Instance.LogError(exc);
             }
         }
-        
+
         //public ICommand SelectedSlicerChangedCommand => new RelayCommand(p => SelectedSlicerChangedAction(p));
         [RelayCommand]
         void SelectedSlicerChanged(object obj)

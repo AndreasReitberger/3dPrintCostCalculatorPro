@@ -55,7 +55,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Slicer3dCommand? cmd = null
             ) : base(dialogCoordinator)
-		{
+        {
             DialogCoordinator = dialogCoordinator;
 
             SaveCommand = new RelayCommand(() => saveCommand(this));

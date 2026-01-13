@@ -1695,7 +1695,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         [RelayCommand]
         static void OpenRepetierSettings() => EventSystem.RedirectToSettings(SettingsViewName.Repetier);
-        
+
         #endregion
 
         #region Settings
