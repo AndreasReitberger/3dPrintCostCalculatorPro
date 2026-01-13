@@ -12,9 +12,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewSlicerCommandDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
         [ObservableProperty]
@@ -57,9 +54,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewSlicerCommandDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Slicer3dCommand? cmd = null
-            )
-        {
-            _dialogCoordinator = dialogCoordinator;
+            ) : base(dialogCoordinator)
+		{
+            DialogCoordinator = dialogCoordinator;
 
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
@@ -151,7 +148,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -161,9 +158,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Lifecycle

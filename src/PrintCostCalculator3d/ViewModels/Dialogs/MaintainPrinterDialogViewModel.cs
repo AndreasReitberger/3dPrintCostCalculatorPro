@@ -4,15 +4,11 @@ using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class MaintainPrinterDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
@@ -56,12 +52,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Printer3d printer,
             Maintenance3d? maintenance = null
-            )
-        {
+            ) : base(dialogCoordinator)
+		{
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -96,9 +92,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region ICommands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

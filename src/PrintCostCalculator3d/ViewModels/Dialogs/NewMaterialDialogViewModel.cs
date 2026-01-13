@@ -12,15 +12,11 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewMaterialDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Module
         [ObservableProperty]
@@ -133,11 +129,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewMaterialDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Material3d? material = null
-            )
+            ) : base(dialogCoordinator)
         {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsEdit = material is not null;
             Material = material;
@@ -288,7 +284,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -317,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -346,7 +342,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -377,7 +373,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -396,7 +392,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.NewManufacturer };
                 NewManufacturerViewModel newManufacturerViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
 
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
@@ -406,15 +402,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await Task.Run(async () => await LoadManufacturers());
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewManufacturerDialog()
                 {
                     DataContext = newManufacturerViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -432,7 +428,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.NewSupplier };
                 NewSupplierViewModel newSupplierViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
@@ -441,15 +437,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await Task.Run(async () => await LoadSuppliers());
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewSupplierDialog()
                 {
                     DataContext = newSupplierViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -464,7 +460,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                string attribute = await _dialogCoordinator.ShowInputAsync(this,
+                string attribute = await DialogCoordinator.ShowInputAsync(this,
                     Strings.DialogAddNewAttributeHeadline,
                     Strings.DialogAddNewAttributeContent,
                     new MetroDialogSettings()
@@ -574,7 +570,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.NewMaterialType };
                 NewMaterialTypeDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     Material3dType type = InstanceConverter.GetMaterialTypeFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialTypeWithChildrenAsync(type);
@@ -583,15 +579,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     await Task.Run(async () => await LoadMaterialTypes());
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewMaterialTypeDialog()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -609,7 +605,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.SelectFromPresets };
                 SelectMaterialFromPresetsDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Make sure that the manufacturer is available
                     Manufacturer? manufacturer = Manufacturers?
                         .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
@@ -622,15 +618,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new SelectMaterialFromPresetsDialog()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -641,9 +637,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

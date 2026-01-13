@@ -716,9 +716,9 @@ namespace PrintCostCalculator3d.ViewModels
         [RelayCommand]
         void OpenOctoPrintSettings() => EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

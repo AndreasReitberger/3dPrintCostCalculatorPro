@@ -16,19 +16,16 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Data;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
+    [Obsolete("Will not be setup in this version anymore. Remove it later")]
     public partial class FirebaseLoginDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
-        Slicer3d _slicerName;
-        public Slicer3d SlicerName
+        Slicer3d? _slicerName;
+        public Slicer3d? SlicerName
         {
             get => _slicerName;
             set
@@ -269,9 +266,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<FirebaseLoginDialogViewModel> saveCommand,
             Action<FirebaseLoginDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            ObservableCollection<Stl> stlFiles)
-        {
-            _dialogCoordinator = dialogCoordinator;
+            ObservableCollection<Stl> stlFiles) : base(dialogCoordinator)
+		{
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -360,7 +357,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -420,7 +417,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         {
                             if (string.IsNullOrEmpty(SlicerCommand)) // || !SlicerCommand.Contains(filePathPlacehoder))
                             {
-                                await _dialogCoordinator.ShowMessageAsync(this,
+                                await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline,
                                     Strings.DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent
                                     );
@@ -509,7 +506,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 else
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
-                    await _dialogCoordinator.ShowMessageAsync(this,
+                    await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogSlicerApplicationNotFoundHeadline,
                         string.Format(Strings.DialogSlicerApplicationNotFoundFormatedContent, SlicerName.SlicerName, SlicerName.InstallationPath)
                         );
@@ -536,7 +533,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.AddSlicerCommand };
                 NewSlicerCommandDialogViewModel newViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Commands.Add(new Slicer3dCommand()
@@ -551,15 +548,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Slicers[Slicers.Count - 1].SlicerName));
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 },
-                _dialogCoordinator
+                DialogCoordinator
                 );
                 _dialog.Content = new NewSlicerCommandDialogView()
                 {
                     DataContext = newViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -629,7 +626,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     if (SelectedSlicerCommand is not null)
                     {
                         Slicer3dCommand oldCMD = SelectedSlicerCommand;
-                        MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                        MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogOverwriteSlicerCommandOrSaveAsNewHeadline,
                             string.Format(Strings.DialogOverwriteSlicerCommandOrSaveAsNewFormatedContent, oldCMD.Name),
                             MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings()
@@ -658,7 +655,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                         }
                         else
                         {
-                            string name = await _dialogCoordinator.ShowInputAsync(this,
+                            string name = await DialogCoordinator.ShowInputAsync(this,
                                 Strings.AddAndSaveSliceCommandToList,
                                 Strings.EnterANameForTheSlicerCommand
                                 );
@@ -681,7 +678,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                         CreateSlicerCommandViewInfos();
                                         SelectedSlicerCommand = Commands.FirstOrDefault(scmd => scmd.Slicer == command.Slicer && scmd.Command == command.Command);
                                     });
-                                    await _dialogCoordinator.ShowMessageAsync(this,
+                                    await DialogCoordinator.ShowMessageAsync(this,
                                         Strings.DialogSlicerCommandSavedHeadline,
                                         string.Format(Strings.DialogSlicerCommandSavedFormatContent, name)
                                         );
@@ -689,7 +686,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                 else
                                 {
                                     SelectedSlicerCommand = command;
-                                    await _dialogCoordinator.ShowMessageAsync(this,
+                                    await DialogCoordinator.ShowMessageAsync(this,
                                         Strings.DialogSlicerCommandAlreadyExistsHeadline,
                                         string.Format(Strings.DialogSlicerCommandAlreadyExistsFormatContent, SlicerCommand, command.Name)
                                         );
@@ -700,7 +697,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     }
                     else
                     {
-                        string name = await _dialogCoordinator.ShowInputAsync(this,
+                        string name = await DialogCoordinator.ShowInputAsync(this,
                             Strings.AddAndSaveSliceCommandToList,
                             Strings.EnterANameForTheSlicerCommand
                             );
@@ -723,7 +720,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                                     CreateSlicerCommandViewInfos();
                                     SelectedSlicerCommand = Commands.FirstOrDefault(scmd => scmd.Slicer == command.Slicer && scmd.Command == command.Command);
                                 });
-                                await _dialogCoordinator.ShowMessageAsync(this,
+                                await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogSlicerCommandSavedHeadline,
                                     string.Format(Strings.DialogSlicerCommandSavedFormatContent, name)
                                     );
@@ -731,7 +728,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                             else
                             {
                                 await DispatchManager.UpdateUIThreadSaveAsync(() => SelectedSlicerCommand = command);
-                                await _dialogCoordinator.ShowMessageAsync(this,
+                                await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogSlicerCommandAlreadyExistsHeadline,
                                     string.Format(Strings.DialogSlicerCommandAlreadyExistsFormatContent, SlicerCommand, command.Name)
                                     );
@@ -748,9 +745,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

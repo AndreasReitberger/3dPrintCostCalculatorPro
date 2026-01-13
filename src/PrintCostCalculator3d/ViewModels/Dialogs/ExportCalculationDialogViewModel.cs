@@ -16,9 +16,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
     public partial class ExportCalculationDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
@@ -29,14 +26,14 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public partial ObservableCollection<ExporterTemplate> Templates { get; set; } = [];
 
         [ObservableProperty]
-        public partial ExporterTemplate SelectedTemplate { get; set; }
+        public partial ExporterTemplate? SelectedTemplate { get; set; }
 
         [ObservableProperty]
         public partial IList SelectedTemplates { get; set; } = new ArrayList();
 
         [ObservableProperty]
-        public partial string ExportPath { get; set; }
-        partial void OnExportPathChanged(string value)
+        public partial string ExportPath { get; set; } = string.Empty;
+		partial void OnExportPathChanged(string value)
         {
             if (!IsLoading)
             {
@@ -63,9 +60,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ObservableCollection<Calculation3d> calculations,
             ExporterTarget target,
             IDialogCoordinator dialogCoordinator
-            )
-        {
-            _dialogCoordinator = dialogCoordinator;
+            ) : base(dialogCoordinator)
+		{
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -137,7 +134,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -147,9 +144,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #endregion
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
 
         //public ICommand BrowseFileCommand => new RelayCommand(p => BrowseFileAction());
         [RelayCommand]

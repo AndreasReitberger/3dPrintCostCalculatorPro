@@ -8,16 +8,10 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
-
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewSlicerDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
-
         #region Properties
         [ObservableProperty]
         public partial bool IsEdit { get; set; }
@@ -76,11 +70,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewSlicerDialogViewModel> saveCommand,
             Action<NewSlicerDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
-            Slicer3d? slicer = null)
-        {
+            Slicer3d? slicer = null) : base(dialogCoordinator)
+		{
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -116,7 +110,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsEdit = false;
             try
@@ -189,7 +183,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -223,7 +217,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     }
                     else
                     {
-                        await _dialogCoordinator.ShowMessageAsync(this,
+                        await DialogCoordinator.ShowMessageAsync(this,
                             Strings.DialogInvalidFileTypeSelectedHeadline,
                             string.Format(Strings.DialogInvalidFileTypeSelectedFormatContent, ext, ".exe"));
                     }
@@ -237,9 +231,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Lifecycle

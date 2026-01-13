@@ -14,7 +14,6 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Reflection;
 using System.Text;
-using System.Windows.Input;
 using System.Xml;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
@@ -320,9 +319,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ((args.DragablzItem.Content as DragablzTabItem)?.View as CodeEditorViewTemplate)?.CloseTab();
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

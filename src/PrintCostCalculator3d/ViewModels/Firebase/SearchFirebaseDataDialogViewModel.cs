@@ -131,8 +131,8 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
                     );
             }
         }
-        public ICommand SaveCommand { get; }
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

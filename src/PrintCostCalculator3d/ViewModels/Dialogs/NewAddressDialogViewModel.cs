@@ -2,15 +2,11 @@
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewAddressDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
         [ObservableProperty]
@@ -25,13 +21,16 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public partial string Supplement { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial string Street { get; set; } = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial string Street { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial string Zip { get; set; } = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial string Zip { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial string City { get; set; } = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+		public partial string City { get; set; } = string.Empty;
 
         [ObservableProperty]
         public partial string CountryCode { get; set; } = string.Empty;
@@ -46,11 +45,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewAddressDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Address? address = null
-            )
-        {
+            ) : base(dialogCoordinator)
+		{
             SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -95,14 +94,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; set; }
-        bool SaveCommand_CanExecute()
-        {
-            // Do nothing if no Pro license was found
-            //var t = !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
-            return !string.IsNullOrEmpty(Street) && !string.IsNullOrEmpty(Zip) && !string.IsNullOrEmpty(City);
-        }
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; set; }
+        bool SaveCommand_CanExecute() => !string.IsNullOrEmpty(Street) && !string.IsNullOrEmpty(Zip) && !string.IsNullOrEmpty(City);
+        
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

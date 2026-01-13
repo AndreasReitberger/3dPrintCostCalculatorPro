@@ -1,5 +1,4 @@
 ﻿using System.Security;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -28,9 +27,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands
-        public ICommand OkCommand { get; }
+        public RelayCommand OkCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

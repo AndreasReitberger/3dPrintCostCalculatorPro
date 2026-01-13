@@ -11,15 +11,11 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewExcelTemplateDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator? _dialogCoordinator;
-        #endregion
 
         #region Properties
 
@@ -101,11 +97,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
 
         public NewExcelTemplateDialogViewModel(Action<NewExcelTemplateDialogViewModel> saveCommand, Action<NewExcelTemplateDialogViewModel> cancelHandler,
-            IDialogCoordinator dialogCoordinator, ExporterTemplate? template = null)
+            IDialogCoordinator dialogCoordinator, ExporterTemplate? template = null) : base(dialogCoordinator)
         {
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -149,7 +145,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.NewExcelExporterSettings };
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Settings.Add(new ExporterSettings()
@@ -164,7 +160,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
-                    _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , ExcelSheets
                 , Target
@@ -174,7 +170,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     DataContext = newExporterSettingsViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
@@ -192,7 +188,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 CustomDialog _dialog = new() { Title = Strings.NewExcelExporterSettings };
                 NewExcelExporterSettingDialogViewModel newExporterSettingsViewModel = new(async instance =>
                 {
-                    await _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         _ = Settings.Remove(SelectedSetting);
@@ -208,7 +204,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Settings[Settings.Count - 1].ToString()));
                 }, instance =>
                 {
-                    _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
+                    _ = DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                 }
                 , ExcelSheets
                 , Target
@@ -218,13 +214,13 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 {
                     DataContext = newExporterSettingsViewModel
                 };
-                await _dialogCoordinator.ShowMetroDialogAsync(this, _dialog);
+                await DialogCoordinator.ShowMetroDialogAsync(this, _dialog);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -237,7 +233,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         {
             try
             {
-                MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
+                MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogDeleteHeadline,
                     Strings.DialogDeleteContent,
                     MessageDialogStyle.AffirmativeAndNegative
@@ -268,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogExceptionHeadline,
                         string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                         );
@@ -285,7 +281,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
                 if (ExcelSheets?.Count == 0)
                 {
-                    _dialogCoordinator?.ShowMessageAsync(this,
+                    DialogCoordinator?.ShowMessageAsync(this,
                         Strings.DialogExcelWorksheetsNotFoundHeadline,
                         Strings.DialogExcelWorksheetsNotFoundContent, MessageDialogStyle.Affirmative
                         );
@@ -306,7 +302,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 ExcelSheets = ExcelHandler.GetWorksheetsFromFile(TemplatePath);
                 if (ExcelSheets?.Count == 0)
                 {
-                    _dialogCoordinator?.ShowMessageAsync(this,
+                    DialogCoordinator?.ShowMessageAsync(this,
                         Strings.DialogExcelWorksheetsNotFoundHeadline,
                         Strings.DialogExcelWorksheetsNotFoundContent, MessageDialogStyle.Affirmative
                         );
@@ -315,9 +311,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             }
         }
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

@@ -539,7 +539,7 @@
                                 Margin="5" 
                                 VerticalAlignment="Top"
                                 Height="38" 
-                                Command="{Binding AssignMHRCommand}" 
+                                Command="{Binding AssignHourlyMachineRateCommand}" 
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource ImageWithTextButton}"
                                 >
@@ -1017,7 +1017,7 @@
                                     Margin="5" 
                                     VerticalAlignment="Top" 
                                     Height="38" 
-                                    Command="{Binding NewAttributeCommand}"
+                                    Command="{Binding NewSupplierNewAttributeCommand}"
                                     DockPanel.Dock="Right" 
                                     Style="{StaticResource ImageWithTextButton}"
                                     >

@@ -365,9 +365,10 @@ namespace PrintCostCalculator3d.Utilities
         #region Ctor
         public ViewModelBase()
         {
+            DialogCoordinator ??= MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
             InitializeFirebase();
         }
-        public ViewModelBase(IDialogCoordinator dialogCoordinator)
+        public ViewModelBase(IDialogCoordinator dialogCoordinator) : this()
         {
             DialogCoordinator = dialogCoordinator;
             InitializeFirebase();

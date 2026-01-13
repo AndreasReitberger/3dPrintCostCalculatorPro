@@ -1,14 +1,10 @@
 ﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewCustomAdditionDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
 
@@ -35,12 +31,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Constructor
 
         public NewCustomAdditionDialogViewModel(Action<NewCustomAdditionDialogViewModel> saveCommand,
-            Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition? addition = null)
-        {
+            Action<NewCustomAdditionDialogViewModel> cancelHandler, IDialogCoordinator dialogCoordinator, CustomAddition? addition = null) : base(dialogCoordinator)
+		{
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -73,9 +69,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
     }
 }

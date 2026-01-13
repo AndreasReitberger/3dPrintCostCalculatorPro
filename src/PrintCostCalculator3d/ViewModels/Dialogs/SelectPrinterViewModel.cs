@@ -8,9 +8,6 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class SelectPrinterViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator? _dialogCoordinator;
-        #endregion
 
         #region Properties
 
@@ -40,12 +37,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<SelectPrinterViewModel> saveCommand,
             Action<SelectPrinterViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
-            )
-        {
+            ) : base(dialogCoordinator)
+		{
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
@@ -64,9 +61,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands & Actions
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

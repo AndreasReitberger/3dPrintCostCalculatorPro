@@ -2,18 +2,12 @@
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
     public partial class NewMaterialTypeDialogViewModel : ViewModelBase
     {
-        #region Variables
-        readonly IDialogCoordinator _dialogCoordinator;
-        #endregion
 
         #region Properties
         [ObservableProperty]
@@ -23,6 +17,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public partial Guid Id { get; set; } = Guid.NewGuid();
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial string Material { get; set; } = string.Empty;
 
         [ObservableProperty]
@@ -39,11 +34,11 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<NewMaterialTypeDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator,
             Material3dType? materialType = null
-            )
+            ) : base(dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(() => saveCommand(this), () => SaveCommand_CanExecute());
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-            _dialogCoordinator = dialogCoordinator;
+            DialogCoordinator = dialogCoordinator;
 
             IsEdit = materialType is not null;
             try
@@ -99,7 +94,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
+                _ = await DialogCoordinator.ShowMessageAsync(this,
                     Strings.DialogExceptionHeadline,
                     string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
                     );
@@ -108,13 +103,10 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         }
         #endregion
 
-        public ICommand SaveCommand { get; }
-        bool SaveCommand_CanExecute()
-        {
-            return !string.IsNullOrEmpty(Material);
-        }
-
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        bool SaveCommand_CanExecute() => !string.IsNullOrEmpty(Material);
+        
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

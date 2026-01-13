@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using System.Security;
-using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels.Dialogs
 {
@@ -36,8 +35,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Commands
-        public ICommand SaveCommand { get; }
-        public ICommand CancelCommand { get; }
+        public RelayCommand SaveCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods

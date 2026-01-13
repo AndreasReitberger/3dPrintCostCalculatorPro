@@ -322,11 +322,11 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [RelayCommand]
-        void OpenRepetierSettings() => EventSystem.RedirectToSettings(SettingsViewName.Repetier);
+        static void OpenRepetierSettings() => EventSystem.RedirectToSettings(SettingsViewName.Repetier);
 
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region LifeCycle

@@ -17,33 +17,35 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         #region Properties
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
         public partial string Email { get; set; } = string.Empty;
-
         partial void OnEmailChanged(string value) => ValidateEmail();
 
         [ObservableProperty]
         public partial SecureString Password { get; set; } = new();
-
         partial void OnPasswordChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
         public partial SecureString PasswordRepeat { get; set; } = new();
-
         partial void OnPasswordRepeatChanged(SecureString value) => ValidatePassword();
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial bool IsPasswordEmpty { get; set; } = true;
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial bool IsRepeatPasswordsEqual { get; set; } = false;
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial bool IsPasswordMinimumLengthReached { get; set; } = false;
 
         [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         public partial bool IsEmailValid { get; set; } = false;
 
         #endregion
@@ -54,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             Action<FirebaseRegisterDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator)
         {
-            SaveCommand = new RelayCommand(() => saveCommand(this), () => SaveCommand_CanExecute());
+            SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
@@ -74,9 +76,9 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
 
         #region iCommands & Actions
         bool SaveCommand_CanExecute() => !IsPasswordEmpty && IsRepeatPasswordsEqual && IsPasswordMinimumLengthReached && !string.IsNullOrEmpty(Name) && IsEmailValid;
-        public ICommand SaveCommand { get; }
+        public RelayCommand SaveCommand { get; }
 
-        public ICommand CancelCommand { get; }
+        public RelayCommand CancelCommand { get; }
         #endregion
 
         #region Methods
