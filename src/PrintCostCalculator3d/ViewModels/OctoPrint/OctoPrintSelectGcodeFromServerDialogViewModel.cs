@@ -438,7 +438,7 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand EnterOctoPrintFolderFromTemplateCommand => new RelayCommand((p) => EnterOctoPrintFolderFromTemplateAction(p));
         [RelayCommand]
         void EnterOctoPrintFolderFromTemplate(object obj) => EnterOctoPrintFolder(obj);
-        
+
         //public ICommand DeleteModelFromTemplateCommand => new RelayCommand(async (p) => await DeleteModelFromTemplateAction(p));
         [RelayCommand]
         Task<MessageDialogResult> DeleteModelFromTemplate(object obj) => _dialogCoordinator.ShowMessageAsync(this,
@@ -456,7 +456,7 @@ namespace PrintCostCalculator3d.ViewModels
         Task<MessageDialogResult> DownloadGcodeFileFromTemplate(object obj) => _dialogCoordinator.ShowMessageAsync(this,
                 Strings.DialogActionNotAllowedHereHeadline,
                 Strings.DialogActionNotAllowedHereContent);
-        
+
         //public ICommand GoBackFolderCommand => new RelayCommand((p) => GoBackFolder());
         [RelayCommand]
         void GoBackFolder()

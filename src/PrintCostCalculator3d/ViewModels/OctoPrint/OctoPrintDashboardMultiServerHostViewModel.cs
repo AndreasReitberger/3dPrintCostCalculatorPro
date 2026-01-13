@@ -262,7 +262,7 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenOctoPrintSettings());
         [RelayCommand]
         static void OpenOctoPrintSettings() => EventSystem.RedirectToSettings(SettingsViewName.OctoPrint);
-        
+
         #endregion
 
         //public ICommand AddTabCommand => new RelayCommand(async (p) => await AddTab());

@@ -30,15 +30,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial bool IsCompany { get; set; } = false;
+        public partial bool IsCompany { get; set; } = false;
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial string Name { get; set; } = string.Empty;
+        public partial string Name { get; set; } = string.Empty;
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial string LastName { get; set; } = string.Empty;
+        public partial string LastName { get; set; } = string.Empty;
 
         [ObservableProperty]
         public partial string VAT { get; set; } = string.Empty;
@@ -79,7 +79,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Customer3d? customer = null
             ) : base(dialogCoordinator)
-		{
+        {
             SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
             CancelCommand = new RelayCommand(() => cancelHandler(this));
             DialogCoordinator = dialogCoordinator;
@@ -133,7 +133,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         #region Commands & Actions
         public RelayCommand SaveCommand { get; set; }
-        bool SaveCommand_CanExecute() =>  !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));        
+        bool SaveCommand_CanExecute() => !string.IsNullOrEmpty(Name) && (IsCompany || !string.IsNullOrEmpty(LastName));
         public RelayCommand CancelCommand { get; }
 
         #region Dialogs

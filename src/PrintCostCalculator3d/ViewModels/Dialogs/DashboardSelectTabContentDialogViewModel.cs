@@ -36,7 +36,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             Action<DashboardSelectTabContentDialogViewModel> cancelHandler,
             IDialogCoordinator dialogCoordinator
             ) : base(dialogCoordinator)
-		{
+        {
             DialogCoordinator = dialogCoordinator;
 
             SaveCommand = new RelayCommand(() => saveCommand(this));

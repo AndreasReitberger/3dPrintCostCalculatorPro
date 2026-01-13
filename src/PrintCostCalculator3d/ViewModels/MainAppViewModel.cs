@@ -618,9 +618,9 @@ namespace PrintCostCalculator3d.ViewModels
                     return;
                 }
             }
-            catch(Exception)
+            catch (Exception)
             {
-               
+
             }
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
@@ -1347,7 +1347,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
             IsMouseOverApplicationList = false;
         }
-        
+
         //public ICommand OpenDocsCommand => new RelayCommand(p => OpenDocsAction());
         [RelayCommand]
         void OpenDocs()
@@ -1483,11 +1483,11 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand OpenSettingsCommand => new RelayCommand(p => OpenSettingsAction());
         [RelayCommand]
         void OpenSettingsAction() => OpenSettings();
-        
+
         //public ICommand CloseSettingsCommand => new RelayCommand(async (p) => await CloseSettingsAction());
         [RelayCommand]
         Task CloseSettings() => CloseSettingsAsync();
-        
+
         //public ICommand TextBoxSearchGotKeyboardFocusCommand => new RelayCommand(p => TextBoxSearchGotKeyboardFocusAction());
         [RelayCommand]
         void TextBoxSearchGotKeyboardFocus()

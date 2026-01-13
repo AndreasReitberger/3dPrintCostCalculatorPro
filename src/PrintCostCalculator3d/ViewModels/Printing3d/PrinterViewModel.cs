@@ -471,7 +471,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     );
             }
         }
-        
+
         //public ICommand MaintainPrinterCommand => new RelayCommand(async (p) => await MaintainPrinterAction(p));
         [RelayCommand]
         async Task MaintainPrinter(object parameter)

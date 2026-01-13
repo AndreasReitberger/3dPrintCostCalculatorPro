@@ -22,15 +22,15 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial string Street { get; set; } = string.Empty;
+        public partial string Street { get; set; } = string.Empty;
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial string Zip { get; set; } = string.Empty;
+        public partial string Zip { get; set; } = string.Empty;
 
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-		public partial string City { get; set; } = string.Empty;
+        public partial string City { get; set; } = string.Empty;
 
         [ObservableProperty]
         public partial string CountryCode { get; set; } = string.Empty;
@@ -46,7 +46,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             IDialogCoordinator dialogCoordinator,
             Address? address = null
             ) : base(dialogCoordinator)
-		{
+        {
             SaveCommand = new RelayCommand(() => saveCommand(this), SaveCommand_CanExecute);
             CancelCommand = new RelayCommand(() => cancelHandler(this));
             DialogCoordinator = dialogCoordinator;
@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #region Commands & Actions
         public RelayCommand SaveCommand { get; set; }
         bool SaveCommand_CanExecute() => !string.IsNullOrEmpty(Street) && !string.IsNullOrEmpty(Zip) && !string.IsNullOrEmpty(City);
-        
+
         public RelayCommand CancelCommand { get; }
         #endregion
 

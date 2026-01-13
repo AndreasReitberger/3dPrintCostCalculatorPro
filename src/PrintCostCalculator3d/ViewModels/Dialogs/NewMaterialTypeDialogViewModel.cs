@@ -105,7 +105,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         public RelayCommand SaveCommand { get; }
         bool SaveCommand_CanExecute() => !string.IsNullOrEmpty(Material);
-        
+
         public RelayCommand CancelCommand { get; }
         #endregion
 

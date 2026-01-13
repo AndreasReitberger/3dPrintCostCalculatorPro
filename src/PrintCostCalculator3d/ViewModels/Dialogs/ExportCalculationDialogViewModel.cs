@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
         [ObservableProperty]
         public partial string ExportPath { get; set; } = string.Empty;
-		partial void OnExportPathChanged(string value)
+        partial void OnExportPathChanged(string value)
         {
             if (!IsLoading)
             {
@@ -61,7 +61,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ExporterTarget target,
             IDialogCoordinator dialogCoordinator
             ) : base(dialogCoordinator)
-		{
+        {
             DialogCoordinator = dialogCoordinator;
 
             IsLicenseValid = LicenseManager.LicensesIsValid;

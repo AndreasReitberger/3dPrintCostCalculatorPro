@@ -645,7 +645,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
         }
-        
+
         //public ICommand SetHeatedChamberTempCommand => new RelayCommand(async (p) => await SetHeatedChamberTemperature());
         [RelayCommand]
         async Task SetHeatedChamberTemperature()
@@ -749,7 +749,7 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand EnterOctoPrintFolderFromTemplateCommand => new RelayCommand((p) => EnterOctoPrintFolderFromTemplateAction(p));
         [RelayCommand]
         void EnterOctoPrintFolderFromTemplate(object obj) => EnterOctoPrintFolder(obj);
-        
+
         //public ICommand PrintModelCommand => new RelayCommand(async (p) => await PrintModel());
         [RelayCommand]
         async Task PrintModel()

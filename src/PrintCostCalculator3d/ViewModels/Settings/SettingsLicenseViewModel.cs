@@ -416,7 +416,7 @@ namespace PrintCostCalculator3d.ViewModels
         //public ICommand ViewDashboardCommand => new RelayCommand(async (p) => await ViewDashboard());
         [RelayCommand]
         Task ViewDashboard() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
- 
+
         //public ICommand ViewLicenseCommand => new RelayCommand(async (p) => await ViewLicense());
         [RelayCommand]
         async Task ViewLicense()

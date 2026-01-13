@@ -1083,7 +1083,7 @@ namespace PrintCostCalculator3d.ViewModels
                 EventManager.Instance.LogError(exc);
             }
         }
-        
+
         //public ICommand RefreshMessagesCommand => new RelayCommand(async (p) => await FetchPrinterState());
         [RelayCommand]
         async Task RefreshMessages()
