@@ -266,6 +266,9 @@ namespace PrintCostCalculator3d
             if (_singleInstanceClose)
                 return;
             _dispatcherTimer?.Stop();
+            // Ref: https://github.com/helix-toolkit/helix-toolkit/issues/2265
+            GlobalStaticConfiguration.DefaulftEffectManager?.Dispose();
+            GlobalStaticConfiguration.DefaulftEffectManager = null;
             Save();
         }
 

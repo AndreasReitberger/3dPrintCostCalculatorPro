@@ -49,7 +49,11 @@ namespace PrintCostCalculator3d.ViewModels
         #region Variables
         CancellationTokenSource cts;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
+#if NET9_0_OR_GREATER
         static readonly Lock Lock = new();
+#else
+        static readonly object Lock = new();
+#endif
         #endregion
 
         #region Fields
