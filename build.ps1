@@ -26,14 +26,15 @@ if (Test-Path -Path $BuildPath) {
 $Date = Get-Date
 $Patch = 0
 $VersionString = "$($Date.Year).$($Date.Month).$($Date.Day).$Patch"
-$VersionString = "1.5.1.$Patch"
+$VersionString = "1.6.0.$Patch"
 
 # Update assembly version
 $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
 $PatternFileVersion = '\[assembly: AssemblyFileVersion\("(.*)"\)\]'
 
 #$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\Properties\AssemblyInfo.cs"
-$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\GlobalAssemblyInfo.cs"
+#$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\GlobalAssemblyInfo.cs"
+$AssemblyFile = "$PSScriptRoot\src\GlobalAssemblyInfo.cs"
 
 $AssemlbyContent = Get-Content -Path $AssemblyFile -Encoding utf8
 $AssemlbyContent = $AssemlbyContent -replace $PatternVersion,"[assembly: AssemblyVersion(""$($VersionString)"")]"
@@ -75,14 +76,14 @@ if(-not(Test-Path -Path $MSBuildPath -PathType Leaf))
 
 # Build with msbuild
 # Gives currently an issue due to missing frameworks in the project.x.json file and the /p:TargetFramework=$TargetFramework is used...
-Write-Host $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0"
+Write-Host $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0"
 #Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
-Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
+Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
 
 # -NoNewWindow
 
 # Test if build is available
-if(-not(Test-Path -Path "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\PrintCostCalculator3d.exe" -PathType Leaf))
+if(-not(Test-Path -Path "$PSScriptRoot\src\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\PrintCostCalculator3d.exe" -PathType Leaf))
 {
     Write-Error "Could not find release build. Is .NET SDK 8.0 or later installed?" -ErrorAction Stop
 }
@@ -91,7 +92,7 @@ if(-not(Test-Path -Path "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalcul
 New-Item -Path "$BuildPath\PrintCostCalculator3d" -ItemType Directory -Force
 
 # Copy files
-Copy-Item -Path "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\*" -Destination "$BuildPath\PrintCostCalculator3d" -Recurse -Force
+Copy-Item -Path "$PSScriptRoot\src\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\*" -Destination "$BuildPath\PrintCostCalculator3d" -Recurse -Force
 
 # Get NETworkManager file version
 $Version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo("$BuildPath\PrintCostCalculator3d\PrintCostCalculator3d.exe").FileVersion
