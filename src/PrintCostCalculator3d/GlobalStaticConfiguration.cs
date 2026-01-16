@@ -111,7 +111,7 @@ namespace PrintCostCalculator3d
 
         public static bool Helix_RotateArountMouseDownPoint = true;
         public static bool Helix_ShowCameraInfo = false;
-        public static EffectsManager DefaulftEffectManager = new DefaultEffectsManager();
+        public static EffectsManager? DefaulftEffectManager { get; set; } = new DefaultEffectsManager();
 
         #endregion
 
