@@ -11,8 +11,8 @@ on:
     
 env:
   BUILD_CONFIGURATION: Release
-  DOTNET_VERSION: 8.0.x
-  FRAMEWORK_VERSION: net8.0-windows10.0.19041.0
+  DOTNET_VERSION: 10.0.x
+  FRAMEWORK_VERSION: net10.0-windows10.0.19041.0
   RUNTIME: win-x64
   CSPROJ_TO_BUILD: ./src/PrintCostCalculator3d/PrintCostCalculator3d.csproj
   SLN_TO_BUILD: ./src/PrintCostCalculator3d.sln
