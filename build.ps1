@@ -9,7 +9,8 @@ $BuildPath = "$PSScriptRoot\Build"
 
 # Target framework and runtime identifier
 # win10-x64 is required - don't use win-x64 because of: https://github.com/PowerShell/PowerShell/issues/7909
-$TargetFramework = "net8.0-windows10.0.19041.0"
+$TargetFramework = "net10.0-windows10.0.19041.0"
+#$TargetFramework = "net8.0-windows10.0.19041.0"
 #$TargetFramework = "net7.0-windows10.0.19041.0"
 #$TargetFramework = "net6.0-windows10.0.17763.0"
 $RuntimeIdentifier = "win-x64"
@@ -26,14 +27,14 @@ if (Test-Path -Path $BuildPath) {
 $Date = Get-Date
 $Patch = 0
 $VersionString = "$($Date.Year).$($Date.Month).$($Date.Day).$Patch"
-$VersionString = "1.5.1.$Patch"
+$VersionString = "1.6.0.$Patch"
 
 # Update assembly version
 $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
 $PatternFileVersion = '\[assembly: AssemblyFileVersion\("(.*)"\)\]'
 
 #$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\Properties\AssemblyInfo.cs"
-$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\GlobalAssemblyInfo.cs"
+$AssemblyFile = "$PSScriptRoot\src\GlobalAssemblyInfo.cs"
 
 $AssemlbyContent = Get-Content -Path $AssemblyFile -Encoding utf8
 $AssemlbyContent = $AssemlbyContent -replace $PatternVersion,"[assembly: AssemblyVersion(""$($VersionString)"")]"
@@ -61,8 +62,10 @@ if(-not(Test-Path -Path $VSwherePath -PathType Leaf))
 {
     Write-Error "Could not find VSwhere. Is Visual Studio installed?" -ErrorAction Stop
 }
-
-$VSwhere = & $VSwherePath -version "[16.0,18.0)" -products * -requires Microsoft.Component.MSBuild -prerelease -latest -utf8 -format json | ConvertFrom-Json
+# Till NET9.0
+#$VSwhere = & $VSwherePath -version "[16.0,18.0)" -products * -requires Microsoft.Component.MSBuild -prerelease -latest -utf8 -format json | ConvertFrom-Json
+# From NET10.0
+$VSwhere = & $VSwherePath -version "[18.0,19.0)" -products * -requires Microsoft.Component.MSBuild -prerelease -latest -utf8 -format json | ConvertFrom-Json
 Write-Host "Path: ", $VSwhere[0].installationPath
 #$MSBuildPath = (Join-Path $VSwhere[0].installationPath "MSBuild" "Current" "Bin" "MSBuild.exe")
 $MSBuildPath = [IO.Path]::Combine($VSwhere[0].installationPath, 'MSBuild', 'Current', 'Bin', 'MSBuild.exe')
@@ -76,6 +79,10 @@ if(-not(Test-Path -Path $MSBuildPath -PathType Leaf))
 # Build with msbuild
 # Gives currently an issue due to missing frameworks in the project.x.json file and the /p:TargetFramework=$TargetFramework is used...
 Write-Host $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0"
+
+#dotnet clean ".\src\PrintCostCalculator3d\PrintCostCalculator3d.csproj" -c Release
+#dotnet publish ".\src\PrintCostCalculator3d\PrintCostCalculator3d.csproj" -f $TargetFramework -c Release -p:RuntimeIdentifierOverride=$RuntimeIdentifier
+
 #Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
 Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
 
@@ -84,7 +91,7 @@ Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostC
 # Test if build is available
 if(-not(Test-Path -Path "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\bin\Release\$TargetFramework\$RuntimeIdentifier\PrintCostCalculator3d.exe" -PathType Leaf))
 {
-    Write-Error "Could not find release build. Is .NET SDK 8.0 or later installed?" -ErrorAction Stop
+    Write-Error "Could not find release build. Is .NET SDK 10.0 or later installed?" -ErrorAction Stop
 }
 
 # Create folder
