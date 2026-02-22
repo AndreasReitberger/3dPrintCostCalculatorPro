@@ -6,7 +6,7 @@
 #define MyAppPublisher "Andreas Reitberger"
 #define MyAppURL "https://ar3dp.de/"
 #define MyAppExeName "PrintCostCalculator3d.exe"
-#define MyAppCopyright "Copyright (C) 2019-2023 Andreas Reitberger"
+#define MyAppCopyright "Copyright (C) 2019-2026 Andreas Reitberger"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
