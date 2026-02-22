@@ -34,6 +34,7 @@ $PatternVersion = '\[assembly: AssemblyVersion\("(.*)"\)\]'
 $PatternFileVersion = '\[assembly: AssemblyFileVersion\("(.*)"\)\]'
 
 #$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d\Properties\AssemblyInfo.cs"
+#$AssemblyFile = "$PSScriptRoot\src\PrintCostCalculator3d\GlobalAssemblyInfo.cs"
 $AssemblyFile = "$PSScriptRoot\src\GlobalAssemblyInfo.cs"
 
 $AssemlbyContent = Get-Content -Path $AssemblyFile -Encoding utf8
@@ -79,10 +80,6 @@ if(-not(Test-Path -Path $MSBuildPath -PathType Leaf))
 # Build with msbuild
 # Gives currently an issue due to missing frameworks in the project.x.json file and the /p:TargetFramework=$TargetFramework is used...
 Write-Host $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0"
-
-#dotnet clean ".\src\PrintCostCalculator3d\PrintCostCalculator3d.csproj" -c Release
-#dotnet publish ".\src\PrintCostCalculator3d\PrintCostCalculator3d.csproj" -f $TargetFramework -c Release -p:RuntimeIdentifierOverride=$RuntimeIdentifier
-
 #Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:TargetFramework=$TargetFramework /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
 Start-Process -FilePath $MSBuildPath -ArgumentList "$PSScriptRoot\src\PrintCostCalculator3d.sln /restore /t:Clean,Build /p:Configuration=Release /p:RuntimeIdentifier=$RuntimeIdentifier /p:WarningLevel=0" -Wait
 
