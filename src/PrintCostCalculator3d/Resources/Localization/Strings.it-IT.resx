@@ -1688,7 +1688,7 @@ Le impostazioni sono state ripristinate correttamente.</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogSlicerApplicationNotFoundFormatedContent" xml:space="preserve">
-    <value>Lo Slicer non è stato trovato in '{1}'. Controlla se questo slicer è ancora installato sul tuo computer.</value>
+    <value>Lo Slicer '{0}' non è stato trovato in '{1}'. Controlla se questo slicer è ancora installato sul tuo computer.</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogSlicerApplicationNotFoundHeadline" xml:space="preserve">
@@ -1696,7 +1696,7 @@ Le impostazioni sono state ripristinate correttamente.</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsFormatContent" xml:space="preserve">
-    <value>Il comando slicer con il testo di esecuzione '{0}' esiste già con il nome '{0}'. Nulla è stato salvato.</value>
+    <value>Il comando slicer con il testo di esecuzione '{0}' esiste già con il nome '{1}'. Nulla è stato salvato.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
@@ -5788,6 +5788,13 @@ di stampa?</value>
     <value />
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
+    <value />
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DialogSoftwareIsOpenSourceNowContent" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
 </root>

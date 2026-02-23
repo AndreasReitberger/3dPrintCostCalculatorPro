@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.Core.Utilities;
+﻿
+using AndreasReitberger.Core.Utilities;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
@@ -23,7 +24,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region Properties
         [ObservableProperty]
         public partial bool LicenseFirstStart { get; set; } = true;
-
         partial void OnLicenseFirstStartChanged(bool value)
         {
             if (!IsLoading)
@@ -41,12 +41,10 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(HasNoLicense))]
         public partial LicenseInfo? License { get; set; }
-
         public bool HasNoLicense => License is null ? true : !License.IsLicenseActive;
 
         [ObservableProperty]
         public partial SecureString? LicenseKey { get; set; }
-
         partial void OnLicenseKeyChanged(SecureString? value) => ValidateLicenseKey();
 
         [ObservableProperty]
@@ -96,7 +94,6 @@ namespace PrintCostCalculator3d.ViewModels
         #region ICommands & Actions
 
         #region Database
-        //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());
         [RelayCommand]
         async Task LoadDatabaseSettings()
         {
@@ -142,7 +139,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        //public ICommand SetMasterPasswordCommand => new RelayCommand(async (p) => await SetMasterPassword());
+#if !OpenSource
         [RelayCommand]
         async Task SetMasterPassword()
         {
@@ -171,7 +168,6 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        //public ICommand DecryptAndLoadCommand => new RelayCommand(async (p) => await DecryptAndLoad());
         [RelayCommand]
         async Task DecryptAndLoad()
         {
@@ -204,7 +200,6 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        //public ICommand ChangeMasterPasswordCommand => new RelayCommand(async (p) => await ChangeMasterPassword());
         [RelayCommand]
         async Task ChangeMasterPassword()
         {
@@ -227,7 +222,6 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialogSetMasterPassword);
         }
 
-        //public ICommand AddCommand => new RelayCommand(async (p) => await Add());
         [RelayCommand]
         async Task Add()
         {
@@ -306,14 +300,12 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
         }
 
-        //public ICommand EditCommand => new RelayCommand(p => Edit(), Edit_CanExecute);
         [RelayCommand]
         void Edit()
         {
             //Edit();
         }
 
-        //public ICommand DeleteCommand => new RelayCommand(async (p) => await Delete());
         [RelayCommand]
         async Task Delete()
         {
@@ -359,7 +351,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        //public ICommand CheckLicenseCommand => new RelayCommand(async (p) => await CheckLicenseAction());
         [RelayCommand]
         async Task CheckLicense()
         {
@@ -409,15 +400,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        //public ICommand GetSupportCommand => new RelayCommand(async (p) => await GetSupport());
         [RelayCommand]
         Task GetSupport() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.SupportUri, this, _dialogCoordinator);
 
-        //public ICommand ViewDashboardCommand => new RelayCommand(async (p) => await ViewDashboard());
         [RelayCommand]
         Task ViewDashboard() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.AccountUri, this, _dialogCoordinator);
 
-        //public ICommand ViewLicenseCommand => new RelayCommand(async (p) => await ViewLicense());
         [RelayCommand]
         async Task ViewLicense()
         {
@@ -442,12 +430,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        //public ICommand LockUnlockCommand => new RelayCommand(p => LockUnlock());
         [RelayCommand]
         void LockUnlock()
         {
             //LockUnlock();
         }
+#endif
         #endregion
 
         #region Methods

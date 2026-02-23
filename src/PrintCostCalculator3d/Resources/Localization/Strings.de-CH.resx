@@ -1939,7 +1939,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsFormatContent" xml:space="preserve">
-    <value>Der Slicer-Befehl mit dem Ausführungstext '{0}' existiert bereits mit dem Namen '{0}'. Es wurde nichts gespeichert.</value>
+    <value>Der Slicer-Befehl mit dem Ausführungstext '{0}' existiert bereits mit dem Namen '{1}'. Es wurde nichts gespeichert.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
@@ -6604,5 +6604,11 @@
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
     <value>Funktion noch nicht verfügbar!</value>
+  </data>
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
+    <value>Die Software ist nun Open Source</value>
+  </data>
+  <data name="DialogSoftwareIsOpenSourceNowContent" xml:space="preserve">
+    <value>Diese Software ist Open Source und wird nun von der Community weiterentwickelt. Sie können weiterhin eine Pro-Lizenz erwerben, um das Projekt zu unterstützen. Alle Pro-Funktionen stehen jedoch bereits jetzt allen Nutzern zur Verfügung. Vielen Dank für Ihre Unterstützung!</value>
   </data>
 </root>

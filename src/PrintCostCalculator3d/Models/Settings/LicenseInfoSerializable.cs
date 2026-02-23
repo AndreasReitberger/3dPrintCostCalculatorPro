@@ -1,5 +1,6 @@
-﻿using System;
-
+﻿#if !OpenSource
+#endif
+using System;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
@@ -8,7 +9,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public Guid ID { get; set; }
         public string License { get; set; }
 
-        public bool isValid { get; set; }
+        public bool IsValid { get; set; }
         public DateTime LastLicenseCheck { get; set; }
 
         public LicenseInfoSerializable()
@@ -20,7 +21,7 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             ID = id;
             License = license;
-            isValid = valid;
+            IsValid = valid;
             LastLicenseCheck = LastCheck;
         }
     }

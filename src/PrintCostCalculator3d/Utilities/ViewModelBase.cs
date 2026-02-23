@@ -50,13 +50,14 @@ namespace PrintCostCalculator3d.Utilities
             return true;
         }
 #endif
-        #endregion
+#endregion
 
         #region Logger
         public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         #endregion
 
         #region Global Properties
+
         public SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 
         [ObservableProperty]
@@ -111,7 +112,7 @@ namespace PrintCostCalculator3d.Utilities
         [ObservableProperty]
         public partial bool IsLocked { get; set; } = false;
 
-        #endregion
+#endregion
 
         #region Accounts
 
@@ -700,9 +701,12 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Pro Version
         [RelayCommand]
-        protected Task GoPro() => ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, DialogCoordinator);
-
-        #endregion
+        protected Task GoPro() => DialogCoordinator?.ShowMessageAsync(this, "", "");
+#if OpenSource
+#else
+            ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, DialogCoordinator);
+#endif
+#endregion
 
         #region GoToSettings
         [RelayCommand]
@@ -710,7 +714,7 @@ namespace PrintCostCalculator3d.Utilities
 
         #endregion
 
-        #endregion
+#endregion
 
         #region Methods
 

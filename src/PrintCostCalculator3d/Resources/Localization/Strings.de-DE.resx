@@ -1942,7 +1942,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsFormatContent" xml:space="preserve">
-    <value>Der Slicer-Befehl mit dem Ausführungstext '{0}' existiert bereits mit dem Namen '{0}'. Es wurde nichts gespeichert.</value>
+    <value>Der Slicer-Befehl mit dem Ausführungstext '{0}' existiert bereits mit dem Namen '{1}'. Es wurde nichts gespeichert.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
@@ -6607,5 +6607,12 @@
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
     <value>Funktion noch nicht verfügbar!</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="DialogSoftwareIsOpenSourceNowContent" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
 </root>
