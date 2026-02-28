@@ -274,9 +274,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
             IsLicenseValid = e.IsLicenseValid;
-            // 1
             MainWindow.Title = GetMainViewTitle();
-            //MainWindow.Title = IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName;
         }
 
         void EventSystem_RedirectToApplicationEvent(object? sender, EventArgs e)
@@ -334,11 +332,13 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 _dialogCoordinator = dialogCoordinator;
                 MainWindow = mainWindow;
+#if OpenSource
+                MainWindow.Title = GetMainViewTitle();
+#endif
                 // Load appearance
                 AppearanceManager.Load();
 
                 LoadSettings();
-
                 // Register some events
                 EventSystem.RedirectToApplicationEvent += EventSystem_RedirectToApplicationEvent;
                 EventSystem.RedirectToSettingsEvent += EventSystem_RedirectToSettingsEvent;
@@ -496,7 +496,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        string GetMainViewTitle() => $"{(ConfigurationManager.Current.IsAdmin ? "[{Strings.Administrator}] " : "")}{(IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName)}";
+        string GetMainViewTitle() => $"{(ConfigurationManager.Current?.IsAdmin is true ? "[{Strings.Administrator}] " : "")}" +
+#if OpenSource
+            $"{StaticStrings.ProductName} ({Strings.OpenSource})"
+#else
+            $"{(IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName)}"
+#endif
+            ;
 
         void InitializePrintServers()
         {

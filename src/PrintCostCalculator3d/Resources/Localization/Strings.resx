@@ -6869,4 +6869,8 @@
     <value>This software is open source and maintained by the community now. You still can purchase a pro license to show your support to the project, however all pro features are available for everyone now. Thanks for your support!</value>
     <comment>1.6.0</comment>
   </data>
+  <data name="OpenSource" xml:space="preserve">
+    <value>Open Source</value>
+    <comment>1.6.0</comment>
+  </data>
 </root>

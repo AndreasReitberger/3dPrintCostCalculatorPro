@@ -1,7 +1,6 @@
-﻿using System.Reflection;
+﻿using System.IO;
+using System.Reflection;
 using System.Security.Principal;
-using System.IO;
-using System.Runtime.Versioning;
 
 namespace PrintCostCalculator3d.Models.Settings
 {
