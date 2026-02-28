@@ -5209,14 +5209,49 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         ApplyTaxRate = !tax.SkipForCalculation;
                         TaxRate = tax.Value;
                     }
+                    bool updatePrinterViews = false;
+                    foreach (Printer3d p in Calculation?.Printers)
+                    {
+                        if (!Printers.Contains(p))
+                        {
+                            Printers.Add(p);
+                            updatePrinterViews = true;
+                        }
+                    }
+                    if (updatePrinterViews)
+                        CreatePrinterViewInfos();
 
                     SelectedPrintersView = new ArrayList(PrinterViews?.OfType<PrinterViewInfo>()
                         .Where(printerview => Calculation?.Printers.Contains(printerview.Printer) is true)
                         .ToList() ?? []);
 
+                    bool updateMaterialViews = false;
+                    foreach (Material3d m in Calculation?.Materials)
+                    {
+                        if (!Materials.Contains(m))
+                        {
+                            Materials.Add(m);
+                            updateMaterialViews = true;
+                        }
+                    }
+                    if (updateMaterialViews)
+                        CreateMaterialViewInfos();
+
                     SelectedMaterialsView = new ArrayList(MaterialViews?.OfType<MaterialViewInfo>()
                         .Where(materialview => Calculation?.Materials.Contains(materialview.Material) is true)
                         .ToList() ?? []);
+
+                    bool updateWorkstepViews = false;
+                    foreach (Workstep w in Calculation?.WorkSteps)
+                    {
+                        if (!Worksteps.Contains(w))
+                        {
+                            Worksteps.Add(w);
+                            updateWorkstepViews = true;
+                        }
+                    }
+                    if (updateWorkstepViews)
+                        CreateWorkstepViewInfos();
 
                     SelectedWorkstepsView = new ArrayList(WorkstepViews?.OfType<WorkstepViewInfo>()
                         .Where(workstepview => Calculation?.WorkSteps.Contains(workstepview.Workstep) is true)
