@@ -38,6 +38,7 @@
 	<!-- Enhanced debugging 
 	<DefineConstants>$(DefineConstants);EnhancedDebugging</DefineConstants>
 	-->
+	<DefineConstants>$(DefineConstants);OpenSource</DefineConstants>
   </PropertyGroup>
 
 <PropertyGroup>

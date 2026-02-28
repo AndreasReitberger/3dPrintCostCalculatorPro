@@ -60,7 +60,12 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        bool _licenseIsValid = false;
+        bool _licenseIsValid =
+#if !OpenSource
+            false;
+#else
+            true;
+#endif
         public bool LicensesIsValid
         {
             get => _licenseIsValid;
@@ -99,10 +104,10 @@ namespace PrintCostCalculator3d.Models.Settings
                 OnPropertyChanged();
             }
         }
-        #endregion
+#endregion
 
         #region SingleInstance
-        static SharedLicenseManager _instance;
+        static SharedLicenseManager? _instance;
         public static SharedLicenseManager Instance
         {
             get
@@ -137,13 +142,17 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             Licenses.CollectionChanged += Licenses_CollectionChanged;
             restClient = new RestClient($"https://{GlobalStaticConfiguration.LicenseUri}");
+#if !OpenSource
             restClientEnvato = new RestClient($"{GlobalStaticConfiguration.AuthorSalesEnpointUri}");
+#endif
         }
         public SharedLicenseManager(string wooCommerceEndpoint)
         {
             Licenses.CollectionChanged += Licenses_CollectionChanged;
             restClient = new RestClient(wooCommerceEndpoint);
+#if !OpenSource
             restClientEnvato = new RestClient($"{GlobalStaticConfiguration.AuthorSalesEnpointUri}");
+#endif
         }
         #endregion
 
@@ -164,6 +173,7 @@ namespace PrintCostCalculator3d.Models.Settings
         }
         #endregion
 
+        #region Methods
         // List with ID and Name
         public IEnumerable<LicenseInfo> LicenseInfoList => Licenses.Select(x => new LicenseInfo(x.ID));
 
@@ -209,7 +219,7 @@ namespace PrintCostCalculator3d.Models.Settings
                 return string.Empty;
             }
         }
-
+#if !OpenSource
         public bool LoadFromDatabase()
         {
             try
@@ -272,25 +282,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-        }
-
-        List<LicenseInfoSerializable> ToSerializeableList(List<LicenseInfo> licenses)
-        {
-            List<LicenseInfoSerializable> list = [];
-            licenses?.ForEach(lic => list.Add(new LicenseInfoSerializable(lic.ID, SecureStringHelper.ConvertToString(lic.License), lic.IsLicenseActive, lic.LastLicenseCheck)));
-            return list;
-        }
-
-        List<LicenseInfo> FromSerializeableList(List<LicenseInfoSerializable> licenses)
-        {
-            List<LicenseInfo> list = [];
-            licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.isValid, lic.LastLicenseCheck)));
-            return list;
-        }
-
-        public void SetMasterPassword(SecureString masterPasword)
-        {
-            _masterPassword = masterPasword;
         }
 
         public void AddLicense(LicenseInfo license)
@@ -367,6 +358,27 @@ namespace PrintCostCalculator3d.Models.Settings
                 EventManager.Instance.LogError(exc);
             }
         }
+#endif
+
+        List<LicenseInfoSerializable> ToSerializeableList(List<LicenseInfo> licenses)
+        {
+            List<LicenseInfoSerializable> list = [];
+            licenses?.ForEach(lic => list.Add(new LicenseInfoSerializable(lic.ID, SecureStringHelper.ConvertToString(lic.License), lic.IsLicenseActive, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        List<LicenseInfo> FromSerializeableList(List<LicenseInfoSerializable> licenses)
+        {
+            List<LicenseInfo> list = [];
+            licenses?.ForEach(lic => list.Add(new LicenseInfo(lic.ID, SecureStringHelper.ConvertToSecureString(lic.License), lic.IsValid, lic.LastLicenseCheck)));
+            return list;
+        }
+
+        public void SetMasterPassword(SecureString masterPasword)
+        {
+            _masterPassword = masterPasword;
+        }
+#endregion
 
         #region Encryption / Decryption
 
@@ -375,53 +387,6 @@ namespace PrintCostCalculator3d.Models.Settings
         const int keySize128 = 128;
         const int iterations = 100000;
 
-        /*
-        // Source: https://ianvink.wordpress.com/2022/12/03/a-straightforward-way-in-c-net-to-encrypt-and-decrypt-a-string-using-aes/
-        static string EncryptString(string plaintext, string password)
-        {
-            // Convert the plaintext string to a byte array
-            byte[] plaintextBytes = System.Text.Encoding.UTF8.GetBytes(plaintext);
-
-            // Derive a new password using the PBKDF2 algorithm and a random salt
-            Rfc2898DeriveBytes passwordBytes = new(password, 20);
-
-            // Use the password to encrypt the plaintext
-            Aes encryptor = Aes.Create();
-            encryptor.Key = passwordBytes.GetBytes(32);
-            encryptor.IV = passwordBytes.GetBytes(16);
-            encryptor.Mode = CipherMode.CBC;
-            encryptor.Padding = PaddingMode.PKCS7;
-            using MemoryStream ms = new();
-            using (CryptoStream cs = new(ms, encryptor.CreateEncryptor(), CryptoStreamMode.Write))
-            {
-                cs.Write(plaintextBytes, 0, plaintextBytes.Length);
-            }
-            return Convert.ToBase64String(ms.ToArray());
-        }
-
-        // Source: https://ianvink.wordpress.com/2022/12/03/a-straightforward-way-in-c-net-to-encrypt-and-decrypt-a-string-using-aes/
-        static string DecryptString(string encrypted, string password)
-        {
-            // Convert the encrypted string to a byte array
-            byte[] encryptedBytes = Convert.FromBase64String(encrypted);
-
-            // Derive the password using the PBKDF2 algorithm
-            Rfc2898DeriveBytes passwordBytes = new(password, 20);
-
-            // Use the password to decrypt the encrypted string
-            Aes encryptor = Aes.Create();
-            encryptor.Key = passwordBytes.GetBytes(32);
-            encryptor.IV = passwordBytes.GetBytes(16);
-            encryptor.Mode = CipherMode.CBC;
-            encryptor.Padding = PaddingMode.PKCS7;
-            using MemoryStream ms = new();
-            using (CryptoStream cs = new(ms, encryptor.CreateDecryptor(), CryptoStreamMode.Write))
-            {
-                cs.Write(encryptedBytes, 0, encryptedBytes.Length);
-            }
-            return System.Text.Encoding.UTF8.GetString(ms.ToArray());
-        }
-        */
 
         static string EncryptString(string text, string password)
         {
@@ -621,7 +586,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         #region Verify / Check
         public bool VerifyLicenseFormat(string PurchaseCode) => PurchaseCode?.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
-
+#if !OpenSource
         public async Task<Tuple<bool, string>> StatusLicenseEnvatoAsync(LicenseInfo license)
         {
             try
@@ -683,7 +648,6 @@ namespace PrintCostCalculator3d.Models.Settings
                 return new(false, exc.Message);
             }
         }
-
         public async Task<Tuple<bool, string>> ActivateLicenseWooSlAsync(LicenseInfo license)
         {
             if (!VerifyLicenseFormat(SecureStringHelper.ConvertToString(license.License)))
@@ -827,6 +791,35 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
         }
+
+        /// <summary>
+        /// Deletes the key license woo sl.
+        /// </summary>
+        /// <param name="resultMessage">The result message.</param>
+        /// <returns></returns>
+        public async Task<Tuple<bool, string>> DeleteKeyLicenseWooSlAsync(LicenseInfo lic)
+        {
+            ActivationResponseWooSl[] ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.DeleteKey, lic);
+            try
+            {
+                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
+                {
+                    RemoveLicense(lic);
+                    SaveToDatabase();
+                    return new(true, ar[0].ErrorMessage);
+                }
+                else
+                {
+                    return new(false, ar[0].ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                return new(false, ex.Message);
+            }
+
+        }
+#endif
         /// <summary>
         /// Checks the plugin update license woo sl.
         /// </summary>
@@ -947,34 +940,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
 
         }
-        /// <summary>
-        /// Deletes the key license woo sl.
-        /// </summary>
-        /// <param name="resultMessage">The result message.</param>
-        /// <returns></returns>
-        public async Task<Tuple<bool, string>> DeleteKeyLicenseWooSlAsync(LicenseInfo lic)
-        {
-            ActivationResponseWooSl[] ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.DeleteKey, lic);
-            try
-            {
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
-                {
-                    RemoveLicense(lic);
-                    SaveToDatabase();
-                    return new(true, ar[0].ErrorMessage);
-                }
-                else
-                {
-                    return new(false, ar[0].ErrorMessage);
-                }
-            }
-            catch (Exception ex)
-            {
-                return new(false, ex.Message);
-            }
-
-        }
-        #endregion
+#endregion
 
         #region Private
         async Task<string?> BaseRestApiCallAsync(
@@ -1010,7 +976,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             return result;
         }
-
+#if !OpenSource
         async Task<string?> BaseEnvatoRestApiCallAsync(
             string command,
             Method method = Method.Get,
@@ -1046,6 +1012,7 @@ namespace PrintCostCalculator3d.Models.Settings
             }
             return result;
         }
+#endif
 
         async Task<ActivationResponseWooSl[]?> ResponseWooSlAsync(WooCommerceSoftwareLicenseAction action, LicenseInfo license)
         {
@@ -1186,6 +1153,7 @@ namespace PrintCostCalculator3d.Models.Settings
         {
             try
             {
+#if !OpenSource
                 if (LicensesChanged)
                     LicensesChanged = false;
                 if (License == null) return false;
@@ -1220,6 +1188,10 @@ namespace PrintCostCalculator3d.Models.Settings
                 {
                     return false;
                 }
+#else
+                await Task.Delay(10);
+                return true;
+#endif
             }
             catch (Exception exc)
             {

@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Security;
 
 
@@ -10,6 +11,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public string UUID { get; set; }
         public bool IsLicenseActive { get; set; }
         public DateTime LastLicenseCheck { get; set; }
+
         public SecureString License { get; set; } = new SecureString();
         public bool IsLicenseKeyValid { get => ValidateLicenseKeyProvided(); }
 

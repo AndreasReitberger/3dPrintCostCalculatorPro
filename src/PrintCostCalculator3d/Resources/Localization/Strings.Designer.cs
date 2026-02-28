@@ -4255,6 +4255,24 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This software is open source and maintained by the community now. You still can purchase a pro license to show your support to the project, however all pro features are available for everyone now. Thanks for your support! ähnelt.
+        /// </summary>
+        public static string DialogSoftwareIsOpenSourceNowContent {
+            get {
+                return ResourceManager.GetString("DialogSoftwareIsOpenSourceNowContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The software is open source now ähnelt.
+        /// </summary>
+        public static string DialogSoftwareIsOpenSourceNowHeadline {
+            get {
+                return ResourceManager.GetString("DialogSoftwareIsOpenSourceNowHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die This will move all selected data from the old &apos;settings.xml&apos; file to a database file. You will be asked to store a backup of the current settings file. Proceed? ähnelt.
         /// </summary>
         public static string DialogStartMigrationContent {
@@ -11037,6 +11055,15 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string OpenSlicerInstanceForEachFile {
             get {
                 return ResourceManager.GetString("OpenSlicerInstanceForEachFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Open Source ähnelt.
+        /// </summary>
+        public static string OpenSource {
+            get {
+                return ResourceManager.GetString("OpenSource", resourceCulture);
             }
         }
         

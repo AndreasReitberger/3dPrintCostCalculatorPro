@@ -34,18 +34,18 @@ namespace PrintCostCalculator3d
         public static string DocumentationUri = "https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
 
         // License
-        public static string LicenseUriEnvato = "codecanyon.net";
-
-        public static string LicenseUri = "ar3dp.de";
+        public static string LicenseUri = "ar3dp.de"; // Needed to check for updates
         public static string LicenseProductName = "AR-3DDKKV2";
-
         public static string GoProUri = "https://ar3dp.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";
+
+#if !OpenSource
+        public static string LicenseUriEnvato = "codecanyon.net";
 
         // Envato
         public static string AuthorSalesEnpointUri = $"https://api.envato.com/v3/market/author/sale";//$"https://api.envato.com/v3/market/buyer/purchase";
         public static string ItemId = "22886235";
         public static string AccessToken = "IMlyqC1mDVaprCxhl70ZANAJZtkIkQwz"; // "xYn434gnROSO3I6169kwUV7wlUrAOlx0"; //"etf7ESaYXhNsprPGlTxLcB0B1AsUZZ4z";
-
+#endif
         // EULA
         public static string EulaOnlinePath = "https://ar3dp.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf";
         public static string EulaLocalPath = @"EULA\eula-3d-print-cost-calcualtor-english.txt";
@@ -102,9 +102,6 @@ namespace PrintCostCalculator3d
 
         // Additional versions
         public static string downloadWebCamVersionUri = "https://drive.google.com/open?id=1d1hiIq_qQ78dAl0CuxT7f0JsJF3UnkWL";
-
-        // Firebase
-        public static string Firebase_AuthKey = "VYtufjvl7JrSJB9wKO9NZ3R5AzA3Kf5fiXXODreq";
 
         // Helix
         #region Helix

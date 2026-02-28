@@ -36,6 +36,7 @@ namespace PrintCostCalculator3d
 
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         readonly SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
+
         bool _singleInstanceClose;
         #endregion
 
@@ -276,15 +277,12 @@ namespace PrintCostCalculator3d
         {
             // Save local settings (custom settings path in AppData/Local)
             Settings.Default.Save();
-            /*
-            if (SettingsManager.Current.SettingsChanged)
-                SettingsManager.Save();
-            */
             if (CredentialManager.CredentialsChanged)
                 CredentialManager.Save();
-
+#if !OpenSource
             if (LicenseManager.LicensesChanged)
                 LicenseManager.SaveToDatabase();
+#endif
         }
         #endregion
 

@@ -274,9 +274,7 @@ namespace PrintCostCalculator3d.ViewModels
                 return;
             }
             IsLicenseValid = e.IsLicenseValid;
-            // 1
             MainWindow.Title = GetMainViewTitle();
-            //MainWindow.Title = IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName;
         }
 
         void EventSystem_RedirectToApplicationEvent(object? sender, EventArgs e)
@@ -334,11 +332,13 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 _dialogCoordinator = dialogCoordinator;
                 MainWindow = mainWindow;
+#if OpenSource
+                MainWindow.Title = GetMainViewTitle();
+#endif
                 // Load appearance
                 AppearanceManager.Load();
 
                 LoadSettings();
-
                 // Register some events
                 EventSystem.RedirectToApplicationEvent += EventSystem_RedirectToApplicationEvent;
                 EventSystem.RedirectToSettingsEvent += EventSystem_RedirectToSettingsEvent;
@@ -467,7 +467,10 @@ namespace PrintCostCalculator3d.ViewModels
                             LicenseManager.LoadFromDatabase();
                         }
 #else
+
+#if !OpenSource
                         LicenseManager.LoadFromDatabase();
+#endif
 #if !DEBUG
                         File.Delete(licenseFilePath);
 #endif
@@ -475,7 +478,9 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
+#if !OpenSource
                         LicenseManager.LoadFromDatabase();
+#endif
                     }
                 }
                 await CheckLicenseAsync();
@@ -491,7 +496,13 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        string GetMainViewTitle() => $"{(ConfigurationManager.Current.IsAdmin ? "[{Strings.Administrator}] " : "")}{(IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName)}";
+        string GetMainViewTitle() => $"{(ConfigurationManager.Current?.IsAdmin is true ? "[{Strings.Administrator}] " : "")}" +
+#if OpenSource
+            $"{StaticStrings.ProductName} ({Strings.OpenSource})"
+#else
+            $"{(IsLicenseValid ? StaticStrings.ProductNamePro : StaticStrings.ProductName)}"
+#endif
+            ;
 
         void InitializePrintServers()
         {
@@ -648,8 +659,9 @@ namespace PrintCostCalculator3d.ViewModels
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsCheckingLicenseInfo = true);
-                bool isEnvato = false;
                 LicenseInfo license = await GetLicenseInfoStateAsync();
+#if !OpenSource
+                bool isEnvato = false;
                 isEnvato = LicenseManager.FormatCheckEnvato.IsMatch(SecureStringHelper.ConvertToString(license.License));
                 if (license.IsLicenseKeyValid)
                 {
@@ -726,7 +738,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 await DispatchManager.UpdateUIThreadSaveAsync(() => ChangeApplicationView(SelectedApplication.Name, false));
-
+#endif
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
                 watch = null;
@@ -744,7 +756,13 @@ namespace PrintCostCalculator3d.ViewModels
             LicenseInfo info = new()
             {
                 LastLicenseCheck = DateTime.Now,
-                IsLicenseActive = false,
+                IsLicenseActive =
+
+#if !OpenSource
+                false,
+#else
+                true,
+#endif
             };
             try
             {
@@ -789,7 +807,7 @@ namespace PrintCostCalculator3d.ViewModels
             return info;
         }
 
-        #endregion
+#endregion
 
         #region Update check
 
@@ -1266,7 +1284,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-        #endregion
+#endregion
 
         #region Commands
 
@@ -1371,8 +1389,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             DocumentationManager.OpenDocumentation(ShowSettingsView ? DocumentationIdentifier.Default : DocumentationManager.GetIdentifierByAppliactionName(SelectedApplication.Name));
         }
-
-        //public ICommand EnterLicenseCommand => new RelayCommand(async (p) => await EnterLicense());
+#if !OpenSource
         [RelayCommand]
         async Task EnterLicense()
         {
@@ -1471,8 +1488,7 @@ namespace PrintCostCalculator3d.ViewModels
             await _dialogCoordinator.ShowMetroDialogAsync(this, customDialog);
             await customDialog.WaitUntilUnloadedAsync();
         }
-
-        //public ICommand OpenApplicationListCommand => new RelayCommand(p => OpenApplicationList());
+#endif
         [RelayCommand]
         void OpenApplicationList()
         {
@@ -1522,6 +1538,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        #endregion
+#endregion
     }
 }

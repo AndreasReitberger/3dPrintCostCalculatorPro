@@ -1,11 +1,9 @@
-﻿using PrintCostCalculator3d.Models.Settings;
-using System;
-using System.Threading.Tasks;
-using log4net;
+﻿using log4net;
+using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using PrintCostCalculator3d.Models.Dispatch;
+using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.Models.Update
 {
@@ -22,7 +20,9 @@ namespace PrintCostCalculator3d.Models.Update
 
         #region Variables
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
         SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
+
         #endregion
 
         #region Properties
