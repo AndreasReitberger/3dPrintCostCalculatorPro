@@ -135,9 +135,9 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="DeviceId" Version="6.9.0" />
-	<PackageReference Include="DeviceId.Windows" Version="6.9.0" />
-	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.9.0" />
+	<PackageReference Include="DeviceId" Version="6.10.0" />
+	<PackageReference Include="DeviceId.Windows" Version="6.10.0" />
+	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.10.0" />
 	<!-- AppCenter 
 	<PackageReference Include="Microsoft.AppCenter" Version="5.0.3" />
 	<PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.3" />
@@ -149,8 +149,8 @@
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
     <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
     <PackageReference Include="LexOfficeSharpApi" Version="1.0.9" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.1" />
-	<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.3" />
+	<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.3" />
     <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
@@ -159,7 +159,7 @@
     <PackageReference Include="HelixToolkit.SharpDX.Assimp" Version="2.27.3" />
     <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.27.3" />
     <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.3" />
-    <PackageReference Include="log4net" Version="3.2.0" />
+    <PackageReference Include="log4net" Version="3.3.0" />
     <PackageReference Include="MahApps.Metro" Version="2.4.11" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
@@ -168,7 +168,7 @@
     <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="32.1.23" />
     <PackageReference Include="Syncfusion.SfChart.WPF" Version="32.1.23" />
     <PackageReference Include="Syncfusion.Shared.WPF" Version="32.1.23" />
-    <PackageReference Include="System.Management" Version="10.0.1" />
+    <PackageReference Include="System.Management" Version="10.0.3" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.5" />
   </ItemGroup>
 
