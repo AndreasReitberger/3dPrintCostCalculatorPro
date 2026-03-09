@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Enum;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Print3dServer.Core.Enums;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -188,16 +189,16 @@ namespace PrintCostCalculator3d.ViewModels
         public partial int SetExtruderTemp2 { get; set; } = 0;
 
         [ObservableProperty]
-        public partial OctoPrintPrinterStateTemperatureInfo? Extruder1 { get; set; } = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Extruder1 { get; set; } = new() { TempRead = 0 };
 
         [ObservableProperty]
-        public partial OctoPrintPrinterStateTemperatureInfo? Extruder2 { get; set; } = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Extruder2 { get; set; } = new() { TempRead = 0 };
 
         [ObservableProperty]
-        public partial OctoPrintPrinterStateTemperatureInfo? Heatbed { get; set; } = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? Heatbed { get; set; } = new() { TempRead = 0 };
 
         [ObservableProperty]
-        public partial OctoPrintPrinterStateTemperatureInfo? HeatedChamber { get; set; } = new() { Actual = 0 };
+        public partial OctoPrintPrinterStateTemperatureInfo? HeatedChamber { get; set; } = new() { TempRead = 0 };
 
         [ObservableProperty]
         public partial int SetHeatbedTemp { get; set; } = 0;
@@ -703,10 +704,10 @@ namespace PrintCostCalculator3d.ViewModels
                 if (result == MessageDialogResult.Affirmative)
                 {
                     _ = await Instance.DeleteFileAsync(modelInfo.Model.File);
-                    ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                    List<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Models = models;
+                        Models =  [.. models];
                         CreateModelViewInfos();
                     });
                 }
@@ -784,7 +785,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrintJobInfoFile? file = CurrentJobInfo?.Job.File;
+                OctoPrintJobInfoFile? file = CurrentJobInfo?.Job?.File;
                 if (file is not null)
                 {
                     OctoPrintFile? model = await Instance?.GetFileAsync(file.Origin, file.Path);
@@ -794,7 +795,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     MessageDialogResult result = await _dialogCoordinator.ShowMessageAsync(this,
                                 Strings.DialogRepetierPrintModelHeadline,
-                                string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
+                                string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.FileName),
                                 MessageDialogStyle.AffirmativeAndNegative
                                 );
                     if (result == MessageDialogResult.Affirmative)
@@ -818,10 +819,10 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 if (parameter is OctoPrintModelViewInfo info)
                 {
-                    OctoPrintFile file = info.Model.File;
+                    OctoPrintFile? file = info.Model.File;
                     if (file is not null)
                     {
-                        OctoPrintFileChildRefs refs = file.Refs;
+                        OctoPrintFileChildRefs? refs = file.Refs;
                         if (refs == null)
                         {
                             return;
@@ -838,7 +839,7 @@ namespace PrintCostCalculator3d.ViewModels
                             {
                                 string targetUri = refs.Download.OriginalString;
                                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsDownloading = true);
-                                byte[] fileArray = await Instance.DownloadFileFromUriAsync(targetUri, 100000);
+                                byte[]? fileArray = await Instance.DownloadFileFromUriAsync(targetUri, 100000);
                                 if (fileArray is not null)
                                 {
                                     try
@@ -1193,14 +1194,14 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     _ = direction switch
                     {
-                        "Left" => await OctoPrintClient.Instance.JogPrinterAsync(speed, -DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false),
-                        "Right" => await OctoPrintClient.Instance.JogPrinterAsync(speed, DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false),
-                        "Forward" => await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, DistanceMovement, double.PositiveInfinity, false),
-                        "Backward" => await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, -DistanceMovement, double.PositiveInfinity, false),
-                        "Up" => await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, DistanceMovement, false),
-                        "Down" => await OctoPrintClient.Instance.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, -DistanceMovement, false),
-                        "Extrude" => await OctoPrintClient.Instance.ExtrudeSelectedToolAsync(speed, DistanceMovement),
-                        "Retract" => await OctoPrintClient.Instance.RetractSelectedToolAsync(speed, DistanceMovement),
+                        "Left" => await OctoPrint.JogPrinterAsync(speed, -DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false),
+                        "Right" => await OctoPrint.JogPrinterAsync(speed, DistanceMovement, double.PositiveInfinity, double.PositiveInfinity, false),
+                        "Forward" => await OctoPrint.JogPrinterAsync(speed, double.PositiveInfinity, DistanceMovement, double.PositiveInfinity, false),
+                        "Backward" => await OctoPrint.JogPrinterAsync(speed, double.PositiveInfinity, -DistanceMovement, double.PositiveInfinity, false),
+                        "Up" => await OctoPrint.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, DistanceMovement, false),
+                        "Down" => await OctoPrint.JogPrinterAsync(speed, double.PositiveInfinity, double.PositiveInfinity, -DistanceMovement, false),
+                        "Extrude" => await OctoPrint.ExtrudeSelectedToolAsync(speed, DistanceMovement),
+                        "Retract" => await OctoPrint.RetractSelectedToolAsync(speed, DistanceMovement),
                         _ => throw new ArgumentOutOfRangeException(direction),
                     };
                 }
@@ -1408,11 +1409,11 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (!string.IsNullOrEmpty(CurrentJobInfo.State))
                     {
-                        IsPrinting = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), CurrentJobInfo.State) == OctoPrintConnectionStates.Printing;
+                        IsPrinting = (Print3dJobState)Enum.Parse(typeof(Print3dJobState), CurrentJobInfo.State) == Print3dJobState.Printing;
                     }
                     if (IsPrinting)
                     {
-                        IsPaused = !((OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), CurrentJobInfo.State) == OctoPrintConnectionStates.Printing);
+                        IsPaused = !((Print3dJobState)Enum.Parse(typeof(Print3dJobState), CurrentJobInfo.State) == Print3dJobState.Printing);
                     }
                 }
                 CurrentPrinterState = await Instance.GetCurrentPrinterStateAsync(true, 2);
@@ -1424,19 +1425,19 @@ namespace PrintCostCalculator3d.ViewModels
                     }
 
                     Heatbed = CurrentPrinterState.Temperature.Bed;
-                    SetHeatbedTemp = Convert.ToInt32(Heatbed.Target);
+                    SetHeatbedTemp = Convert.ToInt32(Heatbed.TempSet);
 
                     Extruder1 = CurrentPrinterState.Temperature.Tool0;
-                    SetExtruderTemp = Convert.ToInt32(Extruder1.Target);
+                    SetExtruderTemp = Convert.ToInt32(Extruder1.TempSet);
 
-                    HeatedChamber = CurrentPrinterState.Temperature.Chamber ?? new OctoPrintPrinterStateTemperatureInfo() { Actual = 0, Target = 0 };
-                    SetHeatedChamberTemp = Convert.ToInt32(HeatedChamber.Target);
+                    HeatedChamber = CurrentPrinterState.Temperature.Chamber ?? new OctoPrintPrinterStateTemperatureInfo() { TempRead = 0, TempSet = 0 };
+                    SetHeatedChamberTemp = Convert.ToInt32(HeatedChamber.TempSet);
 
                     HasDoubleExtruder = CurrentPrinterState.Temperature.Tool1 is not null;
                     if (HasDoubleExtruder)
                     {
                         Extruder2 = CurrentPrinterState.Temperature.Tool1;
-                        SetExtruderTemp2 = Convert.ToInt32(Extruder2.Target);
+                        SetExtruderTemp2 = Convert.ToInt32(Extruder2.TempSet);
                     }
                 }
             }

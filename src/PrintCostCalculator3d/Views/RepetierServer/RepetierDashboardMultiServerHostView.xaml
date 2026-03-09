@@ -21,8 +21,8 @@
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
-        <converters:OctoPrintConnectionStateToVisibilityCollapsedConverter x:Key="OctoPrintConnectionStateToVisibilityCollapsedConverter" VisibilityState="{x:Null}"/>
-        <converters:OctoPrintConnectionStateToVisibilityCollapsedReverseConverter x:Key="OctoPrintConnectionStateToVisibilityCollapsedReverseConverter" VisibilityState="{x:Null}"/>
+        <converters:PrintStateToVisibilityCollapsedConverter x:Key="PrintStateToVisibilityCollapsedConverter" VisibilityState="{x:Null}"/>
+        <converters:PrintStateToVisibilityCollapsedReverseConverter x:Key="PrintStateToVisibilityCollapsedReverseConverter" VisibilityState="{x:Null}"/>
         <converters:NullOrEmptyToBoolConverter x:Key="NullOrEmptyToBoolConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
     </UserControl.Resources>

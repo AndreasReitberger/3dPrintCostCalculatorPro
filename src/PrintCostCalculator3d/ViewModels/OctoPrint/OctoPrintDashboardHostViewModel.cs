@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Enum;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Print3dServer.Core.Enums;
 using CommunityToolkit.Mvvm.Input;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
@@ -122,7 +123,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial OctoPrintVersionInfo? VersionInfo { get; set; }
 
         [ObservableProperty]
-        public partial OctoPrintConnectionStates ConnectionState { get; set; } = OctoPrintConnectionStates.Offline;
+        public partial Print3dJobState ConnectionState { get; set; } = Print3dJobState.Offline;
 
         #region Connection
 
@@ -260,18 +261,18 @@ namespace PrintCostCalculator3d.ViewModels
                 if (IsConnectingPrinter)
                 {
                     ConnectionSettings = await Instance.GetConnectionSettingsAsync();
-                    ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
-                    if (ConnectionState != OctoPrintConnectionStates.Connecting)
+                    ConnectionState = (Print3dJobState)Enum.Parse(typeof(Print3dJobState), ConnectionSettings.Current.State);
+                    if (ConnectionState != Print3dJobState.Connecting)
                     {
                         IsConnectingPrinter = false;
                         _dispatcherTimer.Stop();
 
-                        if (ConnectionState == OctoPrintConnectionStates.Closed || ConnectionState == OctoPrintConnectionStates.Offline)
+                        if (ConnectionState == Print3dJobState.Closed || ConnectionState == Print3dJobState.Offline)
                         {
                             MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this, Strings.DialogConnectionFailedHeadline,
                                 string.Format(Strings.DialogConnectionFailedFormatContent, SelectedPrinterProfile.Name));
                         }
-                        else if (ConnectionState == OctoPrintConnectionStates.Operational)
+                        else if (ConnectionState == Print3dJobState.Operational)
                         {
 
                         }
@@ -320,7 +321,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region OctoPrintServer
         void InitServer(string Printer = "")
         {
-            OctoPrintClient server = Servers?.FirstOrDefault(s => s.ServerAddress == Server);
+            OctoPrintClient server = Servers?.FirstOrDefault(s => s.FullWebAddress == Server);
             if (server is not null)
             {
                 Instance = server;
@@ -341,12 +342,11 @@ namespace PrintCostCalculator3d.ViewModels
                     DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.Printer);
                     if (item == null)
                     {
-                        TabItems?.Add(new DragablzTabItem(instance.SelectedPrinter.Id, new OctoPrintControlPanelView(instance.SelectedPrinter.Id, Instance), _tabId));
+                        TabItems?.Add(new DragablzTabItem(instance.SelectedPrinter.Id.ToString(), new OctoPrintControlPanelView(instance.SelectedPrinter.Id.ToString(), Instance), _tabId));
                         if (TabItems?[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
                         {
                             await initView.OnViewVisibleAsync();
                         }
-
                         SelectedTabIndex = TabItems.Count - 1;
                     }
                     else
@@ -516,10 +516,10 @@ namespace PrintCostCalculator3d.ViewModels
                                             IsInitialView = false;
                                         }
                                     }
-                                    ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
+                                    ConnectionState = (Print3dJobState)Enum.Parse(typeof(Print3dJobState), ConnectionSettings.Current.State);
                                     if (AutoconnectOnStartup && IsStartup && (
-                                        ConnectionState == OctoPrintConnectionStates.Closed ||
-                                        ConnectionState == OctoPrintConnectionStates.Offline))
+                                        ConnectionState == Print3dJobState.Closed ||
+                                        ConnectionState == Print3dJobState.Offline))
                                     {
                                         bool res = await Instance.ConnectPrinterAsync(
                                             SelectedSerialPort ?? ConnectionSettings.Options.PortPreference.ToString(),
@@ -529,7 +529,7 @@ namespace PrintCostCalculator3d.ViewModels
                                             IsConnectingPrinter = true;
                                             _dispatcherTimer.Start();
                                             //ConnectionSettings = await OctoPrint.retrieveConnectionSettings();
-                                            //ConnectionState = (OctoPrintConnectionStates)Enum.Parse(typeof(OctoPrintConnectionStates), ConnectionSettings.Current.State);
+                                            //ConnectionState = (Print3dJobState)Enum.Parse(typeof(Print3dJobState), ConnectionSettings.Current.State);
                                         }
                                         IsStartup = false;
                                     }
@@ -609,19 +609,19 @@ namespace PrintCostCalculator3d.ViewModels
                     await Instance.CheckOnlineAsync();
                     if (Instance.IsOnline)
                     {
-                        if (ConnectionState == OctoPrintConnectionStates.Operational)
+                        if (ConnectionState == Print3dJobState.Operational)
                         {
                             bool res = await Instance.DisconnectPrinterAsync();
                             if (res)
                             {
-                                ConnectionState = OctoPrintConnectionStates.Closed;
+                                ConnectionState = Print3dJobState.Closed;
                             }
                         }
-                        else if (ConnectionState == OctoPrintConnectionStates.Printing)
+                        else if (ConnectionState == Print3dJobState.Printing)
                         {
 
                         }
-                        else if (ConnectionState != OctoPrintConnectionStates.Connecting)
+                        else if (ConnectionState != Print3dJobState.Connecting)
                         {
                             bool res = await Instance.ConnectPrinterAsync(SelectedSerialPort, SelectedBaudrate, SelectedPrinterProfile.Id, SaveConnectionSettings, AutoconnectOnStartup);
                             if (res)
@@ -668,7 +668,7 @@ namespace PrintCostCalculator3d.ViewModels
                     DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.Printer);
                     if (item == null)
                     {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Id, new OctoPrintControlPanelView(instance.SelectedPrinter.Id, Instance), _tabId));
+                        TabItems.Add(new DragablzTabItem(instance.SelectedPrinter.Id.ToString(), new OctoPrintControlPanelView(instance.SelectedPrinter.Id.ToString(), Instance), _tabId));
                         if (TabItems[TabItems.Count - 1].View is OctoPrintControlPanelView initView)
                         {
                             await initView.OnViewVisibleAsync();

@@ -21,8 +21,8 @@
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
-        <converters:OctoPrintConnectionStateToVisibilityCollapsedConverter x:Key="OctoPrintConnectionStateToVisibilityCollapsedConverter" VisibilityState="{x:Null}"/>
-        <converters:OctoPrintConnectionStateToVisibilityCollapsedReverseConverter x:Key="OctoPrintConnectionStateToVisibilityCollapsedReverseConverter" VisibilityState="{x:Null}"/>
+        <converters:PrintStateToVisibilityCollapsedConverter x:Key="PrintStateToVisibilityCollapsedConverter" VisibilityState="{x:Null}"/>
+        <converters:PrintStateToVisibilityCollapsedReverseConverter x:Key="PrintStateToVisibilityCollapsedReverseConverter" VisibilityState="{x:Null}"/>
         <converters:NullOrEmptyToBoolConverter x:Key="NullOrEmptyToBoolConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter"/>
     </UserControl.Resources>
@@ -250,7 +250,7 @@
                                                         Command="{Binding ConnectPrinterCommand}"
                                                         HorizontalAlignment="Center"
                                                         IsEnabled="{Binding IsConnectingPrinter, Converter={StaticResource BooleanReverseConverter}}"
-                                                        Visibility="{Binding ConnectionState, Converter={StaticResource OctoPrintConnectionStateToVisibilityCollapsedReverseConverter}}"
+                                                        Visibility="{Binding ConnectionState, Converter={StaticResource PrintStateToVisibilityCollapsedReverseConverter}}"
                                                         Style="{StaticResource ImageWithTextButton}"
                                                         >
                                                         <Button.Content>
@@ -297,7 +297,7 @@
                                                     DockPanel.Dock="Bottom"
                                                     Command="{Binding ConnectPrinterCommand}"
                                                     HorizontalAlignment="Center"
-                                                    Visibility="{Binding ConnectionState, Converter={StaticResource OctoPrintConnectionStateToVisibilityCollapsedConverter}}"
+                                                    Visibility="{Binding ConnectionState, Converter={StaticResource PrintStateToVisibilityCollapsedConverter}}"
                                                     Style="{StaticResource ImageWithTextButton}"
                                                     >
                                                     <Button.Content>

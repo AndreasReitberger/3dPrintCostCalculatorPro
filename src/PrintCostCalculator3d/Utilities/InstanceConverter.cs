@@ -1,17 +1,14 @@
-﻿using AndreasReitberger;
-using AndreasReitberger.API.OctoPrint;
+﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using HelixToolkit.Wpf.SharpDX;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
 using PrintCostCalculator3d.ViewModels.Dialogs;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
+using Windows.Media.Protection.PlayReady;
 
 namespace PrintCostCalculator3d.Utilities
 {
@@ -372,17 +369,21 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region PrintServers
-        public static OctoPrintClient GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintClient server = null)
+        public static OctoPrintClient GetServerFromInstance(OctoPrintNewServerDialogViewModel instance, OctoPrintClient? server = null)
         {
             OctoPrintClient temp = server ?? new();
             try
             {
+                string host = $"{(instance.SSL ? "https://" : "http://")}{instance.Address}:{instance.Port}";
+                string ws = $"{(instance.SSL ? "wss://" : "ws://")}{instance.Address}:{instance.Port}/sockjs/websocket";
+                temp = new OctoPrintClient.OctoPrintConnectionBuilder()
+                    .WithServerAddress(host)                 
+                    .WithApiKey(instance.API)
+                    .WithWebSocket(ws)
+                    .WithTimeout(100)
+                    .Build();
                 temp.Id = instance.Id;
                 temp.ServerName = instance.ServerName;
-                temp.ServerAddress = instance.Address;
-                temp.Port = instance.Port;
-                temp.ApiKey = instance.API;
-                temp.IsSecure = instance.SSL;
             }
             catch (Exception exc)
             {

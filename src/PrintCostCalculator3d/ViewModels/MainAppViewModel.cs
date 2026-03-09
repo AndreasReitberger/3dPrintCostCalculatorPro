@@ -516,7 +516,7 @@ namespace PrintCostCalculator3d.ViewModels
             if (OctoPrintServers.Count > 0)
             {
                 OctoPrintClient octo = OctoPrintServers.FirstOrDefault(server => server.Id == OctoPrintLastServerId);
-                OctoPrintClient.Instance = octo ?? OctoPrintServers[0];
+                OctoPrint = octo ?? OctoPrintServers[0];
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);

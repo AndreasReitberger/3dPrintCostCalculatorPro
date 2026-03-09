@@ -1,4 +1,4 @@
-﻿using HelixToolkit.Wpf;
+﻿using HelixToolkit.SharpDX.Assimp;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System.ComponentModel;
@@ -136,65 +136,32 @@ namespace PrintCostCalculator3d.Models
             return targetFolder;
         }
 
-        static Model3DGroup Load(string path)
+        static HelixToolkitScene? Load(string path)
         {
             if (path == null)
             {
                 return null;
             }
 
-            Model3DGroup model = null;
+            HelixToolkitScene? scene = null;
             string ext = Path.GetExtension(path).ToLower();
             switch (ext)
             {
                 case ".3ds":
-                    {
-                        StudioReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
                 case ".lwo":
-                    {
-                        LwoReader r = new();
-                        model = r.Read(path);
-
-                        break;
-                    }
-
                 case ".obj":
-                    {
-                        ObjReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
                 case ".objz":
-                    {
-                        ObjReader r = new();
-                        model = r.ReadZ(path);
-                        break;
-                    }
-
                 case ".stl":
-                    {
-                        StLReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
                 case ".off":
                     {
-                        OffReader r = new();
-                        model = r.Read(path);
+                        Importer r = new();
+                        scene = r.Load(path);
                         break;
                     }
-
                 default:
                     throw new InvalidOperationException("File format not supported.");
             }
-
-            return model;
+            return scene;
         }
 
         #region Override

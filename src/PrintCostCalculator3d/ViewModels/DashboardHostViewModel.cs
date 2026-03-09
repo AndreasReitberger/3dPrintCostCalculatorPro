@@ -2008,7 +2008,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             await DispatchManager.UpdateUIThreadSaveAsync(() =>
                              {
-                                 Gcode = GcodeParser.Instance.FromOctoPrintFile(octoFile);
+                                 Gcode = GcodeParser.FromOctoPrintFile(octoFile);
                                  Gcodes.Add(Gcode);
                                  Files.Add(new File3d()
                                  {
@@ -3202,7 +3202,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrint = OctoPrintClient.Instance ?? new();
+                //OctoPrint = OctoPrintClient.Instance ?? new();
+                OctoPrint = new OctoPrintClient.OctoPrintConnectionBuilder()
+                    //.WithServerAddress()
+                    .Build();
                 OctoPrintValid = OctoPrint.IsReady;
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventOctoPrintServerInit, OctoPrint.ToString()));
             }

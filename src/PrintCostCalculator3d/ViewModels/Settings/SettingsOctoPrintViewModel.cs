@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
 using CommunityToolkit.Mvvm.Input;
+using ControlzEx.Standard;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.SimpleChildWindow;
 using PrintCostCalculator3d.Enums;
@@ -14,6 +15,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using Windows.Media.Protection.PlayReady;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -172,12 +174,14 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         void InitOctoPrint()
         {
-            OctoPrint = new OctoPrintClient()
-            {
-                ServerAddress = Address,
-                ApiKey = API,
-                IsSecure = EnableSecureConnection,
-            };
+            string host = $"{(EnableSecureConnection ? "https://" : "http://")}{Address}:{Address}";
+            string ws = $"{(EnableSecureConnection ? "wss://" : "ws://")}{Address}:{Address}/sockjs/websocket";
+            OctoPrint = new OctoPrintClient.OctoPrintConnectionBuilder()
+                .WithServerAddress(host)
+                .WithApiKey(API)
+                .WithWebSocket(ws)
+                .WithTimeout(100)
+                .Build();
         }
         #endregion
 
@@ -270,7 +274,7 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
-                ObservableCollection<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
+                List<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
                 if (res is not null)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -278,7 +282,7 @@ namespace PrintCostCalculator3d.ViewModels
                         PrinterProfiles = res;
                         if (PrinterProfiles is not null)
                         {
-                            OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id == PrinterSlug);
+                            OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id.ToString() == PrinterSlug);
                             SelectedPrinterProfile = profile ?? PrinterProfiles?.ElementAt(0);
                         }
                     });
@@ -307,10 +311,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                OctoPrintClient server = new(Address, API, Port, EnableSecureConnection)
-                {
-                    //ServerName = Name
-                };
+                string host = $"{(EnableSecureConnection ? "https://" : "http://")}{Address}:{Port}";
+                string ws = $"{(EnableSecureConnection ? "wss://" : "ws://")}{Address}:{Port}/sockjs/websocket";
+                OctoPrintClient server = new OctoPrintClient.OctoPrintConnectionBuilder()
+                    .WithServerAddress(host)
+                    .WithApiKey(API)
+                    .WithWebSocket(ws)
+                    .WithTimeout(100)
+                    .Build();
                 Servers.Add(server);
             }
             catch (Exception exc)
