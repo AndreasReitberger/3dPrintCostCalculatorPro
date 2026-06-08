@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -58,7 +59,7 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
         [ObservableProperty]
-        public partial double Progress { get; set; } = 0;
+        public partial double? Progress { get; set; } = 0;
 
         [ObservableProperty]
         public partial double RemainingPrintTime { get; set; } = 0;
@@ -137,10 +138,10 @@ namespace PrintCostCalculator3d.ViewModels
         partial void OnCurrentExtruderChanged(int value) => SetSelectedExtruder(value);
 
         [ObservableProperty]
-        public partial RepetierPrinterHeaterComponent? SelectedExtruder { get; set; }
+        public partial RepetierPrinterToolhead? SelectedExtruder { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<RepetierPrinterHeaterComponent> Extruders { get; set; } = [];
+        public partial ObservableCollection<RepetierPrinterToolhead> Extruders { get; set; } = [];
 
         [ObservableProperty]
         public partial int CurrentHeatedBed { get; set; } = 0;
@@ -189,13 +190,13 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool HasZHome { get; set; } = false;
 
         [ObservableProperty]
-        public partial long X { get; set; } = 0;
+        public partial double? X { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long Y { get; set; } = 0;
+        public partial double? Y { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long Z { get; set; } = 0;
+        public partial double? Z { get; set; } = 0;
 
         #endregion
 
@@ -223,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsPaused { get; set; } = false;
 
         [ObservableProperty]
-        public partial RepetierCurrentPrintInfo CurrentJobInfo { get; set; } = new() { Active = false, Jobid = 0 };
+        public partial RepetierCurrentPrintInfo CurrentJobInfo { get; set; } = new() { Active = false, JobIdLong = 0, Done = 1 };
 
         [ObservableProperty]
         public partial RepetierPrinterState? CurrentPrinterState { get; set; }
@@ -260,22 +261,22 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool HasHeatedBed { get; set; } = false;
 
         [ObservableProperty]
-        public partial long SetExtruderTemp { get; set; } = 0;
+        public partial double? SetExtruderTemp { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long SetExtruderTemp2 { get; set; } = 0;
+        public partial double? SetExtruderTemp2 { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long HeatbedTemp { get; set; } = 0;
+        public partial double? HeatbedTemp { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long SetHeatbedTemp { get; set; } = 0;
+        public partial double? SetHeatbedTemp { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long HeatedChamberTemp { get; set; } = 0;
+        public partial double? HeatedChamberTemp { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long SetHeatedChamberTemp { get; set; } = 0;
+        public partial double? SetHeatedChamberTemp { get; set; } = 0;
 
         [ObservableProperty]
         public partial bool IsFanRunning { get; set; } = false;
@@ -290,13 +291,13 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        public partial long SpeedMultiplier { get; set; } = 100;
+        public partial double? SpeedMultiplier { get; set; } = 100;
 
         [ObservableProperty]
         public partial int SetSpeedMultiplier { get; set; } = 100;
 
         [ObservableProperty]
-        public partial long FlowMultiplier { get; set; } = 100;
+        public partial double? FlowMultiplier { get; set; } = 100;
 
         [ObservableProperty]
         public partial int SetFlowMultiplier { get; set; } = 100;
@@ -309,10 +310,10 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsLoadingFiles { get; set; } = false;
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierModel> Files { get; set; } = [];
+        public new partial ObservableCollection<IGcode> Files { get; set; } = [];
 
         [ObservableProperty]
-        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
+        public partial ObservableCollection<IGcodeGroup> ModelGroups { get; set; } = [];
 
         #endregion
 
@@ -345,19 +346,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Misc
         [ObservableProperty]
-        public partial long NumberOfExtruders { get; set; } = 0;
+        public partial double? NumberOfExtruders { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long ActiveExtruder { get; set; } = 0;
+        public partial double? ActiveExtruder { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long Layer { get; set; } = 0;
+        public partial double? Layer { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long Lights { get; set; } = 0;
+        public partial double? Lights { get; set; } = 0;
 
         [ObservableProperty]
-        public partial long DebugLevel { get; set; } = 0;
+        public partial double? DebugLevel { get; set; } = 0;
 
         #endregion
 
@@ -406,7 +407,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsPrinterOnline { get; set; } = true;
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         [ObservableProperty]
         public partial RepetierPrinterViewInfo? PrinterView { get; set; }
@@ -509,7 +510,7 @@ namespace PrintCostCalculator3d.ViewModels
 
 
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, ObservableCollection<RepetierModel>, string>(this, Messages.OnFilesChanged.ToString(),
-                static (r, m) => r.OnFilesChangedMsg(m));
+                static (r, m) => r.OnFilesChangedMsg([.. m]));
 
             WeakReferenceMessenger.Default.Register<RepetierControlPanelViewModel, RepetierPrinterConfig, string>(this, Messages.OnPrintServerSettingsChanged.ToString(),
             static (r, m) => r.OnPrintServerSettingsChanged(m));
@@ -568,7 +569,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Debug.WriteLine(string.Format("Message: Started => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
-                Server = RepetierClient.Instance;
+                Server = Repetier;
                 await RefreshDashboard();
                 Debug.WriteLine(string.Format("Message: Completed => {0} (ViewModel {1})", nameof(OnRefreshData), nameof(RepetierControlPanelViewModel)));
             }
@@ -598,11 +599,11 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                     else
                     {
-                        IsPrinting = CurrentJobInfo.Jobid > 0;
+                        IsPrinting = CurrentJobInfo.JobIdLong > 0;
                         IsPrinterOnline = CurrentJobInfo.Online > 0;
 
 
-                        Progress = CurrentJobInfo.Done;
+                        Progress = CurrentJobInfo.Done ?? 0;
                         RemainingPrintTime = CurrentJobInfo.RemainingPrintTime ?? 0;
                         IsPaused = CurrentJobInfo.Paused;
                     }
@@ -626,10 +627,10 @@ namespace PrintCostCalculator3d.ViewModels
                 PrintersState = stateObject;
                 if (PrintersState is not null)
                 {
-                    Extruders = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.Extruder);
-                    HeatedBeds = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedBeds);
-                    HeatedChambers = new ObservableCollection<RepetierPrinterHeaterComponent>(PrintersState.HeatedChambers);
-                    Fans = new ObservableCollection<RepetierPrinterFan>(PrintersState.Fans);
+                    Extruders = [..PrintersState.Extruder];
+                    HeatedBeds = [..PrintersState.HeatedBeds];
+                    HeatedChambers = [..PrintersState.HeatedChambers];
+                    Fans = [..PrintersState.Fans];
                     //HasFan = Fans is not null && Fans.Count > 0;
 
                     FlowMultiplier = PrintersState.FlowMultiply;
@@ -690,12 +691,12 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        void OnFilesChangedMsg(ObservableCollection<RepetierModel> files)
+        void OnFilesChangedMsg(List<IGcode> files)
         {
             try
             {
                 if (files == null) return;
-                Files = files;
+                Files = [.. files];
                 CreateModelViewInfos();
                 CurrentPathIsEmpty = Files.Count == 0;
             }
@@ -715,7 +716,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
 
                     //SelectedWebCam = config.Webcam;
-                    WebCams = new ObservableCollection<RepetierPrinterConfigWebcam>(ServerSettings.Webcams);
+                    WebCams = [with(ServerSettings.Webcams)];
                     //WebCams.CollectionChanged += WebCams_CollectionChanged;
                     if (WebCams.Count > 0)
                         SelectedWebCam = WebCams[0];
@@ -743,7 +744,7 @@ namespace PrintCostCalculator3d.ViewModels
                 if (SessionId is not null && Server is not null)
                 {
                     Server.SessionId = SessionId.Session;
-                    RepetierClient.Instance = Server;
+                    Repetier = Server;
                 }
             }
             catch (Exception exc)
@@ -795,7 +796,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Source = Files.Select(m => new RepetierModelViewInfo()
                     {
-                        Name = m.Name,
+                        Name = m.FileName,
                         Model = m,
                         Icon = c,
                         GroupName = m.Group,
@@ -1058,14 +1059,14 @@ namespace PrintCostCalculator3d.ViewModels
                     await Server.CheckOnlineAsync();
                     if (Server.IsOnline)
                     {
-                        RepetierPrinterStateRespone state = await Server.GetStateObjectForPrinterAsync(Printer);
+                        RepetierPrinterState? state = await Server.GetStateForPrinterAsync(Printer);
                         if (state is not null)
                         {
                             await DispatchManager.UpdateUIThreadSaveAsync(() =>
                             {
                                 try
                                 {
-                                    OnPrinterStateChanged(state.Printer);
+                                    OnPrinterStateChanged(state);
                                 }
                                 catch (Exception exc)
                                 {
@@ -1121,6 +1122,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         //public ICommand RefreshModelListCommand => new RelayCommand(async (p) => await Task.Run(async () => await RefreshModelList()));
+        [RelayCommand]
         async Task RefreshModelList()
         {
             try
@@ -1135,12 +1137,12 @@ namespace PrintCostCalculator3d.ViewModels
                     await Server.CheckOnlineAsync();
                     if (Server.IsOnline)
                     {
-                        ObservableCollection<RepetierModel> files = await Server.GetModelsAsync(Printer);
-                        ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
+                        List<IGcode> files = await Server.GetModelsAsync(Printer);
+                        List<IGcodeGroup> modelGroups = await Server.GetModelGroupsAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Files = files;
-                            ModelGroups = modelGroups;
+                            Files = [.. files];
+                            ModelGroups = [.. modelGroups];
                             CreateModelViewInfos();
                         });
                     }
@@ -1175,6 +1177,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Drag and Drop
         //public ICommand OnDropFilesCommand => new RelayCommand(async (p) => await OnDropFilesAction(p));
+        [RelayCommand]
         async Task OnDropFiles(object p)
         {
             try
@@ -1214,6 +1217,7 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Printer Control Commands
         //public ICommand EmergencyStopPrintCommand => new RelayCommand(async (p) => await EmergencyStopPrint());
+        [RelayCommand]
         async Task EmergencyStopPrint()
         {
             if (Server.IsReady)
@@ -1445,13 +1449,13 @@ namespace PrintCostCalculator3d.ViewModels
         [RelayCommand]
         async Task PrintModelFromTemplate(object obj)
         {
-            if (obj is not RepetierModel model)
+            if (obj is not IGcode model)
             {
                 return;
             }
             MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierPrintModelHeadline,
-                        string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
+                        string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.FileName),
                         MessageDialogStyle.AffirmativeAndNegative
                         );
             if (result == MessageDialogResult.Affirmative)
@@ -1464,14 +1468,14 @@ namespace PrintCostCalculator3d.ViewModels
         [RelayCommand]
         async Task PrintModel()
         {
-            RepetierModel? model = SelectedModelView?.Model;
+            IGcode? model = SelectedModelView?.Model;
             if (model == null)
             {
                 return;
             }
             MessageDialogResult result = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogRepetierPrintModelHeadline,
-                        string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.Name),
+                        string.Format(Strings.DialogRepetierPrintModelFormatedContent, model.FileName),
                         MessageDialogStyle.AffirmativeAndNegative
                         );
             if (result == MessageDialogResult.Affirmative)
@@ -1672,7 +1676,7 @@ namespace PrintCostCalculator3d.ViewModels
                     foreach (RepetierModelViewInfo ModelViewInfos in SelectedModelsView)
                     {
 
-                        RepetierModel model = ModelViewInfos.Model;
+                        IGcode? model = ModelViewInfos.Model;
                         _ = await Server.DeleteModelFromServerAsync(model);
                     }
                     await RefreshModelList();
@@ -1696,10 +1700,10 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (Server.IsOnline)
                     {
-                        ObservableCollection<RepetierPrinter> printers = await Server.GetPrintersAsync();
+                        List<IPrinter3d> printers = await Server.GetPrintersAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Printers = printers;
+                            Printers = [.. printers];
                             CreatePrinterViewInfos();
                         });
                     }
@@ -1899,7 +1903,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 else if (Extruders.Count == 0)
-                    SelectedExtruder = new RepetierPrinterHeaterComponent() { TempRead = 0, TempSet = 0 };
+                    SelectedExtruder = new RepetierPrinterToolhead() { TempRead = 0, TempSet = 0 };
             }
             catch (Exception exc)
             {
@@ -1970,7 +1974,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         case 0:
                             if (SetFanSpeed != SelectedFan.Speed)
-                                SetFanSpeed = SelectedFan.Speed;
+                                SetFanSpeed = SelectedFan.Speed ?? 0;
                             break;
                         default:
                             break;

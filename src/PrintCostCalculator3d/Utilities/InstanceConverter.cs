@@ -393,17 +393,21 @@ namespace PrintCostCalculator3d.Utilities
             return temp;
         }
 
-        public static RepetierClient GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierClient server = null)
+        public static RepetierClient GetServerFromInstance(RepetierServerProNewServerDialogViewModel instance, RepetierClient? server = null)
         {
             RepetierClient temp = server ?? new RepetierClient();
             try
             {
+                string host = $"{(instance.SSL ? "https://" : "http://")}{instance.Address}:{instance.Port}";
+                string ws = $"{(instance.SSL ? "wss://" : "ws://")}{instance.Address}:{instance.Port}/socket";
+                temp = new RepetierClient.RepetierConnectionBuilder()
+                    .WithServerAddress(host)
+                    .WithApiKey(instance.API)
+                    .WithWebSocket(ws)
+                    .WithTimeout(100)
+                    .Build();
                 temp.Id = instance.Id;
                 temp.ServerName = instance.ServerName;
-                temp.ServerAddress = instance.Address;
-                temp.Port = instance.Port;
-                temp.ApiKey = instance.API;
-                temp.IsSecure = instance.SSL;
             }
             catch (Exception exc)
             {

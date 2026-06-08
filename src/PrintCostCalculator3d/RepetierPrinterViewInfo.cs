@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.API.Repetier.Models;
+﻿using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier.Models;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -31,7 +32,7 @@ namespace PrintCostCalculator3d
         public partial bool Selected { get; set; }
 
         [ObservableProperty]
-        public partial RepetierPrinter? Printer { get; set; }
+        public partial IPrinter3d? Printer { get; set; }
 
         public RepetierPrinterViewInfo()
         {

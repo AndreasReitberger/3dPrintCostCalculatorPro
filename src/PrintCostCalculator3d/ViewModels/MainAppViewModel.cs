@@ -520,11 +520,11 @@ namespace PrintCostCalculator3d.ViewModels
             }
 
             RepetierServerLastServerId = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.RepetierServerPro_LastUsedServerId, Guid.Empty);
-            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, []);
+            RepetierServerServers = DatabaseHandler.Instance.GetSettingsObject<ObservableCollection<RepetierClient>>(ApplicationSettingsKey.RepetierServerPro_Servers, [], settings: RepetierClient.DefaultNewtonsoftJsonSerializerSettings);
             if (RepetierServerServers?.Count > 0)
             {
                 RepetierClient? repetier = RepetierServerServers.FirstOrDefault(server => server.Id == RepetierServerLastServerId);
-                RepetierClient.Instance = repetier ?? RepetierServerServers.FirstOrDefault();
+                Repetier = repetier ?? RepetierServerServers.FirstOrDefault();
             }
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);

@@ -1,4 +1,6 @@
-﻿using log4net;
+﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Repetier;
+using log4net;
 #if AppCenter
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
@@ -11,11 +13,14 @@ using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Syncfusion;
 using PrintCostCalculator3d.Properties;
 using PrintCostCalculator3d.Resources.Localization;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
@@ -70,7 +75,7 @@ namespace PrintCostCalculator3d
 #if DEBUG
                 _ = new BindingErrorListener(msg =>
                 {
-                    Debugger.Break();
+                    //Debugger.Break();
                 });
 #endif
                 // Register Syncfusion license
@@ -141,6 +146,18 @@ namespace PrintCostCalculator3d
                         {
                             // Try to update the tables if needed
                             //DatabaseHandler.Instance.UpdateTable(typeof(Calculation3d));
+                            /*
+                            Task.Run(async () =>
+                            {
+                                try
+                                {
+                                    // New client is not compatible with the old json structure...
+                                    await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.RepetierServerPro_Servers, new List<RepetierClient>());
+                                    await DatabaseHandler.Instance.SetSettingsAsync(ApplicationSettingsKey.OctoPrint_Servers, new List<OctoPrintClient>());
+                                }
+                                catch (Exception) { }
+                            });
+                            */
                         }
                         catch (Exception exc)
                         {

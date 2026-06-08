@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -36,10 +37,10 @@ namespace PrintCostCalculator3d.ViewModels
         public partial OctoPrintClient? SelectedServer { get; set; }
 
         [ObservableProperty]
-        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         [ObservableProperty]
-        public partial OctoPrintPrinter? SelectedPrinter { get; set; }
+        public partial IPrinter3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
         public partial bool IsConnecting { get; set; } = false;
@@ -221,7 +222,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, [], settings: OctoPrintClient.DefaultNewtonsoftJsonSerializerSettings);
                             SelectedServer = Servers?.FirstOrDefault();
 
                             Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());
@@ -278,10 +279,10 @@ namespace PrintCostCalculator3d.ViewModels
                         await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                         if (SelectedServer.IsOnline)
                         {
-                            ObservableCollection<OctoPrintPrinter> printers = await SelectedServer.GetAllPrinterProfilesAsync();
+                            List<IPrinter3d> printers = await SelectedServer.GetAllPrinterProfilesAsync();
                             await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                             {
-                                Printers = printers;
+                                Printers = [.. printers];
                                 if (Printers.Count > 0)
                                 {
                                     SelectedPrinter = Printers[0];
@@ -328,10 +329,10 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = SelectedServer.IsOnline);
                     if (SelectedServer.IsOnline)
                     {
-                        ObservableCollection<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        List<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Models = models;
+                            Models = [.. models];
                             CreateModelViewInfos();
                         });
                     }
@@ -373,10 +374,10 @@ namespace PrintCostCalculator3d.ViewModels
                     if (SelectedServer.IsOnline)
                     {
                         // fetch files and folders from the server
-                        ObservableCollection<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location.Location);
+                        List<OctoPrintModel> models = await SelectedServer.GetAllFilesAsync(Location?.Location);
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Models = models;
+                            Models = [.. models];
                             CreateModelViewInfos();
                         });
                     }

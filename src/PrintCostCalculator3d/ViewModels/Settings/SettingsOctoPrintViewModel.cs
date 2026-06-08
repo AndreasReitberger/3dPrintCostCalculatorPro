@@ -1,5 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using ControlzEx.Standard;
 using MahApps.Metro.Controls.Dialogs;
@@ -148,10 +149,10 @@ namespace PrintCostCalculator3d.ViewModels
         #region Dynamic
 
         [ObservableProperty]
-        public partial OctoPrintPrinter? SelectedPrinterProfile { get; set; }
+        public partial IPrinter3d? SelectedPrinterProfile { get; set; }
 
         [ObservableProperty]
-        public partial ObservableCollection<OctoPrintPrinter> PrinterProfiles { get; set; } = [];
+        public partial ObservableCollection<IPrinter3d> PrinterProfiles { get; set; } = [];
 
         #endregion
 
@@ -215,7 +216,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, [], settings: OctoPrintClient.DefaultNewtonsoftJsonSerializerSettings);
                             Servers.CollectionChanged += Servers_CollectionChanged;
 
                             ShowOctoPrintFunctions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
@@ -274,15 +275,15 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
                 InitOctoPrint();
-                List<OctoPrintPrinter>? res = await OctoPrint?.GetAllPrinterProfilesAsync();
+                List<IPrinter3d> res = await OctoPrint.GetAllPrinterProfilesAsync();
                 if (res is not null)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        PrinterProfiles = res;
+                        PrinterProfiles = [.. res];
                         if (PrinterProfiles is not null)
                         {
-                            OctoPrintPrinter? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id.ToString() == PrinterSlug);
+                            IPrinter3d? profile = PrinterProfiles?.FirstOrDefault(pair => pair?.Id.ToString() == PrinterSlug);
                             SelectedPrinterProfile = profile ?? PrinterProfiles?.ElementAt(0);
                         }
                     });
@@ -334,7 +335,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                PrinterSlug = SelectedPrinterProfile?.Id;
+                PrinterSlug = SelectedPrinterProfile?.Slug;
             }
             catch (Exception exc)
             {

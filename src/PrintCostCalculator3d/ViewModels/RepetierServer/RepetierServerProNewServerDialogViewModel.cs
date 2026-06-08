@@ -56,7 +56,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsEdit = server is not null;
             try
             {
-                LoadItem(server ?? new RepetierClient() { Port = GlobalStaticConfiguration.RepetierServerPro_DefaultPort });
+                LoadItem(server ?? new RepetierClient());
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
@@ -77,17 +77,19 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Methods
         void LoadItem(RepetierClient server)
-        {
+        { 
             // Load Id if material is not null
             if (server is not null && server.Id != Guid.Empty)
             {
                 Id = server.Id;
             }
+            Uri uri = new(server.ApiTargetPath);
+
             ServerName = server.ServerName;
-            Address = server.ServerAddress;
+            Address = uri.Host;
+            Port = uri.Port;
+            SSL = uri.Scheme == "https";
             API = server.ApiKey;
-            SSL = server.IsSecure;
-            Port = server.Port;
         }
         #endregion
 

@@ -1,5 +1,6 @@
 ﻿#define FirebaseAuth
 using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
@@ -118,6 +119,9 @@ namespace PrintCostCalculator3d.Utilities
         #region Print Servers
         [ObservableProperty]
         public partial OctoPrintClient? OctoPrint { get; set; }
+
+        [ObservableProperty]
+        public partial RepetierClient? Repetier { get; set; }
         #endregion
 
         #region Accounts

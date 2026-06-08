@@ -2,6 +2,7 @@
 using AndreasReitberger.API.OctoPrint.Enum;
 using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Print3dServer.Core.Enums;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using Dragablz;
 using MahApps.Metro.Controls.Dialogs;
@@ -154,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Printers
 
         [ObservableProperty]
-        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         #endregion
 
@@ -414,7 +415,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, [], settings: OctoPrintClient.DefaultNewtonsoftJsonSerializerSettings);
 
                             ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
                             IsFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_FirstStart);
@@ -469,12 +470,12 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                     if (Instance.IsOnline)
                     {
-                        ObservableCollection<OctoPrintPrinter> printers = await Instance.GetAllPrinterProfilesAsync();
-                        OctoPrintVersionInfo versionInfo = await Instance.GetVersionInfoAsync();
-                        OctoPrintConnectionSettings connectionSettings = await Instance.GetConnectionSettingsAsync();
+                        List<IPrinter3d> printers = await Instance.GetAllPrinterProfilesAsync();
+                        OctoPrintVersionInfo? versionInfo = await Instance.GetVersionInfoAsync();
+                        OctoPrintConnectionSettings? connectionSettings = await Instance.GetConnectionSettingsAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                         {
-                            Printers = printers;
+                            Printers = [.. printers];
                             if (Printers.Count > 0)
                             {
                                 //SelectedPrinter = Printers[0];

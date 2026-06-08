@@ -271,7 +271,7 @@
                                                     MinWidth="120"
                                                     />
                                                 <TextBlock
-                                                    Text="{Binding Instance.ServerAddress}"
+                                                    Text="{Binding Instance.ApiTargetPath}"
                                                     Style="{StaticResource AccentTextBlock}"  
                                                     Margin="5"
                                                     VerticalAlignment="Center"

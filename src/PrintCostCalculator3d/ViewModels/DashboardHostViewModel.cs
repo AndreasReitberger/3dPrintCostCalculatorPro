@@ -3188,7 +3188,10 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierServerPro = RepetierClient.Instance ?? new();
+                //RepetierServerPro = RepetierClient.Instance ?? new();
+                RepetierServerPro = new RepetierClient.RepetierConnectionBuilder()
+                    //.WithServerAddress()
+                    .Build();
                 RepetierServerProValid = RepetierServerPro.IsReady;
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventRepetierServerProInit, RepetierServerPro.ToString()));
             }

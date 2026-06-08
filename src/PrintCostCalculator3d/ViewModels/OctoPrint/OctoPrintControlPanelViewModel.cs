@@ -2,6 +2,7 @@
 using AndreasReitberger.API.OctoPrint.Enum;
 using AndreasReitberger.API.OctoPrint.Models;
 using AndreasReitberger.API.Print3dServer.Core.Enums;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
@@ -104,7 +105,7 @@ namespace PrintCostCalculator3d.ViewModels
         #region Printer
 
         [ObservableProperty]
-        public partial OctoPrintPrinter? PrinterProfile { get; set; }
+        public partial IPrinter3d? PrinterProfile { get; set; }
 
         [ObservableProperty]
         public partial string Printer { get; set; } = string.Empty;
@@ -963,8 +964,12 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     if (Instance.IsOnline)
                     {
-                        Models = await Instance.GetAllFilesAsync(Location.Location);
-                        CreateModelViewInfos();
+                        var models = await Instance.GetAllFilesAsync(Location.Location);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Models = [.. models];
+                            CreateModelViewInfos();
+                        });
                     }
                     else
                     {
@@ -1003,10 +1008,10 @@ namespace PrintCostCalculator3d.ViewModels
                     if (Instance.IsOnline)
                     {
                         // fetch files and folders from the server
-                        ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                        List<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Models = models;
+                            Models = [.. models];
                             CreateModelViewInfos();
                         });
                     }
@@ -1127,10 +1132,10 @@ namespace PrintCostCalculator3d.ViewModels
                         OctoPrintModel model = ModelViewInfos.Model;
                         _ = await Instance.DeleteFileAsync(model.File);
                     }
-                    ObservableCollection<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
+                    List<OctoPrintModel> models = await Instance.GetAllFilesAsync(Location.Location);
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Models = models;
+                        Models = [.. models];
                         CreateModelViewInfos();
                     });
                 }
@@ -1407,14 +1412,9 @@ namespace PrintCostCalculator3d.ViewModels
                 CurrentJobInfo = await Instance.GetJobInfoAsync();
                 if (CurrentJobInfo is not null)
                 {
-                    if (!string.IsNullOrEmpty(CurrentJobInfo.State))
-                    {
-                        IsPrinting = (Print3dJobState)Enum.Parse(typeof(Print3dJobState), CurrentJobInfo.State) == Print3dJobState.Printing;
-                    }
-                    if (IsPrinting)
-                    {
-                        IsPaused = !((Print3dJobState)Enum.Parse(typeof(Print3dJobState), CurrentJobInfo.State) == Print3dJobState.Printing);
-                    }
+                    IsPrinting = CurrentJobInfo.State == Print3dJobState.Printing;
+                    IsPaused = CurrentJobInfo.State == Print3dJobState.Paused;
+
                 }
                 CurrentPrinterState = await Instance.GetCurrentPrinterStateAsync(true, 2);
                 if (CurrentPrinterState is not null)
@@ -1469,10 +1469,10 @@ namespace PrintCostCalculator3d.ViewModels
                     _dispatcherTimer.Start();
 
                     PrinterProfile = await Instance.GetPrinterProfileAsync(Printer);
-                    if (PrinterProfile is not null)
+                    if (PrinterProfile is not null && PrinterProfile is OctoPrintPrinter opp)
                     {
-                        HasHeatedBed = PrinterProfile.HasHeatedBed;
-                        HasHeatedChamber = PrinterProfile.HasHeatedChamber;
+                        HasHeatedBed = opp.HasHeatedBed;
+                        HasHeatedChamber = opp.HasHeatedChamber;
                     }
                     await RefreshModelList();
                 }
