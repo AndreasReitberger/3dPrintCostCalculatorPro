@@ -1,4 +1,6 @@
 ﻿#define FirebaseAuth
+using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using CommunityToolkit.Mvvm.Input;
 using Firebase.Auth;
@@ -28,7 +30,7 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region OnPropertyChanged
-        /**/
+
 #if !NET6_0_OR_GREATER
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -112,7 +114,15 @@ namespace PrintCostCalculator3d.Utilities
         [ObservableProperty]
         public partial bool IsLocked { get; set; } = false;
 
-#endregion
+        #endregion
+
+        #region Print Servers
+        [ObservableProperty]
+        public partial OctoPrintClient? OctoPrint { get; set; }
+
+        [ObservableProperty]
+        public partial RepetierClient? Repetier { get; set; }
+        #endregion
 
         #region Accounts
 

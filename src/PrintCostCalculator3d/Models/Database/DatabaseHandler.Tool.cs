@@ -232,15 +232,16 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public static T GetSettingsObject<T>(string jsonString) => JsonConvertHelper.ToObject<T>(jsonString);
+        public static T? GetSettingsObject<T>(string jsonString, JsonSerializerSettings? settings = null) 
+            => JsonConvertHelper.ToObject<T>(jsonString, settings: settings);
 
-        public static T? GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T? defaultValue = default)
+        public static T? GetSettingsObject<T>(Dictionary<ApplicationSettingsKey, object> source, ApplicationSettingsKey key, T? defaultValue = default, JsonSerializerSettings? settings = null)
         {
             try
             {
                 object value = new();
                 source?.TryGetValue(key, out value);
-                return ParseDatabaseValue(value, defaultValue);
+                return ParseDatabaseValue(value, defaultValue, settings);
             }
             catch (Exception)
             {
@@ -248,12 +249,12 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public async Task<T?> GetSettingsObjectAsync<T>(ApplicationSettingsKey key, T? defaultValue = default)
+        public async Task<T?> GetSettingsObjectAsync<T>(ApplicationSettingsKey key, T? defaultValue = default, JsonSerializerSettings? settings = null)
         {
             try
             {
                 DatabaseSettingsKeyValuePair? keyValuePair = await GetSettingAsync(key);
-                return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue);
+                return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue, settings);
             }
             catch (Exception)
             {
@@ -261,12 +262,12 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        public T? GetSettingsObject<T>(ApplicationSettingsKey key, T? defaultValue = default)
+        public T? GetSettingsObject<T>(ApplicationSettingsKey key, T? defaultValue = default, JsonSerializerSettings? settings = null)
         {
             try
             {
                 DatabaseSettingsKeyValuePair? keyValuePair = GetSetting(key);
-                return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue);
+                return ParseDatabaseValue(keyValuePair?.JsonValue, defaultValue, settings);
             }
             catch (Exception)
             {
@@ -280,7 +281,7 @@ namespace PrintCostCalculator3d.Models.Database
 
         public int? DeleteSetting(DatabaseSettingsKeyValuePair setting) => Database?.Delete(setting);
 
-        static T? ParseDatabaseValue<T>(object? value, T? defaultValue = default)
+        static T? ParseDatabaseValue<T>(object? value, T? defaultValue = default, JsonSerializerSettings? settings = null)
         {
             if (value == null)
             {
@@ -311,7 +312,7 @@ namespace PrintCostCalculator3d.Models.Database
                 //Regex jsonValidator = new(@"/[^,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t]/");
                 try
                 {
-                    return JsonConvertHelper.ToObject<T>(str);
+                    return JsonConvertHelper.ToObject<T>(str, settings: settings);
                 }
                 catch (Exception)
                 {

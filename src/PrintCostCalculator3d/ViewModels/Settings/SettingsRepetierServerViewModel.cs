@@ -1,4 +1,6 @@
-﻿using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.OctoPrint;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Input;
@@ -135,10 +137,10 @@ namespace PrintCostCalculator3d.ViewModels
 
         #region Dynamic
         [ObservableProperty]
-        public partial RepetierPrinter? SelectedPrinter { get; set; }
+        public partial IPrinter3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         #endregion
 
@@ -159,9 +161,16 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region Methods
-        void InitRepetierServerPro()
+        void InitRepetierServer()
         {
-            RepetierServerPro = new(Address, API, Port, EnableSecureConnection);
+            string host = $"{(EnableSecureConnection ? "https://" : "http://")}{Address}:{Address}";
+            string ws = $"{(EnableSecureConnection ? "wss://" : "ws://")}{Address}:{Address}/socket";
+            RepetierServerPro = new RepetierClient.RepetierConnectionBuilder()
+                .WithServerAddress(host)
+                .WithApiKey(API)
+                .WithWebSocket(ws)
+                .WithTimeout(100)
+                .Build();
         }
         #endregion
 
@@ -194,7 +203,8 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, [], settings: RepetierClient.DefaultNewtonsoftJsonSerializerSettings);
+                            Servers ??= [];
                             Servers.CollectionChanged += Servers_CollectionChanged;
 
                             ShowRepetierServerFunctions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowFunctions, true);
@@ -256,8 +266,8 @@ namespace PrintCostCalculator3d.ViewModels
                     );
                 return;
             }
-            InitRepetierServerPro();
-            RepetierErrorCodes res = await RepetierServerPro.SendGcodeAsync(PrinterSlug, Testfile);
+            InitRepetierServer();
+            RepetierErrorCodes res = await RepetierServerPro.SendGcodeFileAsync(PrinterSlug, Testfile);
             if (res == RepetierErrorCodes.SUCCESS)
             {
                 await _dialogCoordinator.ShowMessageAsync(this,
@@ -290,14 +300,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                InitRepetierServerPro();
+                InitRepetierServer();
                 await RepetierServerPro.CheckOnlineAsync();
                 if (RepetierServerPro.IsOnline)
                 {
-                    ObservableCollection<RepetierPrinter> printers = await RepetierServerPro.GetPrintersAsync();
+                    List<IPrinter3d> printers = await RepetierServerPro.GetPrintersAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = printers;
+                        Printers = [.. printers];
                         if (Printers?.Count > 0)
                         {
                             SelectedPrinter = Printers[0];
@@ -327,7 +337,14 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                RepetierClient server = new(Address, API, Port, EnableSecureConnection);
+                string host = $"{(EnableSecureConnection ? "https://" : "http://")}{Address}:{Port}";
+                string ws = $"{(EnableSecureConnection ? "wss://" : "ws://")}{Address}:{Port}/socket";
+                RepetierClient server = new RepetierClient.RepetierConnectionBuilder()
+                    .WithServerAddress(host)
+                    .WithApiKey(API)
+                    .WithWebSocket(ws)
+                    .WithTimeout(100)
+                    .Build();
                 Servers.Add(server);
             }
             catch (Exception exc)

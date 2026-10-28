@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Input;
@@ -6,6 +7,7 @@ using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -49,16 +51,16 @@ namespace PrintCostCalculator3d.ViewModels
         public partial string ModelGroup { get; set; } = "#";
 
         [ObservableProperty]
-        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
+        public partial ObservableCollection<IGcodeGroup> ModelGroups { get; set; } = [];
 
         [ObservableProperty]
         public partial string SelectedPrinterProfile { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial RepetierPrinter? SelectedPrinter { get; set; }
+        public partial IPrinter3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         #endregion
 
@@ -82,7 +84,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 Gcodes = files ?? [];
-                Server = RepetierClient.Instance;
+                Server = Repetier;
                 Task.Run(RefreshPrinterList);
             }
             catch (Exception exc)
@@ -123,13 +125,17 @@ namespace PrintCostCalculator3d.ViewModels
                 );
                 if (!string.IsNullOrEmpty(result))
                 {
-                    if (!ModelGroups.Contains(result))
+                    IGcodeGroup gg = new RepetierModelGroup()
+                    {
+                        Name = result,
+                    };
+                    if (!ModelGroups.Contains(gg))
                     {
                         bool res = await Server.AddModelGroupAsync(PrinterName, result);
                         if (res)
                         {
-                            ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
-                            await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups);
+                            List<IGcodeGroup> modelGroups = await Server.GetModelGroupsAsync();
+                            await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = [.. modelGroups]);
                         }
                     }
                 }
@@ -241,8 +247,8 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         await DispatchManager.UpdateUIThreadSaveAsync(() => PrinterName = SelectedPrinter.Slug);
                         await Server.SetPrinterActiveAsync(PrinterName);
-                        ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups);
+                        List<IGcodeGroup> modelGroups = await Server.GetModelGroupsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = [.. modelGroups]);
                     }
                 }
             }
@@ -308,11 +314,11 @@ namespace PrintCostCalculator3d.ViewModels
                     await DispatchManager.UpdateUIThreadSaveAsync(() => UploadMessage = string.Format(Strings.UploadingFileFromFilesFormated, i + 1, Gcodes.Count));
                     if (ModelGroup == "#")
                     {
-                        RepetierErrorCodes res = await Server.SendGcodeAsync(PrinterName, f.FilePath);
+                        RepetierErrorCodes res = await Server.SendGcodeFileAsync(PrinterName, f.FilePath);
                     }
                     else
                     {
-                        RepetierErrorCodes res = await Server.SendAndMoveGcodeAsync(PrinterName, f.FilePath, ModelGroup);
+                        RepetierErrorCodes res = await Server.SendAndMoveGcodeFileAsync(PrinterName, f.FilePath, ModelGroup);
                     }
                     if (prog is not null)
                     {
@@ -349,8 +355,8 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                ObservableCollection<RepetierPrinter> printers = await Server.GetPrintersAsync();
-                await DispatchManager.UpdateUIThreadSaveAsync(() => Printers = printers);
+                List<IPrinter3d> printers = await Server.GetPrintersAsync();
+                await DispatchManager.UpdateUIThreadSaveAsync(() => Printers = [.. printers]);
                 if (Printers?.Count > 0)
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -369,8 +375,8 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(SelectedPrinterProfile))
                     {
                         await Server.SetPrinterActiveAsync(SelectedPrinterProfile);
-                        ObservableCollection<string> modelGroups = await Server.GetModelGroupsAsync();
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = modelGroups);
+                        List<IGcodeGroup> modelGroups = await Server.GetModelGroupsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => ModelGroups = [.. modelGroups]);
                     }
                 }
             }

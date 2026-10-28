@@ -69,16 +69,13 @@ namespace PrintCostCalculator3d.ViewModels
 
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
-
             try
             {
                 Locations = new ObservableCollection<OctoPrintFileLocation>(OctoPrintFileLocation.GetList());
                 Gcodes = files ?? [];
                 Location = location ?? Locations[0];
                 Target = target;
-                Server = OctoPrintClient.Instance;
-                //ModelGroups = new ObservableCollection<string>(server.getModelGroups().GroupNames);
+                Server = OctoPrint;
             }
             catch (Exception exc)
             {

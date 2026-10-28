@@ -5,7 +5,7 @@ namespace PrintCostCalculator3d.Utilities
     public partial class JsonConvertHelper
     {
         #region Converts
-        public static T ToObject<T>(string jsonString, T defaultValue = default, Action<Exception> OnError = null, JsonSerializerSettings settings = null)
+        public static T? ToObject<T>(string jsonString, T? defaultValue = default, Action<Exception>? OnError = null, JsonSerializerSettings? settings = null)
         {
             try
             {

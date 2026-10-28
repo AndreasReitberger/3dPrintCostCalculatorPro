@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using HelixToolkit.SharpDX.Core;
-using HelixToolkit.SharpDX.Core.Animations;
-using HelixToolkit.SharpDX.Core.Assimp;
-using HelixToolkit.SharpDX.Core.Model;
-using HelixToolkit.SharpDX.Core.Model.Scene;
+using HelixToolkit.SharpDX;
+using HelixToolkit.SharpDX.Animations;
+using HelixToolkit.SharpDX.Assimp;
+using HelixToolkit.SharpDX.Model;
+using HelixToolkit.SharpDX.Model.Scene;
 using HelixToolkit.Wpf.SharpDX;
 using HelixToolkit.Wpf.SharpDX.Controls;
 using MahApps.Metro.Controls.Dialogs;
@@ -20,8 +20,8 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Media3D;
+//using System.Windows.Media;
+//using System.Windows.Media.Media3D;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
 
 namespace PrintCostCalculator3d.ViewModels.Dashboard
@@ -85,14 +85,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         public partial bool RenderEnvironmentMap { get; set; } = false;
 
         [ObservableProperty]
-        public partial EffectsManager EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
+        public partial IEffectsManager? EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
 
         [ObservableProperty]
-        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera Stl3dCamera { get; set; } = new()
+        public partial PerspectiveCamera Stl3dCamera { get; set; } = new()
         {
-            LookDirection = new Vector3D(0, -10, -10),
-            Position = new Point3D(0, 125, 125),
-            UpDirection = new Vector3D(0, 1, 0),
+            LookDirection = new System.Windows.Media.Media3D.Vector3D(0, -10, -10),
+            Position = new System.Windows.Media.Media3D.Point3D(0, 125, 125),
+            UpDirection = new System.Windows.Media.Media3D.Vector3D(0, 1, 0),
             FarPlaneDistance = 5000,
             NearPlaneDistance = 0.1f,
 
@@ -484,7 +484,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             compositeHelper.Rendering -= CompositeHelper_Rendering;
         }
 
-        void CompositeHelper_Rendering(object? sender, RenderingEventArgs e)
+        void CompositeHelper_Rendering(object? sender, System.Windows.Media.RenderingEventArgs e)
         {
             /*
             if (animationUpdater is not null)

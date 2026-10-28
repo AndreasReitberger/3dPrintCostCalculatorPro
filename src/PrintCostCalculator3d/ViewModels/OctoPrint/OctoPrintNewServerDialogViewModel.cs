@@ -1,6 +1,7 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
+using System.Security.Policy;
 using System.Windows.Input;
 
 namespace PrintCostCalculator3d.ViewModels
@@ -57,7 +58,7 @@ namespace PrintCostCalculator3d.ViewModels
             IsEdit = server is not null;
             try
             {
-                LoadItem(server ?? new OctoPrintClient() { Port = GlobalStaticConfiguration.OctoPrint_DefaultPort });
+                LoadItem(server ?? new OctoPrintClient());
                 LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
             }
             catch (Exception exc)
@@ -84,12 +85,13 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 Id = server.Id;
             }
+            Uri uri = new(server.ApiTargetPath);
 
             ServerName = server.ServerName;
-            Address = server.ServerAddress;
+            Address = uri.Host;
+            Port = uri.Port;
+            SSL = uri.Scheme == "https";
             API = server.ApiKey;
-            SSL = server.IsSecure;
-            Port = server.Port;
         }
         #endregion
 

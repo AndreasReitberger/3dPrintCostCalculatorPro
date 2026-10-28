@@ -1,5 +1,7 @@
-﻿using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
+using AndreasReitberger.API.REST.Events;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Dragablz;
@@ -47,7 +49,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        public partial int PingCounter { get; set; } = 0;
+        public partial long PingCounter { get; set; } = 0;
 
         [ObservableProperty]
         public partial bool ShowNote { get; set; } = true;
@@ -136,7 +138,7 @@ namespace PrintCostCalculator3d.ViewModels
         public partial ObservableCollection<RepetierClient> Servers { get; set; } = [];
 
         [ObservableProperty]
-        public partial RepetierClient? Instance { get; set; } = RepetierClient.Instance;
+        public partial RepetierClient? Instance { get; set; }
 
         [ObservableProperty]
         public partial int UpdateInterval { get; set; } = GlobalStaticConfiguration.RepetierServerPro_DefaultUpdateInterval;
@@ -183,14 +185,14 @@ namespace PrintCostCalculator3d.ViewModels
         #region Files
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierModel> Files { get; set; } = [];
-        partial void OnFilesChanged(ObservableCollection<RepetierModel> value)
+        public new partial ObservableCollection<IGcode> Files { get; set; } = [];
+        partial void OnFilesChanged(ObservableCollection<IGcode> value)
         {
             WeakReferenceMessenger.Default.Send(value, Messages.OnFilesChanged.ToString());
         }
 
         [ObservableProperty]
-        public partial ObservableCollection<string> ModelGroups { get; set; } = [];
+        public partial ObservableCollection<IGcodeGroup> ModelGroups { get; set; } = [];
 
         #endregion
 
@@ -236,7 +238,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         #endregion
 
@@ -454,11 +456,11 @@ namespace PrintCostCalculator3d.ViewModels
                 SessionId = e.Sesson;
         }
 
-        void Server_WebSocketDataReceived(object? sender, RepetierWebsocketEventArgs e)
+        void Server_WebSocketDataReceived(object? sender, WebsocketEventArgs e)
         {
             try
             {
-                IsListeningToWebsocket = Instance?.IsListeningToWebsocket ?? false;
+                IsListeningToWebsocket = Instance?.IsListening ?? false;
                 PingCounter = Instance?.PingCounter ?? 0;
                 if (e.Message == null)
                     return;
@@ -562,7 +564,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                 //TimerActive = false;
                 Instance.CancelCurrentRequests();
-                Instance.DisconnectWebSocket();
+                Instance.DisconnectWebSocketAsync();
 
                 WeakReferenceMessenger.Default.Send(Instance, Messages.OnCheckServerConnection.ToString());
                 Debug.WriteLine(string.Format("Message: Completed => {0}", nameof(OnTimerStopped)));
@@ -653,8 +655,13 @@ namespace PrintCostCalculator3d.ViewModels
                     await Instance.CheckOnlineAsync();
                     if (Instance.IsOnline)
                     {
-                        Files = await Instance.GetModelsAsync();
-                        ModelGroups = await Instance.GetModelGroupsAsync();
+                        var files = await Instance.GetModelsAsync();
+                        var groups = await Instance.GetModelGroupsAsync();
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            Files = [.. files];
+                            ModelGroups = [.. groups];
+                        });
                     }
                 }
             }
@@ -756,10 +763,10 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 if (instance == null) return;
-                string PrinterName = instance.Item2;
-                RepetierPrinterStateRespone? state = await Instance.GetStateObjectAsync();
+                string printerName = instance.Item2;
+                RepetierPrinterState? state = await Instance.GetStateForPrinterAsync(printerName);
                 if (state is not null)
-                    CurrentPrinterState = state.Printer;
+                    CurrentPrinterState = state;
             }
             catch (Exception exc)
             {
@@ -792,7 +799,7 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 _ = instance;
-                Instance.ConnectWebSocket();
+                Instance.ConnectWebSocketAsync(Instance.WebSocketTargetUri);
             }
             catch (Exception exc)
             {
@@ -837,7 +844,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<RepetierClient>>(settings, ApplicationSettingsKey.RepetierServerPro_Servers, [], settings: RepetierClient.DefaultNewtonsoftJsonSerializerSettings);
 
                             ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_ShowNote);
                             IsFirstStart = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.RepetierServerPro_FirstStart);
@@ -892,24 +899,24 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsOnline = Instance.IsOnline);
                 if (IsOnline)
                 {
-                    ObservableCollection<RepetierPrinter> printers = await Instance.GetPrintersAsync();
+                    List<IPrinter3d> printers = await Instance.GetPrintersAsync();
                     ObservableCollection<ExternalCommand> externalCommands = await Instance.GetExternalCommandsAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(async () =>
                     {
-                        Printers = printers;
+                        Printers = [.. printers];
                         ExternalCommands = externalCommands;
                         if (!string.IsNullOrEmpty(DefaultPrinter))
                         {
-                            RepetierPrinter? defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
+                            IPrinter3d? defaultPrinter = Printers.FirstOrDefault(printer => printer.Slug == DefaultPrinter);
                             if (defaultPrinter is not null)
                             {
                                 SelectedTabIndex = await AddTabByNameAsync(defaultPrinter.Slug);
                             }
                         }
                         /* Causes slow loading */
-                        if (!Instance.IsListeningToWebsocket)
+                        if (!Instance.IsListening)
                         {
-                            Instance.ConnectWebSocket();
+                            Instance.ConnectWebSocketAsync(Instance.WebSocketTargetUri);
                         }
                     });
                 }
@@ -1088,9 +1095,9 @@ namespace PrintCostCalculator3d.ViewModels
         #endregion
 
         #region RepetierServer
-        void InitRepetierServerPro(string Printer = "")
+        void InitRepetierServerPro(string printer = "")
         {
-            Instance = RepetierClient.Instance;
+            Instance = Repetier;
         }
         #endregion
 

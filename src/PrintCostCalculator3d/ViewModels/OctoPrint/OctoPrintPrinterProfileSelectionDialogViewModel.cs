@@ -1,8 +1,10 @@
 ﻿using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.OctoPrint.Models;
+using AndreasReitberger.API.Print3dServer.Core.Interfaces;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -27,10 +29,10 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool IsOnline { get; set; } = false;
 
         [ObservableProperty]
-        public partial OctoPrintPrinter? SelectedPrinter { get; set; }
+        public partial IPrinter3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public new partial ObservableCollection<OctoPrintPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         [ObservableProperty]
         public partial string Printer { get; set; } = string.Empty;
@@ -99,7 +101,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             if (p is OctoPrintPrinter printer)
             {
-                Printer = printer.Id;
+                Printer = printer.Slug;
             }
         }
 
@@ -119,10 +121,10 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     try
                     {
-                        ObservableCollection<OctoPrintPrinter> printers = await OctoPrintServer.GetAllPrinterProfilesAsync();
+                        List<IPrinter3d> printers = await OctoPrintServer.GetAllPrinterProfilesAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Printers = printers;
+                            Printers = [.. printers];
                             if (Printers?.Count > 0)
                             {
                                 SelectedPrinter = Printers[0];

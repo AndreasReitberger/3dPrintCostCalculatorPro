@@ -118,7 +118,7 @@ namespace PrintCostCalculator3d.ViewModels
                     //If only one server is added
                     if (Servers.Count == 1)
                     {
-                        TabItems.Add(new DragablzTabItem(Servers[0].ServerAddress, new OctoPrintDashboardHostView(Servers[0].ServerAddress), _tabId));
+                        TabItems.Add(new DragablzTabItem(Servers[0].ServerName, new OctoPrintDashboardHostView(Servers[0].ServerName), _tabId));
                         if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                         {
                             Task.Run(initView.OnViewVisibleAsync);
@@ -161,15 +161,14 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
+                    DragablzTabItem? item = TabItems?.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerName);
                     if (item == null)
                     {
-                        TabItems?.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
+                        TabItems?.Add(new DragablzTabItem(instance.SelectedServer.ServerName, new OctoPrintDashboardHostView(instance.SelectedServer.ServerName), _tabId));
                         if (TabItems?[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                         {
                             await initView.OnViewVisibleAsync();
                         }
-
                         SelectedTabIndex = TabItems.Count - 1;
                     }
                     else
@@ -227,7 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             IsLoading = true;
 
-                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, []);
+                            Servers = DatabaseHandler.GetSettingsObject<ObservableCollection<OctoPrintClient>>(settings, ApplicationSettingsKey.OctoPrint_Servers, [], settings: OctoPrintClient.DefaultNewtonsoftJsonSerializerSettings);
                             HasServers = Servers?.Count > 0;
 
                             ShowNote = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowNote);
@@ -277,10 +276,10 @@ namespace PrintCostCalculator3d.ViewModels
                 OctoPrintServerSelectionDialogViewModel newViewModel = new(async instance =>
                 {
                     await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerAddress);
+                    DragablzTabItem item = TabItems.FirstOrDefault(i => i.Header == instance.SelectedServer.ServerName);
                     if (item == null)
                     {
-                        TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerAddress, new OctoPrintDashboardHostView(instance.SelectedServer.ServerAddress), _tabId));
+                        TabItems.Add(new DragablzTabItem(instance.SelectedServer.ServerName, new OctoPrintDashboardHostView(instance.SelectedServer.ServerName), _tabId));
                         if (TabItems[TabItems.Count - 1].View is OctoPrintDashboardHostView initView)
                         {
                             await initView.OnViewVisibleAsync();

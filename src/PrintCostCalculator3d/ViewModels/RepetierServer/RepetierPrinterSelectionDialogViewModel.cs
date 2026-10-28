@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.API.Repetier;
+﻿using AndreasReitberger.API.Print3dServer.Core.Interfaces;
+using AndreasReitberger.API.Repetier;
 using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
@@ -42,10 +43,10 @@ namespace PrintCostCalculator3d.ViewModels
         public partial bool SecureConnection { get; set; } = false;
 
         [ObservableProperty]
-        public partial RepetierPrinter? SelectedPrinter { get; set; }
+        public partial IPrinter3d? SelectedPrinter { get; set; }
 
         [ObservableProperty]
-        public new partial ObservableCollection<RepetierPrinter> Printers { get; set; } = [];
+        public new partial ObservableCollection<IPrinter3d> Printers { get; set; } = [];
 
         [ObservableProperty]
         public partial string Printer { get; set; } = string.Empty;
@@ -183,13 +184,13 @@ namespace PrintCostCalculator3d.ViewModels
                 await RepetierServerPro.CheckOnlineAsync();
                 if (RepetierServerPro.IsOnline)
                 {
-                    ObservableCollection<RepetierPrinter> printers = await RepetierServerPro.GetPrintersAsync();
+                    List<IPrinter3d> printers = await RepetierServerPro.GetPrintersAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Printers = printers;
+                        Printers = [.. printers];
                         if (Printers?.Count > 0)
                         {
-                            SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == Printer) ?? Printers.FirstOrDefault(printer => printer.Online > 0);
+                            SelectedPrinter = Printers.FirstOrDefault(printer => printer.Slug == Printer) ?? Printers.FirstOrDefault(printer => printer.IsOnline is true);
                             Printer = SelectedPrinter?.Slug;
                         }
                     });

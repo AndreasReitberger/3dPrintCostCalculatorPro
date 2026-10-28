@@ -1,50 +1,47 @@
-﻿using HelixToolkit.SharpDX.Core;
-using HelixToolkit.SharpDX.Core.Model.Scene;
+﻿
+using HelixToolkit.SharpDX;
+using HelixToolkit.SharpDX.Model.Scene;
 
 namespace PrintCostCalculator3d.ViewModels.Helix
 {
-    public class AttachedNodeViewModel : ViewModelBase
+    public partial class AttachedNodeViewModel : ObservableObject
     {
-        bool selected = false;
-        public bool Selected
+        #region Properties
+        [ObservableProperty]
+        public partial bool Selected { get; set; } = false;
+        partial void OnSelectedChanged(bool value)
         {
-            set
+            if (node is MeshNode m)
             {
-                if (SetProperty(ref selected, value))
+                m.PostEffects = value ? $"highlight[color:#FFFF00]" : "";
+                foreach (var n in node.TraverseUp())
                 {
-                    if (node is MeshNode m)
+                    if (n.Tag is AttachedNodeViewModel vm)
                     {
-                        m.PostEffects = value ? $"highlight[color:#FFFF00]" : "";
-                        foreach (SceneNode? n in node.TraverseUp())
-                        {
-                            if (n.Tag is AttachedNodeViewModel vm)
-                            {
-                                vm.Expanded = true;
-                            }
-                        }
+                        vm.Expanded = true;
                     }
                 }
             }
-            get => selected;
         }
 
-        bool expanded = false;
-        public bool Expanded
-        {
-            set => SetProperty(ref expanded, value);
-            get => expanded;
-        }
+        [ObservableProperty]
+        public partial bool Expanded { get; set; } = false;
+        #endregion
 
+        #region Fields
         public bool IsAnimationNode { get => node.IsAnimationNode; }
 
         public string Name { get => node.Name; }
 
-        SceneNode node;
+        private readonly SceneNode node;
+        #endregion
 
+        #region Ctor
         public AttachedNodeViewModel(SceneNode node)
         {
             this.node = node;
             node.Tag = this;
         }
+        #endregion
     }
 }

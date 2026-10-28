@@ -75,6 +75,9 @@
                     <!-- Color="{DynamicResource MahApps.Colors.Accent}" -->
                     <hdx:AmbientLight3D Color="{DynamicResource MahApps.Colors.ThemeForeground}" />
                     <hdx:Element3DPresenter Content="{Binding GroupModel}" />
+                    <!--
+                    <hdx:PointLight3D x:Name="pointLight" Color="White" />
+                    -->
                     <hdx:DirectionalLight3D 
                         Direction="{Binding Stl3dCamera.LookDirection}" 
                         Color="{DynamicResource MahApps.Colors.Accent}" 

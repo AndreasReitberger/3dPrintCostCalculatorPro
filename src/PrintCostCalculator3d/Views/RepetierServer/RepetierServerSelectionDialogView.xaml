@@ -61,6 +61,7 @@
                         Height="38"
                         Margin="10"
                         >
+                        <!-- needed?! 
                         <behaviors:Interaction.Triggers>
                             <behaviors:EventTrigger EventName="SelectionChanged" >
                                 <behaviors:InvokeCommandAction 
@@ -69,6 +70,7 @@
                                     />
                             </behaviors:EventTrigger>
                         </behaviors:Interaction.Triggers>
+                        -->
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel>

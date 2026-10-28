@@ -3,8 +3,7 @@
 using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using HelixToolkit.SharpDX.Core;
-using HelixToolkit.SharpDX.Core.Animations;
+using HelixToolkit.SharpDX;
 using HelixToolkit.Wpf.SharpDX;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
@@ -113,7 +112,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region 3dModel
         public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
-        public ObservableCollection<Animation> Animations { get; } = [];
+        //public ObservableCollection<Animation> Animations { get; } = [];
 
         public TextureModel EnvironmentMap { get; }
 
@@ -557,12 +556,15 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
                 }
                 Progress<int> prog = new(OnProgressLayerModelUpdateAction);
-                List<HelixToolkit.Wpf.LinesVisual3D> modelLayer = await GcodeModelBuilder.Instance.Create2dGcodeLayerModelListAsync(Gcode, prog);
+                //List<HelixToolkit.Wpf.LinesVisual3D> modelLayer = await GcodeModelBuilder.Instance.Create2dGcodeLayerModelListAsync(Gcode, prog);
                 //Application.Current.Dispatcher.Invoke(() =>
                 viewGcode2d.Dispatcher.Invoke(() =>
                 {
+                    /*
                     Gcode.ModelLayers = modelLayer;
                     GcodeMaxLayer = Gcode.ModelLayers.Count - 1;
+                    */
+                    GcodeMaxLayer = Gcode.Layers - 1;
                     GcodeLayer = 0;
                     GcodeLayer = 1;
                 });

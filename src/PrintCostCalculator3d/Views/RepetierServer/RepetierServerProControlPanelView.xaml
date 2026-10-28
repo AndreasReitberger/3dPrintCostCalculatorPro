@@ -45,7 +45,7 @@
         <behaviors:Interaction.Triggers>
             <behaviors:EventTrigger EventName="Drop" >
                 <behaviors:InvokeCommandAction 
-                    Command="{Binding OnDropFilesCommand}" 
+                    Command="{Binding DropFilesCommand}" 
                     PassEventArgsToCommand="True" />
             </behaviors:EventTrigger>
         </behaviors:Interaction.Triggers>
@@ -194,7 +194,7 @@
                                     <TextBlock Text="{x:Static localization:Strings.Temperature}" Style="{StaticResource HeaderTextBlock}"/>
                                     <Controls:NumericUpDown Value="{Binding SetExtruderTemp}"/>
                                     <Button Margin="0,5" VerticalAlignment="Top"
-                                        Command="{Binding SetExtruderTempCommand}"
+                                        Command="{Binding SetExtruderTemperatureCommand}"
                                         CommandParameter="0"
                                         DockPanel.Dock="Right" Height="50"
                                         >
@@ -240,7 +240,7 @@
                                     <TextBlock Text="{x:Static localization:Strings.Temperature}" Style="{StaticResource HeaderTextBlock}"/>
                                     <Controls:NumericUpDown Value="{Binding SetHeatbedTemp}"/>
                                     <Button Margin="0,5" VerticalAlignment="Top"
-                                        Command="{Binding SetHeatbedTempCommand}"
+                                        Command="{Binding SetHeatbedTemperatureCommand}"
                                         DockPanel.Dock="Right" Height="50"
                                         >
                                         <Button.Content>
@@ -651,7 +651,7 @@
                                     Visibility="{Binding ShowCurrentPrintInfos, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                     >
                                     <StackPanel Grid.Row="0"
-                                        Visibility="{Binding CurrentJobInfo.Jobid, Converter={StaticResource JobIdToVisibilityCollapsedConverter}}"      
+                                        Visibility="{Binding CurrentJobInfo.JobId, Converter={StaticResource JobIdToVisibilityCollapsedConverter}}"      
                                         >
                                         <!-- File Name -->
                                         <DockPanel>
@@ -660,7 +660,7 @@
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=File}" />
                                                 </Rectangle.OpacityMask>
                                             </Rectangle>
-                                            <TextBlock Text="{Binding CurrentJobInfo.Job}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5"/>
+                                            <TextBlock Text="{Binding CurrentJobInfo.JobId}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5"/>
                                         </DockPanel>
                                         <!-- Layer -->
                                         <DockPanel>
@@ -685,7 +685,7 @@
                                                     <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Clock}" />
                                                 </Rectangle.OpacityMask>
                                             </Rectangle>
-                                            <TextBlock Text="{Binding CurrentJobInfo.PrintTime, Converter={StaticResource RepetierDoubleHoursToTimeSpanConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5"/>
+                                            <TextBlock Text="{Binding CurrentJobInfo.PrintDuration, Converter={StaticResource RepetierDoubleHoursToTimeSpanConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5"/>
                                         </DockPanel>
                                         <!-- Progress Bar -->
                                         <DockPanel>
@@ -695,16 +695,16 @@
                                                 </Rectangle.OpacityMask>
                                             </Rectangle>
                                             <StackPanel>
-                                                <TextBlock Text="{Binding CurrentJobInfo.Done, Converter={StaticResource PercentageProgressValueToStringConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5">
+                                                <TextBlock Text="{Binding Progress, Converter={StaticResource PercentageProgressValueToStringConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5">
 
                                                 </TextBlock>
-                                                <Controls:MetroProgressBar Value="{Binding CurrentJobInfo.Done}" Minimum="0" Maximum="100" Margin="5" MinHeight="12"/>
+                                                <Controls:MetroProgressBar Value="{Binding Progress}" Minimum="0" Maximum="100" Margin="5" MinHeight="12"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </StackPanel>
                                     <!-- No Printjob -->
                                     <Grid Grid.Row="0" 
-                                    Visibility="{Binding CurrentJobInfo.Jobid, Converter={StaticResource JobIdToVisibilityReverseCollapsedConverter}}"             
+                                    Visibility="{Binding CurrentJobInfo.JobId, Converter={StaticResource JobIdToVisibilityReverseCollapsedConverter}}"             
                                     >
                                         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                                             <Grid.RowDefinitions>

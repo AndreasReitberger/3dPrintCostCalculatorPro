@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.API.OctoPrint.Enum;
+﻿using AndreasReitberger.API.Print3dServer.Core.Enums;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
@@ -7,17 +7,18 @@ using System.Windows.Data;
 namespace PrintCostCalculator3d.Converters
 {
 
-    public sealed class OctoPrintConnectionStateToVisibilityCollapsedConverter : IValueConverter
+    public sealed class PrintStateToVisibilityCollapsedConverter : IValueConverter
     {
         #region Properties
-        public OctoPrintConnectionStates[] VisibilityState { get; set; }
+        public Print3dJobState[] VisibilityState { get; set; } = [];
         #endregion
+
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (VisibilityState == null || VisibilityState.Length == 0)
-                VisibilityState = [OctoPrintConnectionStates.Operational, OctoPrintConnectionStates.Printing];
+                VisibilityState = [Print3dJobState.Operational, Print3dJobState.Printing];
 
-            return value is OctoPrintConnectionStates state && VisibilityState.Any(st => st == state) ? Visibility.Visible : Visibility.Collapsed;
+            return value is Print3dJobState state && VisibilityState.Any(st => st == state) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
