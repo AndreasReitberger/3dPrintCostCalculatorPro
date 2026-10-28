@@ -1429,7 +1429,7 @@ namespace PrintCostCalculator3d.ViewModels
         [RelayCommand]
         async Task DeleteModelFromTemplate(object obj)
         {
-            if (obj is not RepetierModel model)
+            if (obj is not IGcode model)
             {
                 return;
             }
@@ -1440,7 +1440,7 @@ namespace PrintCostCalculator3d.ViewModels
                         );
             if (result == MessageDialogResult.Affirmative)
             {
-                _ = await Server.DeleteModelFromServerAsync(model);
+                var res = await Server.DeleteModelFromServerAsync(model);
                 await RefreshModelList();
             }
         }

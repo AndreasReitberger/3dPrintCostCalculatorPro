@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37012.4 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrintCostCalculator3d", "PrintCostCalculator3d\PrintCostCalculator3d.csproj", "{6EF36BD3-DE66-4035-AFDF-C98BA30EDF31}"
 EndProject
@@ -13,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GcodeParserSharp", "..\..\GcodeParserSharp\src\GcodeParserSharp\GcodeParserSharp.csproj", "{AD157501-2A9E-C537-9121-7D3DC4AB4081}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RepetierServerSharpApi", "..\..\RepetierServerSharpApi\src\RepetierServerSharpApi\RepetierServerSharpApi.csproj", "{63922862-E19F-BE52-F8AC-8059B05E6050}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -68,6 +70,26 @@ Global
 		{AD157501-2A9E-C537-9121-7D3DC4AB4081}.Release|x64.Build.0 = Release|Any CPU
 		{AD157501-2A9E-C537-9121-7D3DC4AB4081}.Release|x86.ActiveCfg = Release|Any CPU
 		{AD157501-2A9E-C537-9121-7D3DC4AB4081}.Release|x86.Build.0 = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|ARM.Build.0 = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|x64.Build.0 = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Debug|x86.Build.0 = Debug|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|ARM.ActiveCfg = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|ARM.Build.0 = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|ARM64.Build.0 = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|x64.ActiveCfg = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|x64.Build.0 = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|x86.ActiveCfg = Release|Any CPU
+		{63922862-E19F-BE52-F8AC-8059B05E6050}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

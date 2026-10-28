@@ -695,10 +695,10 @@
                                                 </Rectangle.OpacityMask>
                                             </Rectangle>
                                             <StackPanel>
-                                                <TextBlock Text="{Binding CurrentJobInfo.Done, Converter={StaticResource PercentageProgressValueToStringConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5">
+                                                <TextBlock Text="{Binding Progress, Converter={StaticResource PercentageProgressValueToStringConverter}}" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" Margin="5">
 
                                                 </TextBlock>
-                                                <Controls:MetroProgressBar Value="{Binding CurrentJobInfo.Done}" Minimum="0" Maximum="100" Margin="5" MinHeight="12"/>
+                                                <Controls:MetroProgressBar Value="{Binding Progress}" Minimum="0" Maximum="100" Margin="5" MinHeight="12"/>
                                             </StackPanel>
                                         </DockPanel>
                                     </StackPanel>
