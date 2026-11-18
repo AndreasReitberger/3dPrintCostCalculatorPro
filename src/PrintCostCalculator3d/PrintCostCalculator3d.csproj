@@ -165,7 +165,7 @@
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="35.1.46" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="35.2.12" />
     <PackageReference Include="Syncfusion.SfChart.WPF" Version="35.1.46" />
     <PackageReference Include="Syncfusion.Shared.WPF" Version="35.1.46" />
     <PackageReference Include="System.Management" Version="11.0.0" />
