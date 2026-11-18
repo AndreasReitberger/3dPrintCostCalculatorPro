@@ -135,7 +135,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="DeviceId" Version="6.11.0" />
+	<PackageReference Include="DeviceId" Version="6.12.0" />
 	<PackageReference Include="DeviceId.Windows" Version="6.11.0" />
 	<PackageReference Include="DeviceId.Windows.Wmi" Version="6.11.0" />
 	<!-- AppCenter 
