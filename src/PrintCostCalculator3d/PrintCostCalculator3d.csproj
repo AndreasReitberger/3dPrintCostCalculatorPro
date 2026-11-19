@@ -155,7 +155,7 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
     <PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
-    <PackageReference Include="HelixToolkit" Version="2.27.3" />
+    <PackageReference Include="HelixToolkit" Version="3.1.2" />
     <PackageReference Include="HelixToolkit.SharpDX.Assimp" Version="2.27.3" />
     <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.27.3" />
     <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.3" />
