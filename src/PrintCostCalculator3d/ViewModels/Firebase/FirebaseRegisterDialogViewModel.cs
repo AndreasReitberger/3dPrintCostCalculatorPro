@@ -60,9 +60,12 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             _dialogCoordinator = dialogCoordinator;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
         }
         #endregion
 

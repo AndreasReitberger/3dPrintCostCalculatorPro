@@ -86,10 +86,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public PrinterViewModel(IDialogCoordinator dialog)
         {
             _dialogCoordinator = dialog;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             DatabaseHandler.Instance.Delegates.Add(async () => await LoadDatabaseSettings());
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }

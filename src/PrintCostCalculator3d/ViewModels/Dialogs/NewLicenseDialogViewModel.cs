@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.Core.Utilities;
+﻿#if !OpenSource
+using AndreasReitberger.Core.Utilities;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Security;
@@ -102,3 +103,4 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
     }
 }
+#endif

@@ -180,8 +180,12 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 TabContentType = TabName;
                 GetHighlightingDefinitions();
 
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
 
                 //Gcodes = new ObservableCollection<GCode>(files);
                 SharedCalculatorInstance.OnGcodesChanged += SharedCalculatorInstance_OnGcodesChanged;

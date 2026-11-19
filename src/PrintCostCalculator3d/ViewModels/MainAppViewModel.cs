@@ -437,7 +437,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Task.WhenAll(tasks);
                 }
                 InitializePrintServers();
-
+#if !OpenSource
                 // Init LicenseManager
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
@@ -484,6 +484,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 await CheckLicenseAsync();
+#endif
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
                 watch = null;
@@ -771,6 +772,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
+#if !OpenSource
                 // If a license was found
                 if (LicenseManager.Licenses.Count > 0)
                 {
@@ -791,6 +793,7 @@ namespace PrintCostCalculator3d.ViewModels
                         IsLicenseActive = true,
                     };
                 }
+#endif
 #endif
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);

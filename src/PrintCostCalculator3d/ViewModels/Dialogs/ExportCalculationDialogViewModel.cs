@@ -63,10 +63,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             ) : base(dialogCoordinator)
         {
             DialogCoordinator = dialogCoordinator;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 

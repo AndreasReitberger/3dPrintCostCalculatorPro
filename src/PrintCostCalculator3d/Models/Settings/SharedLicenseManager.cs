@@ -1,10 +1,8 @@
 ﻿// Contains code from: https://stackoverflow.com/questions/10168240/encrypting-decrypting-a-string-in-c-sharp 
-
+#if !OpenSource
 using AndreasReitberger.Core.Utilities;
 using DeviceId;
 using log4net;
-using Newtonsoft.Json;
-using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Models.WooCommerce;
 using PrintCostCalculator3d.Resources.Localization;
@@ -1203,3 +1201,4 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
     }
 }
+#endif

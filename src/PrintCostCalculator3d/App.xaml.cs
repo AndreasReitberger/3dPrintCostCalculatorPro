@@ -35,7 +35,9 @@ namespace PrintCostCalculator3d
         DispatcherTimer? _dispatcherTimer;
 
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+#if !OpenSource
         readonly SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
+#endif
 
         bool _singleInstanceClose;
         #endregion

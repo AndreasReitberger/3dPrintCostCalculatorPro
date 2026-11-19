@@ -293,10 +293,12 @@ namespace PrintCostCalculator3d.ViewModels
             {
                 DialogCoordinator = dialogCoordinator;
                 Server = server;
-
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
                 InitServer();
 
                 InterTabClient = new DragablzInterTabClient(ApplicationName.RepetierServerProDashboard);

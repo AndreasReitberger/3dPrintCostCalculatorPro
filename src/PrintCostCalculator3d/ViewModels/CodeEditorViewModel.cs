@@ -96,8 +96,12 @@ namespace PrintCostCalculator3d.ViewModels
         public CodeEditorViewModel(int tabId, Gcode? file = null)
         {
             TabId = tabId;
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
 
             Gcode = file;
             if (Gcode is not null)

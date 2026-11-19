@@ -41,7 +41,9 @@ namespace PrintCostCalculator3d
             new SettingsViewInfo(SettingsViewName.ExcelExporter, new PackIconFileIcons { Kind = PackIconFileIconsKind.Excel }, Group.Exporter),
 
             // License
+#if !OpenSource
             new SettingsViewInfo(SettingsViewName.License, new PackIconMaterial { Kind = PackIconMaterialKind.AccountKey }, Group.License),
+#endif
             new SettingsViewInfo(SettingsViewName.EULA, new PackIconMaterial { Kind = PackIconMaterialKind.AccountCheckOutline }, Group.License),
 
             // Debug

@@ -97,12 +97,13 @@ namespace PrintCostCalculator3d.ViewModels
             try
             {
                 DialogCoordinator = dialogCoordinator;
-
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
                 Servers.CollectionChanged += OctoPrintServers_CollectionChanged;
-
                 InterTabClient = new DragablzInterTabClient("OctoPrintMultiServerDashboard");
 
                 TabItems = [];

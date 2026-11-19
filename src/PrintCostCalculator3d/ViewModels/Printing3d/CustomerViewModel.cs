@@ -70,10 +70,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public CustomerViewModel(IDialogCoordinator dialog)
         {
             _dialogCoordinator = dialog;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
         #endregion

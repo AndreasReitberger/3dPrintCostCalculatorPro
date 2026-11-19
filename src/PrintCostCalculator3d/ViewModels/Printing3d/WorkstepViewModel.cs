@@ -85,10 +85,12 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public WorkstepViewModel(IDialogCoordinator dialog) : base(dialog)
         {
             DialogCoordinator = dialog;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));
         }
 

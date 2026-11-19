@@ -766,8 +766,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
 
                 SharedCalculatorInstance.AutoBackupOnChange = true;
                 SharedCalculatorInstance.BackupPath = Path.Combine(SettingsManager.GetSettingsLocation(), "calculations.xml");

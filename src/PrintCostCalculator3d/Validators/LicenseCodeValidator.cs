@@ -1,4 +1,5 @@
-﻿using AndreasReitberger.Core.Utilities;
+﻿#if !OpenSource
+using AndreasReitberger.Core.Utilities;
 using PrintCostCalculator3d.Models.Settings;
 using System.Globalization;
 using System.Security;
@@ -20,3 +21,4 @@ namespace PrintCostCalculator3d.Validators
         }
     }
 }
+#endif

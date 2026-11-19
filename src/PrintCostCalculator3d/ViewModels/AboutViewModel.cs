@@ -64,10 +64,12 @@ namespace PrintCostCalculator3d.ViewModels
             ResourcesView.SortDescriptions.Add(new SortDescription(nameof(ResourceInfo.Resource), ListSortDirection.Ascending));
 
             _dialogCoordinator = dialogCoordinator;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             LogHelper.LogInfoThreadSave(logger, string.Format(string.Format(Strings.EventViewInitFormated, GetType().Name)));
         }
         #endregion
