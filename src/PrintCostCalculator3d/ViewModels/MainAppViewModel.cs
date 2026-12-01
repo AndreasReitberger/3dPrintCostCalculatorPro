@@ -94,8 +94,12 @@ namespace PrintCostCalculator3d.ViewModels
         public partial ICollectionView Applications { get; set; }
 
         [ObservableProperty]
-        public partial bool IsCheckingLicenseInfo { get; set; } = true;
-
+        public partial bool IsCheckingLicenseInfo { get; set; }
+#if OpenSource
+            = false;
+#else
+            = true;
+#endif
         [ObservableProperty]
         public partial bool ExpandApplicationView { get; set; }
         partial void OnExpandApplicationViewChanged(bool value)
@@ -191,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         public partial bool ShowSettingsView { get; set; }
 
-        #endregion
+#endregion
 
         #region PrintServers
 
@@ -263,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = dialogCoordinator;
         }
 #endif
-        #endregion
+#endregion
 
         #region Events
 
