@@ -43,14 +43,14 @@
             <StackPanel Orientation="Horizontal">
                 <!-- Download as app-->
                 <Button Command="{Binding OpenWebsiteCommand}" Opacity="1" 
-                        CommandParameter="{x:Static resources:Resources.AppDownloadUrl}" Cursor="Hand">
+                        CommandParameter="{x:Static resources:Resources.GitHubSourceCode}" Cursor="Hand">
                     <StackPanel Orientation="Horizontal">
                         <Rectangle Width="20" Height="20" Fill="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}">
                             <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Cellphone}" />
+                                <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=Github}" />
                             </Rectangle.OpacityMask>
                         </Rectangle>
-                        <TextBlock Text="{x:Static localization:Strings.DownloadAsApp}" VerticalAlignment="Center" Margin="5,0,0,0" />
+                        <TextBlock Text="{x:Static localization:Strings.GitHub}" VerticalAlignment="Center" Margin="5,0,0,0" />
                     </StackPanel>
                 </Button>
 
