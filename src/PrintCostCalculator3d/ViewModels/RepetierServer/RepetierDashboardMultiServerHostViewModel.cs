@@ -105,9 +105,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
                 Servers.CollectionChanged += Servers_CollectionChanged;
 
                 DialogCoordinator = dialogCoordinator;

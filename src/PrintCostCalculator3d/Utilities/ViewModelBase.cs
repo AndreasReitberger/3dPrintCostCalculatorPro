@@ -57,9 +57,9 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region Global Properties
-
+#if !OpenSource
         public SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
-
+#endif
         [ObservableProperty]
         public partial bool IsLicenseValid { get; set; } = false;
 
@@ -74,7 +74,6 @@ namespace PrintCostCalculator3d.Utilities
 
         [ObservableProperty]
         public partial int IsBusyCounter { get; set; } = 0;
-
         partial void OnIsBusyCounterChanged(int value)
         {
             // Avoid negative values
@@ -128,7 +127,9 @@ namespace PrintCostCalculator3d.Utilities
         {
             if (value is not null && !string.IsNullOrEmpty(value.LicenseServerUri))
             {
+#if !OpenSource
                 //SharedLicenseManager.Instance = new(value.LicenseServerUri);
+#endif
             }
         }
 

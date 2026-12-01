@@ -65,10 +65,12 @@ namespace PrintCostCalculator3d.ViewModels
 
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             Task.Run(async () =>
             {
                 await OnDialogVisibleAsync();

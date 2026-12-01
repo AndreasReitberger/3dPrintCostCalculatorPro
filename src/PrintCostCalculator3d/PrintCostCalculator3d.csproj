@@ -2,21 +2,17 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-	<!--<TargetFramework>net6.0-windows10.0.17763.0</TargetFramework>-->
-    <!--<TargetFramework>net7.0-windows10.0.19041.0</TargetFramework>-->
-	<!--<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>-->
-	<!--<TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>-->
-	<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
-	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
-	<PlatformTarget>x64</PlatformTarget>
-	<SelfContained>false</SelfContained>
+	  <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+	  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	  <PlatformTarget>x64</PlatformTarget>
+	  <SelfContained>false</SelfContained>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
-	<CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>
-	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-	<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-	<LangVersion>Preview</LangVersion>
+	  <CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>
+	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	  <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+	  <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+	  <LangVersion>Preview</LangVersion>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -31,14 +27,14 @@
     <PackageProjectUrl>https://github.com/AndreasReitberger/3dPrintCostCalculatorPro</PackageProjectUrl>
     <PackageTags>3d, print, cost, calculator, wpf, application, gcode</PackageTags>
     <StartupObject>PrintCostCalculator3d.App</StartupObject>
-	<ApplicationIcon>IconApp.ico</ApplicationIcon>
-	<UserSecretsId>0576aa23-d121-4889-aeb4-ef64f5dbb984</UserSecretsId>
-	<!-- AppCenter 
-	<DefineConstants>$(DefineConstants);AppCenter</DefineConstants>-->
-	<!-- Enhanced debugging 
-	<DefineConstants>$(DefineConstants);EnhancedDebugging</DefineConstants>
-	-->
-	<DefineConstants>$(DefineConstants);OpenSource</DefineConstants>
+	  <ApplicationIcon>IconApp.ico</ApplicationIcon>
+	  <UserSecretsId>0576aa23-d121-4889-aeb4-ef64f5dbb984</UserSecretsId>
+	  <!-- AppCenter 
+	  <DefineConstants>$(DefineConstants);AppCenter</DefineConstants>-->
+	  <!-- Enhanced debugging 
+	  <DefineConstants>$(DefineConstants);EnhancedDebugging</DefineConstants>
+	  -->
+	  <DefineConstants>$(DefineConstants);OpenSource</DefineConstants>
   </PropertyGroup>
 
 <PropertyGroup>
@@ -165,9 +161,9 @@
     <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="RepetierServerSharpApi" Version="1.2.9" />
-    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="35.2.12" />
-    <PackageReference Include="Syncfusion.SfChart.WPF" Version="35.2.12" />
-    <PackageReference Include="Syncfusion.Shared.WPF" Version="35.2.12" />
+    <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.SfChart.WPF" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.Shared.WPF" Version="35.2.15" />
     <PackageReference Include="System.Management" Version="11.0.0" />
 	<PackageReference Include="nulastudio.NetBeauty" Version="2.1.5.1" />
   </ItemGroup>

@@ -427,10 +427,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             DialogCoordinator = dialogCoordinator;
             SelectedCalculation = Calculation;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             LoadDetails();
             Task.Run(OnDialogVisibleAsync);
             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventViewInitFormated, GetType().Name));

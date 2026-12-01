@@ -94,8 +94,12 @@ namespace PrintCostCalculator3d.ViewModels
         public partial ICollectionView Applications { get; set; }
 
         [ObservableProperty]
-        public partial bool IsCheckingLicenseInfo { get; set; } = true;
-
+        public partial bool IsCheckingLicenseInfo { get; set; }
+#if OpenSource
+            = false;
+#else
+            = true;
+#endif
         [ObservableProperty]
         public partial bool ExpandApplicationView { get; set; }
         partial void OnExpandApplicationViewChanged(bool value)
@@ -191,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         public partial bool ShowSettingsView { get; set; }
 
-        #endregion
+#endregion
 
         #region PrintServers
 
@@ -263,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = dialogCoordinator;
         }
 #endif
-        #endregion
+#endregion
 
         #region Events
 
@@ -437,7 +441,7 @@ namespace PrintCostCalculator3d.ViewModels
                     Task.WhenAll(tasks);
                 }
                 InitializePrintServers();
-
+#if !OpenSource
                 // Init LicenseManager
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
@@ -484,6 +488,7 @@ namespace PrintCostCalculator3d.ViewModels
                     }
                 }
                 await CheckLicenseAsync();
+#endif
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
                 watch = null;
@@ -771,6 +776,7 @@ namespace PrintCostCalculator3d.ViewModels
                 Stopwatch watch = new();
                 StopWatchHelper.Start(ref watch, name, logger);
 #endif
+#if !OpenSource
                 // If a license was found
                 if (LicenseManager.Licenses.Count > 0)
                 {
@@ -791,6 +797,7 @@ namespace PrintCostCalculator3d.ViewModels
                         IsLicenseActive = true,
                     };
                 }
+#endif
 #endif
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);

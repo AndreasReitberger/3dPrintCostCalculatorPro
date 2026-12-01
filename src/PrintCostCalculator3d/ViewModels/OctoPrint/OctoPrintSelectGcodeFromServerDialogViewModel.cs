@@ -106,8 +106,12 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = dialogCoordinator;
             try
             {
-                IsLicenseValid = LicenseManager.LicensesIsValid;
-                LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#if OpenSource
+                IsLicenseValid = true;
+#else
+            IsLicenseValid = LicenseManager.LicensesIsValid;
+            LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
                 Task.Run(OnViewVisibleAsync);
             }
             catch (Exception exc)

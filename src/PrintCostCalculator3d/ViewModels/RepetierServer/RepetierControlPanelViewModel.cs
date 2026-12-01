@@ -480,10 +480,12 @@ namespace PrintCostCalculator3d.ViewModels
         {
             DialogCoordinator = dialog;
             Printer = printer;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             Server = server;
 
             _dispatcherTimer.Tick += DispatcherTimer_Tick;

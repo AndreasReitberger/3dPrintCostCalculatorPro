@@ -22,10 +22,12 @@ namespace PrintCostCalculator3d.ViewModels
             CancelCommand = new RelayCommand(() => cancelHandler(this));
 
             DialogCoordinator = dialogCoordinator ?? MahApps.Metro.Controls.Dialogs.DialogCoordinator.Instance;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             try
             {
                 Message = message;

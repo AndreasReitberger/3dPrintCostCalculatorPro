@@ -191,8 +191,13 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsGeneralViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
-            Cultures = new ObservableCollection<CultureInfo>([.. CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture)]);
+            //LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
+            Cultures = [with([.. CultureInfo.GetCultures(CultureTypes.AllCultures).Where(c => !c.IsNeutralCulture)])];
         }
         void General_ApplicationList_CollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {

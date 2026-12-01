@@ -20,9 +20,11 @@ namespace PrintCostCalculator3d.Models.Update
 
         #region Variables
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-
+#if !OpenSource
         SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
-
+#else
+        VersionManager VersionManager = VersionManager.Instance;
+#endif
         #endregion
 
         #region Properties
@@ -78,7 +80,7 @@ namespace PrintCostCalculator3d.Models.Update
               {
                   try
                   {
-                      Tuple<string, string> result = await LicenseManager.GetCodeVersionWooSlAsync();
+                      Tuple<string, string> result = await VersionManager.GetCodeVersionWooSlAsync();
                       string version = result.Item1;
                       Version latestVersion = new(version);
 

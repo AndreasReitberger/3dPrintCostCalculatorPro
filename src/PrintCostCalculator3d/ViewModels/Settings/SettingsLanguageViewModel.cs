@@ -62,7 +62,12 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsLanguageViewModel(IDialogCoordinator dialogCoordinator)
         {
             _dialogCoordinator = dialogCoordinator;
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
+            //LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
             InitLanaguageList();
         }
         void InitLanaguageList()

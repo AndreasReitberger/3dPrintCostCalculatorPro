@@ -42,8 +42,9 @@ namespace PrintCostCalculator3d
         static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
         //static readonly NVOptimusEnabler nvEnabler = new();
         //FirebaseHandler FirebaseHandler;
+#if !OpenSource
         SharedLicenseManager LicenseManager;
-
+#endif
         readonly MainAppViewModel _viewModel;
         #endregion
 

@@ -134,10 +134,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 _dialogCoordinator = dialogCoordinator;
-
+#if OpenSource
+                IsLicenseValid = true;
+#else
                 IsLicenseValid = LicenseManager.LicensesIsValid;
                 LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
                 Gcodes = [.. files ?? []];
                 GetHighlightingDefinitions();
 
@@ -197,10 +199,12 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
 
             SaveCommand = new RelayCommand(() => saveCommand(this));
             CancelCommand = new RelayCommand(() => cancelHandler(this));
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             GetHighlightingDefinitions();
 
             if (gcode is not null)

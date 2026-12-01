@@ -80,10 +80,12 @@ namespace PrintCostCalculator3d.ViewModels
             IsLoading = true;
             LoadSettingsApplicationList();
             IsLoading = false;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             ChangeSettingsView(applicationName);
         }
         public SettingsViewModel(SettingsViewName? settingsName)
@@ -91,10 +93,12 @@ namespace PrintCostCalculator3d.ViewModels
             IsLoading = true;
             LoadSettingsApplicationList();
             IsLoading = false;
-
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
-
+#endif
             ChangeSettingsView(settingsName);
         }
 

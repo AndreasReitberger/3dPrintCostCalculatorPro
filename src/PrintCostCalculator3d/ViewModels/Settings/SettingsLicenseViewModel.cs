@@ -59,7 +59,11 @@ namespace PrintCostCalculator3d.ViewModels
         public SettingsLicenseViewModel(IDialogCoordinator instance)
         {
             _dialogCoordinator = instance;
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
+#endif
 
             IsLoading = true;
             InitLicenseInfo();
@@ -68,8 +72,12 @@ namespace PrintCostCalculator3d.ViewModels
 
         void InitLicenseInfo()
         {
+#if OpenSource
+            IsLicenseValid = true;
+#else
             IsLicenseValid = LicenseManager.LicensesIsValid;
             LicenseManager.OnLicenseStateChanged += LicenseManager_OnLicenseStateChanged;
+#endif
             CheckLicensesLoaded();
         }
 
@@ -441,6 +449,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Methods
         public void CheckLicensesLoaded()
         {
+#if OpenSource
+            return;
+#else
             if (LicensesLoaded)
             {
                 return;
@@ -467,6 +478,7 @@ namespace PrintCostCalculator3d.ViewModels
                 LicenseKey = License?.License ?? new();
                 OnPropertyChanged(nameof(LicenseKey));
             }
+#endif
         }
 
         void ValidateLicenseKey()
@@ -489,7 +501,7 @@ namespace PrintCostCalculator3d.ViewModels
 
             IsLocked = true;
         }
-        #endregion
+#endregion
 
         #region Lifecycle
         public async Task OnViewVisibleAsync()
