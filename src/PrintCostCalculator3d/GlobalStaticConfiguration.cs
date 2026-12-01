@@ -25,30 +25,30 @@ namespace PrintCostCalculator3d
         public static int General_HistoryListEntries => 5;
         public static double Appearance_Opacity => 0.85;
 
-        public static bool Window_AllowMultipleInstances = true;
+        public static bool Window_AllowMultipleInstances => true;
 
         // Support
-        public static string SupportEmail = "kontakt@andreas-reitberger.de";
-        public static string SupportUri = "https://ar3dp.de/en/kontaktiere-uns/";
-        public static string AccountUri = "https://ar3dp.de/en/mein-konto/license-manage/";
-        public static string DocumentationUri = "https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
+        public static string SupportEmail => "kontakt@andreas-reitberger.de";
+        public static string SupportUri => "https://ar3dp.de/en/kontaktiere-uns/";
+        public static string AccountUri => "https://ar3dp.de/en/mein-konto/license-manage/";
+        public static string DocumentationUri => "https://ar3dp.de/en/docs/3d-druckkosten-kalkulator/";
 
         // License
-        public static string LicenseUri = "ar3dp.de"; // Needed to check for updates
-        public static string LicenseProductName = "AR-3DDKKV2";
-        public static string GoProUri = "https://ar3dp.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";
+        public static string LicenseUri => "ar3dp.de"; // Needed to check for updates
+        public static string LicenseProductName => "AR-3DDKKV2";
+        public static string GoProUri => "https://ar3dp.de/en/produkt-kategorie/3d-druckkosten-kalkulator/";
 
 #if !OpenSource
-        public static string LicenseUriEnvato = "codecanyon.net";
+        public static string LicenseUriEnvato => "codecanyon.net";
 
         // Envato
-        public static string AuthorSalesEnpointUri = $"https://api.envato.com/v3/market/author/sale";//$"https://api.envato.com/v3/market/buyer/purchase";
-        public static string ItemId = "22886235";
-        public static string AccessToken = "IMlyqC1mDVaprCxhl70ZANAJZtkIkQwz"; // "xYn434gnROSO3I6169kwUV7wlUrAOlx0"; //"etf7ESaYXhNsprPGlTxLcB0B1AsUZZ4z";
+        public static string AuthorSalesEnpointUri => $"https://api.envato.com/v3/market/author/sale";//$"https://api.envato.com/v3/market/buyer/purchase";
+        public static string ItemId => "22886235";
+        public static string AccessToken => "IMlyqC1mDVaprCxhl70ZANAJZtkIkQwz"; // "xYn434gnROSO3I6169kwUV7wlUrAOlx0"; //"etf7ESaYXhNsprPGlTxLcB0B1AsUZZ4z";
 #endif
         // EULA
-        public static string EulaOnlinePath = "https://ar3dp.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf";
-        public static string EulaLocalPath = @"EULA\eula-3d-print-cost-calcualtor-english.txt";
+        public static string EulaOnlinePath => "https://ar3dp.de/wp-content/uploads/2015/12/eula-3d-print-cost-calcualtor-english.pdf";
+        public static string EulaLocalPath => @"EULA\eula-3d-print-cost-calcualtor-english.txt";
 
         // Fixes
         public static double FloatPointFix => 1.0;
@@ -62,7 +62,7 @@ namespace PrintCostCalculator3d
         public static double GcodeMultiParser_DefaultWidthExpanded => 250;
         public static double GcodeMultiParser_MaxWidthExpanded => 450;
 
-        public static string[] Gcode_ValidFileTypes = [".gcode", ".gco", ".gc"];
+        public static string[] Gcode_ValidFileTypes => [".gcode", ".gco", ".gc"];
         // Calculation Viewer
         public static double CalculationView_WidthCollapsed => 40;
         public static double CalculationView_DefaultWidthExpanded => 450;
@@ -77,12 +77,12 @@ namespace PrintCostCalculator3d
         public static double RepetierServerPro_Panel_DefaultWidthExpanded => 250;
         public static double RepetierServerPro_Panel_MaxWidthExpanded => 550;
 
-        public static bool RepetierServerPro_Default_ShowFunctions = true;
+        public static bool RepetierServerPro_Default_ShowFunctions => true;
 
-        public static int RepetierServerPro_DefaultUpdateInterval = 2;
-        public static int RepetierServerPro_MinUpdateInterval = 1;
-        public static int RepetierServerPro_MaxUpdateInterval = 5;
-        public static int RepetierServerPro_DefaultPort = 3344;
+        public static int RepetierServerPro_DefaultUpdateInterval => 2;
+        public static int RepetierServerPro_MinUpdateInterval => 1;
+        public static int RepetierServerPro_MaxUpdateInterval => 5;
+        public static int RepetierServerPro_DefaultPort => 3344;
 
         // OctoPrint View
         public static double OctoPrint_WidthCollapsed => 40;
@@ -93,59 +93,59 @@ namespace PrintCostCalculator3d
         public static double OctoPrint_Panel_DefaultWidthExpanded => 250;
         public static double OctoPrint_Panel_MaxWidthExpanded => 550;
 
-        public static bool OctoPrint_Default_ShowFunctions = true;
+        public static bool OctoPrint_Default_ShowFunctions => true;
 
-        public static int OctoPrint_DefaultUpdateInterval = 2;
-        public static int OctoPrint_MinUpdateInterval = 1;
-        public static int OctoPrint_MaxUpdateInterval = 5;
-        public static int OctoPrint_DefaultPort = 80;
+        public static int OctoPrint_DefaultUpdateInterval => 2;
+        public static int OctoPrint_MinUpdateInterval => 1;
+        public static int OctoPrint_MaxUpdateInterval => 5;
+        public static int OctoPrint_DefaultPort => 80;
 
         // Additional versions
-        public static string downloadWebCamVersionUri = "https://drive.google.com/open?id=1d1hiIq_qQ78dAl0CuxT7f0JsJF3UnkWL";
+        public static string downloadWebCamVersionUri => "https://drive.google.com/open?id=1d1hiIq_qQ78dAl0CuxT7f0JsJF3UnkWL";
 
         // Helix
         #region Helix
 
-        public static bool Helix_RotateArountMouseDownPoint = true;
-        public static bool Helix_ShowCameraInfo = false;
+        public static bool Helix_RotateArountMouseDownPoint => true;
+        public static bool Helix_ShowCameraInfo => false;
         public static EffectsManager? DefaulftEffectManager { get; set; } = new DefaultEffectsManager();
 
         #endregion
 
         #region NewUpdater
-        public static bool Update_UseNewUpdater = false;
+        public static bool Update_UseNewUpdater => false;
         #endregion
 
         #region Customers
 
         #region LexOffice
-        public static string LexOffice_RefUri = "https://tidd.ly/3GyiDmT";
+        public static string LexOffice_RefUri => "https://tidd.ly/3GyiDmT";
         #endregion
 
         #region SevDesk
-        public static string SevDesk_RefUri = "https://tidd.ly/3nJe3KH";
+        public static string SevDesk_RefUri => "https://tidd.ly/3nJe3KH";
         #endregion
 
         #endregion
 
         #region Database
-        public static string Database_FolderName = "Database";
-        public static string Database_FileExtension = "db";
+        public static string Database_FolderName => "Database";
+        public static string Database_FileExtension => "db";
 
-        public static string Database_DataStorageFolder = "";
-        public static string Database_DataStorageFile = "Data";
+        public static string Database_DataStorageFolder => "";
+        public static string Database_DataStorageFile => "Data";
 
-        public static string Database_SettingsStorageFolder = "";
-        public static string Database_SettingsStorageFile = "Settings";
+        public static string Database_SettingsStorageFolder => "";
+        public static string Database_SettingsStorageFile => "Settings";
 
-        public static string Database_SettingsPresetsFile = "Presets";
+        public static string Database_SettingsPresetsFile => "Presets";
         #endregion
 
         #region Defaults
-        public static string DefaultLanguageCode = "en-US";
-        public static string DefaultCurrencySymbol = "$";
+        public static string DefaultLanguageCode => "en-US";
+        public static string DefaultCurrencySymbol => "$";
 
-        public static List<Material3dType> DefaultMaterialTypes =
+        public static List<Material3dType> DefaultMaterialTypes =>
         [
             // Filaments
             new Material3dType(Guid.Parse("8e484dcc-c4d5-46ab-beeb-af51cb3a68ed"), Material3dFamily.Filament, "PLA"),
@@ -206,7 +206,7 @@ namespace PrintCostCalculator3d
             new Material3dType(Guid.Parse("349e42d7-b475-4862-a3ba-76c7dd1a1be6"), Material3dFamily.Misc, "MISC"),
         ];
 
-        public static List<string> MaterialAttributes =
+        public static List<string> MaterialAttributes =>
         [
             // Filaments
             Strings.TemperatureNozzle,
@@ -218,7 +218,7 @@ namespace PrintCostCalculator3d
             Strings.DurationCuring,
         ];
 
-        public static List<Manufacturer> DefaultManufacturers =
+        public static List<Manufacturer> DefaultManufacturers =>
         [
             new Manufacturer()
             {
@@ -292,7 +292,7 @@ namespace PrintCostCalculator3d
             },
         ];
 
-        public static List<ExporterTemplate> DefaultTemplates =
+        public static List<ExporterTemplate> DefaultTemplates =>
         [
             new ExporterTemplate()
             {
