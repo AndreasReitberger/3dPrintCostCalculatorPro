@@ -164,7 +164,7 @@
     <PackageReference Include="Syncfusion.ExcelToPdfConverter.Wpf" Version="35.2.15" />
     <PackageReference Include="Syncfusion.SfChart.WPF" Version="35.2.15" />
     <PackageReference Include="Syncfusion.Shared.WPF" Version="35.2.15" />
-    <PackageReference Include="System.Management" Version="11.0.0" />
+    <PackageReference Include="System.Management" Version="11.0.1" />
 	  <PackageReference Include="nulastudio.NetBeauty" Version="2.1.5.1" />
   </ItemGroup>
 
