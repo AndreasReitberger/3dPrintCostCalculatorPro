@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
@@ -347,7 +347,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Title = Strings.NewMachineHourRate,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -355,7 +355,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 NewHourlyMachineRateViewModel newViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
 
                     HourlyMachineRate hourlyMachineRate = InstanceConverter.GetMachineHourRateFromInstance(instance);
                     await DatabaseHandler.Instance.SetHourlyMachineRateWithChildrenAsync(hourlyMachineRate);
@@ -374,7 +374,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {

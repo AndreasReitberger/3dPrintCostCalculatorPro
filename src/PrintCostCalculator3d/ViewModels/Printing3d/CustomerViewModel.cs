@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Files;
 using PrintCostCalculator3d.Models.Syncfusion;
@@ -295,7 +295,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     Title = Strings.NewCustomer,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -303,7 +303,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 };
                 NewCustomerDialogViewModel dialogViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     await DatabaseHandler.Instance
                         .SetCustomerWithChildrenAsync(InstanceConverter.GetCustomerFromInstance(instance));
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Customers[Customers.Count - 1].Name));
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadCustomersView());
                 }, instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                 },
                     _dialogCoordinator
                 );
@@ -321,7 +321,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     DataContext = dialogViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {
