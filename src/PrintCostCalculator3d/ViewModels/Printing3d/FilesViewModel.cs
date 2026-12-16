@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
@@ -246,7 +246,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     Title = Strings.AddManuelPrintFileInformation,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -254,7 +254,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 };
                 NewManualPrintJobInfoDialogViewModel newViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     File3d file = InstanceConverter.GetFileFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetFileWithChildrenAsync(file);
@@ -264,7 +264,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(LoadFilesView);
                 }, instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                 },
                     DialogCoordinator
                 );
@@ -273,7 +273,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     DataContext = newViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {

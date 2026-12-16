@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -294,7 +294,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Title = Strings.NewManufacturer,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -302,7 +302,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 NewManufacturerViewModel newViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     Manufacturer manufacturer = InstanceConverter.GetManufacturerFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
@@ -320,7 +320,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {
@@ -570,7 +570,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Title = Strings.NewSupplier,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -578,7 +578,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 NewSupplierViewModel newViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     Supplier supplier = InstanceConverter.GetSupplierFromInstance(instance);
                     await DatabaseHandler.Instance.SetSupplierWithChildrenAsync(supplier);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, supplier?.Name));
@@ -593,7 +593,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {

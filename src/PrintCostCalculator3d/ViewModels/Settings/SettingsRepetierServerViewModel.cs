@@ -3,7 +3,7 @@ using AndreasReitberger.API.Repetier.Enum;
 using AndreasReitberger.API.Repetier.Models;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views;
@@ -390,7 +390,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     Title = Strings.NewMaterial,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -398,7 +398,7 @@ namespace PrintCostCalculator3d.ViewModels
                 };
                 RepetierServerProNewServerDialogViewModel newViewModel = new(instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
 
                     RepetierClient server = InstanceConverter.GetServerFromInstance(instance);
                     Servers.Add(server);
@@ -406,7 +406,7 @@ namespace PrintCostCalculator3d.ViewModels
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, server.ToString()));
                 }, instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                 },
                     _dialogCoordinator
                 );
@@ -415,7 +415,7 @@ namespace PrintCostCalculator3d.ViewModels
                 {
                     DataContext = newViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {

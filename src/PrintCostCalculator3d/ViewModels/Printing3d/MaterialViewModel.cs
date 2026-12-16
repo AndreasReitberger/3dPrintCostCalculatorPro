@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
@@ -248,7 +248,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     Title = Strings.NewMaterial,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -256,7 +256,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 };
                 NewMaterialDialogViewModel newMaterialViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     Material3d material = InstanceConverter.GetMaterialFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetMaterialWithChildrenAsync(material);
@@ -266,7 +266,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadMaterialsView());
                 }, instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                 },
                     _dialogCoordinator
                 );
@@ -274,7 +274,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     DataContext = newMaterialViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {

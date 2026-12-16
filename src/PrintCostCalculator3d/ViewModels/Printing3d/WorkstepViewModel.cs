@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
@@ -253,7 +253,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     Title = Strings.AddWorkstep,
                     AllowMove = true,
-                    ShowCloseButton = false,
+                    ShowTitleBarCloseButton = false,
                     CloseByEscape = false,
                     IsModal = true,
                     OverlayBrush = new SolidColorBrush() { Opacity = 0.7, Color = (Color)Application.Current.Resources["MahApps.Colors.Gray2"] },
@@ -261,7 +261,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 };
                 NewWorkstepDialogViewModel newWorkstepViewModel = new(async instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                     Workstep workstep = InstanceConverter.GetWorkstepFromInstance(instance);
 
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(workstep);
@@ -271,7 +271,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await Task.Run(async () => await LoadWorkstepsView());
                 }, instance =>
                 {
-                    _ = _childWindow.Close();
+                    _childWindow.Close();
                 },
                     DialogCoordinator
                 );
@@ -280,7 +280,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     DataContext = newWorkstepViewModel
                 };
-                await ChildWindowManager.ShowChildWindowAsync(Application.Current.MainWindow, _childWindow);
+                await ChildWindowManager.ShowChildWindowAsync((MetroWindow)Application.Current.MainWindow, _childWindow);
             }
             catch (Exception exc)
             {
