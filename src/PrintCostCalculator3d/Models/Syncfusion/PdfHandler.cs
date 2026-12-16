@@ -181,10 +181,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     graphics.DrawString(string.Format("{0}{1}", "", calculation.Customer.FullName), fontBodyBold, PdfBrushes.Black, 0, currentY); // += offsetY / 4);
                     currentY += customerNameSize.Height;
 
-                    if (calculation.Customer.Addresses.Count > 0)
+                    if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                     {
                         customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                        AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
+                        AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
                         graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                         currentY += customerNameSize.Height;
 
@@ -1172,10 +1172,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 SizeF customerNameSize = fontBodyBold.MeasureString(calculation.Customer.FullName);
                 graphics.DrawString(string.Format("{0}{1}", "", calculation.Customer.FullName), fontBodyBold, PdfBrushes.Black, 0, currentY); // += offsetY / 4);
                 currentY += customerNameSize.Height;
-                if (calculation.Customer.Addresses.Count > 0)
+                if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                 {
                     customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                    AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
+                    AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
                     graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                     currentY += customerNameSize.Height;
 
@@ -1472,10 +1472,10 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             SizeF customerNameSize = fontBodyBold.MeasureString(calculation.Customer.FullName);
                             graphics.DrawString($"{calculation.Customer.FullName}", fontBodyBold, PdfBrushes.Black, 0, currentY); // += offsetY / 4);
                             currentY += customerNameSize.Height;
-                            if (calculation.Customer.Addresses.Count > 0)
+                            if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                             {
                                 customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                                AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = calculation.Customer.Addresses[0];
+                                AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
                                 graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                                 currentY += customerNameSize.Height;
 

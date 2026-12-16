@@ -261,15 +261,15 @@
                     </Style>
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding (documentation:LibraryInfo.Library)}" MinWidth="150" />
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:LibraryInfo.Description)}" MinWidth="300"  >
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding Library}" MinWidth="150" />
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding Description}" MinWidth="300"  >
                         <DataGridTextColumn.ElementStyle>
                             <Style>
                                 <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
                             </Style>
                         </DataGridTextColumn.ElementStyle>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="{x:Static localization:Strings.License}" Binding="{Binding (documentation:LibraryInfo.License)}" MinWidth="150" />
+                    <DataGridTextColumn Header="{x:Static localization:Strings.License}" Binding="{Binding License}" MinWidth="150" />
                 </DataGrid.Columns>
             </DataGrid>
             <Button Grid.Row="7" Command="{Binding OpenLicenseFolderCommand}" HorizontalAlignment="Right" Style="{StaticResource ImageWithTextButton}" Margin="0,0,0,20">
@@ -314,8 +314,8 @@
                     </Style>
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding (documentation:ResourceInfo.Resource)}" MinWidth="150" />
-                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding (documentation:ResourceInfo.Description)}" MinWidth="300" >
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Name}" Binding="{Binding Resource}" MinWidth="150" />
+                    <DataGridTextColumn Header="{x:Static localization:Strings.Description}" Binding="{Binding Description}" MinWidth="300" >
                         <DataGridTextColumn.ElementStyle>
                             <Style>
                                 <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
