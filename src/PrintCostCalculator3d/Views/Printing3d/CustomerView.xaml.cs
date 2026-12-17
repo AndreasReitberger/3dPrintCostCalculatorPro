@@ -20,14 +20,6 @@ namespace PrintCostCalculator3d.Views.Printing3d
             DataContext = _viewModel;
         }
 
-        #region Events
-        void ContextMenu_Opened(object? sender, System.Windows.RoutedEventArgs e)
-        {
-            if (sender is ContextMenu menu)
-                menu.DataContext = _viewModel;
-        }
-        #endregion
-
         #region Methods
         public void OnViewHide()
         {

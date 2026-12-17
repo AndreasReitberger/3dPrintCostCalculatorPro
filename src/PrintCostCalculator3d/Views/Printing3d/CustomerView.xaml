@@ -178,14 +178,14 @@
                                     <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DataGridScrollBar}" />
                                     <ContextMenu
                                         x:Key="RowContextMenu"
-                                        Opened="ContextMenu_Opened"
                                         MinWidth="150"
+                                        DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}"
                                         >
                                         <!-- View/Edit -->
                                         <MenuItem 
                                             Header="{x:Static localization:Strings.ShowEdit}" 
-                                            Command="{Binding EditSelectedCustomerCommand}"
-                                            CommandParameter="{Binding SelectedCustomer}"
+                                            Command="{Binding EditCustomerCommand}"
+                                            CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                             >
                                             <MenuItem.Icon>
                                                 <Rectangle
@@ -204,7 +204,7 @@
                                         <MenuItem 
                                         Header="{x:Static localization:Strings.Delete}" 
                                         Command="{Binding DeleteCustomerCommand}" 
-                                        CommandParameter="{Binding SelectedCustomer}"
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                             <MenuItem.Icon>
                                                 <Rectangle
@@ -223,6 +223,7 @@
                                 </DataGrid.Resources>
                                 <DataGrid.RowStyle>
                                     <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                                        <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}" Value="1" >
                                                 <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}"/>
