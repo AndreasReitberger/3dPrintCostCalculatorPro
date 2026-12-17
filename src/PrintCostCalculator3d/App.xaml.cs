@@ -1,10 +1,4 @@
 ﻿using log4net;
-#if AppCenter
-using Microsoft.AppCenter.Analytics;
-using Microsoft.AppCenter.Crashes;
-using Microsoft.AppCenter;
-using PrintCostCalculator3d.Models.AppCenter;
-#endif
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Settings;
@@ -289,16 +283,6 @@ namespace PrintCostCalculator3d
         #endregion
 
         #region Overrides
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            base.OnStartup(e);
-#if AppCenter && WINDOWS10_0_17763_0_OR_GREATER
-            AppCenter.Start(
-                $"{AppCenterKeyManager.WindowsKey()}"
-                , typeof(Analytics), typeof(Crashes));
-#endif
-        }
-
         protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
         {
             base.OnSessionEnding(e);

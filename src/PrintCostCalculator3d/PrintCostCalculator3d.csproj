@@ -29,8 +29,6 @@
     <StartupObject>PrintCostCalculator3d.App</StartupObject>
 	  <ApplicationIcon>IconApp.ico</ApplicationIcon>
 	  <UserSecretsId>0576aa23-d121-4889-aeb4-ef64f5dbb984</UserSecretsId>
-	  <!-- AppCenter 
-	  <DefineConstants>$(DefineConstants);AppCenter</DefineConstants>-->
 	  <!-- Enhanced debugging 
 	  <DefineConstants>$(DefineConstants);EnhancedDebugging</DefineConstants>
 	  -->
@@ -134,11 +132,6 @@
 	  <PackageReference Include="DeviceId" Version="6.12.0" />
 	  <PackageReference Include="DeviceId.Windows" Version="6.12.0" />
 	  <PackageReference Include="DeviceId.Windows.Wmi" Version="6.12.0" />
-	  <!-- AppCenter 
-	  <PackageReference Include="Microsoft.AppCenter" Version="5.0.3" />
-	  <PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.3" />
-	  <PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.3" />
-	  -->
     <PackageReference Include="3dPrintCalculatorLibrary.SQLite" Version="1.2.3.1" />
     <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />

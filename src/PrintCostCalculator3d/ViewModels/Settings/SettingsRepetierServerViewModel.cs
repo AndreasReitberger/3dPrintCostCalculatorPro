@@ -640,7 +640,7 @@ namespace PrintCostCalculator3d.ViewModels
             List<Task> tasks = [];
             foreach (RepetierClient server in Servers)
             {
-                if (server is null) continue;
+                if (server is null || string.IsNullOrEmpty(server.ServerAddress)) continue;
                 tasks.Add(Task.Run(async () =>
                 {
                     try
