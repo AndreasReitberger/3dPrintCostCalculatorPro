@@ -25,6 +25,7 @@
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedReverseConverter x:Key="BooleanToVisibilityCollapsedReverseConverter" />
+        <converters:CustomerAddressFieldConverter x:Key="CustomerAddressFieldConverter" />
     </UserControl.Resources>
     <Grid>
         <!--  Pro Content -->
@@ -177,14 +178,14 @@
                                     <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DataGridScrollBar}" />
                                     <ContextMenu
                                         x:Key="RowContextMenu"
-                                        Opened="ContextMenu_Opened"
                                         MinWidth="150"
+                                        DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}"
                                         >
                                         <!-- View/Edit -->
                                         <MenuItem 
                                             Header="{x:Static localization:Strings.ShowEdit}" 
-                                            Command="{Binding EditSelectedCustomerCommand}"
-                                            CommandParameter="{Binding SelectedCustomer}"
+                                            Command="{Binding EditCustomerCommand}"
+                                            CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                             >
                                             <MenuItem.Icon>
                                                 <Rectangle
@@ -203,7 +204,7 @@
                                         <MenuItem 
                                         Header="{x:Static localization:Strings.Delete}" 
                                         Command="{Binding DeleteCustomerCommand}" 
-                                        CommandParameter="{Binding SelectedCustomer}"
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                             <MenuItem.Icon>
                                                 <Rectangle
@@ -222,6 +223,7 @@
                                 </DataGrid.Resources>
                                 <DataGrid.RowStyle>
                                     <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                                        <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}" Value="1" >
                                                 <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}"/>
@@ -249,19 +251,19 @@
                                     <!--<DataGridTextColumn Header="{x:Static localization:Strings.Address}" Binding="{Binding MainAddress}"/>-->
                                     <DataGridTextColumn 
                                     Header="{x:Static localization:Strings.Street}" 
-                                    Binding="{Binding Addresses[0].Street}"
+                                    Binding="{Binding Addresses, Converter={StaticResource CustomerAddressFieldConverter}, ConverterParameter=Street}"
                                     />
                                     <DataGridTextColumn 
                                     Header="{x:Static localization:Strings.ZipCode}" 
-                                    Binding="{Binding Addresses[0].Zip}"
+                                    Binding="{Binding Addresses, Converter={StaticResource CustomerAddressFieldConverter}, ConverterParameter=Zip}"
                                     />
                                     <DataGridTextColumn 
                                     Header="{x:Static localization:Strings.City}" 
-                                    Binding="{Binding Addresses[0].City}"
+                                    Binding="{Binding Addresses, Converter={StaticResource CustomerAddressFieldConverter}, ConverterParameter=City}"
                                     />
                                     <DataGridTextColumn 
                                     Header="{x:Static localization:Strings.CountryCode}" 
-                                    Binding="{Binding Addresses[0].CountryCode}"
+                                    Binding="{Binding Addresses, Converter={StaticResource CustomerAddressFieldConverter}, ConverterParameter=CountryCode}"
                                     />
                                 </CustomControls:MultiSelectDataGrid.Columns>
                             </CustomControls:MultiSelectDataGrid>

@@ -379,7 +379,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     if (res == MessageDialogResult.Affirmative)
                     {
                         //foreach (_3dPrinterModel printer in printers)
-                        await DatabaseHandler.Instance.DeleteCustomersAsync(customers?.ToList());
+                        await DatabaseHandler.Instance.DeleteCustomersAsync(customers.ToList());
                         for (int i = 0; i < customers.Count; i++)
                         {
                             Customer3d printer = customers[i];
@@ -531,41 +531,32 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 if (CustomerViews == null) return;
-                CustomerViews.Refresh();
-
                 ICollectionView view = CollectionViewSource.GetDefaultView(CustomerViews);
-                IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
+                string searchText = SearchText ?? string.Empty;
+                string[] patterns = searchText.Split(';', StringSplitOptions.RemoveEmptyEntries);
+                if (!string.IsNullOrEmpty(searchText) && patterns.Length == 0)
+                {
+                    patterns = [searchText];
+                }
                 view.Filter = o =>
                 {
-                    Customer3d? current = o as Customer3d;
-                    List<bool> matches = [];
-                    if (!string.IsNullOrEmpty(SearchText))
+                    if (o is not Customer3d current)
                     {
-                        string[] patterns = SearchText.ToLower().Split([";"], StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                        {
-                            string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;
-                            matches.Add(current.Id.ToString().ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.Name.ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.LastName.ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.CustomerId.ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.MainAddress.ToLower().Contains(cleanedSearchText.ToLower())
-                                );
-                        }
-                        else
-                        {
-                            matches.Add(patterns.Any(current.Id.ToString().ToLower().Contains)
-                                || patterns.Any(current.Name.ToLower().Contains)
-                                || patterns.Any(current.LastName.ToLower().Contains)
-                                || patterns.Any(current.CustomerId.ToLower().Contains)
-                                || patterns.Any(current.MainAddress.ToLower().Contains)
-                                );
-                        }
+                        return false;
                     }
-                    // If no filter is applied, all results are true
-                    if (matches.Count == 0) return true;
-                    // Return true if all cases are matching
-                    return matches.All(match => match is true);
+
+                    if (patterns.Length == 0)
+                    {
+                        return true;
+                    }
+
+                    string customerId = current.Id.ToString();
+                    return patterns.Any(pattern =>
+                        customerId.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
+                        || current.Name.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
+                        || current.LastName.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
+                        || current.CustomerId.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
+                        || current.MainAddress.Contains(pattern, StringComparison.CurrentCultureIgnoreCase));
                 };
                 //FilteredCount = view.Cast<object>().Count();
             }

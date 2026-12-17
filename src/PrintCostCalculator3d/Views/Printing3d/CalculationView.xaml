@@ -121,13 +121,17 @@
                             >
                             <DataGrid.Resources>
                                 <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource DataGridScrollBar}" />
-                                <ContextMenu x:Key="RowContextMenu" Opened="ContextMenu_Opened" MinWidth="150">
+                                <ContextMenu
+                                    x:Key="RowContextMenu"
+                                    MinWidth="150"
+                                    DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}"
+                                    >
                                     <!-- Show -->
                                     <MenuItem
                                         Header="{x:Static localization:Strings.Show}"
                                         Style="{StaticResource MahApps.Styles.MenuItem}"
-                                        Command="{Binding ShowCalculationCommand}" 
-                                        CommandParameter="{Binding SelectedCalculation}"                                      
+                                        Command="{Binding ShowCalculationResultCommand}"
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                         <MenuItem.Icon>
                                             <Rectangle
@@ -148,7 +152,7 @@
                                             Header="{x:Static localization:Strings.Delete}"
                                             Style="{StaticResource MahApps.Styles.MenuItem}"
                                             Command="{Binding DeleteCalculationCommand}" 
-                                            CommandParameter="{Binding SelectedCalculation}" 
+                                            CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                             >
                                         <MenuItem.Icon>
                                             <Rectangle
@@ -168,7 +172,7 @@
                                     <MenuItem
                                         Header="{x:Static localization:Strings.LoadIntoCalculator}"
                                         Command="{Binding LoadCalculationIntoCalculatorFromTemplateCommand}" 
-                                        CommandParameter="{Binding SelectedCalculation}" 
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                         <MenuItem.Icon>
                                             <Rectangle
@@ -201,7 +205,7 @@
                                     <MenuItem
                                         Header="{x:Static localization:Strings.SaveCalculation}"
                                         Command="{Binding SaveCalculationFromTemplateCommand}" 
-                                        CommandParameter="{Binding SelectedCalculation}" 
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                         <MenuItem.Icon>
                                             <Rectangle
@@ -234,7 +238,7 @@
                                     <MenuItem
                                         Header="{x:Static localization:Strings.ExportExcel}"
                                         Command="{Binding ExportCalculationCommand}" 
-                                        CommandParameter="{Binding SelectedCalculation}" 
+                                        CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                                         >
                                         <MenuItem.Icon>
                                             <Rectangle
@@ -266,6 +270,7 @@
                             </DataGrid.Resources>
                             <DataGrid.RowStyle>
                                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                                    <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}" Value="1" >
                                             <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}"/>

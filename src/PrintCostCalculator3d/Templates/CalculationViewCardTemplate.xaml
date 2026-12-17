@@ -52,7 +52,7 @@
                                 </MenuItem.Icon>
                                 <!-- Show -->
                                 <MenuItem Header="{x:Static localization:Strings.Show}" Style="{StaticResource MahApps.Styles.MenuItem}"
-                                          Command="{Binding DataContext.ShowCalculationCommand, 
+                                          Command="{Binding DataContext.ShowCalculationResultCommand,
                                           RelativeSource={RelativeSource FindAncestor, AncestorLevel=2, AncestorType={x:Type UserControl}}}" 
                                           CommandParameter="{Binding Calculation}" 
                                           
