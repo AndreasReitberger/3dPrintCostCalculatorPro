@@ -70,7 +70,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             MaterialViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not MaterialViewInfo p) return false;

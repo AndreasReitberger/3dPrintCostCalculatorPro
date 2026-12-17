@@ -66,7 +66,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 FilesView?.Refresh();
 
                 ICollectionView view = CollectionViewSource.GetDefaultView(FilesView);
-                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+                IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
                 view.Filter = o =>
                 {
                     if (o is not FileViewInfo p) return false;

@@ -12,16 +12,16 @@ namespace PrintCostCalculator3d.Models
     public class Stl : INotifyPropertyChanged
     {
         #region Events
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         #endregion
 
         #region Variables
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(Stl));
         #endregion
 
         #region Properties
@@ -62,8 +62,8 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        Model3DGroup _model;
-        public Model3DGroup Model
+        Model3DGroup? _model;
+        public Model3DGroup? Model
         {
             get => _model;
             set
@@ -136,14 +136,14 @@ namespace PrintCostCalculator3d.Models
             return targetFolder;
         }
 
-        static Model3DGroup Load(string path)
+        static Model3DGroup? Load(string? path)
         {
             if (path == null)
             {
                 return null;
             }
 
-            Model3DGroup model = null;
+            Model3DGroup? model = null;
             string ext = Path.GetExtension(path).ToLower();
             switch (ext)
             {
@@ -211,12 +211,12 @@ namespace PrintCostCalculator3d.Models
         public XmlMemoryStream() { }
         public XmlMemoryStream(MemoryStream source) { m_value = source; }
 
-        public static implicit operator MemoryStream(XmlMemoryStream o)
+        public static implicit operator MemoryStream?(XmlMemoryStream? o)
         {
             return o == null ? default(MemoryStream) : o.m_value;
         }
 
-        public static implicit operator XmlMemoryStream(MemoryStream o)
+        public static implicit operator XmlMemoryStream?(MemoryStream? o)
         {
             return o == default(MemoryStream) ? null : new XmlMemoryStream(o);
         }
@@ -228,7 +228,7 @@ namespace PrintCostCalculator3d.Models
             {
                 return m_value.ToArray();
             }
-            set { m_value = new MemoryStream(value, true); }
+            set { m_value = new MemoryStream(value ?? [], true); }
         }
     }
 }

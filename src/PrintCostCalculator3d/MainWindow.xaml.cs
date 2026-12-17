@@ -6,7 +6,6 @@ using System.ComponentModel.Composition;
 using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models;
-using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
 using System.ComponentModel;
@@ -39,13 +38,13 @@ namespace PrintCostCalculator3d
         #region Variables
         //Needed to log events
         readonly Logger Logger = Logger.Instance;
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(MainWindow));
         //static readonly NVOptimusEnabler nvEnabler = new();
         //FirebaseHandler FirebaseHandler;
 #if !OpenSource
         SharedLicenseManager LicenseManager;
 #endif
-        readonly MainAppViewModel _viewModel;
+        readonly MainAppViewModel? _viewModel;
         #endregion
 
         #region Constructor, window load and close events
@@ -79,7 +78,8 @@ namespace PrintCostCalculator3d
             if (DataContext is MainAppViewModel mvm)
                 _viewModel = mvm;
 #endif
-            await _viewModel?.RenderMainWindowContentAsync();
+            if (_viewModel is not null)
+                await _viewModel.RenderMainWindowContentAsync();
         }
 
         void BringWindowToFront()
@@ -102,7 +102,7 @@ namespace PrintCostCalculator3d
         {
             // Can happen if multiple instances are disallowed
             if (_viewModel is not null)
-                await _viewModel?.OnWindowCloseAsync(e);
+                await _viewModel.OnWindowCloseAsync(e);
         }
 
         void MetroWindowMain_StateChanged(object? sender, EventArgs e)

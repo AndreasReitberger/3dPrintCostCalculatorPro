@@ -155,7 +155,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (WorkstepViews
                 .OfType<WorkstepViewInfo>()?
-                .Where(workstepview => value.Contains(workstepview.Workstep))?
+                .Where(workstepview => workstepview.Workstep is not null && value.Contains(workstepview.Workstep))?
                 .ToList() is List<WorkstepViewInfo> list)
             {
                 SelectedWorkstepsView = new ArrayList(list);
@@ -1023,7 +1023,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not PrinterViewInfo p) return false;
@@ -1032,7 +1032,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return p.Name.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) ||
+                        patterns.Any(pattern => p.Printer?.Manufacturer?.Name?.ToLower().Contains(pattern) == true);
                 }
             };
         }
@@ -1044,7 +1045,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             CalculationViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not CalculationViewInfo p) return false;
@@ -1053,7 +1054,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return p.Name.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Calculation.Name.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) ||
+                        patterns.Any(pattern => p.Calculation?.Name?.ToLower().Contains(pattern) == true);
                 }
             };
         }
@@ -1065,16 +1067,18 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             MaterialViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not MaterialViewInfo p) return false;
                 string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
                 if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower()) || p.Material.SKU.ToLower().Contains(value.ToLower());
+                    return p.Name.ToLower().Contains(value.ToLower()) ||
+                        p.Material?.SKU?.ToLower().Contains(value.ToLower()) == true;
                 else
                 {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Material.SKU.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) ||
+                        patterns.Any(pattern => p.Material?.SKU?.ToLower().Contains(pattern) == true);
                 }
             };
         }
@@ -1086,7 +1090,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             WorkstepViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not WorkstepViewInfo p) return false;
@@ -1095,7 +1099,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return p.Name.ToLower().Contains(value.ToLower());
                 else
                 {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Workstep.Category.Name.ToLower().Contains);
+                    return patterns.Any(p.Name.ToLower().Contains) ||
+                        patterns.Any(pattern => p.Workstep?.Category?.Name?.ToLower().Contains(pattern) == true);
                 }
             };
         }
@@ -1105,7 +1110,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         partial void OnSearchStlFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Stl p) return false;
@@ -1118,7 +1123,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         partial void OnSearchGCodeFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Gcode p) return false;

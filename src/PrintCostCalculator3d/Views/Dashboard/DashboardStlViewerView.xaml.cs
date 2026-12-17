@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Views.Dashboard
     {
         #region ViewModel
         readonly DashboardStlViewerViewModel _viewModel;
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(DashboardStlViewerView));
         public DashboardTabContentType TabContentType { get; set; }
         #endregion
 

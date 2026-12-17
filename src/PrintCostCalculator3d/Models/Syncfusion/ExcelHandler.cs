@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
     public class ExcelHandler
     {
         #region Variables
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(ExcelHandler));
         #endregion
 
         #region Properties

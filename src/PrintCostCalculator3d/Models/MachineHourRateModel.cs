@@ -17,9 +17,9 @@ namespace PrintCostCalculator3d.Models
             return MemberwiseClone();
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
@@ -296,7 +296,7 @@ namespace PrintCostCalculator3d.Models
                 return getTotalCosts();
             }
         }
-        public string CurrencySymbol { get; set; }
+        public string CurrencySymbol { get; set; } = string.Empty;
         #endregion
 
         #region Constructor

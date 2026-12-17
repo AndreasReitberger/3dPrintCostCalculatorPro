@@ -33,7 +33,7 @@ namespace PrintCostCalculator3d.Models.Settings
         public Regex FormatCheck = new("^AR-((\\w{8})-){2}(\\w{8})$");
         public Regex FormatCheckEnvato = new("^(\\w{8})-((\\w{4})-){3}(\\w{12})$", RegexOptions.IgnoreCase);
 
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(SharedLicenseManager));
 
         RestClient restClient;
         RestClient restClientEnvato;
@@ -122,13 +122,13 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region EventHandlers 
-        public event EventHandler<LicenseStateChangedEventArgs> OnLicenseStateChanged;
+        public event EventHandler<LicenseStateChangedEventArgs>? OnLicenseStateChanged;
         protected virtual void LicenseStateChanged(LicenseStateChangedEventArgs e)
         {
             OnLicenseStateChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<LicenseInfoChangedEventArgs> OnLicenseInfoChanged;
+        public event EventHandler<LicenseInfoChangedEventArgs>? OnLicenseInfoChanged;
         protected virtual void LicenseInfoChanged(LicenseInfoChangedEventArgs e)
         {
             OnLicenseInfoChanged?.Invoke(this, e);

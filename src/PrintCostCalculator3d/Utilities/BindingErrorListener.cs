@@ -17,12 +17,13 @@
             bindingTrace.Switch.Level = SourceLevels.Error;
         }
 
-        public override void WriteLine(string message)
+        public override void WriteLine(string? message)
         {
-            _errorHandler?.Invoke(message);
+            if (message is not null)
+                _errorHandler(message);
         }
 
-        public override void Write(string message)
+        public override void Write(string? message)
         {
         }
     }

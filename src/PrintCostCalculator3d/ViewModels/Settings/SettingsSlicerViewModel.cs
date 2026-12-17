@@ -91,7 +91,7 @@ namespace PrintCostCalculator3d.ViewModels
             SlicerViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not SlicerViewInfo p) return false;
@@ -107,7 +107,7 @@ namespace PrintCostCalculator3d.ViewModels
             SlicerCommandViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SlicerCommandViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 try

@@ -6,9 +6,9 @@ namespace PrintCostCalculator3d.Models.Settings
     public class CredentialInfo
     {
         public Guid ID { get; set; }
-        public string Name { get; set; }
-        public string Username { get; set; }
-        public SecureString Password { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public SecureString Password { get; set; } = new();
 
         public CredentialInfo()
         {

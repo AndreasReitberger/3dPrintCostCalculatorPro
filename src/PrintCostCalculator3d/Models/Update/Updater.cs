@@ -10,16 +10,16 @@ namespace PrintCostCalculator3d.Models.Update
     public class Updater : INotifyPropertyChanged
     {
         #region Events
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         #endregion
 
         #region Variables
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(Updater));
 #if !OpenSource
         SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 #else
@@ -44,28 +44,28 @@ namespace PrintCostCalculator3d.Models.Update
         #endregion
 
         #region Events
-        public event EventHandler<UpdateAvailableArgs> UpdateAvailable;
+        public event EventHandler<UpdateAvailableArgs>? UpdateAvailable;
 
         protected virtual void OnUpdateAvailable(UpdateAvailableArgs e)
         {
             UpdateAvailable?.Invoke(this, e);
         }
 
-        public event EventHandler NoUpdateAvailable;
+        public event EventHandler? NoUpdateAvailable;
 
         protected virtual void OnNoUpdateAvailable()
         {
             NoUpdateAvailable?.Invoke(this, EventArgs.Empty);
         }
 
-        public event EventHandler ClientIncompatibleWithNewVersion;
+        public event EventHandler? ClientIncompatibleWithNewVersion;
 
         protected virtual void OnClientIncompatibleWithNewVersion()
         {
             ClientIncompatibleWithNewVersion?.Invoke(this, EventArgs.Empty);
         }
 
-        public event EventHandler Error;
+        public event EventHandler? Error;
 
         protected virtual void OnError()
         {

@@ -18,7 +18,7 @@ namespace PrintCostCalculator3d.Utilities
     public static class InstanceConverter
     {
         #region Variables
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(InstanceConverter));
         #endregion
 
         #region Manufacturers

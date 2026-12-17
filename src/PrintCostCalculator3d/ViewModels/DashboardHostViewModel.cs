@@ -692,7 +692,7 @@ namespace PrintCostCalculator3d.ViewModels
             CalculationViews.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not CalculationViewInfo p) return false;
@@ -712,7 +712,7 @@ namespace PrintCostCalculator3d.ViewModels
         partial void OnSearchStlFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(StlFiles);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Stl p) return false;
@@ -726,7 +726,7 @@ namespace PrintCostCalculator3d.ViewModels
         partial void OnSearchGCodeFilesChanged(string value)
         {
             ICollectionView view = CollectionViewSource.GetDefaultView(Gcodes);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Gcode p) return false;

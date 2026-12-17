@@ -6,7 +6,7 @@ namespace PrintCostCalculator3d.Models.Messaging
     public class CalculationsChangedMessage
     {
         #region Properties
-        public Calculation3d Calculation { get; set; }
+        public Calculation3d? Calculation { get; set; }
         public MessagingAction Action { get; set; } = MessagingAction.Add;
         #endregion
     }

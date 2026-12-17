@@ -37,7 +37,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             MHRViews.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MHRViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not MachineHourRateViewInfo p) return false;

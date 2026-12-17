@@ -16,7 +16,7 @@ namespace PrintCostCalculator3d.Models.GCode
     public class GcodeModelBuilder : IGcodeModelBuilder
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(GcodeModelBuilder));
         #endregion
 
         #region Instance

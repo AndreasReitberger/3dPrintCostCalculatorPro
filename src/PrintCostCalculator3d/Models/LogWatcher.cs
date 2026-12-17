@@ -19,13 +19,13 @@ namespace PrintCostCalculator3d.Models
     /// </summary>
     public class LogWatcher
     {
-        string logContent;
+        string logContent = string.Empty;
         readonly MemoryAppenderWithEvents memoryAppender;
 
         /// <summary>
         /// Represents the method that will handle new logevents
         /// </summary>
-        public event EventHandler Updated;
+        public event EventHandler? Updated;
 
         /// <summary>
         /// Gets the content of the logentry.
@@ -38,8 +38,9 @@ namespace PrintCostCalculator3d.Models
         public LogWatcher()
         {
             // Get the memory appender
-            memoryAppender = (MemoryAppenderWithEvents)Array.Find(LogManager.GetRepository().GetAppenders(), GetMemoryAppender);
-            IAppender[] repos = LogManager.GetRepository().GetAppenders();
+            IAppender? appender = Array.Find(LogManager.GetRepository().GetAppenders(), GetMemoryAppender);
+            memoryAppender = appender as MemoryAppenderWithEvents
+                ?? throw new InvalidOperationException("The configured MemoryAppenderWithEvents was not found.");
 
             // Read in the log content
             logContent = GetEvents(memoryAppender);
@@ -61,10 +62,10 @@ namespace PrintCostCalculator3d.Models
         }
 
 
-        static bool GetMemoryAppender(IAppender appender)
+        static bool GetMemoryAppender(IAppender? appender)
         {
             // Returns the IAppender named MemoryAppender in the Log4Net.config file
-            return appender.Name.Equals("MemoryAppender");
+            return string.Equals(appender?.Name, "MemoryAppender", StringComparison.Ordinal);
         }
 
         /// <summary>
@@ -121,7 +122,7 @@ namespace PrintCostCalculator3d.Models
             protected set;
         }
 
-        static Logger _instance;
+        static Logger? _instance;
         public static Logger Instance
         {
             get
@@ -305,7 +306,7 @@ namespace PrintCostCalculator3d.Models
         /// <summary>
         /// Represents the method that will handle new logevents
         /// </summary>
-        public event EventHandler Updated;
+        public event EventHandler? Updated;
 
         /// <summary>
         /// 
@@ -322,7 +323,7 @@ namespace PrintCostCalculator3d.Models
 
     public class Event
     {
-        string message;
+        string message = string.Empty;
         /// <summary>
         /// The Message contains the textinformation for the UI. This can be errormessages or activity informations.
         /// </summary>
@@ -347,7 +348,7 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        string timeStamp;
+        string timeStamp = string.Empty;
         /// <summary>
         /// The TimeStamp contains the time when the message appeared. The format of is "dd.MM.yyyy HH:mm:ss"
         /// </summary>
@@ -369,7 +370,7 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        string category;
+        string category = string.Empty;
         /// <summary>
         /// The Category contains the kind of message e.g Error, Debug
         /// </summary>

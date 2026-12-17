@@ -22,10 +22,7 @@ namespace PrintCostCalculator3d.Utilities
         {
             byte[] randomBytes = new byte[size]; // 16 * 8 = 128 Bits.
 
-            using (RNGCryptoServiceProvider rngCryptoServiceProvider = new())
-            {
-                rngCryptoServiceProvider.GetBytes(randomBytes);
-            }
+            RandomNumberGenerator.Fill(randomBytes);
 
             return randomBytes;
         }
@@ -46,7 +43,6 @@ namespace PrintCostCalculator3d.Utilities
         public async Task<byte[]> EncryptAsync(string clearText, string passphrase)
         {
             using Aes aes = Aes.Create();
-            byte[] t = DeriveKeyFromPassword(passphrase);
             aes.Key = DeriveKeyFromPassword(passphrase);
             aes.IV = IV;
             aes.Padding = PaddingMode.PKCS7;

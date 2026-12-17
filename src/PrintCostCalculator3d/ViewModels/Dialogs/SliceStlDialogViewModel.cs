@@ -632,7 +632,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             CommandsView.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(CommandsView);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Slicer3dCommand p) return false;

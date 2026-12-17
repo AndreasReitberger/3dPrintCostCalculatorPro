@@ -401,6 +401,19 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+        static async Task ObserveBackgroundTasksAsync(IEnumerable<Task> tasks)
+        {
+            Task allTasks = Task.WhenAll(tasks);
+            try
+            {
+                await allTasks;
+            }
+            catch (Exception exception)
+            {
+                EventManager.Instance.LogError(allTasks.Exception ?? exception);
+            }
+        }
+
         public async Task RenderMainWindowContentAsync()
         {
             try
@@ -435,10 +448,8 @@ namespace PrintCostCalculator3d.ViewModels
                         CheckForUpdatesAsync(),
                         CheckForNewConfigAsync(),
                     ];
-                    // Don't await this, it keeps the tool from rendering. Process should be done in background
-                    // and awaiting here is not necessary
-                    //await Task.WhenAll(tasks);
-                    Task.WhenAll(tasks);
+                    // Run update checks without delaying server initialization.
+                    _ = ObserveBackgroundTasksAsync(tasks);
                 }
                 InitializePrintServers();
 #if !OpenSource

@@ -6,15 +6,13 @@ namespace PrintCostCalculator3d.Converters
 
     public sealed class DateTimeOffsetToDateTimeConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             try
             {
                 if (value is DateTimeOffset offset)
                 {
-
                     return offset.Date;
-
                 }
                 else return default;
             }
@@ -24,7 +22,7 @@ namespace PrintCostCalculator3d.Converters
             }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             try
             {

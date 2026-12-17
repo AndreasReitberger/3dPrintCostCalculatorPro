@@ -74,7 +74,7 @@ namespace PrintCostCalculator3d.ViewModels
             ManufacturerViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ManufacturerViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Manufacturer p) return false;
@@ -96,7 +96,7 @@ namespace PrintCostCalculator3d.ViewModels
             SupplierViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SupplierViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Supplier p) return false;

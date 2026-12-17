@@ -65,7 +65,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             WorkstepViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not WorkstepViewInfo p) return false;

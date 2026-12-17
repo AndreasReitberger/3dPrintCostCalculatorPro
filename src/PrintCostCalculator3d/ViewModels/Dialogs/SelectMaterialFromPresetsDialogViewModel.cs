@@ -218,7 +218,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             MaterialViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MaterialViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Material3d p) return false;

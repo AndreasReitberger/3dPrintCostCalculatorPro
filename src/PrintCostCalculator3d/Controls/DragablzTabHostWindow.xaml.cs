@@ -24,7 +24,7 @@ namespace PrintCostCalculator3d.Controls
         readonly string _applicationName;
         //readonly ApplicationName _applicationName;
 
-        string _applicationTitle;
+        string _applicationTitle = string.Empty;
         public string ApplicationTitle
         {
             get => _applicationTitle;

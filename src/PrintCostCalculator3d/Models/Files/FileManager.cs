@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Models.Files
     public static class FileManager
     {
         #region Logger
-        public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        public static readonly ILog logger = LogManager.GetLogger(typeof(FileManager));
         #endregion
 
         #region Methods

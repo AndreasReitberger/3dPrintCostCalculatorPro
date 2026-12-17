@@ -1,23 +1,30 @@
 ﻿using System.Reflection;
+using System;
 
 
 namespace PrintCostCalculator3d.Models.Settings
 {
     public static class AssemblyManager
     {
-        public static AssemblyInfo Current { get; set; }
+        static AssemblyInfo? _current;
+
+        public static AssemblyInfo Current => _current ?? throw new InvalidOperationException("Assembly information has not been loaded.");
 
         public static void Load()
         {
             Assembly assembly = Assembly.GetExecutingAssembly();
 
-            AssemblyTitleAttribute? title = assembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false)[0] as AssemblyTitleAttribute;
             AssemblyName name = assembly.GetName();
+            string title = assembly.GetCustomAttribute<AssemblyTitleAttribute>()?.Title
+                ?? name.Name
+                ?? throw new InvalidOperationException("The application assembly has no title.");
+            Version version = name.Version
+                ?? throw new InvalidOperationException("The application assembly has no version.");
 
-            Current = new AssemblyInfo
+            _current = new AssemblyInfo
             {
-                Title = title?.Title,
-                Version = name.Version
+                Title = title,
+                Version = version
             };
         }
     }
