@@ -1,8 +1,4 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-#if AppCenter
-using Microsoft.AppCenter.Analytics;
-using Microsoft.AppCenter.Crashes;
-#endif
 using PrintCostCalculator3d.Enums;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -42,12 +38,6 @@ namespace PrintCostCalculator3d.Models.EventLogger
         #region Properties
 
         [ObservableProperty]
-        public partial bool AllowCrashAnalyticsData { get; set; } = true;
-
-        [ObservableProperty]
-        public partial bool AllowAnalyticsData { get; set; } = true;
-
-        [ObservableProperty]
         public partial bool HasCriticalError { get; set; } = false;
 
         [ObservableProperty]
@@ -75,17 +65,10 @@ namespace PrintCostCalculator3d.Models.EventLogger
 
         #region Methods
         /// <summary>
-        /// Logs an <c>Exception</c> and reports it further to <c>AppCenter</c>,
-        /// if configured.
+        /// Logs an <c>Exception</c>.
         /// </summary>
         /// <param name="exception"><c>Exception</c></param>
-        /// <param name="forceReport"><c>true</c>, to force report to <c>ApPCenter</c></param>
-        /// <param name="dispatcher"><c>IDispatcher</c>, to run log action thread safe/param>
-#if DEBUG
-        public void LogError(Exception exception, bool forceReport = true)
-#else
-        public void LogError(Exception exception, bool forceReport = false)
-#endif
+        public void LogError(Exception exception)
         {
             try
             {
@@ -100,13 +83,6 @@ namespace PrintCostCalculator3d.Models.EventLogger
                         Level = ErrorLevel.Critical,
                         Type = (int)ErrorType.UnhandledException,
                     });
-                    if (AllowCrashAnalyticsData || forceReport)
-                    {
-#if AppCenter
-                        Crashes.TrackError(exception);
-#endif
-                    }
-
                 });
             }
             catch (Exception)
@@ -114,46 +90,23 @@ namespace PrintCostCalculator3d.Models.EventLogger
         }
 
         /// <summary>
-        /// Logs an <c>AppErrorEvent</c> and reports it further to <c>AppCenter</c>,
-        /// if configured.
+        /// Logs an <c>AppErrorEvent</c>.
         /// </summary>
         /// <param name="error"><c>AppErrorEvent</c></param>
-        /// <param name="forceReport"><c>true</c>, to force report to <c>ApPCenter</c></param>
-        /// <param name="dispatcher"><c>IDispatcher</c>, to run log action thread safe/param>
-#if DEBUG
-        public void LogError(AppErrorEvent error, bool forceReport = true)
-#else
-        public void LogError(AppErrorEvent error, bool forceReport = false)
-#endif
+        public void LogError(AppErrorEvent error)
         {
             // Log error
             DispatchManager.UpdateUIThreadSave(() =>
             {
                 Events.Add(error);
-#if DEBUG && AppCenter
-                Crashes.TrackError(error?.Exception);
-#endif
-                if (AllowCrashAnalyticsData || forceReport)
-                {
-#if AppCenter
-                    Crashes.TrackError(error?.Exception);
-#endif
-                }
             });
         }
 
         /// <summary>
-        /// Logs an <c>AppInfoEvent</c> and reports it further to <c>AppCenter</c>,
-        /// if configured.
+        /// Logs an <c>AppInfoEvent</c>.
         /// </summary>
         /// <param name="info"><c>AppInfoEvent</c></param>
-        /// <param name="forceReport"><c>true</c>, to force report to <c>ApPCenter</c></param>
-        /// <param name="dispatcher"><c>IDispatcher</c>, to run log action thread safe/param>
-#if DEBUG
-        public void LogInfo(AppInfoEvent info, bool forceReport = true)
-#else
-        public void LogInfo(AppInfoEvent info, bool forceReport = false)
-#endif
+        public void LogInfo(AppInfoEvent info)
         {
             try
             {
@@ -163,12 +116,6 @@ namespace PrintCostCalculator3d.Models.EventLogger
 #if DEBUG
                     Console.WriteLine($"Info logged: {info.Message}");
 #endif
-                    if (AllowAnalyticsData || forceReport)
-                    {
-#if AppCenter
-                        Analytics.TrackEvent($"Info:{info.Message}");
-#endif
-                    }
                 });
             }
             catch (Exception)
@@ -176,13 +123,10 @@ namespace PrintCostCalculator3d.Models.EventLogger
         }
 
         /// <summary>
-        /// Logs an <c>AppWarningEvent</c> and reports it further to <c>AppCenter</c>,
-        /// if configured.
+        /// Logs an <c>AppWarningEvent</c>.
         /// </summary>
         /// <param name="warning"><c>AppWarningEvent</c></param>
-        /// <param name="forceReport"><c>true</c>, to force report to <c>ApPCenter</c></param>
-        /// <param name="dispatcher"><c>IDispatcher</c>, to run log action thread safe/param>
-        public void LogWarning(AppWarningEvent warning, bool forceReport = false)
+        public void LogWarning(AppWarningEvent warning)
         {
             try
             {
@@ -191,13 +135,6 @@ namespace PrintCostCalculator3d.Models.EventLogger
                     Events.Add(warning);
 #if DEBUG
                     Console.WriteLine($"Warning logged: {warning.Message}");
-#else
-                    if (AllowAnalyticsData || forceReport)
-                    {
-#if AppCenter
-                        Analytics.TrackEvent($"Warning:{warning.Message}");
-#endif
-                    }
 #endif
                 });
             }
@@ -206,17 +143,10 @@ namespace PrintCostCalculator3d.Models.EventLogger
         }
 
         /// <summary>
-        /// Logs an <c>AppEvent</c> and reports it further to <c>AppCenter</c>,
-        /// if configured.
+        /// Logs an <c>AppEvent</c>.
         /// </summary>
         /// <param name="appEvent"><c>AppEvent</c></param>
-        /// <param name="forceReport"><c>true</c>, to force report to <c>ApPCenter</c></param>
-        /// <param name="dispatcher"><c>IDispatcher</c>, to run log action thread safe/param>
-#if DEBUG
-        public void LogEvent(AppEvent appEvent, bool forceReport = true)
-#else
-        public void LogEvent(AppEvent appEvent, bool forceReport = false)
-#endif
+        public void LogEvent(AppEvent appEvent)
         {
             try
             {
@@ -226,13 +156,6 @@ namespace PrintCostCalculator3d.Models.EventLogger
 #if DEBUG
                     Console.WriteLine($"AppEvent logged: {appEvent.Message}");
 #endif
-                    if (AllowAnalyticsData || forceReport)
-                    {
-#if AppCenter
-                        Analytics.TrackEvent($"Event:{appEvent.Message}");
-#endif
-                    }
-
                 });
             }
             catch (Exception)

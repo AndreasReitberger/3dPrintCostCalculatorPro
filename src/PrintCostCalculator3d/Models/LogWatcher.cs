@@ -3,11 +3,9 @@ using log4net.Appender;
 using log4net.Core;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;
-using Syncfusion.XlsIO.Parser.Biff_Records;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
@@ -215,16 +213,6 @@ namespace PrintCostCalculator3d.Models
                 "error" => Strings.Error,
                 _ => log[1],
             };
-#if AppCenter
-            if (tempEvent.Category == Strings.Info)
-            {
-                EventManager.Instance.LogWarning(new AppWarningEvent() { Message = tempEvent.FullMessage });
-            }
-            else if (tempEvent.Category == Strings.Info)
-            {
-                EventManager.Instance.LogInfo(new AppInfoEvent() { Message = tempEvent.FullMessage });
-            }
-#endif
             int maxLogs = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.EventLogger_AmountSavedLogs, 100);
             if (DispatcherObject.Thread != Thread.CurrentThread && DispatcherObject.Thread.IsAlive)
             {
