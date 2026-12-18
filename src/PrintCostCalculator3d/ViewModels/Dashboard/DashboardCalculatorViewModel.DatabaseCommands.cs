@@ -250,7 +250,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                             ApplyCustomAdditions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.Calculation_ApplyCustomAdditions, false);
                             //CustomAdditions = DatabaseHandler.GetSettingsObject<ObservableCollection<CustomAddition>>(settings, ApplicationSettingsKey.Calculation_CustomAdditions, new());
-                            CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
 
                             // OctoPrint
                             ShowOctoPrintFunctions = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.OctoPrint_ShowFunctions, true);
@@ -282,286 +281,33 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        //new public ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrintersView());
         [RelayCommand]
-        async Task LoadPrintersView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingPrinters)
-                    return;
-#if PERFORMANCECHECK
-                string name = nameof(LoadPrintersAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingPrinters = true);
-                    List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
-                        CreatePrinterViewInfos();
-                        IsLoadingPrinters = false;
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadPrintersView() =>
+            RefreshPrintersAsync(() => CreatePrinterViewInfos(), showError: true);
 
-        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
         [RelayCommand]
-        async Task LoadMaterialsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingMaterials)
-                    return;
-#if PERFORMANCECHECK
-                string name = nameof(LoadMaterialsAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingMaterials = true);
-                    List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
-                        CreateMaterialViewInfos();
-                        IsLoadingMaterials = false;
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadMaterialsView() =>
+            RefreshMaterialsAsync(() => CreateMaterialViewInfos(), showError: true);
 
-        //new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersView());
         [RelayCommand]
-        async Task LoadCustomersView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-#if PERFORMANCECHECK
-                string name = nameof(LoadCustomersAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadCustomersView() =>
+            RefreshCustomersAsync(showError: true);
 
-        //public new ICommand LoadCustomAdditionsCommand => new RelayCommand(async (p) => await LoadCustomAdditionsAction());
         [RelayCommand]
-        async Task LoadCustomAdditionsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-#if PERFORMANCECHECK
-                string name = nameof(LoadCustomAdditionsAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? [];
-                        CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadCustomAdditionsView() =>
+            RefreshCustomAdditionsAsync(() => CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged, showError: true);
 
-        //new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsAction());
         [RelayCommand]
-        async Task LoadWorkstepsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingWorksteps)
-                    return;
-#if PERFORMANCECHECK
-                string name = nameof(LoadWorkstepsAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true);
-                    List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
-                        CreateWorkstepViewInfos();
-                        IsLoadingWorksteps = false;
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadWorkstepsView() =>
+            RefreshWorkstepsAsync(() => CreateWorkstepViewInfos(), showError: true);
 
-        //public new ICommand LoadCalculationsCommand => new RelayCommand(async (p) => await LoadCalculationsAction());
         [RelayCommand]
-        async Task LoadCalculationsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingCalculations)
-                    return;
-#if PERFORMANCECHECK
-                string name = nameof(LoadCalculationsAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
-                    List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
-                        CreateCalculationViewInfos();
-                        IsLoadingCalculations = false;
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadCalculationsView() =>
+            RefreshCalculationsAsync(() => CreateCalculationViewInfos(), showError: true);
 
-        //public new ICommand LoadCalculationProfilesCommand => new RelayCommand(async (p) => await LoadCalculationProfilesAction());
         [RelayCommand]
-        async Task LoadCalculationProfilesView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-#if PERFORMANCECHECK
-                string name = nameof(LoadCalculationProfilesAction);
-                Stopwatch watch = new();
-                StopWatchHelper.Start(ref watch, name, logger);
-#endif
-                await Task.Run(async () =>
-                {
-                    List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? [];
-                        CalculationProfile ??= CalculationProfiles?.FirstOrDefault();
-                    });
-                });
-#if PERFORMANCECHECK
-                StopWatchHelper.Stop(ref watch, name, logger);
-                watch = null;
-#endif
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadCalculationProfilesView() =>
+            RefreshCalculationProfilesAsync(() => CalculationProfile ??= CalculationProfiles?.FirstOrDefault(), showError: true);
 
         //public ICommand SaveAsCalculationProfileCommand => new RelayCommand(async (p) => await SaveAsCalculationProfileAction(p));
         [RelayCommand]

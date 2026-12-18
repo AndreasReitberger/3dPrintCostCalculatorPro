@@ -447,228 +447,111 @@ namespace PrintCostCalculator3d.Utilities
         #region Commands
 
         #region Database
-        [RelayCommand]
-        protected async Task LoadPrinters()
-        {
-            try
+        // The dispatcher serializes the loading guard and all binding changes.
+        private Task LoadCollectionAsync<T>(Func<Task<List<T>>> read, Action<ObservableCollection<T>> publish,
+            Action? afterLoad, bool showError, Func<bool>? isLoading = null, Action<bool>? setLoading = null)
+            => DispatchManager.UpdateUIThreadSaveAsync(async () =>
             {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingPrinters)
+                if (isLoading?.Invoke() == true)
                     return;
-                await Task.Run(async () =>
+
+                try
                 {
-                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingPrinters = true);
-                    List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
-                        IsLoadingPrinters = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+                    setLoading?.Invoke(true);
+                    IsBusyCounter++;
+                    var items = await Task.Run(async () => new ObservableCollection<T>(await read().ConfigureAwait(false)));
+                    publish(items);
+                    afterLoad?.Invoke();
+                }
+                catch (Exception exc)
+                {
+                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    EventManager.Instance.LogError(exc);
+                    if (showError && DialogCoordinator != null)
+                        await DialogCoordinator.ShowMessageAsync(this, Strings.DialogExceptionHeadline,
+                            string.Format(Strings.DialogExceptionFormatedContent, exc.Message));
+                }
+                finally
+                {
+                    setLoading?.Invoke(false);
+                    IsBusyCounter--;
+                }
+            });
 
         [RelayCommand]
-        protected async Task LoadMaterials()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingMaterials)
-                    return;
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingMaterials = true);
-                    List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
-                        //CreateMaterialViewInfos();
-                        IsLoadingMaterials = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadPrinters() => RefreshPrintersAsync();
+
+        protected Task RefreshPrintersAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetPrintersWithChildrenAsync(),
+                items => Printers = items, afterLoad, showError,
+                () => IsLoadingPrinters, value => IsLoadingPrinters = value);
 
         [RelayCommand]
-        protected async Task LoadCustomers()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                await Task.Run(async () =>
-                {
-                    List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
-                        //CreateViewInfos();
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadMaterials() => RefreshMaterialsAsync();
+
+        protected Task RefreshMaterialsAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetMaterialsWithChildrenAsync(),
+                items => Materials = items, afterLoad, showError,
+                () => IsLoadingMaterials, value => IsLoadingMaterials = value);
 
         [RelayCommand]
-        protected async Task LoadCustomAdditions()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                await Task.Run(async () =>
-                {
-                    List<CustomAddition> customAdditions = await DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        CustomAdditions = new ObservableCollection<CustomAddition>(customAdditions) ?? [];
-                        //CustomAdditions.CollectionChanged += CustomAdditions_CollectionChanged;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadCustomers() => RefreshCustomersAsync();
+
+        protected Task RefreshCustomersAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetCustomersWithChildrenAsync(),
+                items => Customers = items, afterLoad, showError);
 
         [RelayCommand]
-        protected async Task LoadWorksteps()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingWorksteps)
-                    return;
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingWorksteps = true);
-                    List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
-                        //CreateWorkstepViewInfos();
-                        IsLoadingWorksteps = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadCustomAdditions() => RefreshCustomAdditionsAsync();
+
+        protected Task RefreshCustomAdditionsAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetCustomAdditionsWithChildrenAsync(),
+                items => CustomAdditions = items, afterLoad, showError);
 
         [RelayCommand]
-        protected async Task LoadCalculations()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingCalculations)
-                    return;
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
-                    List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
-                        //CreateCalculationViewInfos();
-                        IsLoadingCalculations = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadWorksteps() => RefreshWorkstepsAsync();
+
+        protected Task RefreshWorkstepsAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync(),
+                items => Worksteps = items, afterLoad, showError,
+                () => IsLoadingWorksteps, value => IsLoadingWorksteps = value);
 
         [RelayCommand]
-        protected async Task LoadCalculationProfiles()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                await Task.Run(async () =>
-                {
-                    List<Calculation3dProfile> profiles = await DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        CalculationProfiles = new ObservableCollection<Calculation3dProfile>(profiles) ?? [];
-                        /*
-                        if (CalculationProfile == null)
-                        {
-                            CalculationProfile = CalculationProfiles?.FirstOrDefault();
-                        }
-                        */
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        protected Task LoadCalculations() => RefreshCalculationsAsync();
+
+        protected Task RefreshCalculationsAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetCalculationsWithChildrenAsync(),
+                items => Calculations = items, afterLoad, showError,
+                () => IsLoadingCalculations, value => IsLoadingCalculations = value);
+
+        [RelayCommand]
+        protected Task LoadCalculationProfiles() => RefreshCalculationProfilesAsync();
+
+        protected Task RefreshCalculationProfilesAsync(Action? afterLoad = null, bool showError = false) =>
+            LoadCollectionAsync(() => DatabaseHandler.Instance.GetCalculationProfilesWithChildrenAsync(),
+                items => CalculationProfiles = items, afterLoad, showError);
         #endregion
 
         #region Firebase
 
         [RelayCommand]
-        protected async Task LoadDataFromFirebase()
+        protected Task LoadDataFromFirebase() => DispatchManager.UpdateUIThreadSaveAsync(async () =>
         {
+            if (IsLoadingFirebase)
+                return;
+
             try
             {
-                Application.Current.Dispatcher.Invoke(() => IsBusyCounter++);
-                if (IsLoadingFirebase)
-                    return;
-                await DispatchManager.UpdateINewTaskAsync(() => IsLoadingFirebase = true);
-                if (!Application.Current.Dispatcher.Thread.IsBackground)
-                {
-                    // Only load in a new task if it's the MainThread.
-                    await Task.Run(OnLoadDataFromFirebaseAsync);
-                }
-                else
-                {
-                    await OnLoadDataFromFirebaseAsync();
-                }
+                IsLoadingFirebase = true;
+                IsBusyCounter++;
+                await OnLoadDataFromFirebaseAsync();
             }
-            catch (Exception exc)
-            {
-                // Log error
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            Application.Current.Dispatcher.Invoke(() =>
+            finally
             {
                 IsLoadingFirebase = false;
                 IsBusyCounter--;
-            });
-        }
+            }
+        });
 
         #region FirebaseAuth
 
@@ -723,12 +606,10 @@ namespace PrintCostCalculator3d.Utilities
 
         protected bool IsDataSyncing() => IsLoading || IsLoadingData || IsLoadingFirebase;
 
-        protected async Task OnLoadDataFromFirebaseAsync()
+        private async Task OnLoadDataFromFirebaseAsync()
         {
             try
             {
-                Application.Current.Dispatcher.Invoke(() => IsLoadingFirebase = true);
-                //AppData.Calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                 AppData.DefaultManufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
                 AppData.DefaultMaterialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
                 AppData.DefaultPrinters = await FirebaseHandler.Instance.GetDefaultPrintersAsync();
@@ -799,20 +680,7 @@ namespace PrintCostCalculator3d.Utilities
                 }
                 AppData.LastRefresh = DateTime.Now;
                 AppData.DataChanged = false;
-                try
-                {
-                    Application.Current.Dispatcher.Invoke(() =>
-                    {
-                        UpdateFromInstanceData();
-                        IsLoadingFirebase = false;
-                    });
-                }
-                catch (Exception exc)
-                {
-                    // Log error
-                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                    EventManager.Instance.LogError(exc);
-                }
+                UpdateFromInstanceData();
             }
             catch (Exception exc)
             {

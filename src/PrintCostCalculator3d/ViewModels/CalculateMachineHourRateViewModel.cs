@@ -182,39 +182,6 @@ namespace PrintCostCalculator3d.ViewModels
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        //public new ICommand LoadPrintersCommand => new RelayCommand(async (p) => await LoadPrinters());
-        /*
-        [RelayCommand]
-        new async Task LoadPrinters()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingPrinters)
-                    return;
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateINewTaskAsync(() => IsLoadingPrinters = true);
-                    List<Printer3d> printers = await DatabaseHandler.Instance.GetPrintersWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Printers = new ObservableCollection<Printer3d>(printers) ?? [];
-                        IsLoadingPrinters = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
-        */
         //public ICommand LoadHourlyMachineRatesCommand => new RelayCommand(async (p) => await LoadHourlyMachineRates());
         [RelayCommand]
         async Task LoadHourlyMachineRates()

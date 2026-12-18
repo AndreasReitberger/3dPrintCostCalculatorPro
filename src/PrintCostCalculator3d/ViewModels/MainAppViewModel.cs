@@ -892,7 +892,7 @@ namespace PrintCostCalculator3d.ViewModels
                         //await SettingsApp.LoadSettingsAsync(dictionary: settings);
                         // Fire an empty event to update the theme changes
                         Instance_UserDataChanged(null, new UserDataChangedEventArgs());
-                        await OnLoadDataFromFirebaseAsync();
+                        await LoadDataFromFirebase();
 
                         List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                         if (materialTypes?.Count == 0)
@@ -920,7 +920,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                         // Get the remote config
                         FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
-                        await DispatchManager.UpdateINewTaskAsync(() => RemoteConfig = config);
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = config);
                     };
                     Func<Task> onFail = async () =>
                     {
@@ -928,7 +928,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
                         }
-                        await DispatchManager.UpdateINewTaskAsync(() => RemoteConfig = new());
+                        await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = new());
                     };
                     string user = string.Empty, password = string.Empty;
 

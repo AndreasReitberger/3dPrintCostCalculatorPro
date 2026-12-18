@@ -110,11 +110,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks =
-                [
-                    LoadMaterialsView(),
-                ];
-                await Task.WhenAll(tasks);
+                await LoadMaterialsView();
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
@@ -152,39 +148,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        //new public ICommand LoadMaterialsCommand => new RelayCommand(async (p) => await LoadMaterialsView());
         [RelayCommand]
-        async Task LoadMaterialsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingMaterials)
-                    return;
-                await Task.Run(async () =>
-                {
-                    IsLoadingMaterials = true;
-                    List<Material3d> materials = await DatabaseHandler.Instance.GetMaterialsWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Materials = new ObservableCollection<Material3d>(materials) ?? [];
-                        CreateViewInfos();
-                    });
-                    IsLoadingMaterials = false;
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadMaterialsView() => RefreshMaterialsAsync(CreateViewInfos, showError: true);
 
         #endregion
 
@@ -205,7 +170,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsView());
+                    await LoadMaterialsView();
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -254,7 +219,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsView());
+                    await LoadMaterialsView();
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -293,7 +258,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, material.Name));
 
                         // Refresh list
-                        await Task.Run(LoadMaterialsView);
+                        await LoadMaterialsView();
                     }
                 }
             }
@@ -322,7 +287,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newMaterial.Name));
 
                     // Refresh list
-                    await Task.Run(LoadMaterialsView);
+                    await LoadMaterialsView();
                 }
             }
             catch (Exception exc)
@@ -352,7 +317,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsView());
+                    await LoadMaterialsView();
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -417,7 +382,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteMaterialAsync(obj.Material);
                     }
                     // Refresh list
-                    await Task.Run(LoadMaterialsView);
+                    await LoadMaterialsView();
                 }
             }
             catch (Exception exc)
@@ -445,7 +410,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedMaterial?.Name, material?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadMaterialsView());
+                    await LoadMaterialsView();
                 }, instance =>
                 {
                     _ = _dialogCoordinator.HideMetroDialogAsync(this, _dialog);

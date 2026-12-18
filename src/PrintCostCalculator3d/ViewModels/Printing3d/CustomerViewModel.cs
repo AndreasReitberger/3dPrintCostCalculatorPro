@@ -99,11 +99,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks =
-                [
-                    LoadCustomersView(),
-                ];
-                await Task.WhenAll(tasks);
+                await LoadCustomersView();
                 await Task.Run(async () =>
                 {
                     Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
@@ -141,35 +137,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        //new public ICommand LoadCustomersCommand => new RelayCommand(async (p) => await LoadCustomersView());
         [RelayCommand]
-        async Task LoadCustomersView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                await Task.Run(async () =>
-                {
-                    List<Customer3d> customers = await DatabaseHandler.Instance.GetCustomersWithChildrenAsync();
-                    //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Customers = new ObservableCollection<Customer3d>(customers) ?? [];
-                        CreateViewInfos();
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await _dialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadCustomersView() => RefreshCustomersAsync(CreateViewInfos, showError: true);
 
         #endregion
 
@@ -189,7 +158,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, customer?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadCustomersView());
+                    await LoadCustomersView();
 
                 }, instance =>
                 {
@@ -309,7 +278,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Customers[Customers.Count - 1].Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadCustomersView());
+                    await LoadCustomersView();
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -352,7 +321,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteCustomerAsync(customer);
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, customer.Name));
                         // Refresh customers
-                        await Task.Run(LoadCustomersView);
+                        await LoadCustomersView();
                     }
                 }
             }
@@ -386,7 +355,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, printer.Name));
                         }
                         // Refresh customers
-                        await Task.Run(LoadCustomersView);
+                        await LoadCustomersView();
                     }
                 }
             }
@@ -421,7 +390,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventDeletedItemFormated, obj.Name));
                     }
                     // Refresh customers
-                    await Task.Run(LoadCustomersView);
+                    await LoadCustomersView();
                     OnPropertyChanged(nameof(Customers));
                 }
             }
@@ -449,7 +418,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadCustomersView());
+                    await LoadCustomersView();
 
                 }, instance =>
                 {
@@ -496,7 +465,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     await DatabaseHandler.Instance.SetCustomerWithChildrenAsync(customer);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, selectedCustomer, customer?.Name));
                     // Refresh
-                    await Task.Run(async () => await LoadCustomersView());
+                    await LoadCustomersView();
 
                 }, instance =>
                 {

@@ -110,11 +110,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                List<Task> tasks =
-                [
-                    LoadWorkstepsView(),
-                ];
-                await Task.WhenAll(tasks);
+                await LoadWorkstepsView();
 
                 /* */
                 await Task.Run(async () =>
@@ -156,38 +152,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
         }
 
-        //new public ICommand LoadWorkstepsCommand => new RelayCommand(async (p) => await LoadWorkstepsView());
         [RelayCommand]
-        async Task LoadWorkstepsView()
-        {
-            try
-            {
-                await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                if (IsLoadingWorksteps)
-                    return;
-                await Task.Run(async () =>
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingWorksteps = true);
-                    List<Workstep> worksteps = await DatabaseHandler.Instance.GetWorkstepsWithChildrenAsync();
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Worksteps = new ObservableCollection<Workstep>(worksteps) ?? [];
-                        CreateViewInfos();
-                        IsLoadingWorksteps = false;
-                    });
-                });
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                _ = await DialogCoordinator.ShowMessageAsync(this,
-                    Strings.DialogExceptionHeadline,
-                    string.Format(Strings.DialogExceptionFormatedContent, exc.Message)
-                    );
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter--);
-        }
+        Task LoadWorkstepsView() => RefreshWorkstepsAsync(CreateViewInfos, showError: true);
 
         #endregion
 
@@ -208,7 +174,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, workstep?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsView());
+                    await LoadWorkstepsView();
                 }, instance =>
                 {
                     DialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -258,7 +224,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, workstep?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsView());
+                    await LoadWorkstepsView();
                 }, instance =>
                 {
                     _childWindow.Close();
@@ -301,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(workstep);
 
                         // Refresh list
-                        await Task.Run(LoadWorkstepsView);
+                        await LoadWorkstepsView();
                     }
                 }
             }
@@ -336,7 +302,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         await DatabaseHandler.Instance.DeleteWorkstepAsync(obj.Workstep);
                     }
                     // Refresh list
-                    await Task.Run(LoadWorkstepsView);
+                    await LoadWorkstepsView();
                 }
             }
             catch (Exception exc)
@@ -364,7 +330,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsView());
+                    await LoadWorkstepsView();
                 }, instance =>
                 {
                     DialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -405,7 +371,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventEditedItemFormated, selectedWorkstep?.Name, workstep?.Name));
 
                     // Refresh list
-                    await Task.Run(async () => await LoadWorkstepsView());
+                    await LoadWorkstepsView();
                 }, instance =>
                 {
                     DialogCoordinator.HideMetroDialogAsync(this, _dialog);
@@ -442,7 +408,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     newWorkstep.Name = string.Format("{0}_{1}", newWorkstep.Name.Split('_')[0], duplicates.Count());
                     await DatabaseHandler.Instance.SetWorkstepWithChildrenAsync(newWorkstep);
                     LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, newWorkstep.Name));
-                    await Task.Run(LoadWorkstepsView);
+                    await LoadWorkstepsView();
                 }
             }
             catch (Exception exc)

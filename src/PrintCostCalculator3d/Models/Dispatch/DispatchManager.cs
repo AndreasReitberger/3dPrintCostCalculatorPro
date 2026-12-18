@@ -1,47 +1,36 @@
-﻿using System.Threading;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using System.Windows;
 
 namespace PrintCostCalculator3d.Models.Dispatch
 {
     public static class DispatchManager
     {
-        #region Properties
         public static void UpdateUIThreadSave(Action action, bool forceUiThread = false)
         {
-            if (Application.Current?.Dispatcher is not null && Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
-            {
-                Application.Current.Dispatcher.Invoke(() =>
-                {
-                    action?.Invoke();
-                });
-            }
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher != null && (forceUiThread || !dispatcher.CheckAccess()))
+                dispatcher.Invoke(action);
             else
-            {
-                action?.Invoke();
-            }
+                action();
         }
+
         public static async Task UpdateUIThreadSaveAsync(Action action, bool forceUiThread = false)
         {
-            if (Application.Current?.Dispatcher is not null && Application.Current.Dispatcher.Thread != Thread.CurrentThread || forceUiThread)
-            {
-                await Application.Current.Dispatcher.InvokeAsync(() =>
-                {
-                    action?.Invoke();
-                });
-            }
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher != null && (forceUiThread || !dispatcher.CheckAccess()))
+                await dispatcher.InvokeAsync(action);
             else
-            {
-                action?.Invoke();
-            }
+                action();
         }
-        public static async Task UpdateINewTaskAsync(Action action)
+
+        // Await both the dispatcher operation and the asynchronous callback.
+        public static async Task UpdateUIThreadSaveAsync(Func<Task> action, bool forceUiThread = false)
         {
-            await Task.Run(() =>
-            {
-                action?.Invoke();
-            });
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher != null && (forceUiThread || !dispatcher.CheckAccess()))
+                await dispatcher.InvokeAsync(action).Task.Unwrap();
+            else
+                await action();
         }
-        #endregion
     }
 }
