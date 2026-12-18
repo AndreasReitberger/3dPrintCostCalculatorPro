@@ -79,7 +79,7 @@ namespace PrintCostCalculator3d.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die https://shatter-box.com/download/3d-print-cost-calculator-2-0?wpdmdl=51061&amp;masterkey=5d983187cab4d ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die https://github.com/AndreasReitberger/3dPrintCostCalculatorPro/releases/latest ähnelt.
         /// </summary>
         public static string LatestReleaseURL {
             get {

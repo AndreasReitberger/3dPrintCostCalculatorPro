@@ -837,19 +837,12 @@ namespace PrintCostCalculator3d.ViewModels
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
             LogHelper.LogInfoThreadSave(logger, Strings.EventCheckForUpdates);
-            if (UseNewUpdateManager)
-            {
-                throw new NotSupportedException("This is not supported yet!");
-            }
-            else
-            {
-                Updater updater = new();
-                updater.UpdateAvailable += Updater_UpdateAvailable;
-                updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
-                updater.Error += Updater_Error;
-                await Task.Delay(10);
-                updater.Check();
-            }
+            Updater updater = new();
+            updater.UpdateAvailable += Updater_UpdateAvailable;
+            updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
+            updater.Error += Updater_Error;
+            await Task.Delay(10);
+            updater.Check();
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
             watch = null;
@@ -1321,17 +1314,9 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (UseNewUpdateManager)
-                {
-                    throw new NotSupportedException("This is not supported yet!");
-                }
-                else
-                {
-                    string uri = (string)url;
-                    ConfirmExternalUriHelper.OpenExternalUri(uri);
-                    LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenUri, uri);
-                }
-
+                string uri = (string)url;
+                ConfirmExternalUriHelper.OpenExternalUri(uri);
+                LogHelper.LogInfoFormatThreadSave(logger, Strings.EventOpenUri, uri);
             }
             catch (Exception exc)
             {
