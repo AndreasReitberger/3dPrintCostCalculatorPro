@@ -73,7 +73,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #endregion
 
         #region 3dModel
-        HelixToolkitScene scene;
+        HelixToolkitScene? scene;
         public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
         public ObservableCollection<Animation> Animations { get; } = [];
 
@@ -104,6 +104,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         [ObservableProperty]
         public partial bool IsLoadingStl { get; set; } = false;
+
+        [ObservableProperty]
+        public partial bool IsSceneLoaded { get; set; } = false;
 
         [ObservableProperty]
         public partial Stl? StlFile { get; set; }
@@ -511,13 +514,20 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
             StopAnimation();
 
+            IsSceneLoaded = false;
             IsLoadingStl = true;
             LogHelper.LogInfoThreadSave(logger, $"Start loading stl file for 3d viewer: {path}");
             _ = Task.Run(() =>
               {
                   Importer loader = new();
                   loader.AssimpExceptionOccurred += Loader_AssimpExceptionOccurred;
-                  HelixToolkitScene res = loader.Load(path);
+                  using System.IO.FileStream fileStream = System.IO.File.OpenRead(path);
+                  string formatHint = System.IO.Path.GetExtension(path).TrimStart('.');
+                  ErrorCode importResult = loader.Load(fileStream, path, formatHint, out HelixToolkitScene res, null);
+                  if (importResult != ErrorCode.Succeed)
+                  {
+                      throw new System.IO.InvalidDataException($"Assimp could not import the STL file '{path}'. Import result: {importResult}.");
+                  }
                   LogHelper.LogInfoThreadSave(logger, $"Result from stl file: {res?.Root?.Name}");
                   return res;
               }).ContinueWith((result) =>
@@ -549,19 +559,28 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                   }
                               }
 
-                              _ = GroupModel.AddNode(scene.Root);
-                              if (scene.HasAnimation)
+                              if (GroupModel.AddNode(scene.Root))
                               {
-                                  foreach (Animation ani in scene.Animations)
+                                  if (scene.HasAnimation)
                                   {
-                                      Animations.Add(ani);
+                                      foreach (Animation ani in scene.Animations)
+                                      {
+                                          Animations.Add(ani);
+                                      }
                                   }
+                                  foreach (SceneNode n in scene.Root.Traverse())
+                                  {
+                                      n.Tag = new AttachedNodeViewModel(n);
+                                  }
+                                  IsSceneLoaded = true;
+                                  LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
                               }
-                              foreach (SceneNode n in scene.Root.Traverse())
+                              else
                               {
-                                  n.Tag = new AttachedNodeViewModel(n);
+                                  const string message = "Failed to add the STL scene root to the Helix viewport.";
+                                  LogHelper.LogErrorThreadSave(logger, message);
+                                  EventManager.Instance.LogError(new InvalidOperationException(message));
                               }
-                              LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
                           }
                           else
                           {
@@ -594,6 +613,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
+                IsSceneLoaded = false;
                 if (scene is not null)
                 {
                     Animations.Clear();
