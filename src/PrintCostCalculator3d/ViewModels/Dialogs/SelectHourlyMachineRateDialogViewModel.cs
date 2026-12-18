@@ -37,18 +37,8 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             MHRViews.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(MHRViews);
-            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not MachineHourRateViewInfo p) return false;
-                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower());
-                else
-                {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.MachineHourRate.Name.ToLower().Contains);
-                }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<MachineHourRateViewInfo>(
+                value, rate => rate.Name, rate => rate.MachineHourRate?.Name);
         }
 
         #endregion

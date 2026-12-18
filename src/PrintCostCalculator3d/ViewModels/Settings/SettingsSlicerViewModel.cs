@@ -91,12 +91,8 @@ namespace PrintCostCalculator3d.ViewModels
             SlicerViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SlicerViews);
-            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not SlicerViewInfo p) return false;
-                return p.Name.Contains(value);
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<SlicerViewInfo>(
+                value, slicer => slicer.Name);
         }
 
         [ObservableProperty]
@@ -107,24 +103,8 @@ namespace PrintCostCalculator3d.ViewModels
             SlicerCommandViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SlicerCommandViews);
-            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                try
-                {
-                    if (o is not Slicer3dCommand scmd) return false;
-                    string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                    if (patterns.Length == 1 || patterns.Length == 0)
-                        return scmd.Name.ToLower().Contains(value.ToLower());
-                    else
-                    {
-                        return (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Name.ToLower().Contains)) ||
-                                (!string.IsNullOrEmpty(scmd.Name) && patterns.Any(scmd.Slicer.SlicerName.ToString().ToLower().Contains));
-                    }
-                }
-                catch (Exception)
-                { return false; }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<Slicer3dCommand>(
+                value, command => command.Name, command => command.Slicer?.SlicerName.ToString());
         }
         #endregion
 

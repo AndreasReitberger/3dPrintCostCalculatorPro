@@ -637,18 +637,6 @@ namespace PrintCostCalculator3d.Models.Database
             return new Tuple<T, TimeSpan?>(result, timer?.Elapsed);
         }
 
-        public static T StopWatchFunction<T>(Func<Task<T>> action, out TimeSpan? duration) where T : class
-        {
-            Stopwatch timer = new();
-            timer.Start();
-            T result = Task.Run(async () => await action()).Result;
-
-            timer.Stop();
-            duration = timer?.Elapsed;
-
-            return result;
-        }
-
         public static TimeSpan? StopWatchAction(Action action)
         {
             Stopwatch timer = new();

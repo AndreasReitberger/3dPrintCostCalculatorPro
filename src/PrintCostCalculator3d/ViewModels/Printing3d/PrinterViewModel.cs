@@ -66,18 +66,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not PrinterViewInfo p) return false;
-                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower());
-                else
-                {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Printer.Manufacturer.Name.ToLower().Contains);
-                }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<PrinterViewInfo>(
+                value, printer => printer.Name, printer => printer.Printer?.Manufacturer?.Name);
         }
 
         #endregion
