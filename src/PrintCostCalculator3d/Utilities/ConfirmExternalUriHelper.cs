@@ -8,7 +8,7 @@ namespace PrintCostCalculator3d.Utilities
     public static class ConfirmExternalUriHelper
     {
         #region Logger
-        public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        public static readonly ILog logger = LogManager.GetLogger(typeof(ConfirmExternalUriHelper));
         #endregion
 
         public static bool OpenExternalUri(string uri)

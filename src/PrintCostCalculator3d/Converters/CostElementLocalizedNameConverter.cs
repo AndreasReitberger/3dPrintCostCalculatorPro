@@ -8,9 +8,9 @@ namespace PrintCostCalculator3d.Converters
     public sealed class CostElementLocalizedNameConverter : IValueConverter
     {
         /* Translate the name of the accent */
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            string str = value as string;
+            string? str = value as string;
             if ((string.IsNullOrEmpty(str)))
                 return "No valid string passed!";
 
@@ -39,7 +39,7 @@ namespace PrintCostCalculator3d.Converters
             }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }

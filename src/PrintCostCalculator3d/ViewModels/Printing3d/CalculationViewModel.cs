@@ -615,38 +615,32 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 CalculationViews.Refresh();
 
                 ICollectionView view = CollectionViewSource.GetDefaultView(CalculationViews);
-                IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
+                string searchText = SearchText ?? string.Empty;
+                string[] patterns = searchText.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 view.Filter = o =>
                 {
-                    Calculation3d? current = o as Calculation3d;
-                    List<bool> matches = [];
-                    if (!string.IsNullOrEmpty(SearchText))
+                    if (o is not Calculation3d current)
+                        return false;
+
+                    if (string.IsNullOrEmpty(searchText))
+                        return true;
+
+                    if (patterns.Length <= 1)
                     {
-                        string[] patterns = SearchText.ToLower().Split([";"], StringSplitOptions.RemoveEmptyEntries);
-                        if (patterns.Length == 1 || patterns.Length == 0)
-                        {
-                            string cleanedSearchText = patterns.FirstOrDefault() ?? SearchText;
-                            matches.Add(current.Id.ToString().ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.Name.ToLower().Contains(cleanedSearchText.ToLower())
-                                || current.Printers.Any(item => item.Name.ToLower().Contains(cleanedSearchText.ToLower()))
-                                || current.Materials.Any(item => item.Name.ToLower().Contains(cleanedSearchText.ToLower()))
-                                || current.Customer.FullName.ToLower().Contains(cleanedSearchText.ToLower())
-                                );
-                        }
-                        else
-                        {
-                            matches.Add(patterns.Any(current.Id.ToString().ToLower().Contains)
-                                || patterns.Any(current.Name.ToLower().Contains)
-                                //|| patterns.Any(current.LastName.ToLower().Contains)
-                                //|| patterns.Any(current.Materials.Any(item => item.Name.ToLower().Contains)
-                                || patterns.Any(current.Customer.FullName.ToLower().Contains)
-                                );
-                        }
+                        string searchTerm = patterns.FirstOrDefault() ?? searchText;
+                        return current.Id.ToString().Contains(searchTerm, StringComparison.OrdinalIgnoreCase)
+                            || current.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true
+                            || current.Printers?.Any(item =>
+                                item.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true) == true
+                            || current.Materials?.Any(item =>
+                                item.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true) == true
+                            || current.Customer?.FullName?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true;
                     }
-                    // If no filter is applied, all results are true
-                    if (matches.Count == 0) return true;
-                    // Return true if all cases are matching
-                    return matches.All(match => match is true);
+
+                    return patterns.Any(pattern =>
+                        current.Id.ToString().Contains(pattern, StringComparison.OrdinalIgnoreCase)
+                        || current.Name?.Contains(pattern, StringComparison.OrdinalIgnoreCase) == true
+                        || current.Customer?.FullName?.Contains(pattern, StringComparison.OrdinalIgnoreCase) == true);
                 };
                 //FilteredCount = view.Cast<object>().Count();
             }

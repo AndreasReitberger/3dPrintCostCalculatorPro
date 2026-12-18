@@ -20,7 +20,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
     public class PdfHandler
     {
         #region Variables
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(PdfHandler));
         #endregion
 
         #region Methods
@@ -998,15 +998,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 graphics.DrawString(watermarkString, fontBody, PdfBrushes.Black, new PointF((totalWidth - watermarkStringSize.Width) / 2, bounds.Height - watermarkStringSize.Height));
             }
 
-            // Google Font Attribution
-            // Added to About => Resources
-            if (false)
-            {
-                string attributionString = "Roboto Google Font - License APACHE LICENSE, VERSION 2.0";
-                SizeF attributionStringSize = fontBody.MeasureString(attributionString);
-                graphics.DrawString(attributionString, fontBody, PdfBrushes.Black, new PointF((totalWidth - attributionStringSize.Width) / 2, bounds.Height - attributionStringSize.Height));
-            }
-
             FileInfo info = new(target);
             document.Save(target);
             document.Close(true);
@@ -1339,14 +1330,6 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 graphics.DrawString(watermarkString, fontBody, PdfBrushes.Black, new PointF((totalWidth - watermarkStringSize.Width) / 2 - leftMargin, totalHeight - 100));
             }
 
-            // Google Font Attribution
-            // Added to About => Resources
-            if (false)
-            {
-                string attributionString = "Roboto Google Font - License APACHE LICENSE, VERSION 2.0";
-                SizeF attributionStringSize = fontBody.MeasureString(attributionString);
-                graphics.DrawString(attributionString, fontBody, PdfBrushes.Black, new PointF((totalWidth - attributionStringSize.Width) / 2, bounds.Height - attributionStringSize.Height));
-            }
             // Add a single page for each calculation
             if (settings.AddExtendedCalcReportPage)
             {

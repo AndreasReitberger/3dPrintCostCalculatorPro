@@ -53,7 +53,7 @@ namespace PrintCostCalculator3d.Utilities
 #endregion
 
         #region Logger
-        public static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        public static readonly ILog logger = LogManager.GetLogger(typeof(ViewModelBase));
         #endregion
 
         #region Global Properties
@@ -157,7 +157,7 @@ namespace PrintCostCalculator3d.Utilities
 #if FirebaseAuth
             //if(!IsDataSyncing() && (!newValue?.Equals(oldValue) ?? true))
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateCalculationsAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateCalculationsAsync(value.ToList());
 #endif
         }
 
@@ -168,7 +168,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateCustomersAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateCustomersAsync(value.ToList());
 #endif
         }
 
@@ -179,7 +179,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateManufacturersAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateManufacturersAsync(value.ToList());
 #endif
         }
 
@@ -190,7 +190,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdatePrintersAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdatePrintersAsync(value.ToList());
 #endif
         }
 
@@ -201,7 +201,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateMaterialsAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateMaterialsAsync(value.ToList());
 #endif
         }
 
@@ -212,7 +212,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateMaterialTypesAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateMaterialTypesAsync(value.ToList());
 #endif
         }
 
@@ -223,7 +223,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateWorkstepsAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateWorkstepsAsync(value.ToList());
 #endif
         }
 
@@ -234,7 +234,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateWorkstepCategoriesAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateWorkstepCategoriesAsync(value.ToList());
 #endif
         }
 
@@ -245,7 +245,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateHourlyMachineRatesAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateHourlyMachineRatesAsync(value.ToList());
 #endif
         }
 
@@ -256,7 +256,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateFilesAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateFilesAsync(value.ToList());
 #endif
         }
 
@@ -267,7 +267,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateCalculationProfilesAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateCalculationProfilesAsync(value.ToList());
 #endif
         }
 
@@ -278,7 +278,7 @@ namespace PrintCostCalculator3d.Utilities
         {
 #if FirebaseAuth
             if (!IsDataSyncing())
-                FirebaseHandler.Instance.AddOrUpdateItemsAsync(value?.ToList());
+                FirebaseHandler.Instance.AddOrUpdateItemsAsync(value.ToList());
 #endif
         }
 

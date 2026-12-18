@@ -150,8 +150,7 @@ namespace PrintCostCalculator3d.Models.Settings
             byte[] salt = Generate256BitsOfRandomEntropy();
             byte[] iv = Generate256BitsOfRandomEntropy();
 
-            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, Iterations);
-            byte[] key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            byte[] key = Rfc2898DeriveBytes.Pbkdf2(password, salt, Iterations, HashAlgorithmName.SHA1, KeySize / 8);
 
             using RijndaelManaged rijndaelManaged = new();
             rijndaelManaged.BlockSize = 256;
@@ -180,8 +179,7 @@ namespace PrintCostCalculator3d.Models.Settings
             byte[] iv = [.. cipherWithSaltAndIv.Skip(KeySize / 8).Take(KeySize / 8)]; // Skip 32 bytes, take 32 Bytes iv
             byte[] cipher = [.. cipherWithSaltAndIv.Skip((KeySize / 8) * 2).Take(cipherWithSaltAndIv.Length - ((KeySize / 8) * 2))]; // Skip 64 bytes, take cipher bytes (length - 64)
 
-            using Rfc2898DeriveBytes rfc2898DeriveBytes = new(password, salt, Iterations);
-            byte[] key = rfc2898DeriveBytes.GetBytes(KeySize / 8); // 256 Bits / 8 Bits = 32 Bytes
+            byte[] key = Rfc2898DeriveBytes.Pbkdf2(password, salt, Iterations, HashAlgorithmName.SHA1, KeySize / 8);
 
             using RijndaelManaged rijndaelManaged = new();
             rijndaelManaged.BlockSize = 256;
@@ -203,10 +201,7 @@ namespace PrintCostCalculator3d.Models.Settings
         static byte[] Generate256BitsOfRandomEntropy()
         {
             byte[] randomBytes = new byte[32]; // 32 * 8 = 256 Bits.
-            using (RNGCryptoServiceProvider rngCryptoServiceProvider = new())
-            {
-                rngCryptoServiceProvider.GetBytes(randomBytes);
-            }
+            RandomNumberGenerator.Fill(randomBytes);
 
             return randomBytes;
         }

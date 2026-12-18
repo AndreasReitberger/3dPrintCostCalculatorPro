@@ -5,7 +5,7 @@ namespace PrintCostCalculator3d.Controls
 {
     public class DragablzTabItem : ViewModelBase
     {
-        string _header;
+        string _header = string.Empty;
         public string Header
         {
             get => _header;

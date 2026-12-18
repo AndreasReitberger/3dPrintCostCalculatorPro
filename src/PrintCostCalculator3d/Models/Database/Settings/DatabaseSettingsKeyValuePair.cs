@@ -9,9 +9,9 @@ namespace PrintCostCalculator3d.Models.Database.Settings
     {
         #region Properties
         [PrimaryKey]
-        public string Key { get; set; }
-        public string JsonValue { get; set; }
-        public string ValueType { get; set; }
+        public string Key { get; set; } = string.Empty;
+        public string JsonValue { get; set; } = string.Empty;
+        public string ValueType { get; set; } = string.Empty;
         #endregion
 
         #region Constructor
@@ -20,13 +20,13 @@ namespace PrintCostCalculator3d.Models.Database.Settings
         {
             Key = key.ToString();
             JsonValue = value;
-            ValueType = value?.GetType().Name;
+            ValueType = value?.GetType().Name ?? string.Empty;
         }
         public DatabaseSettingsKeyValuePair(ApplicationSettingsKey key, object value)
         {
             Key = key.ToString();
             JsonValue = JsonConvertHelper.ToSettingsString(value);
-            ValueType = value?.GetType().Name;
+            ValueType = value?.GetType().Name ?? string.Empty;
         }
         #endregion
 

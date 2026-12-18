@@ -28,7 +28,7 @@ namespace PrintCostCalculator3d
         Mutex? _mutex;
         DispatcherTimer? _dispatcherTimer;
 
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(App));
 #if !OpenSource
         readonly SharedLicenseManager LicenseManager = SharedLicenseManager.Instance;
 #endif
@@ -126,7 +126,8 @@ namespace PrintCostCalculator3d
                             }
                             else
                             {
-                                Directory.CreateDirectory(fileInfo?.DirectoryName);
+                                if (!string.IsNullOrEmpty(fileInfo.DirectoryName))
+                                    Directory.CreateDirectory(fileInfo.DirectoryName);
                             }
                         }
                     }
@@ -165,7 +166,8 @@ namespace PrintCostCalculator3d
                     Models.EventLogger.EventManager.Instance.LogError(exc);
                 }
                 // Load localization (requires settings to be loaded first)               
-                string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode);
+                string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode)
+                    ?? GlobalStaticConfiguration.DefaultLanguageCode;
                 bool overwriteCurrencySymbol = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteCurrencySymbol, false);
 
                 CultureInfo culture = LocalizationManager.GetInstance(cultureCode).Culture;
@@ -180,7 +182,7 @@ namespace PrintCostCalculator3d
                                 .Where(c => !c.IsNeutralCulture && c.Name == overwriteCultureCode).FirstOrDefault();
 
                     bool overwriteNumberFormats = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.General_OverwriteNumberFormats, false);
-                    if (overwriteNumberFormats)
+                    if (overwriteNumberFormats && temp is not null)
                     {
                         culture.NumberFormat = temp.NumberFormat;
                     }

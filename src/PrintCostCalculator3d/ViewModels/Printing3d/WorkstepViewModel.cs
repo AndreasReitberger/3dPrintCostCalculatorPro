@@ -65,18 +65,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
             WorkstepViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(WorkstepViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not WorkstepViewInfo p) return false;
-                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower());
-                else
-                {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.Workstep.Category.Name.ToLower().Contains);
-                }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<WorkstepViewInfo>(
+                value, workstep => workstep.Name, workstep => workstep.Workstep?.Category?.Name);
         }
 
         #endregion 

@@ -1,17 +1,18 @@
 ﻿using AndreasReitberger.Parser.Gcode;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Highlighting;
-using ICSharpCode.AvalonEdit.Utils;
 using PrintCostCalculator3d.Models.SyntaxHighlighting;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace PrintCostCalculator3d.ViewModels
 {
     public partial class CodeEditorViewModel : PaneViewModel
     {
+        sealed record EditorFileMetadata(string Extension, bool IsReadOnly);
 
         #region Properties
         [ObservableProperty]
@@ -35,7 +36,7 @@ namespace PrintCostCalculator3d.ViewModels
         [NotifyPropertyChangedFor(nameof(Title))]
         [NotifyPropertyChangedFor(nameof(FileName))]
         public partial string FilePath { get; set; } = string.Empty;
-        partial void OnFilePathChanged(string value) => ReadFile(value);
+        partial void OnFilePathChanged(string value) => _ = ReadFileAsync(value);
 
         public string FileName => string.IsNullOrEmpty(FilePath)
                     ? string.Format("{0}{1}", Strings.New, IsDirty ? "*" : string.Empty)
@@ -106,40 +107,53 @@ namespace PrintCostCalculator3d.ViewModels
             Gcode = file;
             if (Gcode is not null)
             {
-                ReadFile(Gcode.FilePath);
+                FilePath = Gcode.FilePath;
             }
         }
         #endregion
 
         #region Methods
 
-        void ReadFile(string filePath)
+        async Task ReadFileAsync(string filePath)
         {
-            if (File.Exists(filePath))
+            try
             {
-                string ext = Path.GetExtension(filePath);
-                Document = new TextDocument();
-                HighlightDef = HighlightingManager.Instance.GetDefinitionByExtension(ext);
-                IsDirty = false;
-                IsReadOnly = false;
-                ShowLineNumbers = false;
-                WordWrap = false;
-
-                // Check file attributes and set to read-only if file attributes indicate that
-                if ((File.GetAttributes(filePath) & FileAttributes.ReadOnly) != 0)
+                EditorFileMetadata? metadata = await Task.Run(() =>
                 {
-                    IsReadOnly = true;
-                    IsReadOnlyReason = "This file cannot be edit because another process is currently writting to it.\n" +
-                                            "Change the file access permissions or save the file in a different location if you want to edit it.";
-                }
+                    if (!File.Exists(filePath))
+                        return null;
 
-                using (FileStream fs = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                    return new EditorFileMetadata(
+                        Path.GetExtension(filePath),
+                        (File.GetAttributes(filePath) & FileAttributes.ReadOnly) != 0);
+                }).ConfigureAwait(false);
+
+                if (metadata is null)
+                    return;
+
+                string content = await File.ReadAllTextAsync(filePath, Encoding.UTF8).ConfigureAwait(false);
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
-                    using StreamReader reader = FileReader.OpenStream(fs, Encoding.UTF8);
-                    Document = new TextDocument(reader.ReadToEnd());
-                }
+                    if (!string.Equals(FilePath, filePath, StringComparison.OrdinalIgnoreCase))
+                        return;
 
-                ContentId = FilePath;
+                    Document = new TextDocument(content);
+                    HighlightDef = HighlightingManager.Instance.GetDefinitionByExtension(metadata.Extension);
+                    IsDirty = false;
+                    IsReadOnly = metadata.IsReadOnly;
+                    IsReadOnlyReason = metadata.IsReadOnly
+                        ? "This file cannot be edit because another process is currently writting to it.\n" +
+                          "Change the file access permissions or save the file in a different location if you want to edit it."
+                        : string.Empty;
+                    ShowLineNumbers = false;
+                    WordWrap = false;
+                    ContentId = filePath;
+                });
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
             }
         }
         #endregion  

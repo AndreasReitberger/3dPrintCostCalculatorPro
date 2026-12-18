@@ -16,7 +16,7 @@ namespace PrintCostCalculator3d.Models.GCode
     public static class GcodeChannelWorker
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(GcodeChannelWorker));
         #endregion
 
         public static async Task ProcessGcodesAsync(List<List<string>> filesList, IProgress<int> overallProg)

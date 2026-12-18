@@ -165,7 +165,7 @@ namespace PrintCostCalculator3d.ViewModels
             ModelViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 OctoPrintModelViewInfo? modelInfo = o as OctoPrintModelViewInfo;

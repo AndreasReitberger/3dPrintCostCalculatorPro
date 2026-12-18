@@ -7,18 +7,18 @@ namespace PrintCostCalculator3d.Models.Settings
     public class LocalizationInfo
     {
 
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
 
-        public string NativeName { get; set; }
+        public string NativeName { get; set; } = string.Empty;
 
-        public Uri FlagUri { get; set; }
-
-
-        public string Translator { get; set; }
+        public Uri? FlagUri { get; set; }
 
 
-        public string Code { get; set; }
+        public string Translator { get; set; } = string.Empty;
+
+
+        public string Code { get; set; } = string.Empty;
 
 
         public double PercentTranslated { get; set; }

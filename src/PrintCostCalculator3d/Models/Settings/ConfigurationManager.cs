@@ -7,7 +7,13 @@ namespace PrintCostCalculator3d.Models.Settings
     [SupportedOSPlatform("windows")]
     public static class ConfigurationManager
     {
-        public static ConfigurationInfo? Current { get; set; }
+        static ConfigurationInfo? _current;
+
+        public static ConfigurationInfo Current
+        {
+            get => _current ?? throw new InvalidOperationException("Configuration has not been detected.");
+            private set => _current = value;
+        }
 
         public static void Detect()
         {

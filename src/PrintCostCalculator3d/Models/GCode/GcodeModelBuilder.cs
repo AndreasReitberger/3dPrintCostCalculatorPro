@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Media.Media3D;
 using HelixToolkit.Wpf;
 using HelixToolkit.SharpDX.Core;
@@ -10,13 +9,14 @@ using log4net;
 using AndreasReitberger.Parser.Gcode.Interfaces;
 using AndreasReitberger.Parser.Gcode;
 using EventManager = PrintCostCalculator3d.Models.EventLogger.EventManager;
+using PrintCostCalculator3d.Models.Dispatch;
 
 namespace PrintCostCalculator3d.Models.GCode
 {
     public class GcodeModelBuilder : IGcodeModelBuilder
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(GcodeModelBuilder));
         #endregion
 
         #region Instance
@@ -49,38 +49,24 @@ namespace PrintCostCalculator3d.Models.GCode
         #region Public
         public async Task<List<LineBuilder>> BuildGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
-            gcode.IsWorking = true;
-            List<LineBuilder> lineBuilders = new();
-            SortedDictionary<double, LineBuilder> gcodeLayers = [];
-
+            List<LineBuilder> lineBuilders = [];
+            await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = true);
             try
             {
                 List<List<GcodeCommandLine>> Commands = gcode.Commands;
-                await Task.Run(() =>
+                double[] layerHeights = [.. gcode.ZHeights.Keys];
+                lineBuilders = await Task.Run(() =>
                 {
+                    SortedDictionary<double, LineBuilder> gcodeLayers = [];
                     try
                     {
-                        List<LinesVisual3D> temp = new();
-                        int i = 0;
-                        foreach (List<GcodeCommandLine> commands in Commands)
+                        for (int i = 0; i < Commands.Count; i++)
                         {
-                            double z = gcode.ZHeights.Keys.ElementAt(i);
-
-                            Application.Current.Dispatcher.Invoke((() =>
-                            {
-                                LineBuilder builder = BuildLineFromCommands(commands, z);
-                                gcodeLayers.Add(z, builder);
-                            }));
-
-                            if (prog is not null)
-                            {
-                                double test = (((double)i / Commands.Count) * 100f);
-                                if (i < Commands.Count - 1)
-                                    prog.Report(Convert.ToInt32(test));
-                                else
-                                    prog.Report(100);
-                            }
-                            i++;
+                            double z = layerHeights[i];
+                            gcodeLayers.Add(z, BuildLineFromCommands(Commands[i], z));
+                            prog?.Report(i < Commands.Count - 1
+                                ? Convert.ToInt32((double)i / Commands.Count * 100)
+                                : 100);
                         }
                     }
                     catch (Exception exc)
@@ -88,60 +74,50 @@ namespace PrintCostCalculator3d.Models.GCode
                         LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         EventManager.Instance.LogError(exc);
                     }
+
+                    return gcodeLayers.Values.ToList();
                 });
-                Application.Current.Dispatcher.Invoke(() =>
-                {
-                    gcode.LayerModelGenerated = true;
-                    lineBuilders = [.. gcodeLayers.Select(pair => pair.Value)];
-                });
+                await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.LayerModelGenerated = true);
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            gcode.IsWorking = false;
+            finally
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = false);
+            }
             return lineBuilders;
         }
 
         public async Task<List<LinesVisual3D>> Create2dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
-            gcode.IsWorking = true;
-            List<LinesVisual3D> list = new();
-            //var line = new LinesVisual3D();
-            SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
-            //ConcurrentBag<LinesVisual3D> layers = new ConcurrentBag<LinesVisual3D>();
+            List<LinesVisual3D> list = [];
+            await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = true);
             try
             {
                 List<List<GcodeCommandLine>> Commands = gcode.Commands;
-                await Task.Run(() =>
+                double[] layerHeights = [.. gcode.ZHeights.Keys];
+                SortedDictionary<double, Point3DCollection> gcodeLayers = await Task.Run(() =>
                 {
+                    SortedDictionary<double, Point3DCollection> result = [];
                     try
                     {
-                        List<LinesVisual3D> temp = new();
-                        int i = 0;
-                        //foreach (List<GCodeCommand> commands in Commands)
-                        foreach (List<GcodeCommandLine> commands in Commands)
+                        for (int i = 0; i < Commands.Count; i++)
                         {
-                            double z = gcode.ZHeights.Keys.ElementAt(i);
-                            List<Point3D> pointsPerLayer = GetLayerPointsCollection(commands, z);
+                            double z = layerHeights[i];
+                            List<Point3D> pointsPerLayer = GetLayerPointsCollection(Commands[i], z);
                             if (pointsPerLayer.Count > 0)
                             {
-                                Application.Current.Dispatcher.Invoke((() =>
-                                {
-                                    gcodeLayers.Add(z, new LinesVisual3D() { Points = new Point3DCollection(pointsPerLayer) });
-                                    //layers.Add(new LinesVisual3D() { Points = new Point3DCollection(pointsPerLayer) });
-                                }));
+                                Point3DCollection points = new(pointsPerLayer);
+                                points.Freeze();
+                                result.Add(z, points);
                             }
-                            if (prog is not null)
-                            {
-                                float test = (((float)i / Commands.Count) * 100f);
-                                if (i < Commands.Count - 1)
-                                    prog.Report(Convert.ToInt32(test));
-                                else
-                                    prog.Report(100);
-                            }
-                            i++;
+
+                            prog?.Report(i < Commands.Count - 1
+                                ? Convert.ToInt32((double)i / Commands.Count * 100)
+                                : 100);
                         }
                     }
                     catch (Exception exc)
@@ -149,145 +125,84 @@ namespace PrintCostCalculator3d.Models.GCode
                         LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                         EventManager.Instance.LogError(exc);
                     }
+
+                    return result;
                 });
-                /**/
-                Application.Current.Dispatcher.Invoke(() =>
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
+                    list = [.. gcodeLayers.Values.Select(points => new LinesVisual3D { Points = points })];
                     gcode.LayerModelGenerated = true;
-                    list = [.. gcodeLayers.Select(pair => pair.Value)];
                 });
-                //list = layers.ToList();
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            gcode.IsWorking = false;
+            finally
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = false);
+            }
             return list;
         }
 
         public async Task<List<LinesVisual3D>> Create3dGcodeLayerModelListAsync(Gcode gcode, IProgress<int> prog)
         {
-            gcode.IsWorking = true;
-            List<LinesVisual3D> list = new();
-
-            SortedDictionary<double, LinesVisual3D> gcodeLayers = [];
-
+            List<LinesVisual3D> list = [];
+            await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = true);
             try
             {
                 List<List<GcodeCommandLine>> Commands = gcode.Commands;
-                LinesVisual3D normalmoves = new();
-                LinesVisual3D rapidmoves = new();
-                LinesVisual3D wirebox = new();
-
-                await Task.Run(() =>
+                double[] layerHeights = [.. gcode.ZHeights.Keys];
+                Point3DCollection normalMoves = await Task.Run(() =>
                 {
-                    List<LinesVisual3D> temp = new();
-                    int i = 0;
-
-                    foreach (List<GcodeCommandLine> commands in Commands)
+                    Point3DCollection points = [];
+                    try
                     {
-                        double z = gcode.ZHeights.Keys.ElementAt(i);
-                        for (int j = 0; j < commands.Count; j++)
+                        for (int i = 0; i < Commands.Count; i++)
                         {
-                            GcodeCommandLine cmd = commands[j];
-                            if (cmd.Command != "g0" && cmd.Command != "g1" && cmd.Command != "g2" && cmd.Command != "g3")
-                                continue;
-
-                            double x_prev = !double.IsInfinity(cmd.PrevX) ? cmd.PrevX : 0;
-                            double y_prev = !double.IsInfinity(cmd.PrevY) ? cmd.PrevY : 0;
-                            double z_prev = !double.IsInfinity(cmd.PrevZ) ? cmd.PrevZ : 0;
-                            double x = !double.IsInfinity(cmd.X) ? cmd.X : x_prev;
-                            double y = !double.IsInfinity(cmd.Y) ? cmd.Y : y_prev;
-                            //z = cmd.Z;
-
-                            switch (cmd.Command)
+                            double z = layerHeights[i];
+                            foreach (GcodeCommandLine cmd in Commands[i])
                             {
-                                case "g0":
-                                    Application.Current.Dispatcher.Invoke((() =>
-                                    {
-                                        DrawLine(rapidmoves, x_prev, y_prev, z_prev, x, y, z);
-                                    }));
-                                    break;
-                                case "g1":
-                                    Application.Current.Dispatcher.Invoke((() =>
-                                    {
-                                        DrawLine(normalmoves, x_prev, y_prev, z_prev, x, y, z);
-                                    }));
-                                    break;
-                                case "g2":
-                                case "g3":
-                                    /*
-                                    bool clockwise = false;
-                                    if (cmd.Command == "g2")
-                                        clockwise = true;
-                                    */
-                                    throw new Exception("Not supported!");
-                            }
+                                if (cmd.Command != "g0" && cmd.Command != "g1" && cmd.Command != "g2" && cmd.Command != "g3")
+                                    continue;
 
-                            x_prev = x;
-                            y_prev = y;
-                            z_prev = z;
-                        }
-                        Application.Current.Dispatcher.Invoke((() =>
-                        {
-                            //gcodeLayers.Add(z, new LinesVisual3D() { Points = new Point3DCollection(boundingBox) });
-                            gcodeLayers.Add(z, normalmoves);
-                            //layers.Add(new LinesVisual3D() { Points = new Point3DCollection(pointsCollection.Sel) });
-                        }));
-                        /*
-                        float z =gcode.ZHeights.Keys.ElementAt(i);
-                        var pointsPerLayer = getLayerPointsCollection(commands, z);
-                        var sorted = pointsPerLayer.OrderBy(point => point.X);
-                        var pointsPerXcoord = pointsPerLayer.GroupBy(point => point.X);
+                                double x_prev = !double.IsInfinity(cmd.PrevX) ? cmd.PrevX : 0;
+                                double y_prev = !double.IsInfinity(cmd.PrevY) ? cmd.PrevY : 0;
+                                double z_prev = !double.IsInfinity(cmd.PrevZ) ? cmd.PrevZ : 0;
+                                double x = !double.IsInfinity(cmd.X) ? cmd.X : x_prev;
+                                double y = !double.IsInfinity(cmd.Y) ? cmd.Y : y_prev;
 
-                        List<Point3D> boundingBox = new List<Point3D>();
-                        foreach(var points in pointsPerXcoord)
-                        {
-                            if (points.Count() == 0) continue;
-                            var min = points.Min(p => p.Y);
-                            var max = points.Max(p => p.Y);
-                            boundingBox.Add(new Point3D(points.Key, min, z));
-                            boundingBox.Add(new Point3D(points.Key, max, z));
-                        }
-                        boundingBox = boundingBox.Distinct().ToList();
-                        if (boundingBox.Count > 0)
-                        {
-                            SortedDictionary<int, Point3D> pointsCollection = new SortedDictionary<int, Point3D>();
-                            foreach(Point3D point in boundingBox)
-                            {
-                                var index = pointsPerLayer.IndexOf(point);
-                                if (index > -1)
+                                switch (cmd.Command)
                                 {
-                                    pointsCollection.Add(index, point);
+                                    case "g1":
+                                        points.Add(new Point3D(x_prev, y_prev, z_prev));
+                                        points.Add(new Point3D(x, y, z));
+                                        break;
+                                    case "g2":
+                                    case "g3":
+                                        throw new Exception("Not supported!");
                                 }
                             }
-                            pointsCollection.OrderBy(pair => pair.Key);
 
-                            Application.Current.Dispatcher.Invoke((() =>
-                            {
-                                //gcodeLayers.Add(z, new LinesVisual3D() { Points = new Point3DCollection(boundingBox) });
-                                gcodeLayers.Add(z, new LinesVisual3D() { Points = new Point3DCollection(pointsCollection.Select(pair => pair.Value).ToList()) });
-                                //layers.Add(new LinesVisual3D() { Points = new Point3DCollection(pointsCollection.Sel) });
-                            }));
+                            prog?.Report(i < Commands.Count - 1
+                                ? Convert.ToInt32((double)i / Commands.Count * 100)
+                                : 100);
                         }
-                        */
-                        if (prog is not null)
-                        {
-                            double test = (((double)i / Commands.Count) * 100f);
-                            if (i < Commands.Count - 1)
-                                prog.Report(Convert.ToInt32(test));
-                            else
-                                prog.Report(100);
-                        }
-                        i++;
                     }
+                    catch (Exception exc)
+                    {
+                        LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                        EventManager.Instance.LogError(exc);
+                    }
+
+                    points.Freeze();
+                    return points;
                 });
 
-                Application.Current.Dispatcher.Invoke(() =>
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
-                    list = [normalmoves];
+                    list = [new LinesVisual3D { Points = normalMoves }];
                 });
             }
             catch (Exception exc)
@@ -295,7 +210,10 @@ namespace PrintCostCalculator3d.Models.GCode
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            gcode.IsWorking = false;
+            finally
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => gcode.IsWorking = false);
+            }
             return list;
         }
         #endregion
@@ -524,11 +442,6 @@ namespace PrintCostCalculator3d.Models.GCode
             }
         }
 
-        void DrawLine(LinesVisual3D lines, double x_start, double y_start, double z_start, double x_stop, double y_stop, double z_stop)
-        {
-            lines.Points.Add(new Point3D(x_start, y_start, z_start));
-            lines.Points.Add(new Point3D(x_stop, y_stop, z_stop));
-        }
         #endregion
     }
 }

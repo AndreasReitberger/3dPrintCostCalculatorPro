@@ -216,7 +216,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not Printer3d p) return false;

@@ -524,57 +524,54 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
               {
                   IsLoadingStl = false;
                   LogHelper.LogInfoThreadSave(logger, $"Loading stl file done, processing result now");
-                  if (result.IsCompleted)
+                  if (result.IsCompletedSuccessfully)
                   {
-                      if (result.IsCompleted)
+                      LogHelper.LogInfoThreadSave(logger, $"Stl result completed, creating 3d scene: completed? => {result.IsCompleted}");
+                      scene = result.Result;
+                      Animations.Clear();
+                      GroupModel.Clear();
+                      if (scene is not null)
                       {
-                          LogHelper.LogInfoThreadSave(logger, $"Stl result completed, creating 3d scene: completed? => {result.IsCompleted}");
-                          scene = result.Result;
-                          Animations.Clear();
-                          GroupModel.Clear();
-                          if (scene is not null)
+                          if (scene.Root is not null)
                           {
-                              if (scene.Root is not null)
+                              foreach (SceneNode node in scene.Root.Traverse())
                               {
-                                  foreach (SceneNode node in scene.Root.Traverse())
+                                  if (node is MaterialGeometryNode m)
                                   {
-                                      if (node is MaterialGeometryNode m)
+                                      if (m.Material is PBRMaterialCore pbr)
                                       {
-                                          if (m.Material is PBRMaterialCore pbr)
-                                          {
-                                              pbr.RenderEnvironmentMap = RenderEnvironmentMap;
-                                          }
-                                          else if (m.Material is PhongMaterialCore phong)
-                                          {
-                                              phong.RenderEnvironmentMap = RenderEnvironmentMap;
-                                          }
+                                          pbr.RenderEnvironmentMap = RenderEnvironmentMap;
+                                      }
+                                      else if (m.Material is PhongMaterialCore phong)
+                                      {
+                                          phong.RenderEnvironmentMap = RenderEnvironmentMap;
                                       }
                                   }
+                              }
 
-                                  _ = GroupModel.AddNode(scene.Root);
-                                  if (scene.HasAnimation)
-                                  {
-                                      foreach (Animation ani in scene.Animations)
-                                      {
-                                          Animations.Add(ani);
-                                      }
-                                  }
-                                  foreach (SceneNode n in scene.Root.Traverse())
-                                  {
-                                      n.Tag = new AttachedNodeViewModel(n);
-                                  }
-                                  LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
-                              }
-                              else
+                              _ = GroupModel.AddNode(scene.Root);
+                              if (scene.HasAnimation)
                               {
-                                  LogHelper.LogInfoThreadSave(logger, "The root for the scene was null");
+                                  foreach (Animation ani in scene.Animations)
+                                  {
+                                      Animations.Add(ani);
+                                  }
                               }
+                              foreach (SceneNode n in scene.Root.Traverse())
+                              {
+                                  n.Tag = new AttachedNodeViewModel(n);
+                              }
+                              LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
                           }
                           else
                           {
-                              LogHelper.LogErrorThreadSave(logger, $"Loading stl result was null");
-                              EventManager.Instance.LogError(new Exception("Loading stl result was null"));
+                              LogHelper.LogInfoThreadSave(logger, "The root for the scene was null");
                           }
+                      }
+                      else
+                      {
+                          LogHelper.LogErrorThreadSave(logger, $"Loading stl result was null");
+                          EventManager.Instance.LogError(new Exception("Loading stl result was null"));
                       }
                   }
                   else if (result.IsFaulted && result.Exception is not null)

@@ -10,7 +10,7 @@ namespace PrintCostCalculator3d.Models.Exporter
     [Obsolete("Not needed anymore with database saving")]
     public class CalculationFile
     {
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(CalculationFile));
 
         static string secString = "U4fRwU^K#.fA+$8y";
         public static bool Save(Calculation3d calc, string path)

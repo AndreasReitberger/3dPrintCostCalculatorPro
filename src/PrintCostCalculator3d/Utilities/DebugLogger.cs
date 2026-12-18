@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Utilities
         /// </summary>
         /// <param name="message">The message which should be logged</param>
         /// <param name="releaseAction">If not DEBUG, instead of writing to the console, the passed action will be invoked.</param>
-        public static void Log(string message, Action releaseAction = null)
+        public static void Log(string message, Action? releaseAction = null)
         {
 #if DEBUG
             Debug.WriteLine($"{DateTime.Now}: {message}");
@@ -20,17 +20,9 @@ namespace PrintCostCalculator3d.Utilities
 
         public static Exception GetLastInnerException(Exception exception)
         {
-            Stack<Exception> exceptions = new();
-            exceptions.Push(exception);
-            while (exceptions.Count > 0)
-            {
-                Exception innerException = exceptions.Pop()?.InnerException;
-                if (innerException is not null)
-                {
-                    exceptions.Push(innerException);
-                }
-                else return innerException;
-            }
+            ArgumentNullException.ThrowIfNull(exception);
+            while (exception.InnerException is not null)
+                exception = exception.InnerException;
             return exception;
         }
     }

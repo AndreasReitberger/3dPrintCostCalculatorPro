@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using PrintCostCalculator3d.Resources.Localization;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Data;
-using PrintCostCalculator3d.Resources.Localization;
 
 namespace PrintCostCalculator3d.Converters
 {
     public sealed class PercentageProgressValueToStringConverter : IValueConverter
     {
-        public string VariableName { get; set; }
+        public string VariableName { get; set; } = string.Empty;
         /* Translate the name of the accent */
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             try
             {
@@ -26,7 +21,7 @@ namespace PrintCostCalculator3d.Converters
             }
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }

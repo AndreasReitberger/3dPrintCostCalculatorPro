@@ -66,18 +66,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 FilesView?.Refresh();
 
                 ICollectionView view = CollectionViewSource.GetDefaultView(FilesView);
-                IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-                view.Filter = o =>
-                {
-                    if (o is not FileViewInfo p) return false;
-                    string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                    if (patterns.Length == 1 || patterns.Length == 0)
-                        return p.Name.ToLower().Contains(value.ToLower());
-                    else
-                    {
-                        return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.File.FilePath.ToLower().Contains);
-                    }
-                };
+                view.Filter = TextSearchFilter.CreateTokenFilter<FileViewInfo>(
+                    value, file => file.Name, file => file.File?.FilePath);
             }
         }
         #endregion 

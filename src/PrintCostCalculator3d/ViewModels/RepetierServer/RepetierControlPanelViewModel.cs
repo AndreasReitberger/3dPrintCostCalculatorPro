@@ -448,7 +448,7 @@ namespace PrintCostCalculator3d.ViewModels
             ModelViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ModelViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not RepetierModelViewInfo p) return false;
@@ -464,7 +464,7 @@ namespace PrintCostCalculator3d.ViewModels
             PrinterViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(PrinterViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
+            IEqualityComparer<string> comparer = StringComparer.InvariantCultureIgnoreCase;
             view.Filter = o =>
             {
                 if (o is not PrinterViewInfo p) return false;

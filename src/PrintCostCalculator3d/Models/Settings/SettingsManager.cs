@@ -13,7 +13,7 @@ namespace PrintCostCalculator3d.Models.Settings
     public static class SettingsManager
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(SettingsManager));
         #endregion
 
         const string SettingsFolderName = "Settings";
@@ -22,14 +22,22 @@ namespace PrintCostCalculator3d.Models.Settings
         const string IsPortableFileName = "IsPortable";
         const string IsPortableExtension = "settings";
 
-        public static SettingsInfo? Current { get; set; }
+        static SettingsInfo? _current;
+
+        public static SettingsInfo Current
+        {
+            get => _current ?? throw new InvalidOperationException("Settings have not been loaded.");
+            private set => _current = value;
+        }
 
         public static bool ForceRestart { get; set; }
         public static bool HotKeysChanged { get; set; }
 
         public static string GetApplicationName() => Assembly.GetEntryAssembly()?.GetName()?.Name ?? string.Empty;
 
-        public static string? GetApplicationLocation() => Path.GetDirectoryName(Assembly.GetExecutingAssembly()?.Location ?? string.Empty);
+        public static string GetApplicationLocation() =>
+            Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
+            ?? throw new InvalidOperationException("The application assembly has no file-system location.");
 
         public static string GetSettingsFileName() => $"{SettingsFileName}.{SettingsFileExtension}";
 
@@ -103,7 +111,8 @@ namespace PrintCostCalculator3d.Models.Settings
                     UpdateOutdatedApplicationNames(GetSettingsFilePath());
                     using (FileStream fileStream = new(GetSettingsFilePath(), FileMode.Open))
                     {
-                        settingsInfo = (SettingsInfo)xmlSerializer.Deserialize(fileStream);
+                        settingsInfo = xmlSerializer.Deserialize(fileStream) as SettingsInfo
+                            ?? throw new InvalidDataException("The settings file did not contain valid settings.");
                     }
 
                     Current = settingsInfo;
@@ -175,7 +184,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public static Task MoveSettingsAsync(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation) => Task.Run(() => MoveSettings(sourceLocation, targedLocation, overwrite, filesTargedLocation));
 
-        static void MoveSettings(string sourceLocation, string targedLocation, bool overwrite, string[] filesTargedLocation = null)
+        static void MoveSettings(string sourceLocation, string targedLocation, bool overwrite, string[]? filesTargedLocation = null)
         {
             string[] sourceFiles = Directory.GetFiles(sourceLocation);
             // Create the dircetory and copy the files to the new location

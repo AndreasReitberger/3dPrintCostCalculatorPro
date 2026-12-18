@@ -1,11 +1,6 @@
 ﻿using AndreasReitberger.API.OctoPrint.Models;
-using AndreasReitberger.Models;
 using MahApps.Metro.IconPacks;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -28,8 +23,8 @@ namespace PrintCostCalculator3d.Models.Applications
         #endregion
 
         #region Properties
-        public Canvas Icon { get; set; }
-        public string Location { get; set; }
+        public Canvas Icon { get; set; } = new();
+        public string Location { get; set; } = string.Empty;
         #endregion
 
         #region Constructor
@@ -48,35 +43,34 @@ namespace PrintCostCalculator3d.Models.Applications
         }
         #endregion
     }
+
     public class OctoPrintModelViewInfo
     {
-        public String Name { get; set; }
-        public string TranslatedName { get; set; }
-        public Canvas Icon { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string TranslatedName { get; set; } = string.Empty;
+        public Canvas Icon { get; set; } = new();
         public OctoPrintModelViewManager.Group Group { get; set; }
-        public string GroupName { get; set; }
-        public string Type { get; set; }
-        public string TranslatedGroup { get; set; }
+        public string GroupName { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty;
+        public string TranslatedGroup { get; set; } = string.Empty;
         public bool IsVisible { get; set; }
         public bool IsExpanded { get; set; }
-        public bool Selected
-        { get; set; }
-        public OctoPrintModel Model
-        { get; set; }
+        public bool Selected { get; set; }
+        public OctoPrintModel? Model { get; set; }
 
         public OctoPrintModelViewInfo()
         {
 
         }
 
-        public OctoPrintModelViewInfo(String name, Canvas icon, OctoPrintModelViewManager.Group group)
+        public OctoPrintModelViewInfo(string name, Canvas icon, OctoPrintModelViewManager.Group group)
         {
             Name = TranslatedName = name;
             Icon = icon;
             Group = group;
             TranslatedGroup = OctoPrintModelViewManager.TranslateGroup(group);
         }
-        public OctoPrintModelViewInfo(String name, Canvas icon, string group, string type)
+        public OctoPrintModelViewInfo(string name, Canvas icon, string group, string type)
         {
             Name = TranslatedName = name;
             Icon = icon;
@@ -84,7 +78,7 @@ namespace PrintCostCalculator3d.Models.Applications
             Type = type;
         }
 
-        public OctoPrintModelViewInfo(String name, UIElement uiElement, OctoPrintModelViewManager.Group group)
+        public OctoPrintModelViewInfo(string name, UIElement uiElement, OctoPrintModelViewManager.Group group)
         {
             Name = TranslatedName = name;
             Canvas canvas = new();
@@ -93,7 +87,7 @@ namespace PrintCostCalculator3d.Models.Applications
             Group = group;
             TranslatedGroup = OctoPrintModelViewManager.TranslateGroup(group);
         }
-        public OctoPrintModelViewInfo(String name, UIElement uiElement, string group, string type)
+        public OctoPrintModelViewInfo(string name, UIElement uiElement, string group, string type)
         {
             Name = TranslatedName = name;
             Canvas canvas = new();

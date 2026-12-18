@@ -22,7 +22,7 @@ namespace PrintCostCalculator3d.Models.Database
     public partial class DatabaseHandler : BaseModel, IDatabaseHandler
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(DatabaseHandler));
         #endregion
 
         #region Instance
@@ -76,10 +76,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        SQLiteConnection _database;
+        SQLiteConnection? _database;
         public SQLiteConnection Database
         {
-            get => _database;
+            get => _database ?? throw new InvalidOperationException("The database connection has not been initialized.");
             private set
             {
                 if (_database == value) return;
@@ -88,10 +88,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        SQLiteAsyncConnection _databaseAsync;
+        SQLiteAsyncConnection? _databaseAsync;
         public SQLiteAsyncConnection DatabaseAsync
         {
-            get => _databaseAsync;
+            get => _databaseAsync ?? throw new InvalidOperationException("The async database connection has not been initialized.");
             private set
             {
                 if (_databaseAsync == value) return;
@@ -635,18 +635,6 @@ namespace PrintCostCalculator3d.Models.Database
             timer.Stop();
             //var t = new Tuple<T, TimeSpan?>(result, timer?.Elapsed);
             return new Tuple<T, TimeSpan?>(result, timer?.Elapsed);
-        }
-
-        public static T StopWatchFunction<T>(Func<Task<T>> action, out TimeSpan? duration) where T : class
-        {
-            Stopwatch timer = new();
-            timer.Start();
-            T result = Task.Run(async () => await action()).Result;
-
-            timer.Stop();
-            duration = timer?.Elapsed;
-
-            return result;
         }
 
         public static TimeSpan? StopWatchAction(Action action)

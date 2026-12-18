@@ -18,7 +18,7 @@ namespace PrintCostCalculator3d.Utilities
     public partial class SharedCalculatorInstance : BaseModel
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(SharedCalculatorInstance));
         #endregion
 
         #region SingleInstance
@@ -134,37 +134,37 @@ namespace PrintCostCalculator3d.Utilities
         #endregion
 
         #region EventHandlers
-        public event EventHandler<CalculationsChangedEventArgs> OnCalculationsChanged;
+        public event EventHandler<CalculationsChangedEventArgs>? OnCalculationsChanged;
         protected virtual void CalculationsChanged(CalculationsChangedEventArgs e)
         {
             OnCalculationsChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<CalculationChangedEventArgs> OnSelectedCalculationChanged;
+        public event EventHandler<CalculationChangedEventArgs>? OnSelectedCalculationChanged;
         protected virtual void SelectedCalculationChanged(CalculationChangedEventArgs e)
         {
             OnSelectedCalculationChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<GcodesChangedEventArgs> OnGcodesChanged;
+        public event EventHandler<GcodesChangedEventArgs>? OnGcodesChanged;
         protected virtual void GcodesChanged(GcodesChangedEventArgs e)
         {
             OnGcodesChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<GcodeChangedEventArgs> OnSelectedGcodeChanged;
+        public event EventHandler<GcodeChangedEventArgs>? OnSelectedGcodeChanged;
         protected virtual void SelectedGcodeChanged(GcodeChangedEventArgs e)
         {
             OnSelectedGcodeChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<StlsChangedEventArgs> OnStlsChanged;
+        public event EventHandler<StlsChangedEventArgs>? OnStlsChanged;
         protected virtual void StlsChanged(StlsChangedEventArgs e)
         {
             OnStlsChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<StlChangedEventArgs> OnSelectedStlChanged;
+        public event EventHandler<StlChangedEventArgs>? OnSelectedStlChanged;
         protected virtual void SelectedStlChanged(StlChangedEventArgs e)
         {
             OnSelectedStlChanged?.Invoke(this, e);

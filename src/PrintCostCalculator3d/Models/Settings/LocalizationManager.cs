@@ -12,7 +12,7 @@ namespace PrintCostCalculator3d.Models.Settings
         //const string _baseFlagImageUri = @"pack://application:,,,/WpfFramework;component/Resources/Localization/Flags/";
         const string _baseFlagImageUri = @"/Resources/Localization/Flags/";
 
-        static LocalizationManager _instance = null;
+        static LocalizationManager? _instance;
 
         public static LocalizationManager GetInstance(string cultureCode = _defaultCultureCode)
         {
@@ -50,7 +50,7 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public LocalizationInfo Current { get; set; } = new LocalizationInfo();
 
-        public CultureInfo Culture { get; set; }
+        public CultureInfo Culture { get; set; } = CultureInfo.CurrentCulture;
 
         LocalizationManager(string cultureCode = _defaultCultureCode)
         {
@@ -70,9 +70,9 @@ namespace PrintCostCalculator3d.Models.Settings
             }
         }
 
-        public static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
+        public static LocalizationInfo? GetLocalizationInfoBasedOnCode(string cultureCode)
         {
-            return List.FirstOrDefault(x => x.Code == cultureCode) ?? null;
+            return List.FirstOrDefault(x => x.Code == cultureCode);
         }
 
 

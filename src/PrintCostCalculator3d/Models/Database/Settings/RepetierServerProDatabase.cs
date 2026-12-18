@@ -11,7 +11,7 @@ namespace AndreasReitberger
         #endregion
 
         #region Properties
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public bool IsSecure { get; set; } = false;
         public string ServerAddress { get; set; } = string.Empty;
         public string ApiToken { get; set; } = string.Empty;

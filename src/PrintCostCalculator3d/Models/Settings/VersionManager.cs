@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Net;
+using System.Net.Http;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
@@ -32,8 +33,9 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public Regex FormatCheck = new("^AR-((\\w{8})-){2}(\\w{8})$");
 
-        static readonly ILog logger = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(VersionManager));
 
+        static readonly HttpClient httpClient = new();
         RestClient restClient;
         #endregion
 
@@ -116,13 +118,13 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region EventHandlers 
-        public event EventHandler<LicenseStateChangedEventArgs> OnLicenseStateChanged;
+        public event EventHandler<LicenseStateChangedEventArgs>? OnLicenseStateChanged;
         protected virtual void LicenseStateChanged(LicenseStateChangedEventArgs e)
         {
             OnLicenseStateChanged?.Invoke(this, e);
         }
 
-        public event EventHandler<LicenseInfoChangedEventArgs> OnLicenseInfoChanged;
+        public event EventHandler<LicenseInfoChangedEventArgs>? OnLicenseInfoChanged;
         protected virtual void LicenseInfoChanged(LicenseInfoChangedEventArgs e)
         {
             OnLicenseInfoChanged?.Invoke(this, e);
@@ -173,26 +175,31 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
-        public bool IsOnline => LicenseServerIsAvailable();
-        bool LicenseServerIsAvailable()
+        public async Task<bool> IsOnlineAsync(CancellationToken cancellationToken = default)
         {
             try
             {
-                using (WebClient client = new())
-                using (client.OpenRead(GlobalStaticConfiguration.LicenseUri))
-                {
-                    return true;
-                }
+                using HttpResponseMessage response = await httpClient.GetAsync(
+                    $"https://{GlobalStaticConfiguration.LicenseUri}",
+                    HttpCompletionOption.ResponseHeadersRead,
+                    cancellationToken).ConfigureAwait(false);
+                return response.IsSuccessStatusCode;
             }
-            catch
+            catch (HttpRequestException)
+            {
+                return false;
+            }
+            catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
                 return false;
             }
         }
 
-        SecureString _masterPassword;
+        SecureString? _masterPassword;
 
-        public bool VerifyMasterPasword(SecureString license) => SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
+        public bool VerifyMasterPasword(SecureString license) =>
+            _masterPassword is not null &&
+            SecureStringHelper.ConvertToString(_masterPassword).Equals(SecureStringHelper.ConvertToString(license));
 
         public string GetLicensesFileName() => $"{LicensesFileName}.{LicensesExtension}";
 
@@ -215,7 +222,9 @@ namespace PrintCostCalculator3d.Models.Settings
         #endregion
 
         #region Verify / Check
-        public bool VerifyLicenseFormat(string PurchaseCode) => PurchaseCode?.Length == 0 ? false : Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
+        public bool VerifyLicenseFormat(string? PurchaseCode) =>
+            !string.IsNullOrEmpty(PurchaseCode) &&
+            Regex.IsMatch(PurchaseCode, "^AR-((\\w{8})-){2}(\\w{8})$", RegexOptions.IgnoreCase);
 
         /// <summary>
         /// Checks the plugin update license woo sl.
@@ -225,28 +234,11 @@ namespace PrintCostCalculator3d.Models.Settings
         public async Task<Tuple<bool, string>> CheckPluginUpdateLicenseWooSlAsync(LicenseInfo lic)
         {
             ActivationResponseWooSl[]? ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.PluginUpdate, lic);
-            try
-            {
-                if (ar == null)
-                {
-                    return new(false, "No internet connection available...");
-                }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
-                {
-                    //license is activated.
-                    return new(true, ar[0].ErrorMessage);
-                }
-                else
-                {
-                    //could not activate the license.
-                    return new(false, ar[0].ErrorMessage);
-                }
-            }
-            catch (Exception ex)
-            {
-                return new(false, ex.Message);
-            }
+            if (ar is not { Length: > 0 } || ar[0] is not { } response)
+                return new(false, "The license server returned no response.");
 
+            bool isActivated = response.Status == "success" && response.ErrorCode == "s205";
+            return new(isActivated, response.ErrorMessage);
         }
         /// <summary>
         /// Checks the theme update license woo sl.
@@ -256,28 +248,11 @@ namespace PrintCostCalculator3d.Models.Settings
         public async Task<Tuple<bool, string>> CheckThemeUpdateLicenseWooSlAsync(LicenseInfo lic)
         {
             ActivationResponseWooSl[]? ar = await ResponseWooSlAsync(WooCommerceSoftwareLicenseAction.ThemeUpdate, lic);
-            try
-            {
-                if (ar == null)
-                {
-                    return new(false, "No internet connection available...");
-                }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s205"))
-                {
-                    //license is activated.
-                    return new(true, ar[0].ErrorMessage);
-                }
-                else
-                {
-                    //could not activate the license.
-                    return new(false, ar[0].ErrorMessage);
-                }
-            }
-            catch (Exception ex)
-            {
-                return new(false, ex.Message);
-            }
+            if (ar is not { Length: > 0 } || ar[0] is not { } response)
+                return new(false, "The license server returned no response.");
 
+            bool isActivated = response.Status == "success" && response.ErrorCode == "s205";
+            return new(isActivated, response.ErrorMessage);
         }
 
         /// <summary>
@@ -287,55 +262,25 @@ namespace PrintCostCalculator3d.Models.Settings
         /// <returns></returns>
         public async Task<Tuple<string, string>> GetCodeVersionLicenseWooSlAsync(LicenseInfo lic)
         {
-            CodeVersionResponseWooSl[] ar = await CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction.CodeVersion, lic);
-            try
-            {
-                if (ar == null)
-                {
-                    return new("NO_CONNECTION", "No internet connection available...");
-                }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s403"))
-                {
-                    //license is activated.
-                    return new(ar[0].VersionMessage.Version, "Version fetched successfully!");
-                }
-                else
-                {
-                    //could not activate the license.
-                    return new(ar[0].Status, "Error while getting the version");
-                }
-            }
-            catch (Exception ex)
-            {
-                return new(ar[0].Status, ex.Message);
-            }
+            CodeVersionResponseWooSl[]? ar = await CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction.CodeVersion, lic);
+            if (ar is not { Length: > 0 } || ar[0] is not { } response)
+                return new("NO_CONNECTION", "The license server returned no response.");
 
+            if (response.Status == "success" && response.ErrorCode == "s403" && response.VersionMessage is not null)
+                return new(response.VersionMessage.Version, "Version fetched successfully!");
+
+            return new(response.Status, "Error while getting the version");
         }
         public async Task<Tuple<string, string>> GetCodeVersionWooSlAsync()
         {
             CodeVersionResponseWooSl[]? ar = await CodeVersionWooSlAsync(WooCommerceSoftwareLicenseAction.CodeVersion);
-            try
-            {
-                if (ar == null)
-                {
-                    return new("NO_CONNECTION", "No internet connection available...");
-                }
-                if (ar[0].Status == "success" && (ar[0].ErrorCode == "s403"))
-                {
-                    //license is activated.
-                    return new(ar[0].VersionMessage.Version, "Version fetched successfully!");
-                }
-                else
-                {
-                    //could not activate the license.
-                    return new(ar[0].Status, "Error while getting the version");
-                }
-            }
-            catch (Exception ex)
-            {
-                return new(ar[0].Status, ex.Message);
-            }
+            if (ar is not { Length: > 0 } || ar[0] is not { } response)
+                return new("NO_CONNECTION", "The license server returned no response.");
 
+            if (response.Status == "success" && response.ErrorCode == "s403" && response.VersionMessage is not null)
+                return new(response.VersionMessage.Version, "Version fetched successfully!");
+
+            return new(response.Status, "Error while getting the version");
         }
         #endregion
 
@@ -488,7 +433,10 @@ namespace PrintCostCalculator3d.Models.Settings
                     }
                 }
                 string? jsonResult = await BaseRestApiCallAsync(command, Method.Get, parameters, new(10000));
-                CodeVersionResponseWooSl[] result = JsonConvertHelper.ToObject<CodeVersionResponseWooSl[]>(jsonResult);
+                if (string.IsNullOrWhiteSpace(jsonResult))
+                    return [];
+
+                CodeVersionResponseWooSl[] result = JsonConvertHelper.ToObject<CodeVersionResponseWooSl[]>(jsonResult, []);
                 return result;
             }
             catch (Exception exc)
@@ -510,7 +458,8 @@ namespace PrintCostCalculator3d.Models.Settings
 
                 foreach (ManagementObject mo in moc.Cast<ManagementObject>())
                 {
-                    uuid = Guid.Parse(mo.Properties["UUID"].Value.ToString());
+                    if (Guid.TryParse(mo.Properties["UUID"].Value?.ToString(), out Guid parsedUuid))
+                        uuid = parsedUuid;
                     break;
                 }
             }

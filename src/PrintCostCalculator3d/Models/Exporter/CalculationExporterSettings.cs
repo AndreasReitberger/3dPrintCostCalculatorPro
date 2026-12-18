@@ -24,15 +24,15 @@ namespace PrintCostCalculator3d.Models.Exporter
         public bool AddExtendedCalcReportPage { get; set; } = true;
 
         #region CompanyInfo
-        public string CompanyName { get; set; }
-        public string CompanyAddress { get; set; }
-        public string CompanyZip { get; set; }
-        public string CompanyCity { get; set; }
-        public string CompanyVat { get; set; }
-        public string CompanyPhone { get; set; }
-        public string CompanyFax { get; set; }
-        public string CompanyMail { get; set; }
-        public string CompanyWebsite { get; set; }
+        public string CompanyName { get; set; } = string.Empty;
+        public string CompanyAddress { get; set; } = string.Empty;
+        public string CompanyZip { get; set; } = string.Empty;
+        public string CompanyCity { get; set; } = string.Empty;
+        public string CompanyVat { get; set; } = string.Empty;
+        public string CompanyPhone { get; set; } = string.Empty;
+        public string CompanyFax { get; set; } = string.Empty;
+        public string CompanyMail { get; set; } = string.Empty;
+        public string CompanyWebsite { get; set; } = string.Empty;
         public byte[] Logo { get; set; } = Array.Empty<byte>();
         public int LogoWidth { get; set; } = 250;
         #endregion

@@ -74,18 +74,8 @@ namespace PrintCostCalculator3d.ViewModels
             ManufacturerViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(ManufacturerViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not Manufacturer p) return false;
-                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower());
-                else
-                {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
-                }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<Manufacturer>(
+                value, manufacturer => manufacturer.Name, manufacturer => manufacturer.DebitorNumber);
         }
 
         [ObservableProperty]
@@ -96,18 +86,8 @@ namespace PrintCostCalculator3d.ViewModels
             SupplierViews?.Refresh();
 
             ICollectionView view = CollectionViewSource.GetDefaultView(SupplierViews);
-            IEqualityComparer<String> comparer = StringComparer.InvariantCultureIgnoreCase;
-            view.Filter = o =>
-            {
-                if (o is not Supplier p) return false;
-                string[] patterns = value.ToLower().Split(new string[] { " " }, StringSplitOptions.RemoveEmptyEntries);
-                if (patterns.Length == 1 || patterns.Length == 0)
-                    return p.Name.ToLower().Contains(value.ToLower());
-                else
-                {
-                    return patterns.Any(p.Name.ToLower().Contains) || patterns.Any(p.DebitorNumber.ToLower().Contains);
-                }
-            };
+            view.Filter = TextSearchFilter.CreateTokenFilter<Supplier>(
+                value, supplier => supplier.Name, supplier => supplier.DebitorNumber);
         }
 
         #endregion

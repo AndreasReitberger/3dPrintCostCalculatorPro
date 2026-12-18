@@ -11,13 +11,16 @@ namespace PrintCostCalculator3d.Converters
     public sealed class AppThemeToBrushConverter : IValueConverter
     {
         /* Convert an MahApps.Metro.Accent (from wpf/xaml-binding) to a Brush to fill rectangle with color in a ComboBox */
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
+            if (value is not Theme theme)
+                return null;
+
             return ThemeManager.Current.Themes.First(x =>
-            x.Name == ((Theme)System.Convert.ChangeType(value, typeof(Theme))).Name).Resources["MahApps.Brushes.AccentBase"] as Brush;
+                x.Name == theme.Name).Resources["MahApps.Brushes.AccentBase"] as Brush;
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }

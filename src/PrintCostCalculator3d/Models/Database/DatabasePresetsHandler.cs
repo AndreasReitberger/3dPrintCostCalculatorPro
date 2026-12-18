@@ -21,7 +21,7 @@ namespace PrintCostCalculator3d.Models.Database
     public partial class DatabasePresetsHandler : BaseModel, IDatabaseHandler
     {
         #region Logger
-        static readonly ILog logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        static readonly ILog logger = LogManager.GetLogger(typeof(DatabasePresetsHandler));
         #endregion
 
         #region Instance
@@ -73,10 +73,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        SQLiteConnection _database;
+        SQLiteConnection? _database;
         public SQLiteConnection Database
         {
-            get => _database;
+            get => _database ?? throw new InvalidOperationException("The presets database connection has not been initialized.");
             private set
             {
                 if (_database == value) return;
@@ -85,10 +85,10 @@ namespace PrintCostCalculator3d.Models.Database
             }
         }
 
-        SQLiteAsyncConnection _databaseAsync;
+        SQLiteAsyncConnection? _databaseAsync;
         public SQLiteAsyncConnection DatabaseAsync
         {
-            get => _databaseAsync;
+            get => _databaseAsync ?? throw new InvalidOperationException("The async presets database connection has not been initialized.");
             private set
             {
                 if (_databaseAsync == value) return;
