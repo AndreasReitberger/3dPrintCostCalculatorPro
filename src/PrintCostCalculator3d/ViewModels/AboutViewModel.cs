@@ -133,19 +133,12 @@ namespace PrintCostCalculator3d.ViewModels
                 ShowUpdaterMessage = false;
                 IsUpdateCheckRunning = true;
             });
-            if (UseNewUpdateManager)
-            {
-                throw new NotSupportedException("This is not supported yet!");
-            }
-            else
-            {
-                Updater? updater = new();
-                updater.UpdateAvailable += Updater_UpdateAvailable;
-                updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
-                updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion;
-                updater.Error += Updater_Error;
-                updater.Check();
-            }
+            Updater updater = new();
+            updater.UpdateAvailable += Updater_UpdateAvailable;
+            updater.NoUpdateAvailable += Updater_NoUpdateAvailable;
+            updater.ClientIncompatibleWithNewVersion += Updater_ClientIncompatibleWithNewVersion;
+            updater.Error += Updater_Error;
+            updater.Check();
         }
 
         //public ICommand OpenWebsiteCommand => new RelayCommand(OpenWebsiteAction);

@@ -73,42 +73,13 @@
                             FontWeight="Bold"
                             Margin="0,0,20,0"
                             />
-                        
+
                         <Button
                             ToolTip="{x:Static localization:StaticStrings.GitHub}"
                             Command="{Binding OpenWebsiteCommand}"
                             CommandParameter="{x:Static documentation:CommunityManager.GithubUrl}"
                             Cursor="Hand"
                             Style="{StaticResource CleanButton}">
-                            <Rectangle
-                                Width="24"
-                                Height="24"
-                                >
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush
-                                        Stretch="Uniform"
-                                        Visual="{iconPacks:SimpleIcons Kind=GitHub}"
-                                        />
-                                </Rectangle.OpacityMask>
-                                <Rectangle.Style>
-                                    <Style TargetType="{x:Type Rectangle}">
-                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Rectangle.Style>
-                            </Rectangle>
-                        </Button>
-
-                        <Button
-                            ToolTip="{x:Static localization:StaticStrings.GitHub}"
-                            Margin="10,0"
-                            Command="{Binding OpenWebsiteCommand}" 
-                            CommandParameter="{x:Static documentation:CommunityManager.GithubSourceCodeUrl}" 
-                            Cursor="Hand" Style="{StaticResource CleanButton}">
                             <Rectangle
                                 Width="24"
                                 Height="24"
