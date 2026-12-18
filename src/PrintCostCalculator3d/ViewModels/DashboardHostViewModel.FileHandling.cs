@@ -243,7 +243,6 @@ namespace PrintCostCalculator3d.ViewModels
                         Filter = StaticStrings.FilterGCodeFile,
                         Multiselect = true,
                     };
-                    cts = new CancellationTokenSource();
                     if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                     {
                         // Split lists in small sizes

@@ -34,7 +34,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Threading.Channels;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -47,6 +46,7 @@ namespace PrintCostCalculator3d.ViewModels
     public partial class DashboardHostViewModel : ViewModelBase
     {
         #region Variables
+        const int MaxConcurrentGcodeParses = 4;
         CancellationTokenSource cts;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
 #if NET9_0_OR_GREATER
@@ -1699,88 +1699,101 @@ namespace PrintCostCalculator3d.ViewModels
         #region GcodeParser
         async Task ParseGcodeFiles(List<List<string>> filesList, IProgress<int> overallProg)
         {
-
 #if PERFORMANCECHECK
             string name = nameof(ParseGcodeFiles);
             Stopwatch watch = new();
             StopWatchHelper.Start(ref watch, name, logger);
 #endif
-            //await GcodeChannelWorker.ProcessGcodesAsync(filesList, overallProg);
-            int bufferSize = 100;
-            Channel<Gcode> channel = Channel.CreateBounded<Gcode>(bufferSize);
-
-            ChannelReader<Gcode> reader = channel.Reader;
-            ChannelWriter<Gcode> writer = channel.Writer;
-
-            Task listener = Task.Run(() => ListenToGcodeChannel(channel.Reader));
-            await DispatchManager.UpdateUIThreadSaveAsync(() =>
-            {
-                Progress = 0;
-                IsWorking = true;
-            });
-
+            cts?.Cancel();
             cts = new CancellationTokenSource();
+            CancellationTokenSource parseCts = cts;
+            CancellationToken cancellationToken = parseCts.Token;
+            int filesCount = filesList.Sum(files => files.Count);
+            int[] progressValues = new int[filesCount];
+            int nextProgressIndex = 0;
+            object progressLock = new();
+
             try
             {
-                int filesCount = filesList.SelectMany(list => list).Distinct().Count();
-                int filesDone = 0;
-                Dictionary<int, int> overallProgress = [];
-                for (int i = 0; i < filesCount; i++)
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
-                    overallProgress.Add(i, 0);
-                }
+                    Progress = 0;
+                    IsWorking = true;
+                });
 
                 foreach (List<string> files in filesList)
                 {
-                    List<Task> tasks = [];
-                    for (int i = 0; i < files.Count; i++)
+                    if (cancellationToken.IsCancellationRequested)
+                        break;
+
+                    List<(Gcode QueueItem, IProgress<int> Progress)> jobs = [];
+                    foreach (string file in files)
                     {
-                        string file = files[i];
-                        Gcode gc = new(file)
+                        Gcode queueItem = new(file)
                         {
-                            ProcessOrder = i,
+                            ProcessOrder = nextProgressIndex,
                         };
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => GcodesQueue.Add(gc));
-                        tasks.Add(Task.Run(async () =>
+                        int progressIndex = nextProgressIndex++;
+                        Action<int> updateProgress = percent =>
                         {
-                            try
+                            queueItem.Progress = percent;
+                            lock (progressLock)
                             {
-                                Progress<int> prog = new(percent =>
-                                {
-                                    gc.Progress = percent;
-                                    if (overallProgress.ContainsKey(gc.ProcessOrder))
-                                    {
-                                        lock (Lock)
-                                        {
-                                            overallProgress[gc.ProcessOrder] = percent;
-                                            int completeProgress = overallProgress.Sum(pair => pair.Value) / filesCount;
-                                            overallProg.Report(completeProgress);
-                                        }
-                                    }
-                                });
-
-                                gc = await GcodeParser.Instance.FromGcodeAsync(
-                                    gc, filesCount == 1 ? overallProg : prog, cts.Token, PreferValuesInCommentsFromKnownSlicers, PrinterConfig);
-
-                                if (cts.Token.IsCancellationRequested)
-                                {
-                                    return;
-                                }
-                                if (gc is not null)
-                                {
-                                    await writer.WriteAsync(gc);
-                                    filesDone++;
-                                }
+                                progressValues[progressIndex] = Math.Clamp(percent, 0, 100);
+                                overallProg.Report(progressValues.Sum() / filesCount);
                             }
-                            catch (Exception exc)
-                            {
-                                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                                EventManager.Instance.LogError(exc);
-                            }
-                        }));
+                        };
+                        Progress<int> progress = new(percent =>
+                        {
+                            System.Windows.Threading.Dispatcher dispatcher = Application.Current.Dispatcher;
+                            if (dispatcher.CheckAccess())
+                                updateProgress(percent);
+                            else
+                                _ = dispatcher.BeginInvoke(new Action(() => updateProgress(percent)));
+                        });
+                        jobs.Add((queueItem, progress));
                     }
-                    await Task.WhenAll(tasks);
-                    await DispatchManager.UpdateUIThreadSaveAsync(GcodesQueue.Clear);
+
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        foreach ((Gcode queueItem, _) in jobs)
+                            GcodesQueue.Add(queueItem);
+                    });
+
+                    int nextJobIndex = -1;
+                    bool preferSlicerCommentRead = PreferValuesInCommentsFromKnownSlicers;
+                    SlicerPrinterConfiguration? printerConfig = PrinterConfig;
+                    Task[] workers = Enumerable.Range(0, Math.Min(MaxConcurrentGcodeParses, jobs.Count))
+                        .Select(_ => Task.Run(async () =>
+                        {
+                            while (!cancellationToken.IsCancellationRequested)
+                            {
+                                int jobIndex = Interlocked.Increment(ref nextJobIndex);
+                                if (jobIndex >= jobs.Count)
+                                    return;
+
+                                (Gcode queueItem, IProgress<int> progress) = jobs[jobIndex];
+                                await ParseGcodeFileAsync(
+                                    queueItem, progress, preferSlicerCommentRead, printerConfig, cancellationToken);
+                            }
+                        }, cancellationToken))
+                        .ToArray();
+
+                    try
+                    {
+                        await Task.WhenAll(workers);
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                    }
+                    finally
+                    {
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            foreach ((Gcode queueItem, _) in jobs)
+                                _ = GcodesQueue.Remove(queueItem);
+                        });
+                    }
                 }
             }
             catch (Exception exc)
@@ -1788,29 +1801,54 @@ namespace PrintCostCalculator3d.ViewModels
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
             }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
+            finally
+            {
+                if (ReferenceEquals(cts, parseCts))
+                {
+                    cts = null;
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
+                }
+                parseCts.Dispose();
+            }
 #if PERFORMANCECHECK
             StopWatchHelper.Stop(ref watch, name, logger);
             watch = null;
 #endif
         }
-        async Task ListenToGcodeChannel(ChannelReader<Gcode> reader)
+
+        async Task ParseGcodeFileAsync(
+            Gcode queueItem,
+            IProgress<int> progress,
+            bool preferSlicerCommentRead,
+            SlicerPrinterConfiguration? printerConfig,
+            CancellationToken cancellationToken)
         {
-            //because async methods use a state machine to handle awaits
-            //it is safe to await in an infinte loop. Thank you C# compiler gods!
-            while (await reader.WaitToReadAsync())//if this returns false the channel is completed
+            try
             {
-                //as a note, if there are multiple readers but only one message, only one reader
-                //wakes up. This prevents inefficent races. 
-                while (reader.TryRead(out Gcode parsedGcoce))//yes, yes I know about 'out var messageString'...
+                Gcode parsedGcode = await GcodeParser.Instance.FromGcodeAsync(
+                    queueItem, progress, cancellationToken, preferSlicerCommentRead, printerConfig);
+                if (cancellationToken.IsCancellationRequested)
+                    return;
+
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
-                    Application.Current.Dispatcher.Invoke(() =>
-                    {
-                        LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventGcodeFileParseSucceededFormated, parsedGcoce.FileName, parsedGcoce.ParsingDuration.ToString()));
-                        Gcodes.Add(parsedGcoce);
-                        _ = GcodesQueue.Remove(parsedGcoce);
-                    });
-                }
+                    Gcodes.Add(parsedGcode);
+                    LogHelper.LogInfoThreadSave(
+                        logger,
+                        string.Format(Strings.EventGcodeFileParseSucceededFormated, parsedGcode.FileName, parsedGcode.ParsingDuration.ToString()));
+                });
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            finally
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => _ = GcodesQueue.Remove(queueItem));
             }
         }
         async Task<bool> ReadFileInformation(string filePath)

@@ -175,18 +175,21 @@ namespace PrintCostCalculator3d.Models.Settings
 
         public bool HasValidLicense => !IsLoaded || Licenses.Count == 0 ? false : Licenses.Count == 1 && Licenses[0].IsLicenseActive;
 
-        public bool IsOnline => LicenseServerIsAvailable();
-        bool LicenseServerIsAvailable()
+        public async Task<bool> IsOnlineAsync(CancellationToken cancellationToken = default)
         {
             try
             {
-                using HttpResponseMessage response = httpClient.GetAsync(
+                using HttpResponseMessage response = await httpClient.GetAsync(
                     $"https://{GlobalStaticConfiguration.LicenseUri}",
-                    HttpCompletionOption.ResponseHeadersRead
-                    ).GetAwaiter().GetResult();
+                    HttpCompletionOption.ResponseHeadersRead,
+                    cancellationToken).ConfigureAwait(false);
                 return response.IsSuccessStatusCode;
             }
-            catch
+            catch (HttpRequestException)
+            {
+                return false;
+            }
+            catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
                 return false;
             }

@@ -382,6 +382,58 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #region Commands & Actions
 
+        [RelayCommand]
+        void OnDragOver(object? parameter)
+        {
+            if (parameter is DragEventArgs args && args.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                args.Effects = DragDropEffects.Copy;
+                args.Handled = true;
+            }
+        }
+
+        [RelayCommand]
+        void OnDropFile(object? parameter)
+        {
+            if (parameter is not DragEventArgs args)
+                return;
+
+            args.Handled = true;
+            if (!args.Data.GetDataPresent(DataFormats.FileDrop) ||
+                args.Data.GetData(DataFormats.FileDrop) is not string[] files)
+                return;
+
+            foreach (string file in files)
+            {
+                try
+                {
+                    string extension = Path.GetExtension(file);
+                    if (!GlobalStaticConfiguration.Gcode_ValidFileTypes.Contains(
+                        extension, StringComparer.OrdinalIgnoreCase))
+                        continue;
+
+                    Gcode gcode = new(file);
+                    DragablzTabItem? tab = TabItems.FirstOrDefault(tabItem => tabItem.Header == gcode.FileName);
+                    if (tab is null)
+                    {
+                        TabItems.Add(new DragablzTabItem(
+                            gcode.FileName, new CodeEditorViewTemplate(_tabId, gcode), _tabId++));
+                        SelectedTabIndex = TabItems.Count - 1;
+                    }
+                    else
+                    {
+                        SelectedTabIndex = tab.Id;
+                    }
+                }
+                catch (Exception exc)
+                {
+                    LogHelper.LogErrorThreadSave(
+                        logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    EventManager.Instance.LogError(exc);
+                }
+            }
+        }
+
         #region Database
 
         //public ICommand LoadDatabaseSettingsCommand => new RelayCommand(async (p) => await LoadDatabaseSettings());

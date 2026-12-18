@@ -15,7 +15,7 @@
              dialogs:DialogParticipation.Register="{Binding}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             d:DataContext="{d:DesignInstance viewModels:DashboardGcodeViewerViewModel}"
+             d:DataContext="{d:DesignInstance viewModels:DashboardGcodeEditorViewModel}"
              >
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -28,6 +28,9 @@
     <Grid AllowDrop="True">
         <!-- Mahapps 2.x -->
         <behaviors:Interaction.Triggers>
+            <behaviors:EventTrigger EventName="DragOver" >
+                <behaviors:InvokeCommandAction Command="{Binding OnDragOverCommand}" PassEventArgsToCommand="True" />
+            </behaviors:EventTrigger>
             <behaviors:EventTrigger EventName="Drop" >
                 <behaviors:InvokeCommandAction Command="{Binding OnDropFileCommand}" PassEventArgsToCommand="True" />
             </behaviors:EventTrigger>

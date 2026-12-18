@@ -1,4 +1,5 @@
 ﻿using AndreasReitberger.Parser.Gcode;
+using AndreasReitberger.Parser.Gcode.Slicer;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using MahApps.Metro.Controls.Dialogs;
@@ -37,6 +38,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
     public partial class DashboardCalculatorViewModel : ViewModelBase
     {
         #region Variables
+        const int MaxConcurrentGcodeParses = 4;
         CancellationTokenSource? cts;
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
 
@@ -1085,55 +1087,121 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         async Task GcodeParseActionAsync(GcodesParseMessage msg)
         {
-            if (msg is not null)
+            if (msg is null)
+                return;
+
+            cts?.Cancel();
+            CancellationTokenSource parseCts = new();
+            cts = parseCts;
+            CancellationToken cancellationToken = parseCts.Token;
+
+            try
             {
-                cts = new CancellationTokenSource();
+                bool preferSlicerCommentRead = DatabaseHandler.Instance.GetSettingsObject(
+                    ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
+
                 foreach (List<string> files in msg.GcodeFiles)
                 {
-                    List<Task> tasks = [];
+                    if (cancellationToken.IsCancellationRequested)
+                        break;
+
+                    List<(Gcode QueueItem, IProgress<int> Progress)> jobs = [];
                     foreach (string file in files)
                     {
-                        Gcode gc = new(file);
-                        GcodesQueue.Add(gc);
-                        tasks.Add(Task.Run(async () =>
-                        {
-                            try
-                            {
-                                Progress<int> prog = new(percent =>
-                                {
-                                    gc.Progress = percent;
-                                });
-
-                                bool preferSlicerCommentRead = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.GcodeParser_PreferValuesInCommentsFromKnownSlicers, true);
-                                gc = await GcodeParser.Instance.FromGcodeAsync(
-                                    gc, prog, cts.Token, preferSlicerCommentRead, msg.SlicerConfig);
-
-                                Application.Current.Dispatcher.Invoke(() =>
-                                {
-                                    LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventGcodeFileParseSucceededFormated, gc.FileName, gc.ParsingDuration.ToString()));
-                                    Files.Add(new File3d()
-                                    {
-                                        FileName = gc.FileName,
-                                        Name = gc.FileName,
-                                        FilePath = gc.FilePath,
-                                        PrintTime = gc.PrintTime,
-                                        Volume = gc.ExtrudedFilamentVolume,
-                                    });
-                                    Gcodes.Add(gc);
-                                    _ = GcodesQueue.Remove(gc);
-                                });
-
-                            }
-                            catch (Exception exc)
-                            {
-                                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                                EventManager.Instance.LogError(exc);
-                            }
-                        }));
+                        Gcode queueItem = new(file);
+                        Progress<int> progress = new(percent =>
+                            Application.Current.Dispatcher.BeginInvoke(new Action(() => queueItem.Progress = percent)));
+                        jobs.Add((queueItem, progress));
                     }
-                    await Task.WhenAll(tasks);
-                }
 
+                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    {
+                        foreach ((Gcode queueItem, _) in jobs)
+                            GcodesQueue.Add(queueItem);
+                    });
+
+                    int nextJobIndex = -1;
+                    Task[] workers = Enumerable.Range(0, Math.Min(MaxConcurrentGcodeParses, jobs.Count))
+                        .Select(_ => Task.Run(async () =>
+                        {
+                            while (!cancellationToken.IsCancellationRequested)
+                            {
+                                int jobIndex = Interlocked.Increment(ref nextJobIndex);
+                                if (jobIndex >= jobs.Count)
+                                    return;
+
+                                (Gcode queueItem, IProgress<int> progress) = jobs[jobIndex];
+                                await ParseGcodeFileAsync(
+                                    queueItem, progress, msg.SlicerConfig, preferSlicerCommentRead, cancellationToken);
+                            }
+                        }, cancellationToken))
+                        .ToArray();
+
+                    try
+                    {
+                        await Task.WhenAll(workers);
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                    }
+                    finally
+                    {
+                        await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                        {
+                            foreach ((Gcode queueItem, _) in jobs)
+                                _ = GcodesQueue.Remove(queueItem);
+                        });
+                    }
+                }
+            }
+            finally
+            {
+                if (ReferenceEquals(cts, parseCts))
+                    cts = null;
+                parseCts.Dispose();
+            }
+        }
+
+        async Task ParseGcodeFileAsync(
+            Gcode queueItem,
+            IProgress<int> progress,
+            SlicerPrinterConfiguration? slicerConfig,
+            bool preferSlicerCommentRead,
+            CancellationToken cancellationToken)
+        {
+            try
+            {
+                Gcode parsedGcode = await GcodeParser.Instance.FromGcodeAsync(
+                    queueItem, progress, cancellationToken, preferSlicerCommentRead, slicerConfig);
+
+                await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                {
+                    Files.Add(new File3d()
+                    {
+                        FileName = parsedGcode.FileName,
+                        Name = parsedGcode.FileName,
+                        FilePath = parsedGcode.FilePath,
+                        PrintTime = parsedGcode.PrintTime,
+                        Volume = parsedGcode.ExtrudedFilamentVolume,
+                    });
+                    Gcodes.Add(parsedGcode);
+                });
+
+                LogHelper.LogInfoThreadSave(
+                    logger,
+                    string.Format(Strings.EventGcodeFileParseSucceededFormated, parsedGcode.FileName, parsedGcode.ParsingDuration.ToString()));
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+            }
+            catch (Exception exc)
+            {
+                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                EventManager.Instance.LogError(exc);
+            }
+            finally
+            {
+                await DispatchManager.UpdateUIThreadSaveAsync(() => _ = GcodesQueue.Remove(queueItem));
             }
         }
         void CalculationsChangedAction(CalculationsChangedMessage msg)
@@ -1881,7 +1949,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         public void OnClose()
         {
-
+            cts?.Cancel();
         }
         #endregion
 
