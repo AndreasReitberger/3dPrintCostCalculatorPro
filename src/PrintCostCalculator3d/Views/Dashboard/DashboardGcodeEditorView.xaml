@@ -29,10 +29,10 @@
         <!-- Mahapps 2.x -->
         <behaviors:Interaction.Triggers>
             <behaviors:EventTrigger EventName="DragOver" >
-                <behaviors:InvokeCommandAction Command="{Binding OnDragOverCommand}" PassEventArgsToCommand="True" />
+                <behaviors:InvokeCommandAction Command="{Binding DragOverCommand}" PassEventArgsToCommand="True" />
             </behaviors:EventTrigger>
             <behaviors:EventTrigger EventName="Drop" >
-                <behaviors:InvokeCommandAction Command="{Binding OnDropFileCommand}" PassEventArgsToCommand="True" />
+                <behaviors:InvokeCommandAction Command="{Binding DropFileCommand}" PassEventArgsToCommand="True" />
             </behaviors:EventTrigger>
         </behaviors:Interaction.Triggers>
         <Grid.ColumnDefinitions>
