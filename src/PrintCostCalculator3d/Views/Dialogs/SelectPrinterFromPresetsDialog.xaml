@@ -47,14 +47,16 @@
             Style="{StaticResource WithoutHeaderGroupBox}"
             IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
             >
-            <ScrollViewer>
-                <StackPanel>
-                    <TextBlock
+            <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
                     Text="{x:Static localization:Strings.Manufacturers}" 
                     TextWrapping="WrapWithOverflow" 
                     Style="{StaticResource AccentTextBlock}"
                     />
                     <ListBox
+                        ScrollViewer.CanContentScroll="True"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling"
                     x:Name="lbPrinters"
                     Margin="4"
                     ItemsSource="{Binding Manufacturers}" 
@@ -118,22 +120,8 @@
                                 </Setter>
                             </Style>
                         </ListBox.ItemContainerStyle>
-                        <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                        <ListBox.Template>
-                            <ControlTemplate TargetType="{x:Type ItemsControl}">
-                                <Border>
-                                    <ItemsPresenter />
-                                </Border>
-                            </ControlTemplate>
-                        </ListBox.Template>
-                        <ListBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <VirtualizingStackPanel />
-                            </ItemsPanelTemplate>
-                        </ListBox.ItemsPanel>
                     </ListBox>
-                </StackPanel>
-            </ScrollViewer>
+            </DockPanel>
         </GroupBox>
 
         <!-- Printers -->
@@ -143,14 +131,16 @@
             Style="{StaticResource WithoutHeaderGroupBox}"
             IsEnabled="{Binding IsBusy, Converter={StaticResource BooleanReverseConverter}}"
             >
-            <ScrollViewer>
-                <StackPanel>
-                    <TextBlock
+            <DockPanel>
+                    <TextBlock DockPanel.Dock="Top"
                     Text="{x:Static localization:Strings.Printers}" 
                     TextWrapping="WrapWithOverflow" 
                     Style="{StaticResource AccentTextBlock}"
                     />
                     <CustomControls:MultiSelectListBox
+                        ScrollViewer.CanContentScroll="True"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling"
                     Margin="4"
                     ItemsSource="{Binding PrinterViews}" 
                     SelectedItem="{Binding SelectedPrinter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
@@ -207,22 +197,8 @@
                                 </Setter>
                             </Style>
                         </CustomControls:MultiSelectListBox.ItemContainerStyle>
-                        <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
-                        <CustomControls:MultiSelectListBox.Template>
-                            <ControlTemplate TargetType="{x:Type ItemsControl}">
-                                <Border>
-                                    <ItemsPresenter />
-                                </Border>
-                            </ControlTemplate>
-                        </CustomControls:MultiSelectListBox.Template>
-                        <CustomControls:MultiSelectListBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <VirtualizingStackPanel />
-                            </ItemsPanelTemplate>
-                        </CustomControls:MultiSelectListBox.ItemsPanel>
                     </CustomControls:MultiSelectListBox>
-                </StackPanel>
-            </ScrollViewer>
+            </DockPanel>
         </GroupBox>
 
         <mah:ProgressRing
