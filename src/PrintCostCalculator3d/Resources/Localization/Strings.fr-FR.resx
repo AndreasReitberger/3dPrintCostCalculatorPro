@@ -5299,11 +5299,13 @@
     <value />
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="DialogSoftwareIsOpenSourceNowHeadline" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
+    <value>L’application est désormais gratuite et open source</value>
+    <comment>1.6.0</comment>
   </data>
-  <data name="DialogSoftwareIsOpenSourceNowContent" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowContent" xml:space="preserve">
+    <value>Depuis la version 1.6.0, l’application est gratuite et open source. Vous l’utilisez à vos propres risques. Vos signalements de bugs, idées et contributions sur GitHub sont les bienvenus.</value>
+    <comment>1.6.0</comment>
   </data>
   <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />

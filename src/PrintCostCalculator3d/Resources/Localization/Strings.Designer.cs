@@ -4255,7 +4255,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This software is open source and maintained by the community now. You still can purchase a pro license to show your support to the project, however all pro features are available for everyone now. Thanks for your support! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die As of version 1.6.0, this app is free to use and open source. Use it at your own risk. We welcome bug reports, ideas and contributions on GitHub. ähnelt.
         /// </summary>
         public static string DialogSoftwareIsOpenSourceNowContent {
             get {
@@ -4264,7 +4264,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The software is open source now ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Now free and open source ähnelt.
         /// </summary>
         public static string DialogSoftwareIsOpenSourceNowHeadline {
             get {

@@ -1,0 +1,17 @@
+<UserControl x:Class="PrintCostCalculator3d.Views.Dialogs.OpenSourceNotice"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:docs="clr-namespace:PrintCostCalculator3d.Models.Documentation"
+    xmlns:localization="clr-namespace:PrintCostCalculator3d.Resources.Localization">
+    <StackPanel Margin="0,12,0,20" KeyboardNavigation.TabNavigation="Cycle">
+        <TextBlock Text="{x:Static localization:Strings.DialogSoftwareIsOpenSourceNowContent}"
+                   TextWrapping="Wrap" FontSize="16" />
+        <TextBlock Margin="0,12,0,24" TextWrapping="Wrap">
+            <Hyperlink Click="OpenRepository" ToolTip="{x:Static docs:CommunityManager.GithubSourceCodeUrl}">
+                <Run Text="{x:Static docs:CommunityManager.GithubSourceCodeUrl}" />
+            </Hyperlink>
+        </TextBlock>
+        <Button Content="{x:Static localization:Strings.OK}" IsDefault="True"
+                HorizontalAlignment="Right" MinWidth="90" Click="Acknowledge" />
+    </StackPanel>
+</UserControl>
