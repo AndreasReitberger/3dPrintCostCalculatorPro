@@ -32,6 +32,10 @@ namespace PrintCostCalculator3d.Resources.Localization {
         internal Strings() {
         }
         
+        public static string PreviewUnavailable => ResourceManager.GetString("PreviewUnavailable", resourceCulture);
+
+        public static string PreviewFailed => ResourceManager.GetString("PreviewFailed", resourceCulture);
+
         /// <summary>
         ///   Gibt die zwischengespeicherte ResourceManager-Instanz zurück, die von dieser Klasse verwendet wird.
         /// </summary>

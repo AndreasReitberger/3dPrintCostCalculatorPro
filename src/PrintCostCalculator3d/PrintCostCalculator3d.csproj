@@ -145,10 +145,8 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
     <PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
-    <PackageReference Include="HelixToolkit" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Assimp" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.3" />
+    <PackageReference Include="HelixToolkit.Nex.Wpf" Version="1.4.0" />
+    <PackageReference Include="HelixToolkit.Nex.Graphics.Vulkan" Version="1.4.0" />
     <PackageReference Include="log4net" Version="3.6.0" />
     <PackageReference Include="MahApps.Metro" Version="3.0.0" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
@@ -244,6 +242,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Licenses\Dragablz.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Licenses\helix.toolkit.nex.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Licenses\helix.toolkit.txt">

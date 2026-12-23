@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
                
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"       
-             xmlns:hdx="http://helix-toolkit.org/wpf/SharpDX"
+             xmlns:preview="clr-namespace:PrintCostCalculator3d.Controls"
              xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dashboard"
@@ -33,54 +33,16 @@
     <Grid>
         <Grid>
             <!-- Stl Viewer-->
-            <Grid 
-                IsEnabled="{Binding IsLoadingStl, Converter={StaticResource BooleanReverseConverter}}">
+            <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- 3d File Previewer -->
-                <hdx:Viewport3DX 
-                    x:Name="view3d"
-                    Camera="{Binding Stl3dCamera}"
-                    BackgroundColor="{DynamicResource MahApps.Colors.ThemeBackground}"
-                    CameraMode="Inspect"
-                    CameraRotationMode="Trackball"
-                    EnableCursorPosition="True"
-                    RotateAroundMouseDownPoint="{Binding ViewerRotateAroundMouseDownPoint}"
-                    EffectsManager="{Binding EffectManager, Mode=TwoWay}"
-                    FXAALevel="Low"
-                    BelongsToParentWindow="False"
+                <preview:PrintViewport x:Name="view3d" Source="{Binding StlFile.StlFilePath}"
                     ShowCameraInfo="{Binding ShowCameraInfo}"
-                    EnableSwapChainRendering = "False"
-                    ZoomRectangleCursor=""
-                    ZoomCursor=""
-                    RotateCursor=""
-                    PanCursor=""
-                    ChangeFieldOfViewCursor=""
-                    >
-                    <hdx:Viewport3DX.InputBindings>
-                        <KeyBinding Key="B" Command="hdx:ViewportCommands.BackView" />
-                        <KeyBinding Key="F" Command="hdx:ViewportCommands.FrontView" />
-                        <KeyBinding Key="U" Command="hdx:ViewportCommands.TopView" />
-                        <KeyBinding Key="D" Command="hdx:ViewportCommands.BottomView" />
-                        <KeyBinding Key="L" Command="hdx:ViewportCommands.LeftView" />
-                        <KeyBinding Key="R" Command="hdx:ViewportCommands.RightView" />
-                        <KeyBinding Command="hdx:ViewportCommands.ZoomExtents" Gesture="Control+E" />
-                        <MouseBinding Command="hdx:ViewportCommands.Rotate" Gesture="RightClick" />
-                        <MouseBinding Command="hdx:ViewportCommands.Zoom" Gesture="MiddleClick" />
-                        <MouseBinding Command="hdx:ViewportCommands.Pan" Gesture="LeftClick" />
-                    </hdx:Viewport3DX.InputBindings>
-                    <!-- Color="{DynamicResource MahApps.Colors.Accent}" -->
-                    <hdx:AmbientLight3D Color="{DynamicResource MahApps.Colors.ThemeForeground}" />
-                    <hdx:Element3DPresenter Content="{Binding GroupModel}" />
-                    <hdx:DirectionalLight3D 
-                        Direction="{Binding Stl3dCamera.LookDirection}" 
-                        Color="{DynamicResource MahApps.Colors.Accent}" 
-                        />
-                    <hdx:PostEffectMeshBorderHighlight EffectName="highlight" />
-                </hdx:Viewport3DX>
+                    RotateAtPointer="{Binding ViewerRotateAroundMouseDownPoint}" />
                 <StackPanel Grid.Row="1">
                     <DockPanel>
                         <!-- Button Slice Selection 
@@ -139,18 +101,6 @@
                 </StackPanel>
             </Grid>
 
-            <StackPanel
-                Visibility="{Binding IsLoadingStl, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"             
-                >
-                <Controls:ProgressRing 
-                                    Visibility="{Binding IsLoadingStl, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" 
-                                    Height="32" Width="32" 
-                                    IsActive="True"
-                                    Margin="4" 
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    />
-            </StackPanel>
         </Grid>
     </Grid>
 </UserControl>
