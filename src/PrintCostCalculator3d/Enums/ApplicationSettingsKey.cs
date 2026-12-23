@@ -279,5 +279,7 @@
         Material_DefaultAttributes,
         #endregion
 
+        Update_OpenSourceNotice160Shown,
+
     }
 }

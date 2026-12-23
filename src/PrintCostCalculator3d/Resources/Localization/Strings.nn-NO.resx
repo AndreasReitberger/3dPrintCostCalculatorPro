@@ -3137,11 +3137,13 @@
     <value />
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="DialogSoftwareIsOpenSourceNowHeadline" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
+    <value>No gratis og med open kjeldekode</value>
+    <comment>1.6.0</comment>
   </data>
-  <data name="DialogSoftwareIsOpenSourceNowContent" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowContent" xml:space="preserve">
+    <value>Frå og med versjon 1.6.0 er appen gratis og har open kjeldekode. Du brukar appen på eige ansvar. Vi tek gjerne imot feilrapportar, idear og bidrag på GitHub.</value>
+    <comment>1.6.0</comment>
   </data>
   <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />

@@ -414,6 +414,29 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
+#if OpenSource
+        private Task? _openSourceNotice;
+
+        private async Task ShowOpenSourceNoticeAsync()
+        {
+            const ApplicationSettingsKey key = ApplicationSettingsKey.Update_OpenSourceNotice160Shown;
+            if (typeof(App).Assembly.GetName().Version is not { Major: 1, Minor: 6, Build: 0 }
+                || await DatabaseHandler.Instance.GetSettingsObjectAsync(key, false))
+                return;
+
+            var content = new OpenSourceNotice();
+            var dialog = new CustomDialog
+            {
+                Title = Strings.DialogSoftwareIsOpenSourceNowHeadline,
+                Content = content
+            };
+            await _dialogCoordinator.ShowMetroDialogAsync(this, dialog);
+            await content.Acknowledged;
+            await _dialogCoordinator.HideMetroDialogAsync(this, dialog);
+            await DatabaseHandler.Instance.SetSettingsAsync(key, true);
+        }
+#endif
+
         public async Task RenderMainWindowContentAsync()
         {
             try
@@ -438,6 +461,16 @@ namespace PrintCostCalculator3d.ViewModels
                     ConfigurationManager.Current.FixAirspace = false;
                 }
 
+#if OpenSource
+                try
+                {
+                    await (_openSourceNotice ??= ShowOpenSourceNoticeAsync());
+                }
+                catch (Exception exc)
+                {
+                    EventManager.Instance.LogError(exc);
+                }
+#endif
                 LoadApplicationList();
 
                 // Search for updates...

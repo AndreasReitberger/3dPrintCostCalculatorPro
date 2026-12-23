@@ -6609,11 +6609,13 @@
     <value>Funktion noch nicht verfügbar!</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="DialogSoftwareIsOpenSourceNowHeadline" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
+    <value>Jetzt kostenlos und Open Source</value>
+    <comment>1.6.0</comment>
   </data>
-  <data name="DialogSoftwareIsOpenSourceNowContent" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="DialogSoftwareIsOpenSourceNowContent" xml:space="preserve">
+    <value>Seit Version 1.6.0 ist die App kostenlos und der Quellcode öffentlich zugänglich. Du nutzt die App auf eigenes Risiko. Wir freuen uns über Fehlermeldungen, Ideen und Beiträge auf GitHub.</value>
+    <comment>1.6.0</comment>
   </data>
   <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
