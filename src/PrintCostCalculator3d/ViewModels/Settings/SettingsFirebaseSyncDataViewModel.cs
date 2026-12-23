@@ -340,7 +340,7 @@ namespace PrintCostCalculator3d.ViewModels
                             await FirebaseHandler.Instance.AddOrUpdateHourlyMachineRatesAsync(hourlyMachineRates);
                             LogToConsole($"Synced hourly machine rates. Count `{hourlyMachineRates.Count}`.");
 
-                            List<AndreasReitberger.Print3d.SQLite.MaterialAdditions.Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                            List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateMaterialTypesAsync(materialTypes);
                             LogToConsole($"Synced material types. Count `{materialTypes.Count}`.");
 
@@ -360,7 +360,7 @@ namespace PrintCostCalculator3d.ViewModels
                             await FirebaseHandler.Instance.AddOrUpdateCustomersAsync(customers);
                             LogToConsole($"Synced customers. Count `{customers.Count}`.");
 
-                            List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                            List<Calculation3dEnhanced> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                             await FirebaseHandler.Instance.AddOrUpdateCalculationsAsync(calculations);
                             LogToConsole($"Synced calculations. Count `{calculations.Count}`.");
 

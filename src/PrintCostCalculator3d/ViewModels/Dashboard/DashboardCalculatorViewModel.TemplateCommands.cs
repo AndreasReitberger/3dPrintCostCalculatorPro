@@ -313,7 +313,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (p is Calculation3d calc)
+                if (p is Calculation3dEnhanced calc)
                 {
                     MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteCalculationHeadline,

@@ -161,9 +161,11 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoading = true);
                     List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
+                    var links = await DatabaseHandler.Instance.GetFileLinksAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         Files = new ObservableCollection<File3d>(files) ?? [];
+                        _links = links;
                         CreateViewInfos();
                         IsLoading = false;
                     });
@@ -404,6 +406,8 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
 
         #region Methods
 
+        private System.Collections.Generic.Dictionary<Guid, string> _links = [];
+
         void CreateViewInfos()
         {
             DispatchManager.UpdateUIThreadSave(() =>
@@ -417,7 +421,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                         Name = p.Name,
                         File = p,
                         Icon = c,
-                        Group = p.CalculationId.ToString(),
+                        Group = _links.TryGetValue(p.Id, out var link) ? link : string.Empty,
                     }).ToList()
                 }.View;
                 FilesView.SortDescriptions.Add(new SortDescription(nameof(FileViewInfo.Name), ListSortDirection.Ascending));

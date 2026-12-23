@@ -9,7 +9,7 @@ namespace PrintCostCalculator3d.Models.Firebase
     {
         #region Properties
         [ObservableProperty]
-        public partial List<Calculation3d> Calculations { get; set; } = [];
+        public partial List<Calculation3dEnhanced> Calculations { get; set; } = [];
 
         [ObservableProperty]
         public partial List<Calculation3dProfile> CalculationProfiles { get; set; } = [];

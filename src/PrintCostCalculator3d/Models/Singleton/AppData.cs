@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d.Models.Singleton
         #endregion
 
         #region Collections
-        public static List<Calculation3d> Calculations { get; set; } = [];
+        public static List<Calculation3dEnhanced> Calculations { get; set; } = [];
         public static List<Printer3d> Printers { get; set; } = [];
         public static List<Material3d> Materials { get; set; } = [];
         public static List<Material3dType> MaterialTypes { get; set; } = [];

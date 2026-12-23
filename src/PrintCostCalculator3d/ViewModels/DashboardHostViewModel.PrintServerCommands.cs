@@ -203,7 +203,7 @@ namespace PrintCostCalculator3d.ViewModels
                                      FilePath = Gcode.FilePath,
                                      PrintTime = Gcode.PrintTime,
                                      Volume = Gcode.ExtrudedFilamentVolume,
-                                     Weight = new ModelWeight(-1, Unit.Gram),
+                                     Weight = new File3dWeight(-1, Unit.Gram),
                                  });
                              });
                             LogHelper.LogInfoThreadSave(logger, string.Format(Strings.EventAddedItemFormated, Gcode.FileName));

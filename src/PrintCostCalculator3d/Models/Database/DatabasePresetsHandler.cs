@@ -1,6 +1,5 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Print3d.SQLite.Interfaces;
-using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using log4net;
@@ -114,8 +113,7 @@ namespace PrintCostCalculator3d.Models.Database
         public DatabasePresetsHandler() { }
         public DatabasePresetsHandler(string databasePath, bool updateInstance = true)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            Connect(databasePath);
             InitTables();
             IsInitialized = true;
             if (updateInstance) Instance = this;
@@ -127,41 +125,16 @@ namespace PrintCostCalculator3d.Models.Database
         #region Public
 
         #region Init
-        public void InitTables()
-        {
-            Database?.CreateTable<Manufacturer>();
+        private static readonly Type[] DefaultTables =
+        [
+            typeof(Manufacturer), typeof(Printer3d), typeof(Printer3dAttribute), typeof(Printer3dSlicerConfig),
+            typeof(Maintenance3d), typeof(Sparepart), typeof(HourlyMachineRate), typeof(Material3dColor),
+            typeof(Material3dType), typeof(Material3dAttribute), typeof(Material3dProcedureAttribute), typeof(Material3d)
+        ];
 
-            Database?.CreateTable<Printer3d>();
-            Database?.CreateTable<Printer3dAttribute>();
-            Database?.CreateTable<Printer3dSlicerConfig>();
-            Database?.CreateTable<Maintenance3d>();
-            Database?.CreateTable<Sparepart>();
-            Database?.CreateTable<HourlyMachineRate>();
+        public void InitTables() => CoreDatabaseMigration.Initialize(Database, DefaultTables, Passphrase.Length > 0);
 
-            Database?.CreateTable<Material3dColor>();
-            Database?.CreateTable<Material3dType>();
-            Database?.CreateTable<Material3dAttribute>();
-            Database?.CreateTable<Material3dProcedureAttribute>();
-            Database?.CreateTable<Material3d>();
-        }
-
-        public async Task InitTablesAsync()
-        {
-            await DatabaseAsync.CreateTableAsync<Manufacturer>();
-
-            await DatabaseAsync.CreateTableAsync<Printer3d>();
-            await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
-            await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
-            await DatabaseAsync.CreateTableAsync<Maintenance3d>();
-            await DatabaseAsync.CreateTableAsync<Sparepart>();
-            await DatabaseAsync.CreateTableAsync<HourlyMachineRate>();
-
-            await DatabaseAsync.CreateTableAsync<Material3dColor>();
-            await DatabaseAsync.CreateTableAsync<Material3dType>();
-            await DatabaseAsync.CreateTableAsync<Material3dAttribute>();
-            await DatabaseAsync.CreateTableAsync<Material3dProcedureAttribute>();
-            await DatabaseAsync.CreateTableAsync<Material3d>();
-        }
+        public Task InitTablesAsync() => Task.Run(InitTables);
 
         public async Task SyncWithFirebaseAsync()
         {
@@ -372,19 +345,28 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Database
-        public void InitDatabase(string databasePath)
+        private void Connect(string databasePath, string? passphrase = null)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            DatabasePath = databasePath;
+            Passphrase = passphrase ?? string.Empty;
+            var connection = new SQLiteConnectionString(databasePath, true, key: string.IsNullOrEmpty(passphrase) ? null : passphrase);
+            Database = new SQLiteConnection(connection);
+            DatabaseAsync = new SQLiteAsyncConnection(connection);
+        }
+
+        public string Passphrase { get; private set; } = string.Empty;
+
+        public void InitDatabase(string databasePath, string? passphrase = null)
+        {
+            Connect(databasePath, passphrase);
             InitTables();
             IsInitialized = true;
             Instance = this;
         }
 
-        public async Task InitDatabaseAsync(string databasePath)
+        public async Task InitDatabaseAsync(string databasePath, string? passphrase = null)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            Connect(databasePath, passphrase);
             await InitTablesAsync();
             IsInitialized = true;
             Instance = this;
@@ -394,8 +376,8 @@ namespace PrintCostCalculator3d.Models.Database
         {
             if (!string.IsNullOrEmpty(databasePath))
                 DatabasePath = databasePath;
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath ?? DatabasePath);
-            Database = new SQLiteConnection(databasePath ?? DatabasePath);
+            Connect(databasePath ?? DatabasePath, Passphrase);
+            InitTables();
         }
 
         public async Task CloseDatabaseAsync()

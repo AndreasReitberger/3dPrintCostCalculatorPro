@@ -299,7 +299,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         public Task AddOrUpdateMaterialTypesAsync(List<Material3dType> materialTypes, string child = "materials_types") => AddOrUpdateUserDataAsync(materialTypes, child);
         public Task AddOrUpdateManufacturersAsync(List<Manufacturer> manufacturers, string child = "manufacturers") => AddOrUpdateUserDataAsync(manufacturers, child);
         public Task AddOrUpdateCustomersAsync(List<Customer3d> customers, string child = "customers") => AddOrUpdateUserDataAsync(customers, child);
-        public Task AddOrUpdateCalculationsAsync(List<Calculation3d> calculations, string child = "calculations") => AddOrUpdateUserDataAsync(calculations, child);
+        public Task AddOrUpdateCalculationsAsync(List<Calculation3dEnhanced> calculations, string child = "calculations") => AddOrUpdateUserDataAsync(calculations, child);
         public Task AddOrUpdateFilesAsync(List<File3d> files, string child = "files") => AddOrUpdateUserDataAsync(files, child);
         public Task AddOrUpdateWorkstepsAsync(List<Workstep> worksteps, string child = "worksteps") => AddOrUpdateUserDataAsync(worksteps, child);
         public Task AddOrUpdateWorkstepCategoriesAsync(List<WorkstepCategory> categories, string child = "workstep_categories") => AddOrUpdateUserDataAsync(categories, child);
@@ -312,7 +312,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         public Task<List<Material3dType>?> GetMaterialTypesAsync(string child = "materials_types") => GetUserDataAsync<List<Material3dType>>(child);
         public Task<List<Manufacturer>?> GetManufacturersAsync(string child = "manufacturers") => GetUserDataAsync<List<Manufacturer>>(child);
         public Task<List<Customer3d>?> GetCustomersAsync(string child = "customers") => GetUserDataAsync<List<Customer3d>>(child);
-        public Task<List<Calculation3d>?> GetCalculationsAsync(string child = "calculations") => GetUserDataAsync<List<Calculation3d>>(child);
+        public Task<List<Calculation3dEnhanced>?> GetCalculationsAsync(string child = "calculations") => GetUserDataAsync<List<Calculation3dEnhanced>>(child);
         public Task<List<File3d>?> GetFilesAsync(string child = "files") => GetUserDataAsync<List<File3d>>(child);
         public Task<List<Workstep>?> GetWorkstepsAsync(string child = "worksteps") => GetUserDataAsync<List<Workstep>>(child);
         public Task<List<WorkstepCategory>?> GetWorkstepCategoriesAsync(string child = "workstep_categories") => GetUserDataAsync<List<WorkstepCategory>>(child);

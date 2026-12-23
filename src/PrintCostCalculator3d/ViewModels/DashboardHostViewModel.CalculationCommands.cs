@@ -49,9 +49,9 @@ namespace PrintCostCalculator3d.ViewModels
         #region Template Commands
 
         #region Calculation
-        //public ICommand ShowCalculationCommand => new RelayCommand((p) => ShowCalculationResult(p as Calculation3d));
+        //public ICommand ShowCalculationCommand => new RelayCommand((p) => ShowCalculationResult(p as Calculation3dEnhanced));
         [RelayCommand]
-        void ShowCalculationResult(Calculation3d calc)
+        void ShowCalculationResult(Calculation3dEnhanced calc)
         {
             try
             {
@@ -77,7 +77,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (p is Calculation3d calc)
+                if (p is Calculation3dEnhanced calc)
                 {
                     MessageDialogResult res = await DialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteCalculationHeadline,
@@ -167,8 +167,8 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculationsView is not null ?
-                    new ObservableCollection<Calculation3d>(SelectedCalculationsView?.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()) :
+                ObservableCollection<Calculation3dEnhanced> calculations = SelectedCalculationsView is not null ?
+                    new ObservableCollection<Calculation3dEnhanced>(SelectedCalculationsView?.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()) :
                     [];
                 if (calculations.Count == 0) return;
 
@@ -274,7 +274,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation) return;
+                if (calc is not Calculation3dEnhanced currentCalculation) return;
                 if (WriteToTemplate)
                 {
                     CustomDialog _dialog = new() { Title = Strings.Export };
@@ -331,7 +331,7 @@ namespace PrintCostCalculator3d.ViewModels
                     {
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations =
+                            ObservableCollection<Calculation3dEnhanced> calculations =
                             [
                                 currentCalculation
                             ];
@@ -382,7 +382,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (paramter is not Calculation3d currentCalculation) return;
+                if (paramter is not Calculation3dEnhanced currentCalculation) return;
 
                 // Ensure that the settings are loaded
                 await LoadDatabaseSettings();
@@ -466,7 +466,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (paramter is not Calculation3d currentCalculation) return;
+                if (paramter is not Calculation3dEnhanced currentCalculation) return;
 
                 // Ensure that the settings are loaded
                 await LoadDatabaseSettings();
@@ -549,7 +549,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation) return;
+                if (calc is not Calculation3dEnhanced currentCalculation) return;
                 WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = currentCalculation.Id,
@@ -570,7 +570,7 @@ namespace PrintCostCalculator3d.ViewModels
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation) return;
+                if (calc is not Calculation3dEnhanced currentCalculation) return;
                 WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
                     CalculationId = currentCalculation.Id,

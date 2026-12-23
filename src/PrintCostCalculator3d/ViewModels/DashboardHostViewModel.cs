@@ -257,16 +257,16 @@ namespace PrintCostCalculator3d.ViewModels
         #region Calculation
 
         [ObservableProperty]
-        public partial Calculation3d? Calculation { get; set; }
-        partial void OnCalculationChanged(Calculation3d? value)
+        public partial Calculation3dEnhanced? Calculation { get; set; }
+        partial void OnCalculationChanged(Calculation3dEnhanced? value)
         {
             if (value != SharedCalculatorInstance.Calculation)
                 SharedCalculatorInstance.Calculation = value;
         }
 
         [ObservableProperty]
-        public new partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
-        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
+        public new partial ObservableCollection<Calculation3dEnhanced> Calculations { get; set; } = [];
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3dEnhanced> value)
         {
             SharedCalculatorInstance.SharedCalculations = value;
         }
@@ -924,7 +924,7 @@ namespace PrintCostCalculator3d.ViewModels
                             Calculations.Add(msg.Calculation);
                         break;
                     case MessagingAction.Remove:
-                        Calculation3d? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
+                        Calculation3dEnhanced? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
                         if (calculation is not null)
                         {
                             Calculations.Remove(calculation);
@@ -1066,10 +1066,10 @@ namespace PrintCostCalculator3d.ViewModels
                     case NotifyCollectionChangedAction.Add:
                         if (e.NewItems is not null)
                         {
-                            foreach (Calculation3d calc in e.NewItems)
+                            foreach (Calculation3dEnhanced calc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3dEnhanced? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item is not null) continue;
                                 Calculations.Add(calc);
                             }
@@ -1078,9 +1078,9 @@ namespace PrintCostCalculator3d.ViewModels
                     case NotifyCollectionChangedAction.Remove:
                         if (e.OldItems is not null)
                         {
-                            foreach (Calculation3d calc in e.OldItems)
+                            foreach (Calculation3dEnhanced calc in e.OldItems)
                             {
-                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3dEnhanced? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item == null) continue;
                                 Calculations.Remove(item);
                             }
@@ -1383,11 +1383,11 @@ namespace PrintCostCalculator3d.ViewModels
                 await Task.Run(async () =>
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
-                    List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                    List<Calculation3dEnhanced> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     //var addresses = await DatabaseHandler.Instance.GetAddressesAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
+                        Calculations = new ObservableCollection<Calculation3dEnhanced>(calculations) ?? [];
                         CreateCalculationViewInfos();
 
                         TotalPrice = Calculations?.Sum(calc => calc.TotalCosts);
@@ -1901,10 +1901,10 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                         break;
                     case ".3dcx":
-                        Calculation3d calc = Calculator3dExporter.DecryptAndDeserialize(filePath);
+                        Calculation3dEnhanced calc = Calculator3dExporter.DecryptAndDeserialize(filePath);
                         if (calc is not null)
                         {
-                            Calculation3d item = Calculations?.FirstOrDefault(c => c.Id == calc.Id);
+                            Calculation3dEnhanced item = Calculations?.FirstOrDefault(c => c.Id == calc.Id);
                             if (item == null)
                             {
                                 Calculations?.Add(calc);
@@ -1956,7 +1956,7 @@ namespace PrintCostCalculator3d.ViewModels
             DispatchManager.UpdateUIThreadSave(() =>
             //Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Calculation3d> selection = new([.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation)]);
+                ObservableCollection<Calculation3dEnhanced> selection = new([.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation)]);
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
                 CalculationViews = new CollectionViewSource

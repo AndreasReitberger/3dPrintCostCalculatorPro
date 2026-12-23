@@ -2,7 +2,7 @@
 {
     public class CalculationChangedEventArgs : EventArgs
     {
-        public Calculation3d? NewCalculation { get; set; }
-        public Calculation3d? PreviousCalculation { get; set; }
+        public Calculation3dEnhanced? NewCalculation { get; set; }
+        public Calculation3dEnhanced? PreviousCalculation { get; set; }
     }
 }

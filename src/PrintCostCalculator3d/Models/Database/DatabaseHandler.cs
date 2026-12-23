@@ -1,11 +1,8 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Models.Database.Events;
-using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.Interfaces;
-using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using AndreasReitberger.Print3d.SQLite.ProcedureAdditions;
 using AndreasReitberger.Print3d.SQLite.StorageAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
@@ -126,51 +123,8 @@ namespace PrintCostCalculator3d.Models.Database
 
         List<Type> defaultTables =
         [
-            typeof(Manufacturer),
-            typeof(Supplier),
-            typeof(Printer3d),
-            typeof(Printer3dAttribute),
-            typeof(Printer3dSlicerConfig),
-            typeof(Maintenance3d),
-            typeof(Sparepart),
-            typeof(Material3dColor),
-            typeof(Material3dType),
-            typeof(Material3dAttribute),
-            typeof(Material3dProcedureAttribute),
-            typeof(Material3d),
-            typeof(WorkstepDuration),
-            typeof(WorkstepUsage),
-            typeof(WorkstepUsageParameter),
-            typeof(WorkstepUsageCalculation),
-            typeof(WorkstepCategory),
-            typeof(Workstep),
-            typeof(HourlyMachineRate),
-            typeof(Customer3d),
-            typeof(CustomAddition),
-            typeof(CalculationAttribute),
-            typeof(CalculationProcedureAttribute),
-            typeof(CalculationProcedureParameter),
-            typeof(CalculationProcedureParameterAddition),
-            typeof(Calculation3d),
-            typeof(File3d),
-            typeof(ModelWeight),
-            typeof(Address),
-            typeof(Email),
-            typeof(PhoneNumber),
-            typeof(ContactPerson),
-            typeof(Calculation3dProfile),
-            typeof(Printer3dCalculation),
-            typeof(Material3dCalculation),
-            typeof(WorkstepCalculation),
-            //typeof(WorkstepDurationCalculation),
-            typeof(CustomAdditionCalculation),
-            typeof(Item3d),
-            typeof(Item3dUsage),
-            typeof(Storage3dItem),
-            typeof(Storage3dTransaction),
-            typeof(Storage3d),
-            typeof(ProcedureAddition),
-            typeof(ProcedureCalculationParameter),
+            .. new AndreasReitberger.Print3d.SQLite.DatabaseHandler().DefaultTables
+                .Where(type => type != typeof(AndreasReitberger.Print3d.SQLite.Settings.DatabaseSettingsKeyValuePair)),
             typeof(DatabaseSettingsKeyValuePair),
         ];
         public List<Type> DefaultTables
@@ -186,8 +140,8 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Collections
-        List<Calculation3d> _calculations = [];
-        public List<Calculation3d> Calculations
+        List<Calculation3dEnhanced> _calculations = [];
+        public List<Calculation3dEnhanced> Calculations
         {
             get => _calculations;
             private set
@@ -301,8 +255,7 @@ namespace PrintCostCalculator3d.Models.Database
         public DatabaseHandler() { }
         public DatabaseHandler(string databasePath, bool updateInstance = true)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            Connect(databasePath);
             InitTables();
             //InitTablesAsync();
             IsInitialized = true;
@@ -319,110 +272,9 @@ namespace PrintCostCalculator3d.Models.Database
         #region Public
 
         #region Init
-        public void InitTables()
-        {
-            DefaultTables?.ForEach(type => Database?.CreateTable(type));
-            /*
-            Database?.CreateTable<Manufacturer>();
-            Database?.CreateTable<Supplier>();
-            Database?.CreateTable<Printer3d>();
-            Database?.CreateTable<Printer3dAttribute>();
-            Database?.CreateTable<Printer3dSlicerConfig>();
-            Database?.CreateTable<Maintenance3d>();
-            Database?.CreateTable<Sparepart>();
-            Database?.CreateTable<Material3dColor>();
-            Database?.CreateTable<Material3dType>();
-            Database?.CreateTable<Material3dAttribute>();
-            Database?.CreateTable<Material3dProcedureAttribute>();
-            Database?.CreateTable<Material3d>();
-            Database?.CreateTable<WorkstepDuration>();
-            Database?.CreateTable<WorkstepUsage>();
-            Database?.CreateTable<WorkstepUsageParameter>();
-            Database?.CreateTable<WorkstepUsageCalculation>();
-            Database?.CreateTable<WorkstepCategory>();
-            Database?.CreateTable<Workstep>();
-            Database?.CreateTable<HourlyMachineRate>();
-            Database?.CreateTable<Customer3d>();
-            Database?.CreateTable<CustomAddition>();
-            Database?.CreateTable<CalculationAttribute>();
-            Database?.CreateTable<CalculationProcedureAttribute>();
-            Database?.CreateTable<CalculationProcedureParameter>();
-            Database?.CreateTable<CalculationProcedureParameterAddition>();
-            Database?.CreateTable<Calculation3d>();
-            Database?.CreateTable<File3d>();
-            Database?.CreateTable<ModelWeight>();
-            Database?.CreateTable<Address>();
-            Database?.CreateTable<Email>();
-            Database?.CreateTable<PhoneNumber>();
-            Database?.CreateTable<ContactPerson>();
-            Database?.CreateTable<Calculation3dProfile>();
-            Database?.CreateTable<Printer3dCalculation>();
-            Database?.CreateTable<Material3dCalculation>();
-            Database?.CreateTable<WorkstepCalculation>();
-            Database?.CreateTable<WorkstepDurationCalculation>();
-            Database?.CreateTable<CustomAdditionCalculation>();
-            Database?.CreateTable<Item3d>();
-            Database?.CreateTable<Item3dUsage>();
-            Database?.CreateTable<Storage3dItem>();
-            Database?.CreateTable<Storage3dTransaction>();
-            Database?.CreateTable<Storage3d>();
-            Database?.CreateTable<ProcedureAddition>();
-            Database?.CreateTable<ProcedureCalculationParameter>();
+        public void InitTables() => CoreDatabaseMigration.Initialize(Database, DefaultTables, Passphrase.Length > 0);
 
-            Database?.CreateTable<DatabaseSettingsKeyValuePair>();
-            */
-        }
-
-        public async Task InitTablesAsync()
-        {
-            DefaultTables?.ForEach(async type => await DatabaseAsync.CreateTableAsync(type));
-            /*
-            await DatabaseAsync.CreateTableAsync<Manufacturer>();
-            await DatabaseAsync.CreateTableAsync<Supplier>();
-            await DatabaseAsync.CreateTableAsync<Printer3d>();
-            await DatabaseAsync.CreateTableAsync<Printer3dAttribute>();
-            await DatabaseAsync.CreateTableAsync<Printer3dSlicerConfig>();
-            await DatabaseAsync.CreateTableAsync<Maintenance3d>();
-            await DatabaseAsync.CreateTableAsync<Sparepart>();
-            await DatabaseAsync.CreateTableAsync<Material3dColor>();
-            await DatabaseAsync.CreateTableAsync<Material3dType>();
-            await DatabaseAsync.CreateTableAsync<Material3dAttribute>();
-            await DatabaseAsync.CreateTableAsync<Material3dProcedureAttribute>();
-            await DatabaseAsync.CreateTableAsync<Material3d>();
-            await DatabaseAsync.CreateTableAsync<WorkstepDuration>();
-            await DatabaseAsync.CreateTableAsync<WorkstepCategory>();
-            await DatabaseAsync.CreateTableAsync<Workstep>();
-            await DatabaseAsync.CreateTableAsync<HourlyMachineRate>();
-            await DatabaseAsync.CreateTableAsync<Customer3d>();
-            await DatabaseAsync.CreateTableAsync<CustomAddition>();
-            await DatabaseAsync.CreateTableAsync<CalculationAttribute>();
-            await DatabaseAsync.CreateTableAsync<CalculationProcedureAttribute>();
-            await DatabaseAsync.CreateTableAsync<CalculationProcedureParameter>();
-            await DatabaseAsync.CreateTableAsync<CalculationProcedureParameterAddition>();
-            await DatabaseAsync.CreateTableAsync<Calculation3d>();
-            await DatabaseAsync.CreateTableAsync<File3d>();
-            await DatabaseAsync.CreateTableAsync<ModelWeight>();
-            await DatabaseAsync.CreateTableAsync<Address>();
-            await DatabaseAsync.CreateTableAsync<Email>();
-            await DatabaseAsync.CreateTableAsync<PhoneNumber>();
-            await DatabaseAsync.CreateTableAsync<ContactPerson>();
-            await DatabaseAsync.CreateTableAsync<Calculation3dProfile>();
-            await DatabaseAsync.CreateTableAsync<Printer3dCalculation>();
-            await DatabaseAsync.CreateTableAsync<Material3dCalculation>();
-            await DatabaseAsync.CreateTableAsync<WorkstepCalculation>();
-            await DatabaseAsync.CreateTableAsync<WorkstepDurationCalculation>();
-            await DatabaseAsync.CreateTableAsync<CustomAdditionCalculation>();
-            await DatabaseAsync.CreateTableAsync<Item3d>();
-            await DatabaseAsync.CreateTableAsync<Item3dUsage>();
-            await DatabaseAsync.CreateTableAsync<Storage3dItem>();
-            await DatabaseAsync.CreateTableAsync<Storage3dTransaction>();
-            await DatabaseAsync.CreateTableAsync<Storage3d>();
-            await DatabaseAsync.CreateTableAsync<ProcedureAddition>();
-            await DatabaseAsync.CreateTableAsync<ProcedureCalculationParameter>();
-
-            await DatabaseAsync.CreateTableAsync<DatabaseSettingsKeyValuePair>();
-            */
-        }
+        public Task InitTablesAsync() => Task.Run(InitTables);
 
         public async Task InsertDefaultContentAsync()
         {
@@ -478,19 +330,28 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Database
-        public void InitDatabase(string databasePath)
+        private void Connect(string databasePath, string? passphrase = null)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            DatabasePath = databasePath;
+            Passphrase = passphrase ?? string.Empty;
+            var connection = new SQLiteConnectionString(databasePath, true, key: string.IsNullOrEmpty(passphrase) ? null : passphrase);
+            Database = new SQLiteConnection(connection);
+            DatabaseAsync = new SQLiteAsyncConnection(connection);
+        }
+
+        public string Passphrase { get; private set; } = string.Empty;
+
+        public void InitDatabase(string databasePath, string? passphrase = null)
+        {
+            Connect(databasePath, passphrase);
             InitTables();
             IsInitialized = true;
             Instance = this;
         }
 
-        public async Task InitDatabaseAsync(string databasePath)
+        public async Task InitDatabaseAsync(string databasePath, string? passphrase = null)
         {
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath);
-            Database = new SQLiteConnection(databasePath);
+            Connect(databasePath, passphrase);
             await InitTablesAsync();
             IsInitialized = true;
             Instance = this;
@@ -500,8 +361,8 @@ namespace PrintCostCalculator3d.Models.Database
         {
             if (!string.IsNullOrEmpty(databasePath))
                 DatabasePath = databasePath;
-            DatabaseAsync = new SQLiteAsyncConnection(databasePath ?? DatabasePath);
-            Database = new SQLiteConnection(databasePath ?? DatabasePath);
+            Connect(databasePath ?? DatabasePath, Passphrase);
+            InitTables();
         }
 
         public async Task CloseDatabaseAsync()

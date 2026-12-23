@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Core.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
@@ -24,7 +24,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         #endregion
 
         #region Methods
-        public static void ExportToPdf(Calculation3d calculation, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
+        public static void ExportToPdf(Calculation3dEnhanced calculation, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
         {
             culture ??= CultureInfo.CurrentCulture;
             PdfDocument document = new();
@@ -184,7 +184,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                     {
                         customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                        AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
+                        AndreasReitberger.Print3d.SQLite.Address address = addresses[0];
                         graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                         currentY += customerNameSize.Height;
 
@@ -375,9 +375,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     pdfGridHeader.Style = headerStyle;
 
                     // Fill table
-                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(calculation.GetCosts())?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMachineCosts()));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMaterialCosts()));
 
                     List<IGrouping<CalculationAttributeType, Calculation3dChartItem>> additionalCosts = [.. costs
                             //.Where(f => f?.FileId == file?.Id)
@@ -487,9 +487,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     pdfGridHeader.Style = headerStyle;
 
                     // Fill table
-                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(calculation.GetCosts())?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMachineCosts()));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMaterialCosts()));
 
                     // Unlinked costs
                     List<Calculation3dChartItem> commonCosts = [.. costs.Where(c => c.FileId == Guid.Empty)];
@@ -545,9 +545,9 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                     SizeF additionsStringSize = fontBodyBold.MeasureString(additions);
                     int j = 0;
                     // Fill table
-                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation))?.ToList();
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(calculation)));
-                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(calculation)));
+                    List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(calculation.GetCosts())?.ToList();
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMachineCosts()));
+                    costs.AddRange(ChartElementTranslator.TranslateCostElementNames(calculation.GetMaterialCosts()));
 
                     foreach (File3d file in calculation.Files)
                     {
@@ -1002,7 +1002,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             document.Save(target);
             document.Close(true);
         }
-        public static void ExportToPdf(List<Calculation3d> calculations, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
+        public static void ExportToPdf(List<Calculation3dEnhanced> calculations, string target, CalculationExporterSettings settings, SfChart? chart, CultureInfo? culture = null) // Stream chartStream = null)
         {
             culture ??= CultureInfo.CurrentCulture;
             PdfDocument document = new();
@@ -1148,7 +1148,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
 
             // Customer
-            Calculation3d? calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
+            Calculation3dEnhanced? calculation = calculations.FirstOrDefault(calc => calc.Customer is not null);
             if (settings.AddCustomer && calculation is not null)
             {
                 if (settings.AddCompanyInfo)
@@ -1166,7 +1166,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                 {
                     customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                    AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
+                    AndreasReitberger.Print3d.SQLite.Address address = addresses[0];
                     graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                     currentY += customerNameSize.Height;
 
@@ -1263,7 +1263,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 pdfGridHeader.Style = headerStyle;
 
                 int i = 0;
-                foreach (Calculation3d item in calculations)
+                foreach (Calculation3dEnhanced item in calculations)
                 {
                     int alternate = i % 2;
                     PdfGridRow pdfGridRow = pdfGridDetails.Rows.Add();
@@ -1458,7 +1458,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             if (calculation.Customer.Addresses is { Count: > 0 } addresses)
                             {
                                 customerNameSize = fontBody.MeasureString(calculation.Customer.FullName);
-                                AndreasReitberger.Print3d.SQLite.CustomerAdditions.Address address = addresses[0];
+                                AndreasReitberger.Print3d.SQLite.Address address = addresses[0];
                                 graphics.DrawString(address.Street ?? string.Empty, fontBody, PdfBrushes.Black, 0, currentY);
                                 currentY += customerNameSize.Height;
 
@@ -1565,7 +1565,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
                         // Fill table
                         int j = 0;
-                        List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(calculation));
+                        List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(calculation.GetCosts());
                         foreach (Calculation3dChartItem item in costs)
                         {
                             int alternate = j % 2;

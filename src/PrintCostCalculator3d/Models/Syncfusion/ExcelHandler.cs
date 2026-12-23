@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
-using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Core.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
@@ -32,7 +31,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
 
         #region Methods
         public static bool ExportCaclulations(
-            ObservableCollection<Calculation3d> calcs,
+            ObservableCollection<Calculation3dEnhanced> calcs,
             string path,
             CultureInfo cultureInfo,
             bool asPdf = false
@@ -87,11 +86,11 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                 bool perFile = true;
                 for (int i = 0; i < calcs.Count; i++)
                 {
-                    Calculation3d currentCalculation = calcs[i];
+                    Calculation3dEnhanced currentCalculation = calcs[i];
                     if (!currentCalculation.IsCalculated)
                     {
                         // Ensure that the data is refreshed
-                        currentCalculation.CalculateCosts();
+                        currentCalculation.Recalculate();
                     }
                     double totalPrintCosts = 0;
                     foreach (Printer3d printer in currentCalculation.Printers)
@@ -105,14 +104,14 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                             currentCalculation.Material = material;
                             currentCalculation.Printer = printer;
                             // Needed if material or printer is switched
-                            currentCalculation.CalculateCosts();
+                            currentCalculation.Recalculate();
 
                             if (perFile)
                             {
                                 // Fill table
-                                List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetCosts(currentCalculation))?.ToList();
-                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMachineCosts(currentCalculation)));
-                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(PrintCalculator3d.GetMaterialCosts(currentCalculation)));
+                                List<Calculation3dChartItem> costs = ChartElementTranslator.TranslateCostElementNames(currentCalculation.GetCosts())?.ToList();
+                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(currentCalculation.GetMachineCosts()));
+                                costs.AddRange(ChartElementTranslator.TranslateCostElementNames(currentCalculation.GetMaterialCosts()));
 
                                 foreach (File3d file in currentCalculation.Files)
                                 {
@@ -130,7 +129,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
                                     worksheet.Range[string.Format("E{0}", currentRow)].Number = file.Volume;
                                     worksheet.Range[string.Format("E{0}", currentRow)].NumberFormat = "0.00";
                                     //Weight
-                                    double fileMaterialUsed = currentCalculation.MaterialUsage
+                                    double fileMaterialUsed = currentCalculation.MaterialUsages
                                         .Where(mu => mu.FileId == file.Id)
                                         .Select(mu => mu.Value)
                                         .Sum();
@@ -508,7 +507,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
         }
 
-        public static bool WriteCalculationsToTemplate(ObservableCollection<Calculation3d> calcs,
+        public static bool WriteCalculationsToTemplate(ObservableCollection<Calculation3dEnhanced> calcs,
             string template, string path, ExcelWriteTemplateSettings Settings, CultureInfo cultureInfo, bool asPdf = false
             )
         {
@@ -603,7 +602,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
             }
         }
 
-        public static bool WriteCalculationsToExporterTemplate(ObservableCollection<Calculation3d> calcs,
+        public static bool WriteCalculationsToExporterTemplate(ObservableCollection<Calculation3dEnhanced> calcs,
             string path, ExporterTemplate template, CultureInfo cultureInfo, bool asPdf = false
             )
         {
@@ -735,7 +734,7 @@ namespace PrintCostCalculator3d.Models.Syncfusion
         }
 
 
-        public static bool WriteCalculationToExporterTemplate(Calculation3d calculation,
+        public static bool WriteCalculationToExporterTemplate(Calculation3dEnhanced calculation,
             string path, ExporterTemplate template, CultureInfo cultureInfo, bool asPdf = false
             )
         {

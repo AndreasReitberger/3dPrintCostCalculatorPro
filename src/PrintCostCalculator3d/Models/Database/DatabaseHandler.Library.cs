@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.Models.Database.Events;
-using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using SQLiteNetExtensionsAsync.Extensions;
@@ -424,7 +423,7 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<List<Address>> GetAddressesWithChildrenAsync()
         {
             return await DatabaseAsync
-                .GetAllWithChildrenAsync<Address>(recursive: true)
+                .QueryAsync<Address>("SELECT * FROM Addresses WHERE PrinterId IS NULL")
                 ;
 
         }
@@ -469,139 +468,70 @@ namespace PrintCostCalculator3d.Models.Database
 
         public async Task<int> DeleteAllAddressesAsync()
         {
-            return await DatabaseAsync.DeleteAllAsync<Address>(); ;
+            return await DatabaseAsync.ExecuteAsync("DELETE FROM Addresses WHERE PrinterId IS NULL");
         }
 
         #endregion
 
         #region Calculations
-        public async Task<List<Calculation3d>> GetCalculationsWithChildrenAsync()
+        public async Task<List<Calculation3dEnhanced>> GetCalculationsWithChildrenAsync()
         {
-            List<Calculation3d> calculations = await DatabaseAsync
-                .GetAllWithChildrenAsync<Calculation3d>(recursive: true)
-                ;
-            // Workaround, because the foreign keys from the printer / materials are not loaded somehow...
-            /**/
-            for (int i = 0; i < calculations?.Count; i++)
-            {
-                Calculation3d calculation = calculations[i];
-                for (int j = 0; j < calculation.Printers?.Count; j++)
-                {
-                    Printer3d printer = calculation.Printers[j];
-                    calculation.Printers[j] = await GetPrinterWithChildrenAsync(printer.Id);
-                }
-                calculations[i].Printer =
-                    calculations[i].Printers.FirstOrDefault(item => item.Id == calculations[i].Printer?.Id) ??
-                    calculations[i].Printers.FirstOrDefault();
-
-                for (int j = 0; j < calculation.Materials?.Count; j++)
-                {
-                    Material3d material = calculation.Materials[j];
-                    calculation.Materials[j] = await GetMaterialWithChildrenAsync(material.Id);
-                }
-                calculations[i].Material =
-                    calculations[i].Materials.FirstOrDefault(item => item.Id == calculations[i].Material?.Id) ??
-                    calculations[i].Materials.FirstOrDefault();
-                /**/
-                for (int j = 0; j < calculation.Files?.Count; j++)
-                {
-                    File3d file = calculation.Files[j];
-                    calculation.Files[j] = await GetFileWithChildrenAsync(file.Id);
-                }
-
-
-                //if(calculations[i].IsCalculated == false)
-                calculations[i]?.CalculateCosts();
-            }
-            return calculations;
+            List<Calculation3dEnhanced> result = [];
+            await DatabaseAsync.RunInTransactionAsync(db => result = CalculationStore.Load(db));
+            return result;
         }
 
-        public async Task<Calculation3d> GetCalculationWithChildrenAsync(Guid id)
+        public async Task<Calculation3dEnhanced> GetCalculationWithChildrenAsync(Guid id)
         {
-            return await DatabaseAsync
-                .GetWithChildrenAsync<Calculation3d>(id, recursive: true)
-                ;
+            Calculation3dEnhanced? result = null;
+            await DatabaseAsync.RunInTransactionAsync(db => result = CalculationStore.Load(db, id).Single());
+            return result!;
         }
 
         public async Task RerfreshCalculationsAsync()
         {
             Calculations = await GetCalculationsWithChildrenAsync();
-            OnCalculationsChanged(new CalculationChangedDatabaseEventArgs()
+            OnCalculationsChanged(new CalculationChangedDatabaseEventArgs { Calculations = Calculations });
+        }
+
+        public Task SetCalculationWithChildrenAsync(Calculation3dEnhanced calculation, bool updateList = true)
+            => SetCalculationsWithChildrenAsync([calculation], updateList: updateList);
+
+        public async Task SetCalculationsWithChildrenAsync(List<Calculation3dEnhanced> calculations, bool replaceExisting = true, bool updateList = true)
+        {
+            await DatabaseAsync.RunInTransactionAsync(db =>
             {
-                Calculations = Calculations,
+                foreach (var calculation in calculations)
+                    CalculationStore.Save(db, calculation, replaceExisting);
             });
+            if (updateList) await RerfreshCalculationsAsync();
         }
 
-        public async Task SetCalculationWithChildrenAsync(Calculation3d calculation, bool updateList = true)
-        {
-            if (calculation?.WorkStepDurations?.Count > 0)
-            {
-                await SetWorkstepDurationsWithChildrenAsync(calculation.WorkStepDurations, true);
-            }
-            await DatabaseAsync
-                .InsertOrReplaceWithChildrenAsync(calculation, recursive: true)
-                ;
-            if (updateList)
-            {
-                await RerfreshCalculationsAsync();
-            }
-        }
+        public async Task<int> DeleteCalculationAsync(Calculation3dEnhanced calculation, bool updateList = true)
+            => (await DeleteCalculationsAsync([calculation], updateList))[0];
 
-        public async Task SetCalculationsWithChildrenAsync(List<Calculation3d> calculations, bool replaceExisting = true, bool updateList = true)
+        public async Task<int[]> DeleteCalculationsAsync(List<Calculation3dEnhanced> calculations, bool updateList = true)
         {
-            List<WorkstepDuration> durations = [.. calculations.SelectMany(calc => calc?.WorkStepDurations)];
-            if (durations?.Count > 0)
+            int[] results = new int[calculations.Count];
+            await DatabaseAsync.RunInTransactionAsync(db =>
             {
-                await SetWorkstepDurationsWithChildrenAsync(durations, true);
-            }
-            if (replaceExisting)
-                await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(calculations);
-            else
-                await DatabaseAsync.InsertAllWithChildrenAsync(calculations);
-            if (updateList)
-            {
-                await RerfreshCalculationsAsync();
-            }
-        }
-
-        public async Task<int> DeleteCalculationAsync(Calculation3d calculation, bool updateList = true)
-        {
-            if (calculation.WorkStepDurations?.Count > 0)
-            {
-                for (int i = 0; i < calculation.WorkStepDurations.Count; i++)
-                {
-                    _ = await DeleteWorkstepDurationAsync(calculation.WorkStepDurations[i]);
-                }
-            }
-            if (updateList)
-            {
-                await RerfreshCalculationsAsync();
-            }
-            return await DatabaseAsync.DeleteAsync<Calculation3d>(calculation?.Id);
-        }
-
-        public async Task<int[]> DeleteCalculationsAsync(List<Calculation3d> calculations, bool updateList = true)
-        {
-            Stack<int> results = new();
-            for (int i = 0; i < calculations?.Count; i++)
-            {
-                int rowId = await DatabaseAsync.DeleteAsync<Calculation3d>(calculations[i]?.Id);
-                results.Push(rowId);
-            }
-            if (updateList)
-            {
-                await RerfreshCalculationsAsync();
-            }
-            return [.. results];
+                for (int i = 0; i < calculations.Count; i++)
+                    results[i] = CalculationStore.Delete(db, calculations[i].Id);
+            });
+            if (updateList) await RerfreshCalculationsAsync();
+            return results;
         }
 
         public async Task<int> DeleteAllCalculationsAsync(bool updateList = true)
         {
-            if (updateList)
+            int count = 0;
+            await DatabaseAsync.RunInTransactionAsync(db =>
             {
-                await RerfreshCalculationsAsync();
-            }
-            return await DatabaseAsync.DeleteAllAsync<Calculation3d>();
+                foreach (var calc in db.Table<Calculation3dEnhanced>().ToList())
+                    count += CalculationStore.Delete(db, calc.Id);
+            });
+            if (updateList) await RerfreshCalculationsAsync();
+            return count;
         }
 
         #endregion
@@ -697,41 +627,6 @@ namespace PrintCostCalculator3d.Models.Database
         public async Task<int> DeleteWorkstepAsync(Workstep workstep)
         {
             return await DatabaseAsync.DeleteAsync<Workstep>(workstep?.Id);
-        }
-
-        #endregion
-
-        #region Workstep Durations
-        public async Task<List<WorkstepDuration>> GetWorkstepDurationsWithChildrenAsync()
-        {
-            return await DatabaseAsync
-                .GetAllWithChildrenAsync<WorkstepDuration>(recursive: true);
-        }
-
-        public async Task<WorkstepDuration> GetWorkstepDurationWithChildrenAsync(Guid id)
-        {
-            return await DatabaseAsync
-                .GetWithChildrenAsync<WorkstepDuration>(id, recursive: true)
-                ;
-        }
-        public async Task SetWorkstepDurationWithChildrenAsync(WorkstepDuration workstepDuration)
-        {
-            await DatabaseAsync
-                .InsertOrReplaceWithChildrenAsync(workstepDuration, recursive: true)
-                ;
-        }
-
-        public async Task SetWorkstepDurationsWithChildrenAsync(List<WorkstepDuration> workstepDurations, bool replaceExisting = true)
-        {
-            if (replaceExisting)
-                await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(workstepDurations);
-            else
-                await DatabaseAsync.InsertAllWithChildrenAsync(workstepDurations);
-        }
-
-        public async Task<int> DeleteWorkstepDurationAsync(WorkstepDuration workstepDuration)
-        {
-            return await DatabaseAsync.DeleteAsync<WorkstepDuration>(workstepDuration?.Id);
         }
 
         #endregion
@@ -882,6 +777,23 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region Files
+        public async Task<Dictionary<Guid, string>> GetFileLinksAsync()
+        {
+            var links = await DatabaseAsync.QueryAsync<FileLink>("""
+                SELECT f.FileId, p.CalculationEnhancedId AS CalculationId
+                FROM File3dUsages f JOIN Print3dInfos p ON p.FileId=f.Id
+                JOIN Calculation3dEnhanceds c ON c.Id=p.CalculationEnhancedId
+                """);
+            return links.GroupBy(link => link.FileId)
+                .ToDictionary(g => g.Key, g => string.Join(", ", g.Select(x => x.CalculationId).Distinct()));
+        }
+
+        private sealed class FileLink
+        {
+            public Guid FileId { get; set; }
+            public Guid CalculationId { get; set; }
+        }
+
         public async Task<List<File3d>> GetFilesWithChildrenAsync()
         {
             Files = await DatabaseAsync
@@ -920,29 +832,29 @@ namespace PrintCostCalculator3d.Models.Database
         #endregion
 
         #region ModelWeights
-        public async Task<List<ModelWeight>> GetModalWeightAsync()
+        public async Task<List<File3dWeight>> GetModalWeightAsync()
         {
-            List<ModelWeight> weights = await DatabaseAsync
-                .GetAllWithChildrenAsync<ModelWeight>(recursive: true)
+            List<File3dWeight> weights = await DatabaseAsync
+                .GetAllWithChildrenAsync<File3dWeight>(recursive: true)
                 ;
             return weights;
         }
 
-        public async Task<ModelWeight> GetModelWeightAsync(Guid id)
+        public async Task<File3dWeight> GetModelWeightAsync(Guid id)
         {
             return await DatabaseAsync
-                .GetWithChildrenAsync<ModelWeight>(id, recursive: true)
+                .GetWithChildrenAsync<File3dWeight>(id, recursive: true)
                 ;
         }
 
-        public async Task SetModalWeightAsync(ModelWeight weight)
+        public async Task SetModalWeightAsync(File3dWeight weight)
         {
             await DatabaseAsync
                 .InsertOrReplaceWithChildrenAsync(weight, recursive: true)
                 ;
         }
 
-        public async Task SetModelWeightsAsync(List<ModelWeight> weight, bool replaceExisting = true)
+        public async Task SetModelWeightsAsync(List<File3dWeight> weight, bool replaceExisting = true)
         {
             if (replaceExisting)
                 await DatabaseAsync.InsertOrReplaceAllWithChildrenAsync(weight);
@@ -950,9 +862,9 @@ namespace PrintCostCalculator3d.Models.Database
                 await DatabaseAsync.InsertAllWithChildrenAsync(weight);
         }
 
-        public async Task<int> DeleteModelWeightAsync(ModelWeight weight)
+        public async Task<int> DeleteModelWeightAsync(File3dWeight weight)
         {
-            return await DatabaseAsync.DeleteAsync<ModelWeight>(weight?.Id);
+            return await DatabaseAsync.DeleteAsync<File3dWeight>(weight?.Id);
         }
 
         #endregion

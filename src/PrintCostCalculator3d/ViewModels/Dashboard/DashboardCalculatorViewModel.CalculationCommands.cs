@@ -60,7 +60,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                Calculation3d? calculation = Calculations?.FirstOrDefault(calc => calc.Id == Calculation?.Id);
+                Calculation3dEnhanced? calculation = Calculations?.FirstOrDefault(calc => calc.Id == Calculation?.Id);
                 if (calculation is null || NewCalculationWhenCalculate)
                 {
                     calculation = new()
@@ -84,15 +84,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.ApplyEnergyCost = ApplyEnergyCosts;
                 calculation.Printers = printers?.ToList() ?? [];
                 calculation.Materials = materials?.ToList() ?? [];
-                calculation.WorkSteps = SelectedWorkstepsView is not null ?
-                                [.. SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(p => p.Workstep).ToList()] :
-                                [];
-
-                calculation.WorkStepDurations = calculation.WorkSteps?.Count > 0 ?
-                    [.. calculation?.WorkSteps
-                        ?.Where(ws => ws?.CalculationType == CalculationType.PerHour)
-                        ?.Select(ws => new WorkstepDuration() { Duration = ws.Duration, WorkstepId = ws.Id })] :
-                        [];
+                calculation.WorkstepUsages = SelectedWorkstepsView?.OfType<WorkstepViewInfo>()
+                    .Where(view => view.Workstep != null).Select(view => view.CreateUsage()).ToList() ?? [];
 
                 calculation.CustomAdditions = SelectedCustomAdditions is not null && ApplyCustomAdditions ?
                                 [.. SelectedCustomAdditions.OfType<CustomAddition>().ToList()] :
@@ -111,6 +104,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     },
                 ];
                 calculation.Files = Files?.ToList() ?? [];
+                if (calculation.Files.Count == 0) calculation.PrintInfos.Clear();
 
                 calculation.ProcedureAttributes = [];
                 calculation.ApplyProcedureSpecificAdditions = ApplyProcedureSpecificAdditions;
@@ -473,7 +467,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 calculation.ExcludeMaterialCostsFromMarginCalculation = ExcludeMaterialCostsFromMarginCalculation;
 
                 //calculation.DifferFileCosts = true;
-                calculation.CalculateCosts();
+                calculation.Recalculate();
                 await DispatchManager.UpdateUIThreadSaveAsync(() =>
                 {
                     Calculation = calculation;
@@ -530,7 +524,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (p is Calculation3d calc)
+                if (p is Calculation3dEnhanced calc)
                 {
 
                 }
@@ -546,9 +540,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             }
         }
 
-        //public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p as Calculation3d));
+        //public ICommand ShowCalculationCommand => new RelayCommand(async (p) => await ShowCalculationResult(p as Calculation3dEnhanced));
         [RelayCommand]
-        async Task ShowCalculationResult(Calculation3d? calc)
+        async Task ShowCalculationResult(Calculation3dEnhanced? calc)
 
         {
             try

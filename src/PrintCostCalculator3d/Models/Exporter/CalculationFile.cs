@@ -1,184 +1,93 @@
-﻿using log4net;
-using PrintCostCalculator3d.Resources.Localization;
+﻿using AndreasReitberger.Print3d.Core.Enums;
+using AndreasReitberger.Print3d.SQLite;
+using PrintCostCalculator3d.Utilities;
+using System;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Xml;
+using System.Xml.Linq;
 using System.Xml.Serialization;
 
-namespace PrintCostCalculator3d.Models.Exporter
+namespace PrintCostCalculator3d.Models.Exporter;
+
+public static class CalculationFile
 {
-    [Obsolete("Not needed anymore with database saving")]
-    public class CalculationFile
+    // Keep the existing .3dcx envelope for file compatibility. It is not a security boundary.
+    private static DES CreateLegacyFormat()
     {
-        static readonly ILog logger = LogManager.GetLogger(typeof(CalculationFile));
+        var algorithm = DES.Create();
+        algorithm.Key = Encoding.ASCII.GetBytes("64bitPas");
+        algorithm.IV = Encoding.ASCII.GetBytes("U4fRwU^K");
+        return algorithm;
+    }
 
-        static string secString = "U4fRwU^K#.fA+$8y";
-        public static bool Save(Calculation3d calc, string path)
+    public static bool EncryptAndSerialize(string filename, Calculation3dEnhanced calculation)
+    {
+        calculation.UpdateInputs();
+        using var algorithm = CreateLegacyFormat();
+        using var stream = File.Create(filename);
+        using var output = new CryptoStream(stream, algorithm.CreateEncryptor(), CryptoStreamMode.Write);
+        new XmlSerializer(typeof(Calculation3dEnhanced)).Serialize(output, calculation);
+        return true;
+    }
+
+    public static Calculation3dEnhanced DecryptAndDeserialize(string filename) =>
+        DecryptAndDeserializeArray(filename).Single();
+
+    public static Calculation3dEnhanced[] DecryptAndDeserializeArray(string filename)
+    {
+        using var stream = File.OpenRead(filename);
+        using var algorithm = CreateLegacyFormat();
+        using var input = new CryptoStream(stream, algorithm.CreateDecryptor(), CryptoStreamMode.Read);
+        using var reader = XmlReader.Create(input, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit });
+        var root = XElement.Load(reader);
+        return root.Name.LocalName switch
         {
-            try
+            "Calculation3d" or "Calculation3dEnhanced" => [Read(root)],
+            "ArrayOfCalculation3d" or "ArrayOfCalculation3dEnhanced" => root.Elements().Select(Read).ToArray(),
+            _ => throw new InvalidDataException("Unknown calculation format.")
+        };
+    }
+
+    private static Calculation3dEnhanced Read(XElement root)
+    {
+        bool legacy = root.Name == "Calculation3d";
+        if (legacy)
+        {
+            root.Name = nameof(Calculation3dEnhanced);
+            foreach (var item in root.Descendants("Item").Where(x => x.Value == "File"))
+                item.Value = nameof(CalculationAttributeItem.Default);
+        }
+        // XElement's reader cannot decode the embedded printer and material images.
+        using var reader = new StringReader(root.ToString(SaveOptions.DisableFormatting));
+        var result = (Calculation3dEnhanced)new XmlSerializer(typeof(Calculation3dEnhanced)).Deserialize(reader)!;
+        if (legacy)
+        {
+            foreach (var node in root.Element("WorkSteps")?.Elements("Workstep") ?? [])
             {
-                string appFolder = AppDomain.CurrentDomain.BaseDirectory;
-                XmlSerializer x = new(typeof(Calculation3d));
-                DirectoryInfo tempDir = new(path);
-                Directory.CreateDirectory(tempDir.Parent.FullName);
-                TextWriter writer = new StreamWriter(tempDir.FullName);
-                x.Serialize(writer, calc);
-                writer.Close();
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                throw;
+                using var stepReader = node.CreateReader();
+                var step = (Workstep)new XmlSerializer(typeof(Workstep)).Deserialize(stepReader)!;
+                if (result.WorkstepUsages.Any(u => u.WorkstepId == step.Id)) continue;
+                var duration = root.Element("WorkStepDurations")?.Elements()
+                    .FirstOrDefault(d => (Guid?)d.Element("WorkstepId") == step.Id);
+                double hours = (double?)duration?.Element("Duration") ?? (double?)node.Element("Duration") ?? 0;
+                var parameter = new WorkstepUsageParameter
+                {
+                    ParameterType = step.CalculationType == CalculationType.PerHour
+                        ? WorkstepUsageParameterType.Duration : WorkstepUsageParameterType.Quantity,
+                    Value = Math.Max(1, (int?)node.Element("Quantity") ?? 1) * (hours > 0 ? hours : 1)
+                };
+                result.WorkstepUsages.Add(new WorkstepUsage
+                {
+                    CalculationId = result.Id, Workstep = step, WorkstepId = step.Id,
+                    UsageParameter = parameter, UsageParameterId = parameter.Id
+                });
             }
         }
-
-        public static bool Save(Calculation3d[] calcs, string path)
-        {
-            try
-            {
-                string appFolder = AppDomain.CurrentDomain.BaseDirectory;
-                XmlSerializer x = new(typeof(Calculation3d[]));
-                DirectoryInfo tempDir = new(path);
-                Directory.CreateDirectory(tempDir.Parent.FullName);
-                TextWriter writer = new StreamWriter(tempDir.FullName);
-                x.Serialize(writer, calcs);
-                writer.Close();
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                throw;
-            }
-        }
-        public static bool Load(string path, out Calculation3d calc)
-        {
-            try
-            {
-                // Construct an instance of the XmlSerializer with the type  
-                // of object that is being deserialized.  
-                XmlSerializer mySerializer = new(typeof(Calculation3d));
-                // To read the file, create a FileStream.  
-
-                using FileStream myFileStream = new(path, FileMode.Open);
-                // Call the Deserialize method and cast to the object type.  
-                Calculation3d retval = (Calculation3d)mySerializer.Deserialize(myFileStream);
-                myFileStream.Close();
-                calc = retval;
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                throw;
-            }
-        }
-        public static bool Load(string path, out Calculation3d[] calcs)
-        {
-            try
-            {
-                // Construct an instance of the XmlSerializer with the type  
-                // of object that is being deserialized.  
-                XmlSerializer mySerializer = new(typeof(Calculation3d[]));
-                // To read the file, create a FileStream.  
-
-                using FileStream myFileStream = new(path, FileMode.Open);
-                // Call the Deserialize method and cast to the object type.  
-                Calculation3d[] retval = (Calculation3d[])mySerializer.Deserialize(myFileStream);
-                myFileStream.Close();
-                calcs = retval;
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                throw;
-            }
-        }
-
-        // https://stackoverflow.com/questions/965042/c-sharp-serializing-deserializing-a-des-encrypted-file-from-a-stream
-        public static bool EncryptAndSerialize(string filename, Calculation3d obj)
-        {
-            try
-            {
-                DES key = DES.Create();
-                ICryptoTransform e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
-                using FileStream fs = File.Open(filename, FileMode.Create);
-                using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
-                XmlSerializer xmlser = new(typeof(Calculation3d));
-                xmlser.Serialize(cs, obj);
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                return false;
-            }
-        }
-        public static bool EncryptAndSerialize(string filename, Calculation3d[] objs)
-        {
-            try
-            {
-                DES key = DES.Create();
-                ICryptoTransform e = key.CreateEncryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
-                using FileStream fs = File.Open(filename, FileMode.Create);
-                using CryptoStream cs = new(fs, e, CryptoStreamMode.Write);
-
-                XmlSerializer xmlser = new(typeof(Calculation3d[]));
-                xmlser.Serialize(cs, objs);
-                return true;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                return false;
-            }
-        }
-
-        public static Calculation3d? DecryptAndDeserialize(string filename)
-        {
-            try
-            {
-                DES key = DES.Create();
-                ICryptoTransform d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
-                using FileStream fs = File.Open(filename, FileMode.Open);
-                using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
-
-                XmlSerializer xmlser = new(typeof(Calculation3d));
-                return (Calculation3d)xmlser.Deserialize(cs);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                return null;
-            }
-        }
-        public static Calculation3d[]? DecryptAndDeserializeArray(string filename)
-        {
-            try
-            {
-                DES key = DES.Create();
-                ICryptoTransform d = key.CreateDecryptor(Encoding.ASCII.GetBytes("64bitPas"), Encoding.ASCII.GetBytes(secString));
-                using FileStream fs = File.Open(filename, FileMode.Open);
-                using CryptoStream cs = new(fs, d, CryptoStreamMode.Read);
-
-                XmlSerializer xmlser = new(typeof(Calculation3d[]));
-                return (Calculation3d[])xmlser.Deserialize(cs);
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                return null;
-            }
-        }
+        result.RestoreInputs();
+        result.Recalculate();
+        return result;
     }
 }

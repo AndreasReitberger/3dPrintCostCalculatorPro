@@ -463,7 +463,7 @@ namespace PrintCostCalculator3d.ViewModels
                             DatabasePathData = DatabaseHandler.GetDatabaseLocationNotPortable();
                             // Reopen database after changing the location
                             DatabaseHandler.Instance.OpenDatabase(DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Data));
-                            DatabasePresetsHandler.Instance.OpenDatabase(DatabasePresetsHandler.GetDatabaseFilePath(DatabaseKind.Data));
+                            DatabasePresetsHandler.Instance.OpenDatabase(DatabaseHandler.GetDatabaseFilePath(DatabaseKind.Presets));
                             break;
                         /*
                     case DatabaseKind.Settings:

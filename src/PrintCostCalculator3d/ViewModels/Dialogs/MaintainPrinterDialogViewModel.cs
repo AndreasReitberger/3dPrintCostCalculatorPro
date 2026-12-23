@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite.MaintenanceAdditions;
-using MahApps.Metro.Controls.Dialogs;
+﻿using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

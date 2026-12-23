@@ -20,6 +20,7 @@
     d:DataContext="{d:DesignInstance viewModels:CalculationViewModel}"
     >
     <UserControl.Resources>
+        <converters:CustomerDisplayNameConverter x:Key="CustomerDisplayNameConverter" />
         <converters:ApplicationNameToTranslatedStringConverter x:Key="ApplicationNameToTranslatedStringConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -302,7 +303,8 @@
                                 <!--<DataGridTextColumn Header="{x:Static localization:Strings.Address}" Binding="{Binding MainAddress}"/>-->
                                 <DataGridTextColumn 
                                     Header="{x:Static localization:Strings.Customer}" 
-                                    Binding="{Binding Customer}"
+                                    SortMemberPath="Customer.FullName"
+                                    Binding="{Binding Customer, Mode=OneWay, Converter={StaticResource CustomerDisplayNameConverter}}"
                                     />
                                 <!--
                                 <DataGridTextColumn 

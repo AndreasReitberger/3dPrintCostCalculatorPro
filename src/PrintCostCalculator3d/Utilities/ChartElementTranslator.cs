@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Print3d.Utilities;
+﻿using AndreasReitberger.Print3d.Core.Utilities;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
 
