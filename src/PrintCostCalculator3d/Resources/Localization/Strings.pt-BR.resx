@@ -558,7 +558,7 @@
     <comment>v0.0.7</comment>
   </data>
   <data name="CommandExportGcodeExample" xml:space="preserve">
-    <value>-export-gcode ...</value>
+    <value>-export-gcode...</value>
     <comment>v0.0.7</comment>
   </data>
   <data name="Community" xml:space="preserve">
@@ -790,7 +790,7 @@
     <comment>v0.1.1</comment>
   </data>
   <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent" xml:space="preserve">
-    <value>O comando não pode estar vazio ou sem o caminho do arquivo. Adicione pelo menos a expressão '[caminho do arquivo]'. Verifique seu comando e tente novamente.</value>
+    <value>O comando não pode estar vazio ou sem o caminho do arquivo. Adicione pelo menos a expressão '[filepath]'. Verifique seu comando e tente novamente.</value>
     <comment>v0.1.1</comment>
   </data>
   <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline" xml:space="preserve">
@@ -1438,7 +1438,7 @@
     <comment>v0.1.1</comment>
   </data>
   <data name="DLP" xml:space="preserve">
-    <value>DLP (Digital Ligh Processing)®</value>
+    <value>DLP (Digital Light Processing)®</value>
     <comment>v0.0.1</comment>
   </data>
   <data name="DMLS" xml:space="preserve">
@@ -1498,7 +1498,7 @@
     <comment>v0.0.1</comment>
   </data>
   <data name="EBM" xml:space="preserve">
-    <value>EBM (Electro Beam Melting)®</value>
+    <value>EBM (Electron Beam Melting)®</value>
     <comment>v0.0.1</comment>
   </data>
   <data name="Edit" xml:space="preserve">
@@ -1590,7 +1590,7 @@
     <comment>v0.0.1</comment>
   </data>
   <data name="EnterValidUri" xml:space="preserve">
-    <value>Insira um URL válido começando com 'http: //' ou 'https: //'</value>
+    <value>Insira um URL válido começando com 'http://' ou 'https://'</value>
     <comment>v0.0.2</comment>
   </data>
   <data name="EnterValueGreaterThanFormated" xml:space="preserve">
@@ -1726,7 +1726,7 @@
     <comment>v0.0.4</comment>
   </data>
   <data name="EventRepetierServerProInit" xml:space="preserve">
-    <value>Repetier Server Pro init: {0}</value>
+    <value>Inicialização do Repetier Server Pro: {0}</value>
     <comment>v0.0.3</comment>
   </data>
   <data name="EventSettingsBackupSucceededFormated" xml:space="preserve">
@@ -1906,7 +1906,7 @@
     <comment>v1.1.7</comment>
   </data>
   <data name="FilterApplicationFile" xml:space="preserve">
-    <value>Application (*.exe)|*.exe</value>
+    <value>Aplicativo (*.exe)|*.exe</value>
     <comment>v0.0.7</comment>
   </data>
   <data name="FilterCosts" xml:space="preserve">
@@ -2126,7 +2126,7 @@
     <comment>v1.1.8</comment>
   </data>
   <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
-    <value>Incluir o caminho do arquivo '[caminho do arquivo]' automaticamente no final do comando</value>
+    <value>Incluir o caminho do arquivo '[filepath]' automaticamente no final do comando</value>
     <comment>v0.1.1</comment>
   </data>
   <data name="Info" xml:space="preserve">
@@ -4294,7 +4294,7 @@
     <comment>v0.0.9</comment>
   </data>
   <data name="TooltipEnergyCosts" xml:space="preserve">
-    <value>Os custos de um kW / h em centavos.</value>
+    <value>Preço por kWh em centavos.</value>
     <comment>v0.0.1</comment>
   </data>
   <data name="TooltipFailRate" xml:space="preserve">
@@ -4518,7 +4518,7 @@
     <comment>v1.1.4</comment>
   </data>
   <data name="UstId" xml:space="preserve">
-    <value>UstId</value>
+    <value>Nº de IVA</value>
     <comment>v0.0.9</comment>
   </data>
   <data name="Valid" xml:space="preserve">
@@ -4602,7 +4602,7 @@
     <comment>v0.0.3</comment>
   </data>
   <data name="Warning_SecureConnection" xml:space="preserve">
-    <value>Marque esta opção apenas se o seu endereço for seguro (https: //). Caso contrário, isso pode levar a problemas de conexão!</value>
+    <value>Marque esta opção apenas se o seu endereço for seguro (https://). Caso contrário, isso pode levar a problemas de conexão!</value>
     <comment>v0.0.8</comment>
   </data>
   <data name="WashingCosts" xml:space="preserve">
@@ -4614,7 +4614,7 @@
     <comment>v0.1.0</comment>
   </data>
   <data name="Watermark_OutputFileFormat" xml:space="preserve">
-    <value>([nome do arquivo]) + ([A-Za-z0-9 -_.]) + (. gcode | .goc | .g) $</value>
+    <value>([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$</value>
     <comment>v0.1.1</comment>
   </data>
   <data name="WebCam" xml:space="preserve">
@@ -4737,22 +4737,22 @@
     <value>Executar fatiador</value>
   </data>
   <data name="InfoFilamentDryer" xml:space="preserve">
-    <value />
+    <value>Isso leva em consideração os custos de uma estação de secagem de filamento.</value>
   </data>
   <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
-    <value />
+    <value>Levar em consideração os custos de secagem do filamento?</value>
   </data>
   <data name="Hours" xml:space="preserve">
-    <value />
+    <value>Horas</value>
   </data>
   <data name="LabelPowerConsumption" xml:space="preserve">
-    <value />
+    <value>Potência elétrica:</value>
   </data>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
-    <value />
+    <value>Informe a potência elétrica em kW.</value>
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
-    <value />
+    <value>Recurso ainda não disponível!</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
@@ -4763,7 +4763,1582 @@
     <value>A partir da versão 1.6.0, o aplicativo é gratuito e de código aberto. Use-o por sua conta e risco. Relatos de erros, ideias e contribuições no GitHub são bem-vindos.</value>
     <comment>1.6.0</comment>
   </data>
-  <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="OpenSource" xml:space="preserve">
+    <value>Código Aberto</value>
+  </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Token de acesso</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Adicionar token de acesso</value>
+  </data>
+  <data name="AddAddress" xml:space="preserve">
+    <value>Adicionar endereço</value>
+  </data>
+  <data name="AddAttributionLineToExportedFile" xml:space="preserve">
+    <value>Adicionar a linha de atribuição ao arquivo PDF exportado?</value>
+  </data>
+  <data name="AddChart" xml:space="preserve">
+    <value>Adicionar o gráfico?</value>
+  </data>
+  <data name="AddCompanyEmailAddressToExport" xml:space="preserve">
+    <value>Adicionar o e-mail da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyFaxNumberToExport" xml:space="preserve">
+    <value>Adicionar o número de fax da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyInfoToExport" xml:space="preserve">
+    <value>Adicionar as informações da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyLogoToExport" xml:space="preserve">
+    <value>Adicionar o logotipo da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyPhoneNumberToExport" xml:space="preserve">
+    <value>Adicionar o número de telefone da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyVatIdToExport" xml:space="preserve">
+    <value>Adicionar o CNPJ da empresa à exportação?</value>
+  </data>
+  <data name="AddCompanyWebsiteToExport" xml:space="preserve">
+    <value>Adicionar o site da empresa à exportação?</value>
+  </data>
+  <data name="AddCustomer" xml:space="preserve">
+    <value>Adicionar cliente</value>
+  </data>
+  <data name="AddCustomerToExport" xml:space="preserve">
+    <value>Adicionar o cliente à exportação?</value>
+  </data>
+  <data name="AddDateToExport" xml:space="preserve">
+    <value>Adicionar a data à exportação?</value>
+  </data>
+  <data name="AddDetailedCostBreakdownToExport" xml:space="preserve">
+    <value>Adicionar o detalhamento de custos à exportação?</value>
+  </data>
+  <data name="AddFileListToExport" xml:space="preserve">
+    <value>Adicionar a lista de arquivos à exportação?</value>
+  </data>
+  <data name="AddMaintenanceRecord" xml:space="preserve">
+    <value>Adicionar registro de manutenção</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Endereços</value>
+  </data>
+  <data name="Afghanistan" xml:space="preserve">
+    <value>Afeganistão</value>
+  </data>
+  <data name="Albania" xml:space="preserve">
+    <value>Albânia</value>
+  </data>
+  <data name="Algeria" xml:space="preserve">
+    <value>Argélia</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="AllSelectedMaterialsAreUsedInMultiMaterialPrint" xml:space="preserve">
+    <value>Todos os materiais selecionados são usados na impressão multimaterial</value>
+  </data>
+  <data name="AmericanSamoa" xml:space="preserve">
+    <value>Samoa Americana</value>
+  </data>
+  <data name="Andorra" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="Angola" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="Anguilla" xml:space="preserve">
+    <value>Anguila</value>
+  </data>
+  <data name="AntiguaAndBarbuda" xml:space="preserve">
+    <value>Antígua e Barbuda</value>
+  </data>
+  <data name="ApplyCustomerForCalculation" xml:space="preserve">
+    <value>Aplicar um cliente a este cálculo?</value>
+  </data>
+  <data name="ApplyHandlingFeePerFile" xml:space="preserve">
+    <value>Aplicar a taxa de processamento para cada arquivo?</value>
+  </data>
+  <data name="AppNameCalculations" xml:space="preserve">
+    <value>Cálculos</value>
+  </data>
+  <data name="AppNameCustomers" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Arquivos</value>
+  </data>
+  <data name="Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Armenia" xml:space="preserve">
+    <value>Armênia</value>
+  </data>
+  <data name="Aruba" xml:space="preserve">
+    <value>Aruba</value>
+  </data>
+  <data name="Australia" xml:space="preserve">
+    <value>Austrália</value>
+  </data>
+  <data name="Austria" xml:space="preserve">
+    <value>Áustria</value>
+  </data>
+  <data name="Azerbaijan" xml:space="preserve">
+    <value>Azerbaijão</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Backup e Restauração</value>
+  </data>
+  <data name="BahamasThe" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="Bahrain" xml:space="preserve">
+    <value>Barein</value>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="Barbados" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="Belarus" xml:space="preserve">
+    <value>Bielorrússia</value>
+  </data>
+  <data name="Belgium" xml:space="preserve">
+    <value>Bélgica</value>
+  </data>
+  <data name="Belize" xml:space="preserve">
+    <value>Belize</value>
+  </data>
+  <data name="Benin" xml:space="preserve">
+    <value>Benin</value>
+  </data>
+  <data name="Bermuda" xml:space="preserve">
+    <value>Bermudas</value>
+  </data>
+  <data name="Bhutan" xml:space="preserve">
+    <value>Butão</value>
+  </data>
+  <data name="Bolivia" xml:space="preserve">
+    <value>Bolívia</value>
+  </data>
+  <data name="BosniaAndHerzegovina" xml:space="preserve">
+    <value>Bósnia e Herzegovina</value>
+  </data>
+  <data name="Botswana" xml:space="preserve">
+    <value>Botsuana</value>
+  </data>
+  <data name="Brazil" xml:space="preserve">
+    <value>Brasil</value>
+  </data>
+  <data name="BritishVirginIs" xml:space="preserve">
+    <value>Ilhas Virgens Britânicas</value>
+  </data>
+  <data name="Brunei" xml:space="preserve">
+    <value>Brunei</value>
+  </data>
+  <data name="Bulgaria" xml:space="preserve">
+    <value>Bulgária</value>
+  </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Adicionar vários arquivos</value>
+  </data>
+  <data name="BurkinaFaso" xml:space="preserve">
+    <value>Burquina Faso</value>
+  </data>
+  <data name="Burma" xml:space="preserve">
+    <value>Mianmar (Birmânia)</value>
+  </data>
+  <data name="Burundi" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="CalculationFile" xml:space="preserve">
+    <value>Arquivo de cálculo</value>
+  </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>ID do cálculo</value>
+  </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Nome do cálculo</value>
+  </data>
+  <data name="CalculationReport" xml:space="preserve">
+    <value>Relatório de cálculo</value>
+  </data>
+  <data name="Cambodia" xml:space="preserve">
+    <value>Camboja</value>
+  </data>
+  <data name="Cameroon" xml:space="preserve">
+    <value>Camarões</value>
+  </data>
+  <data name="Canada" xml:space="preserve">
+    <value>Canadá</value>
+  </data>
+  <data name="CapeVerde" xml:space="preserve">
+    <value>Cabo Verde</value>
+  </data>
+  <data name="CaymanIslands" xml:space="preserve">
+    <value>Ilhas Cayman</value>
+  </data>
+  <data name="CentralAfricanRep" xml:space="preserve">
+    <value>República Centro-Africana</value>
+  </data>
+  <data name="Chad" xml:space="preserve">
+    <value>Chade</value>
+  </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Alterar token de acesso</value>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Gráfico</value>
+  </data>
+  <data name="Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="China" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Cidade</value>
+  </data>
+  <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
+    <value>Limpar toda a tabela de predefinições antes de sincronizar?</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Coleções</value>
+  </data>
+  <data name="Colombia" xml:space="preserve">
+    <value>Colômbia</value>
+  </data>
+  <data name="CommonCosts" xml:space="preserve">
+    <value>Custos comuns</value>
+  </data>
+  <data name="Comoros" xml:space="preserve">
+    <value>Comores</value>
+  </data>
+  <data name="CongoDemRep" xml:space="preserve">
+    <value>Congo - Kinshasa</value>
+  </data>
+  <data name="CongoRepubofthe" xml:space="preserve">
+    <value>República do Congo</value>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Contatar suporte</value>
+  </data>
+  <data name="ContinueAnyway" xml:space="preserve">
+    <value>Continuar mesmo assim</value>
+  </data>
+  <data name="CookIslands" xml:space="preserve">
+    <value>Ilhas Cook</value>
+  </data>
+  <data name="CostaRica" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="Costs" xml:space="preserve">
+    <value>Custos</value>
+  </data>
+  <data name="CotedIvoire" xml:space="preserve">
+    <value>Costa do Marfim</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="CountryCode" xml:space="preserve">
+    <value>Código do país</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Criar conta</value>
+  </data>
+  <data name="Croatia" xml:space="preserve">
+    <value>Croácia</value>
+  </data>
+  <data name="Cuba" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="CustomAddition" xml:space="preserve">
+    <value>Adição personalizada</value>
+  </data>
+  <data name="CustomAdditions" xml:space="preserve">
+    <value>Adições personalizadas</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="CustomerPdfFile" xml:space="preserve">
+    <value>PDF (Cliente)</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="Cyprus" xml:space="preserve">
+    <value>Chipre</value>
+  </data>
+  <data name="CzechRepublic" xml:space="preserve">
+    <value>Tchéquia</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Banco de dados</value>
+  </data>
+  <data name="DatabaseMigration" xml:space="preserve">
+    <value>Migração de banco de dados</value>
+  </data>
+  <data name="Datasheet" xml:space="preserve">
+    <value>Ficha técnica</value>
+  </data>
+  <data name="Datasheets" xml:space="preserve">
+    <value>Fichas técnicas</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Denmark" xml:space="preserve">
+    <value>Dinamarca</value>
+  </data>
+  <data name="Depth" xml:space="preserve">
+    <value>Profundidade</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detalhes</value>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Insira seu token de acesso para '{0}'.</value>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Insira seu token de acesso</value>
+  </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Adicione o tempo de impressão do arquivo `{0}` em horas industriais.</value>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Adicionar tempo de impressão</value>
+  </data>
+  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
+    <value>O processo de backup de '{0}' falhou!</value>
+  </data>
+  <data name="DialogBackupFailedHeadline" xml:space="preserve">
+    <value>Falha no backup!</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
+    <value>O processo de backup falhou ou foi cancelado! Certifique-se de que o backup tenha sucesso. Caso contrário, a migração não é recomendada!</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
+    <value>Falha ou cancelamento do backup</value>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>O backup foi criado com sucesso em `{0}`.</value>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Backup realizado com sucesso!</value>
+  </data>
+  <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
+    <value>O download de '{0}' falhou! Tente novamente.</value>
+  </data>
+  <data name="DialogDownloadFailedHeadline" xml:space="preserve">
+    <value>Falha no download</value>
+  </data>
+  <data name="DialogDownloadSucceededFormatContent" xml:space="preserve">
+    <value>O download de '{0}' foi realizado com sucesso!</value>
+  </data>
+  <data name="DialogDownloadSucceededHeadline" xml:space="preserve">
+    <value>Download realizado com sucesso</value>
+  </data>
+  <data name="DialogExportCustomersFormatContent" xml:space="preserve">
+    <value>Isso exportará todos os clientes como '{0}'. Deseja continuar?</value>
+  </data>
+  <data name="DialogExportCustomersHeadline" xml:space="preserve">
+    <value>Exportar todos os clientes</value>
+  </data>
+  <data name="DialogInputValueFormatContent" xml:space="preserve">
+    <value>Insira um valor para '{0}'.</value>
+  </data>
+  <data name="DialogInputValueHeadline" xml:space="preserve">
+    <value>Inserir valor</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileFormatContent" xml:space="preserve">
+    <value>Deseja carregar os predefinições do perfil selecionado '{0}'? Isso sobrescreverá sua configuração atual para este cálculo?</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
+    <value>Carregar predefinições do perfil?</value>
+  </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>O login com as credenciais fornecidas falhou. Tente novamente!</value>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Falha no login</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
+    <value>O perfil '{0}' está atualmente selecionado. Deseja sobrescrevê-lo com as novas configurações?</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileHeadline" xml:space="preserve">
+    <value>Sobrescrever perfil?</value>
+  </data>
+  <data name="DialogStartMigrationContent" xml:space="preserve">
+    <value>Isso moverá todos os dados selecionados do arquivo antigo 'settings.xml' para um arquivo de banco de dados. Você será solicitado a armazenar um backup do arquivo de configurações atual. Deseja continuar?</value>
+  </data>
+  <data name="DialogStartMigrationHeadline" xml:space="preserve">
+    <value>Iniciar migração</value>
+  </data>
+  <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
+    <value>A sincronização de '{0}' foi concluída. Total de '{1}' elementos foram sincronizados.</value>
+  </data>
+  <data name="DialogSyncCompletedHeadline" xml:space="preserve">
+    <value>Sincronização concluída!</value>
+  </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>Você pode visualizar sua chave de licença abaixo. Observe que isso é somente leitura. Você não pode alterar a chave daqui. Para trocar sua chave, use os botões 'Desativar e excluir licença' em vez disso. Em seguida, insira sua nova chave.</value>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value>Visualizar licença (somente leitura)</value>
+  </data>
+  <data name="Djibouti" xml:space="preserve">
+    <value>Djibuti</value>
+  </data>
+  <data name="Dominica" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="DominicanRepublic" xml:space="preserve">
+    <value>República Dominicana</value>
+  </data>
+  <data name="EastTimor" xml:space="preserve">
+    <value>Timor-Leste</value>
+  </data>
+  <data name="Ecuador" xml:space="preserve">
+    <value>Equador</value>
+  </data>
+  <data name="EditAddress" xml:space="preserve">
+    <value>Editar endereço</value>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Editar cliente</value>
+  </data>
+  <data name="EditMaterialType" xml:space="preserve">
+    <value>Editar tipo de material</value>
+  </data>
+  <data name="Egypt" xml:space="preserve">
+    <value>Egito</value>
+  </data>
+  <data name="ElSalvador" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Endereço de e-mail</value>
+  </data>
+  <data name="EmailAddresses" xml:space="preserve">
+    <value>Endereços de e-mail</value>
+  </data>
+  <data name="EnableSyncWithLexOffice" xml:space="preserve">
+    <value>Ativar sincronização com LexOffice?</value>
+  </data>
+  <data name="EnableSyncWithSevDesk" xml:space="preserve">
+    <value>Ativar sincronização com SevDesk?</value>
+  </data>
+  <data name="EnterAccessTokenForApiBelowDots" xml:space="preserve">
+    <value>Adicione seu token de acesso abaixo...</value>
+  </data>
+  <data name="EquatorialGuinea" xml:space="preserve">
+    <value>Guiné Equatorial</value>
+  </data>
+  <data name="Eritrea" xml:space="preserve">
+    <value>Eritreia</value>
+  </data>
+  <data name="Estonia" xml:space="preserve">
+    <value>Estônia</value>
+  </data>
+  <data name="Ethiopia" xml:space="preserve">
+    <value>Etiópia</value>
+  </data>
+  <data name="EventCheckForUpdates" xml:space="preserve">
+    <value>Verificando atualização</value>
+  </data>
+  <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
+    <value>Dados carregados de '{0}' em {1}</value>
+  </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Gerenciador de Licenças: Licença = '{0}' / Domínio = '{1}' =&gt; Mensagem: {2}</value>
+  </data>
+  <data name="EventMaterialTypesRestoredToDefault" xml:space="preserve">
+    <value>Os tipos de material foram restaurados para o padrão.</value>
+  </data>
+  <data name="EventNoUpdateAvailable" xml:space="preserve">
+    <value>Nenhuma atualização disponível. Seu aplicativo está atualizado.</value>
+  </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>A página '{0}' foi atualizada com sucesso.</value>
+  </data>
+  <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
+    <value>Atualização disponível! Por favor, atualize para '{0}'.</value>
+  </data>
+  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
+    <value>Os tipos de material foram atualizados a partir da configuração do Firebase.</value>
+  </data>
+  <data name="ExcelExporter" xml:space="preserve">
+    <value>Exportador Excel</value>
+  </data>
+  <data name="ExcelFile" xml:space="preserve">
+    <value>Arquivo Excel</value>
+  </data>
+  <data name="ExcelTemplate" xml:space="preserve">
+    <value>Modelo Excel</value>
+  </data>
+  <data name="ExcludeHandlingFeeFromMarginCalculation" xml:space="preserve">
+    <value>Excluir taxa de manuseio do cálculo da margem?</value>
+  </data>
+  <data name="ExporterSettings" xml:space="preserve">
+    <value>Configurações do exportador</value>
+  </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Exportar para PDF do cliente</value>
+  </data>
+  <data name="Failrate" xml:space="preserve">
+    <value>Taxa de falha</value>
+  </data>
+  <data name="FaroeIslands" xml:space="preserve">
+    <value>Ilhas Faroé</value>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Número de fax</value>
+  </data>
+  <data name="Fiji" xml:space="preserve">
+    <value>Fiji</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Arquivo</value>
+  </data>
+  <data name="FileFilterDatabase" xml:space="preserve">
+    <value>Banco de dados (*.db)|*.db</value>
+  </data>
+  <data name="FilterImageFile" xml:space="preserve">
+    <value>Imagem (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg</value>
+  </data>
+  <data name="FindMaterialInPresets" xml:space="preserve">
+    <value>Localizar material nos presets</value>
+  </data>
+  <data name="FindPrinterInPresets" xml:space="preserve">
+    <value>Localizar impressora nos presets</value>
+  </data>
+  <data name="Finland" xml:space="preserve">
+    <value>Finlândia</value>
+  </data>
+  <data name="FixCost" xml:space="preserve">
+    <value>Custo fixo</value>
+  </data>
+  <data name="FixedCosts" xml:space="preserve">
+    <value>Custos fixos</value>
+  </data>
+  <data name="France" xml:space="preserve">
+    <value>França</value>
+  </data>
+  <data name="FrenchGuiana" xml:space="preserve">
+    <value>Guiana Francesa</value>
+  </data>
+  <data name="FrenchPolynesia" xml:space="preserve">
+    <value>Polinésia Francesa</value>
+  </data>
+  <data name="Gabon" xml:space="preserve">
+    <value>Gabão</value>
+  </data>
+  <data name="GambiaThe" xml:space="preserve">
+    <value>Gâmbia</value>
+  </data>
+  <data name="GazaStrip" xml:space="preserve">
+    <value>Faixa de Gaza</value>
+  </data>
+  <data name="Georgia" xml:space="preserve">
+    <value>Geórgia</value>
+  </data>
+  <data name="Germany" xml:space="preserve">
+    <value>Alemanha</value>
+  </data>
+  <data name="GetAccessToken" xml:space="preserve">
+    <value>Obter token de acesso</value>
+  </data>
+  <data name="Ghana" xml:space="preserve">
+    <value>Gana</value>
+  </data>
+  <data name="Gibraltar" xml:space="preserve">
+    <value>Gibraltar</value>
+  </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Grama</value>
+  </data>
+  <data name="Greece" xml:space="preserve">
+    <value>Grécia</value>
+  </data>
+  <data name="Greenland" xml:space="preserve">
+    <value>Groenlândia</value>
+  </data>
+  <data name="Grenada" xml:space="preserve">
+    <value>Granada</value>
+  </data>
+  <data name="Guadeloupe" xml:space="preserve">
+    <value>Guadalupe</value>
+  </data>
+  <data name="Guam" xml:space="preserve">
+    <value>Guam</value>
+  </data>
+  <data name="Guatemala" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="Guernsey" xml:space="preserve">
+    <value>Guernsey</value>
+  </data>
+  <data name="Guinea" xml:space="preserve">
+    <value>Guiné</value>
+  </data>
+  <data name="GuineaBissau" xml:space="preserve">
+    <value>Guiné-Bissau</value>
+  </data>
+  <data name="Guyana" xml:space="preserve">
+    <value>Guiana</value>
+  </data>
+  <data name="Haiti" xml:space="preserve">
+    <value>Haiti</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Altura</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Oculto</value>
+  </data>
+  <data name="Honduras" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="HongKong" xml:space="preserve">
+    <value>Hong Kong, RAE da China</value>
+  </data>
+  <data name="HourlyMachineRates" xml:space="preserve">
+    <value>Taxas horárias da máquina</value>
+  </data>
+  <data name="Hungary" xml:space="preserve">
+    <value>Hungria</value>
+  </data>
+  <data name="Iceland" xml:space="preserve">
+    <value>Islândia</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="India" xml:space="preserve">
+    <value>Índia</value>
+  </data>
+  <data name="Indonesia" xml:space="preserve">
+    <value>Indonésia</value>
+  </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>Inclui o custo dos filtros. Normalmente se usa um filtro para filtrar a resina após cada impressão.</value>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>Informe a quantidade e o custo das luvas usadas por impressão. Em geral, são necessárias duas luvas por impressão.</value>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>Informe a quantidade de álcool isopropílico ou outro produto de limpeza usado por impressão e o preço da embalagem.</value>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>Para impressões com vários materiais, informe o custo de cada troca de material.</value>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>Informe o custo de desgaste do bico por impressão. Se o bico custa R$ 50 e dura 1.000 impressões, informe R$ 0,05.</value>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>Informe o custo de desgaste da placa de impressão por impressão. Se a placa custa R$ 50 e dura 1.000 impressões, informe R$ 0,05.</value>
+  </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>O custo de substituição do tanque de resina é dividido pelo número previsto de impressões e incluído em cada cálculo.</value>
+  </data>
+  <data name="Iran" xml:space="preserve">
+    <value>Irã</value>
+  </data>
+  <data name="Iraq" xml:space="preserve">
+    <value>Iraque</value>
+  </data>
+  <data name="Ireland" xml:space="preserve">
+    <value>Irlanda</value>
+  </data>
+  <data name="IsCustomerCompany" xml:space="preserve">
+    <value>O cliente é uma empresa?</value>
+  </data>
+  <data name="IsDownloadingFileDots" xml:space="preserve">
+    <value>Baixando arquivo...</value>
+  </data>
+  <data name="IsleofMan" xml:space="preserve">
+    <value>Ilha de Man</value>
+  </data>
+  <data name="Israel" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="IsSyncingNowDots" xml:space="preserve">
+    <value>Sincronizando agora...</value>
+  </data>
+  <data name="Italy" xml:space="preserve">
+    <value>Itália</value>
+  </data>
+  <data name="Jamaica" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="Japan" xml:space="preserve">
+    <value>Japão</value>
+  </data>
+  <data name="Jersey" xml:space="preserve">
+    <value>Jersey</value>
+  </data>
+  <data name="Jordan" xml:space="preserve">
+    <value>Jordânia</value>
+  </data>
+  <data name="Kazakhstan" xml:space="preserve">
+    <value>Cazaquistão</value>
+  </data>
+  <data name="Kenya" xml:space="preserve">
+    <value>Quênia</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Chave</value>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Quilograma</value>
+  </data>
+  <data name="Kiribati" xml:space="preserve">
+    <value>Quiribati</value>
+  </data>
+  <data name="KoreaNorth" xml:space="preserve">
+    <value>Coreia do Norte</value>
+  </data>
+  <data name="KoreaSouth" xml:space="preserve">
+    <value>Coreia do Sul</value>
+  </data>
+  <data name="Kuwait" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="Kyrgyzstan" xml:space="preserve">
+    <value>Quirguistão</value>
+  </data>
+  <data name="LabelAddress" xml:space="preserve">
+    <value>Endereço:</value>
+  </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>ID do cálculo:</value>
+  </data>
+  <data name="LabelCity" xml:space="preserve">
+    <value>Cidade:</value>
+  </data>
+  <data name="LabelCompanyName" xml:space="preserve">
+    <value>Empresa:</value>
+  </data>
+  <data name="LabelContactPerson" xml:space="preserve">
+    <value>Pessoa de contato:</value>
+  </data>
+  <data name="LabelCosts:" xml:space="preserve">
+    <value>Custos:</value>
+  </data>
+  <data name="LabelCostsPerMaterialChangesManadatory" xml:space="preserve">
+    <value>Custos por troca de material:</value>
+  </data>
+  <data name="LabelCountry" xml:space="preserve">
+    <value>País:</value>
+  </data>
+  <data name="LabelCountryCode" xml:space="preserve">
+    <value>Código do país:</value>
+  </data>
+  <data name="LabelCustomerId" xml:space="preserve">
+    <value>ID do cliente:</value>
+  </data>
+  <data name="LabelDateTime" xml:space="preserve">
+    <value>Data/hora:</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Descrição:</value>
+  </data>
+  <data name="LabelDuration" xml:space="preserve">
+    <value>Duração:</value>
+  </data>
+  <data name="LabelEmailAddress" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="LabelFaxNumber" xml:space="preserve">
+    <value>Número de fax:</value>
+  </data>
+  <data name="LabelFileFormatMandatory" xml:space="preserve">
+    <value>Formato do arquivo:*</value>
+  </data>
+  <data name="LabelFirstName" xml:space="preserve">
+    <value>Nome:</value>
+  </data>
+  <data name="LabelFoundHourlyMachineRates" xml:space="preserve">
+    <value>Taxas horárias da máquina encontradas:</value>
+  </data>
+  <data name="LabelFoundManufacturers" xml:space="preserve">
+    <value>Fabricantes encontrados:</value>
+  </data>
+  <data name="LabelFoundMaterials" xml:space="preserve">
+    <value>Materiais encontrados:</value>
+  </data>
+  <data name="LabelFoundMaterialTypes" xml:space="preserve">
+    <value>Tipos de material encontrados:</value>
+  </data>
+  <data name="LabelFoundOctoPrintServers" xml:space="preserve">
+    <value>Servidores OctoPrint encontrados:</value>
+  </data>
+  <data name="LabelFoundPrinters" xml:space="preserve">
+    <value>Impressoras 3D encontradas:</value>
+  </data>
+  <data name="LabelFoundRepetierProServer" xml:space="preserve">
+    <value>Servidores Repetier encontrados:</value>
+  </data>
+  <data name="LabelFoundSuppliers" xml:space="preserve">
+    <value>Fornecedores encontrados:</value>
+  </data>
+  <data name="LabelFoundWorkstepCategories" xml:space="preserve">
+    <value>Categorias de etapas de trabalho encontradas:</value>
+  </data>
+  <data name="LabelFoundWorksteps" xml:space="preserve">
+    <value>Etapas de trabalho encontradas:</value>
+  </data>
+  <data name="LabelLastName" xml:space="preserve">
+    <value>Sobrenome:</value>
+  </data>
+  <data name="LabelLogo" xml:space="preserve">
+    <value>Logotipo:</value>
+  </data>
+  <data name="LabelMaterialChangesPerPrint" xml:space="preserve">
+    <value>Trocas de material por impressão:</value>
+  </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Largura máx. do logotipo:</value>
+  </data>
+  <data name="LabelPhoneNumber" xml:space="preserve">
+    <value>Telefone:</value>
+  </data>
+  <data name="LabelPolymer" xml:space="preserve">
+    <value>Polímero:</value>
+  </data>
+  <data name="LabelPrinter" xml:space="preserve">
+    <value>Impressora 3D:</value>
+  </data>
+  <data name="LabelProfile" xml:space="preserve">
+    <value>Perfil:</value>
+  </data>
+  <data name="LabelSafetyDatasheet" xml:space="preserve">
+    <value>Ficha de segurança:</value>
+  </data>
+  <data name="LabelSelectedCustomer" xml:space="preserve">
+    <value>Cliente selecionado:</value>
+  </data>
+  <data name="LabelSelectTheSettingsYouWantToMigrate" xml:space="preserve">
+    <value>Selecione as configurações que deseja migrar para o banco de dados abaixo:</value>
+  </data>
+  <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
+    <value>Chaves de configuração encontradas para migração:</value>
+  </data>
+  <data name="LabelStreet" xml:space="preserve">
+    <value>Rua:</value>
+  </data>
+  <data name="LabelSupplement" xml:space="preserve">
+    <value>Complemento:</value>
+  </data>
+  <data name="LabelTechnicalDatasheet" xml:space="preserve">
+    <value>Ficha técnica:</value>
+  </data>
+  <data name="LabelVATId" xml:space="preserve">
+    <value>CNPJ:</value>
+  </data>
+  <data name="LabelZipCode" xml:space="preserve">
+    <value>CEP:</value>
+  </data>
+  <data name="LabelZipCodeAndCity" xml:space="preserve">
+    <value>CEP/cidade:</value>
+  </data>
+  <data name="Laos" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="Latvia" xml:space="preserve">
+    <value>Letônia</value>
+  </data>
+  <data name="Lebanon" xml:space="preserve">
+    <value>Líbano</value>
+  </data>
+  <data name="Lesotho" xml:space="preserve">
+    <value>Lesoto</value>
+  </data>
+  <data name="LexOffice" xml:space="preserve">
+    <value>LexOffice</value>
+  </data>
+  <data name="Liberia" xml:space="preserve">
+    <value>Libéria</value>
+  </data>
+  <data name="Libya" xml:space="preserve">
+    <value>Líbia</value>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>O código de licença está oculto. Para obter sua chave de licença, faça login na sua conta ou verifique sua confirmação de compra.</value>
+  </data>
+  <data name="Liechtenstein" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Cálculo vinculado</value>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Visualização em lista</value>
+  </data>
+  <data name="Lithuania" xml:space="preserve">
+    <value>Lituânia</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Por favor, faça login na sua conta...</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logotipo</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="Luxembourg" xml:space="preserve">
+    <value>Luxemburgo</value>
+  </data>
+  <data name="Macau" xml:space="preserve">
+    <value>Macau, RAE da China</value>
+  </data>
+  <data name="Macedonia" xml:space="preserve">
+    <value>Macedônia do Norte</value>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Máquina</value>
+  </data>
+  <data name="Madagascar" xml:space="preserve">
+    <value>Madagascar</value>
+  </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>Manter</value>
+  </data>
+  <data name="MaintainPrinter" xml:space="preserve">
+    <value>Manter impressora</value>
+  </data>
+  <data name="MaintenanceRecord" xml:space="preserve">
+    <value>Registro de manutenção</value>
+  </data>
+  <data name="Malawi" xml:space="preserve">
+    <value>Malaui</value>
+  </data>
+  <data name="Malaysia" xml:space="preserve">
+    <value>Malásia</value>
+  </data>
+  <data name="Maldives" xml:space="preserve">
+    <value>Maldivas</value>
+  </data>
+  <data name="Mali" xml:space="preserve">
+    <value>Mali</value>
+  </data>
+  <data name="Malta" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="MarshallIslands" xml:space="preserve">
+    <value>Ilhas Marshall</value>
+  </data>
+  <data name="Martinique" xml:space="preserve">
+    <value>Martinica</value>
+  </data>
+  <data name="MaterialTypes" xml:space="preserve">
+    <value>Tipos de material</value>
+  </data>
+  <data name="Mauritania" xml:space="preserve">
+    <value>Mauritânia</value>
+  </data>
+  <data name="Mauritius" xml:space="preserve">
+    <value>Maurício</value>
+  </data>
+  <data name="Mayotte" xml:space="preserve">
+    <value>Mayotte</value>
+  </data>
+  <data name="Mexico" xml:space="preserve">
+    <value>México</value>
+  </data>
+  <data name="MicronesiaFedSt" xml:space="preserve">
+    <value>Micronésia</value>
+  </data>
+  <data name="Migrate" xml:space="preserve">
+    <value>Migrar</value>
+  </data>
+  <data name="MigrateAnyway" xml:space="preserve">
+    <value>Migrar mesmo assim</value>
+  </data>
+  <data name="MigrationInProgressPleaseWaitDots" xml:space="preserve">
+    <value>Migração em andamento, aguarde...</value>
+  </data>
+  <data name="MinPowderNeeded" xml:space="preserve">
+    <value>Pó mínimo necessário</value>
+  </data>
+  <data name="Moldova" xml:space="preserve">
+    <value>Moldávia</value>
+  </data>
+  <data name="Monaco" xml:space="preserve">
+    <value>Mônaco</value>
+  </data>
+  <data name="Mongolia" xml:space="preserve">
+    <value>Mongólia</value>
+  </data>
+  <data name="Montserrat" xml:space="preserve">
+    <value>Montserrat</value>
+  </data>
+  <data name="Morocco" xml:space="preserve">
+    <value>Marrocos</value>
+  </data>
+  <data name="Mozambique" xml:space="preserve">
+    <value>Moçambique</value>
+  </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Custos de troca de material</value>
+  </data>
+  <data name="Namibia" xml:space="preserve">
+    <value>Namíbia</value>
+  </data>
+  <data name="Nauru" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="Nepal" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="Netherlands" xml:space="preserve">
+    <value>Países Baixos</value>
+  </data>
+  <data name="NetherlandsAntilles" xml:space="preserve">
+    <value>Antilhas Neerlandesas</value>
+  </data>
+  <data name="NewAddress" xml:space="preserve">
+    <value>Novo endereço</value>
+  </data>
+  <data name="NewCaledonia" xml:space="preserve">
+    <value>Nova Caledônia</value>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Novo cliente</value>
+  </data>
+  <data name="NewMaterialType" xml:space="preserve">
+    <value>Novo tipo de material</value>
+  </data>
+  <data name="NewZealand" xml:space="preserve">
+    <value>Nova Zelândia</value>
+  </data>
+  <data name="Nicaragua" xml:space="preserve">
+    <value>Nicarágua</value>
+  </data>
+  <data name="Niger" xml:space="preserve">
+    <value>Níger</value>
+  </data>
+  <data name="Nigeria" xml:space="preserve">
+    <value>Nigéria</value>
+  </data>
+  <data name="NMarianaIslands" xml:space="preserve">
+    <value>Ilhas Marianas do Norte</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
+    <value>Você ainda não tem uma conta? Clique abaixo para criar uma nova [Link de Afiliado, ganhamos comissão se você criar uma conta por este link].</value>
+  </data>
+  <data name="Norway" xml:space="preserve">
+    <value>Noruega</value>
+  </data>
+  <data name="NoteCostsMultiMaterial" xml:space="preserve">
+    <value>Observe que esta seção não é para um mecanismo de troca automática de ferramentas (como o MMU da Prusa). Isso se aplica mais a trocas manuais de material, por exemplo, se a camada superior deve ter uma cor diferente.</value>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>Nesta área, você pode sincronizar suas configurações atuais com uma Conta Firebase. Para isso, faça login ou registre uma conta. Esta é uma preparação para a migração para nosso novo calculador multiplataforma (Versão 3.0), que suportará sincronização de dados em nuvem. Para mais informações, verifique nossa documentação vinculada abaixo.</value>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Ao sincronizar com a nuvem, os dados locais substituem todos os dados na nuvem. Ao sincronizar a partir da nuvem, todas as configurações locais são substituídas. Em caso de dúvida, faça um backup do banco de dados antes de continuar.</value>
+  </data>
+  <data name="NoteGlobalConfiguration" xml:space="preserve">
+    <value>A ferramenta usa o Firebase da Google para sincronizar com um banco de dados de predefinições. Isso garante que a ferramenta sempre tenha os dados mais recentes. Além disso, isso permite que você selecione materiais e impressoras dos mais conhecidos disponíveis no mercado. Este banco de dados de predefinições será atualizado regularmente. Você também pode enviar entradas ausentes nesta seção. Consulte nossa documentação para mais informações sobre a configuração global.</value>
+  </data>
+  <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
+    <value>Observe, os custos de material são combinados devido às configurações de múltiplos materiais.</value>
+  </data>
+  <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
+    <value>Se esta opção estiver definida, todos os materiais selecionados serão usados para calcular o preço do material do trabalho de impressão.</value>
+  </data>
+  <data name="Note_CompanyInformation" xml:space="preserve">
+    <value>Se ativado e fornecido, estas informações serão adicionadas à exportação do cálculo da impressão.</value>
+  </data>
+  <data name="Note_DatabaseMigration" xml:space="preserve">
+    <value>Por favor, observe que, nesta versão, passamos a usar um banco de dados para salvar todas as configurações. Para manter suas configurações, inicie a migração abaixo.</value>
+  </data>
+  <data name="Oman" xml:space="preserve">
+    <value>Omã</value>
+  </data>
+  <data name="Pakistan" xml:space="preserve">
+    <value>Paquistão</value>
+  </data>
+  <data name="Palau" xml:space="preserve">
+    <value>Palau</value>
+  </data>
+  <data name="Panama" xml:space="preserve">
+    <value>Panamá</value>
+  </data>
+  <data name="PapuaNewGuinea" xml:space="preserve">
+    <value>Papua-Nova Guiné</value>
+  </data>
+  <data name="Paraguay" xml:space="preserve">
+    <value>Paraguai</value>
+  </data>
+  <data name="Part" xml:space="preserve">
+    <value>Peça</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Comprimento da senha</value>
+  </data>
+  <data name="PdfExporter" xml:space="preserve">
+    <value>Exportador PDF</value>
+  </data>
+  <data name="PdfFile" xml:space="preserve">
+    <value>Arquivo PDF</value>
+  </data>
+  <data name="Peru" xml:space="preserve">
+    <value>Peru</value>
+  </data>
+  <data name="Philippines" xml:space="preserve">
+    <value>Filipinas</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Número de telefone</value>
+  </data>
+  <data name="PhoneNumbers" xml:space="preserve">
+    <value>Números de telefone</value>
+  </data>
+  <data name="PiceIncludesTax" xml:space="preserve">
+    <value>O preço inclui impostos?</value>
+  </data>
+  <data name="Piece" xml:space="preserve">
+    <value>Peça</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Peças</value>
+  </data>
+  <data name="PlainCosts" xml:space="preserve">
+    <value>Custos simples</value>
+  </data>
+  <data name="Poland" xml:space="preserve">
+    <value>Polônia</value>
+  </data>
+  <data name="Polymer" xml:space="preserve">
+    <value>Polímero</value>
+  </data>
+  <data name="Portugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Pos.</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Predefinições</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projeto</value>
+  </data>
+  <data name="PuertoRico" xml:space="preserve">
+    <value>Porto Rico</value>
+  </data>
+  <data name="Qatar" xml:space="preserve">
+    <value>Catar</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registrar</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Substituir</value>
+  </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Tanque de resina (Custos de desgaste)</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Reunião</value>
+  </data>
+  <data name="Romania" xml:space="preserve">
+    <value>Romênia</value>
+  </data>
+  <data name="Russia" xml:space="preserve">
+    <value>Rússia</value>
+  </data>
+  <data name="Rwanda" xml:space="preserve">
+    <value>Ruanda</value>
+  </data>
+  <data name="SafetyDatasheet" xml:space="preserve">
+    <value>Ficha de segurança</value>
+  </data>
+  <data name="SaintHelena" xml:space="preserve">
+    <value>Santa Helena</value>
+  </data>
+  <data name="SaintKittsAndNevis" xml:space="preserve">
+    <value>São Cristóvão e Névis</value>
+  </data>
+  <data name="SaintLucia" xml:space="preserve">
+    <value>Santa Lúcia</value>
+  </data>
+  <data name="SaintVincentandtheGrenadines" xml:space="preserve">
+    <value>São Vicente e Granadinas</value>
+  </data>
+  <data name="Samoa" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="SanMarino" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="SaoTomeAndPrincipe" xml:space="preserve">
+    <value>São Tomé e Príncipe</value>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>Arábia Saudita</value>
+  </data>
+  <data name="SelectFromList" xml:space="preserve">
+    <value>Selecionar da lista</value>
+  </data>
+  <data name="SelectFromPresets" xml:space="preserve">
+    <value>Selecionar das predefinições</value>
+  </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Selecionar configuração do fatiador</value>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Selecionar configuração do fatiador da lista</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage" xml:space="preserve">
+    <value>Selecione um destino onde deseja armazenar o arquivo do banco de dados para o armazenamento de dados.</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage" xml:space="preserve">
+    <value>Selecione um destino onde deseja armazenar o arquivo do banco de dados para o armazenamento das configurações da ferramenta.</value>
+  </data>
+  <data name="Senegal" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="Serbia" xml:space="preserve">
+    <value>Sérvia</value>
+  </data>
+  <data name="SettingsDatabase" xml:space="preserve">
+    <value>Banco de dados</value>
+  </data>
+  <data name="SettingsDatabaseMigration" xml:space="preserve">
+    <value>Migração</value>
+  </data>
+  <data name="SettingsGlobalConfiguration" xml:space="preserve">
+    <value>Configuração Global</value>
+  </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Dados Firebase</value>
+  </data>
+  <data name="SettingsGroupCalculator" xml:space="preserve">
+    <value>Calculadora</value>
+  </data>
+  <data name="SettingsGroupCustomers" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="SettingsGroupDatabase" xml:space="preserve">
+    <value>Banco de dados</value>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+  </data>
+  <data name="SettingsNameCompanyInfo" xml:space="preserve">
+    <value>Informações da empresa</value>
+  </data>
+  <data name="SettingsNameCustomers" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="SettingsNamePdfExporter" xml:space="preserve">
+    <value>Exportador PDF</value>
+  </data>
+  <data name="SevDesk" xml:space="preserve">
+    <value>SevDesk</value>
+  </data>
+  <data name="Seychelles" xml:space="preserve">
+    <value>Seicheles</value>
+  </data>
+  <data name="ShowDiagramLegend" xml:space="preserve">
+    <value>Mostrar legenda do diagrama?</value>
+  </data>
+  <data name="ShowEdit" xml:space="preserve">
+    <value>Mostrar ou editar</value>
+  </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Mostrar a margem como posição única na exportação para o cliente?</value>
+  </data>
+  <data name="SierraLeone" xml:space="preserve">
+    <value>Serra Leoa</value>
+  </data>
+  <data name="Singapore" xml:space="preserve">
+    <value>Singapura</value>
+  </data>
+  <data name="Slovakia" xml:space="preserve">
+    <value>Eslováquia</value>
+  </data>
+  <data name="Slovenia" xml:space="preserve">
+    <value>Eslovênia</value>
+  </data>
+  <data name="SolomonIslands" xml:space="preserve">
+    <value>Ilhas Salomão</value>
+  </data>
+  <data name="Somalia" xml:space="preserve">
+    <value>Somália</value>
+  </data>
+  <data name="SouthAfrica" xml:space="preserve">
+    <value>África do Sul</value>
+  </data>
+  <data name="Spain" xml:space="preserve">
+    <value>Espanha</value>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Peças de reposição</value>
+  </data>
+  <data name="SriLanka" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StPierreMiquelon" xml:space="preserve">
+    <value>São Pedro e Miquelão</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Rua</value>
+  </data>
+  <data name="StringValueInvalidLengthFormat" xml:space="preserve">
+    <value>O comprimento da string deve ser '{0}' caracteres!</value>
+  </data>
+  <data name="Sudan" xml:space="preserve">
+    <value>Sudão</value>
+  </data>
+  <data name="Supplement" xml:space="preserve">
+    <value>Complemento</value>
+  </data>
+  <data name="Suriname" xml:space="preserve">
+    <value>Suriname</value>
+  </data>
+  <data name="Swaziland" xml:space="preserve">
+    <value>Essuatíni</value>
+  </data>
+  <data name="Sweden" xml:space="preserve">
+    <value>Suécia</value>
+  </data>
+  <data name="Switzerland" xml:space="preserve">
+    <value>Suíça</value>
+  </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Sincronizar da nuvem</value>
+  </data>
+  <data name="Synchronisation" xml:space="preserve">
+    <value>Sincronização</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="SyncOnStartup" xml:space="preserve">
+    <value>Sincronizar na inicialização?</value>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Sincronizar para a nuvem</value>
+  </data>
+  <data name="Syria" xml:space="preserve">
+    <value>Síria</value>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tabelas</value>
+  </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Sua chave de licença está vinculada a uma conta em nosso site 'ar3dp.de'. Para visualizar ou gerenciar sua chave de licença, ou se estiver enfrentando um problema com ela, use os botões disponíveis abaixo.</value>
+  </data>
+  <data name="Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Tajikistan" xml:space="preserve">
+    <value>Tadjiquistão</value>
+  </data>
+  <data name="TakeMultiMaterialCostsIntoAccount" xml:space="preserve">
+    <value>Considerar custos de múltiplos materiais?</value>
+  </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Considerar desgaste do tanque de resina?</value>
+  </data>
+  <data name="Tanzania" xml:space="preserve">
+    <value>Tanzânia</value>
+  </data>
+  <data name="TechnicalDatasheet" xml:space="preserve">
+    <value>Ficha técnica</value>
+  </data>
+  <data name="Thailand" xml:space="preserve">
+    <value>Tailândia</value>
+  </data>
+  <data name="Togo" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Tonelada</value>
+  </data>
+  <data name="Tonga" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Selecione um arquivo gcode ou stl da lista</value>
+  </data>
+  <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
+    <value>Nesta seção, você pode definir as configurações de custo de impressão multi-materiais. Você pode adicionar custos para cada troca manual de material e especificar se todos os materiais selecionados são usados para esta impressão.</value>
+  </data>
+  <data name="ToolTip_EditProfile" xml:space="preserve">
+    <value>Editar perfil</value>
+  </data>
+  <data name="ToolTip_EnergyPrice" xml:space="preserve">
+    <value>O custo por kWh.</value>
+  </data>
+  <data name="ToolTip_GcodeFiles" xml:space="preserve">
+    <value>Observe que, ao analisar um arquivo gcode, apenas o volume é considerado. O peso será calculado usando a densidade do(s) material(is) selecionado(s).</value>
+  </data>
+  <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
+    <value>Definir a taxa de manuseio para cada arquivo ou apenas uma vez por trabalho de cálculo.</value>
+  </data>
+  <data name="ToolTip_LexOfficeSync" xml:space="preserve">
+    <value>Isso habilitará a sincronização de clientes do LexOffice. Uma vez habilitado, ele buscará todos os clientes existentes do LexOffice e os inserirá no banco de dados local.</value>
+  </data>
+  <data name="ToolTip_LoadProfile" xml:space="preserve">
+    <value>Carregar perfil</value>
+  </data>
+  <data name="ToolTip_PowerLevel" xml:space="preserve">
+    <value>Informe a potência média durante a impressão. Para uma impressora de 100 W operando a 75%, o custo de energia é 0,1 kW × 0,75 × tempo de impressão (h) × preço por kWh.</value>
+  </data>
+  <data name="ToolTip_SaveSettingsAsProfile" xml:space="preserve">
+    <value>Salvar configurações como perfil</value>
+  </data>
+  <data name="ToolTip_SevDeskSync" xml:space="preserve">
+    <value>Isso habilitará a sincronização de clientes do SevDesk. Uma vez habilitado, ele buscará todos os clientes existentes do SevDesk e os inserirá no banco de dados local.</value>
+  </data>
+  <data name="TrinidadAndTobago" xml:space="preserve">
+    <value>Trinidad e Tobago</value>
+  </data>
+  <data name="Tunisia" xml:space="preserve">
+    <value>Tunísia</value>
+  </data>
+  <data name="Turkey" xml:space="preserve">
+    <value>Turquia</value>
+  </data>
+  <data name="Turkmenistan" xml:space="preserve">
+    <value>Turcomenistão</value>
+  </data>
+  <data name="TurksCaicosIs" xml:space="preserve">
+    <value>Ilhas Turcas e Caicos</value>
+  </data>
+  <data name="Tuvalu" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="Uganda" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="Ukraine" xml:space="preserve">
+    <value>Ucrânia</value>
+  </data>
+  <data name="UnitedArabEmirates" xml:space="preserve">
+    <value>Emirados Árabes Unidos</value>
+  </data>
+  <data name="UnitedKingdom" xml:space="preserve">
+    <value>Reino Unido</value>
+  </data>
+  <data name="UnitedStates" xml:space="preserve">
+    <value>Estados Unidos</value>
+  </data>
+  <data name="Uruguay" xml:space="preserve">
+    <value>Uruguai</value>
+  </data>
+  <data name="UseSelectedMaterial" xml:space="preserve">
+    <value>Usar material selecionado</value>
+  </data>
+  <data name="Uzbekistan" xml:space="preserve">
+    <value>Uzbequistão</value>
+  </data>
+  <data name="Vanuatu" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="VATId" xml:space="preserve">
+    <value>ID de IVA</value>
+  </data>
+  <data name="Venezuela" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="Vietnam" xml:space="preserve">
+    <value>Vietnã</value>
+  </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>Visualizar licença</value>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>Visualizar/Criar chave de licença</value>
+  </data>
+  <data name="VirginIslands" xml:space="preserve">
+    <value>Ilhas Virgens Americanas</value>
+  </data>
+  <data name="WallisandFutuna" xml:space="preserve">
+    <value>Wallis e Futuna</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Site</value>
+  </data>
+  <data name="WestBank" xml:space="preserve">
+    <value>Cisjordânia</value>
+  </data>
+  <data name="WesternSahara" xml:space="preserve">
+    <value>Saara Ocidental</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Largura</value>
+  </data>
+  <data name="Workstep" xml:space="preserve">
+    <value>Etapa de trabalho</value>
+  </data>
+  <data name="WorkstepCategories" xml:space="preserve">
+    <value>Categorias de etapas de trabalho</value>
+  </data>
+  <data name="Yemen" xml:space="preserve">
+    <value>Iêmen</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Sua conta</value>
+  </data>
+  <data name="Zambia" xml:space="preserve">
+    <value>Zâmbia</value>
+  </data>
+  <data name="Zimbabwe" xml:space="preserve">
+    <value>Zimbábue</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>CEP</value>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Peso do carretel:</value>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Unidade de peso do carretel:</value>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Peso do carretel</value>
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Criar cópias</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
+    <value>Nenhuma planilha encontrada!</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
+    <value>Nenhuma planilha Excel foi encontrada no arquivo de modelo selecionado. Verifique se o arquivo não está aberto no Excel ou bloqueado por outro processo. Em seguida, tente novamente.</value>
   </data>
 </root>

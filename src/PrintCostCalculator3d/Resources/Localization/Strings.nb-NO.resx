@@ -354,7 +354,7 @@
     <value>Beregningsresultat(er)</value>
   </data>
   <data name="Calculations" xml:space="preserve">
-    <value>beregninger</value>
+    <value>Beregninger</value>
   </data>
   <data name="CalculationType" xml:space="preserve">
     <value>Beregningstype</value>
@@ -414,7 +414,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="CommandExportGcodeExample" xml:space="preserve">
-    <value>eksport-gcode ...</value>
+    <value>-export-gcode...</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="Community" xml:space="preserve">
@@ -997,7 +997,7 @@
     <comment>0.0.8-beta</comment>
   </data>
   <data name="DLP" xml:space="preserve">
-    <value>DLP (Digital Ligh Processing) ®</value>
+    <value>DLP (Digital Light Processing) ®</value>
   </data>
   <data name="DMLS" xml:space="preserve">
     <value>DMLS (Direct Metal Laser Sintering) ®</value>
@@ -1020,8 +1020,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="Download" xml:space="preserve">
-    <value>Last ned
-</value>
+    <value>Last ned</value>
     <comment>0.0.8-beta</comment>
   </data>
   <data name="DragAndDropFileHere" xml:space="preserve">
@@ -1039,7 +1038,7 @@
     <value>EBAM (Electron-Beam Additive Manufacturing) ®</value>
   </data>
   <data name="EBM" xml:space="preserve">
-    <value>EBM (Electro Beam Melting) ®</value>
+    <value>EBM (Electron Beam Melting) ®</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Redigere</value>
@@ -1219,7 +1218,7 @@
     <comment>0.0.4-beta</comment>
   </data>
   <data name="EventRepetierServerProInit" xml:space="preserve">
-    <value>Repetier Server Pro init: {0}</value>
+    <value>Oppstart av Repetier Server Pro: {0}</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="EventUncatchedRepetierEventFormated" xml:space="preserve">
@@ -1350,7 +1349,7 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="FilterApplicationFile" xml:space="preserve">
-    <value>Application (* .exe) | * .exe</value>
+    <value>Program (*.exe)|*.exe</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="FinalRecomendedPrice" xml:space="preserve">
@@ -1364,8 +1363,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="Flow" xml:space="preserve">
-    <value>Flow
-</value>
+    <value>Flow</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="FolderDoesNotExist" xml:space="preserve">
@@ -1377,11 +1375,11 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="GcodeCodeLineEditor" xml:space="preserve">
-    <value>Gcode Editor</value>
+    <value>G-koderedigering</value>
     <comment>0.0.8-beta</comment>
   </data>
   <data name="GCodeInfo" xml:space="preserve">
-    <value>GCode Info</value>
+    <value>G-kodeinformasjon</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="GcodeInfos" xml:space="preserve">
@@ -1393,7 +1391,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="GcodeParser" xml:space="preserve">
-    <value>Gcode Parser</value>
+    <value>G-kodetolker</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="GcodeParserKnownSlicersNote" xml:space="preserve">
@@ -1527,7 +1525,7 @@
     <value>Beregnet avskrivning:</value>
   </data>
   <data name="LabelCalculationTimebaseMandatory" xml:space="preserve">
-    <value>Beregning timebase *:</value>
+    <value>Tidsenhet for beregning*:</value>
   </data>
   <data name="LabelColor" xml:space="preserve">
     <value>Farge:</value>
@@ -1554,7 +1552,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="LabelDefaultPrintersForCalculation" xml:space="preserve">
-    <value>Standardskriver (er) for beregninger:</value>
+    <value>Standardskrivere for beregninger:</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="LabelDefaultWorkstepsForCalculation" xml:space="preserve">
@@ -1613,8 +1611,7 @@
     <value>Filamenttype:</value>
   </data>
   <data name="LabelFilamentUsedLength" xml:space="preserve">
-    <value>Filament brukt:
-</value>
+    <value>Filament brukt:</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="LabelFileName" xml:space="preserve">
@@ -1761,7 +1758,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="LabelPowerLevel" xml:space="preserve">
-    <value>Energinivå:</value>
+    <value>Effektnivå:</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="LabelPreDefinedAmounts" xml:space="preserve">
@@ -2107,7 +2104,7 @@
     <value>MJF (Multi Jet Fusion) ®</value>
   </data>
   <data name="Model" xml:space="preserve">
-    <value />
+    <value>Modell</value>
   </data>
   <data name="MoveAndRestart" xml:space="preserve">
     <value>Flytt og start på nytt</value>
@@ -2243,8 +2240,7 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Online" xml:space="preserve">
-    <value>Online
-</value>
+    <value>Online</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="OnlyNumbersAreAllowed" xml:space="preserve">
@@ -2577,7 +2573,7 @@
     <value>innstillinger</value>
   </data>
   <data name="SettingsEventLogger" xml:space="preserve">
-    <value>Event Logger</value>
+    <value>Hendelseslogg</value>
     <comment>0.0.6-beta</comment>
   </data>
   <data name="SettingsEventLoggerImportantNote" xml:space="preserve">
@@ -2762,8 +2758,7 @@
     <value>Oppstartsapplikasjon</value>
   </data>
   <data name="Stl" xml:space="preserve">
-    <value>Stl
-</value>
+    <value>Stl</value>
     <comment>0.0.7-beta</comment>
   </data>
   <data name="STLViewer" xml:space="preserve">
@@ -2822,7 +2817,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="TooltipEnergyCosts" xml:space="preserve">
-    <value>Kostnadene for en kW / h i cent.</value>
+    <value>Pris per kWh i cent.</value>
   </data>
   <data name="TooltipFailRate" xml:space="preserve">
     <value>Bruk denne glidebryteren for å angi en beregnet feilhastighet.</value>
@@ -2977,7 +2972,7 @@
     <comment>0.1.0-beta</comment>
   </data>
   <data name="UstId" xml:space="preserve">
-    <value>UstId</value>
+    <value>MVA-nummer</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="Valid" xml:space="preserve">
@@ -3002,7 +2997,7 @@
     <value>Variable kostnader</value>
   </data>
   <data name="VariableProgressOf" xml:space="preserve">
-    <value>{0} fra {1} {2} fullført</value>
+    <value>{0} av {1} {2} fullført</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Vendor" xml:space="preserve">
@@ -3043,7 +3038,7 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Warning_SecureConnection" xml:space="preserve">
-    <value>Sjekk bare dette alternativet hvis adressen din er sikker (https: //). Ellers kan dette føre til tilkoblingsproblemer!</value>
+    <value>Sjekk bare dette alternativet hvis adressen din er sikker (https://). Ellers kan dette føre til tilkoblingsproblemer!</value>
     <comment>0.0.8-beta</comment>
   </data>
   <data name="Watermark_OctoPrintApiKey" xml:space="preserve">
@@ -3119,22 +3114,22 @@
     <value>Lag kopier</value>
   </data>
   <data name="InfoFilamentDryer" xml:space="preserve">
-    <value />
+    <value>Dette tar hensyn til kostnadene for en filamenttørkerstasjon.</value>
   </data>
   <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
-    <value />
+    <value>Vil du ta hensyn til kostnadene for å tørke filament?</value>
   </data>
   <data name="Hours" xml:space="preserve">
-    <value />
+    <value>Timer</value>
   </data>
   <data name="LabelPowerConsumption" xml:space="preserve">
-    <value />
+    <value>Effekt:</value>
   </data>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
-    <value />
+    <value>Oppgi effekt i kW.</value>
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
-    <value />
+    <value>Funksjonen er ikke tilgjengelig ennå!</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
@@ -3145,7 +3140,2497 @@
     <value>Fra og med versjon 1.6.0 er appen gratis og har åpen kildekode. Du bruker appen på eget ansvar. Vi tar gjerne imot feilrapporter, ideer og bidrag på GitHub.</value>
     <comment>1.6.0</comment>
   </data>
-  <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="OpenSource" xml:space="preserve">
+    <value>Åpen kildekode</value>
+  </data>
+  <data name="AccessToken" xml:space="preserve">
+    <value>Tilgangstoken</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="AddAccessToken" xml:space="preserve">
+    <value>Legg til tilgangstoken</value>
+  </data>
+  <data name="AddAddress" xml:space="preserve">
+    <value>Legg til adresse</value>
+  </data>
+  <data name="AddAndSaveSliceCommandToList" xml:space="preserve">
+    <value>Legg til slicer-kommando til listen og lagre</value>
+  </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Legg til egenskap</value>
+  </data>
+  <data name="AddAttributionLineToExportedFile" xml:space="preserve">
+    <value>Ta med kildehenvisning i PDF-filen?</value>
+  </data>
+  <data name="AddChart" xml:space="preserve">
+    <value>Vil du legge til diagrammet?</value>
+  </data>
+  <data name="AddCompanyEmailAddressToExport" xml:space="preserve">
+    <value>Legg til selskapets e-postadresse til eksporten?</value>
+  </data>
+  <data name="AddCompanyFaxNumberToExport" xml:space="preserve">
+    <value>Ta med faksnummeret til firmaet i eksporten?</value>
+  </data>
+  <data name="AddCompanyInfoToExport" xml:space="preserve">
+    <value>Legg til selskapsinformasjon til eksporten?</value>
+  </data>
+  <data name="AddCompanyLogoToExport" xml:space="preserve">
+    <value>Legg til selskapets logo til eksporten?</value>
+  </data>
+  <data name="AddCompanyPhoneNumberToExport" xml:space="preserve">
+    <value>Legg til selskapets telefonnummer til eksporten?</value>
+  </data>
+  <data name="AddCompanyVatIdToExport" xml:space="preserve">
+    <value>Legg til selskapets merverdiavgifts-ID til eksporten?</value>
+  </data>
+  <data name="AddCompanyWebsiteToExport" xml:space="preserve">
+    <value>Legg til selskapets nettside til eksporten?</value>
+  </data>
+  <data name="AddCustomAddition" xml:space="preserve">
+    <value>Legg til tilleggspost</value>
+  </data>
+  <data name="AddCustomer" xml:space="preserve">
+    <value>Legg til kunde</value>
+  </data>
+  <data name="AddCustomerToExport" xml:space="preserve">
+    <value>Legg til kunde til eksporten?</value>
+  </data>
+  <data name="AddDateToExport" xml:space="preserve">
+    <value>Legg til dato til eksporten?</value>
+  </data>
+  <data name="AddDetailedCostBreakdownToExport" xml:space="preserve">
+    <value>Legg til detaljert kostnadsoppstilling til eksporten?</value>
+  </data>
+  <data name="AddFileListToExport" xml:space="preserve">
+    <value>Legg til filliste til eksporten?</value>
+  </data>
+  <data name="AdditionalMaterialAttributes" xml:space="preserve">
+    <value>Ytterligere materialeegenskaper</value>
+  </data>
+  <data name="Additons" xml:space="preserve">
+    <value>Tilleggsposter</value>
+  </data>
+  <data name="AddMaintenanceRecord" xml:space="preserve">
+    <value>Legg til vedlikeholdspost</value>
+  </data>
+  <data name="AddManuelPrintFileInformation" xml:space="preserve">
+    <value>Legg til manuell filinformasjon</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Adresser</value>
+  </data>
+  <data name="AddServer" xml:space="preserve">
+    <value>Legg til server</value>
+  </data>
+  <data name="AddSlicerCommand" xml:space="preserve">
+    <value>Legg til slicer-kommando</value>
+  </data>
+  <data name="Afghanistan" xml:space="preserve">
+    <value>Afghanistan</value>
+  </data>
+  <data name="Albania" xml:space="preserve">
+    <value>Albania</value>
+  </data>
+  <data name="Algeria" xml:space="preserve">
+    <value>Algerie</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="AllAxis" xml:space="preserve">
+    <value>Alle akser</value>
+  </data>
+  <data name="AllSelectedMaterialsAreUsedInMultiMaterialPrint" xml:space="preserve">
+    <value>Alle valgte materialer brukes i utskriften med flere materialer.</value>
+  </data>
+  <data name="AmericanSamoa" xml:space="preserve">
+    <value>Amerikansk Samoa</value>
+  </data>
+  <data name="Andorra" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="Angola" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="Anguilla" xml:space="preserve">
+    <value>Anguilla</value>
+  </data>
+  <data name="AntiguaAndBarbuda" xml:space="preserve">
+    <value>Antigua og Barbuda</value>
+  </data>
+  <data name="ApplyCustomAdditionsToResult" xml:space="preserve">
+    <value>Vil du legge til tilleggsposter til beregningen din?</value>
+  </data>
+  <data name="ApplyCustomerForCalculation" xml:space="preserve">
+    <value>Vil du knytte en kunde til denne beregningen?</value>
+  </data>
+  <data name="ApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Bruk avanserte innstillinger for marginberegning</value>
+  </data>
+  <data name="ApplyHandlingFeePerFile" xml:space="preserve">
+    <value>Legge til behandlingsgebyr for hver fil?</value>
+  </data>
+  <data name="ApplyManualPrintInformation" xml:space="preserve">
+    <value>Bruk manuelle utskriftsjobbinformasjoner</value>
+  </data>
+  <data name="ApplyProcedureSpecificAdditions" xml:space="preserve">
+    <value>Bruk prosedyrespesifikke tilleggsposter?</value>
+  </data>
+  <data name="ApplyVolume" xml:space="preserve">
+    <value>Bruk volum</value>
+  </data>
+  <data name="ApplyWeight" xml:space="preserve">
+    <value>Bruk vekt</value>
+  </data>
+  <data name="AppNameCalculations" xml:space="preserve">
+    <value>Beregninger</value>
+  </data>
+  <data name="AppNameCustomers" xml:space="preserve">
+    <value>Kunder</value>
+  </data>
+  <data name="AppNameDashboard" xml:space="preserve">
+    <value>Dashbord</value>
+  </data>
+  <data name="AppNameFiles" xml:space="preserve">
+    <value>Filer</value>
+  </data>
+  <data name="AppNameOctoPrintDashboard" xml:space="preserve">
+    <value>OctoPrint</value>
+  </data>
+  <data name="Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Armenia" xml:space="preserve">
+    <value>Armenia</value>
+  </data>
+  <data name="Aruba" xml:space="preserve">
+    <value>Aruba</value>
+  </data>
+  <data name="Attribute" xml:space="preserve">
+    <value>Egenskap</value>
+  </data>
+  <data name="Attributes" xml:space="preserve">
+    <value>Egenskaper</value>
+  </data>
+  <data name="Australia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="Austria" xml:space="preserve">
+    <value>Østerrike</value>
+  </data>
+  <data name="AutoconnectOnStart" xml:space="preserve">
+    <value>Koble til automatisk ved serverstart</value>
+  </data>
+  <data name="Azerbaijan" xml:space="preserve">
+    <value>Aserbajdsjan</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Sikkerhetskopi</value>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Sikkerhetskopi og gjenoppretting</value>
+  </data>
+  <data name="BahamasThe" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="Bahrain" xml:space="preserve">
+    <value>Bahrain</value>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="Barbados" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="Belarus" xml:space="preserve">
+    <value>Belarus</value>
+  </data>
+  <data name="Belgium" xml:space="preserve">
+    <value>Belgia</value>
+  </data>
+  <data name="Belize" xml:space="preserve">
+    <value>Belize</value>
+  </data>
+  <data name="Benin" xml:space="preserve">
+    <value>Benin</value>
+  </data>
+  <data name="Bermuda" xml:space="preserve">
+    <value>Bermuda</value>
+  </data>
+  <data name="Bhutan" xml:space="preserve">
+    <value>Bhutan</value>
+  </data>
+  <data name="Bolivia" xml:space="preserve">
+    <value>Bolivia</value>
+  </data>
+  <data name="BosniaAndHerzegovina" xml:space="preserve">
+    <value>Bosnia-Hercegovina</value>
+  </data>
+  <data name="Botswana" xml:space="preserve">
+    <value>Botswana</value>
+  </data>
+  <data name="Brazil" xml:space="preserve">
+    <value>Brasil</value>
+  </data>
+  <data name="BritishVirginIs" xml:space="preserve">
+    <value>De britiske jomfruøyene</value>
+  </data>
+  <data name="Brunei" xml:space="preserve">
+    <value>Brunei</value>
+  </data>
+  <data name="Bulgaria" xml:space="preserve">
+    <value>Bulgaria</value>
+  </data>
+  <data name="BulkFileInput" xml:space="preserve">
+    <value>Legg til flere filer</value>
+  </data>
+  <data name="BurkinaFaso" xml:space="preserve">
+    <value>Burkina Faso</value>
+  </data>
+  <data name="Burma" xml:space="preserve">
+    <value>Myanmar (Burma)</value>
+  </data>
+  <data name="Burundi" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="CalculateVolume" xml:space="preserve">
+    <value>Beregn volum</value>
+  </data>
+  <data name="CalculateWeight" xml:space="preserve">
+    <value>Beregn vekt</value>
+  </data>
+  <data name="CalculationFile" xml:space="preserve">
+    <value>Beregningsfil</value>
+  </data>
+  <data name="CalculationId" xml:space="preserve">
+    <value>Beregnings-ID</value>
+  </data>
+  <data name="CalculationName" xml:space="preserve">
+    <value>Beregningens navn</value>
+  </data>
+  <data name="CalculationReport" xml:space="preserve">
+    <value>Beregningsrapport</value>
+  </data>
+  <data name="Calculator" xml:space="preserve">
+    <value>Kalkulator</value>
+  </data>
+  <data name="Cambodia" xml:space="preserve">
+    <value>Kambodsja</value>
+  </data>
+  <data name="Cameroon" xml:space="preserve">
+    <value>Kamerun</value>
+  </data>
+  <data name="Canada" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="CapeVerde" xml:space="preserve">
+    <value>Kapp Verde</value>
+  </data>
+  <data name="CaymanIslands" xml:space="preserve">
+    <value>Caymanøyene</value>
+  </data>
+  <data name="CentralAfricanRep" xml:space="preserve">
+    <value>Den sentralafrikanske republikk</value>
+  </data>
+  <data name="Chad" xml:space="preserve">
+    <value>Tsjad</value>
+  </data>
+  <data name="ChangeAccessToken" xml:space="preserve">
+    <value>Endre tilgangstoken</value>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Diagram</value>
+  </data>
+  <data name="Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="China" xml:space="preserve">
+    <value>Kina</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>By</value>
+  </data>
+  <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
+    <value>Vil du tømme alle forinnstilte tabeller før synkronisering?</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Lukket</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Samlinger</value>
+  </data>
+  <data name="Colombia" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="CommonCosts" xml:space="preserve">
+    <value>Felles kostnader</value>
+  </data>
+  <data name="Comoros" xml:space="preserve">
+    <value>Komorene</value>
+  </data>
+  <data name="CongoDemRep" xml:space="preserve">
+    <value>Kongo</value>
+  </data>
+  <data name="CongoRepubofthe" xml:space="preserve">
+    <value>Kongo-Brazzaville</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Kobler</value>
+  </data>
+  <data name="ConnectingToPrinterDots" xml:space="preserve">
+    <value>Kobler til skriveren...</value>
+  </data>
+  <data name="ConnectionInformation" xml:space="preserve">
+    <value>Tilkoblingsinformasjon</value>
+  </data>
+  <data name="ConnectionSettings" xml:space="preserve">
+    <value>Tilkoblingsinnstillinger</value>
+  </data>
+  <data name="ConnectPrinter" xml:space="preserve">
+    <value>Koble til skriveren</value>
+  </data>
+  <data name="ContactSupport" xml:space="preserve">
+    <value>Kontakt support</value>
+  </data>
+  <data name="ContinueAnyway" xml:space="preserve">
+    <value>Fortsett likevel</value>
+  </data>
+  <data name="ControlIsDisabledDuringPrint" xml:space="preserve">
+    <value>Skriverkontrollen er deaktivert mens du skriver ut!</value>
+  </data>
+  <data name="CookIslands" xml:space="preserve">
+    <value>Cookøyene</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopier</value>
+  </data>
+  <data name="CostaRica" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="Costs" xml:space="preserve">
+    <value>Kostnader</value>
+  </data>
+  <data name="CotedIvoire" xml:space="preserve">
+    <value>Elfenbenskysten</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Land</value>
+  </data>
+  <data name="CountryCode" xml:space="preserve">
+    <value>Landkode</value>
+  </data>
+  <data name="CraftWare" xml:space="preserve">
+    <value>CraftWare</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Opprett konto</value>
+  </data>
+  <data name="CreateNewCalculationWhenClickingCalculateButton" xml:space="preserve">
+    <value>Vil du opprette en ny beregning når du klikker på beregn-knappen?</value>
+  </data>
+  <data name="Croatia" xml:space="preserve">
+    <value>Kroatia</value>
+  </data>
+  <data name="Cuba" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="CuringCosts" xml:space="preserve">
+    <value>Hærdingskostnader</value>
+  </data>
+  <data name="CurrencySymbol" xml:space="preserve">
+    <value>Valutasymbol</value>
+  </data>
+  <data name="CustomAddition" xml:space="preserve">
+    <value>Egendefinert tillegg</value>
+  </data>
+  <data name="CustomAdditions" xml:space="preserve">
+    <value>Egendefinerte tilleggs</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Kunde</value>
+  </data>
+  <data name="CustomerPdfFile" xml:space="preserve">
+    <value>PDF (Kunde)</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Kunder</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Kutt</value>
+  </data>
+  <data name="Cyprus" xml:space="preserve">
+    <value>Kypros</value>
+  </data>
+  <data name="CzechRepublic" xml:space="preserve">
+    <value>Tsjekkia</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="DatabaseMigration" xml:space="preserve">
+    <value>Databasemigrering</value>
+  </data>
+  <data name="Datasheet" xml:space="preserve">
+    <value>Datablad</value>
+  </data>
+  <data name="Datasheets" xml:space="preserve">
+    <value>Datablad</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Dato</value>
+  </data>
+  <data name="Denmark" xml:space="preserve">
+    <value>Danmark</value>
+  </data>
+  <data name="Depth" xml:space="preserve">
+    <value>Dybde</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="DialogActionNotAllowedHereContent" xml:space="preserve">
+    <value>Handlingen du utførte er ikke tillatt eller støttet her.</value>
+  </data>
+  <data name="DialogActionNotAllowedHereHeadline" xml:space="preserve">
+    <value>Handling ikke tillatt her</value>
+  </data>
+  <data name="DialogAddAccessTokenFormatContent" xml:space="preserve">
+    <value>Vennligst skriv inn tilgangstokenen din for '{0}'.</value>
+  </data>
+  <data name="DialogAddAccessTokenHeadline" xml:space="preserve">
+    <value>Skriv inn tilgangstokenen din</value>
+  </data>
+  <data name="DialogAddNewAttributeContent" xml:space="preserve">
+    <value>Vennligst skriv inn navnet på den nye attributen nedenfor.</value>
+  </data>
+  <data name="DialogAddNewAttributeHeadline" xml:space="preserve">
+    <value>Legg til ny attributt</value>
+  </data>
+  <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
+    <value>Vennligst legg til utskriftstiden for filen `{0}` i industrielle timer.</value>
+  </data>
+  <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
+    <value>Legg til utskriftstid</value>
+  </data>
+  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
+    <value>Sikkerhetskopieringsprosessen for '{0}' mislyktes!</value>
+  </data>
+  <data name="DialogBackupFailedHeadline" xml:space="preserve">
+    <value>Sikkerhetskopiering mislyktes!</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
+    <value>Sikkerhetskopieringsprosessen mislyktes eller ble avbrutt! Sørg for at sikkerhetskopieringen lykkes. Ellers anbefales ikke migreringen!</value>
+  </data>
+  <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
+    <value>Sikkerhetskopiering mislyktes eller avbrutt</value>
+  </data>
+  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
+    <value>Sikkerhetskopien ble lagret i «{0}».</value>
+  </data>
+  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
+    <value>Sikkerhetskopiering lyktes!</value>
+  </data>
+  <data name="DialogCancelPrintConent" xml:space="preserve">
+    <value>Er du sikker på at du vil avbryte den aktuelle utskriften? Dette kan ikke angres, og utskriften vil gå tapt!</value>
+  </data>
+  <data name="DialogCancelPrintHeadline" xml:space="preserve">
+    <value>Avbryt utskrift</value>
+  </data>
+  <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent" xml:space="preserve">
+    <value>Kommandoen kan ikke være tom eller mangle filstien. Legg til minst uttrykket '[filepath]'. Vennligst sjekk kommandoen din og prøv igjen.</value>
+  </data>
+  <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline" xml:space="preserve">
+    <value>Kommando tom eller ugyldig</value>
+  </data>
+  <data name="DialogConnectionFailedFormatContent" xml:space="preserve">
+    <value>Tilkoblingen til skriveren '{0}' mislyktes eller tidsutløp. Vennligst sjekk om skriveren din er slått på og tilkoblet serveren korrekt.</value>
+  </data>
+  <data name="DialogConnectionFailedHeadline" xml:space="preserve">
+    <value>Tilkobling mislyktes</value>
+  </data>
+  <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
+    <value>Nedlasting av '{0}' mislyktes! Vennligst prøv igjen.</value>
+  </data>
+  <data name="DialogDownloadFailedHeadline" xml:space="preserve">
+    <value>Nedlasting mislyktes</value>
+  </data>
+  <data name="DialogDownloadSucceededFormatContent" xml:space="preserve">
+    <value>Nedlasting av '{0}' lyktes!</value>
+  </data>
+  <data name="DialogDownloadSucceededHeadline" xml:space="preserve">
+    <value>Nedlasting lyktes</value>
+  </data>
+  <data name="DialogEnterNewFolderNameContent" xml:space="preserve">
+    <value>Skriv inn navnet på den nye mappen nedenfor.</value>
+  </data>
+  <data name="DialogEnterNewFolderNameHeadline" xml:space="preserve">
+    <value>Ny mappe</value>
+  </data>
+  <data name="DialogExportCustomersFormatContent" xml:space="preserve">
+    <value>Dette vil eksportere alle kunder som '{0}'. Fortsette?</value>
+  </data>
+  <data name="DialogExportCustomersHeadline" xml:space="preserve">
+    <value>Eksporter alle kunder</value>
+  </data>
+  <data name="DialogFolderNameCannotBeEmptyContent" xml:space="preserve">
+    <value>Mappenavn kan ikke være tomt.</value>
+  </data>
+  <data name="DialogFolderNameCannotBeEmptyHeadline" xml:space="preserve">
+    <value>Ugyldig mappenavn</value>
+  </data>
+  <data name="DialogGcodeCannotBeSentFormatContent" xml:space="preserve">
+    <value>Den valgte g-koden '{0}' kan ikke sendes fordi dette kun er en OctoPrint g-kodeanalyse og filen allerede er på serveren.</value>
+  </data>
+  <data name="DialogGcodeCannotBeSentHeadline" xml:space="preserve">
+    <value>G-kode kan ikke sendes</value>
+  </data>
+  <data name="DialogInputValueFormatContent" xml:space="preserve">
+    <value>Vennligst skriv inn en verdi for '{0}'.</value>
+  </data>
+  <data name="DialogInputValueHeadline" xml:space="preserve">
+    <value>Skriv inn verdi</value>
+  </data>
+  <data name="DialogInvalidFileTypeSelectedFormatContent" xml:space="preserve">
+    <value>Du har valgt en ugyldig filtype '{0}'. Vennligst velg kun en fil med følgende filendelse(r): {1}</value>
+  </data>
+  <data name="DialogInvalidFileTypeSelectedHeadline" xml:space="preserve">
+    <value>Ugyldig filtype valgt</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileFormatContent" xml:space="preserve">
+    <value>Vil du laste inn forinnstillingene fra den valgte profilen '{0}'? Dette vil overskrive den aktuelle konfigurasjonen din for denne beregningen?</value>
+  </data>
+  <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
+    <value>Last inn forhåndsinnstillinger fra profil?</value>
+  </data>
+  <data name="DialogLoginFailedContent" xml:space="preserve">
+    <value>Innlogging med de oppgitte påloggingsdetaljene mislyktes. Vennligst prøv igjen!</value>
+  </data>
+  <data name="DialogLoginFailedHeadline" xml:space="preserve">
+    <value>Innlogging mislyktes</value>
+  </data>
+  <data name="DialogNoPrinterProfileFoundContent" xml:space="preserve">
+    <value>Verktøyet fant ingen skriverprofiler på OctoPrint-tjeneren din. Vennligst sjekk om du har opprettet minst én skriverprofil ved å besøke OctoPrint i nettleseren din. Kontakt supporten vår hvis feilen vedvarer.</value>
+  </data>
+  <data name="DialogNoPrinterProfileFoundHeadline" xml:space="preserve">
+    <value>Ingen skriverprofil funnet</value>
+  </data>
+  <data name="DialogOctoPrintServerNotConfiguredContent" xml:space="preserve">
+    <value>Det ser ut til at du ikke har oppgitt noen informasjon for OctoPrint-tjeneren din ennå. Gå til innstillings siden og gjør dette. </value>
+  </data>
+  <data name="DialogOctoPrintServerNotConfiguredHeadline" xml:space="preserve">
+    <value>OctoPrint-tjeneren er ikke konfigurert</value>
+  </data>
+  <data name="DialogOctoPrintServerOfflineContent" xml:space="preserve">
+    <value>Det ser ut til at innstillingene dine for OctoPrint-tjeneren er gyldige, men tjeneren svarer ikke. Vennligst sjekk om tjeneren kjører og om den oppgitte IP-adressen er korrekt!</value>
+  </data>
+  <data name="DialogOctoPrintServerOfflineHeadline" xml:space="preserve">
+    <value>OctoPrint-tjeneren er offline</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
+    <value>Profilen '{0}' er valgt for øyeblikket. Vil du overskrive den med de nye innstillingene?</value>
+  </data>
+  <data name="DialogOverwriteExistingProfileHeadline" xml:space="preserve">
+    <value>Overskrive profil?</value>
+  </data>
+  <data name="DialogOverwriteSlicerCommandOrSaveAsNewFormatedContent" xml:space="preserve">
+    <value>Vil du overskrive den valgte slicer-kommandoen '{0}?'</value>
+  </data>
+  <data name="DialogOverwriteSlicerCommandOrSaveAsNewHeadline" xml:space="preserve">
+    <value>Overskrive slicer-kommando?</value>
+  </data>
+  <data name="DialogPausePrintContent" xml:space="preserve">
+    <value>Er du sikker på at du vil pause den pågående utskriften? Merk at denne handlingen ikke bør utføres uten tilsyn!</value>
+  </data>
+  <data name="DialogPausePrintHeadline" xml:space="preserve">
+    <value>Pause utskrift</value>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataFormatedContent" xml:space="preserve">
+    <value>Du har valgt prosedyrespesifikke tillegg for materialfamilien '{0}', men har ikke valgt en skriver og/eller et materiale spesifisert med denne materialfamilien. Vennligst velg en tilsvarende skriver/materiale eller deaktivér prosedyrespesifikke tillegg i fanen 'Prosedyre'.</value>
+  </data>
+  <data name="DialogProcedureSpecificCalculationIsMissingDataHeadline" xml:space="preserve">
+    <value>Mangler data for prosedyrespesifikke tillegg</value>
+  </data>
+  <data name="DialogRemoteControlPrintersFormatContent" xml:space="preserve">
+    <value>Velkommen til {0}-kontrollpanelet! Vennligst sjekk alltid at skriveren din er ledig og klar til bruk hvis du starter utskrift på avstand. Vær også oppmerksom på at hvis du flytter akser på skriveren, kan dette gjøres uten å skade skriveren. Vi og programvaren vår er ikke ansvarlige for skader forårsaket av ukontrollert drift!</value>
+  </data>
+  <data name="DialogRemoteControlPrintersHeadline" xml:space="preserve">
+    <value>Viktig bruksvarsel (les nøye)</value>
+  </data>
+  <data name="DialogResumePrintContent" xml:space="preserve">
+    <value>Er du sikker på at du vil gjenoppta den pågående utskriften? Merk at denne handlingen ikke bør utføres uten tilsyn!</value>
+  </data>
+  <data name="DialogResumePrintHeadline" xml:space="preserve">
+    <value>Fortsett utskrift</value>
+  </data>
+  <data name="DialogSlicerCommandAlreadyExistsFormatContent" xml:space="preserve">
+    <value>Skiverkommandoen med kjøringsstrengen '{0}' finnes allerede med navnet '{1}'. Ingen lagring har blitt utført.</value>
+  </data>
+  <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
+    <value>Skiverkommando finnes allerede</value>
+  </data>
+  <data name="DialogSlicerCommandSavedFormatContent" xml:space="preserve">
+    <value>Skiverkommandoen '{0}' ble lagret i kommandolisten din.</value>
+  </data>
+  <data name="DialogSlicerCommandSavedHeadline" xml:space="preserve">
+    <value>Skiverkommando lagret</value>
+  </data>
+  <data name="DialogSlicerPrinterConfigIsMissingContent" xml:space="preserve">
+    <value>Parseren trenger minst én skriverkonfigurasjon for å beregne utskriftstiden nøyaktig. Gå til fanen 'Innstillinger' og opprett skriverkonfigurasjonen din først.</value>
+  </data>
+  <data name="DialogSlicerPrinterConfigIsMissingHeadline" xml:space="preserve">
+    <value>Mangler skriverkonfigurasjon</value>
+  </data>
+  <data name="DialogStartMigrationContent" xml:space="preserve">
+    <value>Dette flytter all valgt data fra den gamle 'settings.xml'-filen til en databasefil. Du blir bedt om å lagre en sikkerhetskopi av den gjeldende innstillingsfilen. Fortsette?</value>
+  </data>
+  <data name="DialogStartMigrationHeadline" xml:space="preserve">
+    <value>Start migrering</value>
+  </data>
+  <data name="DialogStlFileFaildToBeDisplayedFormatedContent" xml:space="preserve">
+    <value>STL-filen '{0}' er for stor eller har for mange detaljer til å vises i viseren. Dette er en begrensning i den brukte tredjepartsbiblioteket.</value>
+  </data>
+  <data name="DialogStlFileFailedToBeDisplayedHeadline" xml:space="preserve">
+    <value>STL-filen har for mange detaljer</value>
+  </data>
+  <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
+    <value>Synkroniseringen av '{0}' er fullført. Totalt '{1}' elementer har blitt synkronisert.</value>
+  </data>
+  <data name="DialogSyncCompletedHeadline" xml:space="preserve">
+    <value>Synkronisering fullført!</value>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersFormatedContent" xml:space="preserve">
+    <value>Maskinstunden '{0}' er knyttet til minst én 3D-skriver. Vil du oppdatere den knyttede maskinstunden til den endrede?</value>
+  </data>
+  <data name="DialogUpdateMachineHourRateToPrintersHeadline" xml:space="preserve">
+    <value>Oppdater knyttede skrivere</value>
+  </data>
+  <data name="DialogViewLicenseContent" xml:space="preserve">
+    <value>Du kan se lisensnøkkelen din nedenfor. Merk at dette er skrivebeskyttet. Du kan ikke endre nøkkelen her. For å bytte nøkkel, bruk knappene 'Deaktiver og slett lisens' i stedet. Deretter legger du inn den nye nøkkelen.</value>
+  </data>
+  <data name="DialogViewLicenseHeadline" xml:space="preserve">
+    <value>Vis lisens (skrivebeskyttet)</value>
+  </data>
+  <data name="DisconnectPrinter" xml:space="preserve">
+    <value>Koble fra skriver</value>
+  </data>
+  <data name="Djibouti" xml:space="preserve">
+    <value>Djibouti</value>
+  </data>
+  <data name="Dominica" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="DominicanRepublic" xml:space="preserve">
+    <value>Den dominikanske republikk</value>
+  </data>
+  <data name="DownloadAsApp" xml:space="preserve">
+    <value>Last ned som mobilapp nå!</value>
+  </data>
+  <data name="DurationCuring" xml:space="preserve">
+    <value>Varighet (herding)</value>
+  </data>
+  <data name="DurationDrying" xml:space="preserve">
+    <value>Varighet (tørking)</value>
+  </data>
+  <data name="EastTimor" xml:space="preserve">
+    <value>Øst-Timor</value>
+  </data>
+  <data name="Ecuador" xml:space="preserve">
+    <value>Ecuador</value>
+  </data>
+  <data name="EditAddress" xml:space="preserve">
+    <value>Rediger adresse</value>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Rediger kunde</value>
+  </data>
+  <data name="EditMaterialType" xml:space="preserve">
+    <value>Rediger materialtype</value>
+  </data>
+  <data name="EditServer" xml:space="preserve">
+    <value>Rediger server</value>
+  </data>
+  <data name="EditSlicerCommand" xml:space="preserve">
+    <value>Rediger skiverkommando</value>
+  </data>
+  <data name="Egypt" xml:space="preserve">
+    <value>Egypt</value>
+  </data>
+  <data name="ElSalvador" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>E-postadresse</value>
+  </data>
+  <data name="EmailAddresses" xml:space="preserve">
+    <value>E-postadresser</value>
+  </data>
+  <data name="EnableDarkTheme" xml:space="preserve">
+    <value>Aktiver mørkt tema</value>
+  </data>
+  <data name="EnableSyncWithLexOffice" xml:space="preserve">
+    <value>Aktivere LexOffice-synkronisering?</value>
+  </data>
+  <data name="EnableSyncWithSevDesk" xml:space="preserve">
+    <value>Aktivere SevDesk-synkronisering?</value>
+  </data>
+  <data name="EnhancedControl" xml:space="preserve">
+    <value>Utvidet kontroll</value>
+  </data>
+  <data name="EnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Utvidede innstillinger for marginberegning</value>
+  </data>
+  <data name="EnterAccessTokenForApiBelowDots" xml:space="preserve">
+    <value>Legg til tilgangstokenen din nedenfor...</value>
+  </data>
+  <data name="EnterANameForTheSlicerCommand" xml:space="preserve">
+    <value>Vennligst skriv inn et navn for skiverkommandoen din for å identifisere den senere.</value>
+  </data>
+  <data name="EquatorialGuinea" xml:space="preserve">
+    <value>Ekvatorial-Guinea</value>
+  </data>
+  <data name="Eritrea" xml:space="preserve">
+    <value>Eritrea</value>
+  </data>
+  <data name="Estonia" xml:space="preserve">
+    <value>Estland</value>
+  </data>
+  <data name="Ethiopia" xml:space="preserve">
+    <value>Etiopia</value>
+  </data>
+  <data name="EventCheckForUpdates" xml:space="preserve">
+    <value>Sjekker etter oppdatering</value>
+  </data>
+  <data name="EventDataLoadedFromDatabaseFormated" xml:space="preserve">
+    <value>Lastet data fra '{0}' på {1}</value>
+  </data>
+  <data name="EventEnteredValueWasInvalidFormated" xml:space="preserve">
+    <value>Den inntastede verdien '{0}' var ugyldig.</value>
+  </data>
+  <data name="EventGcodeFileParseSucceededFormated" xml:space="preserve">
+    <value>G-koden '{0}' ble analysert i '{1}'.</value>
+  </data>
+  <data name="EventLicenseDiagnosticsFormated" xml:space="preserve">
+    <value>Lisenshåndterer: Lisens = '{0}' / Domene = '{1}' =&gt; Melding: {2}</value>
+  </data>
+  <data name="EventMaterialTypesRestoredToDefault" xml:space="preserve">
+    <value>Materialetyper har blitt gjenopprettet til standard.</value>
+  </data>
+  <data name="EventNoUpdateAvailable" xml:space="preserve">
+    <value>Ingen oppdatering tilgjengelig. Programmet ditt er oppdatert.</value>
+  </data>
+  <data name="EventOctoPrintServerInit" xml:space="preserve">
+    <value>Oppstart av OctoPrint-tjener: {0}</value>
+  </data>
+  <data name="EventPageRefreshedFormated" xml:space="preserve">
+    <value>Siden '{0}' ble oppdatert.</value>
+  </data>
+  <data name="EventSettingsBackupSucceededFormated" xml:space="preserve">
+    <value>Sikkerhetskopi av innstillingsfilen ble opprettet i '{0}'.</value>
+  </data>
+  <data name="EventSettingsFileNotFoundAtFormated" xml:space="preserve">
+    <value>Innstillingsfilen ble ikke funnet i '{0}'!</value>
+  </data>
+  <data name="EventUnknownPrintServerFormated" xml:space="preserve">
+    <value>Ukjent utskriftstjener valgt for opplastning av g-kodefil: {0}</value>
+  </data>
+  <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
+    <value>Oppdatering tilgjengelig! Vennligst oppdater til '{0}'.</value>
+  </data>
+  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
+    <value>Materialetyper har blitt oppdatert fra Firebase-konfigurasjonen.</value>
+  </data>
+  <data name="ExcelExporter" xml:space="preserve">
+    <value>Excel-eksporter</value>
+  </data>
+  <data name="ExcelFile" xml:space="preserve">
+    <value>Excel-fil</value>
+  </data>
+  <data name="ExcelTemplate" xml:space="preserve">
+    <value>Excel-mal</value>
+  </data>
+  <data name="ExcludeFromMarginCalculation" xml:space="preserve">
+    <value>Uteslut fra marginberegning</value>
+  </data>
+  <data name="ExcludeHandlingFeeFromMarginCalculation" xml:space="preserve">
+    <value>Utelate behandlingsgebyret fra marginberegningen?</value>
+  </data>
+  <data name="ExcludeMaterialCostsFromMarginCalculation" xml:space="preserve">
+    <value>Uteslut materialkostnader fra marginberegning?</value>
+  </data>
+  <data name="ExcludePrinterCostsFromMarginCalculation" xml:space="preserve">
+    <value>Uteslut skriverkostnader fra marginberegning?</value>
+  </data>
+  <data name="ExcludeWorkstepsFromMarginCalculation" xml:space="preserve">
+    <value>Uteslut arbeidssteg fra marginberegning?</value>
+  </data>
+  <data name="ExecuteCommand" xml:space="preserve">
+    <value>Kjør kommando</value>
+  </data>
+  <data name="ExportDots" xml:space="preserve">
+    <value>Eksporter...</value>
+  </data>
+  <data name="ExporterSettings" xml:space="preserve">
+    <value>Eksporterinnstillinger</value>
+  </data>
+  <data name="ExportPdfForCustomer" xml:space="preserve">
+    <value>Eksporter PDF til kunden</value>
+  </data>
+  <data name="Failrate" xml:space="preserve">
+    <value>Feilrate</value>
+  </data>
+  <data name="FaroeIslands" xml:space="preserve">
+    <value>Færøyene</value>
+  </data>
+  <data name="FaxNumber" xml:space="preserve">
+    <value>Faksnummer</value>
+  </data>
+  <data name="Fiji" xml:space="preserve">
+    <value>Fiji</value>
+  </data>
+  <data name="FilamentDiameter" xml:space="preserve">
+    <value>Filamentdiameter</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="FileFilterDatabase" xml:space="preserve">
+    <value>Database (*.db)|*.db</value>
+  </data>
+  <data name="FileNameDoesNotMatchRegexPatternFormated" xml:space="preserve">
+    <value>Filnavnet '{0}' samsvarer ikke med regex-mønsteret: '{1}'</value>
+  </data>
+  <data name="Fill" xml:space="preserve">
+    <value>Fyll</value>
+  </data>
+  <data name="FilterCosts" xml:space="preserve">
+    <value>Filtrer kostnader</value>
+  </data>
+  <data name="FilterImageFile" xml:space="preserve">
+    <value>Bilde (*.png, *.jpeg, *.jpg)|*.png;*.jpeg;*.jpg</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="FindMaterialInPresets" xml:space="preserve">
+    <value>Finn materiale i forhåndsinnstillinger</value>
+  </data>
+  <data name="FindPrinterInPresets" xml:space="preserve">
+    <value>Finn skriver i forhåndsinnstillinger</value>
+  </data>
+  <data name="Finland" xml:space="preserve">
+    <value>Finland</value>
+  </data>
+  <data name="FixCost" xml:space="preserve">
+    <value>Fast kostnad</value>
+  </data>
+  <data name="FixedCosts" xml:space="preserve">
+    <value>Faste kostnader</value>
+  </data>
+  <data name="FormatNotSupportedAnyMore" xml:space="preserve">
+    <value>Filformatet '{0}' er utdatert!</value>
+  </data>
+  <data name="France" xml:space="preserve">
+    <value>Frankrike</value>
+  </data>
+  <data name="FrenchGuiana" xml:space="preserve">
+    <value>Fransk Guyana</value>
+  </data>
+  <data name="FrenchPolynesia" xml:space="preserve">
+    <value>Fransk Polynesia</value>
+  </data>
+  <data name="Gabon" xml:space="preserve">
+    <value>Gabon</value>
+  </data>
+  <data name="GambiaThe" xml:space="preserve">
+    <value>Gambia</value>
+  </data>
+  <data name="GazaStrip" xml:space="preserve">
+    <value>Gazastripen</value>
+  </data>
+  <data name="GcodeParserPrintTimeCalculation" xml:space="preserve">
+    <value>Beregning av utskriftstid</value>
+  </data>
+  <data name="Gcodes" xml:space="preserve">
+    <value>G-koder</value>
+  </data>
+  <data name="GcodeViewer" xml:space="preserve">
+    <value>G-kodeviser</value>
+  </data>
+  <data name="Georgia" xml:space="preserve">
+    <value>Georgia</value>
+  </data>
+  <data name="Germany" xml:space="preserve">
+    <value>Tyskland</value>
+  </data>
+  <data name="GetAccessToken" xml:space="preserve">
+    <value>Hent tilgangstoken</value>
+  </data>
+  <data name="Ghana" xml:space="preserve">
+    <value>Ghana</value>
+  </data>
+  <data name="Gibraltar" xml:space="preserve">
+    <value>Gibraltar</value>
+  </data>
+  <data name="GloveCosts" xml:space="preserve">
+    <value>Håndkoster</value>
+  </data>
+  <data name="Gloves" xml:space="preserve">
+    <value>Hansker</value>
+  </data>
+  <data name="GoOneDirectoryBack" xml:space="preserve">
+    <value>Ét katalognivau opp</value>
+  </data>
+  <data name="GoToOctoPrintInBrowser" xml:space="preserve">
+    <value>Åpne OctoPrint</value>
+  </data>
+  <data name="Gram" xml:space="preserve">
+    <value>Gram</value>
+  </data>
+  <data name="Greece" xml:space="preserve">
+    <value>Hellas</value>
+  </data>
+  <data name="Greenland" xml:space="preserve">
+    <value>Grønland</value>
+  </data>
+  <data name="Grenada" xml:space="preserve">
+    <value>Grenada</value>
+  </data>
+  <data name="Guadeloupe" xml:space="preserve">
+    <value>Guadeloupe</value>
+  </data>
+  <data name="Guam" xml:space="preserve">
+    <value>Guam</value>
+  </data>
+  <data name="Guatemala" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="Guernsey" xml:space="preserve">
+    <value>Guernsey</value>
+  </data>
+  <data name="Guinea" xml:space="preserve">
+    <value>Guinea</value>
+  </data>
+  <data name="GuineaBissau" xml:space="preserve">
+    <value>Guinea-Bissau</value>
+  </data>
+  <data name="Guyana" xml:space="preserve">
+    <value>Guyana</value>
+  </data>
+  <data name="Haiti" xml:space="preserve">
+    <value>Haiti</value>
+  </data>
+  <data name="HandlingFee" xml:space="preserve">
+    <value>Håndteringsgebyr</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Høyde</value>
+  </data>
+  <data name="HelpMessage_CustomAdditionsWithSameOrder" xml:space="preserve">
+    <value>Egne tilleggsytelser i samme ordre summeres. Deretter legges den resulterende satsen til beregningsprisen. For eksempel har du én tilleggsytelse på 30 % og én på 10 %. Begge er knyttet til ordren 0. Da legges 40 % til prisen.</value>
+  </data>
+  <data name="HelpMessage_OverwriteCurrencySymbol" xml:space="preserve">
+    <value>Dette overskriver standardvalutaen for det valgte språket med symbolet spesifisert nedenfor.</value>
+  </data>
+  <data name="HelpMessage_OverwriteNumberFormat" xml:space="preserve">
+    <value>Hvis du velger dette alternativet, overskrives hele tallformatet. Dette inkluderer tallformat, datoformat og så videre.</value>
+  </data>
+  <data name="HelpTextNewGcodeSelectionMethod" xml:space="preserve">
+    <value>På grunn av støtte for flere filer kan du nå legge til mer enn én gcode i beregningen. Hvis du ikke har en gcode, kan du legge til utskriftsinformasjon manuelt ved hjelp av knappen til venstre.</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Skjult</value>
+  </data>
+  <data name="HintFeatureDisabledInThisRelease" xml:space="preserve">
+    <value>Denne funksjonen er deaktivert for øyeblikket og vil bli tilgjengelig i en senere oppdatering.</value>
+  </data>
+  <data name="HintUseAndHoldCtrlToMarkMore" xml:space="preserve">
+    <value>*Hold nede 'ctrl'-tasten og klikk på listepostene for å velge flere tilleggsytelser.</value>
+  </data>
+  <data name="HomeAxis" xml:space="preserve">
+    <value>Hjemmeakse</value>
+  </data>
+  <data name="Honduras" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="HongKong" xml:space="preserve">
+    <value>Hongkong SAR Kina</value>
+  </data>
+  <data name="HourlyMachineRates" xml:space="preserve">
+    <value>Timepris for maskin</value>
+  </data>
+  <data name="Hungary" xml:space="preserve">
+    <value>Ungarn</value>
+  </data>
+  <data name="Iceland" xml:space="preserve">
+    <value>Island</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="IncludeAlphaVersions" xml:space="preserve">
+    <value>Inkludere alfa-versjoner?</value>
+  </data>
+  <data name="IncludeBetaVersions" xml:space="preserve">
+    <value>Inkludere beta-versjoner?</value>
+  </data>
+  <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
+    <value>Inkluder filstien '[filepath]' automatisk i slutten av kommandoen</value>
+  </data>
+  <data name="India" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="Indonesia" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="InfoFactorToCalculateWeightOutOfLiterOrMililiter" xml:space="preserve">
+    <value>Denne faktoren er nødvendig hvis du legger til liter/milliliter i stedet for g eller kg. Verktøyet må vite hvor mange liter en kg tilsvarer. For eksempel er pulveret ditt 2 kg og volumet er 4 l, så skriv inn 2 (1 kg = 2 l)</value>
+  </data>
+  <data name="InfoFilterUsage" xml:space="preserve">
+    <value>Dette tar hensyn til kostnadene for de filtre som trengs. Oftest angir du 1 filter per utskriftsjobb for å filtrere harpen etterpå.</value>
+  </data>
+  <data name="InfoGlovesWear" xml:space="preserve">
+    <value>Dette tar hensyn til de hansker som trengs. Du kan angi antall hansker som trengs, samt kostnaden for dem. Oftest legger du til 2 hansker per utskriftsjobb.</value>
+  </data>
+  <data name="InfoIsopropanolUsage" xml:space="preserve">
+    <value>Dette tar hensyn til den isopropanol (eller annet rengjøringsmiddel) som trengs. Du kan angi mengden som trengs per utskriftsjobb her, samt kostnaden for beholderen.</value>
+  </data>
+  <data name="InfoMultiMaterialCosts" xml:space="preserve">
+    <value>Dette tar hensyn til endringer ved utskrift med flere materialer. Du kan angi en mengde du ønsker å beregne for hver materialendring her.</value>
+  </data>
+  <data name="InfoNozzleWear" xml:space="preserve">
+    <value>Oppgi kostnaden for slitasje på dysen per utskrift. Hvis dysen koster 50 kr og varer i 1 000 utskrifter, oppgir du 0,05 kr.</value>
+  </data>
+  <data name="InfoPowderRefreshing" xml:space="preserve">
+    <value>Dette tar hensyn til pulveret som trengs for oppfriskning, i tillegg til pulveret som trengs for objektet som skal skrives ut. Legg til det minste mengden pulver som trengs for utskriftsjobben. Verktøyet beregner oppfrisket materiale slik: (min. pulver i skriveren - pulver for objekt) * oppfriskingsrate satt for det brukte materialet.</value>
+  </data>
+  <data name="InfoPrintSheetWear" xml:space="preserve">
+    <value>Oppgi kostnaden for slitasje på byggeplaten per utskrift. Hvis platen koster 50 kr og varer i 1 000 utskrifter, oppgir du 0,05 kr.</value>
+  </data>
+  <data name="InfoProcedureSpecificAdditions" xml:space="preserve">
+    <value>Noen prosedyrer har spesifikke metoder som må tas hensyn til i beregningen. For eksempel er det en materialoppfriskning i SLS. I denne seksjonen kan du sette disse spesielle tillegg (hvis tilgjengelig).</value>
+  </data>
+  <data name="InfoResinTankWear" xml:space="preserve">
+    <value>Tar hensyn til kostnadene for en ny harpikstank. Byttekostnadene vil bli fordelt basert på levetid (utskrifter) og lagt til i hver beregning.</value>
+  </data>
+  <data name="Iran" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="Iraq" xml:space="preserve">
+    <value>Irak</value>
+  </data>
+  <data name="Ireland" xml:space="preserve">
+    <value>Irland</value>
+  </data>
+  <data name="IsCustomerCompany" xml:space="preserve">
+    <value>Er kunden et selskap?</value>
+  </data>
+  <data name="IsDownloadingFileDots" xml:space="preserve">
+    <value>Laster ned fil...</value>
+  </data>
+  <data name="IsleofMan" xml:space="preserve">
+    <value>Man</value>
+  </data>
+  <data name="IsLoadingFilesDots" xml:space="preserve">
+    <value>Laster inn filer...</value>
+  </data>
+  <data name="Israel" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="IsSyncingNowDots" xml:space="preserve">
+    <value>Synkroniserer nå...</value>
+  </data>
+  <data name="Italy" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Jamaica" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="Japan" xml:space="preserve">
+    <value>Japan</value>
+  </data>
+  <data name="Jersey" xml:space="preserve">
+    <value>Jersey</value>
+  </data>
+  <data name="Jordan" xml:space="preserve">
+    <value>Jordan</value>
+  </data>
+  <data name="Kazakhstan" xml:space="preserve">
+    <value>Kasakhstan</value>
+  </data>
+  <data name="Kenya" xml:space="preserve">
+    <value>Kenya</value>
+  </data>
+  <data name="Key" xml:space="preserve">
+    <value>Nøkkel</value>
+  </data>
+  <data name="Kilogram" xml:space="preserve">
+    <value>Kilogram</value>
+  </data>
+  <data name="Kiribati" xml:space="preserve">
+    <value>Kiribati</value>
+  </data>
+  <data name="KoreaNorth" xml:space="preserve">
+    <value>Nord-Korea</value>
+  </data>
+  <data name="KoreaSouth" xml:space="preserve">
+    <value>Sør-Korea</value>
+  </data>
+  <data name="Kuwait" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="Kyrgyzstan" xml:space="preserve">
+    <value>Kirgisistan</value>
+  </data>
+  <data name="LabelAddress" xml:space="preserve">
+    <value>Adresse:</value>
+  </data>
+  <data name="LabelAmountOfFiltersInPackage" xml:space="preserve">
+    <value>Filter i pakken:</value>
+  </data>
+  <data name="LabelAmountOfGlovesInPackage" xml:space="preserve">
+    <value>Hansker i pakken:</value>
+  </data>
+  <data name="LabelApiVersion" xml:space="preserve">
+    <value>API-versjon:</value>
+  </data>
+  <data name="LabelAttributeMandatory" xml:space="preserve">
+    <value>Egenskap:*</value>
+  </data>
+  <data name="LabelBaudrate" xml:space="preserve">
+    <value>Baudrate:</value>
+  </data>
+  <data name="LabelCalculatedPricePerGlove" xml:space="preserve">
+    <value>Pris per hanske:</value>
+  </data>
+  <data name="LabelCalculatedPricePerLiterIsopropanol" xml:space="preserve">
+    <value>Pris per liter:</value>
+  </data>
+  <data name="LabelCalculationId" xml:space="preserve">
+    <value>Beregnings-ID:</value>
+  </data>
+  <data name="LabelCalculationTyepMandatory" xml:space="preserve">
+    <value>Beregningstype:*</value>
+  </data>
+  <data name="LabelCity" xml:space="preserve">
+    <value>By:</value>
+  </data>
+  <data name="LabelCompanyName" xml:space="preserve">
+    <value>Selskap:</value>
+  </data>
+  <data name="LabelConentOfIsopropanolInContainer" xml:space="preserve">
+    <value>Innhold i beholderen:</value>
+  </data>
+  <data name="LabelContactPerson" xml:space="preserve">
+    <value>Kontaktperson:</value>
+  </data>
+  <data name="LabelContainerPrice" xml:space="preserve">
+    <value>Beholderpris</value>
+  </data>
+  <data name="LabelCosts:" xml:space="preserve">
+    <value>Kostnader:</value>
+  </data>
+  <data name="LabelCostsPerMaterialChangesManadatory" xml:space="preserve">
+    <value>Kostnader per materialbytte:</value>
+  </data>
+  <data name="LabelCountry" xml:space="preserve">
+    <value>Land:</value>
+  </data>
+  <data name="LabelCountryCode" xml:space="preserve">
+    <value>Landskode:</value>
+  </data>
+  <data name="LabelCuringDuration" xml:space="preserve">
+    <value>Hærdetid:</value>
+  </data>
+  <data name="LabelCurrentPath" xml:space="preserve">
+    <value>Gjeldende sti:</value>
+  </data>
+  <data name="LabelCustomAdditions" xml:space="preserve">
+    <value>Velg ett eller flere tilleggsvalg som skal legges til i beregningsprisen senere.</value>
+  </data>
+  <data name="LabelCustomerId" xml:space="preserve">
+    <value>Kunde-ID:</value>
+  </data>
+  <data name="LabelDateTime" xml:space="preserve">
+    <value>Dato/tid:</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Beskrivelse:</value>
+  </data>
+  <data name="LabelDuration" xml:space="preserve">
+    <value>Varighet:</value>
+  </data>
+  <data name="LabelEmailAddress" xml:space="preserve">
+    <value>E-post:</value>
+  </data>
+  <data name="LabelExampleCurrency" xml:space="preserve">
+    <value>Eksempelvaluta:</value>
+  </data>
+  <data name="LabelExampleDateTime" xml:space="preserve">
+    <value>Eksempel dato/tid:</value>
+  </data>
+  <data name="LabelExamples" xml:space="preserve">
+    <value>Eksempler:</value>
+  </data>
+  <data name="LabelFactorLiterToKgMandatory" xml:space="preserve">
+    <value>Faktor liter til kg:*</value>
+  </data>
+  <data name="LabelFaxNumber" xml:space="preserve">
+    <value>Faksnummer:</value>
+  </data>
+  <data name="LabelFilamentWeight" xml:space="preserve">
+    <value>Filamentvekt:</value>
+  </data>
+  <data name="LabelFileFormatMandatory" xml:space="preserve">
+    <value>Filformat:*</value>
+  </data>
+  <data name="LabelFileNameMandatory" xml:space="preserve">
+    <value>Filnavn:*</value>
+  </data>
+  <data name="LabelFiltersPackagePrice" xml:space="preserve">
+    <value>Pris for filterpakke:</value>
+  </data>
+  <data name="LabelFiltersPerJob" xml:space="preserve">
+    <value>Filter per jobb:</value>
+  </data>
+  <data name="LabelFirstName" xml:space="preserve">
+    <value>Fornavn:</value>
+  </data>
+  <data name="LabelFolder" xml:space="preserve">
+    <value>Mappe:</value>
+  </data>
+  <data name="LabelFoundHourlyMachineRates" xml:space="preserve">
+    <value>Funnet timepriser for maskiner:</value>
+  </data>
+  <data name="LabelFoundManufacturers" xml:space="preserve">
+    <value>Funnet produsenter:</value>
+  </data>
+  <data name="LabelFoundMaterials" xml:space="preserve">
+    <value>Funnet materialer:</value>
+  </data>
+  <data name="LabelFoundMaterialTypes" xml:space="preserve">
+    <value>Funnet materialtyper:</value>
+  </data>
+  <data name="LabelFoundOctoPrintServers" xml:space="preserve">
+    <value>Funnet OctoPrint-servere:</value>
+  </data>
+  <data name="LabelFoundPrinters" xml:space="preserve">
+    <value>Funnet 3D-printere:</value>
+  </data>
+  <data name="LabelFoundRepetierProServer" xml:space="preserve">
+    <value>Funnet Repetier-servere:</value>
+  </data>
+  <data name="LabelFoundSuppliers" xml:space="preserve">
+    <value>Funnet leverandører:</value>
+  </data>
+  <data name="LabelFoundWorkstepCategories" xml:space="preserve">
+    <value>Funnet arbeidssteg-kategorier:</value>
+  </data>
+  <data name="LabelFoundWorksteps" xml:space="preserve">
+    <value>Funnet arbeidssteg:</value>
+  </data>
+  <data name="LabelGcodeOrPrintInformation" xml:space="preserve">
+    <value>G-code / utskriftsinformasjon:</value>
+  </data>
+  <data name="LabelGlovesPackagePrice" xml:space="preserve">
+    <value>Pris for hanskepakke:</value>
+  </data>
+  <data name="LabelGlovesPerJob" xml:space="preserve">
+    <value>Hansker nødvendig per jobb:</value>
+  </data>
+  <data name="LabelIsopropanolContainerPrice" xml:space="preserve">
+    <value>Pris for isopropanol-beholder:</value>
+  </data>
+  <data name="LabelLastName" xml:space="preserve">
+    <value>Etternavn:</value>
+  </data>
+  <data name="LabelLogo" xml:space="preserve">
+    <value>Logo:</value>
+  </data>
+  <data name="LabelMaterialChangesPerPrint" xml:space="preserve">
+    <value>Materialbytter per utskrift:</value>
+  </data>
+  <data name="LabelMaterialMandatory" xml:space="preserve">
+    <value>Materiale:*</value>
+  </data>
+  <data name="LabelMaxLogoWidth" xml:space="preserve">
+    <value>Maks. logobredde:</value>
+  </data>
+  <data name="LabelMinPowderInBuildAreaMandatory" xml:space="preserve">
+    <value>Pulver i byggeområde:*</value>
+  </data>
+  <data name="LabelOrderIdMandatory" xml:space="preserve">
+    <value>Bestilling:*</value>
+  </data>
+  <data name="LabelOutputFileFormatMandatory" xml:space="preserve">
+    <value>Regex for utdatafil:*</value>
+  </data>
+  <data name="LabelPackagePrice" xml:space="preserve">
+    <value>Pakkepris:</value>
+  </data>
+  <data name="LabelPercentageMandatory" xml:space="preserve">
+    <value>Prosent:*</value>
+  </data>
+  <data name="LabelPhoneNumber" xml:space="preserve">
+    <value>Telefon:</value>
+  </data>
+  <data name="LabelPolymer" xml:space="preserve">
+    <value>Polymer:</value>
+  </data>
+  <data name="LabelPort" xml:space="preserve">
+    <value>Port:</value>
+  </data>
+  <data name="LabelPortMandatory" xml:space="preserve">
+    <value>Port:*</value>
+  </data>
+  <data name="LabelPricePerMinute" xml:space="preserve">
+    <value>Pris per minutt:</value>
+  </data>
+  <data name="LabelPrinter" xml:space="preserve">
+    <value>3D-printer:</value>
+  </data>
+  <data name="LabelPrinterProfile" xml:space="preserve">
+    <value>Profil for 3D-printer:</value>
+  </data>
+  <data name="LabelPrinterState" xml:space="preserve">
+    <value>Tilstand for 3D-printer:</value>
+  </data>
+  <data name="LabelPrintTimeCorrectionValue" xml:space="preserve">
+    <value>Korreksjonsfaktor for utskriftstid:</value>
+  </data>
+  <data name="LabelProfile" xml:space="preserve">
+    <value>Profil:</value>
+  </data>
+  <data name="LabelRecommendedPrice" xml:space="preserve">
+    <value>Anbefalt pris:</value>
+  </data>
+  <data name="LabelRefreshedMaterial" xml:space="preserve">
+    <value>Oppdatert materiale:</value>
+  </data>
+  <data name="LabelRefreshRateMandatory" xml:space="preserve">
+    <value>Oppdateringsrate:*</value>
+  </data>
+  <data name="LabelSafetyDatasheet" xml:space="preserve">
+    <value>Sikkerhetsdatablad:</value>
+  </data>
+  <data name="LabelSelectedCaculation" xml:space="preserve">
+    <value>Valgt beregning:</value>
+  </data>
+  <data name="LabelSelectedCustomer" xml:space="preserve">
+    <value>Valgt kunde:</value>
+  </data>
+  <data name="LabelSelectFilesFromList" xml:space="preserve">
+    <value>Velg fil(er) fra listen</value>
+  </data>
+  <data name="LabelSelectTargetProcedure" xml:space="preserve">
+    <value>Velg prosedyre:</value>
+  </data>
+  <data name="LabelSelectTheSettingsYouWantToMigrate" xml:space="preserve">
+    <value>Velg innstillingene du ønsker å migrere til databasen nedenfor:</value>
+  </data>
+  <data name="LabelSerialPort" xml:space="preserve">
+    <value>Serieport:</value>
+  </data>
+  <data name="LabelServerMandatory" xml:space="preserve">
+    <value>Tjener:*</value>
+  </data>
+  <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
+    <value>Fant innstillingsnøkler for migrasjon:</value>
+  </data>
+  <data name="LabelSpecifiyNewCurrencySymbol" xml:space="preserve">
+    <value>Angi nytt valutasymbol</value>
+  </data>
+  <data name="LabelStreet" xml:space="preserve">
+    <value>Gateadresse:</value>
+  </data>
+  <data name="LabelSubTotal" xml:space="preserve">
+    <value>Subtotal:</value>
+  </data>
+  <data name="LabelSupplement" xml:space="preserve">
+    <value>Tillegg:</value>
+  </data>
+  <data name="LabelTechnicalDatasheet" xml:space="preserve">
+    <value>Teknisk datasheet:</value>
+  </data>
+  <data name="LabelUpdateIntervalInSecondsMandatory" xml:space="preserve">
+    <value>Oppdateringsintervall (sekunder):*</value>
+  </data>
+  <data name="LabelUsedIsopropanol" xml:space="preserve">
+    <value>Brukt isopropanol:</value>
+  </data>
+  <data name="LabelUseSavedCommands" xml:space="preserve">
+    <value>Bruk lagret kommando:</value>
+  </data>
+  <data name="LabelValueMandatory" xml:space="preserve">
+    <value>Verdi:*</value>
+  </data>
+  <data name="LabelVATId" xml:space="preserve">
+    <value>MVA-nummer:</value>
+  </data>
+  <data name="LabelWearFactorPerPrintJob" xml:space="preserve">
+    <value>Slitefaktor per utskriftsjobb:</value>
+  </data>
+  <data name="LabelWeightMandatory" xml:space="preserve">
+    <value>Vekt:*</value>
+  </data>
+  <data name="LabelZipCode" xml:space="preserve">
+    <value>Postnummer:</value>
+  </data>
+  <data name="LabelZipCodeAndCity" xml:space="preserve">
+    <value>Postnummer/by:</value>
+  </data>
+  <data name="Laos" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="Latvia" xml:space="preserve">
+    <value>Latvia</value>
+  </data>
+  <data name="Lebanon" xml:space="preserve">
+    <value>Libanon</value>
+  </data>
+  <data name="Lesotho" xml:space="preserve">
+    <value>Lesotho</value>
+  </data>
+  <data name="LexOffice" xml:space="preserve">
+    <value>LexOffice</value>
+  </data>
+  <data name="Liberia" xml:space="preserve">
+    <value>Liberia</value>
+  </data>
+  <data name="Libya" xml:space="preserve">
+    <value>Libya</value>
+  </data>
+  <data name="LicenseHiddenLoginToAccountOn" xml:space="preserve">
+    <value>Lisenskode er skjult. For å få lisensnøkkelen, logg inn på kontoen din eller sjekk kjøpsbekreftelsen.</value>
+  </data>
+  <data name="Liechtenstein" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="LinkedCalculation" xml:space="preserve">
+    <value>Lenket beregning</value>
+  </data>
+  <data name="ListView" xml:space="preserve">
+    <value>Listevisning</value>
+  </data>
+  <data name="Liter" xml:space="preserve">
+    <value>Liter</value>
+  </data>
+  <data name="Lithuania" xml:space="preserve">
+    <value>Litauen</value>
+  </data>
+  <data name="LoadGcodeAnalysisFromServer" xml:space="preserve">
+    <value>Last inn gcode-analyse fra tjener</value>
+  </data>
+  <data name="LoadingFilesFromServerDots" xml:space="preserve">
+    <value>Laster filer fra tjener...</value>
+  </data>
+  <data name="LoadIntoCalculator" xml:space="preserve">
+    <value>Last inn i kalkulatoren</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Logg inn</value>
+  </data>
+  <data name="LoginToYourAccount" xml:space="preserve">
+    <value>Vennligst logg inn på kontoen din...</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logg ut</value>
+  </data>
+  <data name="Luxembourg" xml:space="preserve">
+    <value>Luxemburg</value>
+  </data>
+  <data name="Macau" xml:space="preserve">
+    <value>Macao SAR Kina</value>
+  </data>
+  <data name="Macedonia" xml:space="preserve">
+    <value>Nord-Makedonia</value>
+  </data>
+  <data name="Machine" xml:space="preserve">
+    <value>Maskin</value>
+  </data>
+  <data name="Madagascar" xml:space="preserve">
+    <value>Madagaskar</value>
+  </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>Vedlikehold</value>
+  </data>
+  <data name="MaintainPrinter" xml:space="preserve">
+    <value>Vedlikehold 3D-printer</value>
+  </data>
+  <data name="MaintenanceRecord" xml:space="preserve">
+    <value>Vedlikeholdslogg</value>
+  </data>
+  <data name="Malawi" xml:space="preserve">
+    <value>Malawi</value>
+  </data>
+  <data name="Malaysia" xml:space="preserve">
+    <value>Malaysia</value>
+  </data>
+  <data name="Maldives" xml:space="preserve">
+    <value>Maldivene</value>
+  </data>
+  <data name="Mali" xml:space="preserve">
+    <value>Mali</value>
+  </data>
+  <data name="Malta" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="ManualPrintJobInformation" xml:space="preserve">
+    <value>Manuell utskriftsjobbinformasjon</value>
+  </data>
+  <data name="Margin" xml:space="preserve">
+    <value>Margin</value>
+  </data>
+  <data name="MarshallIslands" xml:space="preserve">
+    <value>Marshalløyene</value>
+  </data>
+  <data name="Martinique" xml:space="preserve">
+    <value>Martinique</value>
+  </data>
+  <data name="MaterialCosts" xml:space="preserve">
+    <value>Materialkostnader</value>
+  </data>
+  <data name="MaterialTypes" xml:space="preserve">
+    <value>Materialtyper</value>
+  </data>
+  <data name="Mauritania" xml:space="preserve">
+    <value>Mauritania</value>
+  </data>
+  <data name="Mauritius" xml:space="preserve">
+    <value>Mauritius</value>
+  </data>
+  <data name="MaxAccelerationE" xml:space="preserve">
+    <value>Maks. akselerasjon ekstruder:</value>
+  </data>
+  <data name="MaxAccelerationEWhileExtruding" xml:space="preserve">
+    <value>Maks. akselerasjon ekstruder (mens ekstruderer):</value>
+  </data>
+  <data name="MaxAccelerationEWhileRetracting" xml:space="preserve">
+    <value>Maks. akselerasjon ekstruder (mens trekker tilbake):</value>
+  </data>
+  <data name="MaxAccelerationXandY" xml:space="preserve">
+    <value>Maks. akselerasjon X og Y:</value>
+  </data>
+  <data name="MaxAccelerationZ" xml:space="preserve">
+    <value>Maks. akselerasjon Z:</value>
+  </data>
+  <data name="Mayotte" xml:space="preserve">
+    <value>Mayotte</value>
+  </data>
+  <data name="Mexico" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="MicronesiaFedSt" xml:space="preserve">
+    <value>Mikronesiaføderasjonen</value>
+  </data>
+  <data name="Migrate" xml:space="preserve">
+    <value>Migrer</value>
+  </data>
+  <data name="MigrateAnyway" xml:space="preserve">
+    <value>Migrer likevel</value>
+  </data>
+  <data name="MigrationInProgressPleaseWaitDots" xml:space="preserve">
+    <value>Migrering pågår, vennligst vent...</value>
+  </data>
+  <data name="Milliliter" xml:space="preserve">
+    <value>Milliliter</value>
+  </data>
+  <data name="MinPowderNeeded" xml:space="preserve">
+    <value>Min. pulver nødvendig</value>
+  </data>
+  <data name="ModelViewers" xml:space="preserve">
+    <value>Modellvisere</value>
+  </data>
+  <data name="Moldova" xml:space="preserve">
+    <value>Moldova</value>
+  </data>
+  <data name="Monaco" xml:space="preserve">
+    <value>Monaco</value>
+  </data>
+  <data name="Mongolia" xml:space="preserve">
+    <value>Mongolia</value>
+  </data>
+  <data name="Montserrat" xml:space="preserve">
+    <value>Montserrat</value>
+  </data>
+  <data name="Morocco" xml:space="preserve">
+    <value>Marokko</value>
+  </data>
+  <data name="Mozambique" xml:space="preserve">
+    <value>Mosambik</value>
+  </data>
+  <data name="MultiMaterialChangeCosts" xml:space="preserve">
+    <value>Kostnader ved materialbytte</value>
+  </data>
+  <data name="Namibia" xml:space="preserve">
+    <value>Namibia</value>
+  </data>
+  <data name="Nauru" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="Nepal" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="Netherlands" xml:space="preserve">
+    <value>Nederland</value>
+  </data>
+  <data name="NetherlandsAntilles" xml:space="preserve">
+    <value>De nederlandske Antiller</value>
+  </data>
+  <data name="NewAddress" xml:space="preserve">
+    <value>Ny adresse</value>
+  </data>
+  <data name="NewCaledonia" xml:space="preserve">
+    <value>Ny-Caledonia</value>
+  </data>
+  <data name="NewCustomAddition" xml:space="preserve">
+    <value>Ny tilleggspost</value>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Ny kunde</value>
+  </data>
+  <data name="NewMaterialType" xml:space="preserve">
+    <value>Nytt materialtype</value>
+  </data>
+  <data name="NewServer" xml:space="preserve">
+    <value>Ny server</value>
+  </data>
+  <data name="NewZealand" xml:space="preserve">
+    <value>New Zealand</value>
+  </data>
+  <data name="Nicaragua" xml:space="preserve">
+    <value>Nicaragua</value>
+  </data>
+  <data name="Niger" xml:space="preserve">
+    <value>Niger</value>
+  </data>
+  <data name="Nigeria" xml:space="preserve">
+    <value>Nigeria</value>
+  </data>
+  <data name="NMarianaIslands" xml:space="preserve">
+    <value>Nord-Marianene</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nei</value>
+  </data>
+  <data name="NoAccountCreateNewOneAffiliateLink" xml:space="preserve">
+    <value>Du har ikke en konto ennå? Klikk nedenfor for å opprette en ny [Affiliate Link, vi tjener provisjon hvis du oppretter en konto via dette lenken].</value>
+  </data>
+  <data name="NoAdditionsAvailableYetForThisProcedureDots" xml:space="preserve">
+    <value>Ingen spesielle tilleggsposter tilgjengelig for denne prosedyren...</value>
+  </data>
+  <data name="NoFileAddedPleaseAddOneFirst" xml:space="preserve">
+    <value>Ingen fil er lagt til i denne beregningen ennå. Velg en gcode-fil fra datamaskinen din eller legg inn informasjonen manuelt.</value>
+  </data>
+  <data name="NoFilesOrFolderInThisDirectoryFound" xml:space="preserve">
+    <value>Ingen filer eller mapper ble funnet i denne katalogen / plasseringen.</value>
+  </data>
+  <data name="NoGcodeSelectedDots" xml:space="preserve">
+    <value>Ingen gcode valgt...</value>
+  </data>
+  <data name="Norway" xml:space="preserve">
+    <value>Norge</value>
+  </data>
+  <data name="NoSaveAsNew" xml:space="preserve">
+    <value>Nei, lagre som ny</value>
+  </data>
+  <data name="NoServersCreatedInSettingsYetDots" xml:space="preserve">
+    <value>Ingen servere opprettet i innstillingene ennå...</value>
+  </data>
+  <data name="NoteCostsMultiMaterial" xml:space="preserve">
+    <value>Vær oppmerksom på at dette området ikke er for automatisk verktøybytte (som MMU fra Prusa). Dette gjelder snarere manuelle materialbytte, for eksempel hvis toppen skal ha en annen farge.</value>
+  </data>
+  <data name="NoteCustomAddition" xml:space="preserve">
+    <value>Du kan definere tilpassede tilleggsposter her. Disse legges til i den endelige prisen senere.</value>
+  </data>
+  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
+    <value>I dette området kan du synkronisere dine nåværende innstillinger med en Firebase-konto. For å gjøre dette, logg inn eller registrer en konto. Dette er en forberedelse for migrering til vår nye, kommende flerplattformskalkulator (Versjon 3.0) som vil støtte skydata-synkronisering. For mer informasjon, se dokumentasjonen lenket nedenfor.</value>
+  </data>
+  <data name="NoteFirebaseSyncing" xml:space="preserve">
+    <value>Vær oppmerksom på at du kan velge om du vil synkronisere lokale data til skyen (dette vil overskrive all skydata, hvis noen, med din lokale konfigurasjon) eller synkronisere skydata til lokale innstillinger (dette vil overskrive alle dine lokale innstillinger). Hvis du er usikker, vurder en databasessikkerhetskopi før du fortsetter med noen trinn her.</value>
+  </data>
+  <data name="NoteGlobalConfiguration" xml:space="preserve">
+    <value>Verktøyet bruker Firebase fra Google for å synkronisere med en forhåndsinnstillingsdatabase. Dette sikrer at verktøyet alltid har de nyeste dataene. I tillegg lar deg dette velge materialer og 3D-printere fra de mest kjente på markedet. Denne forhåndsinnstillingsdatabasen vil bli oppdatert jevnlig. Du kan også sende inn manglende oppføringer i dette området. Se dokumentasjonen for mer informasjon om den globale konfigurasjonen.</value>
+  </data>
+  <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
+    <value>Merk, materialkostnader er kombinert på grunn av flermaterialinnstillinger.</value>
+  </data>
+  <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
+    <value>Hvis dette alternativet er valgt, brukes alle valgte materialer til å beregne materialprisen for utskriftsoppdraget.</value>
+  </data>
+  <data name="Note_CompanyInformation" xml:space="preserve">
+    <value>Hvis aktivert og oppgitt, legges denne informasjonen til i eksporten av utskriftsberegningen.</value>
+  </data>
+  <data name="Note_DatabaseMigration" xml:space="preserve">
+    <value>Vær oppmerksom på at vi bytter til en database for å lagre alle innstillinger i denne versjonen. For å beholde innstillingene dine, start migrasjonen nedenfor.</value>
+  </data>
+  <data name="Note_OctoPrintShowFunctions" xml:space="preserve">
+    <value>Hvis du vil skjule alle funksjoner relatert til OctoPrint fra verktøyet, fjern bare haken i dette feltet.</value>
+  </data>
+  <data name="Note_OutputFileFormat" xml:space="preserve">
+    <value>Avhengig av hvilken slicer som brukes, kan det hende at et prefiks eller suffiks legges til i STL-filnavnet. Du kan spesifisere formatet her, slik at verktøyet kan finne og importere G-code-filen senere.</value>
+  </data>
+  <data name="Note_ReloadCalculationsOnRestart" xml:space="preserve">
+    <value>Hvis dette alternativet er valgt, laster verktøyet automatisk beregningene fra siste økt.</value>
+  </data>
+  <data name="Note_SlicerPrinterConfiguration" xml:space="preserve">
+    <value>Fyll inn disse verdiene så nøyaktig som mulig. Disse verdiene er viktige for å beregne utskriftstiden fra G-koden din.</value>
+  </data>
+  <data name="Note_UpdateInterval" xml:space="preserve">
+    <value>Dette er tidsintervallet i sekunder der verktøyet henter den aktuelle informasjonen fra utskriftsserveren din.</value>
+  </data>
+  <data name="NoWorkstepsAddedToThisCalculationDots" xml:space="preserve">
+    <value>Ingen arbeidssteg lagt til for denne beregningen...</value>
+  </data>
+  <data name="NozzleWearCosts" xml:space="preserve">
+    <value>Dyse (Slitasje)</value>
+  </data>
+  <data name="OctoPrintServerIsOffline" xml:space="preserve">
+    <value>OctoPrint-serveren din ser ut til å være offline. Vennligst sjekk serveren din og prøv å koble til på nytt nedenfor.</value>
+  </data>
+  <data name="OctoPrintServerOfflineWithoutReconnect" xml:space="preserve">
+    <value>OctoPrint-serveren din ser ut til å være offline. Vennligst sjekk om utskriftsserveren din kjører og prøv igjen.</value>
+  </data>
+  <data name="OctoPrintServerProIsNotConfigured" xml:space="preserve">
+    <value>Det ser ut til at OctoPrint-serveren din ikke er konfigurert i innstillingene dine. Gå til innstillings siden og sett opp serveren din først!</value>
+  </data>
+  <data name="Oman" xml:space="preserve">
+    <value>Oman</value>
+  </data>
+  <data name="OpenGcodeFromOctoPrint" xml:space="preserve">
+    <value>Åpne G-code fra OctoPrint</value>
+  </data>
+  <data name="OpenInBrowser" xml:space="preserve">
+    <value>Åpne i nettleser</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Bestilling</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Oversikt</value>
+  </data>
+  <data name="OverwriteCompleteNumberFormats" xml:space="preserve">
+    <value>Skrive over hele tallformatet med den valgte lokaliseringen?</value>
+  </data>
+  <data name="OverwriteDefaultCurrencySymbol" xml:space="preserve">
+    <value>Skrive over standard valutasymbol for det valgte språket?</value>
+  </data>
+  <data name="Pakistan" xml:space="preserve">
+    <value>Pakistan</value>
+  </data>
+  <data name="Palau" xml:space="preserve">
+    <value>Palau</value>
+  </data>
+  <data name="Panama" xml:space="preserve">
+    <value>Panama</value>
+  </data>
+  <data name="PapuaNewGuinea" xml:space="preserve">
+    <value>Papua Ny-Guinea</value>
+  </data>
+  <data name="Paraguay" xml:space="preserve">
+    <value>Paraguay</value>
+  </data>
+  <data name="ParseGcodes" xml:space="preserve">
+    <value>Analysere G-code(r)</value>
+  </data>
+  <data name="ParseMultipleGcodes" xml:space="preserve">
+    <value>Analysere flere G-coder</value>
+  </data>
+  <data name="Part" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Passordlengde</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Lim inn</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="PdfExporter" xml:space="preserve">
+    <value>PDF-eksporter</value>
+  </data>
+  <data name="PdfFile" xml:space="preserve">
+    <value>PDF-fil</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>Prosent</value>
+  </data>
+  <data name="Peru" xml:space="preserve">
+    <value>Peru</value>
+  </data>
+  <data name="Philippines" xml:space="preserve">
+    <value>Filippinene</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+  <data name="PhoneNumbers" xml:space="preserve">
+    <value>Telefonnumre</value>
+  </data>
+  <data name="PiceIncludesTax" xml:space="preserve">
+    <value>Inkluderer prisen skatt?</value>
+  </data>
+  <data name="Piece" xml:space="preserve">
+    <value>Stk.</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Stk.</value>
+  </data>
+  <data name="PlainCosts" xml:space="preserve">
+    <value>Kostnader uten margin</value>
+  </data>
+  <data name="Poland" xml:space="preserve">
+    <value>Polen</value>
+  </data>
+  <data name="Polymer" xml:space="preserve">
+    <value>Polymer</value>
+  </data>
+  <data name="Portugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PositionShort" xml:space="preserve">
+    <value>Nr.</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Forhåndsinnstillinger</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Skriv ut</value>
+  </data>
+  <data name="PrintCosts" xml:space="preserve">
+    <value>Utskriftskostnader</value>
+  </data>
+  <data name="PrinterControlDisabledDueToPrinterIsOfflineOrDisconnectedDots" xml:space="preserve">
+    <value>Kontrollpanelet er deaktivert fordi skriveren er offline eller koblet fra...</value>
+  </data>
+  <data name="Printing" xml:space="preserve">
+    <value>Skriver ut</value>
+  </data>
+  <data name="PrintSheetWearCosts" xml:space="preserve">
+    <value>Skriveplate (Slitestedel)</value>
+  </data>
+  <data name="PrintTime" xml:space="preserve">
+    <value>Utskriftstid</value>
+  </data>
+  <data name="Procedure" xml:space="preserve">
+    <value>Prosedyre</value>
+  </data>
+  <data name="Procedures" xml:space="preserve">
+    <value>Prosedyrer</value>
+  </data>
+  <data name="ProcedureSpecific" xml:space="preserve">
+    <value>Prosedyrespesifikk</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Prosjekt</value>
+  </data>
+  <data name="PuertoRico" xml:space="preserve">
+    <value>Puerto Rico</value>
+  </data>
+  <data name="Qatar" xml:space="preserve">
+    <value>Qatar</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Antall</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Sats</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Oppdater</value>
+  </data>
+  <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
+    <value>Oppdateringsfrekvensen hentes fra tilsvarende materiale, hvis spesifisert.</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registrer</value>
+  </data>
+  <data name="RememberCalculationsTillNextStartup" xml:space="preserve">
+    <value>Husk beregninger til neste oppstart</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Erstatt</value>
+  </data>
+  <data name="ResinTankWearCosts" xml:space="preserve">
+    <value>Harpikstank (Slitekostnader)</value>
+  </data>
+  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
+    <value>Start på nytt applikasjonen for å endre språket til det valgte!</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Gjenopprett</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Fortsett</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Réunion</value>
+  </data>
+  <data name="Romania" xml:space="preserve">
+    <value>Romania</value>
+  </data>
+  <data name="Rotate3dModelAroundMouseDownPoint" xml:space="preserve">
+    <value>Rotere 3D-modell rundt musepekerens nedre punkt?</value>
+  </data>
+  <data name="Russia" xml:space="preserve">
+    <value>Russland</value>
+  </data>
+  <data name="Rwanda" xml:space="preserve">
+    <value>Rwanda</value>
+  </data>
+  <data name="SafetyDatasheet" xml:space="preserve">
+    <value>Sikkerhetsdatablad</value>
+  </data>
+  <data name="SaintHelena" xml:space="preserve">
+    <value>St. Helena</value>
+  </data>
+  <data name="SaintKittsAndNevis" xml:space="preserve">
+    <value>Saint Kitts og Nevis</value>
+  </data>
+  <data name="SaintLucia" xml:space="preserve">
+    <value>St. Lucia</value>
+  </data>
+  <data name="SaintVincentandtheGrenadines" xml:space="preserve">
+    <value>St. Vincent og Grenadinene</value>
+  </data>
+  <data name="Samoa" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="SanMarino" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="SaoTomeAndPrincipe" xml:space="preserve">
+    <value>São Tomé og Príncipe</value>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>Saudi-Arabia</value>
+  </data>
+  <data name="SaveConnectionInformation" xml:space="preserve">
+    <value>Lagre tilkoblingsinnstillinger</value>
+  </data>
+  <data name="SelectAServerToStartTheDashboard" xml:space="preserve">
+    <value>Velg en server først for å starte dashbordet</value>
+  </data>
+  <data name="SelectedGcode" xml:space="preserve">
+    <value>Valgt gcode</value>
+  </data>
+  <data name="SelectFromList" xml:space="preserve">
+    <value>Velg fra liste</value>
+  </data>
+  <data name="SelectFromPresets" xml:space="preserve">
+    <value>Velg fra forhåndsinnstillinger</value>
+  </data>
+  <data name="SelectGcodeFiles" xml:space="preserve">
+    <value>Velg gcode-filer...</value>
+  </data>
+  <data name="SelectGcodesToGetStartedDots" xml:space="preserve">
+    <value>Velg gcode for å komme i gang...</value>
+  </data>
+  <data name="SelectPrinterToStartOctoPrintDashboard" xml:space="preserve">
+    <value>Velg en skriver for å starte OctoPrint-dashbordet</value>
+  </data>
+  <data name="SelectSlicerConfig" xml:space="preserve">
+    <value>Velg slicer-konfigurasjon</value>
+  </data>
+  <data name="SelectSlicerConfigFromList" xml:space="preserve">
+    <value>Velg slicer-konfigurasjon fra liste</value>
+  </data>
+  <data name="SelectTabContent" xml:space="preserve">
+    <value>Velg faneinnhold</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseDataStorage" xml:space="preserve">
+    <value>Velg et mål der du vil lagre databasefilen for dataoppbevaring.</value>
+  </data>
+  <data name="SelectTargetFileForDatabaseSettingsStorage" xml:space="preserve">
+    <value>Velg et mål der du vil lagre databasefilen for verktøysinnstillinger.</value>
+  </data>
+  <data name="SendGcode" xml:space="preserve">
+    <value>Send G-kode</value>
+  </data>
+  <data name="Senegal" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="Serbia" xml:space="preserve">
+    <value>Serbia</value>
+  </data>
+  <data name="ServerApiKey" xml:space="preserve">
+    <value>API-nøkkel</value>
+  </data>
+  <data name="ServerIsConnectingDots" xml:space="preserve">
+    <value>Serveren kobler til...</value>
+  </data>
+  <data name="ServerIsOffline" xml:space="preserve">
+    <value>Serveren er offline</value>
+  </data>
+  <data name="ServerIsOnline" xml:space="preserve">
+    <value>Serveren er online</value>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Servere</value>
+  </data>
+  <data name="SettingsDatabase" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="SettingsDatabaseMigration" xml:space="preserve">
+    <value>Migrering</value>
+  </data>
+  <data name="SettingsGlobalConfiguration" xml:space="preserve">
+    <value>Global konfigurasjon</value>
+  </data>
+  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
+    <value>Firebase-data</value>
+  </data>
+  <data name="SettingsGroupCalculator" xml:space="preserve">
+    <value>Kalkulator</value>
+  </data>
+  <data name="SettingsGroupCustomers" xml:space="preserve">
+    <value>Kunder</value>
+  </data>
+  <data name="SettingsGroupDatabase" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="SettingsGroupFirebase" xml:space="preserve">
+    <value>Firebase</value>
+  </data>
+  <data name="SettingsNameCompanyInfo" xml:space="preserve">
+    <value>Selskapsinformasjon</value>
+  </data>
+  <data name="SettingsNameCustomers" xml:space="preserve">
+    <value>Kunder</value>
+  </data>
+  <data name="SettingsNamePdfExporter" xml:space="preserve">
+    <value>PDF-eksport</value>
+  </data>
+  <data name="SevDesk" xml:space="preserve">
+    <value>SevDesk</value>
+  </data>
+  <data name="Seychelles" xml:space="preserve">
+    <value>Seychellene</value>
+  </data>
+  <data name="ShowCalculationResultWhenSelectedCalculationChanged" xml:space="preserve">
+    <value>Vis beregningsresultat når beregningen endres?</value>
+  </data>
+  <data name="ShowDiagramLegend" xml:space="preserve">
+    <value>Vis diagramlegende?</value>
+  </data>
+  <data name="ShowEdit" xml:space="preserve">
+    <value>Vis eller rediger</value>
+  </data>
+  <data name="ShowMarginOnCustomerExports" xml:space="preserve">
+    <value>Vis margin som én post i kundeeksporten?</value>
+  </data>
+  <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
+    <value>Vis OctoPrint-funksjoner i verktøyet</value>
+  </data>
+  <data name="SierraLeone" xml:space="preserve">
+    <value>Sierra Leone</value>
+  </data>
+  <data name="Singapore" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="SlicerCommands" xml:space="preserve">
+    <value>Slicer-kommandoer</value>
+  </data>
+  <data name="SlicerConfig" xml:space="preserve">
+    <value>Slicer-konfigurasjon</value>
+  </data>
+  <data name="SlicerPrinterConfigurationNameLabel" xml:space="preserve">
+    <value>Navn på printer-konfigurasjon:</value>
+  </data>
+  <data name="Slicers" xml:space="preserve">
+    <value>Slicere</value>
+  </data>
+  <data name="Slovakia" xml:space="preserve">
+    <value>Slovakia</value>
+  </data>
+  <data name="Slovenia" xml:space="preserve">
+    <value>Slovenia</value>
+  </data>
+  <data name="SolomonIslands" xml:space="preserve">
+    <value>Salomonøyene</value>
+  </data>
+  <data name="Somalia" xml:space="preserve">
+    <value>Somalia</value>
+  </data>
+  <data name="SouthAfrica" xml:space="preserve">
+    <value>Sør-Afrika</value>
+  </data>
+  <data name="Spain" xml:space="preserve">
+    <value>Spania</value>
+  </data>
+  <data name="Spareparts" xml:space="preserve">
+    <value>Reservdeler</value>
+  </data>
+  <data name="SriLanka" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StPierreMiquelon" xml:space="preserve">
+    <value>Saint-Pierre-et-Miquelon</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Gateadresse</value>
+  </data>
+  <data name="StringValueInvalidLengthFormat" xml:space="preserve">
+    <value>Strenglengden må være '{0}' tegn!</value>
+  </data>
+  <data name="Sudan" xml:space="preserve">
+    <value>Sudan</value>
+  </data>
+  <data name="Supplement" xml:space="preserve">
+    <value>Tillegg</value>
+  </data>
+  <data name="Suriname" xml:space="preserve">
+    <value>Surinam</value>
+  </data>
+  <data name="Swaziland" xml:space="preserve">
+    <value>Eswatini</value>
+  </data>
+  <data name="Sweden" xml:space="preserve">
+    <value>Sverige</value>
+  </data>
+  <data name="Switzerland" xml:space="preserve">
+    <value>Sveits</value>
+  </data>
+  <data name="SyncFromCloud" xml:space="preserve">
+    <value>Synkroniser fra skyen</value>
+  </data>
+  <data name="Synchronisation" xml:space="preserve">
+    <value>Synkronisering</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Synkroniser nå</value>
+  </data>
+  <data name="SyncOnStartup" xml:space="preserve">
+    <value>Synkroniser ved oppstart?</value>
+  </data>
+  <data name="SyncToCloud" xml:space="preserve">
+    <value>Synkroniser til skyen</value>
+  </data>
+  <data name="Syria" xml:space="preserve">
+    <value>Syria</value>
+  </data>
+  <data name="TabContent" xml:space="preserve">
+    <value>Innhold i fanen</value>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tabeller</value>
+  </data>
+  <data name="TaglineYourAccount" xml:space="preserve">
+    <value>Lisensnøkkelen din er bundet til en konto på nettstedet vårt 'ar3dp.de'. For å vise eller administrere lisensnøkkelen din, eller hvis du har problemer med den, vennligst bruk knappene nedenfor.</value>
+  </data>
+  <data name="Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Tajikistan" xml:space="preserve">
+    <value>Tadsjikistan</value>
+  </data>
+  <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til kostnadene for herding?</value>
+  </data>
+  <data name="TakeFilterCostIntoAccount" xml:space="preserve">
+    <value>Ta med kostnader til filter for harpiks og isopropanol?</value>
+  </data>
+  <data name="TakeGlovesCostIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til kostnadene for hansker?</value>
+  </data>
+  <data name="TakeMultiMaterialCostsIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til kostnadene for flere materialer?</value>
+  </data>
+  <data name="TakeNozzleWearCoststIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til slitasje på dysen?</value>
+  </data>
+  <data name="TakePrintSheetWearCostsIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til slitasje på printplaten?</value>
+  </data>
+  <data name="TakeRefreshIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til oppfrisking?</value>
+  </data>
+  <data name="TakeResinTankWearCoststIntoAccount" xml:space="preserve">
+    <value>Ta med slitasje på harpikstanken?</value>
+  </data>
+  <data name="TakeWashingIntoAccount" xml:space="preserve">
+    <value>Ta hensyn til kostnadene for vasking?</value>
+  </data>
+  <data name="Tanzania" xml:space="preserve">
+    <value>Tanzania</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>Moms</value>
+  </data>
+  <data name="TechnicalDatasheet" xml:space="preserve">
+    <value>Teknisk datasheet</value>
+  </data>
+  <data name="TemperatureDrying" xml:space="preserve">
+    <value>Temperatur (Tørking)</value>
+  </data>
+  <data name="TemperatureHeatedBed" xml:space="preserve">
+    <value>Temperatur (Oppvarmet plate)</value>
+  </data>
+  <data name="TemperatureNozzle" xml:space="preserve">
+    <value>Temperatur (Dyse)</value>
+  </data>
+  <data name="Thailand" xml:space="preserve">
+    <value>Thailand</value>
+  </data>
+  <data name="Togo" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="Ton" xml:space="preserve">
+    <value>Tonn</value>
+  </data>
+  <data name="Tonga" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="TooltipApplyEnhancedMarginCalculationSettings" xml:space="preserve">
+    <value>Her kan du justere margenberegningen og ekskludere deler fra den.</value>
+  </data>
+  <data name="TooltipCustomAddition" xml:space="preserve">
+    <value>Dette legges til i prisen</value>
+  </data>
+  <data name="ToolTip_AddGcodeFromList" xml:space="preserve">
+    <value>Legg til gcode fra listen</value>
+  </data>
+  <data name="ToolTip_AddGcodeOrStlFileFromList" xml:space="preserve">
+    <value>Velg en gcode- eller STL-fil fra listen</value>
+  </data>
+  <data name="ToolTip_AddSelectedGcodesToCalculation" xml:space="preserve">
+    <value>Legg til valget i beregningen</value>
+  </data>
+  <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
+    <value>I dette avsnittet kan du bestemme kostnadsinnstillinger for flerfarget utskrift. Du kan legge til kostnader for hver manuell materialbytte og spesifisere om alle valgte materialer brukes for denne utskriften.</value>
+  </data>
+  <data name="ToolTip_EditProfile" xml:space="preserve">
+    <value>Rediger profil</value>
+  </data>
+  <data name="ToolTip_EnergyPrice" xml:space="preserve">
+    <value>Pris per kWh.</value>
+  </data>
+  <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
+    <value>Skriv inn min. mengde pulver som trengs her (liter)</value>
+  </data>
+  <data name="ToolTip_GcodeFiles" xml:space="preserve">
+    <value>Vær oppmerksom på at hvis du parser en gcode-fil, tas kun volumet med. Vekten beregnes etter at tettheten til det valgte materialet/materialene er brukt.</value>
+  </data>
+  <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
+    <value>Velg om behandlingsgebyret skal legges til per fil eller én gang per beregning.</value>
+  </data>
+  <data name="ToolTip_LexOfficeSync" xml:space="preserve">
+    <value>Dette aktiverer kundesynkronisering fra LexOffice. Når det er aktivert, hentes alle eksisterende kunder fra LexOffice og settes inn i den lokale databasen.</value>
+  </data>
+  <data name="ToolTip_LoadGcodeAnalysisFromOctoPrint" xml:space="preserve">
+    <value>Last inn gcode-analyse fra OctoPrint</value>
+  </data>
+  <data name="ToolTip_LoadProfile" xml:space="preserve">
+    <value>Last inn profil</value>
+  </data>
+  <data name="ToolTip_PowerLevel" xml:space="preserve">
+    <value>Oppgi gjennomsnittlig effektnivå under utskriften. For en skriver på 100 W med 75 % effekt blir strømkostnaden 0,1 kW × 0,75 × utskriftstid i timer × pris per kWh.</value>
+  </data>
+  <data name="ToolTip_SaveSettingsAsProfile" xml:space="preserve">
+    <value>Lagre innstillinger som profil</value>
+  </data>
+  <data name="ToolTip_SevDeskSync" xml:space="preserve">
+    <value>Dette aktiverer kundesynkronisering fra SevDesk. Når det er aktivert, hentes alle eksisterende kunder fra SevDesk og settes inn i den lokale databasen.</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Totalt</value>
+  </data>
+  <data name="TrinidadAndTobago" xml:space="preserve">
+    <value>Trinidad og Tobago</value>
+  </data>
+  <data name="Tunisia" xml:space="preserve">
+    <value>Tunisia</value>
+  </data>
+  <data name="Turkey" xml:space="preserve">
+    <value>Tyrkia</value>
+  </data>
+  <data name="Turkmenistan" xml:space="preserve">
+    <value>Turkmenistan</value>
+  </data>
+  <data name="TurksCaicosIs" xml:space="preserve">
+    <value>Turks- og Caicosøyene</value>
+  </data>
+  <data name="Tuvalu" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="Uganda" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="Ukraine" xml:space="preserve">
+    <value>Ukraina</value>
+  </data>
+  <data name="Understood" xml:space="preserve">
+    <value>Forstått</value>
+  </data>
+  <data name="UnderstoodAndDontShowAgain" xml:space="preserve">
+    <value>Forstått, vis ikke igjen</value>
+  </data>
+  <data name="UnitedArabEmirates" xml:space="preserve">
+    <value>De forente arabiske emirater</value>
+  </data>
+  <data name="UnitedKingdom" xml:space="preserve">
+    <value>Storbritannia</value>
+  </data>
+  <data name="UnitedStates" xml:space="preserve">
+    <value>USA</value>
+  </data>
+  <data name="Uruguay" xml:space="preserve">
+    <value>Uruguay</value>
+  </data>
+  <data name="UseNewUpdateManager" xml:space="preserve">
+    <value>Bruk ny oppdateringshåndterer?</value>
+  </data>
+  <data name="UseSelectedGcode" xml:space="preserve">
+    <value>Bruk valgt gcode</value>
+  </data>
+  <data name="UseSelectedMaterial" xml:space="preserve">
+    <value>Bruk valgt materiale</value>
+  </data>
+  <data name="UseSelectedServer" xml:space="preserve">
+    <value>Bruk valgt server</value>
+  </data>
+  <data name="UseSelection" xml:space="preserve">
+    <value>Bruk valget</value>
+  </data>
+  <data name="UseVolumeInsteadOfWeightForCalculation" xml:space="preserve">
+    <value>Bruke volum i stedet for vekt for beregningen?</value>
+  </data>
+  <data name="Uzbekistan" xml:space="preserve">
+    <value>Usbekistan</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Verdi</value>
+  </data>
+  <data name="Vanuatu" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="VATId" xml:space="preserve">
+    <value>MVA-nummer</value>
+  </data>
+  <data name="Venezuela" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="Vietnam" xml:space="preserve">
+    <value>Vietnam</value>
+  </data>
+  <data name="ViewLicense" xml:space="preserve">
+    <value>Vis lisens</value>
+  </data>
+  <data name="ViewOrCreateLicenseKey" xml:space="preserve">
+    <value>Vis/Opretter lisensnøkkel</value>
+  </data>
+  <data name="VirginIslands" xml:space="preserve">
+    <value>De amerikanske jomfruøyene</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Volum</value>
+  </data>
+  <data name="WallisandFutuna" xml:space="preserve">
+    <value>Wallis og Futuna</value>
+  </data>
+  <data name="WashingCosts" xml:space="preserve">
+    <value>Vaskekostnader</value>
+  </data>
+  <data name="Watermark_OutputFileFormat" xml:space="preserve">
+    <value>([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Nettsted</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Vekt</value>
+  </data>
+  <data name="WeightInGramm" xml:space="preserve">
+    <value>Vekt i gram</value>
+  </data>
+  <data name="WestBank" xml:space="preserve">
+    <value>Vestbredden</value>
+  </data>
+  <data name="WesternSahara" xml:space="preserve">
+    <value>Vest-Sahara</value>
+  </data>
+  <data name="Width" xml:space="preserve">
+    <value>Bredde</value>
+  </data>
+  <data name="Workstep" xml:space="preserve">
+    <value>Arbeidssteg</value>
+  </data>
+  <data name="WorkstepCategories" xml:space="preserve">
+    <value>Kategorier for arbeidssteg</value>
+  </data>
+  <data name="XAxis" xml:space="preserve">
+    <value>X-akse</value>
+  </data>
+  <data name="YAxis" xml:space="preserve">
+    <value>Y-akse</value>
+  </data>
+  <data name="Yemen" xml:space="preserve">
+    <value>Jemen</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="YesOverwrite" xml:space="preserve">
+    <value>Ja, overskriv!</value>
+  </data>
+  <data name="YourAccount" xml:space="preserve">
+    <value>Kontoen din</value>
+  </data>
+  <data name="YourOctoPrintDashboard" xml:space="preserve">
+    <value>OctoPrint-dashbordet ditt</value>
+  </data>
+  <data name="Zambia" xml:space="preserve">
+    <value>Zambia</value>
+  </data>
+  <data name="ZAxis" xml:space="preserve">
+    <value>Z-akse</value>
+  </data>
+  <data name="Zimbabwe" xml:space="preserve">
+    <value>Zimbabwe</value>
+  </data>
+  <data name="ZipCode" xml:space="preserve">
+    <value>Postnummer</value>
+  </data>
+  <data name="EventCurrencySymbolNotFoundFormated" xml:space="preserve">
+    <value>Valutasymbolet '{0}' kan ikke kobles til en tilgjengelig kultur.</value>
+  </data>
+  <data name="LabelSpoolWeight" xml:space="preserve">
+    <value>Spolevekt:</value>
+  </data>
+  <data name="LabelSpoolWeightUnit" xml:space="preserve">
+    <value>Enhet for spolevekt:</value>
+  </data>
+  <data name="OpenInSlicer" xml:space="preserve">
+    <value>Åpne i slicer</value>
+  </data>
+  <data name="Operational" xml:space="preserve">
+    <value>Drift</value>
+  </data>
+  <data name="SetLoadedCalculationAutomaticallyAsSelected" xml:space="preserve">
+    <value>Vil du automatisk sette den lastede beregningen som valgt?</value>
+  </data>
+  <data name="SpoolWeight" xml:space="preserve">
+    <value>Spolevekt</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
+    <value>Ingen regneark funnet!</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
+    <value>Ingen Excel-regneark ble funnet i den valgte malen. Kontroller at filen ikke er åpnet i Excel eller låst av en annen prosess. Prøv deretter på nytt.</value>
+  </data>
+  <data name="RunSlicer" xml:space="preserve">
+    <value>Kjør slicer</value>
   </data>
 </root>

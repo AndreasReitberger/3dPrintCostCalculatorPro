@@ -142,7 +142,7 @@
     <value>Aktiveeri litsents</value>
   </data>
   <data name="ActivateLoggingForOctoPrint" xml:space="preserve">
-    <value>OctoPrindi ühenduse logimise aktiveerimine</value>
+    <value>Luba OctoPrinti ühenduse logimine</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktiivne</value>
@@ -515,7 +515,7 @@
     <value>cDLP (continuous Digital Light Processing)®</value>
   </data>
   <data name="Chamber" xml:space="preserve">
-    <value>Koda</value>
+    <value>Prindikamber</value>
   </data>
   <data name="Change" xml:space="preserve">
     <value>Vaheta</value>
@@ -750,7 +750,7 @@
     <value>Kustuta litsents</value>
   </data>
   <data name="DeleteLicenseMessage" xml:space="preserve">
-    <value>Oled sa kindel, et soovid praegust litsentsi eemaldada sellest programmist? Selleks, et aktiveerida Pro omadusi pead sa tarkvara uuesti aktiveerima. </value>
+    <value>Oled sa kindel, et soovid praegust litsentsi eemaldada sellest programmist? Selleks, et aktiveerida Pro omadusi pead sa tarkvara uuesti aktiveerima.</value>
   </data>
   <data name="DeleteLicenses" xml:space="preserve">
     <value>Kustuta litsentsid</value>
@@ -774,7 +774,7 @@
     <value>Lisainfo</value>
   </data>
   <data name="DialogActionNotAllowedHereContent" xml:space="preserve">
-    <value>Teie sooritatud tegevus ei ole lubatud siin. </value>
+    <value>Teie sooritatud tegevus ei ole lubatud siin.</value>
   </data>
   <data name="DialogActionNotAllowedHereHeadline" xml:space="preserve">
     <value>Tegevus ei ole siin lubatud</value>
@@ -832,7 +832,7 @@
     <value>Tühista printimine</value>
   </data>
   <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagContent" xml:space="preserve">
-    <value>Käsk ei tohi olla tühi või failipostitus puudub. Lisage vähemalt väljend '[filepath]'. Palun kontrollige oma käsku ja proovige uuesti.</value>
+    <value>Käsk ei tohi olla tühi ja peab sisaldama failitee kohatäitjat „[filepath]“. Kontrolli käsku ja proovi uuesti.</value>
   </data>
   <data name="DialogCommandCannotBeEmptyOrMissingTheFilepathTagHeadline" xml:space="preserve">
     <value>Käsk tühi või kehtetu</value>
@@ -841,7 +841,7 @@
     <value>Oled sa kindel, et soovid programmi sulgeda?</value>
   </data>
   <data name="DialogConfirmCloseHeadline" xml:space="preserve">
-    <value>Sulge </value>
+    <value>Sulge</value>
   </data>
   <data name="DialogConnectionFailedFormatContent" xml:space="preserve">
     <value>Ühendus printeriga '{0}' ebaõnnestus või aegus. Palun kontrollige, kas printer on korralikult sisse lülitatud ja serveriga ühendatud.</value>
@@ -1078,7 +1078,7 @@
     <value>Importida gcode-faile?</value>
   </data>
   <data name="DialogInputValueFormatContent" xml:space="preserve">
-    <value>Lisa väärtus '{0}'. </value>
+    <value>Lisa väärtus '{0}'.</value>
   </data>
   <data name="DialogInputValueHeadline" xml:space="preserve">
     <value>Sisesta väärtus</value>
@@ -1218,7 +1218,7 @@
     <value>Printimise peatamine</value>
   </data>
   <data name="DialogProcedureSpecificCalculationIsMissingDataFormatedContent" xml:space="preserve">
-    <value>You selected procedure specific additions for the material family '{0}', however you have not selected a printer and / or a material specified with this material family. Please select a matching printer / material or deactivate the procedure specific additions in the 'Procedure' tab.</value>
+    <value>Valisid materjalirühma „{0}“ jaoks meetodipõhised lisad, kuid printer või materjal ei vasta sellele rühmale. Vali sobiv printer ja materjal või lülita lisad vahekaardil „Meetod“ välja.</value>
   </data>
   <data name="DialogProcedureSpecificCalculationIsMissingDataHeadline" xml:space="preserve">
     <value>Protseduuri spetsiifilistes lisades on andmeid puudu</value>
@@ -1266,10 +1266,10 @@
     <value>Repetier Server Pro ei ole konfigureeritud</value>
   </data>
   <data name="DialogRepetierServerProOfflineContent" xml:space="preserve">
-    <value>Tundub, et teie RepetiTundub, et kas teie Repetier Server Pro on võrguühenduseta või ei ole näha tõenäoliselt seadetes konfigureeritud.Repetier Server Pro on võrguühenduseta.er Server Pro on kehtiv, kuid server ei vasta. Palun kontrollige, kas teie server töötab ja kas sisestatud IP-aadress on õige!</value>
+    <value>Repetier Server Pro sätted näivad õiged, kuid server ei vasta. Kontrolli, kas server töötab ja sisestatud IP-aadress on õige.</value>
   </data>
   <data name="DialogRepetierServerProOfflineHeadline" xml:space="preserve">
-    <value>Tundub, et kas teie Repetier Server Pro on võrguühenduseta või ei ole ilmselt seadetes konfigureeritud.Repetier Server Pro is offline</value>
+    <value>Repetier Server Pro pole võrgus</value>
   </data>
   <data name="DialogRepetierServerRestartContent" xml:space="preserve">
     <value>Kas olete kindel, et soovite oma Repetier Server Pro nüüd taaskäivitada? Veenduge, et ükski väljatrükk ei ole käimas!</value>
@@ -1329,7 +1329,7 @@
     <value>Slicer käsk, mille täitmise string on '{0}', on juba olemas nimega '{1}'. Salvestamist ei ole tehtud.</value>
   </data>
   <data name="DialogSlicerCommandAlreadyExistsHeadline" xml:space="preserve">
-    <value>Slicer command already exists</value>
+    <value>Viilutaja käsk on juba olemas</value>
   </data>
   <data name="DialogSlicerCommandSavedFormatContent" xml:space="preserve">
     <value>Slicer käsk '{0}' salvestati edukalt teie käskude loendisse.</value>
@@ -1338,7 +1338,7 @@
     <value>Slicer käsk salvestatud</value>
   </data>
   <data name="DialogSlicerPrinterConfigIsMissingContent" xml:space="preserve">
-    <value>The parser needs at least one printer configuration to calculate the print time accurately. Please go to the 'Settings' tab and create your printer configuration first.</value>
+    <value>Prindiaja täpseks arvutamiseks vajab parser vähemalt üht printeri konfiguratsiooni. Loo esmalt vahekaardil „Seaded“ printeri konfiguratsioon.</value>
   </data>
   <data name="DialogSlicerPrinterConfigIsMissingHeadline" xml:space="preserve">
     <value>Sliceri printeri konfiguratsioon on puudu</value>
@@ -1380,7 +1380,7 @@
     <value>Ühendage printer lahti</value>
   </data>
   <data name="DLP" xml:space="preserve">
-    <value>DLP (Digital Ligh Processing)®</value>
+    <value>DLP (Digital Light Processing)®</value>
   </data>
   <data name="DMLS" xml:space="preserve">
     <value>DMLS (Direct Metal Laser Sintering)®</value>
@@ -1425,7 +1425,7 @@
     <value>EBAM (Electron-Beam Additive Manufacturing)®</value>
   </data>
   <data name="EBM" xml:space="preserve">
-    <value>EBM (Electro Beam Melting)®</value>
+    <value>EBM (Electron Beam Melting)®</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Muuda</value>
@@ -1623,7 +1623,7 @@
     <value>Uusi uuendusi ei ole saadaval. Sinu programm kasutab viimast versiooni</value>
   </data>
   <data name="EventOctoPrintServerInit" xml:space="preserve">
-    <value>OctoPrint serveri init: {0}</value>
+    <value>OctoPrinti serveri käivitamine: {0}</value>
   </data>
   <data name="EventOpenFolderFormated" xml:space="preserve">
     <value>Kaust avanenud: {0}</value>
@@ -1638,7 +1638,7 @@
     <value>Lehekülg '{0}' edukalt värskendatud.</value>
   </data>
   <data name="EventRepetierServerProInit" xml:space="preserve">
-    <value>Repetier Server Pro init: {0}</value>
+    <value>Repetier Server Pro käivitamine: {0}</value>
   </data>
   <data name="EventSettingsBackupSucceededFormated" xml:space="preserve">
     <value>Seadete faili varukoopia on edukalt loodud asukohta  '{0}'</value>
@@ -1647,7 +1647,7 @@
     <value>Seadete faili ei leitud asukohas  '{0}'</value>
   </data>
   <data name="EventUncatchedRepetierEventFormated" xml:space="preserve">
-    <value>Unexcpected Repetier Event has been received from the WebSocket: {0}</value>
+    <value>WebSocketi kaudu saadi ootamatu Repetieri sündmus: {0}</value>
   </data>
   <data name="EventUnknownGcodeFoundFormated" xml:space="preserve">
     <value>Faili lugemisel leiti tundmatu G-kood: {0}</value>
@@ -1689,7 +1689,7 @@
     <value>WebSocket on edukalt ühendatud {0}</value>
   </data>
   <data name="EventWebSocketSendCommandFormated" xml:space="preserve">
-    <value>Command send to WebSocket: {0}</value>
+    <value>WebSocketile saadetud käsk: {0}</value>
   </data>
   <data name="Everything" xml:space="preserve">
     <value>Kõik</value>
@@ -1851,7 +1851,7 @@
     <value>Gcode redaktor</value>
   </data>
   <data name="GCodeInfo" xml:space="preserve">
-    <value>GCode Info</value>
+    <value>G-koodi teave</value>
   </data>
   <data name="GcodeInfos" xml:space="preserve">
     <value>Gcode info</value>
@@ -2001,13 +2001,13 @@
     <value>Kaasa beta versioonid?</value>
   </data>
   <data name="IncludeFilePathAutomaticallyAtEndOfCommand" xml:space="preserve">
-    <value>Sisaldab automaatselt faili tee '[failpath]' käsu lõpus</value>
+    <value>Lisa failitee „[filepath]“ automaatselt käsu lõppu</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
   </data>
   <data name="InfoFactorToCalculateWeightOutOfLiterOrMililiter" xml:space="preserve">
-    <value>This factor is needed if you add liter / milliliter instead of g or kg. The tool needs to know how much liter a kg has. For instance your powder is 2kg and the volume in liter is 4l, enter 2 (1kg = 2l)</value>
+    <value>Kui sisestad grammide või kilogrammide asemel liitrid või milliliitrid, määra ühe kilogrammi maht liitrites. Kui 2 kg pulbri maht on 4 l, sisesta 2 (1 kg = 2 l).</value>
   </data>
   <data name="InfoFilterUsage" xml:space="preserve">
     <value>See võtab arvesse vajalike filtrite kulusid. Enamasti määrate 1 filtri printimistöö kohta, et filtreerida oma vaiku pärast seda.</value>
@@ -2025,7 +2025,7 @@
     <value>See võtab arvesse pihusti kulumist. Siin saate määrata summa ühe printimistöö kohta. Näiteks kui teie düüs maksab 50$ ja kestab umbes 1000 printimist, siis sisestage siia 0,05$.</value>
   </data>
   <data name="InfoPowderRefreshing" xml:space="preserve">
-    <value>This takes the powder needed for refreshing, additionally to the powder needed for the object to print, into account. Add the minimum needed powder for the print job. The tool will calculate the refreshed material like: (min. powder in printer - powder for object) * refresh rate set for the material used.</value>
+    <value>Lisaks objekti printimiseks kuluvale pulbrile arvestatakse ka pulbri värskendamiseks vajalikku kogust. Sisesta prinditööks vajalik pulbri miinimumkogus. Värske pulbri kogus = (miinimumkogus printeris − objektile kuluv pulber) × materjali värskendusmäär.</value>
   </data>
   <data name="InfoPrintSheetWear" xml:space="preserve">
     <value>See võtab arvesse trükilehe kulumist. Siin saate määrata summa ühe printimistöö kohta. Näiteks kui teie trükileht maksab 50$ ja kestab umbes 1.000 väljatrükki, siis sisestage siia 0,05$.</value>
@@ -2034,7 +2034,7 @@
     <value>Me hoolime teie privaatsusest! Seetõttu ei kogu ega jaga me üldse ühtegi teie väärtuslikku teavet! Tööriist töötab täiesti offline. Ainult juhul, kui olete pro kasutaja, kontrollib rakendus aeg-ajalt teie litsentsi.</value>
   </data>
   <data name="InfoProcedureSpecificAdditions" xml:space="preserve">
-    <value>Some procedures have specific methods needed to be taken into account for the calculation. For instance in SLS there is a material refreshing. In this section you can set those special additions (if available).</value>
+    <value>Mõne printimismeetodi puhul tuleb hinnas arvestada lisatoiminguid, näiteks SLS-printimisel pulbri värskendamist. Siin saad saadaolevad lisad sisse lülitada.</value>
   </data>
   <data name="InfoResinTankWear" xml:space="preserve">
     <value>Võta arvesse uue vaigu anuma maksumus. Vahetuse kulud jagatakse vastavalt seadme eluajale ning lisatakse vastavas proportsioonis igale kalkulatsioonile</value>
@@ -2225,7 +2225,7 @@
     <value>Email:</value>
   </data>
   <data name="LabelEnableLoggingRepetierServerPro" xml:space="preserve">
-    <value>Käsu saatmine WebSocketile: {0}Enable logging for Repetier Server Pro connection</value>
+    <value>Luba Repetier Server Pro ühenduse logimine</value>
   </data>
   <data name="LabelEnableSecureConnectionRepetierServerPro" xml:space="preserve">
     <value>Lubage turvaline ühendus (SSL)</value>
@@ -2468,7 +2468,7 @@
     <value>Düüsi temperatuur:</value>
   </data>
   <data name="LabelOccurredAtFormated" xml:space="preserve">
-    <value>At: {0}</value>
+    <value>Aeg: {0}</value>
   </data>
   <data name="LabelOrderIdMandatory" xml:space="preserve">
     <value>Tellimus:*</value>
@@ -2642,7 +2642,7 @@
     <value>Server:*</value>
   </data>
   <data name="LabelSettingKeysFoundForMigration" xml:space="preserve">
-    <value>Leitud seadete võtmed ülekandeks: </value>
+    <value>Leitud seadete võtmed ülekandeks:</value>
   </data>
   <data name="LabelShopUri" xml:space="preserve">
     <value>Poe aadress:</value>
@@ -2714,7 +2714,7 @@
     <value>Kasutatud isopropanool:</value>
   </data>
   <data name="LabelUsefulLifeYearsMandatory" xml:space="preserve">
-    <value>Tööiga aastates*: </value>
+    <value>Tööiga aastates*:</value>
   </data>
   <data name="LabelUseSavedCommands" xml:space="preserve">
     <value>Kasutage salvestatud käsku:</value>
@@ -2798,10 +2798,10 @@
     <value>Kihid</value>
   </data>
   <data name="LegalNoteOctoprint" xml:space="preserve">
-    <value>See ei ole Octoprindi ametlik tarkvara ega ole mingil moel seotud Octoprindi või Gina Häußge'iga. See sisaldab lihtsalt OctoPrindi API-d, et suhelda OctoPrindi serveriga.</value>
+    <value>See ei ole OctoPrinti ametlik tarkvara ega ole seotud OctoPrinti või selle omanikuga. Serveriga suhtlemiseks kasutatakse OctoPrinti REST API-t.</value>
   </data>
   <data name="LegalNoteRepetierServerPro" xml:space="preserve">
-    <value>This is not an official software of Repetier Server or associated in anyway with Repetier Server or its owner. It just includes the Repetier Server Rest-API in order to interact with your server.</value>
+    <value>See ei ole Repetier Serveri ametlik tarkvara ega ole seotud Repetier Serveri või selle omanikuga. Serveriga suhtlemiseks kasutatakse Repetier Serveri REST API-t.</value>
   </data>
   <data name="LENS" xml:space="preserve">
     <value>LENS</value>
@@ -3147,10 +3147,10 @@
     <value>Lisage nimi nagu teie töölaual näidatud. Tööriist asendab automaatselt tühikud alakriipsudega</value>
   </data>
   <data name="Note_AllSelectedMaterialsAreUsed" xml:space="preserve">
-    <value>Kui see valik on aktiivne siis kasutatakse arvutamisel kõiki selekteeritud materjale </value>
+    <value>Kui see valik on aktiivne siis kasutatakse arvutamisel kõiki selekteeritud materjale</value>
   </data>
   <data name="Note_CompanyInformation" xml:space="preserve">
-    <value>Kui aktiveeritud ja andmed on olemas siis lisatakse see info prindi kalkulatsiooni. </value>
+    <value>Kui aktiveeritud ja andmed on olemas siis lisatakse see info prindi kalkulatsiooni.</value>
   </data>
   <data name="Note_DatabaseMigration" xml:space="preserve">
     <value>Tähelepanu! Selle versiooniga minnakse üle andmebaasile kuhu salvestatakse kõik seaded. Selleks, et teie seaded alles jääks alustage ülekande protsessiga allpool.</value>
@@ -3186,7 +3186,7 @@
     <value>NPJ</value>
   </data>
   <data name="OctoPrint" xml:space="preserve">
-    <value>See ei ole Repetier Serveri ametlik tarkvara ega ole kuidagi seotud Repetier Serveri või selle omanikuga. See sisaldab lihtsalt Repetier Serveri Rest-API-d, et suhelda teie serveriga.</value>
+    <value>OctoPrint</value>
   </data>
   <data name="OctoPrintServerIsOffline" xml:space="preserve">
     <value>Es tundub, et teie OctoPrint server on võrguühenduseta. Palun kontrollige oma serverit ja proovige allpool uuesti ühendust luua.</value>
@@ -3516,7 +3516,7 @@
     <value>Teie Repetier Server Pro näib olevat offline. Palun kontrollige oma serverit ja proovige allpool uuesti ühendust luua.</value>
   </data>
   <data name="RepetierServerProIsOfflineOrNotConfigured" xml:space="preserve">
-    <value>It seems that either your Repetier Server Pro is offline or not configured probably in your settings.</value>
+    <value>Repetier Server Pro pole võrgus või on valesti seadistatud.</value>
   </data>
   <data name="Replace" xml:space="preserve">
     <value>Asendage</value>
@@ -3563,7 +3563,7 @@
     <value>Jätka</value>
   </data>
   <data name="Rotate3dModelAroundMouseDownPoint" xml:space="preserve">
-    <value>Pööra 3d mudel </value>
+    <value>Pööra 3d mudel</value>
   </data>
   <data name="Row" xml:space="preserve">
     <value>Rida</value>
@@ -3641,7 +3641,7 @@
     <value>Vali või lohista .gcode fail</value>
   </data>
   <data name="SelectPrinterToStartOctoPrintDashboard" xml:space="preserve">
-    <value />
+    <value>OctoPrinti juhtpaneeli avamiseks vali printer</value>
   </data>
   <data name="SelectPrinterToStartRepetierDashboard" xml:space="preserve">
     <value>Valige printer, et käivitada Repetier Serveri armatuurlaud</value>
@@ -3697,13 +3697,13 @@
     <value>Serverid</value>
   </data>
   <data name="SetFlow" xml:space="preserve">
-    <value>Set Flow</value>
+    <value>Määra vooluhulk</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Määra peamine parool</value>
   </data>
   <data name="SetSpeed" xml:space="preserve">
-    <value>Set Speed</value>
+    <value>Määra kiirus</value>
   </data>
   <data name="SetTemperature" xml:space="preserve">
     <value>Temperatuuri määramine</value>
@@ -3868,7 +3868,7 @@
     <comment>v1.3.9</comment>
   </data>
   <data name="ShowOctoPrintFeaturesInTool" xml:space="preserve">
-    <value>Näita OctoPrindi funktsioone tööriistas</value>
+    <value>Näita rakenduses OctoPrinti funktsioone</value>
   </data>
   <data name="Shutdown" xml:space="preserve">
     <value>Väljalülitamine</value>
@@ -3925,7 +3925,7 @@
     <value>Tarkvaraline tööriist arvutamaks täpselt 3D printimise hinda!</value>
   </data>
   <data name="SLS" xml:space="preserve">
-    <value>SLS </value>
+    <value>SLS</value>
   </data>
   <data name="Snapmakerjs" xml:space="preserve">
     <value>Snapmakerjs</value>
@@ -3996,7 +3996,7 @@
     <value>Tabelid</value>
   </data>
   <data name="TaglineYourAccount" xml:space="preserve">
-    <value>Sinu litsentsi number on seotud kontoga aadressil 'ar3dp.de'. Juhul kui sul on probleeme oma litentsi koodiga või soovid koodi vaadata või hallata siis kasuta all olevaid nuppe. </value>
+    <value>Sinu litsentsi number on seotud kontoga aadressil 'ar3dp.de'. Juhul kui sul on probleeme oma litentsi koodiga või soovid koodi vaadata või hallata siis kasuta all olevaid nuppe.</value>
   </data>
   <data name="TakeCuringCostsIntoAccount" xml:space="preserve">
     <value>Võta arvesse kuivatamise aeg?</value>
@@ -4057,7 +4057,7 @@
     <value>Timestamp</value>
   </data>
   <data name="Ton" xml:space="preserve">
-    <value>Ton</value>
+    <value>Tonn</value>
   </data>
   <data name="TooltipApiKeyRepetier" xml:space="preserve">
     <value>API võti...</value>
@@ -4078,7 +4078,7 @@
     <value>Kustuta kõik valitud kalkulatsioonid</value>
   </data>
   <data name="TooltipEnergyCosts" xml:space="preserve">
-    <value>kW/h hind sentides.</value>
+    <value>Hind sentides kWh kohta.</value>
   </data>
   <data name="TooltipFailRate" xml:space="preserve">
     <value>Kasutage seda liugurit, et valida soovitav ebaõnnestumise määr.</value>
@@ -4136,7 +4136,7 @@
     <value>Lisa valik kalkulatsioonile</value>
   </data>
   <data name="ToolTip_CostsMultiMaterialPrints" xml:space="preserve">
-    <value>Siin lõigus saate määrata mitme materjaliga printimise kulude seaded. Saate lisada igale käsitsi vahetatud materjalile kulunud kulu. </value>
+    <value>Siin lõigus saate määrata mitme materjaliga printimise kulude seaded. Saate lisada igale käsitsi vahetatud materjalile kulunud kulu.</value>
   </data>
   <data name="ToolTip_DeleteFiles" xml:space="preserve">
     <value>Kustuta fail(id)</value>
@@ -4145,7 +4145,7 @@
     <value>Redigeeri profiili</value>
   </data>
   <data name="ToolTip_EnergyPrice" xml:space="preserve">
-    <value>Ühe kW/h maksumus.</value>
+    <value>Ühe kWh maksumus.</value>
   </data>
   <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
     <value>Sisesta siia miinimum pulbri kogus (liitrites)</value>
@@ -4280,7 +4280,7 @@
     <value>Kasuta kaalu asemel ruumala kalkulatsiooni arvutamisel?</value>
   </data>
   <data name="UstId" xml:space="preserve">
-    <value>UstId</value>
+    <value>KMKR number</value>
   </data>
   <data name="Valid" xml:space="preserve">
     <value>Sobiv</value>
@@ -4361,7 +4361,7 @@
     <value>Sisestage oma api võti...</value>
   </data>
   <data name="Watermark_OutputFileFormat" xml:space="preserve">
-    <value>([filename])+([A-Za-z0-9-_.])+(.gcode|.goc|.g)$</value>
+    <value>([filename])+([A-Za-z0-9-_.])+(.gcode|.gco|.gc)$</value>
   </data>
   <data name="WebCam" xml:space="preserve">
     <value>WebCam</value>
@@ -4481,22 +4481,22 @@
     <value>Slicer käivitamine</value>
   </data>
   <data name="InfoFilamentDryer" xml:space="preserve">
-    <value />
+    <value>Arvestab filamendi kuivatamise kulusid.</value>
   </data>
   <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
-    <value />
+    <value>Kas arvestada filamendi kuivatamise kulusid?</value>
   </data>
   <data name="Hours" xml:space="preserve">
-    <value />
+    <value>Tunnid</value>
   </data>
   <data name="LabelPowerConsumption" xml:space="preserve">
-    <value />
+    <value>Võimsus:</value>
   </data>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
-    <value />
+    <value>Sisesta võimsus kilovattides (kW).</value>
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
-    <value />
+    <value>See funktsioon pole veel saadaval!</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="DialogSoftwareIsOpenSourceNowHeadline" xml:space="preserve">
@@ -4507,7 +4507,721 @@
     <value>Alates versioonist 1.6.0 on rakendus tasuta ja avatud lähtekoodiga. Kasutad rakendust omal vastutusel. Ootame GitHubis veateateid, ideid ja kaastööd.</value>
     <comment>1.6.0</comment>
   </data>
-  <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="OpenSource" xml:space="preserve">
+    <value>Avatud lähtekoodiga</value>
+  </data>
+  <data name="Afghanistan" xml:space="preserve">
+    <value>Afganistan</value>
+  </data>
+  <data name="Albania" xml:space="preserve">
+    <value>Albaania</value>
+  </data>
+  <data name="Algeria" xml:space="preserve">
+    <value>Alžeeria</value>
+  </data>
+  <data name="AmericanSamoa" xml:space="preserve">
+    <value>Ameerika Samoa</value>
+  </data>
+  <data name="Andorra" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="Angola" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="Anguilla" xml:space="preserve">
+    <value>Anguilla</value>
+  </data>
+  <data name="AntiguaAndBarbuda" xml:space="preserve">
+    <value>Antigua ja Barbuda</value>
+  </data>
+  <data name="ApplyHandlingFeePerFile" xml:space="preserve">
+    <value>Kas lisada töötlemistasu igale failile?</value>
+  </data>
+  <data name="Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Armenia" xml:space="preserve">
+    <value>Armeenia</value>
+  </data>
+  <data name="Aruba" xml:space="preserve">
+    <value>Aruba</value>
+  </data>
+  <data name="Australia" xml:space="preserve">
+    <value>Austraalia</value>
+  </data>
+  <data name="Austria" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="Azerbaijan" xml:space="preserve">
+    <value>Aserbaidžaan</value>
+  </data>
+  <data name="BahamasThe" xml:space="preserve">
+    <value>Bahama</value>
+  </data>
+  <data name="Bahrain" xml:space="preserve">
+    <value>Bahrein</value>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="Barbados" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="Belarus" xml:space="preserve">
+    <value>Valgevene</value>
+  </data>
+  <data name="Belgium" xml:space="preserve">
+    <value>Belgia</value>
+  </data>
+  <data name="Belize" xml:space="preserve">
+    <value>Belize</value>
+  </data>
+  <data name="Benin" xml:space="preserve">
+    <value>Benin</value>
+  </data>
+  <data name="Bermuda" xml:space="preserve">
+    <value>Bermuda</value>
+  </data>
+  <data name="Bhutan" xml:space="preserve">
+    <value>Bhutan</value>
+  </data>
+  <data name="Bolivia" xml:space="preserve">
+    <value>Boliivia</value>
+  </data>
+  <data name="BosniaAndHerzegovina" xml:space="preserve">
+    <value>Bosnia ja Hertsegoviina</value>
+  </data>
+  <data name="Botswana" xml:space="preserve">
+    <value>Botswana</value>
+  </data>
+  <data name="Brazil" xml:space="preserve">
+    <value>Brasiilia</value>
+  </data>
+  <data name="BritishVirginIs" xml:space="preserve">
+    <value>Briti Neitsisaared</value>
+  </data>
+  <data name="Brunei" xml:space="preserve">
+    <value>Brunei</value>
+  </data>
+  <data name="Bulgaria" xml:space="preserve">
+    <value>Bulgaaria</value>
+  </data>
+  <data name="BurkinaFaso" xml:space="preserve">
+    <value>Burkina Faso</value>
+  </data>
+  <data name="Burma" xml:space="preserve">
+    <value>Myanmar (Birma)</value>
+  </data>
+  <data name="Burundi" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="Cambodia" xml:space="preserve">
+    <value>Kambodža</value>
+  </data>
+  <data name="Cameroon" xml:space="preserve">
+    <value>Kamerun</value>
+  </data>
+  <data name="Canada" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="CapeVerde" xml:space="preserve">
+    <value>Roheneemesaared</value>
+  </data>
+  <data name="CaymanIslands" xml:space="preserve">
+    <value>Kaimanisaared</value>
+  </data>
+  <data name="CentralAfricanRep" xml:space="preserve">
+    <value>Kesk-Aafrika Vabariik</value>
+  </data>
+  <data name="Chad" xml:space="preserve">
+    <value>Tšaad</value>
+  </data>
+  <data name="Chile" xml:space="preserve">
+    <value>Tšiili</value>
+  </data>
+  <data name="China" xml:space="preserve">
+    <value>Hiina</value>
+  </data>
+  <data name="Colombia" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="CommonCosts" xml:space="preserve">
+    <value>Üldkulud</value>
+  </data>
+  <data name="Comoros" xml:space="preserve">
+    <value>Komoorid</value>
+  </data>
+  <data name="CongoDemRep" xml:space="preserve">
+    <value>Kongo DV</value>
+  </data>
+  <data name="CongoRepubofthe" xml:space="preserve">
+    <value>Kongo Vabariik</value>
+  </data>
+  <data name="CookIslands" xml:space="preserve">
+    <value>Cooki saared</value>
+  </data>
+  <data name="CostaRica" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="CotedIvoire" xml:space="preserve">
+    <value>Elevandiluurannik</value>
+  </data>
+  <data name="Croatia" xml:space="preserve">
+    <value>Horvaatia</value>
+  </data>
+  <data name="Cuba" xml:space="preserve">
+    <value>Kuuba</value>
+  </data>
+  <data name="Cyprus" xml:space="preserve">
+    <value>Küpros</value>
+  </data>
+  <data name="CzechRepublic" xml:space="preserve">
+    <value>Tšehhi</value>
+  </data>
+  <data name="Denmark" xml:space="preserve">
+    <value>Taani</value>
+  </data>
+  <data name="Djibouti" xml:space="preserve">
+    <value>Djibouti</value>
+  </data>
+  <data name="Dominica" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="DominicanRepublic" xml:space="preserve">
+    <value>Dominikaani Vabariik</value>
+  </data>
+  <data name="EastTimor" xml:space="preserve">
+    <value>Ida-Timor</value>
+  </data>
+  <data name="Ecuador" xml:space="preserve">
+    <value>Ecuador</value>
+  </data>
+  <data name="Egypt" xml:space="preserve">
+    <value>Egiptus</value>
+  </data>
+  <data name="ElSalvador" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="EquatorialGuinea" xml:space="preserve">
+    <value>Ekvatoriaal-Guinea</value>
+  </data>
+  <data name="Eritrea" xml:space="preserve">
+    <value>Eritrea</value>
+  </data>
+  <data name="Estonia" xml:space="preserve">
+    <value>Eesti</value>
+  </data>
+  <data name="Ethiopia" xml:space="preserve">
+    <value>Etioopia</value>
+  </data>
+  <data name="ExcludeHandlingFeeFromMarginCalculation" xml:space="preserve">
+    <value>Kas jätta töötlemistasu kasumimarginaali arvutusest välja?</value>
+  </data>
+  <data name="FaroeIslands" xml:space="preserve">
+    <value>Fääri saared</value>
+  </data>
+  <data name="Fiji" xml:space="preserve">
+    <value>Fidži</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fail</value>
+  </data>
+  <data name="Finland" xml:space="preserve">
+    <value>Soome</value>
+  </data>
+  <data name="France" xml:space="preserve">
+    <value>Prantsusmaa</value>
+  </data>
+  <data name="FrenchGuiana" xml:space="preserve">
+    <value>Prantsuse Guajaana</value>
+  </data>
+  <data name="FrenchPolynesia" xml:space="preserve">
+    <value>Prantsuse Polüneesia</value>
+  </data>
+  <data name="Gabon" xml:space="preserve">
+    <value>Gabon</value>
+  </data>
+  <data name="GambiaThe" xml:space="preserve">
+    <value>Gambia</value>
+  </data>
+  <data name="GazaStrip" xml:space="preserve">
+    <value>Gaza sektor</value>
+  </data>
+  <data name="Georgia" xml:space="preserve">
+    <value>Gruusia</value>
+  </data>
+  <data name="Germany" xml:space="preserve">
+    <value>Saksamaa</value>
+  </data>
+  <data name="Ghana" xml:space="preserve">
+    <value>Ghana</value>
+  </data>
+  <data name="Gibraltar" xml:space="preserve">
+    <value>Gibraltar</value>
+  </data>
+  <data name="Greece" xml:space="preserve">
+    <value>Kreeka</value>
+  </data>
+  <data name="Greenland" xml:space="preserve">
+    <value>Gröönimaa</value>
+  </data>
+  <data name="Grenada" xml:space="preserve">
+    <value>Grenada</value>
+  </data>
+  <data name="Guadeloupe" xml:space="preserve">
+    <value>Guadeloupe</value>
+  </data>
+  <data name="Guam" xml:space="preserve">
+    <value>Guam</value>
+  </data>
+  <data name="Guatemala" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="Guernsey" xml:space="preserve">
+    <value>Guernsey</value>
+  </data>
+  <data name="Guinea" xml:space="preserve">
+    <value>Guinea</value>
+  </data>
+  <data name="GuineaBissau" xml:space="preserve">
+    <value>Guinea-Bissau</value>
+  </data>
+  <data name="Guyana" xml:space="preserve">
+    <value>Guyana</value>
+  </data>
+  <data name="Haiti" xml:space="preserve">
+    <value>Haiti</value>
+  </data>
+  <data name="Honduras" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="HongKong" xml:space="preserve">
+    <value>Hongkongi erihalduspiirkond</value>
+  </data>
+  <data name="Hungary" xml:space="preserve">
+    <value>Ungari</value>
+  </data>
+  <data name="Iceland" xml:space="preserve">
+    <value>Island</value>
+  </data>
+  <data name="India" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="Indonesia" xml:space="preserve">
+    <value>Indoneesia</value>
+  </data>
+  <data name="Iran" xml:space="preserve">
+    <value>Iraan</value>
+  </data>
+  <data name="Iraq" xml:space="preserve">
+    <value>Iraak</value>
+  </data>
+  <data name="Ireland" xml:space="preserve">
+    <value>Iirimaa</value>
+  </data>
+  <data name="IsleofMan" xml:space="preserve">
+    <value>Mani saar</value>
+  </data>
+  <data name="Israel" xml:space="preserve">
+    <value>Iisrael</value>
+  </data>
+  <data name="Italy" xml:space="preserve">
+    <value>Itaalia</value>
+  </data>
+  <data name="Jamaica" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="Japan" xml:space="preserve">
+    <value>Jaapan</value>
+  </data>
+  <data name="Jersey" xml:space="preserve">
+    <value>Jersey</value>
+  </data>
+  <data name="Jordan" xml:space="preserve">
+    <value>Jordaania</value>
+  </data>
+  <data name="Kazakhstan" xml:space="preserve">
+    <value>Kasahstan</value>
+  </data>
+  <data name="Kenya" xml:space="preserve">
+    <value>Keenia</value>
+  </data>
+  <data name="Kiribati" xml:space="preserve">
+    <value>Kiribati</value>
+  </data>
+  <data name="KoreaNorth" xml:space="preserve">
+    <value>Põhja-Korea</value>
+  </data>
+  <data name="KoreaSouth" xml:space="preserve">
+    <value>Lõuna-Korea</value>
+  </data>
+  <data name="Kuwait" xml:space="preserve">
+    <value>Kuveit</value>
+  </data>
+  <data name="Kyrgyzstan" xml:space="preserve">
+    <value>Kõrgõzstan</value>
+  </data>
+  <data name="Laos" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="Latvia" xml:space="preserve">
+    <value>Läti</value>
+  </data>
+  <data name="Lebanon" xml:space="preserve">
+    <value>Liibanon</value>
+  </data>
+  <data name="Lesotho" xml:space="preserve">
+    <value>Lesotho</value>
+  </data>
+  <data name="Liberia" xml:space="preserve">
+    <value>Libeeria</value>
+  </data>
+  <data name="Libya" xml:space="preserve">
+    <value>Liibüa</value>
+  </data>
+  <data name="Liechtenstein" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="Lithuania" xml:space="preserve">
+    <value>Leedu</value>
+  </data>
+  <data name="Luxembourg" xml:space="preserve">
+    <value>Luksemburg</value>
+  </data>
+  <data name="Macau" xml:space="preserve">
+    <value>Macau erihalduspiirkond</value>
+  </data>
+  <data name="Macedonia" xml:space="preserve">
+    <value>Põhja-Makedoonia</value>
+  </data>
+  <data name="Madagascar" xml:space="preserve">
+    <value>Madagaskar</value>
+  </data>
+  <data name="Malawi" xml:space="preserve">
+    <value>Malawi</value>
+  </data>
+  <data name="Malaysia" xml:space="preserve">
+    <value>Malaisia</value>
+  </data>
+  <data name="Maldives" xml:space="preserve">
+    <value>Maldiivid</value>
+  </data>
+  <data name="Mali" xml:space="preserve">
+    <value>Mali</value>
+  </data>
+  <data name="Malta" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="MarshallIslands" xml:space="preserve">
+    <value>Marshalli Saared</value>
+  </data>
+  <data name="Martinique" xml:space="preserve">
+    <value>Martinique</value>
+  </data>
+  <data name="Mauritania" xml:space="preserve">
+    <value>Mauritaania</value>
+  </data>
+  <data name="Mauritius" xml:space="preserve">
+    <value>Mauritius</value>
+  </data>
+  <data name="Mayotte" xml:space="preserve">
+    <value>Mayotte</value>
+  </data>
+  <data name="Mexico" xml:space="preserve">
+    <value>Mehhiko</value>
+  </data>
+  <data name="MicronesiaFedSt" xml:space="preserve">
+    <value>Mikroneesia</value>
+  </data>
+  <data name="Moldova" xml:space="preserve">
+    <value>Moldova</value>
+  </data>
+  <data name="Monaco" xml:space="preserve">
+    <value>Monaco</value>
+  </data>
+  <data name="Mongolia" xml:space="preserve">
+    <value>Mongoolia</value>
+  </data>
+  <data name="Montserrat" xml:space="preserve">
+    <value>Montserrat</value>
+  </data>
+  <data name="Morocco" xml:space="preserve">
+    <value>Maroko</value>
+  </data>
+  <data name="Mozambique" xml:space="preserve">
+    <value>Mosambiik</value>
+  </data>
+  <data name="Namibia" xml:space="preserve">
+    <value>Namiibia</value>
+  </data>
+  <data name="Nauru" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="Nepal" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="Netherlands" xml:space="preserve">
+    <value>Holland</value>
+  </data>
+  <data name="NetherlandsAntilles" xml:space="preserve">
+    <value>Hollandi Antillid</value>
+  </data>
+  <data name="NewCaledonia" xml:space="preserve">
+    <value>Uus-Kaledoonia</value>
+  </data>
+  <data name="NewZealand" xml:space="preserve">
+    <value>Uus-Meremaa</value>
+  </data>
+  <data name="Nicaragua" xml:space="preserve">
+    <value>Nicaragua</value>
+  </data>
+  <data name="Niger" xml:space="preserve">
+    <value>Niger</value>
+  </data>
+  <data name="Nigeria" xml:space="preserve">
+    <value>Nigeeria</value>
+  </data>
+  <data name="NMarianaIslands" xml:space="preserve">
+    <value>Põhja-Mariaanid</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Ei</value>
+  </data>
+  <data name="Norway" xml:space="preserve">
+    <value>Norra</value>
+  </data>
+  <data name="Oman" xml:space="preserve">
+    <value>Omaan</value>
+  </data>
+  <data name="Pakistan" xml:space="preserve">
+    <value>Pakistan</value>
+  </data>
+  <data name="Palau" xml:space="preserve">
+    <value>Belau</value>
+  </data>
+  <data name="Panama" xml:space="preserve">
+    <value>Panama</value>
+  </data>
+  <data name="PapuaNewGuinea" xml:space="preserve">
+    <value>Paapua Uus-Guinea</value>
+  </data>
+  <data name="Paraguay" xml:space="preserve">
+    <value>Paraguay</value>
+  </data>
+  <data name="Peru" xml:space="preserve">
+    <value>Peruu</value>
+  </data>
+  <data name="Philippines" xml:space="preserve">
+    <value>Filipiinid</value>
+  </data>
+  <data name="Poland" xml:space="preserve">
+    <value>Poola</value>
+  </data>
+  <data name="Portugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="PuertoRico" xml:space="preserve">
+    <value>Puerto Rico</value>
+  </data>
+  <data name="Qatar" xml:space="preserve">
+    <value>Katar</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Réunion</value>
+  </data>
+  <data name="Romania" xml:space="preserve">
+    <value>Rumeenia</value>
+  </data>
+  <data name="Russia" xml:space="preserve">
+    <value>Venemaa</value>
+  </data>
+  <data name="Rwanda" xml:space="preserve">
+    <value>Rwanda</value>
+  </data>
+  <data name="SaintHelena" xml:space="preserve">
+    <value>Saint Helena</value>
+  </data>
+  <data name="SaintKittsAndNevis" xml:space="preserve">
+    <value>Saint Kitts ja Nevis</value>
+  </data>
+  <data name="SaintLucia" xml:space="preserve">
+    <value>Saint Lucia</value>
+  </data>
+  <data name="SaintVincentandtheGrenadines" xml:space="preserve">
+    <value>Saint Vincent ja Grenadiinid</value>
+  </data>
+  <data name="Samoa" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="SanMarino" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="SaoTomeAndPrincipe" xml:space="preserve">
+    <value>São Tomé ja Príncipe</value>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>Saudi Araabia</value>
+  </data>
+  <data name="Senegal" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="Serbia" xml:space="preserve">
+    <value>Serbia</value>
+  </data>
+  <data name="Seychelles" xml:space="preserve">
+    <value>Seišellid</value>
+  </data>
+  <data name="SierraLeone" xml:space="preserve">
+    <value>Sierra Leone</value>
+  </data>
+  <data name="Singapore" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Slovakia" xml:space="preserve">
+    <value>Slovakkia</value>
+  </data>
+  <data name="Slovenia" xml:space="preserve">
+    <value>Sloveenia</value>
+  </data>
+  <data name="SolomonIslands" xml:space="preserve">
+    <value>Saalomoni Saared</value>
+  </data>
+  <data name="Somalia" xml:space="preserve">
+    <value>Somaalia</value>
+  </data>
+  <data name="SouthAfrica" xml:space="preserve">
+    <value>Lõuna-Aafrika Vabariik</value>
+  </data>
+  <data name="Spain" xml:space="preserve">
+    <value>Hispaania</value>
+  </data>
+  <data name="SriLanka" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="StPierreMiquelon" xml:space="preserve">
+    <value>Saint-Pierre ja Miquelon</value>
+  </data>
+  <data name="Sudan" xml:space="preserve">
+    <value>Sudaan</value>
+  </data>
+  <data name="Suriname" xml:space="preserve">
+    <value>Suriname</value>
+  </data>
+  <data name="Swaziland" xml:space="preserve">
+    <value>Svaasimaa</value>
+  </data>
+  <data name="Sweden" xml:space="preserve">
+    <value>Rootsi</value>
+  </data>
+  <data name="Switzerland" xml:space="preserve">
+    <value>Šveits</value>
+  </data>
+  <data name="Syria" xml:space="preserve">
+    <value>Süüria</value>
+  </data>
+  <data name="Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Tajikistan" xml:space="preserve">
+    <value>Tadžikistan</value>
+  </data>
+  <data name="Tanzania" xml:space="preserve">
+    <value>Tansaania</value>
+  </data>
+  <data name="Thailand" xml:space="preserve">
+    <value>Tai</value>
+  </data>
+  <data name="Togo" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="Tonga" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
+    <value>Vali, kas töötlemistasu lisatakse igale failile või ainult üks kord arvutuse kohta.</value>
+  </data>
+  <data name="TrinidadAndTobago" xml:space="preserve">
+    <value>Trinidad ja Tobago</value>
+  </data>
+  <data name="Tunisia" xml:space="preserve">
+    <value>Tuneesia</value>
+  </data>
+  <data name="Turkey" xml:space="preserve">
+    <value>Türgi</value>
+  </data>
+  <data name="Turkmenistan" xml:space="preserve">
+    <value>Türkmenistan</value>
+  </data>
+  <data name="TurksCaicosIs" xml:space="preserve">
+    <value>Turks ja Caicos</value>
+  </data>
+  <data name="Tuvalu" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="Uganda" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="Ukraine" xml:space="preserve">
+    <value>Ukraina</value>
+  </data>
+  <data name="UnitedArabEmirates" xml:space="preserve">
+    <value>Araabia Ühendemiraadid</value>
+  </data>
+  <data name="UnitedKingdom" xml:space="preserve">
+    <value>Ühendkuningriik</value>
+  </data>
+  <data name="UnitedStates" xml:space="preserve">
+    <value>Ameerika Ühendriigid</value>
+  </data>
+  <data name="Uruguay" xml:space="preserve">
+    <value>Uruguay</value>
+  </data>
+  <data name="Uzbekistan" xml:space="preserve">
+    <value>Usbekistan</value>
+  </data>
+  <data name="Vanuatu" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="Venezuela" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="Vietnam" xml:space="preserve">
+    <value>Vietnam</value>
+  </data>
+  <data name="VirginIslands" xml:space="preserve">
+    <value>USA Neitsisaared</value>
+  </data>
+  <data name="WallisandFutuna" xml:space="preserve">
+    <value>Wallis ja Futuna</value>
+  </data>
+  <data name="WestBank" xml:space="preserve">
+    <value>Läänekallas</value>
+  </data>
+  <data name="WesternSahara" xml:space="preserve">
+    <value>Lääne-Sahara</value>
+  </data>
+  <data name="Yemen" xml:space="preserve">
+    <value>Jeemen</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Jah</value>
+  </data>
+  <data name="Zambia" xml:space="preserve">
+    <value>Sambia</value>
+  </data>
+  <data name="Zimbabwe" xml:space="preserve">
+    <value>Zimbabwe</value>
+  </data>
+  <data name="CreateCopies" xml:space="preserve">
+    <value>Loo koopiad</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundHeadline" xml:space="preserve">
+    <value>Töölehti ei leitud</value>
+  </data>
+  <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
+    <value>Valitud mallifailis ei leitud ühtegi Exceli töölehte. Veendu, et fail pole Excelis avatud ega teise protsessi poolt lukustatud, ja proovi uuesti.</value>
   </data>
 </root>
