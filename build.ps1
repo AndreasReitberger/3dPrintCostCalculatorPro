@@ -25,7 +25,7 @@ if (Test-Path -Path $BuildPath) {
 
 # Update the version based on the current date (e.g. 2021.2.15.0)
 $Date = Get-Date
-$Patch = 0
+$Patch = 1
 $VersionString = "$($Date.Year).$($Date.Month).$($Date.Day).$Patch"
 $VersionString = "1.6.0.$Patch"
 
