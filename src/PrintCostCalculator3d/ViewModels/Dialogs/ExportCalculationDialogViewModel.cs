@@ -57,7 +57,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         public ExportCalculationDialogViewModel(
             Action<ExportCalculationDialogViewModel> saveCommand,
             Action<ExportCalculationDialogViewModel> cancelHandler,
-            ObservableCollection<Calculation3d> calculations,
+            ObservableCollection<Calculation3dEnhanced> calculations,
             ExporterTarget target,
             IDialogCoordinator dialogCoordinator
             ) : base(dialogCoordinator)

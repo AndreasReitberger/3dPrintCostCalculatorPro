@@ -29,6 +29,25 @@ namespace PrintCostCalculator3d
         [ObservableProperty]
         public partial Workstep? Workstep { get; set; }
 
+        [ObservableProperty]
+        public partial double Duration { get; set; }
+
+        public WorkstepUsage CreateUsage()
+        {
+            var step = Workstep ?? throw new InvalidOperationException();
+            bool hourly = step.CalculationType == CalculationType.PerHour;
+            var parameter = new WorkstepUsageParameter
+            {
+                ParameterType = hourly ? WorkstepUsageParameterType.Duration : WorkstepUsageParameterType.Quantity,
+                Value = hourly ? Duration : 1
+            };
+            return new WorkstepUsage
+            {
+                WorkstepId = step.Id, Workstep = step,
+                UsageParameterId = parameter.Id, UsageParameter = parameter
+            };
+        }
+
         public WorkstepViewInfo()
         {
 

@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
-using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Resources.Localization;

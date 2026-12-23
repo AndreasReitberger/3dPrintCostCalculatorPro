@@ -284,7 +284,7 @@
                             <Controls:NumericUpDown Minimum="0" Margin="5"
                                                 DockPanel.Dock="Left"
                                                 HorizontalAlignment="Stretch" Width="Auto"
-                                                Value="{Binding Workstep.Duration, UpdateSourceTrigger=PropertyChanged}"
+                                                Value="{Binding Duration, UpdateSourceTrigger=PropertyChanged}"
                                                 ToolTip="{x:Static localization:Strings.TooltipWorkstepDuration}">
                                 <Controls:NumericUpDown.Style>
                                     <Style TargetType="{x:Type Controls:NumericUpDown}" BasedOn="{StaticResource DefaultNumericUpDown}">

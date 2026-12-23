@@ -113,7 +113,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 {
                     try
                     {
-                        Calculation3d temp = new();
+                        Calculation3dEnhanced temp = new();
                         string fileExtension = Path.GetExtension(openFileDialog.FileName);
                         switch (fileExtension)
                         {
@@ -705,14 +705,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                         // Either use the volume or the weight
                         double volume = -1;
-                        ModelWeight? weight = null;
+                        File3dWeight? weight = null;
                         if (instance.UseVolumeForCalculation)
                         {
                             volume = instance.Volume;
                         }
                         else
                         {
-                            weight = new ModelWeight()
+                            weight = new File3dWeight()
                             {
                                 Weight = instance.Weight,
                                 Unit = instance.Unit
@@ -758,7 +758,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculationsView is not null ?
+                ObservableCollection<Calculation3dEnhanced> calculations = SelectedCalculationsView is not null ?
                     [.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(i => i.Calculation).ToList()] :
                     [];
                 if (calculations.Count == 0) return;
@@ -864,7 +864,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation)
+                if (calc is not Calculation3dEnhanced currentCalculation)
                 {
                     return;
                 }
@@ -921,7 +921,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         FileInfo info = new(filePath);
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations = [currentCalculation];
+                            ObservableCollection<Calculation3dEnhanced> calculations = [currentCalculation];
                             bool result = ExcelHandler.ExportCaclulations(calculations, filePath, CultureInfo.CurrentCulture, false);
                             if (result)
                             {
@@ -965,7 +965,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation)
+                if (calc is not Calculation3dEnhanced currentCalculation)
                 {
                     return;
                 }
@@ -1021,7 +1021,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation)
+                if (calc is not Calculation3dEnhanced currentCalculation)
                 {
                     return;
                 }
@@ -1155,14 +1155,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
                     // Either use the volume or the weight
                     double volume = -1;
-                    ModelWeight? weight = null;
+                    File3dWeight? weight = null;
                     if (instance.UseVolumeForCalculation)
                     {
                         volume = instance.Volume;
                     }
                     else
                     {
-                        weight = new ModelWeight()
+                        weight = new File3dWeight()
                         {
                             Weight = instance.Weight,
                             Unit = instance.Unit
@@ -1382,7 +1382,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                             continue;
                         }
                     }
-                    foreach (File3d file in instance.SelectedFiles)
+                    foreach (File3d file in instance.SelectedFiles.OfType<FileViewInfo>().Select(v => v.File).OfType<File3d>())
                     {
                         try
                         {
@@ -1399,7 +1399,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                                 if (newFile is not null)
                                 {
                                     newFile.Id = Guid.NewGuid();
-                                    newFile.CalculationId = Guid.Empty;
                                     newFile.Quantity = 1;
                                     await DispatchManager.UpdateUIThreadSaveAsync(() => Files?.Add(newFile));
                                 }

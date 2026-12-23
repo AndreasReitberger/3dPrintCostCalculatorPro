@@ -134,15 +134,6 @@ namespace PrintCostCalculator3d
                     DatabaseHandler.Instance = new DatabaseHandler(database);
                     if (DatabaseHandler.Instance.IsInitialized)
                     {
-                        try
-                        {
-                            // Try to update the tables if needed
-                            //DatabaseHandler.Instance.UpdateTable(typeof(Calculation3d));
-                        }
-                        catch (Exception exc)
-                        {
-                            EventManager.Instance.LogError(exc);
-                        }
                         LogHelper.LogInfoThreadSave(logger, $"Database successfully initialized: {database}");
                         //EventManager.Instance.LogInfo(new AppInfoEvent() { Message = $"Database successfully initialized: {database}" });
                     }
@@ -158,12 +149,12 @@ namespace PrintCostCalculator3d
                 }
                 catch (Exception exc)
                 {
-                    //var tables = DatabaseHandler.Instance.GetTableMappings(database);
-                    //var attributes = tables.FirstOrDefault(mapping => mapping.TableName == "calculationattributes");
-                    //await DatabaseHandler.Instance.ClearTableAsync(attributes);
-                    //await DatabaseHandler.Instance.TryDropTableAsync(attributes);
                     LogHelper.LogErrorThreadSave(logger, $"Database failed to initialize: {dataPath}\nException: {exc.Message}");
                     Models.EventLogger.EventManager.Instance.LogError(exc);
+                    System.Windows.MessageBox.Show(exc.Message, PrintCostCalculator3d.Resources.Localization.Strings.DialogExceptionHeadline,
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    Shutdown(1);
+                    return;
                 }
                 // Load localization (requires settings to be loaded first)               
                 string cultureCode = DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Localization_CultureCode, GlobalStaticConfiguration.DefaultLanguageCode)

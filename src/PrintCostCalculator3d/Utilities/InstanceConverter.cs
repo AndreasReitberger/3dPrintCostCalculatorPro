@@ -1,7 +1,6 @@
 ﻿using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.Repetier;
-using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using HelixToolkit.Wpf.SharpDX;
@@ -147,14 +146,11 @@ namespace PrintCostCalculator3d.Utilities
                 temp.Manufacturer = instance.Manufacturer;
                 temp.MaterialType = instance.MaterialFamily;
                 temp.Model = instance.Model;
-                temp.UseFixedMachineHourRating = false;
-                temp.HourlyMachineRate = temp.UseFixedMachineHourRating
-                    ? new HourlyMachineRate()
-                    {
-                        PrinterId = instance.Id,
-                        FixMachineHourRate = instance.MachineHourRate,
-                    }
-                    : instance.MachineHourRateCalculation;
+                temp.HourlyMachineRate = instance.MachineHourRateCalculation ?? new HourlyMachineRate
+                {
+                    PrinterId = instance.Id,
+                    FixMachineHourRate = instance.MachineHourRate,
+                };
                 temp.Width = instance.Width;
                 temp.Depth = instance.Depth;
                 temp.Height = instance.Height;
@@ -336,14 +332,14 @@ namespace PrintCostCalculator3d.Utilities
             try
             {
                 double volume = -1;
-                ModelWeight weight = null;
+                File3dWeight weight = null;
                 if (instance.UseVolumeForCalculation)
                 {
                     volume = instance.Volume;
                 }
                 else
                 {
-                    weight = new ModelWeight()
+                    weight = new File3dWeight()
                     {
                         Weight = instance.Weight,
                         Unit = instance.Unit

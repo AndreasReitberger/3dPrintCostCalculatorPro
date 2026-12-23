@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;

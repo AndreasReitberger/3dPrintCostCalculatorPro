@@ -70,6 +70,9 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         #endregion
 
         #region Files
+        [ObservableProperty]
+        public partial List<FileViewInfo> SavedFiles { get; set; } = [];
+
 
         [ObservableProperty]
         public partial File3d? File { get; set; }
@@ -332,6 +335,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
         async Task OnDialogVisibleAsync()
         {
             List<File3d> files = await DatabaseHandler.Instance.GetFilesWithChildrenAsync();
+            var links = await DatabaseHandler.Instance.GetFileLinksAsync();
             await DispatchManager.UpdateUIThreadSaveAsync(() =>
             {
                 Gcodes = SharedCalculatorInstance.GcodeFiles;
@@ -340,7 +344,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 StlFiles = SharedCalculatorInstance.StlFiles;
                 StlFiles.CollectionChanged += StlFiles_CollectionChanged;
 
-                Files = new(files ?? []);
+                SavedFiles = [.. files.Select(f => new FileViewInfo { File = f, Group = links.GetValueOrDefault(f.Id, string.Empty) })];
             });
         }
         #endregion

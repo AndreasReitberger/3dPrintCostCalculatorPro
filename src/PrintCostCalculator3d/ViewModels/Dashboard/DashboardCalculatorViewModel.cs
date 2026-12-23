@@ -170,8 +170,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         #region Calculation
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanBeSaved))]
-        public partial Calculation3d? Calculation { get; set; }
-        partial void OnCalculationChanged(Calculation3d? value) => SharedCalculatorInstance.Calculation = value;
+        public partial Calculation3dEnhanced? Calculation { get; set; }
+        partial void OnCalculationChanged(Calculation3dEnhanced? value) => SharedCalculatorInstance.Calculation = value;
 
         public bool CanBeSaved => Calculation is not null;
 
@@ -259,8 +259,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(TotalPrice))]
         [NotifyPropertyChangedFor(nameof(TotalPrintTime))]
-        public new partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
-        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value) => SharedCalculatorInstance.SharedCalculations = value;
+        public new partial ObservableCollection<Calculation3dEnhanced> Calculations { get; set; } = [];
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3dEnhanced> value) => SharedCalculatorInstance.SharedCalculations = value;
 
         public double TotalPrice => Calculations?.Sum(calc => calc.TotalCosts) ?? 0;
 
@@ -1063,7 +1063,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             //WeakReferenceMessenger.Default.Register<GcodesChangedMessage>(this, GcodesChangedAction);
             WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
-            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, Calculation3d>(this, static async (r, m) => await r.CalculationReceivedAsync(m));
+            WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, Calculation3dEnhanced>(this, static async (r, m) => await r.CalculationReceivedAsync(m));
             WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, CalculationsChangedMessage>(this, static (r, m) => r.CalculationsChangedAction(m));
             WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, GcodesParseMessage>(this, static async (r, m) => await r.GcodeParseActionAsync(m));
             WeakReferenceMessenger.Default.Register<DashboardCalculatorViewModel, CalculationActionMessage>(this, static async (r, m) => await r.CalculationActionAsync(m));
@@ -1078,7 +1078,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
             }
         }
-        async Task CalculationReceivedAsync(Calculation3d msg)
+        async Task CalculationReceivedAsync(Calculation3dEnhanced msg)
         {
             if (msg is not null)
             {
@@ -1223,7 +1223,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
                         break;
                     case MessagingAction.Remove:
-                        Calculation3d? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
+                        Calculation3dEnhanced? calculation = Calculations.FirstOrDefault(calc => calc.Id == msg.Calculation.Id);
                         if (calculation is not null)
                         {
                             _ = Calculations.Remove(calculation);
@@ -1251,14 +1251,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         return;
                     }
-                    Calculation3d? calc = Calculations.FirstOrDefault(c => c.Id == msg.CalculationId);
+                    Calculation3dEnhanced? calc = Calculations.FirstOrDefault(c => c.Id == msg.CalculationId);
                     if (calc is null)
                     {
                         return;
                     }
                     if (!calc.IsCalculated)
                     {
-                        calc.CalculateCosts();
+                        calc.Recalculate();
                     }
                     switch (msg.Action)
                     {
@@ -1336,7 +1336,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         case NotifyCollectionChangedAction.Add:
                             foreach (object? calc in e?.NewItems)
                             {
-                                Calculation3d newItem = (Calculation3d)calc;
+                                Calculation3dEnhanced newItem = (Calculation3dEnhanced)calc;
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.AddCalculation(newItem);
@@ -1347,7 +1347,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         case NotifyCollectionChangedAction.Remove:
                             foreach (object? calc in e?.OldItems)
                             {
-                                Calculation3d newItem = (Calculation3d)calc;
+                                Calculation3dEnhanced newItem = (Calculation3dEnhanced)calc;
                                 if (newItem == null)
                                     continue;
                                 SharedCalculatorInstance.RemoveCalculation(newItem);
@@ -1419,10 +1419,10 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     case NotifyCollectionChangedAction.Add:
                         if (e.NewItems is not null)
                         {
-                            foreach (Calculation3d calc in e.NewItems)
+                            foreach (Calculation3dEnhanced calc in e.NewItems)
                             {
                                 // Check if item has not been added already
-                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3dEnhanced? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item is not null) continue;
                                 Calculations.Add(calc);
                             }
@@ -1431,9 +1431,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     case NotifyCollectionChangedAction.Remove:
                         if (e.OldItems is not null)
                         {
-                            foreach (Calculation3d calc in e.OldItems)
+                            foreach (Calculation3dEnhanced calc in e.OldItems)
                             {
-                                Calculation3d? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
+                                Calculation3dEnhanced? item = Calculations.FirstOrDefault(c => c.Id == calc.Id);
                                 if (item == null) continue;
                                 Calculations.Remove(item);
                             }
@@ -1643,7 +1643,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Calculation3d> selection = [.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation).ToList()];
+                ObservableCollection<Calculation3dEnhanced> selection = [.. SelectedCalculationsView.OfType<CalculationViewInfo>().ToList().Select(calc => calc.Calculation).ToList()];
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconMaterial { Kind = PackIconMaterialKind.Calculator });
                 CalculationViews = new CollectionViewSource
@@ -1695,7 +1695,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             Application.Current.Dispatcher.Invoke(() =>
             {
-                ObservableCollection<Workstep> selection = [.. SelectedWorkstepsView.OfType<WorkstepViewInfo>().ToList().Select(ws => ws.Workstep).ToList()];
+                var selection = SelectedWorkstepsView.OfType<WorkstepViewInfo>()
+                    .Where(view => view.Workstep != null).DistinctBy(view => view.Workstep!.Id)
+                    .ToDictionary(view => view.Workstep!.Id, view => view.Duration);
                 Canvas c = new();
                 _ = c.Children.Add(new PackIconModern { Kind = PackIconModernKind.Clock });
                 WorkstepViews = new CollectionViewSource
@@ -1704,6 +1706,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     {
                         Name = p.Name,
                         Workstep = p,
+                        Duration = selection.GetValueOrDefault(p.Id),
                         Icon = c,
                         Group = (WorkstepType)Enum.Parse(typeof(WorkstepType), p.Type.ToString()),
                     }).ToList()
@@ -1712,14 +1715,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                 WorkstepViews.GroupDescriptions.Add(new PropertyGroupDescription(nameof(WorkstepViewInfo.Group)));
                 // Restore selection
                 SelectedWorkstepsView = new ArrayList(WorkstepViews.OfType<WorkstepViewInfo>()
-                    .Where(view => selection.Contains(view.Workstep))
+                    .Where(view => view.Workstep != null && selection.ContainsKey(view.Workstep.Id))
                     .ToList());
             });
         }
         #endregion
 
         #region Calculation
-        async Task LoadCalculation(Calculation3d calculation)
+        async Task LoadCalculation(Calculation3dEnhanced calculation)
         {
             try
             {
@@ -1887,35 +1890,22 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                         .Where(materialview => Calculation?.Materials.Contains(materialview.Material) is true)
                         .ToList() ?? []);
 
-                    bool updateWorkstepViews = false;
-                    foreach (Workstep w in Calculation?.WorkSteps)
+                    var usages = Calculation.WorkstepUsages;
+                    foreach (var usage in usages)
                     {
-                        if (!Worksteps.Contains(w))
-                        {
-                            Worksteps.Add(w);
-                            updateWorkstepViews = true;
-                        }
+                        if (usage.Workstep is { } step && !Worksteps.Contains(step))
+                            Worksteps.Add(step);
                     }
-                    if (updateWorkstepViews)
-                        CreateWorkstepViewInfos();
-
-                    SelectedWorkstepsView = new ArrayList(WorkstepViews?.OfType<WorkstepViewInfo>()
-                        .Where(workstepview => Calculation?.WorkSteps.Contains(workstepview.Workstep) is true)
-                        .ToList() ?? []);
-                    bool updateWorksteps = false;
-                    foreach (Workstep ws in Worksteps)
+                    CreateWorkstepViewInfos();
+                    var selected = new ArrayList();
+                    foreach (var view in WorkstepViews.OfType<WorkstepViewInfo>())
                     {
-                        WorkstepDuration? workstepDuration = Calculation?.WorkStepDurations?.FirstOrDefault(wsd => wsd.WorkstepId == ws.Id);
-                        if (workstepDuration is not null)
-                        {
-                            ws.Duration = workstepDuration.Duration;
-                            updateWorksteps = true;
-                        }
+                        var usage = usages.FirstOrDefault(u => u.WorkstepId == view.Workstep?.Id);
+                        if (usage == null) continue;
+                        view.Duration = usage.UsageParameter?.Value ?? 0;
+                        selected.Add(view);
                     }
-#if WINDOWS7_0_OR_GREATER
-                    if (updateWorksteps)
-                        CreateWorkstepViewInfos();
-#endif
+                    SelectedWorkstepsView = selected;
                     Files = [.. Calculation?.Files ?? []];
 
                     SelectedInfoTab = 0;
@@ -1925,7 +1915,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     if (ShowCalculationResultPopup)
                     {
                         if (Calculation?.IsCalculated is false)
-                            Calculation?.CalculateCosts();
+                            Calculation?.Recalculate();
                         await ShowCalculationResult(Calculation);
                     }
                 }

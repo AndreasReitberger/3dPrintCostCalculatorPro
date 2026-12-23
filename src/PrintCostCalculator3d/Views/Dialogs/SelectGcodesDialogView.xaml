@@ -268,7 +268,7 @@
                                 <CustomControls:MultiSelectListBox
                                     x:Name="lbFiles"
                                     Margin="4"
-                                    ItemsSource="{Binding Files}" 
+                                    ItemsSource="{Binding SavedFiles}"
                                     SelectedItemsList="{Binding SelectedFiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                     SelectionMode="Multiple"
                                     >
@@ -305,7 +305,7 @@
                                                         </TextBlock.Style>
                                                     </TextBlock>
                                                     <TextBlock
-                                                        Text="{Binding Volume, StringFormat={}{0} cm³}"
+                                                        Text="{Binding File.Volume, StringFormat={}{0} cm³}"
                                                         Margin="5"
                                                         VerticalAlignment="Center"
                                                         HorizontalAlignment="Left"
@@ -356,7 +356,7 @@
                                                         </TextBlock.Style>
                                                     </TextBlock>
                                                     <TextBlock
-                                                        Text="{Binding Quantity}"
+                                                        Text="{Binding File.Quantity}"
                                                         Margin="5"
                                                         VerticalAlignment="Center"
                                                         HorizontalAlignment="Left"
@@ -382,7 +382,7 @@
                                                     </TextBlock>
                                                     
                                                     <TextBlock
-                                                        Text="{Binding CalculationId}"
+                                                        Text="{Binding Group}"
                                                         Margin="5"
                                                         VerticalAlignment="Center"
                                                         HorizontalAlignment="Left"
@@ -433,7 +433,7 @@
                                                     </TextBlock>
                                                 </DockPanel>
                                                 <TextBlock
-                                                    Text="{Binding FileName}"
+                                                    Text="{Binding File.FileName}"
                                                     Margin="5"
                                                     VerticalAlignment="Center"
                                                     HorizontalAlignment="Left"

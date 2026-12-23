@@ -307,7 +307,7 @@
                     </TextBlock>
                     <!-- Linked calculation -->
                     <TextBlock
-                        Text="{Binding File.CalculationId}"
+                        Text="{Binding Group}"
                         Margin="5"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"

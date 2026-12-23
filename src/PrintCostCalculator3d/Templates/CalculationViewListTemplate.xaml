@@ -11,11 +11,12 @@
     xmlns:library="clr-namespace:AndreasReitberger.Print3d.SQLite;assembly=3dPrintCalculatorLibrary.SQLite"
              
     mc:Ignorable="d" 
-    d:DataContext="{d:DesignInstance library:Calculation3d}"
+    d:DataContext="{d:DesignInstance library:Calculation3dEnhanced}"
     d:DesignHeight="350"
     d:DesignWidth="450"
     >
     <UserControl.Resources>
+        <converters:CustomerDisplayNameConverter x:Key="CustomerDisplayNameConverter" />
         <converters:DecimalHoursToTimeSpanConverter x:Key="DecimalHoursToTimeSpanConverter" />
     </UserControl.Resources>
 
@@ -335,7 +336,7 @@
                         HorizontalAlignment="Center"
                         >
                         <TextBlock
-                            Text="{Binding Calculation.Customer}"
+                            Text="{Binding Calculation.Customer, Mode=OneWay, Converter={StaticResource CustomerDisplayNameConverter}}"
                             Margin="5"
                             VerticalAlignment="Center"
                             HorizontalAlignment="Center"

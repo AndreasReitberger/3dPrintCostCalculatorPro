@@ -1,4 +1,4 @@
-﻿using AndreasReitberger.Print3d.Enums;
+﻿using AndreasReitberger.Print3d.Core.Enums;
 using PrintCostCalculator3d.Resources.Localization;
 using System;
 using System.Globalization;

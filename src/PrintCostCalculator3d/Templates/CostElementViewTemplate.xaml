@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
-             xmlns:print="clr-namespace:AndreasReitberger.Print3d.Utilities;assembly=3dPrintCalculatorLibrary"
+             xmlns:print="clr-namespace:AndreasReitberger.Print3d.Core.Utilities;assembly=3dPrintCalculatorLibrary.Core"
              xmlns:converters="clr-namespace:PrintCostCalculator3d.Converters"
              
              mc:Ignorable="d" 

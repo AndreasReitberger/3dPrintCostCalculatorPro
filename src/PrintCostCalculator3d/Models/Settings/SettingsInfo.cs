@@ -3,7 +3,6 @@ using AndreasReitberger;
 using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.Models;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
 using PrintCostCalculator3d.Models.Applications;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Models.Slicer;

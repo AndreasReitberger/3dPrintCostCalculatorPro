@@ -151,8 +151,8 @@ namespace PrintCostCalculator3d.Utilities
         #region Collections
 
         [ObservableProperty]
-        public partial ObservableCollection<Calculation3d> Calculations { get; set; } = [];
-        partial void OnCalculationsChanged(ObservableCollection<Calculation3d> value)
+        public partial ObservableCollection<Calculation3dEnhanced> Calculations { get; set; } = [];
+        partial void OnCalculationsChanged(ObservableCollection<Calculation3dEnhanced> value)
         {
 #if FirebaseAuth
             //if(!IsDataSyncing() && (!newValue?.Equals(oldValue) ?? true))

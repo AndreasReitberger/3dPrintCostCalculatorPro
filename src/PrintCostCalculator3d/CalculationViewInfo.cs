@@ -27,7 +27,7 @@ namespace PrintCostCalculator3d
         public partial bool Selected { get; set; }
 
         [ObservableProperty]
-        public partial Calculation3d? Calculation { get; set; }
+        public partial Calculation3dEnhanced? Calculation { get; set; }
 
         public CalculationViewInfo()
         {

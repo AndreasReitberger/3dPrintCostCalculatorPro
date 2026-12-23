@@ -1,6 +1,6 @@
 ﻿using AndreasReitberger.Core.Utilities;
 using AndreasReitberger.Parser.Gcode;
-using AndreasReitberger.Print3d.Utilities;
+using AndreasReitberger.Print3d.Core.Utilities;
 using log4net;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Events;
@@ -53,9 +53,9 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Calculations
         [ObservableProperty]
-        public partial Calculation3d? Calculation { get; set; }
+        public partial Calculation3dEnhanced? Calculation { get; set; }
 
-        partial void OnCalculationChanged(Calculation3d? oldValue, Calculation3d? newValue)
+        partial void OnCalculationChanged(Calculation3dEnhanced? oldValue, Calculation3dEnhanced? newValue)
         {
             SelectedCalculationChanged(new CalculationChangedEventArgs()
             {
@@ -65,9 +65,9 @@ namespace PrintCostCalculator3d.Utilities
         }
 
         [ObservableProperty]
-        public partial ObservableCollection<Calculation3d> SharedCalculations { get; set; } = [];
+        public partial ObservableCollection<Calculation3dEnhanced> SharedCalculations { get; set; } = [];
 
-        partial void OnSharedCalculationsChanged(ObservableCollection<Calculation3d> value)
+        partial void OnSharedCalculationsChanged(ObservableCollection<Calculation3dEnhanced> value)
         {
             if (value is not null)
             {
@@ -189,8 +189,8 @@ namespace PrintCostCalculator3d.Utilities
                 CalculationsChanged(new CalculationsChangedEventArgs()
                 {
                     Calculations = SharedCalculations,
-                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Calculation3d>()] : [],
-                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Calculation3d>()] : [],
+                    NewItems = e.NewItems is not null ? [.. e.NewItems.Cast<Calculation3dEnhanced>()] : [],
+                    OldItems = e.OldItems is not null ? [.. e.OldItems.Cast<Calculation3dEnhanced>()] : [],
                     Action = e.Action,
                 });
                 if (AutoBackupOnChange)
@@ -286,26 +286,10 @@ namespace PrintCostCalculator3d.Utilities
                 //string filePath = Path.Combine(SettingsManager.GetSettingsLocation(), "calculations.xml");
                 if (File.Exists(filePath))
                 {
-                    Calculation3d[] calculations = CalculationFile.DecryptAndDeserializeArray(filePath);
-                    // If it's already the new format, this will be null (Remove with next update)
+                    Calculation3dEnhanced[] calculations = CalculationFile.DecryptAndDeserializeArray(filePath);
                     if (calculations is not null)
-                    {
-                        foreach (Calculation3d calc in calculations)
-                        {
+                        foreach (var calc in calculations)
                             SharedCalculations.Add(calc);
-                        }
-                    }
-                    else
-                    {
-                        Calculation3d[] calculationsLib = Calculator3dExporter.DecryptAndDeserializeArray(filePath);
-                        if (calculationsLib is not null)
-                        {
-                            foreach (Calculation3d calc in calculationsLib)
-                            {
-                                SharedCalculations.Add(calc);
-                            }
-                        }
-                    }
                 }
             }
             catch (Exception exc)
@@ -315,11 +299,11 @@ namespace PrintCostCalculator3d.Utilities
             }
         }
 
-        public void RemoveCalculation(Calculation3d calculation)
+        public void RemoveCalculation(Calculation3dEnhanced calculation)
         {
             try
             {
-                Calculation3d? item = SharedCalculations.FirstOrDefault(calc => calc.Id == calculation.Id);
+                Calculation3dEnhanced? item = SharedCalculations.FirstOrDefault(calc => calc.Id == calculation.Id);
                 if (item is not null)
                 {
                     SharedCalculations.Remove(item);
@@ -336,11 +320,11 @@ namespace PrintCostCalculator3d.Utilities
                 EventManager.Instance.LogError(exc);
             }
         }
-        public void AddCalculation(Calculation3d calculation)
+        public void AddCalculation(Calculation3dEnhanced calculation)
         {
             try
             {
-                Calculation3d? item = SharedCalculations.FirstOrDefault(calc => calc.Id == calculation.Id);
+                Calculation3dEnhanced? item = SharedCalculations.FirstOrDefault(calc => calc.Id == calculation.Id);
                 if (item == null)
                     SharedCalculations.Add(calculation);
             }

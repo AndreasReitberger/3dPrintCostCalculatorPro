@@ -34,7 +34,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         public partial ICollectionView? CalculationViews { get; set; }
 
         [ObservableProperty]
-        public partial Calculation3d? SelectedCalculation { get; set; }
+        public partial Calculation3dEnhanced? SelectedCalculation { get; set; }
 
         [ObservableProperty]
         public partial IList SelectedCalculations { get; set; } = new ArrayList();
@@ -165,10 +165,10 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 await Task.Run(async () =>
                 {
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsLoadingCalculations = true);
-                    List<Calculation3d> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
+                    List<Calculation3dEnhanced> calculations = await DatabaseHandler.Instance.GetCalculationsWithChildrenAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
-                        Calculations = new ObservableCollection<Calculation3d>(calculations) ?? [];
+                        Calculations = new ObservableCollection<Calculation3dEnhanced>(calculations) ?? [];
                         CreateViewInfos();
                         IsLoadingCalculations = false;
                     });
@@ -194,7 +194,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                if (parameter is not Calculation3d calc)
+                if (parameter is not Calculation3dEnhanced calc)
                     return;
                 EventSystem.RedirectToApplication(ApplicationName.Dashboard, "");
                 await Task.Delay(50);
@@ -287,7 +287,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                if (parameter is Calculation3d calculation)
+                if (parameter is Calculation3dEnhanced calculation)
                 {
                     MessageDialogResult res = await _dialogCoordinator.ShowMessageAsync(this,
                         Strings.DialogDeleteHeadline,
@@ -316,7 +316,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                ObservableCollection<Calculation3d> calculations = SelectedCalculation is not null ?
+                ObservableCollection<Calculation3dEnhanced> calculations = SelectedCalculation is not null ?
                     [SelectedCalculation] :
                     [];
                 if (calculations.Count == 0) return;
@@ -423,7 +423,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation) return;
+                if (calc is not Calculation3dEnhanced currentCalculation) return;
 
                 if (WriteToTemplate)
                 {
@@ -478,7 +478,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                     {
                         try
                         {
-                            ObservableCollection<Calculation3d> calculations =
+                            ObservableCollection<Calculation3dEnhanced> calculations =
                             [
                                 currentCalculation
                             ];
@@ -530,7 +530,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                if (calc is not Calculation3d currentCalculation) return;
+                if (calc is not Calculation3dEnhanced currentCalculation) return;
 
                 WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
                 {
@@ -552,7 +552,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
         {
             try
             {
-                if (parameter is not Calculation3d calc) return;
+                if (parameter is not Calculation3dEnhanced calc) return;
                 EventSystem.RedirectToApplication(ApplicationName.Dashboard, "");
                 await Task.Delay(50);
                 WeakReferenceMessenger.Default.Send(new CalculationActionMessage()
@@ -619,7 +619,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 string[] patterns = searchText.Split(';', StringSplitOptions.RemoveEmptyEntries);
                 view.Filter = o =>
                 {
-                    if (o is not Calculation3d current)
+                    if (o is not Calculation3dEnhanced current)
                         return false;
 
                     if (string.IsNullOrEmpty(searchText))
@@ -659,7 +659,7 @@ namespace PrintCostCalculator3d.ViewModels.Printing3d
                 {
                     Source = Calculations.ToList()
                 }.View;
-                CalculationViews.SortDescriptions.Add(new SortDescription(nameof(Calculation3d.Id), ListSortDirection.Ascending));
+                CalculationViews.SortDescriptions.Add(new SortDescription(nameof(Calculation3dEnhanced.Id), ListSortDirection.Ascending));
             });
         }
 

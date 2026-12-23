@@ -1,5 +1,4 @@
-﻿using AndreasReitberger.Print3d.SQLite.SlicerAdditions;
-using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.Input;
 using IWshRuntimeLibrary;
 using MahApps.Metro.Controls.Dialogs;
 using MahApps.Metro.IconPacks;

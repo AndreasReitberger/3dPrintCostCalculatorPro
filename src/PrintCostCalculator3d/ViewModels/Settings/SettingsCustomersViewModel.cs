@@ -1,7 +1,6 @@
 ﻿using AndreasReitberger.API.LexOffice;
 using AndreasReitberger.API.LexOffice.Enum;
 using AndreasReitberger.Core.Utilities;
-using AndreasReitberger.Print3d.SQLite.CustomerAdditions;
 using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;

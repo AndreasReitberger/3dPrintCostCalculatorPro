@@ -10,7 +10,7 @@
              xmlns:library="clr-namespace:AndreasReitberger.Print3d.SQLite;assembly=3dPrintCalculatorLibrary.SQLite"
              
              mc:Ignorable="d" 
-             d:DataContext="{d:DesignInstance library:Calculation3d}"
+             d:DataContext="{d:DesignInstance library:Calculation3dEnhanced}"
              d:DesignHeight="350" d:DesignWidth="450">
     <UserControl.Resources>
         <converters:DecimalHoursToTimeSpanConverter x:Key="DecimalHoursToTimeSpanConverter" />
