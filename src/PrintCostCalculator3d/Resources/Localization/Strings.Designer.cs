@@ -592,7 +592,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die All axis ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die All axes ähnelt.
         /// </summary>
         public static string AllAxis {
             get {
@@ -1078,7 +1078,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Bahamas, The ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die The Bahamas ähnelt.
         /// </summary>
         public static string BahamasThe {
             get {
@@ -1213,7 +1213,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die British Virgin Is. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die British Virgin Islands ähnelt.
         /// </summary>
         public static string BritishVirginIs {
             get {
@@ -1600,7 +1600,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Central African Rep. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Central African Republic ähnelt.
         /// </summary>
         public static string CentralAfricanRep {
             get {
@@ -1735,7 +1735,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Clear all presets table before syncing? ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clear all preset tables before syncing? ähnelt.
         /// </summary>
         public static string ClearPresetsTablesBeforeSyncing {
             get {
@@ -1870,7 +1870,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Congo, Dem. Rep. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Democratic Republic of the Congo ähnelt.
         /// </summary>
         public static string CongoDemRep {
             get {
@@ -1879,7 +1879,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Congo, Repub. of the ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Republic of the Congo ähnelt.
         /// </summary>
         public static string CongoRepubofthe {
             get {
@@ -1969,7 +1969,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The printer control is disbaled aslong you are printing! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Printer controls are disabled while printing. ähnelt.
         /// </summary>
         public static string ControlIsDisabledDuringPrint {
             get {
@@ -2032,7 +2032,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Cote d&apos;Ivoire ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Côte d’Ivoire ähnelt.
         /// </summary>
         public static string CotedIvoire {
             get {
@@ -2599,7 +2599,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Please add the print time for the file `{0}` in industrial hours. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the print time for &apos;{0}&apos; in decimal hours. ähnelt.
         /// </summary>
         public static string DialogAddPrintTimeToFileFormatContent {
             get {
@@ -2869,7 +2869,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Are you sure that you you want to delete this material? This cannot be undone! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete this material? This cannot be undone. ähnelt.
         /// </summary>
         public static string DialogDeleteMaterialContent {
             get {
@@ -2887,7 +2887,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Are you sure that you you want to delete this printer? This cannot be undone! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete this printer? This cannot be undone. ähnelt.
         /// </summary>
         public static string DialogDeletePrinterContent {
             get {
@@ -2905,7 +2905,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Are you sure, that you want to delete the selected calculations from the list? This cannot be undone! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete the selected calculations from the list? This cannot be undone. ähnelt.
         /// </summary>
         public static string DialogDeleteSelectedCalculationsContent {
             get {
@@ -3085,7 +3085,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Are you sure that you you want to delete this workstep? This cannot be undone! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete this work step? This cannot be undone. ähnelt.
         /// </summary>
         public static string DialogDeleteWorkstepContent {
             get {
@@ -3139,7 +3139,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The WebCam feature adds about 130 MB data to the project. This is why we decided to make two versions out of it. So if you want to use the WebCam featuere, please download the WebCam version below. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Webcam support adds about 130 MB to the download. To use a webcam, download the version with webcam support below. ähnelt.
         /// </summary>
         public static string DialogDownloadWebCamVersionContent {
             get {
@@ -3157,7 +3157,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the name for the new foder below. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the name of the new folder below. ähnelt.
         /// </summary>
         public static string DialogEnterNewFolderNameContent {
             get {
@@ -3175,7 +3175,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die An error occured while processing the data for the export. Please try again or contact our support. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die An error occurred while preparing the export. Please try again or contact support. ähnelt.
         /// </summary>
         public static string DialogErrorWhileExportingContent {
             get {
@@ -3301,7 +3301,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The file type {&apos;0} from the file &apos;{1}&apos; is not supported! ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die The file type &apos;{0}&apos; of file &apos;{1}&apos; is not supported. ähnelt.
         /// </summary>
         public static string DialogFileTypeNotSupportedFormatedContent {
             get {
@@ -3337,7 +3337,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The currently selected gcode &apos;{0}&apos; cannot be sent due to the fact that this is a OctoPrint gcode analysis only and the file is already on the server. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die The G-code file &apos;{0}&apos; is already on the server. Only its OctoPrint analysis is available locally, so it cannot be sent again. ähnelt.
         /// </summary>
         public static string DialogGcodeCannotBeSentFormatContent {
             get {
@@ -4309,7 +4309,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The sync of &apos;{0}&apos; has completed. Totally &apos;{1}&apos; elements have been synchronized. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sync completed for &apos;{0}&apos;. Items synchronized: {1}. ähnelt.
         /// </summary>
         public static string DialogSyncCompletedFormatContent {
             get {
@@ -4390,7 +4390,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die DLP (Digital Ligh Processing)® ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die DLP (Digital Light Processing)® ähnelt.
         /// </summary>
         public static string DLP {
             get {
@@ -4552,7 +4552,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EBM (Electro Beam Melting)® ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die EBM (Electron Beam Melting)® ähnelt.
         /// </summary>
         public static string EBM {
             get {
@@ -5290,7 +5290,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Unexcpected Repetier Event has been received from the WebSocket: {0} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Unexpected Repetier event received via WebSocket: {0} ähnelt.
         /// </summary>
         public static string EventUncatchedRepetierEventFormated {
             get {
@@ -5416,7 +5416,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Command send to WebSocket: {0} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Command sent to WebSocket: {0} ähnelt.
         /// </summary>
         public static string EventWebSocketSendCommandFormated {
             get {
@@ -5974,7 +5974,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Gambia, The ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die The Gambia ähnelt.
         /// </summary>
         public static string GambiaThe {
             get {
@@ -6694,7 +6694,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the costs for the needed filters into account. Mostly you would specify 1 filter per print job to filter your resin afterwards. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Include the cost of filters. Typically, one filter is used to filter the resin after each print. ähnelt.
         /// </summary>
         public static string InfoFilterUsage {
             get {
@@ -6703,7 +6703,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the needed gloves into account. You can specify the amount of gloves needed, as well as the costs for it. Mostly you would add 2 gloves for a print job. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the number and cost of gloves used per print job. Two gloves per job are usually sufficient. ähnelt.
         /// </summary>
         public static string InfoGlovesWear {
             get {
@@ -6712,7 +6712,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the needed isopropanol (or any other cleaning material) into account. You can specify the needed amount per print job here, as well as the container costs. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the amount of isopropanol or other cleaning agent used per print job and the price per container. ähnelt.
         /// </summary>
         public static string InfoIsopropanolUsage {
             get {
@@ -6730,7 +6730,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the nozzle wear into account. Here, you can specify the amount per print job. For instance, your nozzle costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the cost of nozzle wear per print. For example, if a $50 nozzle lasts for 1,000 prints, enter $0.05. ähnelt.
         /// </summary>
         public static string InfoNozzleWear {
             get {
@@ -6748,7 +6748,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This takes the print sheet wear into account. Here, you can specify the amount per print job. For instance, your print sheet costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the cost of print sheet wear per print. For example, if a $50 sheet lasts for 1,000 prints, enter $0.05. ähnelt.
         /// </summary>
         public static string InfoPrintSheetWear {
             get {
@@ -7018,7 +7018,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Korea, North ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die North Korea ähnelt.
         /// </summary>
         public static string KoreaNorth {
             get {
@@ -7027,7 +7027,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Korea, South ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die South Korea ähnelt.
         /// </summary>
         public static string KoreaSouth {
             get {
@@ -7954,7 +7954,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Prive of isopropanol container: ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Price of isopropanol container: ähnelt.
         /// </summary>
         public static string LabelIsopropanolContainerPrice {
             get {
@@ -9601,7 +9601,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Macedonia ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die North Macedonia ähnelt.
         /// </summary>
         public static string Macedonia {
             get {
@@ -9988,7 +9988,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Micronesia, Fed. St. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Federated States of Micronesia ähnelt.
         /// </summary>
         public static string MicronesiaFedSt {
             get {
@@ -10456,7 +10456,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die N. Mariana Islands ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Northern Mariana Islands ähnelt.
         /// </summary>
         public static string NMarianaIslands {
             get {
@@ -10681,7 +10681,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die In this area, you can sync your current settings to a Firebase Account. For this, please login or register an account. This is a preparation for migrating to our new, upcoming multi platform calculator (Version 3.0) which will support cloud data syncing. For more information, please check our documention linked below. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sign in or create a Firebase account to sync your settings. This prepares your data for migration to version 3.0 of the cross-platform calculator, which will support cloud sync. See the documentation below for details. ähnelt.
         /// </summary>
         public static string NoteFirebaseDataSyncSettings {
             get {
@@ -10690,7 +10690,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Please note, you can either decide, if you want to sync your local data to the cloud (this will overwrite all cloud data, if any, with your local configuration) or you can sync your cloud data to your local settings (this will overwrite all your local settings). If you are unsure, consider a database backup before you continue with any step here. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Syncing to the cloud replaces all cloud data with your local settings. Syncing from the cloud replaces all local settings. If in doubt, back up your database before continuing. ähnelt.
         /// </summary>
         public static string NoteFirebaseSyncing {
             get {
@@ -11914,7 +11914,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die It seems that either your Repetier Server Pro is offline or not configured probably in your settings. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Repetier Server Pro appears to be offline or incorrectly configured. ähnelt.
         /// </summary>
         public static string RepetierServerProIsOfflineOrNotConfigured {
             get {
@@ -12049,7 +12049,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Reunion ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Réunion ähnelt.
         /// </summary>
         public static string Reunion {
             get {
@@ -13516,7 +13516,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Swaziland ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Eswatini ähnelt.
         /// </summary>
         public static string Swaziland {
             get {
@@ -13678,7 +13678,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Take the costs for filter (resin, isporpanol) into accont? ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Include the cost of filters for resin and isopropanol? ähnelt.
         /// </summary>
         public static string TakeFilterCostIntoAccount {
             get {
@@ -13867,7 +13867,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ton ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Metric ton ähnelt.
         /// </summary>
         public static string Ton {
             get {
@@ -13939,7 +13939,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The cost for a kW/h. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Price per kWh. ähnelt.
         /// </summary>
         public static string ToolTip_EnergyPrice {
             get {
@@ -14038,7 +14038,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Add the power consumption in kW here. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the power consumption in kW. ähnelt.
         /// </summary>
         public static string Tooltip_PowerConsumption {
             get {
@@ -14047,7 +14047,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Here you can define an average value for the powerlevel through out your print. For instance, if you printer has 100 W max. power consumption, and the power level is set to 75%, the power for the energy price will be calculated as: 0.1[kW] * 0.75 * PrintDuration[h] * EnergyPrice[CUR/kWh]. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Enter the average power level during printing. For example, a 100 W printer running at 75% uses 0.075 kWh per hour. Energy cost = 0.1 kW × 0.75 × print time (h) × price per kWh. ähnelt.
         /// </summary>
         public static string ToolTip_PowerLevel {
             get {
@@ -14164,7 +14164,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The costs for one kW/h in cents. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Price per kWh in cents. ähnelt.
         /// </summary>
         public static string TooltipEnergyCosts {
             get {
@@ -14371,7 +14371,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Turks &amp; Caicos Is ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Turks and Caicos Islands ähnelt.
         /// </summary>
         public static string TurksCaicosIs {
             get {
@@ -14668,7 +14668,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die UstId ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die VAT ID ähnelt.
         /// </summary>
         public static string UstId {
             get {
@@ -14758,7 +14758,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die {0} from {1} {2} completed ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} of {1} {2} completed ähnelt.
         /// </summary>
         public static string VariableProgressOf {
             get {
@@ -14866,7 +14866,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Virgin Islands ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die U.S. Virgin Islands ähnelt.
         /// </summary>
         public static string VirginIslands {
             get {

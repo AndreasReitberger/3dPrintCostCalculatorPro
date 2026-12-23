@@ -370,7 +370,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="AmericanSamoa" xml:space="preserve">
-    <value>Amerikanischen Samoa-Inseln</value>
+    <value>Amerikanisch-Samoa</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Amount" xml:space="preserve">
@@ -486,7 +486,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="AppNameMassSearchAndReplace" xml:space="preserve">
-    <value>Mass Search &amp; Replace</value>
+    <value>Suchen und Ersetzen in mehreren Dateien</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="AppNameNotFound" xml:space="preserve">
@@ -570,7 +570,7 @@
     <comment>v1.2.11</comment>
   </data>
   <data name="BahamasThe" xml:space="preserve">
-    <value>Bahamas, Die</value>
+    <value>Bahamas</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Bahrain" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Belarus" xml:space="preserve">
-    <value>Weißrussland</value>
+    <value>Belarus</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Belgium" xml:space="preserve">
@@ -630,7 +630,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="BritishVirginIs" xml:space="preserve">
-    <value>Britische Jungfrau ist.</value>
+    <value>Britische Jungferninseln</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="BrowseGcodeFiles" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Burma" xml:space="preserve">
-    <value>Birma</value>
+    <value>Myanmar</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Burundi" xml:space="preserve">
@@ -794,7 +794,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="CaymanIslands" xml:space="preserve">
-    <value>Cayman Inseln</value>
+    <value>Kaimaninseln</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="CDLP" xml:space="preserve">
@@ -802,7 +802,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="CentralAfricanRep" xml:space="preserve">
-    <value>Zentralafrikanische Rep.</value>
+    <value>Zentralafrikanische Republik</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Chad" xml:space="preserve">
@@ -918,11 +918,11 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="CongoDemRep" xml:space="preserve">
-    <value>Kongo, Dem. Rep.</value>
+    <value>Demokratische Republik Kongo</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="CongoRepubofthe" xml:space="preserve">
-    <value>Kongo, Republik</value>
+    <value>Republik Kongo</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Connected" xml:space="preserve">
@@ -1238,7 +1238,7 @@
     <comment>1.1.4-beta</comment>
   </data>
   <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
-    <value>Bitte füge die Druckzeit für die Datei `{0}` in Industriestunden hinzu.</value>
+    <value>Gib die Druckzeit für die Datei „{0}“ in Dezimalstunden an.</value>
     <comment>v1.4.0</comment>
   </data>
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
@@ -1918,7 +1918,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogSaveMachineHourRateContent" xml:space="preserve">
-    <value>Bist du dir sicher, dass du die aktuelle Maschinenstundensatz-Berechnung für diesen Drucker speichern möchtest? Dies wird den ursprünglichen Maschinenstundensatz für den gewählten Drucker überschreiben. Fortfahren?</value>
+    <value>Möchtest du die aktuelle Berechnung für diesen Drucker speichern? Dadurch überschreibst du den bisherigen Maschinenstundensatz.</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogSaveMachineHourRateHeadline" xml:space="preserve">
@@ -1998,7 +1998,7 @@
     <comment>0.1.2-RC</comment>
   </data>
   <data name="DialogViewLicenseContent" xml:space="preserve">
-    <value>Du kannst dir hier deinen Lizenzschlüssel anzeigen lassen. Beachte aber, dass die Anzeige schreibgeschützt ist. Du kannst deinen Lizenzschlüssel hier nicht ändern. Um deinen Lizenzschlüssel zu ändern, nutze bitte die "Lizenz dekativieren &amp; löschen"-Buttons. Anschließend kannst du deinen neuen Schlüssel eingeben.</value>
+    <value>Hier kannst du deinen Lizenzschlüssel anzeigen, aber nicht ändern. Klicke auf „Lizenz deaktivieren &amp; löschen“, um anschließend einen neuen Schlüssel einzugeben.</value>
     <comment>v1.3.0</comment>
   </data>
   <data name="DialogViewLicenseHeadline" xml:space="preserve">
@@ -2017,7 +2017,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="DLP" xml:space="preserve">
-    <value>DLP (Digital Ligh Processing)®</value>
+    <value>DLP (Digital Light Processing)®</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DMLS" xml:space="preserve">
@@ -2089,7 +2089,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="EBM" xml:space="preserve">
-    <value>EBM (Electro Beam Melting)®</value>
+    <value>EBM (Electron Beam Melting)®</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="Ecuador" xml:space="preserve">
@@ -2225,7 +2225,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="EnterValidUri" xml:space="preserve">
-    <value>Gib einen gültigen URL an, der mit 'http://' oder 'https://' beginnt!</value>
+    <value>Gib eine gültige URL ein, die mit 'http://' oder 'https://' beginnt.</value>
     <comment>0.0.2-beta</comment>
   </data>
   <data name="EnterValueGreaterThanFormated" xml:space="preserve">
@@ -2557,7 +2557,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="FaroeIslands" xml:space="preserve">
-    <value>Färöer Inseln</value>
+    <value>Färöer</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="FaxNumber" xml:space="preserve">
@@ -2704,7 +2704,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="FrenchPolynesia" xml:space="preserve">
-    <value>Französisch Polynesien</value>
+    <value>Französisch-Polynesien</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Gabon" xml:space="preserve">
@@ -2712,7 +2712,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="GambiaThe" xml:space="preserve">
-    <value>Gambia, Das</value>
+    <value>Gambia</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="GazaStrip" xml:space="preserve">
@@ -2772,7 +2772,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="Georgia" xml:space="preserve">
-    <value>Georgia</value>
+    <value>Georgien</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Germany" xml:space="preserve">
@@ -2920,7 +2920,7 @@
     <comment>1.1.3-beta</comment>
   </data>
   <data name="HelpMessage_OverwriteNumberFormat" xml:space="preserve">
-    <value>Wenn du diese Option wählst, dann wir die komplette Nummerformatierung überschrieben. Das beinhaltet die Nummerformatierung, das Datumsformat usw.</value>
+    <value>Diese Option überschreibt die Formatierung von Zahlen, Datumsangaben und weiteren Werten.</value>
     <comment>1.1.3-beta</comment>
   </data>
   <data name="HelpTextNewGcodeSelectionMethod" xml:space="preserve">
@@ -3168,11 +3168,11 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="KoreaNorth" xml:space="preserve">
-    <value>Korea, Norden</value>
+    <value>Nordkorea</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="KoreaSouth" xml:space="preserve">
-    <value>Korea, Süden</value>
+    <value>Südkorea</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Kuwait" xml:space="preserve">
@@ -3344,7 +3344,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="LabelDonationThankYou" xml:space="preserve">
-    <value>Vielen Dank, dass Sie sich für eine Spende entschieden haben! Wir schätzen das sehr!</value>
+    <value>Vielen Dank für deine Spende! Wir wissen deine Unterstützung sehr zu schätzen.</value>
   </data>
   <data name="LabelDownloadSourceCode" xml:space="preserve">
     <value>Quellcode herunterladen:</value>
@@ -4195,7 +4195,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Macedonia" xml:space="preserve">
-    <value>Mazedonien</value>
+    <value>Nordmazedonien</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Machine" xml:space="preserve">
@@ -4355,7 +4355,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="MicronesiaFedSt" xml:space="preserve">
-    <value>Mikronesien, Fed. St.</value>
+    <value>Mikronesien</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Migrate" xml:space="preserve">
@@ -4401,7 +4401,7 @@
     <comment>1.1.8-beta</comment>
   </data>
   <data name="Moldova" xml:space="preserve">
-    <value>Moldawien</value>
+    <value>Republik Moldau</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Monaco" xml:space="preserve">
@@ -4470,7 +4470,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="NewCaledonia" xml:space="preserve">
-    <value>Neu-Kaledonien</value>
+    <value>Neukaledonien</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="NewCategory" xml:space="preserve">
@@ -4615,11 +4615,11 @@
     <comment>1.1.3-beta</comment>
   </data>
   <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>In diesem Bereich kannst du deine aktuellen Einstellungen mit einem Firebase-Konto synchronisieren. Dazu, melde dich an oder registriere einen neuen Account. Dies ist eine Vorbereitung für unseren neu erscheinenden, Multi-Plattform-Rechner (Version 3.0) welcher die Synchronisierung über eine Cloud ermöglicht. Für weitere Informationen, schau dir bitte unsere unten verlinkte Dokumentation an.</value>
+    <value>Melde dich bei Firebase an oder erstelle ein Konto, um deine Einstellungen zu synchronisieren. Damit bereitest du den Umstieg auf die plattformübergreifende Version 3.0 mit Cloud-Synchronisierung vor. Weitere Informationen findest du in der unten verlinkten Dokumentation.</value>
     <comment>v1.4.4</comment>
   </data>
   <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>Bitte beachte, dass du entweder entscheiden kannst, ob du deine lokalen Daten mit der Cloud synchronisieren möchtest (dadurch werden alle Cloud-Daten, falls vorhanden, mit deiner lokalen Konfiguration überschrieben), oder ob du deine Cloud-Daten mit deinen lokalen Einstellungen synchronisieren möchten (dadurch werden alle lokalen Einstellungen überschrieben). Wenn du dir nicht sicher bist, ziehe eine Datenbanksicherung in Betracht, bevor du mit einem der Schritte hier weitermachst.</value>
+    <value>Wenn du deine lokalen Einstellungen in die Cloud überträgst, überschreibst du alle Daten in der Cloud. Wenn du die Einstellungen aus der Cloud übernimmst, überschreibst du alle lokalen Einstellungen. Falls du unsicher bist, sichere zuerst deine Datenbank.</value>
     <comment>v1.4.4</comment>
   </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
@@ -4627,7 +4627,7 @@
     <comment>v1.2.11</comment>
   </data>
   <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
-    <value>Beachte, dass die Materialkosten, auf Grund der Multi-Material-Einstellungen, kombiniert sind. </value>
+    <value>Aufgrund der Einstellungen für den Mehrmaterialdruck werden die Materialkosten zusammengefasst.</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="NotePingCounter" xml:space="preserve">
@@ -4848,7 +4848,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="PapuaNewGuinea" xml:space="preserve">
-    <value>Papua Neu-Guinea</value>
+    <value>Papua-Neuguinea</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Paraguay" xml:space="preserve">
@@ -4947,7 +4947,7 @@
     <comment>v1.4.4</comment>
   </data>
   <data name="Pieces" xml:space="preserve">
-    <value>Stücke</value>
+    <value>Stück</value>
     <comment>v1.4.4</comment>
   </data>
   <data name="PlainCosts" xml:space="preserve">
@@ -5203,7 +5203,7 @@
     <comment>0.1.1-beta</comment>
   </data>
   <data name="Reunion" xml:space="preserve">
-    <value>Wiedervereinigung</value>
+    <value>Réunion</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Romania" xml:space="preserve">
@@ -5722,7 +5722,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="SolomonIslands" xml:space="preserve">
-    <value>Salomon-Inseln</value>
+    <value>Salomonen</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Somalia" xml:space="preserve">
@@ -5797,11 +5797,11 @@
     <comment>0.1.0-beta</comment>
   </data>
   <data name="Suriname" xml:space="preserve">
-    <value>Surinam</value>
+    <value>Suriname</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Swaziland" xml:space="preserve">
-    <value>Swasiland</value>
+    <value>Eswatini</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Sweden" xml:space="preserve">
@@ -5947,11 +5947,11 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Togo" xml:space="preserve">
-    <value>Gehen</value>
+    <value>Togo</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Ton" xml:space="preserve">
-    <value>Tone</value>
+    <value>Tonne</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="Tonga" xml:space="preserve">
@@ -5980,7 +5980,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="TooltipEnergyCosts" xml:space="preserve">
-    <value>Der Preis für eine kW/h in Cents.</value>
+    <value>Preis pro kWh in Cent.</value>
   </data>
   <data name="TooltipFailRate" xml:space="preserve">
     <value>Nutze diesen Schieberegler für die Fehlerrate</value>
@@ -6057,7 +6057,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="ToolTip_EnergyPrice" xml:space="preserve">
-    <value>Der Preis für eine kW/h.</value>
+    <value>Preis pro kWh.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
@@ -6073,7 +6073,7 @@
     <comment>1.2.10</comment>
   </data>
   <data name="ToolTip_HandlingFeeSettings" xml:space="preserve">
-    <value>Ob die Bearbeitungsgebühr für jede Datei oder nur einmal pro Berechnungsauftrag festgelegt werden soll.</value>
+    <value>Lege fest, ob die Bearbeitungsgebühr pro Datei oder einmal pro Kalkulation anfällt.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_LexOfficeSync" xml:space="preserve">
@@ -6101,7 +6101,7 @@
     <comment>0.0.8-beta</comment>
   </data>
   <data name="ToolTip_PowerLevel" xml:space="preserve">
-    <value>Hier kannst du einen Durchschnittswert für die Leistungsstufe deines Druckes definieren. Wenn dein Drucker beispielsweise 100 W max. Leistung und die Leistungsstufe auf 75 % eingestellt ist, wird die Leistung für die Energiepreisberechnung so berechnet: 0,1[kW] * 0,75 * Druckdauer[h] * Energiepreis[CUR/kWh].</value>
+    <value>Gib die durchschnittliche Leistungsstufe während des Drucks an. Bei einem Drucker mit 100 W maximaler Leistungsaufnahme und einer Leistungsstufe von 75 % berechnen sich die Stromkosten so: 0,1 kW × 0,75 × Druckdauer in Stunden × Preis pro kWh.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_Reload" xml:space="preserve">
@@ -6148,7 +6148,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Turkey" xml:space="preserve">
-    <value>Truthahn</value>
+    <value>Türkei</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Turkmenistan" xml:space="preserve">
@@ -6190,7 +6190,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="UnitedKingdom" xml:space="preserve">
-    <value>Großbritannien</value>
+    <value>Vereinigtes Königreich</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="UnitedStates" xml:space="preserve">
@@ -6282,7 +6282,7 @@
     <comment>1.1.4-beta</comment>
   </data>
   <data name="UstId" xml:space="preserve">
-    <value>UstId.</value>
+    <value>USt-IdNr.</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="Uzbekistan" xml:space="preserve">
@@ -6363,7 +6363,7 @@
     <comment>v1.3.0</comment>
   </data>
   <data name="VirginIslands" xml:space="preserve">
-    <value>Jungferninseln</value>
+    <value>Amerikanische Jungferninseln</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="VisibleApplications" xml:space="preserve">
@@ -6523,7 +6523,7 @@
     <comment>0.1.1-beta</comment>
   </data>
   <data name="Zimbabwe" xml:space="preserve">
-    <value>Zimbabwe</value>
+    <value>Simbabwe</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="ZipCode" xml:space="preserve">
@@ -6585,7 +6585,7 @@
     <value>Keine Arbeitsblätter gefunden!</value>
   </data>
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
-    <value>In der ausgewählten Vorlagendatei wurden keine Excel-Arbeitsblätter gefunden. Bitte überprüfe, ob die Datei nicht von Excel geöffnet oder durch einen anderen Prozess gesperrt wurde. Versuche es dann erneut.</value>
+    <value>In der ausgewählten Vorlage wurden keine Excel-Arbeitsblätter gefunden. Prüfe, ob die Datei in Excel geöffnet oder durch einen anderen Prozess gesperrt ist. Versuche es danach erneut.</value>
   </data>
   <data name="RunSlicer" xml:space="preserve">
     <value>Slicer starten</value>
@@ -6594,16 +6594,16 @@
     <value>Berücksichtigt die Kosten für eine Filament-Trocknungsstation.</value>
   </data>
   <data name="TakeFilamentWearCostsIntoAccount" xml:space="preserve">
-    <value>Kosten für das Filament-Trocknen mit berücksichtigen?</value>
+    <value>Kosten für die Filamenttrocknung berücksichtigen?</value>
   </data>
   <data name="Hours" xml:space="preserve">
     <value>Stunden</value>
   </data>
   <data name="LabelPowerConsumption" xml:space="preserve">
-    <value>Leistungsverbrauch:</value>
+    <value>Leistungsaufnahme:</value>
   </data>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
-    <value>Gib die Leistnungsaufnahme in kW hier an.</value>
+    <value>Gib hier die Leistungsaufnahme in kW an.</value>
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
     <value>Funktion noch nicht verfügbar!</value>
@@ -6617,7 +6617,7 @@
     <value>Seit Version 1.6.0 ist die App kostenlos und der Quellcode öffentlich zugänglich. Du nutzt die App auf eigenes Risiko. Wir freuen uns über Fehlermeldungen, Ideen und Beiträge auf GitHub.</value>
     <comment>1.6.0</comment>
   </data>
-  <data name="OpenSource" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="OpenSource" xml:space="preserve">
+    <value>Open Source</value>
   </data>
 </root>

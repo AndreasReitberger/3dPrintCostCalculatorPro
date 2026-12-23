@@ -354,7 +354,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="AllAxis" xml:space="preserve">
-    <value>All axis</value>
+    <value>All axes</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="AllInformationPerMonth" xml:space="preserve">
@@ -570,7 +570,7 @@
     <comment>v1.2.11</comment>
   </data>
   <data name="BahamasThe" xml:space="preserve">
-    <value>Bahamas, The</value>
+    <value>The Bahamas</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Bahrain" xml:space="preserve">
@@ -630,7 +630,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="BritishVirginIs" xml:space="preserve">
-    <value>British Virgin Is.</value>
+    <value>British Virgin Islands</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="BrowseGcodeFiles" xml:space="preserve">
@@ -802,7 +802,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="CentralAfricanRep" xml:space="preserve">
-    <value>Central African Rep.</value>
+    <value>Central African Republic</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Chad" xml:space="preserve">
@@ -858,7 +858,7 @@
     <comment>AppBaseTemplate</comment>
   </data>
   <data name="ClearPresetsTablesBeforeSyncing" xml:space="preserve">
-    <value>Clear all presets table before syncing?</value>
+    <value>Clear all preset tables before syncing?</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="CLI" xml:space="preserve">
@@ -918,11 +918,11 @@
     <comment>AppBaseTemplate</comment>
   </data>
   <data name="CongoDemRep" xml:space="preserve">
-    <value>Congo, Dem. Rep.</value>
+    <value>Democratic Republic of the Congo</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="CongoRepubofthe" xml:space="preserve">
-    <value>Congo, Repub. of the</value>
+    <value>Republic of the Congo</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Connected" xml:space="preserve">
@@ -962,7 +962,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="ControlIsDisabledDuringPrint" xml:space="preserve">
-    <value>The printer control is disbaled aslong you are printing!</value>
+    <value>Printer controls are disabled while printing.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="CookIslands" xml:space="preserve">
@@ -990,7 +990,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="CotedIvoire" xml:space="preserve">
-    <value>Cote d'Ivoire</value>
+    <value>Côte d’Ivoire</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Country" xml:space="preserve">
@@ -1238,7 +1238,7 @@
     <comment>1.1.4-beta</comment>
   </data>
   <data name="DialogAddPrintTimeToFileFormatContent" xml:space="preserve">
-    <value>Please add the print time for the file `{0}` in industrial hours.</value>
+    <value>Enter the print time for '{0}' in decimal hours.</value>
     <comment>v1.4.0</comment>
   </data>
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
@@ -1358,7 +1358,7 @@
     <comment>0.1.0-beta</comment>
   </data>
   <data name="DialogDeleteMaterialContent" xml:space="preserve">
-    <value>Are you sure that you you want to delete this material? This cannot be undone!</value>
+    <value>Delete this material? This cannot be undone.</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogDeleteMaterialHeadline" xml:space="preserve">
@@ -1366,7 +1366,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogDeletePrinterContent" xml:space="preserve">
-    <value>Are you sure that you you want to delete this printer? This cannot be undone!</value>
+    <value>Delete this printer? This cannot be undone.</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogDeletePrinterHeadline" xml:space="preserve">
@@ -1374,7 +1374,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogDeleteSelectedCalculationsContent" xml:space="preserve">
-    <value>Are you sure, that you want to delete the selected calculations from the list? This cannot be undone!</value>
+    <value>Delete the selected calculations from the list? This cannot be undone.</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="DialogDeleteSelectedCalculationsHeadline" xml:space="preserve">
@@ -1454,7 +1454,7 @@
     <comment>0.1.0-beta</comment>
   </data>
   <data name="DialogDeleteWorkstepContent" xml:space="preserve">
-    <value>Are you sure that you you want to delete this workstep? This cannot be undone!</value>
+    <value>Delete this work step? This cannot be undone.</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DialogDeleteWorkstepHeadline" xml:space="preserve">
@@ -1478,7 +1478,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="DialogDownloadWebCamVersionContent" xml:space="preserve">
-    <value>The WebCam feature adds about 130 MB data to the project. This is why we decided to make two versions out of it. So if you want to use the WebCam featuere, please download the WebCam version below.</value>
+    <value>Webcam support adds about 130 MB to the download. To use a webcam, download the version with webcam support below.</value>
     <comment>0.0.8_1-beta</comment>
   </data>
   <data name="DialogDownloadWebCamVersionHeadline" xml:space="preserve">
@@ -1486,7 +1486,7 @@
     <comment>0.0.8_1-beta</comment>
   </data>
   <data name="DialogEnterNewFolderNameContent" xml:space="preserve">
-    <value>Enter the name for the new foder below.</value>
+    <value>Enter the name of the new folder below.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogEnterNewFolderNameHeadline" xml:space="preserve">
@@ -1494,7 +1494,7 @@
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogErrorWhileExportingContent" xml:space="preserve">
-    <value>An error occured while processing the data for the export. Please try again or contact our support.</value>
+    <value>An error occurred while preparing the export. Please try again or contact support.</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="DialogErrorWhileExportingHeadline" xml:space="preserve">
@@ -1542,7 +1542,7 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="DialogFileTypeNotSupportedFormatedContent" xml:space="preserve">
-    <value>The file type {'0} from the file '{1}' is not supported!</value>
+    <value>The file type '{0}' of file '{1}' is not supported.</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="DialogFileTypeNotSupportedHeadline" xml:space="preserve">
@@ -1558,7 +1558,7 @@
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogGcodeCannotBeSentFormatContent" xml:space="preserve">
-    <value>The currently selected gcode '{0}' cannot be sent due to the fact that this is a OctoPrint gcode analysis only and the file is already on the server.</value>
+    <value>The G-code file '{0}' is already on the server. Only its OctoPrint analysis is available locally, so it cannot be sent again.</value>
     <comment>0.1.1-beta</comment>
   </data>
   <data name="DialogGcodeCannotBeSentHeadline" xml:space="preserve">
@@ -1982,7 +1982,7 @@
     <comment>1.1.8-beta</comment>
   </data>
   <data name="DialogSyncCompletedFormatContent" xml:space="preserve">
-    <value>The sync of '{0}' has completed. Totally '{1}' elements have been synchronized.</value>
+    <value>Sync completed for '{0}'. Items synchronized: {1}.</value>
     <comment>v1.2.10</comment>
   </data>
   <data name="DialogSyncCompletedHeadline" xml:space="preserve">
@@ -2018,7 +2018,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="DLP" xml:space="preserve">
-    <value>DLP (Digital Ligh Processing)®</value>
+    <value>DLP (Digital Light Processing)®</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="DMLS" xml:space="preserve">
@@ -2090,7 +2090,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="EBM" xml:space="preserve">
-    <value>EBM (Electro Beam Melting)®</value>
+    <value>EBM (Electron Beam Melting)®</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="Ecuador" xml:space="preserve">
@@ -2414,7 +2414,7 @@
     <comment>1.1.4-beta</comment>
   </data>
   <data name="EventUncatchedRepetierEventFormated" xml:space="preserve">
-    <value>Unexcpected Repetier Event has been received from the WebSocket: {0}</value>
+    <value>Unexpected Repetier event received via WebSocket: {0}</value>
     <comment>0.0.8-beta</comment>
   </data>
   <data name="EventUnknownGcodeFoundFormated" xml:space="preserve">
@@ -2470,7 +2470,7 @@
     <comment>0.0.5-beta</comment>
   </data>
   <data name="EventWebSocketSendCommandFormated" xml:space="preserve">
-    <value>Command send to WebSocket: {0}</value>
+    <value>Command sent to WebSocket: {0}</value>
     <comment>0.0.5-beta</comment>
   </data>
   <data name="Everything" xml:space="preserve">
@@ -2714,7 +2714,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="GambiaThe" xml:space="preserve">
-    <value>Gambia, The</value>
+    <value>The Gambia</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="GazaStrip" xml:space="preserve">
@@ -3026,15 +3026,15 @@
     <comment>1.1.7-beta</comment>
   </data>
   <data name="InfoFilterUsage" xml:space="preserve">
-    <value>This takes the costs for the needed filters into account. Mostly you would specify 1 filter per print job to filter your resin afterwards.</value>
+    <value>Include the cost of filters. Typically, one filter is used to filter the resin after each print.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoGlovesWear" xml:space="preserve">
-    <value>This takes the needed gloves into account. You can specify the amount of gloves needed, as well as the costs for it. Mostly you would add 2 gloves for a print job.</value>
+    <value>Enter the number and cost of gloves used per print job. Two gloves per job are usually sufficient.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoIsopropanolUsage" xml:space="preserve">
-    <value>This takes the needed isopropanol (or any other cleaning material) into account. You can specify the needed amount per print job here, as well as the container costs.</value>
+    <value>Enter the amount of isopropanol or other cleaning agent used per print job and the price per container.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoMultiMaterialCosts" xml:space="preserve">
@@ -3042,7 +3042,7 @@
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoNozzleWear" xml:space="preserve">
-    <value>This takes the nozzle wear into account. Here, you can specify the amount per print job. For instance, your nozzle costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here.</value>
+    <value>Enter the cost of nozzle wear per print. For example, if a $50 nozzle lasts for 1,000 prints, enter $0.05.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoPowderRefreshing" xml:space="preserve">
@@ -3050,7 +3050,7 @@
     <comment>1.1.7-beta</comment>
   </data>
   <data name="InfoPrintSheetWear" xml:space="preserve">
-    <value>This takes the print sheet wear into account. Here, you can specify the amount per print job. For instance, your print sheet costs 50$ and lasts for about 1.000 prints, you would enter 0.05$ here.</value>
+    <value>Enter the cost of print sheet wear per print. For example, if a $50 sheet lasts for 1,000 prints, enter $0.05.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="InfoPrivacyPolicy" xml:space="preserve">
@@ -3170,11 +3170,11 @@
     <comment>0.0.7-beta</comment>
   </data>
   <data name="KoreaNorth" xml:space="preserve">
-    <value>Korea, North</value>
+    <value>North Korea</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="KoreaSouth" xml:space="preserve">
-    <value>Korea, South</value>
+    <value>South Korea</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Kuwait" xml:space="preserve">
@@ -3586,7 +3586,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="LabelIsopropanolContainerPrice" xml:space="preserve">
-    <value>Prive of isopropanol container:</value>
+    <value>Price of isopropanol container:</value>
     <comment>1.1.8-beta</comment>
   </data>
   <data name="LabelIsSupplierActive" xml:space="preserve">
@@ -4302,7 +4302,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Macedonia" xml:space="preserve">
-    <value>Macedonia</value>
+    <value>North Macedonia</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Machine" xml:space="preserve">
@@ -4470,7 +4470,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="MicronesiaFedSt" xml:space="preserve">
-    <value>Micronesia, Fed. St.</value>
+    <value>Federated States of Micronesia</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Migrate" xml:space="preserve">
@@ -4678,7 +4678,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="NMarianaIslands" xml:space="preserve">
-    <value>N. Mariana Islands</value>
+    <value>Northern Mariana Islands</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="No" xml:space="preserve">
@@ -4746,11 +4746,11 @@
     <comment>1.1.3-beta</comment>
   </data>
   <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>In this area, you can sync your current settings to a Firebase Account. For this, please login or register an account. This is a preparation for migrating to our new, upcoming multi platform calculator (Version 3.0) which will support cloud data syncing. For more information, please check our documention linked below.</value>
+    <value>Sign in or create a Firebase account to sync your settings. This prepares your data for migration to version 3.0 of the cross-platform calculator, which will support cloud sync. See the documentation below for details.</value>
     <comment>v1.4.4</comment>
   </data>
   <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>Please note, you can either decide, if you want to sync your local data to the cloud (this will overwrite all cloud data, if any, with your local configuration) or you can sync your cloud data to your local settings (this will overwrite all your local settings). If you are unsure, consider a database backup before you continue with any step here.</value>
+    <value>Syncing to the cloud replaces all cloud data with your local settings. Syncing from the cloud replaces all local settings. If in doubt, back up your database before continuing.</value>
     <comment>v1.4.4</comment>
   </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
@@ -5306,7 +5306,7 @@
     <comment>0.0.3-beta</comment>
   </data>
   <data name="RepetierServerProIsOfflineOrNotConfigured" xml:space="preserve">
-    <value>It seems that either your Repetier Server Pro is offline or not configured probably in your settings.</value>
+    <value>Repetier Server Pro appears to be offline or incorrectly configured.</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="Replace" xml:space="preserve">
@@ -5366,7 +5366,7 @@
     <comment>0.1.1-beta</comment>
   </data>
   <data name="Reunion" xml:space="preserve">
-    <value>Reunion</value>
+    <value>Réunion</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Romania" xml:space="preserve">
@@ -6006,7 +6006,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Swaziland" xml:space="preserve">
-    <value>Swaziland</value>
+    <value>Eswatini</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Sweden" xml:space="preserve">
@@ -6074,7 +6074,7 @@
     <comment>1.1.8-beta</comment>
   </data>
   <data name="TakeFilterCostIntoAccount" xml:space="preserve">
-    <value>Take the costs for filter (resin, isporpanol) into accont?</value>
+    <value>Include the cost of filters for resin and isopropanol?</value>
     <comment>1.1.8-beta</comment>
   </data>
   <data name="TakeGlovesCostIntoAccount" xml:space="preserve">
@@ -6158,7 +6158,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Ton" xml:space="preserve">
-    <value>Ton</value>
+    <value>Metric ton</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="Tonga" xml:space="preserve">
@@ -6190,7 +6190,7 @@
     <comment>0.0.9-beta</comment>
   </data>
   <data name="TooltipEnergyCosts" xml:space="preserve">
-    <value>The costs for one kW/h in cents.</value>
+    <value>Price per kWh in cents.</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="TooltipFailRate" xml:space="preserve">
@@ -6278,7 +6278,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="ToolTip_EnergyPrice" xml:space="preserve">
-    <value>The cost for a kW/h.</value>
+    <value>Price per kWh.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_EnterMinimumPowderNeededInBuildArea" xml:space="preserve">
@@ -6322,7 +6322,7 @@
     <comment>0.0.8-beta</comment>
   </data>
   <data name="ToolTip_PowerLevel" xml:space="preserve">
-    <value>Here you can define an average value for the powerlevel through out your print. For instance, if you printer has 100 W max. power consumption, and the power level is set to 75%, the power for the energy price will be calculated as: 0.1[kW] * 0.75 * PrintDuration[h] * EnergyPrice[CUR/kWh].</value>
+    <value>Enter the average power level during printing. For example, a 100 W printer running at 75% uses 0.075 kWh per hour. Energy cost = 0.1 kW × 0.75 × print time (h) × price per kWh.</value>
     <comment>v1.3.8</comment>
   </data>
   <data name="ToolTip_Reload" xml:space="preserve">
@@ -6378,7 +6378,7 @@
     <comment>0.0.0_Country</comment>
   </data>
   <data name="TurksCaicosIs" xml:space="preserve">
-    <value>Turks &amp; Caicos Is</value>
+    <value>Turks and Caicos Islands</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="Tuvalu" xml:space="preserve">
@@ -6510,7 +6510,7 @@
     <comment>1.1.4-beta</comment>
   </data>
   <data name="UstId" xml:space="preserve">
-    <value>UstId</value>
+    <value>VAT ID</value>
     <comment>0.0.9-beta</comment>
   </data>
   <data name="Uzbekistan" xml:space="preserve">
@@ -6550,7 +6550,7 @@
     <comment>0.0.1-beta</comment>
   </data>
   <data name="VariableProgressOf" xml:space="preserve">
-    <value>{0} from {1} {2} completed</value>
+    <value>{0} of {1} {2} completed</value>
     <comment>0.0.3-beta</comment>
   </data>
   <data name="VATId" xml:space="preserve">
@@ -6598,7 +6598,7 @@
     <comment>v1.3.0</comment>
   </data>
   <data name="VirginIslands" xml:space="preserve">
-    <value>Virgin Islands</value>
+    <value>U.S. Virgin Islands</value>
     <comment>0.0.0_Country</comment>
   </data>
   <data name="VisibleApplications" xml:space="preserve">
@@ -6854,7 +6854,7 @@
     <comment>1.5.1</comment>
   </data>
   <data name="Tooltip_PowerConsumption" xml:space="preserve">
-    <value>Add the power consumption in kW here.</value>
+    <value>Enter the power consumption in kW.</value>
     <comment>1.5.1</comment>
   </data>
   <data name="FeatureNotAvailableYet" xml:space="preserve">
