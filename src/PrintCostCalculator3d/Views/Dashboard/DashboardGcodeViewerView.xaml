@@ -6,7 +6,7 @@
              
              xmlns:local="clr-namespace:PrintCostCalculator3d"
              xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"       
-             xmlns:hdx="http://helix-toolkit.org/wpf/SharpDX"
+             xmlns:preview="clr-namespace:PrintCostCalculator3d.Controls"
              xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:viewModels="clr-namespace:PrintCostCalculator3d.ViewModels.Dashboard"
@@ -97,8 +97,7 @@
                         Height="{Binding ElementName=cbGcode, Path=ActualHeight}" 
                         Width="45"
                         DockPanel.Dock="Right"
-                        Command="{Binding CreateGcodeModelCommand}" 
-                        CommandParameter="{Binding ElementName=cbGcode, Path=SelectedItem}"
+                        Click="RefreshPreview"
                         >
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource ImageButton}">
@@ -147,41 +146,8 @@
                                 </Style.Triggers>
                             </Style>
                         </ComboBox.Style>
-                        <!-- Mahapps 2.x -->
-                        <behaviors:Interaction.Triggers>
-                            <behaviors:EventTrigger EventName="SelectionChanged" >
-                                <behaviors:InvokeCommandAction Command="{Binding SelectedGcodeChangedCommand}" 
-                                                                               CommandParameter="{Binding Path=SelectedItem, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ComboBox}}"/>
-                            </behaviors:EventTrigger>
-                        </behaviors:Interaction.Triggers>
                     </ComboBox>
                 </DockPanel>
-                <!-- Progress -->
-                <DockPanel DockPanel.Dock="Top" 
-                           Visibility="{Binding IsWorking, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                           >
-                    <Rectangle Style="{StaticResource ImageButtonIconRectangle}" Margin="10,5,0,5">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{iconPacks:Material Kind=ProgressCheck}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                    <Button DockPanel.Dock="Right" Command="{Binding OpenDocumentationCommand}" 
-                                            CommandParameter="GcodeParser" 
-                                            Margin="5" ToolTip="{x:Static localization:Strings.Documentation}" 
-                                            Cursor="Hand" HorizontalAlignment="Center" VerticalAlignment="Center" Width="45" MinWidth="0">
-                        <StackPanel Orientation="Horizontal">
-                            <Rectangle Style="{StaticResource ImageButtonIconRectangle}">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{iconPacks:Modern Kind=BookPerspectiveHelp}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </StackPanel>
-                    </Button>
-                    <Label Content="{x:Static localization:Strings.LabelCreatingGcodeLayerModel}" Margin="2" MinWidth="160" VerticalAlignment="Center"/>
-                    <TextBlock Width="92" DockPanel.Dock="Right" Text="{Binding ProgressLayerModel, StringFormat={}{0}%}" TextAlignment="Center" Margin="5" VerticalAlignment="Center"/>
-                    <Controls:MetroProgressBar Value="{Binding ProgressLayerModel}" Minimum="0" Maximum="100" Height="24" Margin="5"/>
-                </DockPanel>
-
                 <!-- Send gcode buttons
                 <DockPanel DockPanel.Dock="Bottom">
                     <Controls:ProgressRing Visibility="{Binding IsSendingGcode, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" 
@@ -297,58 +263,13 @@
                                     Interval="1"
                                     IsSnapToTickEnabled="True"
                                     Minimum="0" Maximum="{Binding GcodeMaxLayer, UpdateSourceTrigger=PropertyChanged}"
-                                    Margin="5">
-                                    <!-- Mahapps 2.x -->
-                                    <behaviors:Interaction.Triggers>
-                                        <behaviors:EventTrigger EventName="ValueChanged" >
-                                            <behaviors:InvokeCommandAction Command="{Binding SelectedLayerChangedCommand}" PassEventArgsToCommand="False" />
-                                        </behaviors:EventTrigger>
-                                    </behaviors:Interaction.Triggers>
-                                    <!-- Mahapps 1.6
-                                                    <i:Interaction.Triggers>
-                                                        <i:EventTrigger EventName="ValueChanged">
-                                                            <i:InvokeCommandAction Command="{Binding SelectedLayerChangedCommand}"/>
-                                                        </i:EventTrigger>
-                                                    </i:Interaction.Triggers>
-                                                    -->
-                                </Slider>
+                                    Margin="5" />
                             </DockPanel>
                             <!-- Viewer -->
-                            <hdx:Viewport3DX 
-                                x:Name="view2dGcode"
-                                DockPanel.Dock="Top" 
-                                BackgroundColor="{StaticResource MahApps.Colors.ThemeBackground}"
-                                Camera="{Binding GcodeCamera}"
-                                CameraMode="Inspect"
-                                CameraRotationMode="Trackball"
-                                RotateAroundMouseDownPoint="{Binding ViewerRotateAroundMouseDownPoint}"
-                                EffectsManager="{Binding EffectManager}"
-                                FXAALevel="Low"
-                                BelongsToParentWindow="False"
+                            <preview:PrintViewport x:Name="view2dGcode" Source="{Binding Gcode}"
+                                Layer="{Binding GcodeLayer}"
                                 ShowCameraInfo="{Binding ShowCameraInfo}"
-                                >
-                                <hdx:Viewport3DX.InputBindings>
-                                    <KeyBinding Key="B" Command="hdx:ViewportCommands.BackView" />
-                                    <KeyBinding Key="F" Command="hdx:ViewportCommands.FrontView" />
-                                    <KeyBinding Key="U" Command="hdx:ViewportCommands.TopView" />
-                                    <KeyBinding Key="D" Command="hdx:ViewportCommands.BottomView" />
-                                    <KeyBinding Key="L" Command="hdx:ViewportCommands.LeftView" />
-                                    <KeyBinding Key="R" Command="hdx:ViewportCommands.RightView" />
-                                    <KeyBinding Command="hdx:ViewportCommands.ZoomExtents" Gesture="Control+E" />
-                                    <MouseBinding Command="hdx:ViewportCommands.Rotate" Gesture="RightClick" />
-                                    <MouseBinding Command="hdx:ViewportCommands.Zoom" Gesture="MiddleClick" />
-                                    <MouseBinding Command="hdx:ViewportCommands.Pan" Gesture="LeftClick" />
-                                </hdx:Viewport3DX.InputBindings>
-                                <!--<hdx:AmbientLight3D Color="Black" />-->
-                                <hdx:DirectionalLight3D 
-                                    Direction="{Binding GcodeCamera.LookDirection}" 
-                                    Color="{DynamicResource MahApps.Colors.Accent}" 
-                                    />
-                                <hdx:LineGeometryModel3D 
-                                    Geometry="{Binding GcodeLayerGeometry.Geometry}" 
-                                    Color="{DynamicResource MahApps.Colors.Accent}"/>
-                                <!--<hdx:PostEffectMeshBorderHighlight EffectName="highlight" />-->
-                            </hdx:Viewport3DX>
+                                RotateAtPointer="{Binding ViewerRotateAroundMouseDownPoint}" />
 
                         </DockPanel>
                     </TabItem>
@@ -376,43 +297,9 @@
                                         </Button>
                                     </ToolBar>
                                 </ToolBarTray>
-                                <hdx:Viewport3DX 
-                                    x:Name="view3dGcode"
-                                    DockPanel.Dock="Top" 
-                                    BackgroundColor="{DynamicResource MahApps.Colors.ThemeBackground}"
-                                    Camera="{Binding Gcode3dCamera}"
-                                    EffectsManager="{Binding EffectManager}"
-                                    RotateAroundMouseDownPoint="{Binding ViewerRotateAroundMouseDownPoint}"
-                                    CameraMode="Inspect"
-                                    CameraRotationMode="Trackball"
-                                    FXAALevel="Low"
-                                    BelongsToParentWindow="False"
+                                <preview:PrintViewport x:Name="view3dGcode" Source="{Binding Gcode}"
                                     ShowCameraInfo="{Binding ShowCameraInfo}"
-                                    >
-                                    <hdx:Viewport3DX.InputBindings>
-                                        <KeyBinding Key="B" Command="hdx:ViewportCommands.BackView" />
-                                        <KeyBinding Key="F" Command="hdx:ViewportCommands.FrontView" />
-                                        <KeyBinding Key="U" Command="hdx:ViewportCommands.TopView" />
-                                        <KeyBinding Key="D" Command="hdx:ViewportCommands.BottomView" />
-                                        <KeyBinding Key="L" Command="hdx:ViewportCommands.LeftView" />
-                                        <KeyBinding Key="R" Command="hdx:ViewportCommands.RightView" />
-                                        <KeyBinding Command="hdx:ViewportCommands.ZoomExtents" Gesture="Control+E" />
-                                        <MouseBinding Command="hdx:ViewportCommands.Rotate" Gesture="RightClick" />
-                                        <MouseBinding Command="hdx:ViewportCommands.Zoom" Gesture="MiddleClick" />
-                                        <MouseBinding Command="hdx:ViewportCommands.Pan" Gesture="LeftClick" />
-                                    </hdx:Viewport3DX.InputBindings>
-                                    <hdx:AmbientLight3D Color="#363636" />
-                                    <hdx:DirectionalLight3D 
-                                        Direction="{Binding Gcode3dCamera.LookDirection}" 
-                                        Color="{DynamicResource MahApps.Colors.Accent}" 
-                                        />
-                                    <!-- -->
-                                    <hdx:GroupModel3D 
-                                        x:Name="group" 
-                                        ItemsSource="{Binding Gcode3dLayerGeometry}"              
-                                        />
-
-                                </hdx:Viewport3DX>
+                                    RotateAtPointer="{Binding ViewerRotateAroundMouseDownPoint}" />
 
 
                             </DockPanel>

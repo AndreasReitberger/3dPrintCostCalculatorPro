@@ -1,16 +1,11 @@
 ﻿
-#define USE_HELIX
 using AndreasReitberger.Parser.Gcode;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using HelixToolkit.SharpDX.Core;
-using HelixToolkit.SharpDX.Core.Animations;
-using HelixToolkit.Wpf.SharpDX;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Documentation;
 using PrintCostCalculator3d.Models.Events;
-using PrintCostCalculator3d.Models.GCode;
 using PrintCostCalculator3d.Models.Messaging;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections;
@@ -33,10 +28,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         readonly SharedCalculatorInstance SharedCalculatorInstance = SharedCalculatorInstance.Instance;
         #endregion
 
-        #region Fields
-        public Viewport3DX viewGcode2d;
-        public Viewport3DX viewGcode3d;
-        #endregion
 
         #region Properties
 
@@ -89,7 +80,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (value != SharedCalculatorInstance.Gcode)
                 SharedCalculatorInstance.Gcode = value;
-            Task.Run(async () => await CreateGcodeModel(value));
+            GcodeMaxLayer = Math.Max(0, (value?.Commands?.Count ?? 0) - 1);
+            GcodeLayer = 0;
         }
 
         [ObservableProperty]
@@ -103,75 +95,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         [ObservableProperty]
         public partial IList SelectedGcodeFiles { get; set; } = new ArrayList();
 
-        [ObservableProperty]
-        public partial int ProgressLayerModel { get; set; } = 0;
-
-        [ObservableProperty]
-        public partial bool IsWorking { get; set; } = false;
-
         #endregion
-
-        #region 3dModel
-        public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
-        public ObservableCollection<Animation> Animations { get; } = [];
-
-        public TextureModel EnvironmentMap { get; }
-
-        [ObservableProperty]
-        public partial bool RenderEnviromentMap { get; set; } = false;
-
-        #region GcodeViewer
-
-        [ObservableProperty]
-        public partial EffectsManager EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
-
-        [ObservableProperty]
-        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera GcodeCamera { get; set; } = new()
-        {
-            LookDirection = new Vector3D(0, 0, -200),
-            Position = new Point3D(100, 100, 200),
-            UpDirection = new Vector3D(0, 1, 0),
-            FarPlaneDistance = 5000,
-            NearPlaneDistance = 0.1f
-        };
-
-        [ObservableProperty]
-        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera Gcode3dCamera { get; set; } = new()
-        {
-            LookDirection = new Vector3D(0, 500, -100),
-            Position = new Point3D(100, -300, 100),
-            UpDirection = new Vector3D(0, -0.5, 1),
-            FarPlaneDistance = 5000,
-            NearPlaneDistance = 0.1f,
-        };
-
-        [ObservableProperty]
-        public partial LineGeometryModel3D GcodeLayerGeometry { get; set; }
-
-        [ObservableProperty]
-        public partial ObservableElement3DCollection Gcode3dLayerGeometry { get; set; }
-
-        [ObservableProperty]
-        public partial MeshGeometryModel3D Model { get; set; }
-
-        [ObservableProperty]
-        public partial ObservableCollection<MeshGeometryModel3D> Models { get; set; } = [];
-
-        [ObservableProperty]
-        public partial Color GcodeColor { get; set; } = Colors.Orange;
-
-        [ObservableProperty]
-        public partial int GcodeThickness { get; set; } = 4;
 
         [ObservableProperty]
         public partial int GcodeLayer { get; set; } = 0;
 
         [ObservableProperty]
         public partial int GcodeMaxLayer { get; set; } = 0;
-
-        #endregion
-
-        #endregion
 
         #endregion
 
@@ -251,7 +181,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         void RegisterMessages()
         {
             WeakReferenceMessenger.Default.Register<DashboardGcodeViewerViewModel, SettingsChangedEventArgs>(this, static (r, m) => r.SettingsChangedAction(m));
-            WeakReferenceMessenger.Default.Register<DashboardGcodeViewerViewModel, GcodesChangedMessage>(this, static async (r, m) => await r.GcodesChangedActionAsync(m));
+            WeakReferenceMessenger.Default.Register<DashboardGcodeViewerViewModel, GcodesChangedMessage>(this, static (r, m) => DispatchManager.UpdateUIThreadSave(() => r.GcodesChanged(m)));
         }
         #endregion
 
@@ -263,23 +193,20 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
             }
         }
-        async Task GcodesChangedActionAsync(GcodesChangedMessage msg)
+        void GcodesChanged(GcodesChangedMessage msg)
         {
             if (msg is not null)
             {
-                if (msg.Gcode == null) return;
+                if (msg.Gcode == null && msg.Action != MessagingAction.ClearHelixView) return;
                 switch (msg.Action)
                 {
                     case MessagingAction.SetSelected:
                     case MessagingAction.Add:
                         Gcode = msg.Gcode;
-                        await CreateGcodeModel(Gcode);
                         break;
                     case MessagingAction.ClearHelixView:
                     case MessagingAction.Remove:
                         Gcode = null;
-                        GcodeLayerGeometry = new LineGeometryModel3D();
-                        Gcode3dLayerGeometry = [];
                         break;
                     case MessagingAction.Invalidate:
                         break;
@@ -295,11 +222,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (e == null) return;
             IsLicenseValid = e.IsLicenseValid;
-        }
-
-        void OnProgressLayerModelUpdateAction(int progress)
-        {
-            ProgressLayerModel = progress;
         }
 
         void Gcodes_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -354,7 +276,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (e is not null)
             {
-                Gcode = e.NewGcode;
+                DispatchManager.UpdateUIThreadSave(() => Gcode = e.NewGcode);
             }
         }
 
@@ -486,244 +408,14 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         #endregion
 
-        #region Helix3dView
-        //public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
         [RelayCommand]
         void ZoomToFit(object p)
         {
-            try
-            {
-                if (p is Viewport3DX v)
-                {
-                    v.ZoomExtents();
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
+            if (p is Controls.PrintViewport viewport)
+                viewport.ZoomExtents();
         }
-
-        //public ICommand ChangeCameraGridCommand => new RelayCommand((p) => ChangeCameraGridAction(p));
-        [RelayCommand]
-        void ChangeCameraGrid(object p)
-        {
-            try
-            {
-                /* Media3D
-                string arg = p as string;
-                if (string.IsNullOrEmpty(arg))
-                    return;
-                switch(arg)
-                {
-                    case "left":
-                        GcodeCamera.UpDirection = new Vector3D(-0.5, 0, 1);
-                        GcodeCamera.LookDirection = new Vector3D(0, 0, 100);
-                        GcodeCamera.Position = new Point3D(100, 0, 0);
-                        GcodeCamera.LookAt(new Point3D(0, 0, 0), 1);
-                        break;
-                    case "right":
-                        GcodeCamera.UpDirection = new Vector3D(0, 1, 0.5);
-                        GcodeCamera.LookDirection = new Vector3D(100, 0, 0);
-                        GcodeCamera.Position = new Point3D(0, 0, 100);
-                        GcodeCamera.LookAt(new Point3D(0, 0, 0), 1);
-                        break;
-                    case "plate":
-                    default:
-                        GcodeCamera.UpDirection = new Vector3D(0, 1, 0.5);
-                        GcodeCamera.LookDirection = new Vector3D(0, 0, 0);
-                        GcodeCamera.Position = new Point3D(0, 0, 100);
-                        GcodeCamera.LookAt(new Point3D(0, 0, 0), 1);
-                        break;
-                }
-                WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ResetCameraGcode"));
-                */
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-        #endregion
 
         #region Gcode
-        //public ICommand Create2dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create2dGcodeLayerModelAction());
-
-        [RelayCommand]
-        async Task Create2dGcodeLayerModel()
-        {
-            try
-            {
-                if (Gcode == null || Gcode.LayerModelGenerated)
-                {
-                    return;
-                }
-                Progress<int> prog = new(OnProgressLayerModelUpdateAction);
-                List<HelixToolkit.Wpf.LinesVisual3D> modelLayer = await GcodeModelBuilder.Instance.Create2dGcodeLayerModelListAsync(Gcode, prog);
-                //Application.Current.Dispatcher.Invoke(() =>
-                viewGcode2d.Dispatcher.Invoke(() =>
-                {
-                    Gcode.ModelLayers = modelLayer;
-                    GcodeMaxLayer = Gcode.ModelLayers.Count - 1;
-                    GcodeLayer = 0;
-                    GcodeLayer = 1;
-                });
-                //WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        //public ICommand Create3dGcodeLayerModelCommand => new RelayCommand(async (p) => await Create3dGcodeLayerModelAction());
-        [RelayCommand]
-        async Task Create3dGcodeLayerModel()
-        {
-            try
-            {
-                if (Gcode == null) return;
-                if (!Gcode.LayerModelGenerated)
-                {
-                    Progress<int> prog = new(OnProgressLayerModelUpdateAction);
-                    List<LineBuilder> model3d = await GcodeModelBuilder.Instance.BuildGcodeLayerModelListAsync(Gcode, prog);
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        Gcode.Model3d = model3d;
-                        Gcode.LayerModelGenerated = true;
-                    });
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        //public ICommand CreateGcodeModelCommand => new RelayCommand(async (p) => await CreateGcodeModelAction(p));
-        [RelayCommand]
-        async Task CreateGcodeModel(object parameter)
-        {
-            try
-            {
-                if (parameter is Gcode gcode)
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = true);
-                    // Created layer model if needed
-                    if (gcode.Model3d.Count == 0 && !gcode.LayerModelGenerated)
-                    {
-                        await Create3dGcodeLayerModel();
-                    }
-                    GcodeMaxLayer = Gcode.Model3d.Count - 1;
-                    GcodeLayer = 0;
-                    GcodeLayer = 1;
-                    GcodeColor = (Color)Application.Current.Resources["MahApps.Colors.Accent"];
-                    // 2D
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        LineBuilder lineBuilder = gcode.GetGcodeLayerLineBuilder(GcodeLayer);
-                        LineGeometryModel3D layerGeometry = new()
-                        {
-                            Color = GcodeColor,
-                            Geometry = lineBuilder.ToLineGeometry3D(),
-                            Transform = new TranslateTransform3D(new Vector3D(0, 0, 0))
-                        };
-                        GcodeLayerGeometry = layerGeometry;
-                    });
-                    // 3D
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        ObservableElement3DCollection collection = [];
-                        foreach (LineBuilder builder in gcode.Model3d)
-                        {
-                            LineGeometryModel3D layer = new()
-                            {
-                                Color = GcodeColor,
-                                Geometry = builder.ToLineGeometry3D()
-                            };
-                            layer.Transform = new TranslateTransform3D(new Vector3D(0, 0, layer.Bounds.Depth));
-                            collection.Add(layer);
-                        }
-                        Gcode3dLayerGeometry = collection;
-                    });
-                    WeakReferenceMessenger.Default.Send(new NotificationMessage(SelectedGcodeFiles, "ZoomToFitGcode"));
-                }
-                else
-                {
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
-                    {
-                        ProgressLayerModel = 0;
-                        GcodeLayerGeometry = new LineGeometryModel3D();
-                        Gcode3dLayerGeometry = [];
-                        GcodeLayer = 0;
-                        GcodeMaxLayer = 0;
-                    });
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            if (viewGcode2d is not null)
-            {
-                viewGcode2d.ZoomExtents();
-            }
-            if (viewGcode3d is not null)
-            {
-                viewGcode3d.ZoomExtents();
-            }
-            await DispatchManager.UpdateUIThreadSaveAsync(() => IsWorking = false);
-        }
-
-        //public ICommand SelectedGcodeChangedCommand => new RelayCommand((p) => SelectedGcodeChangedAction(p));
-        [RelayCommand]
-        void SelectedGcodeChanged(object p)
-        {
-            try
-            {
-                // Replaced with CreateGcodeModelAction()
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        //public ICommand SelectedLayerChangedCommand => new RelayCommand((p) => SelectedLayerChangedAction());
-        [RelayCommand]
-        void SelectedLayerChanged()
-        {
-            try
-            {
-                if (Gcode == null)
-                {
-                    return;
-                }
-
-                // 2D
-                LineBuilder lineBuilder = Gcode.GetGcodeLayerLineBuilder(GcodeLayer);
-                GcodeColor = (Color)Application.Current.Resources["MahApps.Colors.Accent"];
-                LineGeometryModel3D layerGeometry = new();
-                layerGeometry.Color = GcodeColor;
-                layerGeometry.Geometry = lineBuilder.ToLineGeometry3D();
-                layerGeometry.Transform = new TranslateTransform3D(new Vector3D(0, 0, 0));
-
-                GcodeLayerGeometry = layerGeometry;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-
-        //public ICommand DeleteSelectedGcodeFileCommand => new RelayCommand((p) => DeleteSelectedGcodeFileAction(p));
         [RelayCommand]
         void DeleteSelectedGcodeFile(object p)
         {
@@ -799,7 +491,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         public void OnClose()
         {
-
+            SharedCalculatorInstance.OnGcodesChanged -= SharedCalculatorInstance_OnGcodesChanged;
+            SharedCalculatorInstance.OnSelectedGcodeChanged -= SharedCalculatorInstance_OnSelectedGcodeChanged;
+            Gcodes.CollectionChanged -= Gcodes_CollectionChanged;
+            WeakReferenceMessenger.Default.UnregisterAll(this);
+#if !OpenSource
+            LicenseManager.OnLicenseStateChanged -= LicenseManager_OnLicenseStateChanged;
+#endif
         }
         #endregion
     }

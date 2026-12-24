@@ -1,5 +1,4 @@
 ﻿using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
-using HelixToolkit.SharpDX.Core;
 using PrintCostCalculator3d.Models.Exporter;
 using PrintCostCalculator3d.Resources.Localization;
 using System.Collections.Generic;
@@ -108,7 +107,6 @@ namespace PrintCostCalculator3d
 
         public static bool Helix_RotateArountMouseDownPoint => true;
         public static bool Helix_ShowCameraInfo => false;
-        public static EffectsManager? DefaulftEffectManager { get; set; } = new DefaultEffectsManager();
 
         #endregion
 

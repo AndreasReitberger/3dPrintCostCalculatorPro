@@ -6341,4 +6341,10 @@
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>Nenhuma planilha Excel foi encontrada no arquivo de modelo selecionado. Verifique se o arquivo não está aberto no Excel ou bloqueado por outro processo. Em seguida, tente novamente.</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>Prévia 3D indisponível. É necessário ter o Vulkan 1.3 e um driver gráfico compatível. Atualize o driver e reinicie o aplicativo. Ainda é possível importar arquivos e calcular custos.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Não foi possível exibir este arquivo.</value>
+  </data>
 </root>

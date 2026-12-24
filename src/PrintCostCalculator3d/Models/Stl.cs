@@ -1,10 +1,8 @@
-﻿using HelixToolkit.Wpf;
-using log4net;
+﻿using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Windows.Media.Media3D;
 using System.Xml.Serialization;
 
 namespace PrintCostCalculator3d.Models
@@ -62,20 +60,6 @@ namespace PrintCostCalculator3d.Models
             }
         }
 
-        Model3DGroup? _model;
-        public Model3DGroup? Model
-        {
-            get => _model;
-            set
-            {
-                if (_model != value)
-                {
-                    _model = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
         double _volume = 0;
         public double Volume
         {
@@ -103,25 +87,6 @@ namespace PrintCostCalculator3d.Models
         {
             Id = Guid.NewGuid();
             StlFilePath = path;
-            //Model = Load(StlFilePath);
-        }
-
-        public ModelVisual3D Get3dVisual()
-        {
-            ModelVisual3D mod = new();
-            try
-            {
-                if (Model == null)
-                    return mod;
-                mod = new ModelVisual3D() { Content = Model };
-                return mod;
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-                return mod;
-            }
         }
 
         public static string CopyStlFile(string source, string requester)
@@ -136,66 +101,6 @@ namespace PrintCostCalculator3d.Models
             return targetFolder;
         }
 
-        static Model3DGroup? Load(string? path)
-        {
-            if (path == null)
-            {
-                return null;
-            }
-
-            Model3DGroup? model = null;
-            string ext = Path.GetExtension(path).ToLower();
-            switch (ext)
-            {
-                case ".3ds":
-                    {
-                        StudioReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
-                case ".lwo":
-                    {
-                        LwoReader r = new();
-                        model = r.Read(path);
-
-                        break;
-                    }
-
-                case ".obj":
-                    {
-                        ObjReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
-                case ".objz":
-                    {
-                        ObjReader r = new();
-                        model = r.ReadZ(path);
-                        break;
-                    }
-
-                case ".stl":
-                    {
-                        StLReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
-                case ".off":
-                    {
-                        OffReader r = new();
-                        model = r.Read(path);
-                        break;
-                    }
-
-                default:
-                    throw new InvalidOperationException("File format not supported.");
-            }
-
-            return model;
-        }
 
         #region Override
         public override string ToString()

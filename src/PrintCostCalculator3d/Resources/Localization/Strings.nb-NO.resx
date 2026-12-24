@@ -5633,4 +5633,10 @@
   <data name="RunSlicer" xml:space="preserve">
     <value>Kjør slicer</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>3D-forhåndsvisning er utilgjengelig. Vulkan 1.3 og en kompatibel grafikkdriver kreves. Oppdater driveren og start appen på nytt. Du kan fortsatt importere filer og beregne kostnader.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Kan ikke vise denne filen.</value>
+  </data>
 </root>

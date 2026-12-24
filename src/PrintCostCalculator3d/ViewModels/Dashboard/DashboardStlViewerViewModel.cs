@@ -1,18 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
-using HelixToolkit.SharpDX.Core;
-using HelixToolkit.SharpDX.Core.Animations;
-using HelixToolkit.SharpDX.Core.Assimp;
-using HelixToolkit.SharpDX.Core.Model;
-using HelixToolkit.SharpDX.Core.Model.Scene;
-using HelixToolkit.Wpf.SharpDX;
-using HelixToolkit.Wpf.SharpDX.Controls;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Events;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.ViewModels.Helix;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -72,41 +64,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #endregion
 
-        #region 3dModel
-        HelixToolkitScene? scene;
-        public SceneNodeGroupModel3D GroupModel { get; } = new SceneNodeGroupModel3D();
-        public ObservableCollection<Animation> Animations { get; } = [];
-
-        readonly CompositionTargetEx compositeHelper = new();
-
-        public TextureModel EnvironmentMap { get; }
-
-        [ObservableProperty]
-        public partial bool RenderEnvironmentMap { get; set; } = false;
-
-        [ObservableProperty]
-        public partial EffectsManager EffectManager { get; set; } = GlobalStaticConfiguration.DefaulftEffectManager;
-
-        [ObservableProperty]
-        public partial HelixToolkit.Wpf.SharpDX.PerspectiveCamera Stl3dCamera { get; set; } = new()
-        {
-            LookDirection = new Vector3D(0, -10, -10),
-            Position = new Point3D(0, 125, 125),
-            UpDirection = new Vector3D(0, 1, 0),
-            FarPlaneDistance = 5000,
-            NearPlaneDistance = 0.1f,
-
-        };
-
-        #endregion
 
         #region Stl
-
-        [ObservableProperty]
-        public partial bool IsLoadingStl { get; set; } = false;
-
-        [ObservableProperty]
-        public partial bool IsSceneLoaded { get; set; } = false;
 
         [ObservableProperty]
         public partial Stl? StlFile { get; set; }
@@ -114,17 +73,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (value != SharedCalculatorInstance.StlFile)
                 SharedCalculatorInstance.StlFile = value;
-            if (value is not null)
-            {
-                if (!IsLoadingStl)
-                {
-                    Read3dFile(value.StlFilePath);
-                }
-            }
-            else
-            {
-                Clear3dViewer();
-            }
         }
 
         [ObservableProperty]
@@ -255,8 +203,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (msg is not null)
             {
-                StlFile = msg;
-                Read3dFile(StlFile.StlFilePath);
+                DispatchManager.UpdateUIThreadSave(() => StlFile = msg);
             }
         }
         #endregion
@@ -321,7 +268,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         {
             if (e is not null)
             {
-                StlFile = e.NewStl;
+                DispatchManager.UpdateUIThreadSave(() => StlFile = e.NewStl);
             }
         }
         void SharedCalculatorInstance_OnStlsChanged(object? sender, StlsChangedEventArgs e)
@@ -431,25 +378,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         #endregion
 
-        #region Helix3dView
-        //public ICommand ZoomToFitCommand => new RelayCommand((p) => ZoomToFitAction(p));
         [RelayCommand]
         void ZoomToFit(object p)
         {
-            try
-            {
-                if (p is Viewport3DX v)
-                {
-                    v.ZoomExtents();
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
+            if (p is Controls.PrintViewport viewport)
+                viewport.ZoomExtents();
         }
-        #endregion
+
 
         #endregion
 
@@ -483,150 +418,6 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
         }
         #endregion
 
-        #region Helix
-
-        public void StartAnimation()
-        {
-            compositeHelper.Rendering += CompositeHelper_Rendering;
-        }
-
-        public void StopAnimation()
-        {
-            compositeHelper.Rendering -= CompositeHelper_Rendering;
-        }
-
-        void CompositeHelper_Rendering(object? sender, RenderingEventArgs e)
-        {
-            /*
-            if (animationUpdater is not null)
-            {
-                animationUpdater.Update(Stopwatch.GetTimestamp(), Stopwatch.Frequency);
-            }
-            */
-        }
-
-        /**/
-        void Read3dFile(string path)
-        {
-            if (path == null || IsLoadingStl)
-            {
-                return;
-            }
-            StopAnimation();
-
-            IsSceneLoaded = false;
-            IsLoadingStl = true;
-            LogHelper.LogInfoThreadSave(logger, $"Start loading stl file for 3d viewer: {path}");
-            _ = Task.Run(() =>
-              {
-                  Importer loader = new();
-                  loader.AssimpExceptionOccurred += Loader_AssimpExceptionOccurred;
-                  using System.IO.FileStream fileStream = System.IO.File.OpenRead(path);
-                  string formatHint = System.IO.Path.GetExtension(path).TrimStart('.');
-                  ErrorCode importResult = loader.Load(fileStream, path, formatHint, out HelixToolkitScene res, null);
-                  if (importResult != ErrorCode.Succeed)
-                  {
-                      throw new System.IO.InvalidDataException($"Assimp could not import the STL file '{path}'. Import result: {importResult}.");
-                  }
-                  LogHelper.LogInfoThreadSave(logger, $"Result from stl file: {res?.Root?.Name}");
-                  return res;
-              }).ContinueWith((result) =>
-              {
-                  IsLoadingStl = false;
-                  LogHelper.LogInfoThreadSave(logger, $"Loading stl file done, processing result now");
-                  if (result.IsCompletedSuccessfully)
-                  {
-                      LogHelper.LogInfoThreadSave(logger, $"Stl result completed, creating 3d scene: completed? => {result.IsCompleted}");
-                      scene = result.Result;
-                      Animations.Clear();
-                      GroupModel.Clear();
-                      if (scene is not null)
-                      {
-                          if (scene.Root is not null)
-                          {
-                              foreach (SceneNode node in scene.Root.Traverse())
-                              {
-                                  if (node is MaterialGeometryNode m)
-                                  {
-                                      if (m.Material is PBRMaterialCore pbr)
-                                      {
-                                          pbr.RenderEnvironmentMap = RenderEnvironmentMap;
-                                      }
-                                      else if (m.Material is PhongMaterialCore phong)
-                                      {
-                                          phong.RenderEnvironmentMap = RenderEnvironmentMap;
-                                      }
-                                  }
-                              }
-
-                              if (GroupModel.AddNode(scene.Root))
-                              {
-                                  if (scene.HasAnimation)
-                                  {
-                                      foreach (Animation ani in scene.Animations)
-                                      {
-                                          Animations.Add(ani);
-                                      }
-                                  }
-                                  foreach (SceneNode n in scene.Root.Traverse())
-                                  {
-                                      n.Tag = new AttachedNodeViewModel(n);
-                                  }
-                                  IsSceneLoaded = true;
-                                  LogHelper.LogInfoThreadSave(logger, "Stl loading completed successfully!");
-                              }
-                              else
-                              {
-                                  const string message = "Failed to add the STL scene root to the Helix viewport.";
-                                  LogHelper.LogErrorThreadSave(logger, message);
-                                  EventManager.Instance.LogError(new InvalidOperationException(message));
-                              }
-                          }
-                          else
-                          {
-                              LogHelper.LogInfoThreadSave(logger, "The root for the scene was null");
-                          }
-                      }
-                      else
-                      {
-                          LogHelper.LogErrorThreadSave(logger, $"Loading stl result was null");
-                          EventManager.Instance.LogError(new Exception("Loading stl result was null"));
-                      }
-                  }
-                  else if (result.IsFaulted && result.Exception is not null)
-                  {
-                      LogHelper.LogErrorThreadSave(logger, $"Loading stl was faulty: {JsonConvertHelper.ToSettingsString(result.Exception)}");
-                      EventManager.Instance.LogError(result.Exception);
-                      //MessageBox.Show(result.Exception?.Message);
-                  }
-
-              }, TaskScheduler.FromCurrentSynchronizationContext());
-        }
-
-        void Loader_AssimpExceptionOccurred(object? sender, Exception e)
-        {
-            LogHelper.LogErrorThreadSave(logger, e.Message, e);
-            EventManager.Instance.LogError(e);
-        }
-
-        void Clear3dViewer()
-        {
-            try
-            {
-                IsSceneLoaded = false;
-                if (scene is not null)
-                {
-                    Animations.Clear();
-                    GroupModel.Clear();
-                }
-            }
-            catch (Exception exc)
-            {
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-        }
-        #endregion
 
         public async Task OnViewVisibleAsync()
         {
@@ -647,7 +438,13 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         public void OnClose()
         {
-
+            SharedCalculatorInstance.OnStlsChanged -= SharedCalculatorInstance_OnStlsChanged;
+            SharedCalculatorInstance.OnSelectedStlChanged -= SharedCalculatorInstance_OnSelectedStlChanged;
+            StlFiles.CollectionChanged -= StlFiles_CollectionChanged;
+            WeakReferenceMessenger.Default.UnregisterAll(this);
+#if !OpenSource
+            LicenseManager.OnLicenseStateChanged -= LicenseManager_OnLicenseStateChanged;
+#endif
         }
         #endregion
     }
