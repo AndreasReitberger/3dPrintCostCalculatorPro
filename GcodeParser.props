@@ -1,0 +1,9 @@
+<Project>
+  <!-- Temporary project reference until the Nex-compatible package is published. -->
+  <PropertyGroup>
+    <GcodeParserProject Condition="'$(GcodeParserProject)' == ''">$(MSBuildThisFileDirectory)..\GcodeParserSharp\src\GcodeParserSharp\GcodeParserSharp.csproj</GcodeParserProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(GcodeParserProject)" AdditionalProperties="GeneratePackageOnBuild=false" />
+  </ItemGroup>
+</Project>

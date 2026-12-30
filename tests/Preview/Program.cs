@@ -49,6 +49,19 @@ internal static class Program
                 layer.Vertices[0] != new Vector4(4, 3, .4f, 1))
                 throw new InvalidDataException("G-code mismatch");
             Console.WriteLine("G-CODE PASS");
+            var index = Array.IndexOf(args, "--gcode");
+            if (index >= 0)
+            {
+                var parser = new AndreasReitberger.Parser.Gcode.GcodeParser();
+                var parsed = parser.FromFileAsync(args[index + 1], new Progress<int>(), default, true)
+                    .GetAwaiter().GetResult();
+                if (parsed is null || parsed.PrintTime <= 0 || parsed.ExtrudedFilamentVolume <= 0)
+                    throw new InvalidDataException("Missing slicer data");
+                lines = PreviewGeometry.Build(parsed, -1, default)
+                    ?? throw new InvalidDataException("No extrusion paths");
+                Console.WriteLine($"{parsed.SlicerName}: {lines.Mesh.Vertices.Count / 2} segments");
+            }
+            using var importedMesh = index >= 0 ? lines.Mesh : null;
             if (!args.Contains("--render")) return;
             using var scene = new PrintScene();
             using var view = new HelixViewport();

@@ -8,10 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
     <PackageReference Include="HelixToolkit.Nex.Wpf" Version="1.4.0" />
     <PackageReference Include="HelixToolkit.Nex.Graphics.Vulkan" Version="1.4.0" />
     <Compile Include="../../src/PrintCostCalculator3d/Models/PreviewGeometry.cs" />
     <Compile Include="../../src/PrintCostCalculator3d/Controls/PrintScene.cs" />
   </ItemGroup>
+  <Import Project="..\..\GcodeParser.props" />
 </Project>

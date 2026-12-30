@@ -24,6 +24,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: Check out the parser until the Nex package is available
+      uses: actions/checkout@v4
+      with:
+        repository: AndreasReitberger/GcodeParserSharp
+        ref: bbd3c64376f8ad8de21c46267dac47a35f4cee67
+        path: .dependencies/GcodeParserSharp
+        persist-credentials: false
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
@@ -34,7 +41,9 @@ jobs:
 #    - name: Restore dependencies
 #      run: dotnet restore ${{ env.CSPROJ_TO_BUILD }}
     - name: MSBuild
-      run: msbuild ${{ env.SLN_TO_BUILD }} /restore /t:Clean,Build  /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:TargetFramework=${{ env.FRAMEWORK_VERSION }} /p:RuntimeIdentifier=${{ env.RUNTIME }}
+      env:
+        GcodeParserProject: ${{ github.workspace }}\.dependencies\GcodeParserSharp\src\GcodeParserSharp\GcodeParserSharp.csproj
+      run: msbuild ${{ env.SLN_TO_BUILD }} /restore /t:Clean,Build /p:Configuration=${{ env.BUILD_CONFIGURATION }}
 #      run: dotnet build ${{ env.CSPROJ_TO_BUILD }} -c ${{ env.BUILD_CONFIGURATION }} -f ${{ env.FRAMEWORK_VERSION }} --no-restore
 #    - name: Test
 #      run: dotnet test --no-build --verbosity normal

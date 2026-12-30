@@ -1088,7 +1088,7 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
                     return;
                 }
 
-                if (Gcode.IsOctoPrintGcodeAnalysis)
+                if (Gcode is OctoPrintAnalysis)
                 {
                     _ = await DialogCoordinator.ShowMessageAsync(this,
                                     Strings.DialogGcodeCannotBeSentHeadline,

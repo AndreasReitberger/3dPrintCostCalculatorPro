@@ -136,7 +136,6 @@
     <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
-    <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
     <PackageReference Include="LexOfficeSharpApi" Version="1.0.9" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
@@ -145,6 +144,7 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
     <PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
+    <PackageReference Include="OctoPrintSharpApi" Version="1.2.2" />
     <PackageReference Include="HelixToolkit.Nex.Wpf" Version="1.4.0" />
     <PackageReference Include="HelixToolkit.Nex.Graphics.Vulkan" Version="1.4.0" />
     <PackageReference Include="log4net" Version="3.6.0" />
@@ -247,9 +247,6 @@
     <None Update="Licenses\helix.toolkit.nex.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Licenses\helix.toolkit.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="Licenses\LibVLCSharp.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -286,9 +283,6 @@
     <None Update="Licenses\RestSharp.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Licenses\SharpDx.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="Licenses\syncfusion_essential_studio_eula.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -315,4 +309,5 @@
 	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
     </Target>
 	
+  <Import Project="..\..\GcodeParser.props" />
 </Project>
