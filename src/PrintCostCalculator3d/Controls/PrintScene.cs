@@ -43,7 +43,7 @@ internal sealed class PrintScene : IViewportClient, IDisposable
         if (result != ResultCode.Ok)
             throw new NotSupportedException($"Vulkan initialization: {result}");
 
-        engine = EngineBuilder.Create(context).WithDefaultNodes().WithInteropTarget(EngineInteropTarget.WPF).Build();
+        engine = EngineBuilder.Create(context).WithDefaultNodes().WithSSAO().WithSMAA().WithInteropTarget(EngineInteropTarget.WPF).Build();
         world = engine.CreateWorldDataProvider();
         if (!world.Initialize())
             throw new InvalidOperationException("Failed to initialize the Nex scene.");
@@ -60,7 +60,7 @@ internal sealed class PrintScene : IViewportClient, IDisposable
         if (data is null || world is null) return;
         if (!Engine.Add(data.Mesh).Valid)
             throw new InvalidOperationException("Failed to upload preview geometry.");
-        if (data.Lines)
+        if (data.Mesh.Topology == Topology.Line)
         {
             var lines = world.World.CreateLineNode("Extrusion");
             model = lines;
@@ -71,27 +71,46 @@ internal sealed class PrintScene : IViewportClient, IDisposable
         else
         {
             material = Engine.ResourceManager.PBRPropertyManager.Create("PBR");
-            material.Properties.Albedo = new Vector3(0.35f, 0.64f, 0.85f);
+            material.Properties.Albedo = data.Segments > 0
+                ? new Vector3(.52f, .105f, .014f)
+                : new Vector3(.12f, .32f, .54f);
             material.Properties.Roughness = 0.65f;
             material.Properties.Ao = material.Properties.Opacity = 1;
-            model = world.World.CreateMeshNode("STL", new MeshDrawInfo(data.Mesh, material));
-            foreach (var direction in new[] { new Vector3(1, 2, -3), new Vector3(-2, -1, 1) })
+            model = world.World.CreateMeshNode(data.Segments > 0 ? "Extrusion" : "STL", new MeshDrawInfo(data.Mesh, material));
+            void Light(string name, Vector3 direction, float intensity)
             {
-                var light = new Node(world.World, "Light");
+                var light = new Node(world.World, name);
                 light.Entity.Set(new DirectionalLightInfo { Direction = Vector3.Normalize(direction),
-                    Color = new(1f, 1f, 1f, 1f), Intensity = 1f });
+                    Color = new(1f, 1f, 1f, 1f), Intensity = intensity });
                 model.AddChild(light);
             }
+            Light("Key", new(1, 1.05f, -3), 1.15f);
+            Light("Fill", new(-2, 1, 1), .15f);
+            Light("Rim", new(-1, -3, .1f), .22f);
         }
     }
 
-    public void Fit(Vector3 direction, float aspect)
+    public void Fit(Vector3 direction, float aspect, bool focusModel = false)
     {
         if (current is null) return;
-        Camera.Target = current.Center;
-        var distance = current.Radius * 3 / Math.Clamp(aspect, 0.05f, 1f);
-        Camera.Position = Camera.Target + Vector3.Normalize(direction) * distance;
-        Camera.Up = direction.X == 0 && direction.Y == 0 ? Vector3.UnitY : Vector3.UnitZ;
+        var bounds = focusModel && current.ModelBounds is { } modelBounds
+            ? modelBounds : current.Mesh.BoundingBoxLocal;
+        Camera.Target = bounds.Center;
+        var back = Vector3.Normalize(direction);
+        var vertical = direction.X == 0 && direction.Y == 0 ? Vector3.UnitY : Vector3.UnitZ;
+        var right = Vector3.Normalize(Vector3.Cross(vertical, back));
+        Camera.Up = Vector3.Cross(back, right);
+        Camera.Fov = MathF.PI / 6;
+        float distance = 0;
+        foreach (var corner in bounds.GetCorners())
+        {
+            var delta = corner - Camera.Target;
+            float span = Math.Max(Math.Abs(Vector3.Dot(delta, right)) / Math.Max(.05f, aspect),
+                Math.Abs(Vector3.Dot(delta, Camera.Up)));
+            distance = Math.Max(distance, Vector3.Dot(delta, back) + 1.12f * span / MathF.Tan(Camera.Fov / 2));
+        }
+        distance = Math.Max(distance, .55f * bounds.Size.Length());
+        Camera.Position = Camera.Target + back * distance;
         Camera.NearPlane = current.Radius / 1000;
         Camera.FarPlane = distance * 100;
     }

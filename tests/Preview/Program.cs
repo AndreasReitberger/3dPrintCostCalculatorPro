@@ -42,10 +42,15 @@ internal static class Program
                      new() { PrevX = 4, PrevY = 3, X = 10, Y = 1, IsExtruding = true }]
                 ]
             };
+            using var superseded = new CancellationTokenSource();
+            superseded.Cancel();
+            if (PreviewGeometry.Build(code, 1, superseded.Token) is not null)
+                throw new InvalidOperationException("Superseded layer returned geometry");
             var lines = PreviewGeometry.Build(code, -1, default)!;
             using var toolpath = lines.Mesh;
             using var layer = PreviewGeometry.Build(code, 1, default)!.Mesh;
-            if (toolpath.Vertices.Count != 4 || layer.Vertices.Count != 2 ||
+            if (lines.Segments != 2 || toolpath.Vertices.Count != 32 || toolpath.IndexCount != 72 ||
+                layer.Vertices.Count != 2 ||
                 layer.Vertices[0] != new Vector4(4, 3, .4f, 1))
                 throw new InvalidDataException("G-code mismatch");
             Console.WriteLine("G-CODE PASS");
@@ -59,7 +64,7 @@ internal static class Program
                     throw new InvalidDataException("Missing slicer data");
                 lines = PreviewGeometry.Build(parsed, -1, default)
                     ?? throw new InvalidDataException("No extrusion paths");
-                Console.WriteLine($"{parsed.SlicerName}: {lines.Mesh.Vertices.Count / 2} segments");
+                Console.WriteLine($"{parsed.SlicerName}: {lines.Segments} segments");
             }
             using var importedMesh = index >= 0 ? lines.Mesh : null;
             if (!args.Contains("--render")) return;
@@ -94,7 +99,7 @@ internal static class Program
                 {
                     await CheckImage("STL");
                     scene.Show(lines);
-                    scene.Fit(Vector3.UnitZ, 1);
+                    scene.Fit(new Vector3(.75f, -1, .78f), (float)(view.ActualWidth / view.ActualHeight), focusModel: true);
                     await CheckImage("G-code");
                 }
                 catch (Exception ex) { failure = ex; }
