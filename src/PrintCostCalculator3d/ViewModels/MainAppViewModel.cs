@@ -195,7 +195,7 @@ namespace PrintCostCalculator3d.ViewModels
         [ObservableProperty]
         public partial bool ShowSettingsView { get; set; }
 
-#endregion
+        #endregion
 
         #region PrintServers
 
@@ -267,7 +267,7 @@ namespace PrintCostCalculator3d.ViewModels
             _dialogCoordinator = dialogCoordinator;
         }
 #endif
-#endregion
+        #endregion
 
         #region Events
 
@@ -858,7 +858,7 @@ namespace PrintCostCalculator3d.ViewModels
             return info;
         }
 
-#endregion
+        #endregion
 
         #region Update check
 
@@ -919,10 +919,13 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
                 {
-                    Func<Task> onSuccess = async () =>
+                    // The presets and the configuration are public, an account is only needed to sync own data
+                    await DatabasePresetsHandler.Instance.SyncPresetsAsync();
+                    FirebaseRemoteConfig config = await FirebaseRemoteConfig.LoadAsync();
+                    await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = config);
+
+                    async Task loadDataAsync()
                     {
-                        //var settings = await FirebaseHandler.Instance.GetAppSettingsDictionaryAsync();
-                        //await SettingsApp.LoadSettingsAsync(dictionary: settings);
                         // Fire an empty event to update the theme changes
                         Instance_UserDataChanged(null, new UserDataChangedEventArgs());
                         await LoadDataFromFirebase();
@@ -930,39 +933,17 @@ namespace PrintCostCalculator3d.ViewModels
                         List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                         if (materialTypes?.Count == 0)
                         {
-                            ObservableCollection<Material3dType> presetMaterialTypes = AppData.DefaultMaterialTypes.Count > 0 ?
-                                AppData.DefaultMaterialTypes :
-                                await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
-                            if (presetMaterialTypes?.Count == 0)
-                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync([.. GlobalStaticConfiguration.DefaultMaterialTypes]);
-                            else
-                                await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(presetMaterialTypes?.ToList());
-
+                            await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes);
                             AppData.MaterialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                         }
 
                         List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                         if (manufacturers?.Count == 0)
                         {
-                            ObservableCollection<Manufacturer> presetManufacturers = AppData.DefaultManufacturers.Count > 0 ?
-                                AppData.DefaultManufacturers :
-                                await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
-                            await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync(presetManufacturers?.ToList());
+                            await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync([.. AppData.DefaultManufacturers]);
                             AppData.Manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                         }
-
-                        // Get the remote config
-                        FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = config);
-                    };
-                    Func<Task> onFail = async () =>
-                    {
-                        if (AppData.MaterialTypes?.Count == 0)
-                        {
-                            AppData.MaterialTypes = GlobalStaticConfiguration.DefaultMaterialTypes;
-                        }
-                        await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = new());
-                    };
+                    }
                     string user = string.Empty, password = string.Empty;
 
                     // Get saved account data
@@ -992,21 +973,12 @@ namespace PrintCostCalculator3d.ViewModels
                         }
                     });
 
+                    // Without an account (or if the login fails), only the local data and the presets are loaded
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
-                        await LoginFirebaseWithCredentialsAsync(user, password,
-                            onSuccess: onSuccess,
-                            // If the login fails, try anonymous login
-                            onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess, onFail: onFail));
+                        await LoginFirebaseWithCredentialsAsync(user, password);
                     }
-                    else
-                    {
-                        await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess, onFail: onFail);
-                        //await LoadDataFromFirebase();
-                        // If no account infos are available, login as anonymous
-                        //await LoginFirebaseAnonymouslyAsync(onSuccess: onSuccess);
-                    }
-                    await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
+                    await loadDataAsync();
                 }
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);
@@ -1328,7 +1300,7 @@ namespace PrintCostCalculator3d.ViewModels
         }
         #endregion
 
-#endregion
+        #endregion
 
         #region Commands
 
@@ -1574,6 +1546,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-#endregion
+        #endregion
     }
 }

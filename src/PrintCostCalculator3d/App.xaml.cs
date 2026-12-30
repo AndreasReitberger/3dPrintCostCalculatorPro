@@ -144,7 +144,6 @@ namespace PrintCostCalculator3d
                     {
                         LogHelper.LogInfoThreadSave(logger, $"Presets database successfully initialized: {database}");
                         //EventManager.Instance.LogInfo(new AppInfoEvent() { Message = $"Presets database successfully initialized: {database}" });
-                        //await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     }
                 }
                 catch (Exception exc)

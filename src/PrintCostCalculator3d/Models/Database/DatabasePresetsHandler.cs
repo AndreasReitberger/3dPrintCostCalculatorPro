@@ -4,7 +4,7 @@ using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
 using log4net;
 using PrintCostCalculator3d.Enums;
-using PrintCostCalculator3d.Models.Firebase;
+using PrintCostCalculator3d.Models.Presets;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Resources.Localization;
 using SQLite;
@@ -136,28 +136,44 @@ namespace PrintCostCalculator3d.Models.Database
 
         public Task InitTablesAsync() => Task.Run(InitTables);
 
-        public async Task SyncWithFirebaseAsync()
+        readonly System.Threading.SemaphoreSlim _syncLock = new(1, 1);
+        long? _syncedVersion;
+
+        /// <summary>
+        /// Updates the presets with the published catalog. Needs no login.
+        /// Offline, the last download or the catalog shipped with the app is used.
+        /// </summary>
+        /// <param name="force">Checks online again, even if this was already done since the app was started</param>
+        public async Task SyncPresetsAsync(bool force = false)
         {
+            await _syncLock.WaitAsync();
             try
             {
-                FirebaseHandler.Instance ??= new();
+                try
+                {
+                    await PresetCatalogService.Instance.RefreshAsync(force);
+                }
+                catch (Exception exc)
+                {
+                    // Not reachable, the local catalog is still usable
+                    LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
+                    EventManager.Instance.LogError(exc);
+                }
+                PresetCatalog catalog = PresetCatalogService.Instance.Current;
+                if (ReferenceEquals(catalog, PresetCatalog.Empty) || (!force && _syncedVersion == catalog.Version)) return;
 
-                ObservableCollection<Manufacturer> manufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
-                await SetManufacturersWithChildrenAsync([.. manufacturers]);
-
-                ObservableCollection<Material3dType> materialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
-                await SetMaterialTypesWithChildrenAsync([.. materialTypes]);
-
-                ObservableCollection<Material3d> materials = await FirebaseHandler.Instance.GetDefaultMaterialsAsync();
-                await SetMaterialsWithChildrenAsync([.. materials]);
-
-                ObservableCollection<Printer3d> printers = await FirebaseHandler.Instance.GetDefaultPrintersAsync();
-                await SetPrintersWithChildrenAsync([.. printers]);
+                await DatabaseAsync.RunInTransactionAsync(database =>
+                    PresetStore.Replace(database, catalog, GlobalStaticConfiguration.DefaultMaterialTypes));
+                _syncedVersion = catalog.Version;
             }
             catch (Exception exc)
             {
                 LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
                 EventManager.Instance.LogError(exc);
+            }
+            finally
+            {
+                _syncLock.Release();
             }
         }
         #endregion

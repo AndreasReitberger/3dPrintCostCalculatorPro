@@ -328,12 +328,11 @@ namespace PrintCostCalculator3d.ViewModels
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = true);
                 await Task.Run(async () =>
                 {
-                    await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
                     if (ClearPresetsBeforeSyncing)
                     {
-                        List<SQLite.TableMapping> mappings = DatabasePresetsHandler.Instance.GetTableMappings();
                         await DatabasePresetsHandler.Instance.TryClearAllTableAsync();
                     }
+                    await DatabasePresetsHandler.Instance.SyncPresetsAsync(force: true);
                     await LoadDatabaseSettings();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => IsSyncing = false);
                 });

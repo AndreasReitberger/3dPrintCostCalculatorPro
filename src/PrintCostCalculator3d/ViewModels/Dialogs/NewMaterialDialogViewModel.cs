@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Settings;
+using PrintCostCalculator3d.Models.Presets;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.Views.Dialogs;
 using System.Collections;
@@ -606,15 +607,23 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
                 SelectMaterialFromPresetsDialogViewModel newViewModel = new(async instance =>
                 {
                     await DialogCoordinator.HideMetroDialogAsync(this, _dialog);
-                    // Make sure that the manufacturer is available
-                    Manufacturer? manufacturer = Manufacturers?
-                        .FirstOrDefault(item => item?.Id == instance?.SelectedManufacturer.Id);
-                    if (manufacturer == null)
+                    if (instance.SelectedMaterial is not Material3d preset) return;
+                    // A copy, so that the same preset can be used more than once
+                    Material3d copy = PresetCatalog.CreateCopy(preset);
+                    if (preset.Manufacturer is Manufacturer manufacturer)
                     {
-                        await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(instance.SelectedManufacturer);
-                        await LoadManufacturers();
+                        // Make sure that the manufacturer is available
+                        Manufacturer? existing = PresetCatalog.FindManufacturer(Manufacturers ?? [], manufacturer);
+                        if (existing is null)
+                        {
+                            await DatabaseHandler.Instance.SetManufacturerWithChildrenAsync(manufacturer);
+                            await LoadManufacturers();
+                            existing = manufacturer;
+                        }
+                        copy.Manufacturer = existing;
+                        copy.ManufacturerId = existing.Id;
                     }
-                    LoadItem(instance.SelectedMaterial);
+                    LoadItem(copy);
 
                 }, instance =>
                 {

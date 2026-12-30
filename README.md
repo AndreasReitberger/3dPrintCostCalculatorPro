@@ -41,6 +41,8 @@ Server features require a reachable, compatible server and valid connection deta
 - Customize application appearance, language, company information, and other settings.
 - Review application event logs.
 
+Printer, material, and manufacturer presets come from the public preset catalog that is shared with the Flutter and MAUI apps. It is read without an account (`GET /presets/v1` of the Firebase Realtime Database), only when a newer version is published. The last download and a snapshot shipped with the app (`src/PrintCostCalculator3d/Resources/Presets/catalog_v1.json`) keep the presets available offline. Before a release, copy the current snapshot from `src/assets/presets/catalog_v1.json` of the Flutter repository. An account is only needed for the optional data sync.
+
 Integrations that send data to third-party services require user configuration and are subject to those services' terms and privacy policies.
 
 ## Requirements
@@ -57,6 +59,12 @@ From a PowerShell terminal at the repository root:
 
 ```powershell
 dotnet build .\src\PrintCostCalculator3d.sln -c Release
+```
+
+The tests of the preset catalog run on every platform:
+
+```powershell
+dotnet test .\tests\Presets
 ```
 
 The repository also includes `build.ps1` for the release packaging workflow. It builds the application and can create ZIP archives and an Inno Setup installer when the required Inno Setup installation is available:

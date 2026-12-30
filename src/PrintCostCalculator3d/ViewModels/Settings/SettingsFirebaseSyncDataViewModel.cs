@@ -151,7 +151,7 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Firebase_Password,
 
                     ]);
-                    FirebaseRemoteConfig config = await FirebaseHandler.Instance.GetRemoteConfigAsync();
+                    FirebaseRemoteConfig config = await FirebaseRemoteConfig.LoadAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
                     {
                         try
@@ -183,8 +183,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password))
                     {
                         UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
-                                onSuccess: OnLoginSuccessAsync,
-                                onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                                onSuccess: OnLoginSuccessAsync);
                         if (userInfo is null) await OnLoginFailedAsync();
                     }
                 });
@@ -227,9 +226,7 @@ namespace PrintCostCalculator3d.ViewModels
                     if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
                     {
                         UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(user, password,
-                                onSuccess: OnLoginSuccessAsync,
-                                onFail: OnLoginFailedAsync);
-                        //onFail: async () => await LoginFirebaseAnonymouslyAsync(onSuccess: OnLoginSuccessAsync, onFail: OnLoginFailedAsync));
+                                onSuccess: OnLoginSuccessAsync);
                         if (userInfo is null) await OnLoginFailedAsync();
                         else
                         {

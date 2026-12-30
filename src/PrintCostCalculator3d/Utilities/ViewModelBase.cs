@@ -6,6 +6,7 @@ using log4net;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models.Firebase;
+using PrintCostCalculator3d.Models.Presets;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Resources.Localization;
@@ -50,7 +51,7 @@ namespace PrintCostCalculator3d.Utilities
             return true;
         }
 #endif
-#endregion
+        #endregion
 
         #region Logger
         public static readonly ILog logger = LogManager.GetLogger(typeof(ViewModelBase));
@@ -111,7 +112,7 @@ namespace PrintCostCalculator3d.Utilities
         [ObservableProperty]
         public partial bool IsLocked { get; set; } = false;
 
-#endregion
+        #endregion
 
         #region Accounts
 
@@ -588,9 +589,9 @@ namespace PrintCostCalculator3d.Utilities
         protected Task GoPro() => DialogCoordinator?.ShowMessageAsync(this, "", "");
 #if OpenSource
 #else
-            ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, DialogCoordinator);
+        ConfirmExternalUriHelper.OpenExternalUriAsync(GlobalStaticConfiguration.GoProUri, this, DialogCoordinator);
 #endif
-#endregion
+        #endregion
 
         #region GoToSettings
         [RelayCommand]
@@ -610,12 +611,13 @@ namespace PrintCostCalculator3d.Utilities
         {
             try
             {
-                AppData.DefaultManufacturers = await FirebaseHandler.Instance.GetDefaultManufacturersAsync();
-                AppData.DefaultMaterialTypes = await FirebaseHandler.Instance.GetDefaultMaterialTypesAsync();
-                AppData.DefaultPrinters = await FirebaseHandler.Instance.GetDefaultPrintersAsync();
-                AppData.DefaultMaterials = await FirebaseHandler.Instance.GetDefaultMaterialsAsync();
+                PresetCatalog catalog = await PresetCatalogService.Instance.LoadLocalAsync();
+                AppData.DefaultManufacturers = [.. catalog.Manufacturers];
+                AppData.DefaultMaterialTypes = [.. GlobalStaticConfiguration.DefaultMaterialTypes];
+                AppData.DefaultPrinters = [.. catalog.Printers];
+                AppData.DefaultMaterials = [.. catalog.Materials];
 
-                if (IsLoggedIn && !CurrentUser.User.IsAnonymous)
+                if (IsLoggedIn)
                 {
                     // Sync data if there is a mismatch between local and cloud data
                     if (await FirebaseHandler.Instance.GetPrintersAsync() is var printers && printers?.Count > 0)
@@ -731,31 +733,6 @@ namespace PrintCostCalculator3d.Utilities
 
         #region Firebase
 
-        protected async Task<UserCredential?> LoginFirebaseAnonymouslyAsync(Func<Task>? onSuccess = null, Func<Task>? onFail = null)
-        {
-            UserCredential? userInfo = null;
-            try
-            {
-                userInfo = await FirebaseHandler.Instance.LoginAnonymouslyAsync();
-                await DispatchManager.UpdateUIThreadSaveAsync(() => CurrentUser = userInfo);
-                if (userInfo is not null)
-                {
-                    // Null check with ? throws an exception if onSuccess is null...?!
-                    if (onSuccess is not null) await onSuccess.Invoke();
-                }
-                else
-                {
-                    if (onFail is not null) await onFail.Invoke();
-                }
-            }
-            catch (Exception exc)
-            {
-                // Log error
-                LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                EventManager.Instance.LogError(exc);
-            }
-            return userInfo;
-        }
         protected async Task<UserCredential?> LoginFirebaseWithCredentialsAsync(string username, string password, Func<Task>? onSuccess = null, Func<Task>? onFail = null)
         {
             UserCredential? userInfo = null;

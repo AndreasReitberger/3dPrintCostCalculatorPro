@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <!-- The app itself only targets Windows, so the platform independent files are linked -->
+  <ItemGroup>
+    <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetCatalog.cs" />
+    <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetCatalogService.cs" />
+    <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetStore.cs" />
+    <Compile Include="../../src/PrintCostCalculator3d/Models/Firebase/RemoteConfigService.cs" />
+    <None Include="../../src/PrintCostCalculator3d/Resources/Presets/catalog_v1.json" Link="catalog_v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="AndreasReitberger.Print3d.Core.Enums" />
+    <Using Include="AndreasReitberger.Print3d.SQLite" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="3dPrintCalculatorLibrary.SQLite" Version="2.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+</Project>
