@@ -136,6 +136,7 @@
     <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
+    <PackageReference Include="GcodeParserSharp" Version="1.1.6-preview2" />
     <PackageReference Include="LexOfficeSharpApi" Version="1.0.9" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
@@ -309,5 +310,4 @@
 	    <Exec Command="PowerShell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;$(ProjectDir)..\..\scripts\PreBuildEventCommandLine.ps1&quot; &quot;$(TargetDir)&quot;" />
     </Target>
 	
-  <Import Project="..\..\GcodeParser.props" />
 </Project>
