@@ -123,13 +123,6 @@ namespace PrintCostCalculator3d.Models.Firebase
             });
         }
 
-        public async Task<UserCredential?> LoginAnonymouslyAsync()
-        {
-            CurrentUser = await authClient?.SignInAnonymouslyAsync();
-            Token = await GetUserTokenAsync(CurrentUser);
-            return CurrentUser;
-        }
-
         /// <summary>
         /// Login method for the <c>Subscribe</c> method.
         /// </summary>

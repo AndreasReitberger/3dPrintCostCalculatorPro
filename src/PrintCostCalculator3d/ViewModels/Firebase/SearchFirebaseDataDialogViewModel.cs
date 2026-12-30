@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using MahApps.Metro.Controls.Dialogs;
 using PrintCostCalculator3d.Models.Firebase;
+using PrintCostCalculator3d.Models.Presets;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -142,8 +143,9 @@ namespace PrintCostCalculator3d.ViewModels.Firebase
         {
             try
             {
-                Printers = await Firebase.GetDefaultPrintersAsync();
-                Materials = await Firebase.GetDefaultMaterialsAsync();
+                PresetCatalog catalog = await PresetCatalogService.Instance.RefreshAsync();
+                Printers = [.. catalog.Printers];
+                Materials = [.. catalog.Materials];
             }
             catch (Exception exc)
             {

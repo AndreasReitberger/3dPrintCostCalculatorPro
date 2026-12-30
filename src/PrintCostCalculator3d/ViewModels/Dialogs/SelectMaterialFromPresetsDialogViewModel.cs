@@ -78,7 +78,7 @@ namespace PrintCostCalculator3d.ViewModels.Dialogs
             try
             {
                 await DispatchManager.UpdateUIThreadSaveAsync(() => IsBusyCounter++);
-                await DatabasePresetsHandler.Instance.SyncWithFirebaseAsync();
+                await DatabasePresetsHandler.Instance.SyncPresetsAsync();
                 // Keep this order!
                 await LoadMaterialsView();
                 await LoadManufacturers();
