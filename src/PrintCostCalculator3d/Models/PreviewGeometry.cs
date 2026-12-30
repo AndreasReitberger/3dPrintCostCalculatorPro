@@ -9,10 +9,15 @@ using System.Threading;
 
 namespace PrintCostCalculator3d.Models;
 
-internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radius, bool Lines)
+internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radius, int Segments)
 {
+    public HelixToolkit.Nex.Maths.BoundingBox? ModelBounds { get; private init; }
+    // Keep large jobs within a reasonable upload budget (sixteen vertices per extrusion).
+    private const int MaxSolidSegments = 120_000;
+
     public static PreviewGeometry? Build(object source, int layer, CancellationToken token)
     {
+        if (token.IsCancellationRequested) return null;
         List<Vector4> points = [];
         List<VertexProperties> normals = [];
         var min = new Vector3(float.MaxValue);
@@ -36,7 +41,7 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
                 float x = 0, y = 0;
                 foreach (var move in code.Commands[i])
                 {
-                    token.ThrowIfCancellationRequested();
+                    if (token.IsCancellationRequested) return null;
                     float px = double.IsFinite(move.PrevX) ? (float)move.PrevX : x;
                     float py = double.IsFinite(move.PrevY) ? (float)move.PrevY : y;
                     x = double.IsFinite(move.X) ? (float)move.X : px;
@@ -58,17 +63,121 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
                 normals.Add(properties); normals.Add(properties); normals.Add(properties);
             }
             ReadStl((string)source, Triangle, token);
+            if (token.IsCancellationRequested) return null;
             if (points.Count == 0) throw new InvalidDataException();
         }
 
-        if (points.Count == 0) return null;
-        token.ThrowIfCancellationRequested();
-        var mesh = source is Gcode
-            ? new Geometry(points, Topology.Line)
-            : new Geometry(points, normals, Enumerable.Range(0, points.Count).Select(i => (uint)i));
+        if (token.IsCancellationRequested || points.Count == 0) return null;
+        int segments = source is Gcode ? points.Count / 2 : 0;
+        Geometry mesh;
+        if (source is Gcode job && layer < 0 && segments <= MaxSolidSegments)
+        {
+            var solid = Extrusions(job, points, token);
+            if (solid == null) return null;
+            mesh = solid;
+        }
+        else if (segments > 0)
+        {
+            mesh = new Geometry(points, Topology.Line);
+            if (layer < 0)
+            {
+                // Nex lines are unlit. Encode height and direction so large jobs retain contours.
+                for (int i = 0; i < points.Count; i += 2)
+                {
+                    if (token.IsCancellationRequested) { mesh.Dispose(); return null; }
+                    var direction = Vector4.Normalize(points[i + 1] - points[i]);
+                    float height = (points[i].Z - min.Z) / Math.Max(0.01f, max.Z - min.Z);
+                    float light = MathF.Abs(direction.X * .8f + direction.Y * .6f);
+                    var color = new Vector4(.26f + .44f * light + .3f * height, .08f + .37f * height, .04f, 1);
+                    mesh.VertexColors.Add(color);
+                    mesh.VertexColors.Add(color);
+                }
+            }
+        }
+        else mesh = new Geometry(points, normals, Enumerable.Range(0, points.Count).Select(i => (uint)i));
         mesh.CreateBoundingBox();
         mesh.CreateBoundingSphere();
-        return new(mesh, (min + max) / 2, Math.Max(0.01f, Vector3.Distance(min, max) / 2), source is Gcode);
+        var bounds = mesh.BoundingBoxLocal;
+        return new(mesh, bounds.Center, Math.Max(0.01f, bounds.Size.Length() / 2), segments)
+        {
+            ModelBounds = segments >= 100 && layer < 0 ? FindModelBounds(points, min, max) : null
+        };
+    }
+
+    // Prime lines near the edge of the bed can dominate the initial camera fit.
+    // Sample the central 98% of endpoints, but keep the complete mesh for Zoom Extents.
+    private static HelixToolkit.Nex.Maths.BoundingBox? FindModelBounds(List<Vector4> points, Vector3 min, Vector3 max)
+    {
+        int count = Math.Min(8192, points.Count);
+        var xs = new float[count];
+        var ys = new float[count];
+        for (int i = 0; i < count; i++)
+        {
+            var p = points[(int)((long)i * points.Count / count)];
+            xs[i] = p.X;
+            ys[i] = p.Y;
+        }
+        Array.Sort(xs);
+        Array.Sort(ys);
+        int trim = count / 100;
+        var low = new Vector3(xs[trim], ys[trim], min.Z);
+        var high = new Vector3(xs[count - trim - 1], ys[count - trim - 1], max.Z);
+        float margin = Math.Max(1f, (high - low).Length() * .08f);
+        if ((max - min).Length() < (high - low).Length() * 1.4f) return null;
+        return new(low - new Vector3(margin, margin, .4f), high + new Vector3(margin, margin, .4f));
+    }
+
+    private static Geometry? Extrusions(Gcode code, List<Vector4> points, CancellationToken token)
+    {
+        var nozzle = code.NozzleDiameter > 0 ? code.NozzleDiameter : code.NozzleDiameters.FirstOrDefault();
+        float width = nozzle is > 0 and <= 3 ? (float)nozzle : .4f;
+        var heights = new Dictionary<float, float>();
+        float previous = 0;
+        foreach (float z in code.ZHeights.Keys.OrderBy(z => z).Select(z => (float)z))
+        {
+            float step = z - previous;
+            heights[z] = step > 0 && step <= width ? step : width / 2;
+            previous = z;
+        }
+
+        var vertices = new List<Vector4>(points.Count * 8);
+        var properties = new List<VertexProperties>(points.Count * 8);
+        var indices = new List<uint>(points.Count * 18);
+        for (int i = 0; i < points.Count; i += 2)
+        {
+            if (token.IsCancellationRequested) return null;
+            var a = new Vector3(points[i].X, points[i].Y, points[i].Z);
+            var b = new Vector3(points[i + 1].X, points[i + 1].Y, points[i + 1].Z);
+            var tangent = Vector3.Normalize(b - a);
+            var side = Vector3.Cross(Vector3.UnitZ, tangent);
+            float halfHeight = heights[a.Z] / 2;
+            // Separate face normals keep neighbouring layers from producing false stripes at a distance.
+            var across = side * (width / 2);
+            var down = Vector3.UnitZ * (2 * halfHeight);
+            var left = a - across;
+            var right = a + across;
+            uint first = (uint)vertices.Count;
+            void Face(Vector3 u, Vector3 v, Vector3 normal)
+            {
+                uint offset = (uint)vertices.Count;
+                vertices.Add(new(u, 1));
+                vertices.Add(new(v, 1));
+                vertices.Add(new(u + (b - a), 1));
+                vertices.Add(new(v + (b - a), 1));
+                for (int k = 0; k < 4; k++) properties.Add(new(normal));
+                indices.Add(offset); indices.Add(offset + 1); indices.Add(offset + 2);
+                indices.Add(offset + 1); indices.Add(offset + 3); indices.Add(offset + 2);
+            }
+            Face(right, left, Vector3.UnitZ);
+            Face(left, left - down, -side);
+            Face(left - down, right - down, -Vector3.UnitZ);
+            Face(right - down, right, side);
+            indices.Add(first); indices.Add(first + 8); indices.Add(first + 1);
+            indices.Add(first); indices.Add(first + 9); indices.Add(first + 8);
+            indices.Add(first + 2); indices.Add(first + 3); indices.Add(first + 10);
+            indices.Add(first + 2); indices.Add(first + 10); indices.Add(first + 11);
+        }
+        return new Geometry(vertices, properties, indices);
     }
 
     private static void ReadStl(string path, Action<Vector3, Vector3, Vector3> triangle, CancellationToken token)
@@ -84,7 +193,7 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
                 Vector3 ReadPoint() => new(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
                 for (uint i = 0; i < count; i++)
                 {
-                    token.ThrowIfCancellationRequested();
+                    if (token.IsCancellationRequested) return;
                     ReadPoint(); // Recompute normals from the winding, including for files with zero normals.
                     triangle(ReadPoint(), ReadPoint(), ReadPoint());
                     reader.ReadUInt16();
@@ -98,7 +207,7 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
         int index = 0;
         while (text.ReadLine() is { } line)
         {
-            token.ThrowIfCancellationRequested();
+            if (token.IsCancellationRequested) return;
             if (!line.TrimStart().StartsWith("vertex", StringComparison.OrdinalIgnoreCase)) continue;
             var parts = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length != 4) throw new InvalidDataException();

@@ -34,6 +34,17 @@ public sealed class PrintViewport : Grid
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(12),
         VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
     private readonly TextBlock info = new() { IsHitTestVisible = false, Margin = new Thickness(6) };
+    private readonly ProgressRing activity = new()
+    {
+        Width = 40, Height = 40, Foreground = Brushes.White, IsActive = false
+    };
+    private readonly Border loadingOverlay = new()
+    {
+        Background = new SolidColorBrush(Color.FromArgb(190, 24, 28, 36)),
+        CornerRadius = new CornerRadius(32), Padding = new Thickness(12),
+        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+        Visibility = Visibility.Collapsed, IsHitTestVisible = false
+    };
     private HelixViewport? viewport;
     private PrintScene? scene;
     private CancellationTokenSource? loading;
@@ -49,6 +60,8 @@ public sealed class PrintViewport : Grid
         ClipToBounds = true;
         Children.Add(status);
         Children.Add(info);
+        loadingOverlay.Child = activity;
+        Children.Add(loadingOverlay);
         Loaded += (_, _) => Refresh();
         Unloaded += (_, _) => Release();
         IsVisibleChanged += (_, _) => Refresh();
@@ -57,6 +70,7 @@ public sealed class PrintViewport : Grid
     internal async void Refresh()
     {
         loading?.Cancel();
+        if (viewport != null) viewport.BeforeRender -= FirstFrame;
         if (!IsLoaded || !IsVisible || Source is not { } source)
         {
             Release();
@@ -65,6 +79,7 @@ public sealed class PrintViewport : Grid
         }
         if (unavailable)
         {
+            SetLoading(false);
             status.Text = Strings.PreviewUnavailable;
             return;
         }
@@ -73,14 +88,16 @@ public sealed class PrintViewport : Grid
         var layer = Layer;
         try
         {
-            status.Text = "…";
+            status.Text = string.Empty;
+            SetLoading(true);
             PreviewGeometry? data;
             try
             {
-                await Task.Delay(60, request.Token);
-                data = await Task.Run(() => PreviewGeometry.Build(source, layer, request.Token), request.Token);
+                // A slider change supersedes the previous frame. Skip it without throwing.
+                await Task.Delay(60);
+                if (request.IsCancellationRequested) return;
+                data = await Task.Run(() => PreviewGeometry.Build(source, layer, request.Token));
             }
-            catch (OperationCanceledException) when (request.IsCancellationRequested) { return; }
             catch (Exception ex)
             {
                 if (request.IsCancellationRequested) return;
@@ -92,13 +109,18 @@ public sealed class PrintViewport : Grid
             if (request.IsCancellationRequested || unavailable)
             {
                 data?.Mesh.Dispose();
-                if (unavailable) status.Text = Strings.PreviewUnavailable;
+                if (unavailable)
+                {
+                    SetLoading(false);
+                    status.Text = Strings.PreviewUnavailable;
+                }
                 return;
             }
             status.Text = string.Empty;
             if (data is null)
             {
                 scene?.Show(null);
+                SetLoading(false);
                 return;
             }
             if (scene is null)
@@ -119,6 +141,7 @@ public sealed class PrintViewport : Grid
                     {
                         pending.Dispose();
                         data.Mesh.Dispose();
+                        if (!request.IsCancellationRequested) SetLoading(false);
                         return;
                     }
                     scene = pending;
@@ -133,8 +156,9 @@ public sealed class PrintViewport : Grid
                 }
             }
             scene.Show(data);
-            if (!ReferenceEquals(displayed, source)) ZoomExtents();
+            if (!ReferenceEquals(displayed, source)) Fit(DefaultDirection, focusModel: true);
             displayed = source;
+            viewport!.BeforeRender += FirstFrame;
         }
         catch (Exception ex)
         {
@@ -144,6 +168,19 @@ public sealed class PrintViewport : Grid
         {
             if (ReferenceEquals(loading, request)) loading = null;
         }
+    }
+
+    private void SetLoading(bool active)
+    {
+        loadingOverlay.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        activity.IsActive = active;
+    }
+
+    private void FirstFrame(object? sender, HelixToolkit.Nex.Interop.ViewportRenderingEventArgs args)
+    {
+        if (sender != viewport || viewport is null) return;
+        viewport.BeforeRender -= FirstFrame;
+        SetLoading(false);
     }
 
     private async void AttachEngine(object sender, RoutedEventArgs args)
@@ -170,12 +207,14 @@ public sealed class PrintViewport : Grid
 
     private void Release()
     {
+        SetLoading(false);
         loading?.Cancel();
         displayed = null;
         info.Text = string.Empty;
         if (viewport is not null)
         {
             viewport.Loaded -= AttachEngine;
+            viewport.BeforeRender -= FirstFrame;
             Children.Remove(viewport);
             try { viewport.Dispose(); }
             catch (Exception ex) { EventManager.Instance.LogError(ex); }
@@ -186,10 +225,11 @@ public sealed class PrintViewport : Grid
         scene = null;
     }
 
-    public void ZoomExtents() => Fit(Layer >= 0 ? Vector3.UnitZ : new Vector3(1, -1, 1));
-    private void Fit(Vector3 direction)
+    private Vector3 DefaultDirection => Layer >= 0 ? Vector3.UnitZ : new Vector3(0.75f, -1, 0.78f);
+    public void ZoomExtents() => Fit(DefaultDirection);
+    private void Fit(Vector3 direction, bool focusModel = false)
     {
-        scene?.Fit(direction, (float)(ActualWidth / Math.Max(1, ActualHeight)));
+        scene?.Fit(direction, (float)(ActualWidth / Math.Max(1, ActualHeight)), focusModel);
         UpdateInfo();
     }
 
