@@ -869,12 +869,14 @@
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        <!--
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding Gcode.IsOctoPrintGcodeAnalysis}" Value="True" />
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        -->
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>
@@ -910,12 +912,14 @@
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        <!--
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding Gcode.IsOctoPrintGcodeAnalysis}" Value="True" />
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        -->
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>
@@ -953,12 +957,14 @@
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        <!--
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding Gcode.IsOctoPrintGcodeAnalysis}" Value="True" />
                                                             </MultiDataTrigger.Conditions>
                                                             <Setter Property="IsEnabled" Value="False" />
                                                         </MultiDataTrigger>
+                                                        -->
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>
