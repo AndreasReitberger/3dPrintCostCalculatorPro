@@ -15,6 +15,31 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
     // Keep large jobs within a reasonable upload budget (sixteen vertices per extrusion).
     private const int MaxSolidSegments = 120_000;
 
+    internal static int FirstVisibleLayer(Gcode? code)
+    {
+        if (code?.Commands is not { Count: > 1 } commands) return 0;
+        int count = Math.Min(commands.Count, code.ZHeights.Count);
+        for (int i = 0; i < count; i++)
+            if (LayerSegments(code, i, default).Any()) return i;
+        return 0;
+    }
+
+    private static IEnumerable<(Vector3 Start, Vector3 End)> LayerSegments(
+        Gcode code, int index, CancellationToken token, float z = 0)
+    {
+        float x = 0, y = 0;
+        foreach (var move in code.Commands[index])
+        {
+            if (token.IsCancellationRequested) yield break;
+            float px = double.IsFinite(move.PrevX) ? (float)move.PrevX : x;
+            float py = double.IsFinite(move.PrevY) ? (float)move.PrevY : y;
+            x = double.IsFinite(move.X) ? (float)move.X : px;
+            y = double.IsFinite(move.Y) ? (float)move.Y : py;
+            if (move.IsExtruding && (x != px || y != py))
+                yield return (new(px, py, z), new(x, y, z));
+        }
+    }
+
     public static PreviewGeometry? Build(object source, int layer, CancellationToken token)
     {
         if (token.IsCancellationRequested) return null;
@@ -38,18 +63,12 @@ internal sealed record PreviewGeometry(Geometry Mesh, Vector3 Center, float Radi
             {
                 if (layer >= 0 && i != layer) break;
                 float z = (float)heights[i];
-                float x = 0, y = 0;
-                foreach (var move in code.Commands[i])
+                foreach (var (start, end) in LayerSegments(code, i, token, z))
                 {
-                    if (token.IsCancellationRequested) return null;
-                    float px = double.IsFinite(move.PrevX) ? (float)move.PrevX : x;
-                    float py = double.IsFinite(move.PrevY) ? (float)move.PrevY : y;
-                    x = double.IsFinite(move.X) ? (float)move.X : px;
-                    y = double.IsFinite(move.Y) ? (float)move.Y : py;
-                    if (!move.IsExtruding || (x == px && y == py)) continue;
-                    Add(new(px, py, z));
-                    Add(new(x, y, z));
+                    Add(start);
+                    Add(end);
                 }
+                if (token.IsCancellationRequested) return null;
             }
         }
         else

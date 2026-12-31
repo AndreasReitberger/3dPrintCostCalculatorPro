@@ -81,7 +81,8 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
             if (value != SharedCalculatorInstance.Gcode)
                 SharedCalculatorInstance.Gcode = value;
             GcodeMaxLayer = Math.Max(0, (value?.Commands?.Count ?? 0) - 1);
-            GcodeLayer = 0;
+            GcodeMinLayer = Models.PreviewGeometry.FirstVisibleLayer(value);
+            GcodeLayer = GcodeMinLayer;
         }
 
         [ObservableProperty]
@@ -99,6 +100,9 @@ namespace PrintCostCalculator3d.ViewModels.Dashboard
 
         [ObservableProperty]
         public partial int GcodeLayer { get; set; } = 0;
+
+        [ObservableProperty]
+        public partial int GcodeMinLayer { get; set; }
 
         [ObservableProperty]
         public partial int GcodeMaxLayer { get; set; } = 0;

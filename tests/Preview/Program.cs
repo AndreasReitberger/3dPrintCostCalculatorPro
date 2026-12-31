@@ -53,6 +53,16 @@ internal static class Program
                 layer.Vertices.Count != 2 ||
                 layer.Vertices[0] != new Vector4(4, 3, .4f, 1))
                 throw new InvalidDataException("G-code mismatch");
+            if (PreviewGeometry.FirstVisibleLayer(code) != 0)
+                throw new InvalidDataException("Visible layer zero skipped");
+            code.Commands[0].Clear();
+            code.Commands[0].Add(new() { PrevX = 0, PrevY = 0, X = 5, Y = 5, IsExtruding = false });
+            code.Commands[0].Add(new() { PrevX = 5, PrevY = 5, X = 5, Y = 5, IsExtruding = true });
+            if (PreviewGeometry.FirstVisibleLayer(code) != 1)
+                throw new InvalidDataException("Travel-only layer selected");
+            code.Commands[1].Clear();
+            if (PreviewGeometry.FirstVisibleLayer(code) != 0)
+                throw new InvalidDataException("Invalid fallback for empty job");
             Console.WriteLine("G-CODE PASS");
             var index = Array.IndexOf(args, "--gcode");
             if (index >= 0)
