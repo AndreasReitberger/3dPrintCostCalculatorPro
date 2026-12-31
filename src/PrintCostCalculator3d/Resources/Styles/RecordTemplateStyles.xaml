@@ -62,11 +62,15 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style x:Key="RecordGlyph" TargetType="Rectangle">
+    <Style x:Key="RecordGlyphBase" TargetType="Rectangle">
         <Setter Property="Width" Value="16" />
         <Setter Property="Height" Value="16" />
         <Setter Property="Margin" Value="0,0,9,0" />
         <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.AccentBase}" />
+    </Style>
+
+    <!-- Group headers have no ListBoxItem ancestor. Only item glyphs track selection. -->
+    <Style x:Key="RecordGlyph" TargetType="Rectangle" BasedOn="{StaticResource RecordGlyphBase}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                 <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Text}" />
@@ -203,7 +207,7 @@
     </DataTemplate>
 
     <!-- Both group names and the card's IsActive property supply a Boolean. -->
-    <Style x:Key="PurchaseStatusIcon" TargetType="Rectangle" BasedOn="{StaticResource RecordGlyph}">
+    <Style x:Key="PurchaseStatusIcon" TargetType="Rectangle" BasedOn="{StaticResource RecordGlyphBase}">
         <Setter Property="OpacityMask">
             <Setter.Value>
                 <VisualBrush Stretch="Uniform" Visual="{icons:Material Kind=Check}" />
