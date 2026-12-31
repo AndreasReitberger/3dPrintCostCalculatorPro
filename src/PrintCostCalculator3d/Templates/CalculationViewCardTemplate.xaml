@@ -15,12 +15,7 @@
     <UserControl.Resources>
         <converters:DecimalHoursToTimeSpanConverter x:Key="DecimalHoursToTimeSpanConverter" />
     </UserControl.Resources>
-    <Border BorderThickness="2" CornerRadius="10">
-        <Border.Style>
-            <Style TargetType="{x:Type Border}">
-                <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray10}" />
-            </Style>
-        </Border.Style>
+    <Border Style="{StaticResource RecordFrame}">
         
         <!-- Container- -->
         <Grid>
@@ -36,7 +31,7 @@
             </Grid.RowDefinitions>
 
             <!-- Header- -->
-            <Border Grid.ColumnSpan="3" Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="10,10,0,0">
+            <Border Grid.ColumnSpan="3" Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="7,7,0,0">
                 <DockPanel>
                     <Border DockPanel.Dock="Right" >
                         <Menu HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="RightToLeft" Background="{DynamicResource MahApps.Brushes.Gray10}">
