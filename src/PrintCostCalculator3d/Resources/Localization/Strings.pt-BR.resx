@@ -3509,10 +3509,6 @@
     <value>Senha</value>
     <comment>v0.0.1</comment>
   </data>
-  <data name="PasswordRepeat" xml:space="preserve">
-    <value>Repita a senha</value>
-    <comment>v0.0.1</comment>
-  </data>
   <data name="PasswordsDoNotMatch" xml:space="preserve">
     <value>As senhas não coincidem!</value>
     <comment>v0.0.1</comment>
@@ -5120,23 +5116,11 @@
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
     <value>Adicionar tempo de impressão</value>
   </data>
-  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
-    <value>O processo de backup de '{0}' falhou!</value>
-  </data>
-  <data name="DialogBackupFailedHeadline" xml:space="preserve">
-    <value>Falha no backup!</value>
-  </data>
   <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
     <value>O processo de backup falhou ou foi cancelado! Certifique-se de que o backup tenha sucesso. Caso contrário, a migração não é recomendada!</value>
   </data>
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Falha ou cancelamento do backup</value>
-  </data>
-  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
-    <value>O backup foi criado com sucesso em `{0}`.</value>
-  </data>
-  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
-    <value>Backup realizado com sucesso!</value>
   </data>
   <data name="DialogDownloadFailedFormatContent" xml:space="preserve">
     <value>O download de '{0}' falhou! Tente novamente.</value>
@@ -5167,12 +5151,6 @@
   </data>
   <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
     <value>Carregar predefinições do perfil?</value>
-  </data>
-  <data name="DialogLoginFailedContent" xml:space="preserve">
-    <value>O login com as credenciais fornecidas falhou. Tente novamente!</value>
-  </data>
-  <data name="DialogLoginFailedHeadline" xml:space="preserve">
-    <value>Falha no login</value>
   </data>
   <data name="DialogOverwriteExistingProfileFormatContent" xml:space="preserve">
     <value>O perfil '{0}' está atualmente selecionado. Deseja sobrescrevê-lo com as novas configurações?</value>
@@ -5275,9 +5253,6 @@
   </data>
   <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
     <value>Atualização disponível! Por favor, atualize para '{0}'.</value>
-  </data>
-  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
-    <value>Os tipos de material foram atualizados a partir da configuração do Firebase.</value>
   </data>
   <data name="ExcelExporter" xml:space="preserve">
     <value>Exportador Excel</value>
@@ -5690,17 +5665,8 @@
   <data name="Lithuania" xml:space="preserve">
     <value>Lituânia</value>
   </data>
-  <data name="Login" xml:space="preserve">
-    <value>Entrar</value>
-  </data>
-  <data name="LoginToYourAccount" xml:space="preserve">
-    <value>Por favor, faça login na sua conta...</value>
-  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logotipo</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Sair</value>
   </data>
   <data name="Luxembourg" xml:space="preserve">
     <value>Luxemburgo</value>
@@ -5852,14 +5818,8 @@
   <data name="NoteCostsMultiMaterial" xml:space="preserve">
     <value>Observe que esta seção não é para um mecanismo de troca automática de ferramentas (como o MMU da Prusa). Isso se aplica mais a trocas manuais de material, por exemplo, se a camada superior deve ter uma cor diferente.</value>
   </data>
-  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>Nesta área, você pode sincronizar suas configurações atuais com uma Conta Firebase. Para isso, faça login ou registre uma conta. Esta é uma preparação para a migração para nosso novo calculador multiplataforma (Versão 3.0), que suportará sincronização de dados em nuvem. Para mais informações, verifique nossa documentação vinculada abaixo.</value>
-  </data>
-  <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>Ao sincronizar com a nuvem, os dados locais substituem todos os dados na nuvem. Ao sincronizar a partir da nuvem, todas as configurações locais são substituídas. Em caso de dúvida, faça um backup do banco de dados antes de continuar.</value>
-  </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
-    <value>A ferramenta usa o Firebase da Google para sincronizar com um banco de dados de predefinições. Isso garante que a ferramenta sempre tenha os dados mais recentes. Além disso, isso permite que você selecione materiais e impressoras dos mais conhecidos disponíveis no mercado. Este banco de dados de predefinições será atualizado regularmente. Você também pode enviar entradas ausentes nesta seção. Consulte nossa documentação para mais informações sobre a configuração global.</value>
+    <value>O catálogo público oferece fabricantes, impressoras e materiais sem exigir uma conta. O último catálogo baixado continua disponível offline.</value>
   </data>
   <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
     <value>Observe, os custos de material são combinados devido às configurações de múltiplos materiais.</value>
@@ -5893,9 +5853,6 @@
   </data>
   <data name="Part" xml:space="preserve">
     <value>Peça</value>
-  </data>
-  <data name="PasswordLength" xml:space="preserve">
-    <value>Comprimento da senha</value>
   </data>
   <data name="PdfExporter" xml:space="preserve">
     <value>Exportador PDF</value>
@@ -5950,9 +5907,6 @@
   </data>
   <data name="Qatar" xml:space="preserve">
     <value>Catar</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>Registrar</value>
   </data>
   <data name="Replace" xml:space="preserve">
     <value>Substituir</value>
@@ -6035,9 +5989,6 @@
   <data name="SettingsGlobalConfiguration" xml:space="preserve">
     <value>Configuração Global</value>
   </data>
-  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
-    <value>Dados Firebase</value>
-  </data>
   <data name="SettingsGroupCalculator" xml:space="preserve">
     <value>Calculadora</value>
   </data>
@@ -6046,9 +5997,6 @@
   </data>
   <data name="SettingsGroupDatabase" xml:space="preserve">
     <value>Banco de dados</value>
-  </data>
-  <data name="SettingsGroupFirebase" xml:space="preserve">
-    <value>Firebase</value>
   </data>
   <data name="SettingsNameCompanyInfo" xml:space="preserve">
     <value>Informações da empresa</value>
@@ -6134,9 +6082,6 @@
   <data name="Switzerland" xml:space="preserve">
     <value>Suíça</value>
   </data>
-  <data name="SyncFromCloud" xml:space="preserve">
-    <value>Sincronizar da nuvem</value>
-  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Sincronização</value>
   </data>
@@ -6145,9 +6090,6 @@
   </data>
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Sincronizar na inicialização?</value>
-  </data>
-  <data name="SyncToCloud" xml:space="preserve">
-    <value>Sincronizar para a nuvem</value>
   </data>
   <data name="Syria" xml:space="preserve">
     <value>Síria</value>

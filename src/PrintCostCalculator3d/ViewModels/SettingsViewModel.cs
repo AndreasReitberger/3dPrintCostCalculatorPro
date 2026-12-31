@@ -68,7 +68,6 @@ namespace PrintCostCalculator3d.ViewModels
         SettingsPrivacyPolicyView? _settingsPrivacy;
         SettingsCompanyInfoView? _settingsCompany;
         SettingsDatabaseView? _settingsDatabase;
-        SettingsFirebaseSyncDataView? _settingsFirebaseData;
 
         #endregion
 
@@ -297,11 +296,6 @@ namespace PrintCostCalculator3d.ViewModels
                     _settingsDatabase ??= new();
                     Task.Run(async () => await _settingsDatabase.OnViewVisibleAsync());
                     SettingsContent = _settingsDatabase;
-                    break;
-                case SettingsViewName.FirebaseData:
-                    _settingsFirebaseData ??= new();
-                    Task.Run(async () => await _settingsFirebaseData.OnViewVisibleAsync());
-                    SettingsContent = _settingsFirebaseData;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException($"Settings item '{settingsViewInfo.Name} not found!");

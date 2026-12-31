@@ -1242,14 +1242,6 @@
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
     <value>Druckzeit hinzufügen</value>
   </data>
-  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
-    <value>Die Sicherungprozess von '{0}' ist fehlgeschlagen!</value>
-    <comment>v1.2.10</comment>
-  </data>
-  <data name="DialogBackupFailedHeadline" xml:space="preserve">
-    <value>Sicherung fehlgeschlagen!</value>
-    <comment>v1.2.10</comment>
-  </data>
   <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
     <value>Der Sicherungsvorgang war fehlerhaft oder wurde abgebrochen! Bitte vergewissere dich, dass das Backup abgeschlossen wird. Ansonsten wird die Migration nicht empfohlen.</value>
     <comment>v1.2.11</comment>
@@ -1257,14 +1249,6 @@
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Sicherung fehlgeschlagen oder abgebrochen</value>
     <comment>v1.2.11</comment>
-  </data>
-  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
-    <value>Die Sicherung wurde erfolgreich unter `{0}` erstellt.</value>
-    <comment>v1.4.4</comment>
-  </data>
-  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
-    <value>Sicherung erfolgreich!</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="DialogCalculationSaveSuccessContent" xml:space="preserve">
     <value>Die Kalkulation wurde erfolgreich gespeichert.</value>
@@ -1697,14 +1681,6 @@
   <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
     <value>Voreinstellungen aus Profil laden?</value>
     <comment>v1.2.10</comment>
-  </data>
-  <data name="DialogLoginFailedContent" xml:space="preserve">
-    <value>Die Anmeldung mit den angegebenen Zugangsdaten schlug fehl. Bitte versuche es nochmals!</value>
-    <comment>v1.4.4</comment>
-  </data>
-  <data name="DialogLoginFailedHeadline" xml:space="preserve">
-    <value>Anmeldung fehlgeschlagen</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="DialogMHRSavedSuccessfullyContent" xml:space="preserve">
     <value>Der Maschinenstundensatz wurde erfolgreich gespeichert. Du kannst diesen nun für deine Drucker auswählen.</value>
@@ -2428,10 +2404,6 @@
   </data>
   <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
     <value>Neue Aktualisierung verfügbar! Bitte aktualisiere auf '{0}'.</value>
-    <comment>v1.2.11</comment>
-  </data>
-  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
-    <value>Materialtypen wurden aus der Firebase-Configuration aktualisiert</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="EventUpdateErrorFormated" xml:space="preserve">
@@ -4168,21 +4140,9 @@
   <data name="LocationCosts" xml:space="preserve">
     <value>Standortkosten</value>
   </data>
-  <data name="Login" xml:space="preserve">
-    <value>Anmelden</value>
-    <comment>v1.4.4</comment>
-  </data>
-  <data name="LoginToYourAccount" xml:space="preserve">
-    <value>Bitte melde dich mit einem Konto an...</value>
-    <comment>v1.4.4</comment>
-  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
     <comment>v1.2.10</comment>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Abmelden</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="Luxembourg" xml:space="preserve">
     <value>Luxemburg</value>
@@ -4612,16 +4572,8 @@
     <value>Du kannst hier benutzerdefinierte Zuschläge definieren. Diese werden später zu deinem finalen Preis hinzugefügt.</value>
     <comment>1.1.3-beta</comment>
   </data>
-  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>Melde dich bei Firebase an oder erstelle ein Konto, um deine Einstellungen zu synchronisieren. Damit bereitest du den Umstieg auf die plattformübergreifende Version 3.0 mit Cloud-Synchronisierung vor. Weitere Informationen findest du in der unten verlinkten Dokumentation.</value>
-    <comment>v1.4.4</comment>
-  </data>
-  <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>Wenn du deine lokalen Einstellungen in die Cloud überträgst, überschreibst du alle Daten in der Cloud. Wenn du die Einstellungen aus der Cloud übernimmst, überschreibst du alle lokalen Einstellungen. Falls du unsicher bist, sichere zuerst deine Datenbank.</value>
-    <comment>v1.4.4</comment>
-  </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
-    <value>Das Tool verwendet Firebase von Google zur Synchronisierung mit einer Voreinstellungsdatenbank. Damit ist sichergestellt, dass das Tool immer über die aktuellsten Daten verfügt. Darüber hinaus kannst du Materialien und Drucker aus den bekanntesten auf dem Markt auswählen. Diese Voreinstellungsdatenbank wird regelmässig aktualisiert. In diesem Abschnitt kannst du auch fehlende Einträge nachreichen. Weitere Informationen zur globalen Konfiguration findest du in unserer Dokumentation.</value>
+    <value>Der öffentliche Katalog stellt Hersteller, Drucker und Materialien ohne Anmeldung bereit. Der zuletzt heruntergeladene Katalog bleibt offline verfügbar.</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
@@ -4868,13 +4820,6 @@
   <data name="Password" xml:space="preserve">
     <value>Passwort</value>
   </data>
-  <data name="PasswordLength" xml:space="preserve">
-    <value>Passwortlänge</value>
-    <comment>v1.4.4</comment>
-  </data>
-  <data name="PasswordRepeat" xml:space="preserve">
-    <value>Passwort bestätigen</value>
-  </data>
   <data name="PasswordsDoNotMatch" xml:space="preserve">
     <value>Passwörter stimmen nicht überein!</value>
   </data>
@@ -5109,10 +5054,6 @@
   <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
     <value>Die Auffrischungsrate wird vom ausgewählten Material genommen, sofern angegeben.</value>
     <comment>1.1.7-beta</comment>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>Registrieren</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="RemainingContent" xml:space="preserve">
     <value>Verbleibender Inhalt</value>
@@ -5459,10 +5400,6 @@
     <value>Globale Konfiguration</value>
     <comment>v1.2.11</comment>
   </data>
-  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
-    <value>Firebase Daten</value>
-    <comment>v1.4.4</comment>
-  </data>
   <data name="SettingsGroupApps" xml:space="preserve">
     <value>App-Einstellungen</value>
   </data>
@@ -5485,10 +5422,6 @@
   <data name="SettingsGroupExporter" xml:space="preserve">
     <value>Exporter</value>
     <comment>0.0.9-beta</comment>
-  </data>
-  <data name="SettingsGroupFirebase" xml:space="preserve">
-    <value>Firebase</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="SettingsGroupGeneral" xml:space="preserve">
     <value>Allgemeine Einstellungen</value>
@@ -5810,10 +5743,6 @@
     <value>Schweiz</value>
     <comment>0.0.0_Country</comment>
   </data>
-  <data name="SyncFromCloud" xml:space="preserve">
-    <value>Von Cloud synchronisieren</value>
-    <comment>v1.4.4</comment>
-  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Synchronisation</value>
     <comment>v1.2.11</comment>
@@ -5825,10 +5754,6 @@
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Beim Start synchronisieren?</value>
     <comment>v1.2.11</comment>
-  </data>
-  <data name="SyncToCloud" xml:space="preserve">
-    <value>Zur Cloud synchronisieren</value>
-    <comment>v1.4.4</comment>
   </data>
   <data name="Syria" xml:space="preserve">
     <value>Syrien</value>

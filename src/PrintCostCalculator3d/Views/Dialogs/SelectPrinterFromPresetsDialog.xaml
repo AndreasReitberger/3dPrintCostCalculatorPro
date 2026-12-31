@@ -138,6 +138,7 @@
                     Style="{StaticResource AccentTextBlock}"
                     />
                     <CustomControls:MultiSelectListBox
+                        Style="{StaticResource DefaultListBox}"
                         ScrollViewer.CanContentScroll="True"
                         VirtualizingPanel.IsVirtualizing="True"
                         VirtualizingPanel.VirtualizationMode="Recycling"
