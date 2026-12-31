@@ -152,7 +152,10 @@
                                                             <ControlTemplate>
                                                                 <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
                                                                     <Expander.Header>
-                                                                        <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <ContentPresenter Content="{Binding Name}" ContentTemplate="{StaticResource ManufacturerPurchaseStatus}" />
+                                                                            <TextBlock Text="{Binding ItemCount, StringFormat={}({0})}" Style="{StaticResource RecordCaption}" Margin="8,0,0,0" />
+                                                                        </StackPanel>
                                                                     </Expander.Header>
                                                                     <ItemsPresenter />
                                                                 </Expander>
@@ -334,7 +337,10 @@
                                                             <ControlTemplate>
                                                                 <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}">
                                                                     <Expander.Header>
-                                                                        <TextBlock Text="{Binding (CollectionViewGroup.Name)}" Style="{StaticResource DefaultTextBlock}" Margin="0" Foreground="{DynamicResource MahApps.Brushes.Gray3}"/>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <ContentPresenter Content="{Binding Name}" ContentTemplate="{StaticResource SupplierPurchaseStatus}" />
+                                                                            <TextBlock Text="{Binding ItemCount, StringFormat={}({0})}" Style="{StaticResource RecordCaption}" Margin="8,0,0,0" />
+                                                                        </StackPanel>
                                                                     </Expander.Header>
                                                                     <ItemsPresenter />
                                                                 </Expander>

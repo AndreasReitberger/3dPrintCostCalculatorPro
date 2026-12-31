@@ -14,15 +14,7 @@
     d:DesignHeight="180" d:DesignWidth="450"
     >
     
-    <Border 
-        BorderThickness="2"
-        CornerRadius="0"
-        >
-        <Border.Style>
-            <Style TargetType="{x:Type Border}">
-                <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray10}" />
-            </Style>
-        </Border.Style>
+    <Border Style="{StaticResource RecordFrame}">
         <!-- Container -->
         <Grid>
             <Grid.ColumnDefinitions>
@@ -57,7 +49,7 @@
             <Border 
                 Grid.Row="2" 
                 Grid.ColumnSpan="3"
-                Background="{DynamicResource MahApps.Brushes.Gray10}" 
+                Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="0,0,7,7"
                 >
                 <StackPanel >
                     <!-- Label -->

@@ -4217,7 +4217,7 @@
     <value>Hersteller</value>
   </data>
   <data name="ManufacturerIsInvalidForPurchase" xml:space="preserve">
-    <value>Hersteller ist gesppert</value>
+    <value>Hersteller ist gesperrt</value>
     <comment>0.1.0-beta</comment>
   </data>
   <data name="ManufacturerIsValidForPurchase" xml:space="preserve">
@@ -5716,7 +5716,7 @@
     <comment>v1.2.10</comment>
   </data>
   <data name="SupplierIsInvalidForPurchase" xml:space="preserve">
-    <value>Lieferant ist gesppert</value>
+    <value>Lieferant ist gesperrt</value>
     <comment>0.1.0-beta</comment>
   </data>
   <data name="SupplierIsValidForPurchase" xml:space="preserve">

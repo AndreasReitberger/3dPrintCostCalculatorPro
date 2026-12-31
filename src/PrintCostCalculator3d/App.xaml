@@ -61,6 +61,7 @@
                 <ResourceDictionary Source="/Resources/Styles/ExpanderStyles.xaml" />
                 <!-- Requires button styles-->
                 <ResourceDictionary Source="/Resources/Styles/RectangleStyles.xaml" />
+                <ResourceDictionary Source="/Resources/Styles/RecordTemplateStyles.xaml" />
                 <!-- Requires tooltip styles -->
                 <ResourceDictionary Source="/Resources/Styles/PasswordBoxStyles.xaml" />
                 <!-- Requires tooltip styles -->

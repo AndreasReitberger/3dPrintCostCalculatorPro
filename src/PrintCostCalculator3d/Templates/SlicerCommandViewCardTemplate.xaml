@@ -13,12 +13,7 @@
              d:DataContext="{d:DesignInstance slicer:Slicer3dCommand}"
              d:DesignHeight="350" d:DesignWidth="450">
 
-    <Border BorderThickness="2" CornerRadius="10">
-        <Border.Style>
-            <Style TargetType="{x:Type Border}">
-                <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray10}" />
-            </Style>
-        </Border.Style>
+    <Border Style="{StaticResource RecordFrame}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="50" />
@@ -32,7 +27,7 @@
             </Grid.RowDefinitions>
 
             <!-- Header + Menu -->
-            <Border Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="10,10,0,0">
+            <Border Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="7,7,0,0">
                 <DockPanel>
                     <Border DockPanel.Dock="Right" >
                         <Menu HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="RightToLeft" Background="{DynamicResource MahApps.Brushes.Gray10}">
