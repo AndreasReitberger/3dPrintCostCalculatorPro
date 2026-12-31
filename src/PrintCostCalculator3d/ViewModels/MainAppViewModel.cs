@@ -13,7 +13,6 @@ using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Models.Update;
 using PrintCostCalculator3d.Resources.Localization;
-using PrintCostCalculator3d.ViewModels.Dashboard;
 using PrintCostCalculator3d.ViewModels.Dialogs;
 using PrintCostCalculator3d.Views;
 using PrintCostCalculator3d.Views.Dialogs;
@@ -924,61 +923,23 @@ namespace PrintCostCalculator3d.ViewModels
                     FirebaseRemoteConfig config = await FirebaseRemoteConfig.LoadAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = config);
 
-                    async Task loadDataAsync()
+                    // Fire an empty event to update the theme changes
+                    Instance_UserDataChanged(null, new UserDataChangedEventArgs());
+                    await LoadDataFromFirebase();
+
+                    List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
+                    if (materialTypes?.Count == 0)
                     {
-                        // Fire an empty event to update the theme changes
-                        Instance_UserDataChanged(null, new UserDataChangedEventArgs());
-                        await LoadDataFromFirebase();
-
-                        List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
-                        if (materialTypes?.Count == 0)
-                        {
-                            await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes);
-                            AppData.MaterialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
-                        }
-
-                        List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
-                        if (manufacturers?.Count == 0)
-                        {
-                            await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync([.. AppData.DefaultManufacturers]);
-                            AppData.Manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
-                        }
+                        await DatabaseHandler.Instance.SetMaterialTypesWithChildrenAsync(GlobalStaticConfiguration.DefaultMaterialTypes);
+                        AppData.MaterialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     }
-                    string user = string.Empty, password = string.Empty;
 
-                    // Get saved account data
-                    Dictionary<ApplicationSettingsKey, object> settings = await DatabaseHandler.Instance.GetSettingsDictionaryAsync(
-                    [
-                        ApplicationSettingsKey.Firebase_Username,
-                        ApplicationSettingsKey.Firebase_Password,
-
-                    ]);
-                    await DispatchManager.UpdateUIThreadSaveAsync(() =>
+                    List<Manufacturer> manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
+                    if (manufacturers?.Count == 0)
                     {
-                        try
-                        {
-                            IsLoading = true;
-
-                            // General
-                            user = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
-
-                            IsLoading = false;
-                            LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(DashboardCalculatorViewModel));
-                        }
-                        catch (Exception exc)
-                        {
-                            LogHelper.LogErrorThreadSave(logger, string.Format(Strings.EventExceptionOccurredFormated, exc.TargetSite, exc.Message));
-                            EventManager.Instance.LogError(exc);
-                        }
-                    });
-
-                    // Without an account (or if the login fails), only the local data and the presets are loaded
-                    if (!string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(password))
-                    {
-                        await LoginFirebaseWithCredentialsAsync(user, password);
+                        await DatabaseHandler.Instance.SetManufacturersWithChildrenAsync([.. AppData.DefaultManufacturers]);
+                        AppData.Manufacturers = await DatabaseHandler.Instance.GetManufacturersWithChildrenAsync();
                     }
-                    await loadDataAsync();
                 }
 #if PERFORMANCECHECK
                 StopWatchHelper.Stop(ref watch, name, logger);

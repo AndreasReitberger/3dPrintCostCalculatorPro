@@ -89,28 +89,6 @@ namespace PrintCostCalculator3d.ViewModels
             }
         }
 
-        [ObservableProperty]
-        public partial string Username { get; set; } = string.Empty;
-
-        partial void OnUsernameChanged(string value)
-        {
-            if (!IsLoading)
-            {
-                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Username, value);
-            }
-        }
-
-        [ObservableProperty]
-        public partial string Password { get; set; } = string.Empty;
-
-        partial void OnPasswordChanged(string value)
-        {
-            if (!IsLoading)
-            {
-                DatabaseHandler.Instance.SetSettings(ApplicationSettingsKey.Firebase_Password, value);
-            }
-        }
-
         #endregion
 
         #region Constructor, LoadSettings
@@ -146,10 +124,6 @@ namespace PrintCostCalculator3d.ViewModels
                         ApplicationSettingsKey.Window_MultipleInstances,
 
                         ApplicationSettingsKey.TrayIcon_AlwaysShowIcon,
-
-                        ApplicationSettingsKey.Firebase_Username,
-                        ApplicationSettingsKey.Firebase_Password,
-
                     ]);
                     FirebaseRemoteConfig config = await FirebaseRemoteConfig.LoadAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() =>
@@ -168,8 +142,7 @@ namespace PrintCostCalculator3d.ViewModels
 
                             AlwaysShowIconInTray = DatabaseHandler.GetSettingsObject<bool>(settings, ApplicationSettingsKey.TrayIcon_AlwaysShowIcon);
 
-                            Username = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Username);
-                            Password = DatabaseHandler.GetSettingsObject<string>(settings, ApplicationSettingsKey.Firebase_Password);
+                            LoggedIn = IsLoggedIn;
 
                             IsLoading = false;
                             LogHelper.LogInfoFormatThreadSave(logger, Strings.EventPageRefreshedFormated, nameof(SettingsWindowViewModel));
@@ -180,12 +153,6 @@ namespace PrintCostCalculator3d.ViewModels
                             EventManager.Instance.LogError(exc);
                         }
                     });
-                    if (!string.IsNullOrEmpty(Username) && !string.IsNullOrEmpty(Password))
-                    {
-                        UserCredential? userInfo = await LoginFirebaseWithCredentialsAsync(Username, Password,
-                                onSuccess: OnLoginSuccessAsync);
-                        if (userInfo is null) await OnLoginFailedAsync();
-                    }
                 });
             }
             catch (Exception exc)
@@ -232,8 +199,6 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             await DispatchManager.UpdateUIThreadSaveAsync(() =>
                             {
-                                Username = user;
-                                Password = password;
                                 LogToConsole($"Login to the account `{user}` was successfully. Id received: {CurrentUser?.User?.Uid}");
                             });
                         }
@@ -291,8 +256,6 @@ namespace PrintCostCalculator3d.ViewModels
                         await OnLoginSuccessAsync();
                         await DispatchManager.UpdateUIThreadSaveAsync(() =>
                         {
-                            Username = instance.Email;
-                            Password = SecureStringHelper.ConvertToString(instance.Password);
                             LogToConsole($"Register and login to the account `{instance.Email}` was successfully. Id received: {CurrentUser?.User?.Uid}");
                         });
                     }
