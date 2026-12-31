@@ -1,13 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace PrintCostCalculator3d.Models.Firebase
+namespace PrintCostCalculator3d.Models.RemoteConfig
 {
-    public partial class FirebaseRemoteConfig : ObservableObject
+    public partial class AppRemoteConfig : ObservableObject
     {
         #region Properties
-        [ObservableProperty]
-        public partial bool AllowMauiMigration { get; set; } = false;
-
         [ObservableProperty]
         public partial string LicenseServerUri { get; set; } = "https://ar3dp.de";
 

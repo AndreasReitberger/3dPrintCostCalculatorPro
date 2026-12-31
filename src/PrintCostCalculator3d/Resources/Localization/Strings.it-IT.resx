@@ -989,14 +989,6 @@
     <value>Aggiungi nuovo attributo</value>
     <comment>1.1.4-beta</comment>
   </data>
-  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
-    <value>Il processo di backup di '{0}' non è riuscito!</value>
-    <comment>v1.2.10</comment>
-  </data>
-  <data name="DialogBackupFailedHeadline" xml:space="preserve">
-    <value>Backup fallito!</value>
-    <comment>v1.2.10</comment>
-  </data>
   <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
     <value>Il processo di backup non è riuscito o è stato annullato! Assicurati che il backup abbia esito positivo. Altrimenti la migrazione non è consigliata!</value>
     <comment>v1.2.11</comment>
@@ -2115,10 +2107,6 @@
   </data>
   <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
     <value>Aggiornamento disponibile! Aggiorna a '{0}'.</value>
-    <comment>v1.2.11</comment>
-  </data>
-  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
-    <value>I tipi di materiale sono stati aggiornati dalla configurazione Firebase.</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="EventUpdateErrorFormated" xml:space="preserve">
@@ -3994,7 +3982,7 @@
     <comment>1.1.3-beta</comment>
   </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
-    <value>Lo strumento utilizza Firebase di Google per sincronizzarsi con un database di preimpostazioni. Ciò garantisce che lo strumento disponga sempre dei dati più recenti. Inoltre questo ti permette di selezionare materiali e stampanti tra i più conosciuti disponibili sul mercato. Questo database delle preimpostazioni verrà aggiornato regolarmente. Puoi anche inviare voci mancanti in questa sezione. Consulta la nostra documentazione per ulteriori informazioni sulla configurazione globale.</value>
+    <value>Il catalogo pubblico offre produttori, stampanti e materiali senza richiedere un account. L’ultimo catalogo scaricato rimane disponibile offline.</value>
     <comment>v1.2.11</comment>
   </data>
   <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
@@ -4227,10 +4215,6 @@
   </data>
   <data name="Password" xml:space="preserve">
     <value>Password</value>
-    <comment>0.0.1-beta</comment>
-  </data>
-  <data name="PasswordRepeat" xml:space="preserve">
-    <value>Conferma password</value>
     <comment>0.0.1-beta</comment>
   </data>
   <data name="PasswordsDoNotMatch" xml:space="preserve">
@@ -5906,18 +5890,6 @@ di stampa?</value>
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
     <value>Aggiungi tempo di stampa</value>
   </data>
-  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
-    <value>Backup creato in «{0}».</value>
-  </data>
-  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
-    <value>Backup completato!</value>
-  </data>
-  <data name="DialogLoginFailedContent" xml:space="preserve">
-    <value>Accesso non riuscito con le credenziali fornite. Riprova.</value>
-  </data>
-  <data name="DialogLoginFailedHeadline" xml:space="preserve">
-    <value>Accesso non riuscito</value>
-  </data>
   <data name="Djibouti" xml:space="preserve">
     <value>Gibuti</value>
   </data>
@@ -6161,15 +6133,6 @@ di stampa?</value>
   <data name="Lithuania" xml:space="preserve">
     <value>Lituania</value>
   </data>
-  <data name="Login" xml:space="preserve">
-    <value>Accedi</value>
-  </data>
-  <data name="LoginToYourAccount" xml:space="preserve">
-    <value>Accedi al tuo account…</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Esci</value>
-  </data>
   <data name="Luxembourg" xml:space="preserve">
     <value>Lussemburgo</value>
   </data>
@@ -6278,12 +6241,6 @@ di stampa?</value>
   <data name="Norway" xml:space="preserve">
     <value>Norvegia</value>
   </data>
-  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>Accedi o crea un account Firebase per sincronizzare le impostazioni. Questo passaggio prepara la migrazione alla versione multipiattaforma 3.0, che supporterà la sincronizzazione nel cloud. Consulta la documentazione qui sotto.</value>
-  </data>
-  <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>La sincronizzazione verso il cloud sovrascrive tutti i dati nel cloud con le impostazioni locali. La sincronizzazione dal cloud sovrascrive tutte le impostazioni locali. In caso di dubbi, esegui prima un backup del database.</value>
-  </data>
   <data name="Oman" xml:space="preserve">
     <value>Oman</value>
   </data>
@@ -6301,9 +6258,6 @@ di stampa?</value>
   </data>
   <data name="Paraguay" xml:space="preserve">
     <value>Paraguay</value>
-  </data>
-  <data name="PasswordLength" xml:space="preserve">
-    <value>Lunghezza password</value>
   </data>
   <data name="Peru" xml:space="preserve">
     <value>Perù</value>
@@ -6337,9 +6291,6 @@ di stampa?</value>
   </data>
   <data name="Qatar" xml:space="preserve">
     <value>Qatar</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>Registrati</value>
   </data>
   <data name="Replace" xml:space="preserve">
     <value>Sostituisci</value>
@@ -6395,12 +6346,6 @@ di stampa?</value>
   <data name="Serbia" xml:space="preserve">
     <value>Serbia</value>
   </data>
-  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
-    <value>Dati Firebase</value>
-  </data>
-  <data name="SettingsGroupFirebase" xml:space="preserve">
-    <value>Firebase</value>
-  </data>
   <data name="Seychelles" xml:space="preserve">
     <value>Seychelles</value>
   </data>
@@ -6454,12 +6399,6 @@ di stampa?</value>
   </data>
   <data name="Switzerland" xml:space="preserve">
     <value>Svizzera</value>
-  </data>
-  <data name="SyncFromCloud" xml:space="preserve">
-    <value>Sincronizza dal cloud</value>
-  </data>
-  <data name="SyncToCloud" xml:space="preserve">
-    <value>Sincronizza verso il cloud</value>
   </data>
   <data name="Syria" xml:space="preserve">
     <value>Siria</value>

@@ -2621,24 +2621,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The backup process of &apos;{0}&apos; failed! ähnelt.
-        /// </summary>
-        public static string DialogBackupFailedFormatContent {
-            get {
-                return ResourceManager.GetString("DialogBackupFailedFormatContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Backup failed! ähnelt.
-        /// </summary>
-        public static string DialogBackupFailedHeadline {
-            get {
-                return ResourceManager.GetString("DialogBackupFailedHeadline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The backup process faild or was cancelled! Please make sure that the backup succeeds. Otherwise the migration is not recommended! ähnelt.
         /// </summary>
         public static string DialogBackupFailedOrCancelledContent {
@@ -2653,24 +2635,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogBackupFailedOrCancelledHeadline {
             get {
                 return ResourceManager.GetString("DialogBackupFailedOrCancelledHeadline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The backup was successfully created at `{0}`. ähnelt.
-        /// </summary>
-        public static string DialogBackupSucceededFormatContent {
-            get {
-                return ResourceManager.GetString("DialogBackupSucceededFormatContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Backup succeeded! ähnelt.
-        /// </summary>
-        public static string DialogBackupSucceededHeadline {
-            get {
-                return ResourceManager.GetString("DialogBackupSucceededHeadline", resourceCulture);
             }
         }
         
@@ -3661,24 +3625,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string DialogLoadCalculationPresetsFromProfileHeadline {
             get {
                 return ResourceManager.GetString("DialogLoadCalculationPresetsFromProfileHeadline", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The login with the provided credentials failed. Please try again! ähnelt.
-        /// </summary>
-        public static string DialogLoginFailedContent {
-            get {
-                return ResourceManager.GetString("DialogLoginFailedContent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Login failed ähnelt.
-        /// </summary>
-        public static string DialogLoginFailedHeadline {
-            get {
-                return ResourceManager.GetString("DialogLoginFailedHeadline", resourceCulture);
             }
         }
         
@@ -5335,15 +5281,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string EventUpdateAvailableToVersionFormated {
             get {
                 return ResourceManager.GetString("EventUpdateAvailableToVersionFormated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Material types have been updated from the Firebase configuration. ähnelt.
-        /// </summary>
-        public static string EventUpdatedMaterialTypesFromFirebase {
-            get {
-                return ResourceManager.GetString("EventUpdatedMaterialTypesFromFirebase", resourceCulture);
             }
         }
         
@@ -9551,38 +9488,11 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Login ähnelt.
-        /// </summary>
-        public static string Login {
-            get {
-                return ResourceManager.GetString("Login", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Please login to your account... ähnelt.
-        /// </summary>
-        public static string LoginToYourAccount {
-            get {
-                return ResourceManager.GetString("LoginToYourAccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Logo ähnelt.
         /// </summary>
         public static string Logo {
             get {
                 return ResourceManager.GetString("Logo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Logout ähnelt.
-        /// </summary>
-        public static string Logout {
-            get {
-                return ResourceManager.GetString("Logout", resourceCulture);
             }
         }
         
@@ -10685,25 +10595,7 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sign in or create a Firebase account to sync your settings. This prepares your data for migration to version 3.0 of the cross-platform calculator, which will support cloud sync. See the documentation below for details. ähnelt.
-        /// </summary>
-        public static string NoteFirebaseDataSyncSettings {
-            get {
-                return ResourceManager.GetString("NoteFirebaseDataSyncSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Syncing to the cloud replaces all cloud data with your local settings. Syncing from the cloud replaces all local settings. If in doubt, back up your database before continuing. ähnelt.
-        /// </summary>
-        public static string NoteFirebaseSyncing {
-            get {
-                return ResourceManager.GetString("NoteFirebaseSyncing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The tool uses Firebase by Google to sync with a presets database. This ensures that the tool always has the latest data. Moreover this allows you to select materials &amp; printers from the most-known available on the market. This presets database will be updated regulary. You are also able to submit missing entries in this section. Check our documentation for more information about the global configuration. ähnelt.
+        ///   The public preset catalog provides manufacturers, printers and materials without an account. The last downloaded catalog remains available offline.
         /// </summary>
         public static string NoteGlobalConfiguration {
             get {
@@ -11257,24 +11149,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string Password {
             get {
                 return ResourceManager.GetString("Password", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Password length ähnelt.
-        /// </summary>
-        public static string PasswordLength {
-            get {
-                return ResourceManager.GetString("PasswordLength", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Repeat password ähnelt.
-        /// </summary>
-        public static string PasswordRepeat {
-            get {
-                return ResourceManager.GetString("PasswordRepeat", resourceCulture);
             }
         }
         
@@ -11833,15 +11707,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string RefreshRateIsTakenFromMaterial {
             get {
                 return ResourceManager.GetString("RefreshRateIsTakenFromMaterial", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Register ähnelt.
-        /// </summary>
-        public static string Register {
-            get {
-                return ResourceManager.GetString("Register", resourceCulture);
             }
         }
         
@@ -12692,15 +12557,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Firebase Data ähnelt.
-        /// </summary>
-        public static string SettingsGlobalFirebaseData {
-            get {
-                return ResourceManager.GetString("SettingsGlobalFirebaseData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die App Settings ähnelt.
         /// </summary>
         public static string SettingsGroupApps {
@@ -12751,15 +12607,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SettingsGroupExporter {
             get {
                 return ResourceManager.GetString("SettingsGroupExporter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Firebase ähnelt.
-        /// </summary>
-        public static string SettingsGroupFirebase {
-            get {
-                return ResourceManager.GetString("SettingsGroupFirebase", resourceCulture);
             }
         }
         
@@ -13547,15 +13394,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sync from cloud ähnelt.
-        /// </summary>
-        public static string SyncFromCloud {
-            get {
-                return ResourceManager.GetString("SyncFromCloud", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Synchronisation ähnelt.
         /// </summary>
         public static string Synchronisation {
@@ -13579,15 +13417,6 @@ namespace PrintCostCalculator3d.Resources.Localization {
         public static string SyncOnStartup {
             get {
                 return ResourceManager.GetString("SyncOnStartup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Sync to cloud ähnelt.
-        /// </summary>
-        public static string SyncToCloud {
-            get {
-                return ResourceManager.GetString("SyncToCloud", resourceCulture);
             }
         }
         

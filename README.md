@@ -36,12 +36,11 @@ Server features require a reachable, compatible server and valid connection deta
 - Store application data locally using SQLite.
 - Import and export tabular data using CSV support.
 - Configure Excel and PDF export settings and templates.
-- Optionally configure Firebase-backed account and data-sync features.
 - Optionally enable customer synchronization with Lexoffice.
 - Customize application appearance, language, company information, and other settings.
 - Review application event logs.
 
-Printer, material, and manufacturer presets come from the public preset catalog that is shared with the Flutter and MAUI apps. It is read without an account (`GET /presets/v1` of the Firebase Realtime Database), only when a newer version is published. The last download and a snapshot shipped with the app (`src/PrintCostCalculator3d/Resources/Presets/catalog_v1.json`) keep the presets available offline. Before a release, copy the current snapshot from `src/assets/presets/catalog_v1.json` of the Flutter repository. An account is only needed for the optional data sync.
+Printer, material, and manufacturer presets come from the public preset catalog that is shared with the Flutter and MAUI apps. It is read without an account (`GET /presets/v1` of the Firebase Realtime Database), only when a newer version is published. The last download and a snapshot shipped with the app (`src/PrintCostCalculator3d/Resources/Presets/catalog_v1.json`) keep the presets available offline. Before a release, copy the current snapshot from `src/assets/presets/catalog_v1.json` of the Flutter repository.
 
 Integrations that send data to third-party services require user configuration and are subject to those services' terms and privacy policies.
 
@@ -83,7 +82,6 @@ The following are direct package references declared by the application project.
 | Cost calculation and data | `3dPrintCalculatorLibrary.SQLite` 1.2.3.1; `SQLitePCLRaw.lib.e_sqlite3` 2.1.14 |
 | G-code, files, and data formats | `GcodeParserSharp` 1.1.4; `CsvHelper` 33.1.0; `Newtonsoft.Json` 13.0.4 |
 | Print-server and business integrations | `RepetierServerSharpApi` 1.2.9; `LexOfficeSharpApi` 1.0.9 |
-| Firebase | `FirebaseAuthentication.net` 4.1.0; `FirebaseAuthentication.WPF` 4.1.0; `FirebaseDatabase.net` 5.0.0 |
 | Excel, PDF, and charts | `Syncfusion.ExcelToPdfConverter.Wpf` 36.1.28; `Syncfusion.SfChart.WPF` 36.1.28; `Syncfusion.Shared.WPF` 36.1.28 |
 | WPF interface and editor | `MahApps.Metro` 3.0.0; `MahApps.Metro.IconPacks` 6.2.1; `Dragablz` 0.0.3.234; `AvalonEdit` 6.3.1.120 |
 | Application framework and logging | `CommunityToolkit.Mvvm` 8.4.2; `Microsoft.Extensions.Configuration.UserSecrets` 11.0.1; `Microsoft.Extensions.Hosting` 11.0.1; `log4net` 3.6.0 |

@@ -25,6 +25,5 @@
         PrivacyPolicy,
         License,
         EULA,
-        FirebaseData,
     }
 }

@@ -30,15 +30,14 @@
         Application_ExpandApplicationView,
         #endregion
 
-        #region Firebase
+        #region Presets (keep legacy database key names)
         Firebase_SyncOnStartup,
         Firebase_ClearPresetsBeforeSyncing,
-        Firebase_Username,
-        Firebase_Password,
         #endregion
 
         #region Updater
-        Update_CheckForUpdatesAtStartup,
+        // Values 18 and 19 were used by the retired account settings.
+        Update_CheckForUpdatesAtStartup = 20,
         Update_UseNewUpdater,
         Update_IncludeBetaVersions,
         Update_IncludeAlphaVersions,

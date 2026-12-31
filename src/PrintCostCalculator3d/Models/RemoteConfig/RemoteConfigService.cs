@@ -3,7 +3,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace PrintCostCalculator3d.Models.Firebase
+namespace PrintCostCalculator3d.Models.RemoteConfig
 {
     /// <summary>
     /// Loads the public configuration of the app: the last download, then the published version. Needs no login.

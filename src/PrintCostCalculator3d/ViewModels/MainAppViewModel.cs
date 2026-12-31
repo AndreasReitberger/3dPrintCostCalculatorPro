@@ -8,7 +8,7 @@ using PrintCostCalculator3d.Enums;
 using PrintCostCalculator3d.Models;
 using PrintCostCalculator3d.Models.Database;
 using PrintCostCalculator3d.Models.Documentation;
-using PrintCostCalculator3d.Models.Firebase;
+using PrintCostCalculator3d.Models.RemoteConfig;
 using PrintCostCalculator3d.Models.Settings;
 using PrintCostCalculator3d.Models.Singleton;
 using PrintCostCalculator3d.Models.Update;
@@ -918,14 +918,11 @@ namespace PrintCostCalculator3d.ViewModels
 #endif
                 if (DatabaseHandler.Instance.GetSettingsObject(ApplicationSettingsKey.Firebase_SyncOnStartup, true))
                 {
-                    // The presets and the configuration are public, an account is only needed to sync own data
                     await DatabasePresetsHandler.Instance.SyncPresetsAsync();
-                    FirebaseRemoteConfig config = await FirebaseRemoteConfig.LoadAsync();
+                    AppRemoteConfig config = await AppRemoteConfig.LoadAsync();
                     await DispatchManager.UpdateUIThreadSaveAsync(() => RemoteConfig = config);
 
-                    // Fire an empty event to update the theme changes
-                    Instance_UserDataChanged(null, new UserDataChangedEventArgs());
-                    await LoadDataFromFirebase();
+                    await DispatchManager.UpdateUIThreadSaveAsync(LoadLocalPresetsAsync);
 
                     List<Material3dType> materialTypes = await DatabaseHandler.Instance.GetMaterialTypesWithChildrenAsync();
                     if (materialTypes?.Count == 0)

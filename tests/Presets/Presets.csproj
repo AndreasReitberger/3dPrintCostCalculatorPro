@@ -10,7 +10,7 @@
     <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetCatalog.cs" />
     <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetCatalogService.cs" />
     <Compile Include="../../src/PrintCostCalculator3d/Models/Presets/PresetStore.cs" />
-    <Compile Include="../../src/PrintCostCalculator3d/Models/Firebase/RemoteConfigService.cs" />
+    <Compile Include="../../src/PrintCostCalculator3d/Models/RemoteConfig/RemoteConfigService.cs" />
     <None Include="../../src/PrintCostCalculator3d/Resources/Presets/catalog_v1.json" Link="catalog_v1.json" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="AndreasReitberger.Print3d.Core.Enums" />
     <Using Include="AndreasReitberger.Print3d.SQLite" />

@@ -101,7 +101,7 @@
                             <Button 
                                 x:Name="btnSyncNow"
                                 Content="{x:Static localization:Strings.SyncNow}"
-                                Command="{Binding SyncWithFirebaseCommand}" 
+                                Command="{Binding SyncPresetsCommand}"
                                 HorizontalAlignment="Left"
                                 Style="{StaticResource DefaultButton}"
                                 />

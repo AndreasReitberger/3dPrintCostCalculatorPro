@@ -314,11 +314,9 @@ namespace PrintCostCalculator3d.ViewModels
 
         #endregion
 
-        #region Firebase
-        //public ICommand SyncWithFirebaseCommand => new RelayCommand(async (p) => await SyncWithFirebaseAction(), p => SyncWithFirebaseCommand_CanExecute());
-        //bool SyncWithFirebaseCommand_CanExecute() => !IsBusy && !IsSyncing;
+        #region Presets
         [RelayCommand]
-        async Task SyncWithFirebase()
+        async Task SyncPresets()
         {
             try
             {

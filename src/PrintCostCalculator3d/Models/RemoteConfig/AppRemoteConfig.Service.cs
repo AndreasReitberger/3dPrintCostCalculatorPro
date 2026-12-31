@@ -5,17 +5,17 @@ using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
 
-namespace PrintCostCalculator3d.Models.Firebase
+namespace PrintCostCalculator3d.Models.RemoteConfig
 {
-    public partial class FirebaseRemoteConfig
+    public partial class AppRemoteConfig
     {
         #region Variables
         const string CacheFileName = "remote_config.json";
 
-        static readonly Lazy<RemoteConfigService<FirebaseRemoteConfig>> _service = new(() => new(
+        static readonly Lazy<RemoteConfigService<AppRemoteConfig>> _service = new(() => new(
             new HttpClient() { BaseAddress = new Uri(PresetCatalogService.DatabaseUri), Timeout = TimeSpan.FromSeconds(20) },
             Path.Combine(SettingsManager.GetSettingsLocation(), CacheFileName),
-            JsonConvert.DeserializeObject<FirebaseRemoteConfig>));
+            JsonConvert.DeserializeObject<AppRemoteConfig>));
         #endregion
 
         #region Methods
@@ -23,7 +23,7 @@ namespace PrintCostCalculator3d.Models.Firebase
         /// Loads the published configuration. Needs no login.
         /// </summary>
         /// <returns>The last known configuration if the download fails, the default values if there is none</returns>
-        public static async Task<FirebaseRemoteConfig> LoadAsync()
+        public static async Task<AppRemoteConfig> LoadAsync()
         {
             try
             {

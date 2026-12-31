@@ -2311,9 +2311,6 @@
   <data name="Password" xml:space="preserve">
     <value>Passord</value>
   </data>
-  <data name="PasswordRepeat" xml:space="preserve">
-    <value>Gjenta passord</value>
-  </data>
   <data name="PasswordsDoNotMatch" xml:space="preserve">
     <value>Passorda samsvarer ikkje!</value>
   </data>
@@ -3617,23 +3614,11 @@
   <data name="DialogAddPrintTimeToFileHeadline" xml:space="preserve">
     <value>Legg til printtid</value>
   </data>
-  <data name="DialogBackupFailedFormatContent" xml:space="preserve">
-    <value>Sikkerheitskopiprosessen for '{0}' feila!</value>
-  </data>
-  <data name="DialogBackupFailedHeadline" xml:space="preserve">
-    <value>Sikkerheitskopiering feila!</value>
-  </data>
   <data name="DialogBackupFailedOrCancelledContent" xml:space="preserve">
     <value>Sikkerheitskopiprosessen feila eller blei avbrote! Sjå til at sikkerheitskopieringa blir gjennomført. Ellers er migreringa ikkje å anbefale!</value>
   </data>
   <data name="DialogBackupFailedOrCancelledHeadline" xml:space="preserve">
     <value>Sikkerheitskopiering feila eller avbrote</value>
-  </data>
-  <data name="DialogBackupSucceededFormatContent" xml:space="preserve">
-    <value>Tryggingskopien vart lagra i «{0}».</value>
-  </data>
-  <data name="DialogBackupSucceededHeadline" xml:space="preserve">
-    <value>Sikkerheitskopiering lykkast!</value>
   </data>
   <data name="DialogCancelPrintConent" xml:space="preserve">
     <value>Er du sikker på at du vil avbryte den gjeldande printen? Dette kan ikkje angast, og printen vil gå tapt!</value>
@@ -3706,12 +3691,6 @@
   </data>
   <data name="DialogLoadCalculationPresetsFromProfileHeadline" xml:space="preserve">
     <value>Last inn forinnstillingar frå profilen?</value>
-  </data>
-  <data name="DialogLoginFailedContent" xml:space="preserve">
-    <value>Innlogginga med dei oppgitte påloggingaoppgåvene feila. Prøv igjen!</value>
-  </data>
-  <data name="DialogLoginFailedHeadline" xml:space="preserve">
-    <value>Innlogginga feila</value>
   </data>
   <data name="DialogNoPrinterProfileFoundContent" xml:space="preserve">
     <value>Verktøyet fann ikkje nokon skrivarprofilar på OctoPrint-tjeneren din. Kontroller at du har oppretta minst éin skrivarprofil ved å opne OctoPrint i nettlesaren. Kontakt støttetenken vår dersom feilen held fram.</value>
@@ -3940,9 +3919,6 @@
   </data>
   <data name="EventUpdateAvailableToVersionFormated" xml:space="preserve">
     <value>Oppdatering tilgjengeleg! Oppdater til '{0}'.</value>
-  </data>
-  <data name="EventUpdatedMaterialTypesFromFirebase" xml:space="preserve">
-    <value>Materialetyper er oppdaterte frå Firebase-konfigurasjonen.</value>
   </data>
   <data name="ExcelExporter" xml:space="preserve">
     <value>Excel-eksportør</value>
@@ -4631,17 +4607,8 @@
   <data name="LoadIntoCalculator" xml:space="preserve">
     <value>Last inn i kalkulatoren</value>
   </data>
-  <data name="Login" xml:space="preserve">
-    <value>Logg inn</value>
-  </data>
-  <data name="LoginToYourAccount" xml:space="preserve">
-    <value>Logg inn på kontoen din...</value>
-  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Logg ut</value>
   </data>
   <data name="Luxembourg" xml:space="preserve">
     <value>Luxembourg</value>
@@ -4850,14 +4817,8 @@
   <data name="NoteCustomAddition" xml:space="preserve">
     <value>Du kan definere tilpassa tilleggsposter her. Desse blir lagt til i den endelege prisen seinare.</value>
   </data>
-  <data name="NoteFirebaseDataSyncSettings" xml:space="preserve">
-    <value>I dette området kan du synkronisere dei gjeldande innstillingane dine med ein Firebase-konto. For dette, logg inn eller registrer ein konto. Dette er ein forberedelse for migrering til vår nye, komande multiplattform-kalkulator (Versjon 3.0) som vil støtte skydata-synkronisering. For meir informasjon, sjå dokumentasjonen vår lenka nedanfor.</value>
-  </data>
-  <data name="NoteFirebaseSyncing" xml:space="preserve">
-    <value>Merk deg, du kan velje om du vil synkronisere lokale data til skyen (dette vil overskrive all skydata, dersom det finst, med din lokale konfigurasjon) eller synkronisere skydata til lokale innstillingar (dette vil overskrive alle lokale innstillingar). Dersom du er usikker, vurder ein databasessikkerheitskopiering før du fortset med noka steg her.</value>
-  </data>
   <data name="NoteGlobalConfiguration" xml:space="preserve">
-    <value>Verktøyet bruker Firebase frå Google for å synkronisere med ein forvalgt-database. Dette sikrar at verktøget alltid har dei nyaste dataa. I tillegg gjer dette at du kan velje material &amp; skrivarar frå dei mest kjende tilgjengelege på marknaden. Denne forvalgt-databasen vil bli oppdatert regelmessig. Du kan òg sende inn manglande oppføringer i denne delen. Sjå dokumentasjonen vår for meir informasjon om den globale konfigurasjonen.</value>
+    <value>Den offentlege katalogen gir tilgang til produsentar, skrivarar og materiale utan innlogging. Den sist nedlasta katalogen er òg tilgjengeleg utan nett.</value>
   </data>
   <data name="NoteMaterialCostCombinedDueToMultiMaterialSettings" xml:space="preserve">
     <value>Merk, materialkostnadene er samla pga. flermaterialinnstillingar.</value>
@@ -4945,9 +4906,6 @@
   </data>
   <data name="Part" xml:space="preserve">
     <value>Del</value>
-  </data>
-  <data name="PasswordLength" xml:space="preserve">
-    <value>Lengd på passord</value>
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Lim inn</value>
@@ -5050,9 +5008,6 @@
   </data>
   <data name="RefreshRateIsTakenFromMaterial" xml:space="preserve">
     <value>Oppdateringsfrekvensen blir henta frå det tilhøyrande materialet, om spesifisert.</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>Registrer</value>
   </data>
   <data name="RememberCalculationsTillNextStartup" xml:space="preserve">
     <value>Hugs utrekningane til neste oppstart</value>
@@ -5186,9 +5141,6 @@
   <data name="SettingsGlobalConfiguration" xml:space="preserve">
     <value>Global konfigurasjon</value>
   </data>
-  <data name="SettingsGlobalFirebaseData" xml:space="preserve">
-    <value>Firebase-data</value>
-  </data>
   <data name="SettingsGroupCalculator" xml:space="preserve">
     <value>Kalkulator</value>
   </data>
@@ -5197,9 +5149,6 @@
   </data>
   <data name="SettingsGroupDatabase" xml:space="preserve">
     <value>Databas</value>
-  </data>
-  <data name="SettingsGroupFirebase" xml:space="preserve">
-    <value>Firebase</value>
   </data>
   <data name="SettingsNameCompanyInfo" xml:space="preserve">
     <value>Selskapsinformasjon</value>
@@ -5303,9 +5252,6 @@
   <data name="Switzerland" xml:space="preserve">
     <value>Sveits</value>
   </data>
-  <data name="SyncFromCloud" xml:space="preserve">
-    <value>Synkroniser frå skyen</value>
-  </data>
   <data name="Synchronisation" xml:space="preserve">
     <value>Synkronisering</value>
   </data>
@@ -5314,9 +5260,6 @@
   </data>
   <data name="SyncOnStartup" xml:space="preserve">
     <value>Synkroniser ved oppstart?</value>
-  </data>
-  <data name="SyncToCloud" xml:space="preserve">
-    <value>Synkroniser til skyen</value>
   </data>
   <data name="Syria" xml:space="preserve">
     <value>Syria</value>

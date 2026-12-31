@@ -15,7 +15,5 @@
         SlicerDialog,
         GcodeParser,
 
-        // Firebase
-        FirebaseSync,
     }
 }
