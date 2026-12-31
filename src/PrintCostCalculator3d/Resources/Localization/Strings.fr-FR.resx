@@ -6174,4 +6174,10 @@
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>Le modèle sélectionné ne contient aucune feuille Excel accessible. Vérifiez que le fichier n’est pas ouvert dans Excel ou verrouillé par un autre processus, puis réessayez.</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>Aperçu 3D indisponible. Vulkan 1.3 et un pilote graphique compatible sont nécessaires. Mettez à jour le pilote et redémarrez l’application. Vous pouvez toujours importer des fichiers et calculer les coûts.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Impossible d’afficher ce fichier.</value>
+  </data>
 </root>

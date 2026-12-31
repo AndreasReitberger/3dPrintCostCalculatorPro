@@ -5224,4 +5224,10 @@
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>Valitud mallifailis ei leitud ühtegi Exceli töölehte. Veendu, et fail pole Excelis avatud ega teise protsessi poolt lukustatud, ja proovi uuesti.</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>3D-eelvaade pole saadaval. Vajalikud on Vulkan 1.3 ja ühilduv graafikadraiver. Värskenda draiverit ja taaskäivita rakendus. Faile saab endiselt importida ja kulusid arvutada.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Seda faili ei saa kuvada.</value>
+  </data>
 </root>

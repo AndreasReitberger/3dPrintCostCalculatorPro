@@ -6578,4 +6578,10 @@ di stampa?</value>
   <data name="DialogExcelWorksheetsNotFoundContent" xml:space="preserve">
     <value>Nel modello selezionato non è stato trovato alcun foglio Excel. Verifica che il file non sia aperto in Excel o bloccato da un altro processo e riprova.</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>Anteprima 3D non disponibile. Sono necessari Vulkan 1.3 e un driver grafico compatibile. Aggiorna il driver e riavvia l’app. Puoi comunque importare file e calcolare i costi.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Impossibile visualizzare questo file.</value>
+  </data>
 </root>

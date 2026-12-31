@@ -6616,4 +6616,10 @@
   <data name="OpenSource" xml:space="preserve">
     <value>Quelloffen</value>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>Die 3D-Vorschau ist nicht verfügbar. Sie benötigt Vulkan 1.3 und einen kompatiblen Grafiktreiber. Aktualisiere den Grafiktreiber und starte die App neu. Dateiimport und Kalkulation bleiben verfügbar.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Diese Datei kann nicht angezeigt werden.</value>
+  </data>
 </root>

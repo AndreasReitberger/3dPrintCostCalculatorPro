@@ -137,7 +137,7 @@
     <PackageReference Include="CsvHelper" Version="33.1.0" />
     <PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
     <PackageReference Include="FirebaseAuthentication.WPF" Version="4.1.0" />
-    <PackageReference Include="GcodeParserSharp" Version="1.1.4" />
+    <PackageReference Include="GcodeParserSharp" Version="1.1.6-preview2" />
     <PackageReference Include="LexOfficeSharpApi" Version="1.0.9" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
@@ -146,10 +146,9 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Dragablz" Version="0.0.3.234" />
     <PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
-    <PackageReference Include="HelixToolkit" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Assimp" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core" Version="2.27.3" />
-    <PackageReference Include="HelixToolkit.SharpDX.Core.Wpf" Version="2.27.3" />
+    <PackageReference Include="OctoPrintSharpApi" Version="1.2.2" />
+    <PackageReference Include="HelixToolkit.Nex.Wpf" Version="1.4.0" />
+    <PackageReference Include="HelixToolkit.Nex.Graphics.Vulkan" Version="1.4.0" />
     <PackageReference Include="log4net" Version="3.6.0" />
     <PackageReference Include="MahApps.Metro" Version="3.0.0" />
     <PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
@@ -247,7 +246,7 @@
     <None Update="Licenses\Dragablz.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Licenses\helix.toolkit.txt">
+    <None Update="Licenses\helix.toolkit.nex.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Licenses\LibVLCSharp.txt">
@@ -284,9 +283,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Licenses\RestSharp.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Licenses\SharpDx.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Licenses\syncfusion_essential_studio_eula.pdf">

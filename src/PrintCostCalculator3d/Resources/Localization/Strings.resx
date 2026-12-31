@@ -6873,4 +6873,10 @@
     <value>Open Source</value>
     <comment>1.6.0</comment>
   </data>
+  <data name="PreviewUnavailable" xml:space="preserve">
+    <value>3D preview unavailable. Vulkan 1.3 and compatible graphics drivers are required. Update your graphics driver and restart the app. You can still import files and calculate costs.</value>
+  </data>
+  <data name="PreviewFailed" xml:space="preserve">
+    <value>Unable to display this file.</value>
+  </data>
 </root>

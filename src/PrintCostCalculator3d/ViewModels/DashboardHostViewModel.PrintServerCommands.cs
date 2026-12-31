@@ -194,7 +194,7 @@ namespace PrintCostCalculator3d.ViewModels
                         {
                             await DispatchManager.UpdateUIThreadSaveAsync(() =>
                              {
-                                 Gcode = GcodeParser.Instance.FromOctoPrintFile(octoFile);
+                                 Gcode = new Models.OctoPrintAnalysis(octoFile);
                                  Gcodes.Add(Gcode);
                                  Files.Add(new File3d()
                                  {

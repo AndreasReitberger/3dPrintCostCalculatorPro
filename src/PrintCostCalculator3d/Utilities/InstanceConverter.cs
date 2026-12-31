@@ -3,7 +3,6 @@ using AndreasReitberger.API.OctoPrint;
 using AndreasReitberger.API.Repetier;
 using AndreasReitberger.Print3d.SQLite.MaterialAdditions;
 using AndreasReitberger.Print3d.SQLite.PrinterAdditions;
-using HelixToolkit.Wpf.SharpDX;
 using log4net;
 using PrintCostCalculator3d.Resources.Localization;
 using PrintCostCalculator3d.ViewModels;
